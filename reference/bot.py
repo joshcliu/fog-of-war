@@ -10,19 +10,21 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'agent'), str(ROOT / 'vendor/mit-starter')]
 from uniform_random import OBSERVATION_CHARACTERS
 from reference.belief import ExactBelief
+from reference.native import NativeBelief
 from reference.evaluator import Stockfish
 from reference.search import Recall, Search
 
 
 class ReferenceAgent:
     def __init__(self, side, seed=1, seconds=1., worlds=256, capacity=1_000_000,
-                 rounds=None, parallel=True, engine=None):
+                 rounds=None, parallel=True, engine=None, backend='native'):
         self.side, self.seconds = side, seconds
         self.rounds, self.parallel = rounds, parallel
-        self.belief = ExactBelief(side, capacity)
+        self.belief = (NativeBelief if backend == 'native' else ExactBelief)(side, capacity)
         self.recall, self.history = Recall(), 0
         self.evaluators = [Stockfish(engine), Stockfish(engine)]
-        self.search = Search(side, self.recall, self.evaluators, random.Random(seed), worlds)
+        self.search = Search(side, self.recall, self.evaluators, random.Random(seed), worlds,
+                             self.belief if backend == 'native' else None)
         self.last_metrics = {}
         self.pending_seconds = 0.
 
@@ -51,9 +53,11 @@ class ReferenceAgent:
     def close(self):
         for engine in self.evaluators:
             engine.close()
+        if hasattr(self.belief, 'close'):
+            self.belief.close()
 
 
-def main():
+def main(agent_class=ReferenceAgent):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--seed', type=int, default=1)
     parser.add_argument('--seconds', type=float, default=1.)
@@ -63,6 +67,7 @@ def main():
     parser.add_argument('--serial', action='store_true')
     parser.add_argument('--diagnostics', action='store_true')
     parser.add_argument('--engine', type=Path)
+    parser.add_argument('--backend', choices=['native', 'python'], default='native')
     parser.add_argument('--metrics', type=Path, help='Local JSONL diagnostics file (benchmark only)')
     args = parser.parse_args()
     if min(args.seconds, args.worlds, args.capacity) <= 0:
@@ -71,20 +76,27 @@ def main():
         parser.error('rounds must be positive')
     if sys.stdin.readline().strip() != 'fow':
         return
-    side, _, _ = sys.stdin.readline().split()
-    bot = ReferenceAgent(side == 'w', args.seed, args.seconds, args.worlds,
-                         args.capacity, args.rounds, not args.serial, args.engine)
+    side, _, increment = sys.stdin.readline().split()
+    bot = agent_class(side == 'w', args.seed, args.seconds, args.worlds,
+                      args.capacity, args.rounds, not args.serial, args.engine, args.backend)
+    bot.increment = float(increment)
     try:
         print('ready', flush=True)
+        pending = []
         for raw in sys.stdin:
             line = raw.strip()
             if len(line) == 64 and set(line) <= OBSERVATION_CHARACTERS:
-                bot.observe(line)
+                # Do all processing after the clock prompt, matching the arena's
+                # frozen-off-turn model even in the local unsandboxed referee.
+                pending.append(line)
                 continue
             try:
                 clock = float(line)
             except ValueError:
                 continue
+            for view in pending:
+                bot.observe(view)
+            pending.clear()
             move = bot.choose(clock)
             bot.record_move(move)
             if args.diagnostics:

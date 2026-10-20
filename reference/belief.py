@@ -71,3 +71,7 @@ class ExactBelief:
     def sample(self, count, rng):
         boards = list(self.positions.values())
         return rng.sample(boards, min(count, len(boards)))
+
+    def sample_unseen(self, count, rng, represented):
+        boards = [b for k, b in self.positions.items() if k not in represented]
+        return rng.sample(boards, min(count, len(boards)))

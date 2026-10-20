@@ -16,6 +16,32 @@ from reference.belief import key
 from reference.evaluator import terminal
 
 
+class SearchDeadline(TimeoutError):
+    pass
+
+
+def repetition_key(board):
+    # Same equivalence relation as the MIT referee; no expensive FEN encoding.
+    ep = board.ep_square if any(board.generate_pseudo_legal_ep()) else None
+    return (board.pawns, board.knights, board.bishops, board.rooks, board.queens,
+            board.kings, board.occupied_co[True], board.turn,
+            board.clean_castling_rights(), ep)
+
+
+def repeated(board):
+    if len(board.move_stack) < 4:
+        return False
+    target, count = repetition_key(board), 1
+    previous = board.copy(stack=True)
+    for _ in range(min(board.halfmove_clock, len(board.move_stack))):
+        previous.pop()
+        if repetition_key(previous) == target:
+            count += 1
+            if count == 3:
+                return True
+    return False
+
+
 def normalize(values):
     total = sum(values)
     return [v / total for v in values] if total > 0 else [1 / len(values)] * len(values)
@@ -185,7 +211,7 @@ def purify(strategy, stable, safe, rng):
 
 
 class Search:
-    def __init__(self, me, recall, evaluators, rng, min_worlds=256):
+    def __init__(self, me, recall, evaluators, rng, min_worlds=256, rules=None):
         self.me, self.recall = me, recall
         self.evaluators, self.rng = evaluators, rng
         self.min_worlds = min_worlds
@@ -198,14 +224,21 @@ class Search:
         self.iterations = 0
         self.expansions = 0
         self.errors = []
+        self.rules = rules
+        self.hard_deadline = None
+
+    def check_deadline(self):
+        if self.hard_deadline is not None and time.perf_counter() >= self.hard_deadline:
+            raise SearchDeadline('Search time allowance exhausted')
 
     def leaf(self, board, histories):
         result = terminal(board)
-        if result is None and board.is_repetition(3):
+        if result is None and repeated(board):
             result = 0.
         return Node(board, histories, (result or 0.) * (1 if self.me else -1), result is not None)
 
     def expand(self, node, evaluator):
+        self.check_deadline()
         with self.lock:
             if node.terminal or node.children is not None or node.expanding:
                 return False
@@ -213,6 +246,7 @@ class Search:
         try:
             player = node.board.turn
             actions = sorted(fow_moves(node.board), key=lambda move: move.uci())
+            views = self.rules.expand_views(node.board) if self.rules else None
             children = []
             for move in actions:
                 board = node.board.copy(stack=True)
@@ -220,7 +254,8 @@ class Search:
                 histories = list(node.histories)
                 histories[player] = self.recall.append(histories[player], 'a:' + move.uci())
                 for side in (False, True):
-                    histories[side] = self.recall.append(histories[side], 'o:' + observation(board, side))
+                    view = views[move.uci()][side] if views else observation(board, side)
+                    histories[side] = self.recall.append(histories[side], 'o:' + view)
                 children.append(self.leaf(board, tuple(histories)))
             values = evaluator.children(node.board, actions, [c.board for c in children])
             for child, evaluated in zip(children, values):
@@ -292,8 +327,7 @@ class Search:
         in_actual = [r for r in carried if r.node.histories[self.me] == history]
         represented = {key(r.node.board) for r in in_actual}
         count = max(0, min(len(belief.positions), self.min_worlds) - len(in_actual))
-        unseen = [b for k, b in belief.positions.items() if k not in represented]
-        picked = self.rng.sample(unseen, min(count, len(unseen)))
+        picked = belief.sample_unseen(count, self.rng, represented)
         roots = list(carried)
         for board in picked:
             histories = [0, 0]
@@ -342,6 +376,7 @@ class Search:
             g.reach = self.pmax * g.prior * g.enter.strategy[0] + (1 - self.pmax) * p
 
     def iteration(self):
+        self.check_deadline()
         cfr_pass([(r.node, g.reach * p) for g in self.groups for r, p in zip(g.roots, g.chance)], self.me, self.me)
         # The opponent's own gadget reach is excluded from its CF utilities.
         enters = [sum(p * value(r.node) for r, p in zip(g.roots, g.chance)) for g in self.groups]
@@ -381,7 +416,8 @@ class Search:
                 return
         self.expand(node, evaluator)
 
-    def solve(self, belief, history, seconds=1., rounds=None, parallel=True):
+    def solve(self, belief, history, seconds=1., rounds=None, parallel=True, hard_deadline=None):
+        self.hard_deadline = hard_deadline
         start = time.perf_counter()
         before_iterations, before_expansions = self.iterations, self.expansions
         self.construct(belief, history)
@@ -389,7 +425,7 @@ class Search:
         self.step = 0
         self.errors = []
         stop = threading.Event()
-        deadline = constructed + seconds
+        deadline = min(constructed + seconds, hard_deadline) if hard_deadline is not None else constructed + seconds
         half = constructed + seconds / 2
         stable = None
         def record_support():
@@ -402,6 +438,8 @@ class Search:
             try:
                 while not stop.is_set() and time.perf_counter() < deadline:
                     self.expand_once(evaluator, rng)
+            except SearchDeadline:
+                stop.set()
             except BaseException as error:
                 self.errors.append(error)
                 stop.set()
@@ -416,7 +454,10 @@ class Search:
             while completed == 0 or (completed < rounds if rounds is not None else time.perf_counter() < deadline):
                 if self.errors:
                     raise self.errors[0]
-                self.iteration()
+                try:
+                    self.iteration()
+                except SearchDeadline:
+                    break
                 completed += 1
                 record_support()
                 if not threads:
@@ -430,7 +471,11 @@ class Search:
             raise self.errors[0]
         # Stop expanding first; refine the fixed tree for a further 10% budget.
         settle_end = time.perf_counter() + seconds * .1
+        if hard_deadline is not None:
+            settle_end = min(settle_end, hard_deadline)
         for i in range(10 if rounds is not None else 100000):
+            if hard_deadline is not None and time.perf_counter() >= hard_deadline:
+                break
             self.iteration()
             record_support()
             if rounds is None and time.perf_counter() >= settle_end:

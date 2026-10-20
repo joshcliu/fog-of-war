@@ -66,6 +66,8 @@ a bot. Arena activation is a separate step on the
 - `agent/belief.py`: bounded hidden-state hypotheses and explicit depletion tracking.
 - `agent/policy.py`: common-action scoring, king-risk penalty and fallback policy.
 - `reference/`: independently reconstructed paper algorithms and native evaluator adapter.
+- `native/`: original C++ full-position enumeration and observation generation.
+- `research/`: Fogitos extensions with explicit clock/memory tradeoffs and fallback.
 - `benchmarks/`: paired simulations, component comparisons and synthetic diagnostics.
 - `tests/`: observation-history, belief and tactical regression tests.
 - `vendor/mit-starter/`: unmodified official referee, move generator, tests and examples.
@@ -100,3 +102,10 @@ replays, logs and submission archives. No credential is required for local work.
 
 See [the plan](docs/plan.md), [gameplay notes](docs/gameplay.md),
 [validation](docs/validation.md), and [AI assistance log](AI_USAGE.md).
+
+For the Obscuro reconstruction and the new Fogitos research bot, run
+`make reference-setup` to build the pinned Stockfish engine and the native
+enumerator. See [the fidelity audit](docs/obscuro-fidelity.md) for the distinction
+between the strict reference and our resource-aware extension. The existing
+submission ZIP still contains the earlier lightweight heuristic; native research
+assets are local experiments and have not been uploaded.

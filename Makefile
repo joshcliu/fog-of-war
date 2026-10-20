@@ -23,6 +23,7 @@ scenarios:
 
 reference-setup:
 	$(PYTHON) scripts/setup_stockfish.py
+	$(PYTHON) scripts/build_native.py
 
 reference-match:
 	$(PYTHON) benchmarks/reference_match.py --pairs 5 --seconds 1

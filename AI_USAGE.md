@@ -47,3 +47,21 @@ of Obscuro. Stockfish and its NNUE are attributed upstream GPL work, downloaded
 separately. The original heuristic remains unchanged. See the fidelity audit and
 benchmark report for remaining differences and measured outcomes. Review those
 qualifications before presenting this as a research baseline.
+
+## October 20, 2026 — native enumeration and clock-aware extension
+
+Tool: OpenAI Codex.
+
+Assistance: implemented an original C++ bitboard enumeration/observation backend
+and Python adapter; compared it against the official rules and the Python
+enumerator; corrected searched repetition's en-passant semantics; moved protocol
+observation work onto the charged turn; added a separate Fogitos extension with
+adaptive search allocation, transactional belief reduction, explicit depletion
+and heuristic fallback; ran historical replays and fresh paired games.
+
+The native backend is original project code, not copied Stockfish code.
+Stockfish remains a separately built upstream dependency. The research bot's
+resource reductions are deviations from Obscuro and are logged as such.
+Runtime measurements are local experiments, not arena performance or evidence
+of equivalence to the authors' implementation. No bot was uploaded or activated
+in this phase.

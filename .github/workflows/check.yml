@@ -23,4 +23,4 @@ jobs:
       - run: python -m venv .venv
       - run: .venv/bin/python -m pip install -r requirements.txt
       - run: make reference-setup
-      - run: PYTHONPATH=.:agent:vendor/mit-starter .venv/bin/python -m unittest discover -s tests -p test_reference.py -v
+      - run: PYTHONPATH=.:agent:vendor/mit-starter .venv/bin/python -m unittest discover -s tests -v

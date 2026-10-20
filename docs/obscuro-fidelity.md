@@ -13,7 +13,7 @@ centipawn values are mapped to `tanh(cp / 600)`.
 
 | Component | Our implementation | Verification |
 |---|---|---|
-| Possible positions | Enumerate successors and filter the complete observation, including its visibility mask; never particle-resample. Explicitly fail above a configurable capacity. | Six-ply, both-color truth-retention test; capacity failure test. |
+| Possible positions | Native C++ enumeration, filtering the complete observation including its visibility mask; never particle-resample in the reference. Python oracle remains selectable. Explicitly fail above a configurable capacity. | Both-color full-set comparisons, independent referee move/observation/successor checks, transactional capacity test, historical replay counts. |
 | Search roots | Uniform sample without replacement to a minimum of 256 actual-infoset nodes, or all positions if fewer; retain additional carried nodes. | Per-move position/root counts; no reduced-root setting in the main study. |
 | Information sets | Intern sequences of private observations and own actions; both players receive an observation after every ply. | Different histories with identical current observations remain distinct. |
 | Subgame reconstruction | Preserve the old tree and regrets; retain the current infoset and opponent-indistinguishable off-path histories. Their decisions remain optimizable. | Constructed order-two carry test and real-game off-path counts. |
@@ -30,15 +30,18 @@ but is not evidence that our code has identical behavior.
 
 ## Explicit differences and unresolved reproduction details
 
-1. **Throughput.** This implementation is Python with native Stockfish subprocesses.
+1. **Throughput.** Enumeration and observation generation now run in native C++;
+   the search tree and solver remain Python with native Stockfish subprocesses.
    Python's GIL prevents its tree traversal threads from executing Python work
    simultaneously. It searches substantially smaller trees than the published
    implementation. Wall-clock equality does not imply comparable search effort.
    The workers are asynchronous, so seeds do not make timed runs bitwise repeatable.
 
-2. **Course rules.** All movement and observation calls use the unmodified MIT
-   referee. We do not substitute empty-pawn-diagonal visibility from a third-party
-   port. The referee also adjudicates the real match's repetition and clock rules.
+2. **Course rules.** The C++ rules backend is independently checked against the
+   unmodified MIT referee. Python tree moves still use that referee; C++ produces
+   the private observations for expansion. `--backend python` selects the slower
+   original oracle path. Neither backend reveals empty pawn diagonals. The
+   referee adjudicates the real match's repetition and clock rules.
    Stockfish's orthodox castling legality differs from FoW: if castling through or
    out of check is a nonterminal FoW move, its child is evaluated separately at
    depth one. This is a recorded exception to one parent MultiPV call.
@@ -48,9 +51,9 @@ but is not evidence that our code has identical behavior.
    every possible repetition history that led there. Fresh sampled roots therefore
    cannot recover repetitions before the sampled root. Carried subtrees retain
    their searched move stacks; future repetition is checked within those stacks.
-   That check currently uses python-chess's repetition key, which also differs
-   from the course key when en passant is pseudo-legal but orthodox-illegal.
-   These approximations can misvalue draws. The position set is exhaustive for the modeled
+   Searched repetition now uses the course's pseudo-legal en-passant equivalence,
+   correcting the earlier use of orthodox repetition. Missing pre-root history
+   can still misvalue draws. The position set is exhaustive for the modeled
    observation/movement process, not for all full game histories including draws.
 
 4. **Gadget reconstruction conventions.** A newly sampled opponent infoset receives
@@ -74,8 +77,9 @@ but is not evidence that our code has identical behavior.
 6. **Resource limits.** The one-million-position cap raises an error rather than
    silently inventing or discarding beliefs. Local subprocess games enforce real
    clocks and protocol rules but do not reproduce the arena's CPU/memory sandbox.
-   The local referee also permits off-turn observation processing; the arena
-   freezes inactive bots. Thus the local timing is optimistic relative to the arena.
+   The bot now queues observations until the clock prompt, so local games charge
+   its enumeration to the turn even though the local referee does not freeze
+   inactive processes. Hardware scheduling and resource isolation still differ.
    Large information sets can still cause timeout or memory failure.
 
 7. **Coverage.** Small-game analytical tests can find solver and information leaks;
@@ -118,3 +122,28 @@ The benchmark saves complete referee replays, clock/protocol failures, per-move
 metrics and hashes of source, referee and engine. Training and extensions should
 be separate from this reference. Improvements should be tested with paired colors,
 fresh seeds, fixed resources and ablations; timeout losses must remain in scores.
+
+## Resource-aware Fogitos extension
+
+`research/bot.py` builds on this reconstruction but is **not** the faithful
+reference. It budgets a turn using the increment plus 1/35 of the remaining bank,
+reserves response time, estimates root-construction cost, and can reduce the
+number of fresh roots. It checks a deadline during native enumeration and search.
+If enumeration exceeds its capacity or time allocation, it uniformly retains
+128 states from the last complete set and retries the same observation. This is
+explicitly logged as approximation; it can exclude the true state. An empty set
+or exhausted search uses the observation-only heuristic from `agent/policy.py`.
+The heuristic itself receives no hidden board.
+
+Native enumeration is transactional: interruption leaves the previous complete
+set unchanged. Own-move updates are deferred to the following turn to keep the
+response path short, and are charged to that following turn. Engine calls have
+a short timeout in the extension; an interrupted, half-built gadget is discarded.
+These are practical controls, not an operating-system real-time guarantee.
+
+Run locally with:
+
+```sh
+.venv/bin/python research/bot.py --seconds 1 --seed 1
+.venv/bin/python benchmarks/reference_match.py --candidate research --pairs 5 --seed 6001
+```

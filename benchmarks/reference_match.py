@@ -47,7 +47,9 @@ def main():
     parser.add_argument('--seconds',type=float,default=5.)
     parser.add_argument('--worlds',type=int,default=256)
     parser.add_argument('--capacity',type=int,default=1_000_000)
-    parser.add_argument('--opponent',choices=['belief','capture'],default='belief')
+    parser.add_argument('--candidate',choices=['reference','research'],default='reference')
+    parser.add_argument('--opponent',choices=['belief','capture','reference'],default='belief')
+    parser.add_argument('--baseline-root',type=Path,help='Frozen checkout for the heuristic comparator')
     parser.add_argument('--base-time',type=float,default=180.)
     parser.add_argument('--increment',type=float,default=2.)
     parser.add_argument('--max-plies',type=int,default=1000)
@@ -59,10 +61,13 @@ def main():
     stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
     output=(args.output or ROOT/'results'/f'{stamp}-reference-vs-{args.opponent}').resolve()
     output.mkdir(parents=True,exist_ok=False)
-    sources={str(p.relative_to(ROOT)):sha(p) for folder in ('agent','reference','benchmarks')
+    sources={str(p.relative_to(ROOT)):sha(p) for folder in ('agent','reference','research','benchmarks')
              for p in (ROOT/folder).glob('*.py')}
-    config={**vars(args),'output':str(output),'sourceSha256':sources,
+    sources['native/belief.cpp']=sha(ROOT/'native/belief.cpp')
+    config={**vars(args),'baseline_root':str(args.baseline_root) if args.baseline_root else None,
+            'output':str(output),'sourceSha256':sources,
             'engineSha256':sha(ROOT/'reference/assets/stockfish14'),
+            'nativeSha256':sha(ROOT/'reference/assets/libfogbelief.so'),
             'refereeSha256':sha(ROOT/'vendor/mit-starter/referee.py'),
             'python':sys.version,'platform':platform.platform(),
             'commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
@@ -74,20 +79,27 @@ def main():
     for seed in range(args.seed,args.seed+args.pairs):
         for color in ('white','black'):
             metrics_path=output/f'{seed}-{color}-metrics.jsonl'
-            candidate=[sys.executable,'-u',str(ROOT/'reference/bot.py'),'--seed',str(2*seed),
+            candidate=[sys.executable,'-u',str(ROOT/f'{args.candidate}/bot.py'),'--seed',str(2*seed),
                        '--seconds',str(args.seconds),'--worlds',str(args.worlds),'--capacity',str(args.capacity),
                        '--metrics',str(metrics_path)]
             if args.rounds:
                 candidate+=['--rounds',str(args.rounds),'--serial']
-            opponent=(["bash",str(ROOT/'run.sh')] if args.opponent=='belief' else
-                      [sys.executable,'-u',str(ROOT/'vendor/mit-starter/baseline.py')])
+            baseline = args.baseline_root or ROOT
+            if args.opponent=='reference':
+                opponent=[sys.executable,'-u',str(ROOT/'reference/bot.py'),
+                          '--seconds',str(args.seconds),'--worlds',str(args.worlds),
+                          '--capacity',str(args.capacity),
+                          '--metrics',str(output/f'{seed}-{color}-opponent-metrics.jsonl')]
+            else:
+                opponent=(["env",f"PYTHON={sys.executable}","bash",str(baseline/'run.sh')] if args.opponent=='belief' else
+                          [sys.executable,'-u',str(ROOT/'vendor/mit-starter/baseline.py')])
             opponent+=['--seed',str(2*seed+1)]
             white,black=(candidate,opponent) if color=='white' else (opponent,candidate)
             print(f'Starting {seed} {color}',flush=True)
             started=time.perf_counter()
             replay=run_match(white,black,base=args.base_time,increment=args.increment,max_plies=args.max_plies,
-                             white_name='Reference' if color=='white' else args.opponent,
-                             black_name='Reference' if color=='black' else args.opponent)
+                             white_name=args.candidate if color=='white' else args.opponent,
+                             black_name=args.candidate if color=='black' else args.opponent)
             filename=f'{seed}-{color}.json'
             (output/filename).write_text(json.dumps(replay,indent=2)+'\n')
             score=.5 if replay['result']=='1/2-1/2' else float(replay['result']==('1-0' if color=='white' else '0-1'))
