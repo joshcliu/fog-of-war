@@ -65,3 +65,20 @@ resource reductions are deviations from Obscuro and are logged as such.
 Runtime measurements are local experiments, not arena performance or evidence
 of equivalence to the authors' implementation. No bot was uploaded or activated
 in this phase.
+
+## October 20, 2026 — checkpoint recovery and search profiling
+
+Tool: OpenAI Codex.
+
+Assistance: checked official Stockfish integration documentation; profiled
+fixed-round private-history searches; replaced exhaustive terminal move-list
+generation with an equivalent first-move existence check; implemented native
+belief checkpoints and bounded recovery by replaying private observations and
+own moves; added transactional, protocol-phase and integration tests, controlled
+replay comparisons and fresh subprocess matches.
+
+The recovery experiment is an explicit approximation and is disabled by
+default. It does not generate arbitrary replacement boards or consult the
+referee's hidden board. Improved consistency does not establish accurate
+posterior beliefs or higher playing strength. Both bots remain hybrid
+Python/C++ implementations, and no new arena upload or activation was performed.

@@ -111,3 +111,7 @@ submission ZIP still contains the earlier lightweight heuristic; native research
 assets are local experiments and have not been uploaded.
 The [native and clock study](docs/native-and-clock-study-2026-10-20.md) records
 the new implementation, all local match outcomes and the remaining fidelity gaps.
+The [checkpoint study](docs/checkpoint-recovery-2026-10-20.md) profiles the
+remaining Python work and tests optional belief recovery
+(`research/bot.py --recovery-checkpoints 2`). Recovery is disabled by default;
+the shared terminal-check optimization applies to both research bots.

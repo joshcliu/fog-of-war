@@ -143,9 +143,23 @@ response path short, and are charged to that following turn. Engine calls have
 a short timeout in the extension; an interrupted, half-built gadget is discarded.
 These are practical controls, not an operating-system real-time guarantee.
 
+The optional `--recovery-checkpoints 2` experiment saves two earlier broad
+beliefs and a log of subsequent private observations and own moves. If the
+working belief depletes, it tries fresh samples from those checkpoints and
+replays every intervening event. Only a complete successful replay replaces
+the live belief, and the search tree then restarts. Attempts have a separate
+clock allowance and failed attempts retain the heuristic fallback. This can
+recover consistency, not guarantee the true hidden board or a calibrated
+posterior. It adds memory use and remains disabled by default. The strict
+reference never saves, resamples, or recovers checkpoints.
+
 Run locally with:
 
 ```sh
 .venv/bin/python research/bot.py --seconds 1 --seed 1
+.venv/bin/python research/bot.py --seconds 1 --seed 1 --recovery-checkpoints 2
 .venv/bin/python benchmarks/reference_match.py --candidate research --pairs 5 --seed 6001
 ```
+
+See the [checkpoint study](checkpoint-recovery-2026-10-20.md) for the controlled
+replay, profile, fresh match results and C++ port assessment.

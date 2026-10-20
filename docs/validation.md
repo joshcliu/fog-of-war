@@ -89,3 +89,24 @@ October 20, 2026. Bot code through `2a83352`.
   The final budget-control regression also passed locally.
 - See the [full experiment report](native-and-clock-study-2026-10-20.md) for
   exact configurations, retention tradeoffs, provenance and limitations.
+
+## Optional checkpoint recovery and terminal-check optimization
+
+October 20, 2026. Code commit `b2818d6`.
+
+- [Linux CI passed](https://github.com/joshcliu/fog-of-war/actions/runs/39467947455),
+  including the native library and Stockfish builds, 13 upstream tests and all
+  41 project tests. New checks cover checkpoint protocol phases, transactional
+  failed recovery, replay of moves and observations, and resumed search after
+  a previously depleted turn.
+- Local `make check` passed before the final terminal optimization; all affected
+  reference/research tests and the new recovery integration test passed after it.
+  The original submission ZIP remains byte-identical.
+- Fixed-round profiling of eight decisions produced identical strategies,
+  expansion/iteration counts, root counts and evaluator calls before and after
+  the early-exit terminal test.
+- Thirty-six tracker runs per configuration on twelve shared histories reduced
+  unresolved depletion from 16 to 9 with optional checkpoint recovery. This
+  measures consistency survival, not accuracy of hidden-board probabilities.
+- See the [checkpoint study](checkpoint-recovery-2026-10-20.md) for fresh games,
+  memory/clock limitations, complete experimental data and the C++ port assessment.
