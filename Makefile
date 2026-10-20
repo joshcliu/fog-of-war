@@ -1,6 +1,6 @@
 PYTHON := .venv/bin/python
 
-.PHONY: setup test match package check simulate scenarios
+.PHONY: setup test match package check simulate scenarios reference-setup reference-match
 setup:
 	uv venv --python 3.14
 	uv pip install --python $(PYTHON) -r requirements.txt
@@ -20,6 +20,12 @@ simulate:
 
 scenarios:
 	$(PYTHON) benchmarks/scenarios.py
+
+reference-setup:
+	$(PYTHON) scripts/setup_stockfish.py
+
+reference-match:
+	$(PYTHON) benchmarks/reference_match.py --pairs 5 --seconds 1
 
 check: test match package
 	$(PYTHON) scripts/check_package.py

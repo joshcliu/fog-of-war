@@ -30,3 +30,20 @@ opponent modeling or neural self-play. The original MIT referee, legal-move
 reconstruction and baseline code remain unchanged and attributed. Team members
 should inspect the implementation and reproduce the experiments before using
 the results in a course submission. No new candidate has been activated.
+
+## October 20, 2026 — paper reference reconstruction
+
+Tool: OpenAI Codex.
+
+Assistance: read Obscuro v2 and the prior ZS21 evaluator specification; audited
+public third-party implementations; wrote a separate Python reconstruction of
+position enumeration, perfect-recall tree search, PCFR+, subgame gadgets,
+order-two carryover, expansion and purification; built official Stockfish 14;
+added analytical games, integration tests, a paired subprocess benchmark and
+an explicit fidelity audit. The authors' implementation was not obtained.
+
+This is AI-assisted code and an independent reconstruction, not a verified copy
+of Obscuro. Stockfish and its NNUE are attributed upstream GPL work, downloaded
+separately. The original heuristic remains unchanged. See the fidelity audit and
+benchmark report for remaining differences and measured outcomes. Review those
+qualifications before presenting this as a research baseline.

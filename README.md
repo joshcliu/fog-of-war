@@ -4,7 +4,7 @@ MIT 6.7980 project workspace. Our research direction is to extend ideas from
 [Obscuro](https://arxiv.org/abs/2506.01242) with opponent modeling, adaptive search
 allocation, and eventually learned evaluation through self-play.
 
-**Current state:** an experimental bot that tracks up to 256 possible hidden
+**Heuristic baseline (`agent/`):** an experimental bot that tracks up to 256 possible hidden
 positions, filters them against observation history, and scores a common move
 using estimated king danger. If its belief set empties, it reports this and falls
 back to visible information and remembered threats. The first evaluation is in
@@ -12,8 +12,16 @@ back to visible information and remembered threats. The first evaluation is in
 
 This is a one-step heuristic baseline, not an Obscuro reproduction or equilibrium
 solver. Opponent priors are hand-designed; learned models and adaptive multi-ply
-search remain future work. The uploaded random starter is **inactive**. Rated Elo
+search are not part of that baseline. The uploaded random starter is **inactive**. Rated Elo
 belongs to the team across versions; validation games are unrated.
+
+**Paper reference (`reference/`):** a separate reconstruction with full position
+enumeration, a sampled persistent search tree, PCFR+, order-two unfrozen subgames,
+Resolve/Maxmargin gadgets, growing-tree expansion, Stockfish 14 and partial
+purification. Read the [fidelity audit](docs/obscuro-fidelity.md) before using it:
+this is not the authors' code or a verified reproduction of their playing strength.
+Python throughput, historical repetition and reconstruction conventions remain
+limitations. The reference is not included in the submission ZIP.
 
 ## Start here
 
@@ -25,6 +33,9 @@ make check                 # upstream tests, games in both colors, submission ZI
 .venv/bin/python scripts/match.py --pairs 10 --seed 10
 make scenarios             # controlled hidden-attacker decision diagnostics
 .venv/bin/python benchmarks/simulate.py --candidate belief --opponent capture --pairs 20 --seed 2001
+# Build the pinned Stockfish evaluator, then compare the reference to our baseline:
+make reference-setup
+.venv/bin/python benchmarks/reference_match.py --pairs 5 --seed 3001 --seconds 1
 ```
 
 `make match` runs our agent against the course's capture-preferring baseline at
@@ -52,6 +63,7 @@ a bot. Arena activation is a separate step on the
 - `agent/bot.py`: persistent protocol entry point, configuration and diagnostics.
 - `agent/belief.py`: bounded hidden-state hypotheses and explicit depletion tracking.
 - `agent/policy.py`: common-action scoring, king-risk penalty and fallback policy.
+- `reference/`: independently reconstructed paper algorithms and native evaluator adapter.
 - `benchmarks/`: paired simulations, component comparisons and synthetic diagnostics.
 - `tests/`: observation-history, belief and tactical regression tests.
 - `vendor/mit-starter/`: unmodified official referee, move generator, tests and examples.

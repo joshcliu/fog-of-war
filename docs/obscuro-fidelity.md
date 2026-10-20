@@ -1,0 +1,115 @@
+# Obscuro reference reconstruction
+
+Status: independent, paper-based **research reference**, not the authors' bot or
+an independently validated reproduction of its playing strength. The earlier
+`agent/` bot is a one-step particle heuristic and remains a separate comparator.
+
+Specification: Zhang and Sandholm, [Obscuro, arXiv v2](https://arxiv.org/html/2506.01242v2),
+February 28, 2026, especially Appendix C and Figures 8–12. The evaluation transform
+is specified in [ZS21, Appendix D.1](https://arxiv.org/html/2106.06068): depth-one
+centipawn values are mapped to `tanh(cp / 600)`.
+
+## Implementation map
+
+| Component | Our implementation | Verification |
+|---|---|---|
+| Possible positions | Enumerate successors and filter the complete observation, including its visibility mask; never particle-resample. Explicitly fail above a configurable capacity. | Six-ply, both-color truth-retention test; capacity failure test. |
+| Search roots | Uniform sample without replacement to a minimum of 256 actual-infoset nodes, or all positions if fewer; retain additional carried nodes. | Per-move position/root counts; no reduced-root setting in the main study. |
+| Information sets | Intern sequences of private observations and own actions; both players receive an observation after every ply. | Different histories with identical current observations remain distinct. |
+| Subgame reconstruction | Preserve the old tree and regrets; retain the current infoset and opponent-indistinguishable off-path histories. Their decisions remain optimizable. | Constructed order-two carry test and real-game off-path counts. |
+| Alternate values | Refresh conditional blueprint values before reconstruction; subtract positive counterfactual gifts, including the old gadget-root decision. Fresh roots give the opponent perfect information and use the smaller of the depth-one evaluation and previous search value. | Gift tests and analytically solvable gadget games. |
+| Root policies | Separate predictive regret minimizers for Resolve entry decisions and Maxmargin selection; half-uniform, half-blueprint prior. Blend using the maximum entry probability. | Safe mixed and unsafe pure two-world games. |
+| Solver | Alternating PCFR+ passes, counterfactual reach weights, shared infoset updates and pruning of zero opponent reach. | Kuhn poker value and independently enumerated best-response gap; matching pennies. |
+| Expansion | One solver and two expansion workers; alternate the exploring player, mixing uniform positive support with variance-based PUCT. New infosets start at their best evaluated child. | Expansion/variance tests; real-game metrics. |
+| Leaf evaluator | Official Stockfish 14, default NNUE, one thread per engine, depth-one MultiPV. Terminal utilities override chess evaluations. | Pinned source/network hashes, version assertion, native evaluator test. |
+| Move selection | Last iterate; mix only when all Resolve entry probabilities are zero; at most three actions, with other actions stable since half the search time. Move excluded mass to the top action. | Purification test. |
+
+The paper uses these mechanisms together; implementing CFR alone would not make
+our previous bot an Obscuro implementation. Mapping the mechanisms is necessary
+but is not evidence that our code has identical behavior.
+
+## Explicit differences and unresolved reproduction details
+
+1. **Throughput.** This implementation is Python with native Stockfish subprocesses.
+   Python's GIL prevents its tree traversal threads from executing Python work
+   simultaneously. It searches substantially smaller trees than the published
+   implementation. Wall-clock equality does not imply comparable search effort.
+   The workers are asynchronous, so seeds do not make timed runs bitwise repeatable.
+
+2. **Course rules.** All movement and observation calls use the unmodified MIT
+   referee. We do not substitute empty-pawn-diagonal visibility from a third-party
+   port. The referee also adjudicates the real match's repetition and clock rules.
+   Stockfish's orthodox castling legality differs from FoW: if castling through or
+   out of check is a nonterminal FoW move, its child is evaluated separately at
+   depth one. This is a recorded exception to one parent MultiPV call.
+
+3. **Historical repetition.** The full position set merges identical positions
+   with the same rights, raw en-passant square and move counters. It does not store
+   every possible repetition history that led there. Fresh sampled roots therefore
+   cannot recover repetitions before the sampled root. Carried subtrees retain
+   their searched move stacks; future repetition is checked within those stacks.
+   This can misvalue draws. The position set is exhaustive for the modeled
+   observation/movement process, not for all full game histories including draws.
+
+4. **Gadget reconstruction conventions.** A newly sampled opponent infoset receives
+   initial blueprint reach weight one. When every carried counterfactual reach in
+   a group is zero, the within-group distribution defaults to uniform. The previous
+   search value is the current profile's conditional value at our actual infoset.
+   These are explicit choices where matching an author implementation requires
+   more than the published pseudocode. Gift values are recomputed in the old
+   gadget's counterfactual units; gifts from deleted gadgets are not double-counted.
+
+5. **Budgets.** `--seconds` is the expansion/solver-loop budget, after complete
+   root construction. The solver then runs for another 10% after stopping the
+   expansion workers. Enumeration, construction, in-flight expansions and that
+   settling time all count against the course clock. There is no hidden reduction
+   of the 256-root setting to meet the budget. `--worlds` below 256 and fixed-round
+   serial mode are diagnostic configurations, not the main reference setting.
+   The study records the actual configuration rather than treating a shorter
+   search as a reproduction of the paper's timing.
+
+6. **Resource limits.** The one-million-position cap raises an error rather than
+   silently inventing or discarding beliefs. Local subprocess games enforce real
+   clocks and protocol rules but do not reproduce the arena's CPU/memory sandbox.
+   Large information sets can still cause timeout or memory failure.
+
+7. **Coverage.** Small-game analytical tests can find solver and information leaks;
+   they cannot establish full Obscuro equivalence. No match against the authors'
+   executable, no published-strength reproduction, and no rated arena evaluation
+   have been completed. Treat results as comparisons against **our reconstruction**.
+
+## Public implementation audit
+
+No author-maintained release was found in the paper links or author homepage
+checked during this work. That is a search result, not a claim that none exists.
+We inspected [opowell/obscuro-chess](https://github.com/opowell/obscuro-chess)
+(commit `3d41b35eb8100aa06acd993fe5bbbf9357cd538d`) and its `obscuro-ai`
+submodule (`fd91cdab8dddd8e7ed591c4d060665267f281f5b`) as a comparison.
+Its current-observation abstraction, observation timing, retained subgame roots,
+and evaluator configuration differ from the target above. Its existing preset
+was therefore not adopted as the reference. No source from that repository is
+vendored in this implementation. The [Misty write-up](https://brianhliou.com/posts/misty-fog-of-war-engine/)
+also describes approximations rather than an exact reproduction.
+
+## Build and run
+
+```sh
+make reference-setup
+make test
+.venv/bin/python benchmarks/reference_match.py --pairs 5 --seed 3001 --seconds 1
+# Longer main search loop (still charged to the real game clock):
+.venv/bin/python benchmarks/reference_match.py --pairs 5 --seed 4001 --seconds 5
+```
+
+The build script pins official Stockfish commit
+`773dff020968f7a6f590cfd53e8fd89f12e15e36` (`sf_14`) and NNUE SHA-256
+`3475407dc19973ea44467678634cce023d620e419770c111cc8937fe6689ec87`.
+Only an obsolete clang build flag is removed. The source, network, engine binary,
+GPL license and build manifest stay locally available; generated assets are not
+committed or added to the submission ZIP. Any later binary distribution needs its
+corresponding Stockfish source and GPL notices.
+
+The benchmark saves complete referee replays, clock/protocol failures, per-move
+metrics and hashes of source, referee and engine. Training and extensions should
+be separate from this reference. Improvements should be tested with paired colors,
+fresh seeds, fixed resources and ablations; timeout losses must remain in scores.

@@ -1,0 +1,109 @@
+"""Paired subprocess games: paper reconstruction versus the frozen heuristic.
+
+Uses the unmodified official referee. All failures are scored and retained.
+Agents receive protocol observations, never the referee's hidden board.
+"""
+from __future__ import annotations
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import platform
+import subprocess
+import sys
+import time
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path[:0]=[str(ROOT),str(ROOT/'vendor/mit-starter')]
+from referee import run_match
+from benchmarks.simulate import bootstrap_pairs
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def summary(records):
+    metrics=[m for r in records for m in r['metrics']]
+    scores=[r['score'] for r in records]
+    def mean(field):
+        return sum(m.get(field,0) for m in metrics)/max(1,len(metrics))
+    return {'games':len(records),'wins':scores.count(1.),'draws':scores.count(.5),
+            'losses':scores.count(0.),'score':sum(scores)/max(1,len(scores)),
+            'pairedBootstrap95':bootstrap_pairs(records),
+            'failures':sum(r['failure'] is not None for r in records),
+            'meanSearchSeconds':mean('searchSeconds'),'meanBeliefSeconds':mean('beliefSeconds'),
+            'maxPositions':max((m['positions'] for m in metrics),default=0),
+            'meanInfosets':mean('infosets'),'meanExpansions':mean('expansions'),
+            'meanCarriedWorlds':mean('carriedWorlds'),'meanOffPathWorlds':mean('offPathWorlds'),
+            'mixedMoveFraction':sum(m['mixedActions']>1 for m in metrics)/max(1,len(metrics))}
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--pairs',type=int,default=5)
+    parser.add_argument('--seed',type=int,default=3001)
+    parser.add_argument('--seconds',type=float,default=5.)
+    parser.add_argument('--worlds',type=int,default=256)
+    parser.add_argument('--capacity',type=int,default=1_000_000)
+    parser.add_argument('--opponent',choices=['belief','capture'],default='belief')
+    parser.add_argument('--base-time',type=float,default=180.)
+    parser.add_argument('--increment',type=float,default=2.)
+    parser.add_argument('--max-plies',type=int,default=1000)
+    parser.add_argument('--rounds',type=int)
+    parser.add_argument('--output',type=Path)
+    args=parser.parse_args()
+    if min(args.pairs,args.seconds,args.worlds,args.capacity,args.max_plies,args.base_time)<=0 or args.increment<0:
+        parser.error('budgets and counts must be positive, increment nonnegative')
+    stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
+    output=(args.output or ROOT/'results'/f'{stamp}-reference-vs-{args.opponent}').resolve()
+    output.mkdir(parents=True,exist_ok=False)
+    sources={str(p.relative_to(ROOT)):sha(p) for folder in ('agent','reference','benchmarks')
+             for p in (ROOT/folder).glob('*.py')}
+    config={**vars(args),'output':str(output),'sourceSha256':sources,
+            'engineSha256':sha(ROOT/'reference/assets/stockfish14'),
+            'refereeSha256':sha(ROOT/'vendor/mit-starter/referee.py'),
+            'python':sys.version,'platform':platform.platform(),
+            'commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+            'dirty':bool(subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True).strip()),
+            'harness':'Unmodified MIT subprocess referee, real clocks; no arena resource sandbox',
+            'referenceStatus':'Independent paper reconstruction; see docs/obscuro-fidelity.md'}
+    records=[]
+    (output/'config.json').write_text(json.dumps(config,indent=2)+'\n')
+    for seed in range(args.seed,args.seed+args.pairs):
+        for color in ('white','black'):
+            metrics_path=output/f'{seed}-{color}-metrics.jsonl'
+            candidate=[sys.executable,'-u',str(ROOT/'reference/bot.py'),'--seed',str(2*seed),
+                       '--seconds',str(args.seconds),'--worlds',str(args.worlds),'--capacity',str(args.capacity),
+                       '--metrics',str(metrics_path)]
+            if args.rounds:
+                candidate+=['--rounds',str(args.rounds),'--serial']
+            opponent=(["bash",str(ROOT/'run.sh')] if args.opponent=='belief' else
+                      [sys.executable,'-u',str(ROOT/'vendor/mit-starter/baseline.py')])
+            opponent+=['--seed',str(2*seed+1)]
+            white,black=(candidate,opponent) if color=='white' else (opponent,candidate)
+            print(f'Starting {seed} {color}',flush=True)
+            started=time.perf_counter()
+            replay=run_match(white,black,base=args.base_time,increment=args.increment,max_plies=args.max_plies,
+                             white_name='Reference' if color=='white' else args.opponent,
+                             black_name='Reference' if color=='black' else args.opponent)
+            filename=f'{seed}-{color}.json'
+            (output/filename).write_text(json.dumps(replay,indent=2)+'\n')
+            score=.5 if replay['result']=='1/2-1/2' else float(replay['result']==('1-0' if color=='white' else '0-1'))
+            metrics=[json.loads(line) for line in metrics_path.read_text().splitlines()] if metrics_path.exists() else []
+            record={'seed':seed,'color':color,'score':score,'result':replay['result'],
+                    'reason':replay['reason'],'failure':replay.get('failedSide'),
+                    'plies':len(replay['frames'])-1,'seconds':time.perf_counter()-started,
+                    'metrics':metrics,'replay':filename}
+            records.append(record)
+            (output/'summary.json').write_text(json.dumps({'config':config,'summary':summary(records),'games':records},indent=2)+'\n')
+            print(f'{seed} {color}: score={score:g}, {record["reason"]}, {record["plies"]} plies',flush=True)
+    print(json.dumps(summary(records),indent=2),flush=True)
+    print(output,flush=True)
+    if any(r['failure'] or r['result']=='*' for r in records):
+        raise SystemExit(1)
+
+
+if __name__=='__main__':
+    main()

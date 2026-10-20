@@ -12,3 +12,15 @@ jobs:
       - run: python -m venv .venv
       - run: .venv/bin/python -m pip install -r requirements.txt
       - run: make check
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python -m venv .venv
+      - run: .venv/bin/python -m pip install -r requirements.txt
+      - run: make reference-setup
+      - run: PYTHONPATH=.:agent:vendor/mit-starter .venv/bin/python -m unittest discover -s tests -p test_reference.py -v
