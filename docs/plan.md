@@ -14,10 +14,14 @@ of search improve an Obscuro-inspired Fog of War agent?
    replays exclusively on the evaluator side. The current particle approximation
    can lose support permanently; improving recovery and rare-threat coverage is
    the next inference problem. See the first [experiment](experiment-2026-10-20.md).
-3. **Search baseline (one-step scoring implemented):** study and reproduce the relevant Obscuro approach before
-   adding extensions. Account for both players' information; independently solving
-   sampled full-information boards can create strategy fusion. Start with bounded
-   state sampling and transparent compute accounting.
+3. **Paper reference (independent reconstruction implemented):** `reference/` now
+   implements the search pipeline separately from the old one-step heuristic.
+   See the [fidelity audit](obscuro-fidelity.md): shared information sets, PCFR+,
+   unfrozen subgame carryover and pinned Stockfish are tested, while throughput,
+   repetition history and some reconstruction conventions limit equivalence to
+   the authors' implementation. Benchmark and profile this reference before
+   interpreting extensions as improvements over Obscuro. In particular, full
+   enumeration currently causes clock losses and needs a faster implementation.
 4. **Opponent modeling (hand-designed priors implemented):** weight plausible enemy actions using observed history.
    Compare uniform weighting, simple chess priors and learned models. Include
    unfamiliar opponents to measure overfitting.
@@ -40,8 +44,9 @@ their own observation histories. Hold out complete games/opponents to avoid leak
 
 - [Obscuro, Zhang and Sandholm](https://arxiv.org/abs/2506.01242): hidden-state
   enumeration, knowledge-limited subgame solving and incremental search. Our
-  primary reference; no author code has been integrated. Source availability
-  and compatibility with the course's exact rules remain to be checked.
+  primary reference; no author code has been integrated. The independent
+  reconstruction uses the official course rules. Public third-party ports were
+  audited and not adopted unchanged; see the fidelity audit.
 - [ESCHER](https://www.mit.edu/~gfarina/2023/escher_iclr23/): variance reduction
   for regret minimization in large imperfect-information games.
 - [Information Set Monte Carlo Tree Search](https://eprints.whiterose.ac.uk/id/eprint/75048/1/CowlingPowleyWhitehouse2012.pdf):

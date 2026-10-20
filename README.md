@@ -22,6 +22,8 @@ purification. Read the [fidelity audit](docs/obscuro-fidelity.md) before using i
 this is not the authors' code or a verified reproduction of their playing strength.
 Python throughput, historical repetition and reconstruction conventions remain
 limitations. The reference is not included in the submission ZIP.
+The [first reference benchmark](docs/obscuro-reference-benchmark-2026-10-20.md)
+finished 5–5 against our heuristic, with all five losses due to time forfeits.
 
 ## Start here
 

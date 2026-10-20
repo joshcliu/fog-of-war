@@ -46,3 +46,24 @@ October 20, 2026. This candidate has not been uploaded or activated.
 
 The original MIT vendor directory is unchanged. Local and Ubuntu CI checks do
 not reproduce the arena's process-freezing, CPU and memory sandbox.
+
+## Paper reference
+
+October 20, 2026. Independent reconstruction on branch `obscuro-reference`;
+not uploaded or activated, and excluded from the original submission ZIP.
+
+- Fifteen new checks cover Kuhn poker, matching pennies, subgame objectives,
+  counterfactual gifts, off-path carryover, perfect recall, expansion variance,
+  purification, position enumeration, native evaluation and both-color protocol.
+- After 6,000 alternating solver iterations, Kuhn poker's value is
+  `-0.05555555555555561` (exact value `-1/18`). Exhaustively enumerated pure
+  best responses give a last-iterate Nash gap of `2.8e-17` in this test.
+- Native Stockfish 14 integration checks pass locally. Linux CI independently
+  built the pinned source and NNUE and passed all fifteen reference checks.
+- The existing upstream, heuristic, packaged-bot and subprocess checks also
+  passed in [CI](https://github.com/joshcliu/fog-of-war/actions/runs/39372913675).
+- Local `make check` passed all 38 tests and both sets of two games. The original
+  submission ZIP hash remains unchanged. Ten reference games finished 5–5;
+  all five losses were time forfeits. See the [benchmark report](obscuro-reference-benchmark-2026-10-20.md).
+- See [the fidelity audit](obscuro-fidelity.md) for scope: these checks do not
+  establish equivalence to the authors' bot or its published playing strength.

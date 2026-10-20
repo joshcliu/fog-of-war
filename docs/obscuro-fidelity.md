@@ -48,13 +48,16 @@ but is not evidence that our code has identical behavior.
    every possible repetition history that led there. Fresh sampled roots therefore
    cannot recover repetitions before the sampled root. Carried subtrees retain
    their searched move stacks; future repetition is checked within those stacks.
-   This can misvalue draws. The position set is exhaustive for the modeled
+   That check currently uses python-chess's repetition key, which also differs
+   from the course key when en passant is pseudo-legal but orthodox-illegal.
+   These approximations can misvalue draws. The position set is exhaustive for the modeled
    observation/movement process, not for all full game histories including draws.
 
 4. **Gadget reconstruction conventions.** A newly sampled opponent infoset receives
    initial blueprint reach weight one. When every carried counterfactual reach in
    a group is zero, the within-group distribution defaults to uniform. The previous
-   search value is the current profile's conditional value at our actual infoset.
+   search value is the current profile's conditional value at our actual infoset
+   (uniform over its roots when its reach is zero).
    These are explicit choices where matching an author implementation requires
    more than the published pseudocode. Gift values are recomputed in the old
    gadget's counterfactual units; gifts from deleted gadgets are not double-counted.
@@ -71,6 +74,8 @@ but is not evidence that our code has identical behavior.
 6. **Resource limits.** The one-million-position cap raises an error rather than
    silently inventing or discarding beliefs. Local subprocess games enforce real
    clocks and protocol rules but do not reproduce the arena's CPU/memory sandbox.
+   The local referee also permits off-turn observation processing; the arena
+   freezes inactive bots. Thus the local timing is optimistic relative to the arena.
    Large information sets can still cause timeout or memory failure.
 
 7. **Coverage.** Small-game analytical tests can find solver and information leaks;
