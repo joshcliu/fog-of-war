@@ -9,6 +9,20 @@ using namespace obscuro;
 namespace {
 // Explicit, offline diagnostics. Never enabled by the arena protocol or launcher.
 int probe(const std::string& kind,const std::string& engine) {
+    if(kind=="opponent-policy"){
+        std::string line;
+        while(std::getline(std::cin,line)){
+            std::istringstream in(line);std::string actual,fen;in>>actual;std::getline(in,fen);
+            auto s=from_fen(fen);auto list=actions(s);auto p=opponent_policy(s,list);Metrics m;
+            size_t at=0;while(at<list.size()&&uci(list[at])!=actual)at++;
+            if(at==list.size())throw std::runtime_error("Illegal policy audit action");
+            m.set("modeledProbability",p[at]);m.set("uniformProbability",1./list.size());
+            m.set("actions",list.size());m.text("actual",actual);
+            double brier=1.-2*p[at];for(auto v:p)brier+=v*v;
+            m.set("modeledBrier",brier);m.set("uniformBrier",1.-1./list.size());
+            std::cout<<m.json()<<std::endl;
+        }return 0;
+    }
     if(kind=="belief-audit"){
         // Offline only. Truth is used to measure coverage after reconstruction;
         // it is never used by tracking, sampling, search, or the live protocol.
@@ -21,7 +35,10 @@ int probe(const std::string& kind,const std::string& engine) {
                 try{observe_pool(pool,line.substr(8));}
                 catch(const std::runtime_error& e){
                     if(std::string(e.what())!="Native belief: capacity")throw;
-                    if(stratified){
+                    if(stratified==2){
+                        auto indices=threat_sample(pool.states,retained,side,rng);
+                        if(fb_retain(&pool,indices.data(),indices.size()))throw std::runtime_error(pool.error);
+                    }else if(stratified){
                         auto chosen=king_sample(pool.states,retained,side,rng,[](size_t){return true;});
                         std::vector<size_t> indices;for(auto s:chosen)indices.push_back(s.index);
                         if(fb_retain(&pool,indices.data(),indices.size()))throw std::runtime_error(pool.error);
@@ -186,6 +203,11 @@ int main(int argc,char** argv) {
             else if(flag=="--king-retention")options.king_retention=true;
             else if(flag=="--risk-guard")options.risk_guard=std::stod(arg());
             else if(flag=="--queen-probe-opening")options.queen_probe_opening=true;
+            else if(flag=="--opponent-model")options.opponent_model=true;
+            else if(flag=="--model-uniform"){options.opponent_model=true;options.model_uniform=true;}
+            else if(flag=="--threat-retention")options.threat_retention=true;
+            else if(flag=="--continuations")options.continuations=true;
+            else if(flag=="--continuation-risk-cap"){options.continuations=true;options.continuation_risk_cap=std::stod(arg());}
             else if(flag=="--serial")options.parallel=false;
             else if(flag=="--diagnostics")options.diagnostics=true;
             else if(flag=="--metrics")options.metrics=arg();
@@ -197,12 +219,15 @@ int main(int argc,char** argv) {
                     <<"--mode reference|research --seconds 1 --worlds 256 --capacity 1000000\n"
                     <<"--seed 1 --serial --rounds N --engine PATH --metrics PATH --diagnostics\n"
                     <<"Research: --retained-worlds 4096 --recovery-checkpoints 0|1|2\n"
-                    <<"Experimental: --king-roots --king-retention --risk-guard FRACTION --queen-probe-opening\n";return 0;
+                    <<"Experimental: --king-roots --king-retention --risk-guard FRACTION --queen-probe-opening\n"
+                    <<"Knowledge experiments: --opponent-model --model-uniform --threat-retention --continuations\n"
+                    <<"Continuation safety: --continuation-risk-cap FRACTION\n";return 0;
             }else throw std::runtime_error("Unknown option "+flag);
         }
         if(!std::isfinite(options.seconds)||options.seconds<=0||!options.worlds||!options.capacity||!options.retained||
            options.recovery_checkpoints<0||options.recovery_checkpoints>2||
-           !std::isfinite(options.risk_guard)||options.risk_guard>1||options.risk_guard< -1)
+           !std::isfinite(options.risk_guard)||options.risk_guard>1||options.risk_guard< -1||
+           !std::isfinite(options.continuation_risk_cap)||options.continuation_risk_cap>1||options.continuation_risk_cap< -1)
             throw std::runtime_error("Invalid budget or count");
         if(!diagnostic.empty())return probe(diagnostic,options.engine);
         std::string line;if(!std::getline(std::cin,line)||line!="fow")return 0;

@@ -167,6 +167,7 @@ public:
     RNG& rng;
     size_t min_worlds;
     bool king_sampling=false;
+    const StateWeights* opponent_weights=nullptr;
     std::vector<Root> roots;
     std::map<Identity,std::shared_ptr<Info>> infos;
     std::vector<Group> groups;
@@ -280,7 +281,9 @@ public:
         auto accept=[&](size_t index){return !represented.count(belief.states[index]);};
         size_t wanted=goal>in_actual?goal-in_actual:0;
         std::vector<SampledState> picked;
-        if(king_sampling&&wanted)
+        if(opponent_weights&&!opponent_weights->empty()&&wanted)
+            picked=model_sample(belief.states,wanted,*opponent_weights,rng,accept,hard_deadline);
+        else if(king_sampling&&wanted)
             picked=king_sample(belief.states,wanted,me,rng,accept,hard_deadline);
         else for(auto index:sample_indices(belief.states.size(),wanted,rng,accept))picked.push_back({index,1.});
         carried=next.size();outside_actual=carried-in_actual;fresh_roots=picked.size();
@@ -318,7 +321,7 @@ public:
             double reach=0.,mass=0.;
             for(auto& r:g.roots){
                 g.chance.push_back(r.counter_reach);
-                reach=std::max(reach,r.opponent_reach*(king_sampling?r.sampling_mass:1.));
+                reach=std::max(reach,r.opponent_reach*((king_sampling||opponent_weights)?r.sampling_mass:1.));
             }
             for(auto& r:g.roots)mass+=r.sampling_mass;
             g.chance=normalized(std::move(g.chance));
@@ -333,7 +336,7 @@ public:
         }
         y=normalized(std::move(y));
         coverage=normalized(std::move(coverage));
-        for(size_t i=0;i<groups.size();i++)groups[i].prior=.5*(y[i]+(king_sampling?coverage[i]:1./groups.size()));
+        for(size_t i=0;i<groups.size();i++)groups[i].prior=.5*(y[i]+((king_sampling||opponent_weights)?coverage[i]:1./groups.size()));
         selector=std::make_shared<Info>(Identity{!me,generation},std::vector<Move>(groups.size()));
         update_reaches();
     }
@@ -444,6 +447,7 @@ public:
         m.set("constructionSeconds",constructed-start);m.set("searchSeconds",now()-start);m.set("pmax",pmax);
         m.set("recallEntries",recall.links.size());
         if(king_sampling)m.text("rootSampling","king");
+        if(opponent_weights)m.text("rootSampling","opponent-mixture");
         m.set("mixedActions",std::count_if(played.begin(),played.end(),[](double p){return p>0;}));
         Metrics strategy;for(size_t i=0;i<played.size();i++)if(played[i]>0)strategy.set(uci(actual->actions[i]),played[i]);
         m.fields["strategy"]=strategy.json();return {actual->actions.at(choice),m};

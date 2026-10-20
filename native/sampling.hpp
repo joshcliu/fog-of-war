@@ -5,6 +5,75 @@
 
 namespace obscuro {
 struct SampledState {size_t index;double mass=1.;};
+// Which king-neighborhood squares are attacked? Unlike king-location strata,
+// these distinguish hidden threats even when the enemy king has not moved.
+inline unsigned threat_signature(const State& s,bool side) {
+    U king=s.pieces[5]&s.colors[side];if(!king)return 512;
+    int square=__builtin_ctzll(king),f=square%8,r=square/8;unsigned key=0,at=0;
+    for(int dr=-1;dr<=1;dr++)for(int df=-1;df<=1;df++,at++){
+        int x=f+df,y=r+dr;
+        if(x>=0&&x<8&&y>=0&&y<8&&attacked(s,y*8+x,!side))key|=1u<<at;
+    }return key;
+}
+inline std::vector<size_t> threat_sample(const std::vector<State>& states,size_t count,bool side,
+                                        RNG& rng,double deadline=infinity) {
+    count=std::min(count,states.size());
+    if(count==states.size()){std::vector<size_t> all(count);std::iota(all.begin(),all.end(),0);return all;}
+    // Bound signature computation. The coverage guarantee is over this uniform
+    // candidate reservoir, not every threat in the full feasible set.
+    auto reservoir=sample_indices(states.size(),std::max(size_t(16384),count*4),rng);
+    std::array<std::vector<size_t>,513> strata;
+    for(size_t n=0;n<reservoir.size();n++){
+        if((n&127)==0)check_time(deadline);
+        auto i=reservoir[n];strata[threat_signature(states[i],side)].push_back(i);
+    }
+    std::vector<size_t> result;std::vector<size_t> nonempty;
+    for(size_t h=0;h<strata.size();h++)if(!strata[h].empty())nonempty.push_back(h);
+    std::shuffle(nonempty.begin(),nonempty.end(),rng);
+    std::unordered_set<size_t> used;
+    for(auto h:nonempty){
+        if(result.size()==count)break;
+        auto i=strata[h][std::uniform_int_distribution<size_t>(0,strata[h].size()-1)(rng)];
+        result.push_back(i);used.insert(i);
+    }
+    // Spend the rest on ordinary coverage; do not equalize all threat strata.
+    for(auto i:reservoir)if(result.size()<count&&used.insert(i).second)result.push_back(i);
+    return result;
+}
+
+using StateWeights=std::unordered_map<State,double,Hash>;
+template<class Accept>
+std::vector<SampledState> model_sample(const std::vector<State>& states,size_t count,
+                                     const StateWeights& posterior,RNG& rng,Accept accept,double deadline) {
+    std::vector<size_t> modeled;Vec probabilities;
+    for(size_t i=0;i<states.size();i++){
+        if((i&1023)==0)check_time(deadline);
+        auto found=posterior.find(states[i]);
+        if(found!=posterior.end()&&accept(i)){modeled.push_back(i);probabilities.push_back(found->second);}
+    }
+    if(modeled.empty()){
+        std::vector<SampledState> result;
+        for(auto i:sample_indices(states.size(),count,rng,accept))result.push_back({i,1.});
+        return result;
+    }
+    // Equal mixture of posterior and broad coverage. Draw with replacement,
+    // aggregate duplicate worlds, and use multiplicity as their prior mass.
+    probabilities=normalized(std::move(probabilities));std::map<size_t,size_t> counts;
+    for(size_t n=0;n<count;n++){
+        check_time(deadline);size_t i;
+        if(std::bernoulli_distribution(.5)(rng))i=modeled[draw(probabilities,rng)];
+        else {
+            do{
+                check_time(deadline);
+                i=std::uniform_int_distribution<size_t>(0,states.size()-1)(rng);
+            }while(!accept(i));
+        }
+        counts[i]++;
+    }
+    std::vector<SampledState> result;
+    for(auto [i,n]:counts)result.push_back({i,double(n)});
+    return result;
+}
 inline Vec immediate_loss_fractions(const std::vector<State>& states,const std::vector<size_t>& indices,
                                    const std::vector<Move>& actions,bool side,double deadline=infinity) {
     if(indices.empty())throw std::runtime_error("Empty safety sample");

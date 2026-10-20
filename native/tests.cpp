@@ -174,9 +174,50 @@ void opening_checks() {
     if(bot.last_metrics.fields.at("openingOverride")=="true")
         require(bot.search->roots.empty(),"Opening retained an unexecuted blueprint");
 }
+void knowledge_checks() {
+    State a=from_fen("r6k/8/8/8/8/8/8/K7 w - - 0 1");
+    State b=from_fen("1r5k/8/8/8/8/8/8/K7 w - - 0 1");
+    require(observation(a,true)==observation(b,true),"Hidden-threat fixture is visible");
+    auto aa=actions(a),bb=actions(b);require(aa.size()==bb.size(),"Observation action mismatch");
+    require(visible_policy(a,aa)==visible_policy(b,bb),"Opponent policy consulted hidden pieces");
+    double oracle=0.;
+    for(auto s:{a,b}){double best=-infinity;for(auto m:actions(s))best=std::max(best,continuation_leaf(::apply(s,m),true));oracle+=best;}
+    require(common_reply_value({a,b},true,infinity)<oracle-.1,"Continuation fused incompatible hidden-state responses");
+    require(threat_signature(a,true)!=threat_signature(b,true),"Threat partition missed distinct rook attacks");
+    std::vector<State> pool(99,a);pool.push_back(b);RNG rng(17);
+    for(int repeat=0;repeat<20;repeat++){
+        auto selected=threat_sample(pool,10,true,rng);
+        require(selected.size()==10&&std::find(selected.begin(),selected.end(),99)!=selected.end(),"Rare threat omitted");
+        require(std::unordered_set<size_t>(selected.begin(),selected.end()).size()==10,"Duplicate threat sample");
+    }
+    StateWeights prior{{a,.9},{b,.1}};
+    auto sampled=model_sample(std::vector<State>{a,b},4000,prior,rng,[](size_t){return true;},infinity);
+    double total=0,first=0;for(auto item:sampled){total+=item.mass;if(item.index==0)first+=item.mass;}
+    close_to(total,4000.);require(std::abs(first/total-.7)<.04,"Posterior/coverage mixture is biased");
+    std::vector<State> danger{from_fen("k7/8/8/8/8/8/5K2/7r w - - 0 1"),
+                              from_fen("k6r/8/8/8/8/8/5K2/8 w - - 0 1")};
+    auto gate=gate_continuation(danger,parse_move("f2e2"),parse_move("f2e1"),true,rng,0.,infinity);
+    require(!gate.accepted&&gate.original_loss==0.&&gate.proposed_loss==.5,"Continuation gate admitted a known risk increase");
+    gate=gate_continuation(danger,parse_move("f2e1"),parse_move("f2e2"),true,rng,0.,infinity);
+    require(gate.accepted&&gate.proposed_loss<gate.original_loss,"Continuation gate rejected a risk reduction");
+    ModeledBelief model(false,8);Pool exact(false,100000);
+    State board=exact.states[0];model.observe(observation(board,false));observe_pool(exact,observation(board,false));
+    board=::apply(board,parse_move("e2e4"));model.observe(observation(board,false));observe_pool(exact,observation(board,false));
+    require(model.valid&&model.weights.size()==exact.states.size(),"Model lost exhaustive first-turn support");
+    double mass=0;for(auto& [state,w]:model.weights){mass+=w;require(w>0,"Policy removed broad support");}
+    close_to(mass,1.);require(model.weights.count(board),"Model lost actual compatible first move");
+    auto move=parse_move("d7d5");model.move(move);board=::apply(board,move);model.observe(observation(board,false));
+    require(model.valid&&!model.pending&&model.weights.count(board),"Modeled own-move observation phase broken");
+    model.observe(observation(board,false),now()-1.);require(!model.valid&&model.weights.empty(),"Expired model published stale weights");
+    Options opt;opt.adaptive=true;opt.opponent_model=true;opt.worlds=4;opt.rounds=2;opt.parallel=false;
+    Agent bot(false,opt,true);State start=bot.belief.states[0];bot.observe(observation(start,false));
+    start=::apply(start,parse_move("e2e4"));bot.observe(observation(start,false));bot.depleted=true;bot.choose(180.);
+    require(!bot.depleted&&bot.model_recoveries==1,"Valid independent model did not recover depleted support");
+    require(std::find(bot.belief.states.begin(),bot.belief.states.end(),start)!=bot.belief.states.end(),"Model recovery lost a compatible board");
+}
 }
 int main() {
     initialize();
-    try{structural();gadgets();controllers();sampling_checks();opening_checks();std::cout<<"Native structural, gadget, repetition, recovery, sampling, opening and deadline checks passed\n";}
+    try{structural();gadgets();controllers();sampling_checks();opening_checks();knowledge_checks();std::cout<<"Native structural, gadget, repetition, recovery, sampling, opening, knowledge and deadline checks passed\n";}
     catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;}
 }

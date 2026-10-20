@@ -117,3 +117,36 @@ established an improvement over the incumbent, and no experimental option was
 enabled by default. These local results are not arena Elo estimates. The report
 records timing confounds, small-sample uncertainty, negative results, and
 unvalidated research hypotheses. No arena upload or activation was performed.
+
+## October 20, 2026 — opponent beliefs and information-aware continuations
+
+Tool: OpenAI Codex.
+
+Assistance: implemented a bounded opponent-policy particle filter and uniform
+ablation, compatible-state recovery between two trackers, threat-pattern
+retention, and short continuation evaluations with common actions across
+indistinguishable observations. Added prediction scoring, matched-history
+retention audits, interleaved match plans, a fixed confirmation selection rule,
+and post-game auditing of overridden moves. Consulted Obscuro, depth-limited
+imperfect-information solving, and DSMCP papers; these prototypes are original
+project extensions rather than reproductions of those other algorithms.
+
+The visible-only model is hand designed; it was not trained on private referee
+boards. Referee truth and actual-board counterfactual consequences are used only
+by the offline evaluation tools. Results, limitations, and the final configuration
+decision are recorded in the knowledge study report.
+
+A concrete continuation loss motivated one additional revision: reject a
+proposed override when its sampled immediate king-exposure rate exceeds the
+original search move's rate. The threshold was fixed before a new validation
+plan, including a direct comparison against ungated continuations. The AI also
+added offline replay audits that distinguish actual overrides from rejected
+proposals and compare their immediate consequences on referee truth. Those
+truth labels are never exposed to the playing bot and do not establish full
+counterfactual game outcomes.
+
+Completed 128 games, 32 matched-history retention reconstructions, and four
+loss-position reconstructions. All 62 local tests and native undefined-behavior
+checks passed. No challenger established a strength improvement, so the default
+remains unchanged. A state-by-state safety veto is a documented future
+hypothesis, not an implemented or validated result of this study.

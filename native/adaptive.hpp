@@ -1,6 +1,7 @@
 // Observation-only fallback and bounded checkpoint recovery.
 #pragma once
 #include "search.hpp"
+#include "knowledge.hpp"
 
 namespace obscuro {
 inline bool own_symbol(char c,bool side) {
@@ -157,10 +158,11 @@ struct Options {
     bool adaptive=false,parallel=true,diagnostics=false;
     bool king_roots=false,king_retention=false;
     bool queen_probe_opening=false;
+    bool opponent_model=false,model_uniform=false,threat_retention=false,continuations=false;
     int rounds=0,recovery_checkpoints=0;
     size_t worlds=256,capacity=1000000,retained=4096;
     uint64_t seed=1;
-    double seconds=1.,risk_guard=-1.;
+    double seconds=1.,risk_guard=-1.,continuation_risk_cap=-1.;
     std::string engine,metrics;
 };
 class Agent {
@@ -170,35 +172,46 @@ public:
     Pool belief;
     Recall recall;Hist history=0;
     std::vector<std::unique_ptr<Evaluator>> evaluators;
-    RNG rng,sampling,safety;
+    RNG rng,sampling,safety,caution;
     Fallback fallback;
     Recovery recovery;
+    ModeledBelief model;
     std::unique_ptr<Search> search;
     std::vector<std::string> observations;
     std::optional<Move> pending_move;
     size_t peak=1;
     bool approximate=false,depleted=false;
     int reductions=0,fallbacks=0,own_moves=0;
+    int threat_reductions=0,threat_aborts=0,model_recoveries=0;
     double increment=2.,construction_estimate=.003;
     Metrics last_metrics;
     Agent(bool side_,const Options& opt,bool mock=false):
         side(side_),options(opt),belief(side,opt.capacity),rng(opt.seed),sampling(opt.seed^0x9e3779b97f4a7c15ULL),
         safety(opt.seed^0xd1b54a32d192ed03ULL),
-        fallback(side,rng()),recovery(belief,sampling) {
+        caution(opt.seed^0xe7037ed1a0b428dbULL),
+        fallback(side,rng()),recovery(belief,sampling),model(side,opt.seed^0xa0761d6478bd642fULL) {
         recovery.limit=opt.recovery_checkpoints;
+        model.use_policy=!opt.model_uniform;
         for(int i=0;i<2;i++)evaluators.push_back(std::make_unique<Evaluator>(opt.engine,mock));
         reset_search();
     }
     void reset_search(){
         search=std::make_unique<Search>(side,recall,evaluators,rng,options.worlds);
         search->king_sampling=options.king_roots;
+        search->opponent_weights=options.opponent_model?&model.weights:nullptr;
     }
     void observe(const std::string& view){observations.push_back(view);}
     void reduce(double deadline,std::optional<size_t> cursor={}) {
         size_t count=std::min({options.retained,std::max(size_t(1),belief.capacity/64),
             size_t(std::max(32.,std::max(0.,deadline-now())*16000))});
         if(deadline-now()>.1+belief.states.size()*1e-7)recovery.save(cursor);
-        if(options.king_retention&&count<belief.states.size()&&deadline-now()>.05){
+        if(options.threat_retention&&count<belief.states.size()&&deadline-now()>.05){
+            try{
+                auto indices=threat_sample(belief.states,count,side,sampling,std::min(deadline-.02,now()+.08));
+                if(fb_retain(&belief,indices.data(),indices.size()))throw std::runtime_error(belief.error);
+                threat_reductions++;
+            }catch(const Deadline&){threat_aborts++;retain(belief,count,sampling);}
+        }else if(options.king_retention&&count<belief.states.size()&&deadline-now()>.05){
             try{
                 auto selected=king_sample(belief.states,count,side,sampling,[](size_t){return true;},deadline-.02);
                 std::vector<size_t> indices;for(auto s:selected)indices.push_back(s.index);
@@ -230,10 +243,13 @@ public:
         if(turn_end-now()<.02){depleted=true;events.push_back("clock-emergency");}
         if(!depleted&&belief.states.size()>8192&&turn_budget<.5){reduce(hard_end);events.push_back("pre-move-clock-reduction");}
         if(pending_move){
+            if(options.opponent_model)model.move(*pending_move);
             recovery.record(true,uci(*pending_move));
             if(!depleted)move_pool(belief,uci(*pending_move));
         }pending_move.reset();
         double belief_start=now(),belief_end=std::min(turn_end,belief_start+std::max(.001,turn_budget*.35));
+        double model_start=now(),model_end=std::min(belief_end,model_start+.035);
+        if(options.opponent_model)for(auto& view:observations)model.observe(view,model_end);
         for(auto& view:observations){
             recovery.record(false,view);if(depleted)continue;
             try{
@@ -249,6 +265,13 @@ public:
                 catch(const std::runtime_error& retry){depleted=true;events.push_back("depleted:"+std::string(retry.what()));}
             }
         }observations.clear();
+        if(options.opponent_model){
+            if(depleted&&model.valid&&!model.weights.empty()){
+                belief.states.clear();for(auto& [state,w]:model.weights)belief.states.push_back(state);
+                belief.started=model.started;belief.pending=model.pending;depleted=false;approximate=true;
+                model_recoveries++;reset_search();events.push_back("model-belief-recovered");
+            }else if(!depleted&&!model.valid)model.seed_from(belief);
+        }
         double recovery_start=now();int recovery_attempts=0;
         if(depleted&&recovery.limit&&turn_end-recovery_start>.1){
             double recovery_end=std::min(turn_end-.05,recovery_start+std::min(1.,.2*turn_budget));
@@ -308,6 +331,36 @@ public:
             }catch(const Deadline&){last_metrics.flag("riskAuditAborted",true);}
             last_metrics.set("riskAuditSeconds",now()-audit_start);
         }
+        if(solved&&options.continuations&&turn_end-now()>.01){
+            double begin=now();bool gating=false;
+            try{
+                auto& info=*search->actual;size_t original=0;
+                while(original<info.actions.size()&&uci(info.actions[original])!=uci(move))original++;
+                if(original==info.actions.size())throw std::runtime_error("Continuation move outside infoset");
+                auto result=continuation_choice(belief.states,info.actions,info.utilities,original,safety,std::min(turn_end-.005,now()+.08));
+                last_metrics.text("continuationProposedMove",uci(info.actions[result.chosen]));
+                if(options.continuation_risk_cap>=0&&result.chosen!=original){
+                    gating=true;
+                    auto gate=gate_continuation(belief.states,info.actions[original],info.actions[result.chosen],
+                                               side,caution,options.continuation_risk_cap,std::min(turn_end-.005,begin+.08));
+                    last_metrics.flag("continuationGateRejected",!gate.accepted);
+                    last_metrics.set("continuationRiskOriginal",gate.original_loss);
+                    last_metrics.set("continuationRiskProposed",gate.proposed_loss);
+                    last_metrics.set("continuationRiskWorlds",gate.samples);
+                    if(!gate.accepted)result.chosen=original;
+                }
+                last_metrics.flag("continuationOverride",result.chosen!=original);
+                last_metrics.set("continuationWorlds",result.worlds);last_metrics.set("continuationCandidates",result.candidates);
+                last_metrics.set("continuationOriginalValue",result.values[original]);
+                last_metrics.set("continuationSelectedValue",result.values[result.chosen]);
+                last_metrics.text("continuationOriginalMove",uci(move));move=info.actions[result.chosen];
+                if(result.chosen!=original){last_metrics.fields["strategy"]="{"+quote(uci(move))+":1}";last_metrics.set("mixedActions",1);}
+            }catch(const Deadline&){
+                last_metrics.flag("continuationAborted",true);
+                if(gating)last_metrics.flag("continuationGateAborted",true);
+            }
+            last_metrics.set("continuationSeconds",now()-begin);
+        }
         if(options.queen_probe_opening&&side&&own_moves<2){
             const char* requested=own_moves==0?"c2c4":"d1a4";
             auto legal=fallback.scores();
@@ -326,6 +379,12 @@ public:
         last_metrics.set("recallEntries",recall.links.size());
         last_metrics.flag("approximateBelief",approximate);last_metrics.flag("depleted",depleted);
         last_metrics.set("reductions",reductions);last_metrics.set("fallbacks",fallbacks);
+        if(options.threat_retention){last_metrics.set("threatReductions",threat_reductions);last_metrics.set("threatAborts",threat_aborts);}
+        if(options.opponent_model){
+            last_metrics.set("modelStates",model.weights.size());last_metrics.set("modelResets",model.resets);
+            last_metrics.set("modelRecoveries",model_recoveries);last_metrics.set("modelAborts",model.aborts);
+            last_metrics.set("modelSecondsTotal",model.seconds);
+        }
         last_metrics.set("retainedWorldsLimit",options.retained);last_metrics.flag("fallback",!solved);
         std::string event_json="[";
         for(size_t i=0;i<events.size();i++){if(i)event_json+=",";event_json+=quote(events[i]);}

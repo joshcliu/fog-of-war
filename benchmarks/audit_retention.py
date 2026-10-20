@@ -24,6 +24,8 @@ def main():
     parser.add_argument('--repeats', type=int, default=3)
     parser.add_argument('--capacity', type=int, default=1000000)
     parser.add_argument('--retained', type=int, default=4096)
+    parser.add_argument('--modes', type=int, choices=[0,1,2], nargs='+', default=[0,1],
+                        help='0 uniform, 1 king-stratified, 2 threat-stratified')
     parser.add_argument('--resume', action='store_true', help='Skip already completed records in --output')
     args = parser.parse_args()
     study = json.loads((args.directory / 'summary.json').read_text())
@@ -37,6 +39,9 @@ def main():
         if saved['binarySha256'] != hashlib.sha256(args.executable.read_bytes()).hexdigest():
             raise ValueError('Resume executable changed')
         records = saved['records']
+    labels = {0:'uniform',1:'king',2:'threat'}
+    if args.resume and saved['config'].get('modes',[0,1]) != args.modes:
+        raise ValueError('Resume modes mismatch')
     done = {(r['gameSeed'], r['color'], r['samplingSeed'], r['mode']) for r in records}
     for game in study['games']:
         replay = json.loads((args.directory / game['replay']).read_text())
@@ -49,8 +54,8 @@ def main():
                 commands.append('move ' + after['move'])
             board.push_uci(after['move'])
         for seed in range(1, args.repeats + 1):
-            for mode in (0, 1):
-                if (game['seed'], game['color'], seed, 'king' if mode else 'uniform') in done:
+            for mode in args.modes:
+                if (game['seed'], game['color'], seed, labels[mode]) in done:
                     continue
                 header = f'{int(game["color"] == "white")} {args.capacity} {args.retained} {seed} {mode}'
                 started = time.perf_counter()
@@ -60,7 +65,7 @@ def main():
                 coverage = [json.loads(line) for line in proc.stdout.splitlines()]
                 record = {
                     'gameSeed': game['seed'], 'color': game['color'], 'samplingSeed': seed,
-                    'mode': 'king' if mode else 'uniform', 'elapsedSeconds': time.perf_counter() - started,
+                    'mode': labels[mode], 'elapsedSeconds': time.perf_counter() - started,
                     'returncode': proc.returncode, 'stderr': proc.stderr,
                     'availableObservations': len(replay['frames']) - 1, 'coverage': coverage,
                     'observations': len(coverage),

@@ -131,3 +131,9 @@ The [belief and opening study](docs/belief-sampling-study-2026-10-20.md) adds
 80 games, 96 matched-history reconstructions, and paper-informed research
 directions. None of its challengers established a strength improvement; all new
 experimental switches remain disabled by default.
+The [knowledge study](docs/knowledge-study-2026-10-20.md) tests opponent-weighted
+particle beliefs, threat-based retention, observation-consistent continuations,
+and a risk check on continuation overrides. It separates screening, fresh-seed
+confirmation, longer search budgets, and short-clock checks across 128 games.
+Prediction quality improved, but no challenger established stronger play.
+These features remain opt-in; the original Adaptive remains the default.
