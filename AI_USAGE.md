@@ -14,3 +14,19 @@ The initial policy delegates to the starter's random policy. No Obscuro algorith
 or learned model is implemented in this setup. This log records this phase only;
 add earlier brainstorming and later implementation assistance as appropriate for
 the final course disclosure. Team members should review and understand the code.
+
+## October 20, 2026 — first belief-based agent and local study
+
+Tool: OpenAI Codex.
+
+Assistance: checked the arena's team-level rating policy; implemented a bounded
+particle belief tracker, observation filtering, common-action heuristic scoring,
+king-risk and last-seen-threat features, protocol wrapper, an in-process simulator,
+synthetic hidden-attacker scenarios, component comparisons and regression tests;
+ran pilot and held-out evaluations and documented limitations.
+
+This code is AI-assisted. It is not an implementation of Obscuro, CFR, learned
+opponent modeling or neural self-play. The original MIT referee, legal-move
+reconstruction and baseline code remain unchanged and attributed. Team members
+should inspect the implementation and reproduce the experiments before using
+the results in a course submission. No new candidate has been activated.

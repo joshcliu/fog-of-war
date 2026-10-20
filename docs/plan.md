@@ -5,17 +5,20 @@ of search improve an Obscuro-inspired Fog of War agent?
 
 ## Milestones
 
-1. **Working harness (current):** official referee and observation-only legal moves,
-   paired games, reproducible seeds, submission packaging, saved example games.
-2. **Belief tracking:** update possible hidden boards from our entire observation
+1. **Working harness (implemented):** official referee and observation-only legal moves,
+   paired games, reproducible seeds, submission packaging, saved example games,
+   plus an in-process simulator and controlled hidden-threat scenarios.
+2. **Belief tracking (first bounded prototype):** update possible hidden boards from our entire observation
    history and own moves. Reject hypotheses inconsistent with visible pieces,
    empty squares, visibility masks, captures and move timing. Keep truth from
-   replays exclusively on the evaluator side.
-3. **Search baseline:** study and reproduce the relevant Obscuro approach before
+   replays exclusively on the evaluator side. The current particle approximation
+   can lose support permanently; improving recovery and rare-threat coverage is
+   the next inference problem. See the first [experiment](experiment-2026-10-20.md).
+3. **Search baseline (one-step scoring implemented):** study and reproduce the relevant Obscuro approach before
    adding extensions. Account for both players' information; independently solving
    sampled full-information boards can create strategy fusion. Start with bounded
    state sampling and transparent compute accounting.
-4. **Opponent modeling:** weight plausible enemy actions using observed history.
+4. **Opponent modeling (hand-designed priors implemented):** weight plausible enemy actions using observed history.
    Compare uniform weighting, simple chess priors and learned models. Include
    unfamiliar opponents to measure overfitting.
 5. **Adaptive allocation:** spend more search on uncertain or dangerous decisions;

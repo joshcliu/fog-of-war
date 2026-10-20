@@ -1,0 +1,3129 @@
+{
+  "date": "2026-10-20",
+  "description": "Frozen first study; source hashes identify uncommitted candidate at run time. commit is the pre-implementation base commit.",
+  "environment": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.14.0",
+    "dependencies": [
+      "-r vendor/mit-starter/requirements.txt"
+    ]
+  },
+  "comparisons": [
+    {
+      "name": "random-capture",
+      "config": {
+        "candidate": "random",
+        "opponent": "capture",
+        "pairs": 20,
+        "seed": 1001,
+        "particles": 256,
+        "max_plies": 1000,
+        "base_time": 180.0,
+        "increment": 2.0,
+        "output": "results/heldout-random-capture",
+        "sourceSha256": {
+          "agent/policy.py": "dce33b475bae9ba737ac8bb67af619d8c5da6a2e864d92a4364c8c85a0f09365",
+          "agent/belief.py": "92e6181845bfd3a88d591317944e8b3ad3132bad0d8a0d3f6b909da4f3c4df75",
+          "agent/bot.py": "e97a5b36dff8e8052eda5f41aed85fcbda3e7278a50e4298a62ea1677d6fe7a0",
+          "benchmarks/scenarios.py": "32c8e16ec49a351986b6cdb5dc4df0cb5fe17bdfe8d4a846cf5c4a640dc5248e",
+          "benchmarks/run_study.py": "d5b421381e8e1c3aa82c0f72eabac31a437a95f1b0c3a4e492f052286d8a3b6e",
+          "benchmarks/simulate.py": "f4c68025222ae27db4152f8e4a9763b6147a632624a6edf1d1484a8525c9f115"
+        },
+        "commit": "2d2be16d697b65458007aeddff10dd78caec6619",
+        "harness": "MIT rules, observation-only in-process agents; not a sandbox"
+      },
+      "summary": {
+        "games": 40,
+        "wins": 2,
+        "draws": 0,
+        "losses": 38,
+        "score": 0.05,
+        "pairedBootstrap95": [
+          0.0,
+          0.125
+        ],
+        "failures": 0,
+        "kingExposureLosses": 38,
+        "meanMoveSeconds": 4.862738946771801e-05,
+        "p95MoveSeconds": 6.075110286474228e-05,
+        "maxMoveSeconds": 8.720799814909697e-05,
+        "depletedMoveFraction": 0.0
+      },
+      "games": [
+        {
+          "seed": 1001,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 31,
+          "replay": "1001-white.json"
+        },
+        {
+          "seed": 1001,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 17,
+          "replay": "1001-black.json"
+        },
+        {
+          "seed": 1002,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 15,
+          "replay": "1002-white.json"
+        },
+        {
+          "seed": 1002,
+          "color": "black",
+          "score": 0.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 18,
+          "replay": "1002-black.json"
+        },
+        {
+          "seed": 1003,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 31,
+          "replay": "1003-white.json"
+        },
+        {
+          "seed": 1003,
+          "color": "black",
+          "score": 0.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 22,
+          "replay": "1003-black.json"
+        },
+        {
+          "seed": 1004,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 7,
+          "replay": "1004-white.json"
+        },
+        {
+          "seed": 1004,
+          "color": "black",
+          "score": 0.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 8,
+          "replay": "1004-black.json"
+        },
+        {
+          "seed": 1005,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 21,
+          "replay": "1005-white.json"
+        },
+        {
+          "seed": 1005,
+          "color": "black",
+          "score": 0.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 12,
+          "replay": "1005-black.json"
+        },
+        {
+          "seed": 1006,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 21,
+          "replay": "1006-white.json"
+        },
+        {
+          "seed": 1006,
+          "color": "black",
+          "score": 0.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 46,
+          "replay": "1006-black.json"
+        },
+        {
+          "seed": 1007,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 11,
+          "replay": "1007-white.json"
+        },
+        {
+          "seed": 1007,
+          "color": "black",
+          "score": 0.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 26,
+          "replay": "1007-black.json"
+        },
+        {
+          "seed": 1008,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 33,
+          "replay": "1008-white.json"
+        },
+        {
+          "seed": 1008,
+          "color": "black",
+          "score": 0.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 20,
+          "replay": "1008-black.json"
+        },
+        {
+          "seed": 1009,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 27,
+          "replay": "1009-white.json"
+        },
+        {
+          "seed": 1009,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 5,
+          "replay": "1009-black.json"
+        },
+        {
+          "seed": 1010,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 13,
+          "replay": "1010-white.json"
+        },
+        {
+          "seed": 1010,
+          "color": "black",
+          "score": 0.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 6,
+          "replay": "1010-black.json"
+        },
+        {
+          "seed": 1011,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 29,
+          "replay": "1011-white.json"
+        },
+        {
+          "seed": 1011,
+          "color": "black",
+          "score": 0.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 18,
+          "replay": "1011-black.json"
+        },
+        {
+          "seed": 1012,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 15,
+          "replay": "1012-white.json"
+        },
+        {
+          "seed": 1012,
+          "color": "black",
+          "score": 0.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 16,
+          "replay": "1012-black.json"
+        },
+        {
+          "seed": 1013,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 31,
+          "replay": "1013-white.json"
+        },
+        {
+          "seed": 1013,
+          "color": "black",
+          "score": 0.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 28,
+          "replay": "1013-black.json"
+        },
+        {
+          "seed": 1014,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 17,
+          "replay": "1014-white.json"
+        },
+        {
+          "seed": 1014,
+          "color": "black",
+          "score": 0.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 20,
+          "replay": "1014-black.json"
+        },
+        {
+          "seed": 1015,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 27,
+          "replay": "1015-white.json"
+        },
+        {
+          "seed": 1015,
+          "color": "black",
+          "score": 0.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 22,
+          "replay": "1015-black.json"
+        },
+        {
+          "seed": 1016,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 21,
+          "replay": "1016-white.json"
+        },
+        {
+          "seed": 1016,
+          "color": "black",
+          "score": 0.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 42,
+          "replay": "1016-black.json"
+        },
+        {
+          "seed": 1017,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 13,
+          "replay": "1017-white.json"
+        },
+        {
+          "seed": 1017,
+          "color": "black",
+          "score": 0.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 6,
+          "replay": "1017-black.json"
+        },
+        {
+          "seed": 1018,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 19,
+          "replay": "1018-white.json"
+        },
+        {
+          "seed": 1018,
+          "color": "black",
+          "score": 0.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 30,
+          "replay": "1018-black.json"
+        },
+        {
+          "seed": 1019,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 17,
+          "replay": "1019-white.json"
+        },
+        {
+          "seed": 1019,
+          "color": "black",
+          "score": 0.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 28,
+          "replay": "1019-black.json"
+        },
+        {
+          "seed": 1020,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 41,
+          "replay": "1020-white.json"
+        },
+        {
+          "seed": 1020,
+          "color": "black",
+          "score": 0.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 16,
+          "replay": "1020-black.json"
+        }
+      ]
+    },
+    {
+      "name": "belief-capture",
+      "config": {
+        "candidate": "belief",
+        "opponent": "capture",
+        "pairs": 20,
+        "seed": 1001,
+        "particles": 256,
+        "max_plies": 1000,
+        "base_time": 180.0,
+        "increment": 2.0,
+        "output": "results/heldout-belief-capture",
+        "sourceSha256": {
+          "agent/policy.py": "dce33b475bae9ba737ac8bb67af619d8c5da6a2e864d92a4364c8c85a0f09365",
+          "agent/belief.py": "92e6181845bfd3a88d591317944e8b3ad3132bad0d8a0d3f6b909da4f3c4df75",
+          "agent/bot.py": "e97a5b36dff8e8052eda5f41aed85fcbda3e7278a50e4298a62ea1677d6fe7a0",
+          "benchmarks/scenarios.py": "32c8e16ec49a351986b6cdb5dc4df0cb5fe17bdfe8d4a846cf5c4a640dc5248e",
+          "benchmarks/run_study.py": "d5b421381e8e1c3aa82c0f72eabac31a437a95f1b0c3a4e492f052286d8a3b6e",
+          "benchmarks/simulate.py": "f4c68025222ae27db4152f8e4a9763b6147a632624a6edf1d1484a8525c9f115"
+        },
+        "commit": "2d2be16d697b65458007aeddff10dd78caec6619",
+        "harness": "MIT rules, observation-only in-process agents; not a sandbox"
+      },
+      "summary": {
+        "games": 40,
+        "wins": 38,
+        "draws": 0,
+        "losses": 2,
+        "score": 0.95,
+        "pairedBootstrap95": [
+          0.875,
+          1.0
+        ],
+        "failures": 0,
+        "kingExposureLosses": 2,
+        "meanMoveSeconds": 0.03999865143976841,
+        "p95MoveSeconds": 0.1918514990247786,
+        "maxMoveSeconds": 0.36735941702499986,
+        "depletedMoveFraction": 0.18028846153846154
+      },
+      "games": [
+        {
+          "seed": 1001,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 65,
+          "replay": "1001-white.json"
+        },
+        {
+          "seed": 1001,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 35,
+          "replay": "1001-black.json"
+        },
+        {
+          "seed": 1002,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 20,
+          "replay": "1002-white.json"
+        },
+        {
+          "seed": 1002,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 31,
+          "replay": "1002-black.json"
+        },
+        {
+          "seed": 1003,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 34,
+          "replay": "1003-white.json"
+        },
+        {
+          "seed": 1003,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 37,
+          "replay": "1003-black.json"
+        },
+        {
+          "seed": 1004,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 38,
+          "replay": "1004-white.json"
+        },
+        {
+          "seed": 1004,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 41,
+          "replay": "1004-black.json"
+        },
+        {
+          "seed": 1005,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 50,
+          "replay": "1005-white.json"
+        },
+        {
+          "seed": 1005,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 45,
+          "replay": "1005-black.json"
+        },
+        {
+          "seed": 1006,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 10,
+          "replay": "1006-white.json"
+        },
+        {
+          "seed": 1006,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 19,
+          "replay": "1006-black.json"
+        },
+        {
+          "seed": 1007,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 42,
+          "replay": "1007-white.json"
+        },
+        {
+          "seed": 1007,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 55,
+          "replay": "1007-black.json"
+        },
+        {
+          "seed": 1008,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 48,
+          "replay": "1008-white.json"
+        },
+        {
+          "seed": 1008,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 43,
+          "replay": "1008-black.json"
+        },
+        {
+          "seed": 1009,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 32,
+          "replay": "1009-white.json"
+        },
+        {
+          "seed": 1009,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 35,
+          "replay": "1009-black.json"
+        },
+        {
+          "seed": 1010,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 58,
+          "replay": "1010-white.json"
+        },
+        {
+          "seed": 1010,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 55,
+          "replay": "1010-black.json"
+        },
+        {
+          "seed": 1011,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 50,
+          "replay": "1011-white.json"
+        },
+        {
+          "seed": 1011,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 33,
+          "replay": "1011-black.json"
+        },
+        {
+          "seed": 1012,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 48,
+          "replay": "1012-white.json"
+        },
+        {
+          "seed": 1012,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 35,
+          "replay": "1012-black.json"
+        },
+        {
+          "seed": 1013,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 52,
+          "replay": "1013-white.json"
+        },
+        {
+          "seed": 1013,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 45,
+          "replay": "1013-black.json"
+        },
+        {
+          "seed": 1014,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 32,
+          "replay": "1014-white.json"
+        },
+        {
+          "seed": 1014,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 49,
+          "replay": "1014-black.json"
+        },
+        {
+          "seed": 1015,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 58,
+          "replay": "1015-white.json"
+        },
+        {
+          "seed": 1015,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 57,
+          "replay": "1015-black.json"
+        },
+        {
+          "seed": 1016,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 64,
+          "replay": "1016-white.json"
+        },
+        {
+          "seed": 1016,
+          "color": "black",
+          "score": 0.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 42,
+          "replay": "1016-black.json"
+        },
+        {
+          "seed": 1017,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 62,
+          "replay": "1017-white.json"
+        },
+        {
+          "seed": 1017,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 29,
+          "replay": "1017-black.json"
+        },
+        {
+          "seed": 1018,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 26,
+          "replay": "1018-white.json"
+        },
+        {
+          "seed": 1018,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 45,
+          "replay": "1018-black.json"
+        },
+        {
+          "seed": 1019,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 28,
+          "replay": "1019-white.json"
+        },
+        {
+          "seed": 1019,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 63,
+          "replay": "1019-black.json"
+        },
+        {
+          "seed": 1020,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 36,
+          "replay": "1020-white.json"
+        },
+        {
+          "seed": 1020,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 35,
+          "replay": "1020-black.json"
+        }
+      ]
+    },
+    {
+      "name": "visible-capture",
+      "config": {
+        "candidate": "visible",
+        "opponent": "capture",
+        "pairs": 20,
+        "seed": 1001,
+        "particles": 256,
+        "max_plies": 1000,
+        "base_time": 180.0,
+        "increment": 2.0,
+        "output": "results/heldout-visible-capture",
+        "sourceSha256": {
+          "agent/policy.py": "dce33b475bae9ba737ac8bb67af619d8c5da6a2e864d92a4364c8c85a0f09365",
+          "agent/belief.py": "92e6181845bfd3a88d591317944e8b3ad3132bad0d8a0d3f6b909da4f3c4df75",
+          "agent/bot.py": "e97a5b36dff8e8052eda5f41aed85fcbda3e7278a50e4298a62ea1677d6fe7a0",
+          "benchmarks/scenarios.py": "32c8e16ec49a351986b6cdb5dc4df0cb5fe17bdfe8d4a846cf5c4a640dc5248e",
+          "benchmarks/run_study.py": "d5b421381e8e1c3aa82c0f72eabac31a437a95f1b0c3a4e492f052286d8a3b6e",
+          "benchmarks/simulate.py": "f4c68025222ae27db4152f8e4a9763b6147a632624a6edf1d1484a8525c9f115"
+        },
+        "commit": "2d2be16d697b65458007aeddff10dd78caec6619",
+        "harness": "MIT rules, observation-only in-process agents; not a sandbox"
+      },
+      "summary": {
+        "games": 40,
+        "wins": 30,
+        "draws": 0,
+        "losses": 10,
+        "score": 0.75,
+        "pairedBootstrap95": [
+          0.6,
+          0.875
+        ],
+        "failures": 0,
+        "kingExposureLosses": 10,
+        "meanMoveSeconds": 0.0002019680151651734,
+        "p95MoveSeconds": 0.0003144169459119439,
+        "maxMoveSeconds": 0.00041133281774818897,
+        "depletedMoveFraction": 0.0
+      },
+      "games": [
+        {
+          "seed": 1001,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 52,
+          "replay": "1001-white.json"
+        },
+        {
+          "seed": 1001,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 41,
+          "replay": "1001-black.json"
+        },
+        {
+          "seed": 1002,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 49,
+          "replay": "1002-white.json"
+        },
+        {
+          "seed": 1002,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 23,
+          "replay": "1002-black.json"
+        },
+        {
+          "seed": 1003,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 29,
+          "replay": "1003-white.json"
+        },
+        {
+          "seed": 1003,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 31,
+          "replay": "1003-black.json"
+        },
+        {
+          "seed": 1004,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 69,
+          "replay": "1004-white.json"
+        },
+        {
+          "seed": 1004,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 21,
+          "replay": "1004-black.json"
+        },
+        {
+          "seed": 1005,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 23,
+          "replay": "1005-white.json"
+        },
+        {
+          "seed": 1005,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 31,
+          "replay": "1005-black.json"
+        },
+        {
+          "seed": 1006,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 12,
+          "replay": "1006-white.json"
+        },
+        {
+          "seed": 1006,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 13,
+          "replay": "1006-black.json"
+        },
+        {
+          "seed": 1007,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 62,
+          "replay": "1007-white.json"
+        },
+        {
+          "seed": 1007,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 25,
+          "replay": "1007-black.json"
+        },
+        {
+          "seed": 1008,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 53,
+          "replay": "1008-white.json"
+        },
+        {
+          "seed": 1008,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 21,
+          "replay": "1008-black.json"
+        },
+        {
+          "seed": 1009,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 60,
+          "replay": "1009-white.json"
+        },
+        {
+          "seed": 1009,
+          "color": "black",
+          "score": 0.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 56,
+          "replay": "1009-black.json"
+        },
+        {
+          "seed": 1010,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 54,
+          "replay": "1010-white.json"
+        },
+        {
+          "seed": 1010,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 37,
+          "replay": "1010-black.json"
+        },
+        {
+          "seed": 1011,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 18,
+          "replay": "1011-white.json"
+        },
+        {
+          "seed": 1011,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 39,
+          "replay": "1011-black.json"
+        },
+        {
+          "seed": 1012,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 46,
+          "replay": "1012-white.json"
+        },
+        {
+          "seed": 1012,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 35,
+          "replay": "1012-black.json"
+        },
+        {
+          "seed": 1013,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 59,
+          "replay": "1013-white.json"
+        },
+        {
+          "seed": 1013,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 19,
+          "replay": "1013-black.json"
+        },
+        {
+          "seed": 1014,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 15,
+          "replay": "1014-white.json"
+        },
+        {
+          "seed": 1014,
+          "color": "black",
+          "score": 0.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 66,
+          "replay": "1014-black.json"
+        },
+        {
+          "seed": 1015,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 32,
+          "replay": "1015-white.json"
+        },
+        {
+          "seed": 1015,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 23,
+          "replay": "1015-black.json"
+        },
+        {
+          "seed": 1016,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 44,
+          "replay": "1016-white.json"
+        },
+        {
+          "seed": 1016,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 43,
+          "replay": "1016-black.json"
+        },
+        {
+          "seed": 1017,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 42,
+          "replay": "1017-white.json"
+        },
+        {
+          "seed": 1017,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 33,
+          "replay": "1017-black.json"
+        },
+        {
+          "seed": 1018,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 39,
+          "replay": "1018-white.json"
+        },
+        {
+          "seed": 1018,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 17,
+          "replay": "1018-black.json"
+        },
+        {
+          "seed": 1019,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 20,
+          "replay": "1019-white.json"
+        },
+        {
+          "seed": 1019,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 19,
+          "replay": "1019-black.json"
+        },
+        {
+          "seed": 1020,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 40,
+          "replay": "1020-white.json"
+        },
+        {
+          "seed": 1020,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 51,
+          "replay": "1020-black.json"
+        }
+      ]
+    },
+    {
+      "name": "belief-visible",
+      "config": {
+        "candidate": "belief",
+        "opponent": "visible",
+        "pairs": 20,
+        "seed": 1001,
+        "particles": 256,
+        "max_plies": 1000,
+        "base_time": 180.0,
+        "increment": 2.0,
+        "output": "results/heldout-belief-visible",
+        "sourceSha256": {
+          "agent/policy.py": "dce33b475bae9ba737ac8bb67af619d8c5da6a2e864d92a4364c8c85a0f09365",
+          "agent/belief.py": "92e6181845bfd3a88d591317944e8b3ad3132bad0d8a0d3f6b909da4f3c4df75",
+          "agent/bot.py": "e97a5b36dff8e8052eda5f41aed85fcbda3e7278a50e4298a62ea1677d6fe7a0",
+          "benchmarks/scenarios.py": "32c8e16ec49a351986b6cdb5dc4df0cb5fe17bdfe8d4a846cf5c4a640dc5248e",
+          "benchmarks/run_study.py": "d5b421381e8e1c3aa82c0f72eabac31a437a95f1b0c3a4e492f052286d8a3b6e",
+          "benchmarks/simulate.py": "f4c68025222ae27db4152f8e4a9763b6147a632624a6edf1d1484a8525c9f115"
+        },
+        "commit": "2d2be16d697b65458007aeddff10dd78caec6619",
+        "harness": "MIT rules, observation-only in-process agents; not a sandbox"
+      },
+      "summary": {
+        "games": 40,
+        "wins": 37,
+        "draws": 0,
+        "losses": 3,
+        "score": 0.925,
+        "pairedBootstrap95": [
+          0.85,
+          1.0
+        ],
+        "failures": 0,
+        "kingExposureLosses": 3,
+        "meanMoveSeconds": 0.018950182357939802,
+        "p95MoveSeconds": 0.12364158395212144,
+        "maxMoveSeconds": 0.2522970410063863,
+        "depletedMoveFraction": 0.20356768100734524
+      },
+      "games": [
+        {
+          "seed": 1001,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 36,
+          "replay": "1001-white.json"
+        },
+        {
+          "seed": 1001,
+          "color": "black",
+          "score": 0.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 50,
+          "replay": "1001-black.json"
+        },
+        {
+          "seed": 1002,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 38,
+          "replay": "1002-white.json"
+        },
+        {
+          "seed": 1002,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 53,
+          "replay": "1002-black.json"
+        },
+        {
+          "seed": 1003,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 46,
+          "replay": "1003-white.json"
+        },
+        {
+          "seed": 1003,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 59,
+          "replay": "1003-black.json"
+        },
+        {
+          "seed": 1004,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 26,
+          "replay": "1004-white.json"
+        },
+        {
+          "seed": 1004,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 35,
+          "replay": "1004-black.json"
+        },
+        {
+          "seed": 1005,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 62,
+          "replay": "1005-white.json"
+        },
+        {
+          "seed": 1005,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 33,
+          "replay": "1005-black.json"
+        },
+        {
+          "seed": 1006,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 46,
+          "replay": "1006-white.json"
+        },
+        {
+          "seed": 1006,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 41,
+          "replay": "1006-black.json"
+        },
+        {
+          "seed": 1007,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 20,
+          "replay": "1007-white.json"
+        },
+        {
+          "seed": 1007,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 51,
+          "replay": "1007-black.json"
+        },
+        {
+          "seed": 1008,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 38,
+          "replay": "1008-white.json"
+        },
+        {
+          "seed": 1008,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 85,
+          "replay": "1008-black.json"
+        },
+        {
+          "seed": 1009,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 58,
+          "replay": "1009-white.json"
+        },
+        {
+          "seed": 1009,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 29,
+          "replay": "1009-black.json"
+        },
+        {
+          "seed": 1010,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 75,
+          "replay": "1010-white.json"
+        },
+        {
+          "seed": 1010,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 43,
+          "replay": "1010-black.json"
+        },
+        {
+          "seed": 1011,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 48,
+          "replay": "1011-white.json"
+        },
+        {
+          "seed": 1011,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 57,
+          "replay": "1011-black.json"
+        },
+        {
+          "seed": 1012,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 22,
+          "replay": "1012-white.json"
+        },
+        {
+          "seed": 1012,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 53,
+          "replay": "1012-black.json"
+        },
+        {
+          "seed": 1013,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 48,
+          "replay": "1013-white.json"
+        },
+        {
+          "seed": 1013,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 77,
+          "replay": "1013-black.json"
+        },
+        {
+          "seed": 1014,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 48,
+          "replay": "1014-white.json"
+        },
+        {
+          "seed": 1014,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 71,
+          "replay": "1014-black.json"
+        },
+        {
+          "seed": 1015,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 64,
+          "replay": "1015-white.json"
+        },
+        {
+          "seed": 1015,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 45,
+          "replay": "1015-black.json"
+        },
+        {
+          "seed": 1016,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 20,
+          "replay": "1016-white.json"
+        },
+        {
+          "seed": 1016,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 55,
+          "replay": "1016-black.json"
+        },
+        {
+          "seed": 1017,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 90,
+          "replay": "1017-white.json"
+        },
+        {
+          "seed": 1017,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 19,
+          "replay": "1017-black.json"
+        },
+        {
+          "seed": 1018,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 68,
+          "replay": "1018-white.json"
+        },
+        {
+          "seed": 1018,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 51,
+          "replay": "1018-black.json"
+        },
+        {
+          "seed": 1019,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 70,
+          "replay": "1019-white.json"
+        },
+        {
+          "seed": 1019,
+          "color": "black",
+          "score": 0.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 28,
+          "replay": "1019-black.json"
+        },
+        {
+          "seed": 1020,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 32,
+          "replay": "1020-white.json"
+        },
+        {
+          "seed": 1020,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 33,
+          "replay": "1020-black.json"
+        }
+      ]
+    },
+    {
+      "name": "uniform-prior-capture",
+      "config": {
+        "candidate": "uniform-prior",
+        "opponent": "capture",
+        "pairs": 20,
+        "seed": 1001,
+        "particles": 256,
+        "max_plies": 1000,
+        "base_time": 180.0,
+        "increment": 2.0,
+        "output": "results/heldout-uniform-prior-capture",
+        "sourceSha256": {
+          "agent/policy.py": "dce33b475bae9ba737ac8bb67af619d8c5da6a2e864d92a4364c8c85a0f09365",
+          "agent/belief.py": "92e6181845bfd3a88d591317944e8b3ad3132bad0d8a0d3f6b909da4f3c4df75",
+          "agent/bot.py": "e97a5b36dff8e8052eda5f41aed85fcbda3e7278a50e4298a62ea1677d6fe7a0",
+          "benchmarks/scenarios.py": "32c8e16ec49a351986b6cdb5dc4df0cb5fe17bdfe8d4a846cf5c4a640dc5248e",
+          "benchmarks/run_study.py": "d5b421381e8e1c3aa82c0f72eabac31a437a95f1b0c3a4e492f052286d8a3b6e",
+          "benchmarks/simulate.py": "f4c68025222ae27db4152f8e4a9763b6147a632624a6edf1d1484a8525c9f115"
+        },
+        "commit": "2d2be16d697b65458007aeddff10dd78caec6619",
+        "harness": "MIT rules, observation-only in-process agents; not a sandbox"
+      },
+      "summary": {
+        "games": 40,
+        "wins": 38,
+        "draws": 0,
+        "losses": 2,
+        "score": 0.95,
+        "pairedBootstrap95": [
+          0.875,
+          1.0
+        ],
+        "failures": 0,
+        "kingExposureLosses": 2,
+        "meanMoveSeconds": 0.03683134374696096,
+        "p95MoveSeconds": 0.19202216702979058,
+        "maxMoveSeconds": 0.37149829184636474,
+        "depletedMoveFraction": 0.12677878395860284
+      },
+      "games": [
+        {
+          "seed": 1001,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 64,
+          "replay": "1001-white.json"
+        },
+        {
+          "seed": 1001,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 19,
+          "replay": "1001-black.json"
+        },
+        {
+          "seed": 1002,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 34,
+          "replay": "1002-white.json"
+        },
+        {
+          "seed": 1002,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 31,
+          "replay": "1002-black.json"
+        },
+        {
+          "seed": 1003,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 34,
+          "replay": "1003-white.json"
+        },
+        {
+          "seed": 1003,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 37,
+          "replay": "1003-black.json"
+        },
+        {
+          "seed": 1004,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 38,
+          "replay": "1004-white.json"
+        },
+        {
+          "seed": 1004,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 41,
+          "replay": "1004-black.json"
+        },
+        {
+          "seed": 1005,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 18,
+          "replay": "1005-white.json"
+        },
+        {
+          "seed": 1005,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 55,
+          "replay": "1005-black.json"
+        },
+        {
+          "seed": 1006,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 10,
+          "replay": "1006-white.json"
+        },
+        {
+          "seed": 1006,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 37,
+          "replay": "1006-black.json"
+        },
+        {
+          "seed": 1007,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 56,
+          "replay": "1007-white.json"
+        },
+        {
+          "seed": 1007,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 33,
+          "replay": "1007-black.json"
+        },
+        {
+          "seed": 1008,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 34,
+          "replay": "1008-white.json"
+        },
+        {
+          "seed": 1008,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 29,
+          "replay": "1008-black.json"
+        },
+        {
+          "seed": 1009,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 22,
+          "replay": "1009-white.json"
+        },
+        {
+          "seed": 1009,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 13,
+          "replay": "1009-black.json"
+        },
+        {
+          "seed": 1010,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 58,
+          "replay": "1010-white.json"
+        },
+        {
+          "seed": 1010,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 37,
+          "replay": "1010-black.json"
+        },
+        {
+          "seed": 1011,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 50,
+          "replay": "1011-white.json"
+        },
+        {
+          "seed": 1011,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 33,
+          "replay": "1011-black.json"
+        },
+        {
+          "seed": 1012,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 62,
+          "replay": "1012-white.json"
+        },
+        {
+          "seed": 1012,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 43,
+          "replay": "1012-black.json"
+        },
+        {
+          "seed": 1013,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 36,
+          "replay": "1013-white.json"
+        },
+        {
+          "seed": 1013,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 47,
+          "replay": "1013-black.json"
+        },
+        {
+          "seed": 1014,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 32,
+          "replay": "1014-white.json"
+        },
+        {
+          "seed": 1014,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 49,
+          "replay": "1014-black.json"
+        },
+        {
+          "seed": 1015,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 58,
+          "replay": "1015-white.json"
+        },
+        {
+          "seed": 1015,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 39,
+          "replay": "1015-black.json"
+        },
+        {
+          "seed": 1016,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 20,
+          "replay": "1016-white.json"
+        },
+        {
+          "seed": 1016,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 45,
+          "replay": "1016-black.json"
+        },
+        {
+          "seed": 1017,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 36,
+          "replay": "1017-white.json"
+        },
+        {
+          "seed": 1017,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 29,
+          "replay": "1017-black.json"
+        },
+        {
+          "seed": 1018,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 48,
+          "replay": "1018-white.json"
+        },
+        {
+          "seed": 1018,
+          "color": "black",
+          "score": 0.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 68,
+          "replay": "1018-black.json"
+        },
+        {
+          "seed": 1019,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 30,
+          "replay": "1019-white.json"
+        },
+        {
+          "seed": 1019,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 53,
+          "replay": "1019-black.json"
+        },
+        {
+          "seed": 1020,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 53,
+          "replay": "1020-white.json"
+        },
+        {
+          "seed": 1020,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 33,
+          "replay": "1020-black.json"
+        }
+      ]
+    },
+    {
+      "name": "zero-risk-capture",
+      "config": {
+        "candidate": "zero-risk",
+        "opponent": "capture",
+        "pairs": 20,
+        "seed": 1001,
+        "particles": 256,
+        "max_plies": 1000,
+        "base_time": 180.0,
+        "increment": 2.0,
+        "output": "results/heldout-zero-risk-capture",
+        "sourceSha256": {
+          "agent/policy.py": "dce33b475bae9ba737ac8bb67af619d8c5da6a2e864d92a4364c8c85a0f09365",
+          "agent/belief.py": "92e6181845bfd3a88d591317944e8b3ad3132bad0d8a0d3f6b909da4f3c4df75",
+          "agent/bot.py": "e97a5b36dff8e8052eda5f41aed85fcbda3e7278a50e4298a62ea1677d6fe7a0",
+          "benchmarks/scenarios.py": "32c8e16ec49a351986b6cdb5dc4df0cb5fe17bdfe8d4a846cf5c4a640dc5248e",
+          "benchmarks/run_study.py": "d5b421381e8e1c3aa82c0f72eabac31a437a95f1b0c3a4e492f052286d8a3b6e",
+          "benchmarks/simulate.py": "f4c68025222ae27db4152f8e4a9763b6147a632624a6edf1d1484a8525c9f115"
+        },
+        "commit": "2d2be16d697b65458007aeddff10dd78caec6619",
+        "harness": "MIT rules, observation-only in-process agents; not a sandbox"
+      },
+      "summary": {
+        "games": 40,
+        "wins": 36,
+        "draws": 0,
+        "losses": 4,
+        "score": 0.9,
+        "pairedBootstrap95": [
+          0.8,
+          0.975
+        ],
+        "failures": 0,
+        "kingExposureLosses": 4,
+        "meanMoveSeconds": 0.04161951193604484,
+        "p95MoveSeconds": 0.21102837496437132,
+        "maxMoveSeconds": 0.38312362413853407,
+        "depletedMoveFraction": 0.18531889290012032
+      },
+      "games": [
+        {
+          "seed": 1001,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 65,
+          "replay": "1001-white.json"
+        },
+        {
+          "seed": 1001,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 35,
+          "replay": "1001-black.json"
+        },
+        {
+          "seed": 1002,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 20,
+          "replay": "1002-white.json"
+        },
+        {
+          "seed": 1002,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 31,
+          "replay": "1002-black.json"
+        },
+        {
+          "seed": 1003,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 23,
+          "replay": "1003-white.json"
+        },
+        {
+          "seed": 1003,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 37,
+          "replay": "1003-black.json"
+        },
+        {
+          "seed": 1004,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 38,
+          "replay": "1004-white.json"
+        },
+        {
+          "seed": 1004,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 41,
+          "replay": "1004-black.json"
+        },
+        {
+          "seed": 1005,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 40,
+          "replay": "1005-white.json"
+        },
+        {
+          "seed": 1005,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 45,
+          "replay": "1005-black.json"
+        },
+        {
+          "seed": 1006,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 10,
+          "replay": "1006-white.json"
+        },
+        {
+          "seed": 1006,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 19,
+          "replay": "1006-black.json"
+        },
+        {
+          "seed": 1007,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 42,
+          "replay": "1007-white.json"
+        },
+        {
+          "seed": 1007,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 55,
+          "replay": "1007-black.json"
+        },
+        {
+          "seed": 1008,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 48,
+          "replay": "1008-white.json"
+        },
+        {
+          "seed": 1008,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 43,
+          "replay": "1008-black.json"
+        },
+        {
+          "seed": 1009,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 32,
+          "replay": "1009-white.json"
+        },
+        {
+          "seed": 1009,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 35,
+          "replay": "1009-black.json"
+        },
+        {
+          "seed": 1010,
+          "color": "white",
+          "score": 0.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 29,
+          "replay": "1010-white.json"
+        },
+        {
+          "seed": 1010,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 37,
+          "replay": "1010-black.json"
+        },
+        {
+          "seed": 1011,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 50,
+          "replay": "1011-white.json"
+        },
+        {
+          "seed": 1011,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 53,
+          "replay": "1011-black.json"
+        },
+        {
+          "seed": 1012,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 48,
+          "replay": "1012-white.json"
+        },
+        {
+          "seed": 1012,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 35,
+          "replay": "1012-black.json"
+        },
+        {
+          "seed": 1013,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 52,
+          "replay": "1013-white.json"
+        },
+        {
+          "seed": 1013,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 45,
+          "replay": "1013-black.json"
+        },
+        {
+          "seed": 1014,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 64,
+          "replay": "1014-white.json"
+        },
+        {
+          "seed": 1014,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 49,
+          "replay": "1014-black.json"
+        },
+        {
+          "seed": 1015,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 58,
+          "replay": "1015-white.json"
+        },
+        {
+          "seed": 1015,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 79,
+          "replay": "1015-black.json"
+        },
+        {
+          "seed": 1016,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 64,
+          "replay": "1016-white.json"
+        },
+        {
+          "seed": 1016,
+          "color": "black",
+          "score": 0.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 42,
+          "replay": "1016-black.json"
+        },
+        {
+          "seed": 1017,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 62,
+          "replay": "1017-white.json"
+        },
+        {
+          "seed": 1017,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 29,
+          "replay": "1017-black.json"
+        },
+        {
+          "seed": 1018,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 26,
+          "replay": "1018-white.json"
+        },
+        {
+          "seed": 1018,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 45,
+          "replay": "1018-black.json"
+        },
+        {
+          "seed": 1019,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 28,
+          "replay": "1019-white.json"
+        },
+        {
+          "seed": 1019,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 53,
+          "replay": "1019-black.json"
+        },
+        {
+          "seed": 1020,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 36,
+          "replay": "1020-white.json"
+        },
+        {
+          "seed": 1020,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 35,
+          "replay": "1020-black.json"
+        }
+      ]
+    },
+    {
+      "name": "belief-random",
+      "config": {
+        "candidate": "belief",
+        "opponent": "random",
+        "pairs": 20,
+        "seed": 1001,
+        "particles": 256,
+        "max_plies": 1000,
+        "base_time": 180.0,
+        "increment": 2.0,
+        "output": "results/heldout-belief-random",
+        "sourceSha256": {
+          "agent/policy.py": "dce33b475bae9ba737ac8bb67af619d8c5da6a2e864d92a4364c8c85a0f09365",
+          "agent/belief.py": "92e6181845bfd3a88d591317944e8b3ad3132bad0d8a0d3f6b909da4f3c4df75",
+          "agent/bot.py": "e97a5b36dff8e8052eda5f41aed85fcbda3e7278a50e4298a62ea1677d6fe7a0",
+          "benchmarks/scenarios.py": "32c8e16ec49a351986b6cdb5dc4df0cb5fe17bdfe8d4a846cf5c4a640dc5248e",
+          "benchmarks/run_study.py": "d5b421381e8e1c3aa82c0f72eabac31a437a95f1b0c3a4e492f052286d8a3b6e",
+          "benchmarks/simulate.py": "f4c68025222ae27db4152f8e4a9763b6147a632624a6edf1d1484a8525c9f115"
+        },
+        "commit": "2d2be16d697b65458007aeddff10dd78caec6619",
+        "harness": "MIT rules, observation-only in-process agents; not a sandbox"
+      },
+      "summary": {
+        "games": 40,
+        "wins": 40,
+        "draws": 0,
+        "losses": 0,
+        "score": 1.0,
+        "pairedBootstrap95": null,
+        "failures": 0,
+        "kingExposureLosses": 0,
+        "meanMoveSeconds": 0.06736548768822104,
+        "p95MoveSeconds": 0.29776004108134657,
+        "maxMoveSeconds": 0.44584599998779595,
+        "depletedMoveFraction": 0.06645056726094004
+      },
+      "games": [
+        {
+          "seed": 1001,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 18,
+          "replay": "1001-white.json"
+        },
+        {
+          "seed": 1001,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 47,
+          "replay": "1001-black.json"
+        },
+        {
+          "seed": 1002,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 24,
+          "replay": "1002-white.json"
+        },
+        {
+          "seed": 1002,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 23,
+          "replay": "1002-black.json"
+        },
+        {
+          "seed": 1003,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 16,
+          "replay": "1003-white.json"
+        },
+        {
+          "seed": 1003,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 31,
+          "replay": "1003-black.json"
+        },
+        {
+          "seed": 1004,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 24,
+          "replay": "1004-white.json"
+        },
+        {
+          "seed": 1004,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 23,
+          "replay": "1004-black.json"
+        },
+        {
+          "seed": 1005,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 16,
+          "replay": "1005-white.json"
+        },
+        {
+          "seed": 1005,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 63,
+          "replay": "1005-black.json"
+        },
+        {
+          "seed": 1006,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 42,
+          "replay": "1006-white.json"
+        },
+        {
+          "seed": 1006,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 53,
+          "replay": "1006-black.json"
+        },
+        {
+          "seed": 1007,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 14,
+          "replay": "1007-white.json"
+        },
+        {
+          "seed": 1007,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 29,
+          "replay": "1007-black.json"
+        },
+        {
+          "seed": 1008,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 14,
+          "replay": "1008-white.json"
+        },
+        {
+          "seed": 1008,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 13,
+          "replay": "1008-black.json"
+        },
+        {
+          "seed": 1009,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 30,
+          "replay": "1009-white.json"
+        },
+        {
+          "seed": 1009,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 31,
+          "replay": "1009-black.json"
+        },
+        {
+          "seed": 1010,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 36,
+          "replay": "1010-white.json"
+        },
+        {
+          "seed": 1010,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 41,
+          "replay": "1010-black.json"
+        },
+        {
+          "seed": 1011,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 34,
+          "replay": "1011-white.json"
+        },
+        {
+          "seed": 1011,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 45,
+          "replay": "1011-black.json"
+        },
+        {
+          "seed": 1012,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 28,
+          "replay": "1012-white.json"
+        },
+        {
+          "seed": 1012,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 39,
+          "replay": "1012-black.json"
+        },
+        {
+          "seed": 1013,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 58,
+          "replay": "1013-white.json"
+        },
+        {
+          "seed": 1013,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 21,
+          "replay": "1013-black.json"
+        },
+        {
+          "seed": 1014,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 38,
+          "replay": "1014-white.json"
+        },
+        {
+          "seed": 1014,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 49,
+          "replay": "1014-black.json"
+        },
+        {
+          "seed": 1015,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 46,
+          "replay": "1015-white.json"
+        },
+        {
+          "seed": 1015,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 17,
+          "replay": "1015-black.json"
+        },
+        {
+          "seed": 1016,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 24,
+          "replay": "1016-white.json"
+        },
+        {
+          "seed": 1016,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 33,
+          "replay": "1016-black.json"
+        },
+        {
+          "seed": 1017,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 36,
+          "replay": "1017-white.json"
+        },
+        {
+          "seed": 1017,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 13,
+          "replay": "1017-black.json"
+        },
+        {
+          "seed": 1018,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 34,
+          "replay": "1018-white.json"
+        },
+        {
+          "seed": 1018,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 31,
+          "replay": "1018-black.json"
+        },
+        {
+          "seed": 1019,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 30,
+          "replay": "1019-white.json"
+        },
+        {
+          "seed": 1019,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 29,
+          "replay": "1019-black.json"
+        },
+        {
+          "seed": 1020,
+          "color": "white",
+          "score": 1.0,
+          "result": "1-0",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 18,
+          "replay": "1020-white.json"
+        },
+        {
+          "seed": 1020,
+          "color": "black",
+          "score": 1.0,
+          "result": "0-1",
+          "reason": "King capturable",
+          "failure": null,
+          "plies": 43,
+          "replay": "1020-black.json"
+        }
+      ]
+    }
+  ],
+  "synthetic": {
+    "summary": {
+      "random": {
+        "safe": 138,
+        "decisions": 320
+      },
+      "visible": {
+        "safe": 99,
+        "decisions": 320
+      },
+      "belief": {
+        "safe": 320,
+        "decisions": 320
+      }
+    },
+    "templates": 4,
+    "note": "Seeded two-state priors; decision-only diagnostic, not end-to-end or independent trials"
+  }
+}

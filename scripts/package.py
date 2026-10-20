@@ -4,7 +4,8 @@ import hashlib
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ["run.sh", "agent/bot.py", "vendor/mit-starter/uniform_random.py",
+FILES = ["run.sh", "agent/bot.py", "agent/belief.py", "agent/policy.py",
+         "vendor/mit-starter/uniform_random.py",
          "vendor/mit-starter/referee.py", "vendor/mit-starter/credits.txt",
          "vendor/mit-starter/GPL-2.0.txt"]
 
