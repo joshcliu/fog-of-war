@@ -20,8 +20,11 @@ enumeration, a sampled persistent search tree, PCFR+, order-two unfrozen subgame
 Resolve/Maxmargin gadgets, growing-tree expansion, Stockfish 14 and partial
 purification. Read the [fidelity audit](docs/obscuro-fidelity.md) before using it:
 this is not the authors' code or a verified reproduction of their playing strength.
-Python throughput, historical repetition and reconstruction conventions remain
-limitations. The reference is not included in the submission ZIP.
+Both the reference and adaptive extension now have standalone **C++17 executables**:
+rules, belief tracking, search, regret updates, tree reuse, direct Stockfish UCI
+communication, and protocol handling all run natively. Python implementations
+remain as correctness oracles. Historical repetition and reconstruction conventions
+remain limitations. The reference is not included in the submission ZIP.
 The [first reference benchmark](docs/obscuro-reference-benchmark-2026-10-20.md)
 finished 5–5 against our heuristic, with all five losses due to time forfeits.
 
@@ -37,8 +40,15 @@ make scenarios             # controlled hidden-attacker decision diagnostics
 .venv/bin/python benchmarks/simulate.py --candidate belief --opponent capture --pairs 20 --seed 2001
 # Build the pinned Stockfish evaluator, then compare the reference to our baseline:
 make reference-setup
+bash run_reference.sh --seconds 1 --seed 1  # C++ strict reconstruction
+bash run_research.sh --seconds 1 --seed 1   # C++ adaptive extension
 .venv/bin/python benchmarks/reference_match.py --pairs 5 --seed 3001 --seconds 1
 ```
+
+Building the research agents also requires a C++17 compiler. Their runtime needs
+only the native `obscuro` and `stockfish14` binaries; Python is used for setup,
+testing, and benchmarking. The reference-match harness defaults to C++; select
+`--implementation python` or `--opponent-implementation python` for oracle comparisons.
 
 `make match` runs our agent against the course's capture-preferring baseline at
 180 seconds + 2 seconds per move. Seeds and colors are paired; summaries record
@@ -65,9 +75,9 @@ a bot. Arena activation is a separate step on the
 - `agent/bot.py`: persistent protocol entry point, configuration and diagnostics.
 - `agent/belief.py`: bounded hidden-state hypotheses and explicit depletion tracking.
 - `agent/policy.py`: common-action scoring, king-risk penalty and fallback policy.
-- `reference/`: independently reconstructed paper algorithms and native evaluator adapter.
-- `native/`: original C++ full-position enumeration and observation generation.
-- `research/`: Fogitos extensions with explicit clock/memory tradeoffs and fallback.
+- `native/`: complete C++ reference/adaptive agents, shared solver, direct UCI client, and rules.
+- `reference/`: preserved Python reconstruction used as a differential oracle.
+- `research/`: preserved Python adaptive controller and checkpoint-recovery oracle.
 - `benchmarks/`: paired simulations, component comparisons and synthetic diagnostics.
 - `tests/`: observation-history, belief and tactical regression tests.
 - `vendor/mit-starter/`: unmodified official referee, move generator, tests and examples.
@@ -105,7 +115,7 @@ See [the plan](docs/plan.md), [gameplay notes](docs/gameplay.md),
 
 For the Obscuro reconstruction and the new Fogitos research bot, run
 `make reference-setup` to build the pinned Stockfish engine and the native
-enumerator. See [the fidelity audit](docs/obscuro-fidelity.md) for the distinction
+agents. See [the fidelity audit](docs/obscuro-fidelity.md) for the distinction
 between the strict reference and our resource-aware extension. The existing
 submission ZIP still contains the earlier lightweight heuristic; native research
 assets are local experiments and have not been uploaded.
@@ -115,3 +125,5 @@ The [checkpoint study](docs/checkpoint-recovery-2026-10-20.md) profiles the
 remaining Python work and tests optional belief recovery
 (`research/bot.py --recovery-checkpoints 2`). Recovery is disabled by default;
 the shared terminal-check optimization applies to both research bots.
+The [C++ port report](docs/cpp-port-2026-10-20.md) records the complete rewrite,
+differential validation, timings, and fresh local games.

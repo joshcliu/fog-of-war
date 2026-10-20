@@ -82,3 +82,20 @@ default. It does not generate arbitrary replacement boards or consult the
 referee's hidden board. Improved consistency does not establish accurate
 posterior beliefs or higher playing strength. Both bots remain hybrid
 Python/C++ implementations, and no new arena upload or activation was performed.
+
+## October 20, 2026 — complete C++ port
+
+Tool: OpenAI Codex.
+
+Assistance: ported the Python search and adaptive controller to standalone C++17,
+including PCFR+, perfect recall, order-two tree reuse and gifts, root gadgets,
+parallel leaf expansion, purification, visible fallback, and checkpoint recovery.
+Implemented direct Stockfish UCI process management with bounded reads and
+process cleanup after interruption. Preserved the Python implementation for
+differential testing, added analytical and private-history comparisons, and ran
+native protocol games and memory/undefined-behavior checks.
+
+This is a port of our independent reconstruction, not the authors' source.
+Different random generators and asynchronous scheduling prevent bitwise equality
+of complete searches. The paper-fidelity limitations remain documented. Native
+assets are built locally; no arena upload or activation is part of this work.

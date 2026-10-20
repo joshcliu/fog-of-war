@@ -30,17 +30,21 @@ but is not evidence that our code has identical behavior.
 
 ## Explicit differences and unresolved reproduction details
 
-1. **Throughput.** Enumeration and observation generation now run in native C++;
-   the search tree and solver remain Python with native Stockfish subprocesses.
-   Python's GIL prevents its tree traversal threads from executing Python work
-   simultaneously. It searches substantially smaller trees than the published
-   implementation. Wall-clock equality does not imply comparable search effort.
-   The workers are asynchronous, so seeds do not make timed runs bitwise repeatable.
+1. **Implementation and throughput.** `native/obscuro.cpp` now runs the entire
+   reference and adaptive extension in C++17. Stockfish 14 is a separate native
+   process accessed directly over UCI. `reference/*.py` and `research/*.py` remain
+   validation oracles. C++ uses a mutex to serialize solver/tree access, while two
+   expansion workers evaluate leaves outside that lock. This removes the Python
+   traversal overhead without permitting data races. C++ uses `mt19937_64`;
+   Python uses its own RNG, so identical seeds do not give identical sampled
+   trees. Timed parallel searches are asynchronous and not bitwise reproducible.
+   Faster execution is not evidence of the authors' published playing strength.
 
 2. **Course rules.** The C++ rules backend is independently checked against the
-   unmodified MIT referee. Python tree moves still use that referee; C++ produces
-   the private observations for expansion. `--backend python` selects the slower
-   original oracle path. Neither backend reveals empty pawn diagonals. The
+   unmodified MIT referee. Native tree moves and observations use that backend;
+   Python oracle tree moves use the referee. On the Python entry point,
+   `--backend python` selects the slower original belief oracle. Neither backend
+   reveals empty pawn diagonals. The
    referee adjudicates the real match's repetition and clock rules.
    Stockfish's orthodox castling legality differs from FoW: if castling through or
    out of check is a nonterminal FoW move, its child is evaluated separately at
@@ -106,6 +110,8 @@ also describes approximations rather than an exact reproduction.
 make reference-setup
 make test
 .venv/bin/python benchmarks/reference_match.py --pairs 5 --seed 3001 --seconds 1
+bash run_reference.sh --seconds 1
+bash run_research.sh --seconds 1
 # Longer main search loop (still charged to the real game clock):
 .venv/bin/python benchmarks/reference_match.py --pairs 5 --seed 4001 --seconds 5
 ```
@@ -118,6 +124,8 @@ GPL license and build manifest stay locally available; generated assets are not
 committed or added to the submission ZIP. Any later binary distribution needs its
 corresponding Stockfish source and GPL notices.
 
+The benchmark defaults to the C++ executable; `--implementation python` and
+`--opponent-implementation python` select the retained Python oracles.
 The benchmark saves complete referee replays, clock/protocol failures, per-move
 metrics and hashes of source, referee and engine. Training and extensions should
 be separate from this reference. Improvements should be tested with paired colors,
@@ -125,8 +133,9 @@ fresh seeds, fixed resources and ablations; timeout losses must remain in scores
 
 ## Resource-aware Fogitos extension
 
-`research/bot.py` builds on this reconstruction but is **not** the faithful
-reference. It budgets a turn using the increment plus 1/35 of the remaining bank,
+The native `--mode research` controller (ported from `research/bot.py`) builds
+on this reconstruction but is **not** the faithful reference. It budgets a turn
+using the increment plus 1/35 of the remaining bank,
 reserves response time, estimates root-construction cost, and can reduce the
 number of fresh roots. It checks a deadline during native enumeration and search.
 If enumeration exceeds its capacity or time allocation, it uniformly retains
@@ -156,10 +165,12 @@ reference never saves, resamples, or recovers checkpoints.
 Run locally with:
 
 ```sh
-.venv/bin/python research/bot.py --seconds 1 --seed 1
-.venv/bin/python research/bot.py --seconds 1 --seed 1 --recovery-checkpoints 2
+bash run_research.sh --seconds 1 --seed 1
+bash run_research.sh --seconds 1 --seed 1 --recovery-checkpoints 2
 .venv/bin/python benchmarks/reference_match.py --candidate research --pairs 5 --seed 6001
 ```
 
 See the [checkpoint study](checkpoint-recovery-2026-10-20.md) for the controlled
 replay, profile, fresh match results and C++ port assessment.
+The subsequent [complete C++ port](cpp-port-2026-10-20.md) removes Python from
+both agents' runtime. It preserves checkpoint recovery as an opt-in experiment.
