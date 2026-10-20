@@ -23,6 +23,7 @@ class AdaptiveAgent(ReferenceAgent):
             raise ValueError('The research bot requires --backend native')
         self.increment = 2.
         self.retained_worlds = 4096
+        self.worlds_ceiling = self.search.min_worlds
         self.fallback = Agent(self.side, seed=self.search.rng.getrandbits(64), mode='visible')
         self.observations = []
         self.pending_move = None
@@ -104,7 +105,8 @@ class AdaptiveAgent(ReferenceAgent):
         available = turn_end - time.perf_counter()
         if not self.depleted and available >= .05:
             # Adapt only the extension's root budget. Reference stays at 256.
-            self.search.min_worlds = min(256, max(1, int(.4 * available / self.construction_estimate)))
+            self.search.min_worlds = min(self.worlds_ceiling,
+                                        max(1, int(.4 * available / self.construction_estimate)))
             loop_seconds = min(self.seconds, available * .5)
             search_end = min(hard_end, turn_end) - min(.03, available * .1)
             for evaluator in self.evaluators:
@@ -120,7 +122,7 @@ class AdaptiveAgent(ReferenceAgent):
                 events.append('search-deadline:' + type(error).__name__)
                 # A half-built gadget is not a valid blueprint for the next turn.
                 self.search = Search(self.side, self.recall, self.evaluators,
-                                     self.search.rng, 256, self.belief)
+                                     self.search.rng, self.worlds_ceiling, self.belief)
         if not metrics:
             self.fallbacks += 1
         self.last_metrics = {

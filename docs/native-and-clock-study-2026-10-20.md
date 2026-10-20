@@ -125,3 +125,51 @@ remains exposed for ablations. The strict reference does not use it.
 .venv/bin/python benchmarks/replay_reduction.py results/research-5001 \
   --repeats 3 --retained 128 4096 --output results/retention-ablation-5001.json
 ```
+
+## Fresh validation of the larger retained set
+
+Seeds 6001–6002, both colors, against the same frozen heuristic at 180+2:
+**4 wins, no losses, no forfeits**. Of 124 decisions, 56 used an approximate
+belief and 6 used the heuristic after depletion. There were eight capacity
+reductions and one depletion event. The longest decision took 4.077 seconds.
+
+This is a small fresh validation sample, not evidence of a 100% underlying win
+rate. It also uses different histories from the 128-state trial, so the
+fallback fractions cannot isolate the retention parameter. The controlled replay
+experiment above is the relevant comparison for that question.
+
+```sh
+.venv/bin/python benchmarks/reference_match.py --candidate research \
+  --pairs 2 --seed 6001 --seconds 1 --retained-worlds 4096 \
+  --baseline-root results/frozen-ff1fa97 \
+  --output results/research-retain4096-6001
+```
+
+## Clock stress
+
+Six games against the MIT capture baseline, seeds 8001–8003 in both colors,
+with **2 seconds initially and 0.05 seconds increment**. The requested search
+ceiling was five seconds, intentionally much larger than the usable turn budget.
+
+All six games completed normally, with no timeout, illegal move or protocol
+forfeit. The candidate won all six; this weak opponent and tiny sample primarily
+test operation under clock pressure.
+
+Across 143 decisions:
+
+- Maximum complete decision time: **0.0975 seconds**.
+- Smallest clock at a prompt: **1.0483 seconds**.
+- Nine preemptive belief reductions, no depleted-belief fallback.
+- Average search size: 2.90 infosets, reflecting the deliberate reduction in work.
+
+The controller preserved its clock by doing less work. These games did not
+exercise every emergency path: separate tests force an enumeration deadline,
+verify that it leaves the previous set intact, retry the missed observation,
+and verify a legal fallback with only 0.02 seconds available.
+
+```sh
+.venv/bin/python benchmarks/reference_match.py --candidate research \
+  --opponent capture --pairs 3 --seed 8001 --seconds 5 \
+  --retained-worlds 4096 --base-time 2 --increment .05 \
+  --output results/clock-stress-8001
+```

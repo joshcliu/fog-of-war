@@ -76,6 +76,8 @@ def main(agent_class=ReferenceAgent):
         parser.error('seconds, worlds, capacity and retained-worlds must be positive')
     if args.rounds is not None and args.rounds < 1:
         parser.error('rounds must be positive')
+    if agent_class is not ReferenceAgent and args.backend != 'native':
+        parser.error('the research bot requires --backend native')
     if sys.stdin.readline().strip() != 'fow':
         return
     side, _, increment = sys.stdin.readline().split()

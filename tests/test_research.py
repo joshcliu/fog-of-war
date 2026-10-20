@@ -31,6 +31,19 @@ class RepetitionTests(unittest.TestCase):
 
 @unittest.skipUnless(LIBRARY.exists() and (LIBRARY.parent/'stockfish14').exists(), 'run make reference-setup')
 class AdaptiveTests(unittest.TestCase):
+    def test_requested_root_target_is_respected(self):
+        bot = AdaptiveAgent(False, worlds=4, seconds=.02, rounds=2, parallel=False)
+        board = FowBoard()
+        try:
+            bot.observe(observation(board, False))
+            board.push_uci('e2e4')
+            bot.observe(observation(board, False))
+            bot.choose(180.)
+            self.assertGreater(len(bot.belief.positions), 4)
+            self.assertEqual(bot.last_metrics['rootWorlds'], 4)
+        finally:
+            bot.close()
+
     def test_clock_emergency_returns_legal_move_without_search(self):
         bot = AdaptiveAgent(True, seconds=5.)
         try:
