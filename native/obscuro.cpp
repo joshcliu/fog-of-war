@@ -9,6 +9,80 @@ using namespace obscuro;
 namespace {
 // Explicit, offline diagnostics. Never enabled by the arena protocol or launcher.
 int probe(const std::string& kind,const std::string& engine) {
+    if(kind=="belief-audit"){
+        // Offline only. Truth is used to measure coverage after reconstruction;
+        // it is never used by tracking, sampling, search, or the live protocol.
+        int side,stratified;size_t capacity,retained;uint64_t seed;
+        std::cin>>side>>capacity>>retained>>seed>>stratified;
+        Pool pool(side,capacity);RNG rng(seed);bool approximate=false;int reductions=0;
+        std::string line;std::getline(std::cin,line);
+        while(std::getline(std::cin,line)){
+            if(line.rfind("observe ",0)==0){
+                try{observe_pool(pool,line.substr(8));}
+                catch(const std::runtime_error& e){
+                    if(std::string(e.what())!="Native belief: capacity")throw;
+                    if(stratified){
+                        auto chosen=king_sample(pool.states,retained,side,rng,[](size_t){return true;});
+                        std::vector<size_t> indices;for(auto s:chosen)indices.push_back(s.index);
+                        if(fb_retain(&pool,indices.data(),indices.size()))throw std::runtime_error(pool.error);
+                    }else retain(pool,retained,rng);
+                    approximate=true;reductions++;observe_pool(pool,line.substr(8));
+                }
+            }else if(line.rfind("move ",0)==0)move_pool(pool,line.substr(5));
+            else if(line.rfind("coverage ",0)==0){
+                State truth=from_fen(line.substr(9));
+                Metrics m;m.set("positions",pool.states.size());m.set("reductions",reductions);
+                m.flag("containsTrueState",std::find(pool.states.begin(),pool.states.end(),truth)!=pool.states.end());
+                std::cout<<m.json()<<std::endl;
+            }
+            else if(line.rfind("audit ",0)==0){
+                std::istringstream in(line.substr(6));std::string selected,fen;in>>selected;std::getline(in,fen);
+                State truth=from_fen(fen);auto list=actions(pool.states.at(0));Vec loss(list.size());
+                bool contains=false;std::array<bool,64> kings{};
+                for(auto& state:pool.states){
+                    contains|=state==truth;U king=state.pieces[5]&state.colors[!side];
+                    if(king)kings[__builtin_ctzll(king)]=true;
+                    for(size_t a=0;a<list.size();a++){
+                        State child=::apply(state,list[a]);U own=child.pieces[5]&child.colors[side];
+                        loss[a]+=!own||attacked(child,__builtin_ctzll(own),!side);
+                    }
+                }
+                Metrics m,risks;
+                for(size_t a=0;a<list.size();a++)risks.set(uci(list[a]),loss[a]/pool.states.size());
+                m.fields["immediateLossFractions"]=risks.json();m.text("selectedMove",selected);
+                m.flag("containsTrueState",contains);m.flag("approximate",approximate);
+                m.set("reductions",reductions);m.set("positions",pool.states.size());
+                m.set("enemyKingLocations",std::count(kings.begin(),kings.end(),true));
+                Metrics comparisons;
+                for(bool stratify:{false,true}){
+                    double absolute_error=0.,coverage=0.;size_t n=std::min(size_t(256),pool.states.size());
+                    for(uint64_t trial=1;trial<=32;trial++){
+                        RNG random(trial);std::vector<SampledState> sample;
+                        if(stratify)sample=king_sample(pool.states,n,side,random,[](size_t){return true;});
+                        else for(auto i:sample_indices(pool.states.size(),n,random))sample.push_back({i,1.});
+                        Vec estimated(list.size());std::array<bool,64> seen{};
+                        for(auto item:sample){
+                            const auto& s=pool.states[item.index];U king=s.pieces[5]&s.colors[!side];
+                            if(king)seen[__builtin_ctzll(king)]=true;
+                            for(size_t a=0;a<list.size();a++){
+                                auto child=::apply(s,list[a]);U own=child.pieces[5]&child.colors[side];
+                                estimated[a]+=item.mass*(!own||attacked(child,__builtin_ctzll(own),!side))/n;
+                            }
+                        }
+                        for(size_t a=0;a<list.size();a++)
+                            absolute_error+=std::abs(estimated[a]-loss[a]/pool.states.size())/(32*list.size());
+                        coverage+=double(std::count(seen.begin(),seen.end(),true))/(32*std::count(kings.begin(),kings.end(),true));
+                    }
+                    Metrics stats;stats.set("meanAbsoluteLossFractionError",absolute_error);
+                    stats.set("meanEnemyKingLocationCoverage",coverage);
+                    stats.set("sampleSize",n);stats.set("repeats",32);
+                    comparisons.fields[stratify?"king":"uniform"]=stats.json();
+                }
+                m.fields["samplingComparison"]=comparisons.json();
+                std::cout<<m.json()<<std::endl;
+            }else if(!line.empty())throw std::runtime_error("Unknown belief audit command");
+        }return 0;
+    }
     if(kind=="evaluate"){
         Evaluator eval(engine);std::string fen;
         while(std::getline(std::cin,fen)){
@@ -108,6 +182,10 @@ int main(int argc,char** argv) {
             else if(flag=="--rounds"){options.rounds=int(integer(arg()));if(options.rounds<1)throw std::runtime_error("rounds must be positive");}
             else if(flag=="--retained-worlds")options.retained=size_t(integer(arg()));
             else if(flag=="--recovery-checkpoints")options.recovery_checkpoints=int(integer(arg()));
+            else if(flag=="--king-roots")options.king_roots=true;
+            else if(flag=="--king-retention")options.king_retention=true;
+            else if(flag=="--risk-guard")options.risk_guard=std::stod(arg());
+            else if(flag=="--queen-probe-opening")options.queen_probe_opening=true;
             else if(flag=="--serial")options.parallel=false;
             else if(flag=="--diagnostics")options.diagnostics=true;
             else if(flag=="--metrics")options.metrics=arg();
@@ -118,11 +196,14 @@ int main(int argc,char** argv) {
                 std::cout<<"Native Obscuro reconstruction\n"
                     <<"--mode reference|research --seconds 1 --worlds 256 --capacity 1000000\n"
                     <<"--seed 1 --serial --rounds N --engine PATH --metrics PATH --diagnostics\n"
-                    <<"Research: --retained-worlds 4096 --recovery-checkpoints 0|1|2\n";return 0;
+                    <<"Research: --retained-worlds 4096 --recovery-checkpoints 0|1|2\n"
+                    <<"Experimental: --king-roots --king-retention --risk-guard FRACTION --queen-probe-opening\n";return 0;
             }else throw std::runtime_error("Unknown option "+flag);
         }
         if(!std::isfinite(options.seconds)||options.seconds<=0||!options.worlds||!options.capacity||!options.retained||
-           options.recovery_checkpoints<0||options.recovery_checkpoints>2)throw std::runtime_error("Invalid budget or count");
+           options.recovery_checkpoints<0||options.recovery_checkpoints>2||
+           !std::isfinite(options.risk_guard)||options.risk_guard>1||options.risk_guard< -1)
+            throw std::runtime_error("Invalid budget or count");
         if(!diagnostic.empty())return probe(diagnostic,options.engine);
         std::string line;if(!std::getline(std::cin,line)||line!="fow")return 0;
         if(!std::getline(std::cin,line))throw std::runtime_error("Missing protocol header");

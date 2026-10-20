@@ -99,3 +99,21 @@ This is a port of our independent reconstruction, not the authors' source.
 Different random generators and asynchronous scheduling prevent bitwise equality
 of complete searches. The paper-fidelity limitations remain documented. Native
 assets are built locally; no arena upload or activation is part of this work.
+
+## October 20, 2026 — belief sampling and opponent exploitation study
+
+Tool: OpenAI Codex.
+
+Assistance: read Obscuro, depth-limited imperfect-information solving, DSMCP,
+and PSRO research; implemented optional king-stratified sampling and retention,
+an immediate-risk guard, and a forced queen-probe opening. Ran 80 local
+official-referee games, including a fresh-seed confirmation and clock checks,
+plus 96 offline reconstructions of recorded private histories. Added frozen
+source/binary provenance, game forensics, coverage diagnostics, and a compressed
+archive of the complete experimental evidence.
+
+Hidden referee boards were used only for offline evaluation. No candidate
+established an improvement over the incumbent, and no experimental option was
+enabled by default. These local results are not arena Elo estimates. The report
+records timing confounds, small-sample uncertainty, negative results, and
+unvalidated research hypotheses. No arena upload or activation was performed.

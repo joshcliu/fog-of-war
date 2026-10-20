@@ -127,3 +127,7 @@ remaining Python work and tests optional belief recovery
 the shared terminal-check optimization applies to both research bots.
 The [C++ port report](docs/cpp-port-2026-10-20.md) records the complete rewrite,
 differential validation, timings, and fresh local games.
+The [belief and opening study](docs/belief-sampling-study-2026-10-20.md) adds
+80 games, 96 matched-history reconstructions, and paper-informed research
+directions. None of its challengers established a strength improvement; all new
+experimental switches remain disabled by default.

@@ -118,9 +118,65 @@ void controllers() {
     catch(const std::runtime_error& e){failed=std::string(e.what())=="Native belief: capacity";}
     require(failed&&limited.states.size()==1&&limited.states[0]==start,"Strict capacity not transactional");
 }
+void sampling_checks() {
+    std::vector<State> threats{
+        from_fen("k7/8/8/8/8/8/5K2/7r w - - 0 1"),
+        from_fen("k6r/8/8/8/8/8/5K2/8 w - - 0 1")};
+    auto risks=immediate_loss_fractions(threats,{0,1},{parse_move("f2e1"),parse_move("f2e2")},true);
+    close_to(risks[0],.5);close_to(risks[1],0.);
+    require(guarded_choice(0,risks,{1.,0.},.05)==1,"Guard missed avoidable sampled exposure");
+    require(guarded_choice(0,risks,{1.,0.},.5)==0,"Guard changed an allowed move");
+    require(guarded_choice(1,{.5,.5},{1.,0.},0.)==1,"Guard broke a risk tie");
+    std::vector<State> population;
+    // A 99:1 imbalance: the rare king location must survive coverage sampling,
+    // while inverse-inclusion weighting preserves its 1% contribution.
+    for(int i=0;i<100;i++){
+        State s=from_fen(i==99?"7k/8/8/8/8/8/8/K7 w - - 0 1":"k7/8/8/8/8/8/8/K7 w - - 0 1");
+        s.halfmove=i;population.push_back(s);
+    }
+    RNG rng(42);
+    for(int trial=0;trial<50;trial++){
+        auto selected=king_sample(population,10,true,rng,[](size_t){return true;});
+        std::unordered_set<size_t> unique;double mass=0.,rare=0.;
+        for(auto s:selected){unique.insert(s.index);mass+=s.mass;if(s.index==99)rare+=s.mass;}
+        require(unique.size()==10,"Stratified sample duplicates");
+        close_to(mass,10.);close_to(rare/mass,.01);
+    }
+    auto filtered=king_sample(population,200,true,rng,[](size_t i){return i>=95;});
+    require(filtered.size()==5,"Sampler ignored accept predicate");
+    for(auto s:filtered){require(s.index>=95,"Filtered state sampled");close_to(s.mass,1.);}
+    auto small=king_sample(population,1,true,rng,[](size_t){return true;});
+    require(small.size()==1&&small[0].mass==1.,"Insufficient-budget uniform fallback");
+    bool expired=false;
+    try{king_sample(population,10,true,rng,[](size_t){return true;},now()-1.);}
+    catch(const Deadline&){expired=true;}
+    require(expired,"Sampler ignored deadline");
+    // Validate integration into both components of the fresh-root prior.
+    Pool pool(true,1000);pool.states=population;
+    Recall recall;RNG search_rng(9);std::vector<std::unique_ptr<Evaluator>> eval;
+    eval.push_back(std::make_unique<Evaluator>("",true));
+    Search search(true,recall,eval,search_rng,10);search.king_sampling=true;
+    search.construct(pool,recall.append(0,"fixture"));double rare_prior=0.;
+    for(auto& g:search.groups)if(g.roots[0].node->board.pieces[5]&g.roots[0].node->board.colors[false]&bit(63))
+        rare_prior+=g.prior;
+    close_to(rare_prior,.01);
+}
+void opening_checks() {
+    Options opt;opt.adaptive=true;opt.queen_probe_opening=true;opt.rounds=2;opt.worlds=4;opt.parallel=false;
+    Agent bot(true,opt,true);State board=bot.belief.states[0];
+    bot.observe(observation(board,true));auto first=bot.choose(180.);
+    require(uci(first)=="c2c4","White probe did not start c4");
+    bot.record_move(first);board=::apply(board,first);bot.observe(observation(board,true));
+    board=::apply(board,parse_move("d7d5"));bot.observe(observation(board,true));
+    auto second=bot.choose(180.);require(uci(second)=="d1a4","White probe did not follow Qa4");
+    require(std::find(bot.belief.states.begin(),bot.belief.states.end(),board)!=bot.belief.states.end(),
+            "Opening override corrupted belief tracking");
+    if(bot.last_metrics.fields.at("openingOverride")=="true")
+        require(bot.search->roots.empty(),"Opening retained an unexecuted blueprint");
+}
 }
 int main() {
     initialize();
-    try{structural();gadgets();controllers();std::cout<<"Native structural, gadget, repetition, recovery and deadline checks passed\n";}
+    try{structural();gadgets();controllers();sampling_checks();opening_checks();std::cout<<"Native structural, gadget, repetition, recovery, sampling, opening and deadline checks passed\n";}
     catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;}
 }

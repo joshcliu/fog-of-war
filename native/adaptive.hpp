@@ -155,10 +155,12 @@ struct Recovery {
 };
 struct Options {
     bool adaptive=false,parallel=true,diagnostics=false;
+    bool king_roots=false,king_retention=false;
+    bool queen_probe_opening=false;
     int rounds=0,recovery_checkpoints=0;
     size_t worlds=256,capacity=1000000,retained=4096;
     uint64_t seed=1;
-    double seconds=1.;
+    double seconds=1.,risk_guard=-1.;
     std::string engine,metrics;
 };
 class Agent {
@@ -168,7 +170,7 @@ public:
     Pool belief;
     Recall recall;Hist history=0;
     std::vector<std::unique_ptr<Evaluator>> evaluators;
-    RNG rng,sampling;
+    RNG rng,sampling,safety;
     Fallback fallback;
     Recovery recovery;
     std::unique_ptr<Search> search;
@@ -176,25 +178,37 @@ public:
     std::optional<Move> pending_move;
     size_t peak=1;
     bool approximate=false,depleted=false;
-    int reductions=0,fallbacks=0;
+    int reductions=0,fallbacks=0,own_moves=0;
     double increment=2.,construction_estimate=.003;
     Metrics last_metrics;
     Agent(bool side_,const Options& opt,bool mock=false):
         side(side_),options(opt),belief(side,opt.capacity),rng(opt.seed),sampling(opt.seed^0x9e3779b97f4a7c15ULL),
+        safety(opt.seed^0xd1b54a32d192ed03ULL),
         fallback(side,rng()),recovery(belief,sampling) {
         recovery.limit=opt.recovery_checkpoints;
         for(int i=0;i<2;i++)evaluators.push_back(std::make_unique<Evaluator>(opt.engine,mock));
         reset_search();
     }
-    void reset_search(){search=std::make_unique<Search>(side,recall,evaluators,rng,options.worlds);}
+    void reset_search(){
+        search=std::make_unique<Search>(side,recall,evaluators,rng,options.worlds);
+        search->king_sampling=options.king_roots;
+    }
     void observe(const std::string& view){observations.push_back(view);}
     void reduce(double deadline,std::optional<size_t> cursor={}) {
         size_t count=std::min({options.retained,std::max(size_t(1),belief.capacity/64),
             size_t(std::max(32.,std::max(0.,deadline-now())*16000))});
         if(deadline-now()>.1+belief.states.size()*1e-7)recovery.save(cursor);
-        retain(belief,count,sampling);approximate=true;reductions++;
+        if(options.king_retention&&count<belief.states.size()&&deadline-now()>.05){
+            try{
+                auto selected=king_sample(belief.states,count,side,sampling,[](size_t){return true;},deadline-.02);
+                std::vector<size_t> indices;for(auto s:selected)indices.push_back(s.index);
+                if(fb_retain(&belief,indices.data(),indices.size()))throw std::runtime_error(belief.error);
+            }catch(const Deadline&){retain(belief,count,sampling);}
+        }else retain(belief,count,sampling);
+        approximate=true;reductions++;
     }
     void record_move(Move move) {
+        own_moves++;
         if(options.adaptive){pending_move=move;fallback.record(move);}
         else move_pool(belief,uci(move));
         history=recall.append(history,"a:"+uci(move));
@@ -267,6 +281,44 @@ public:
                 double cleanup=now();reset_search();
                 recall.prune({history},std::min(hard_end-.005,now()+.02));
                 last_metrics.set("cleanupSeconds",now()-cleanup);
+            }
+        }
+        if(solved&&options.risk_guard>=0&&turn_end-now()>.005){
+            double audit_start=now();
+            try{
+                auto indices=sample_indices(belief.states.size(),512,safety);
+                auto& info=*search->actual;
+                auto losses=immediate_loss_fractions(belief.states,indices,info.actions,side,std::min(turn_end,now()+.03));
+                size_t chosen=0;
+                while(chosen<info.actions.size()&&uci(info.actions[chosen])!=uci(move))chosen++;
+                if(chosen==info.actions.size())throw std::runtime_error("Safety move outside infoset");
+                size_t revised=guarded_choice(chosen,losses,info.utilities,options.risk_guard);
+                last_metrics.flag("riskOverride",revised!=chosen);
+                last_metrics.set("riskSampleSize",indices.size());
+                last_metrics.set("originalLossFraction",losses[chosen]);
+                last_metrics.set("guardedLossFraction",losses[revised]);
+                last_metrics.text("unguardedMove",uci(move));
+                move=info.actions[revised];
+                if(revised!=chosen){
+                    // The stored CFR blueprint is still used for subgame reuse;
+                    // diagnostics distinguish that plan from the executed policy.
+                    last_metrics.fields["strategy"]="{"+quote(uci(move))+":1}";
+                    last_metrics.set("mixedActions",1);
+                }
+            }catch(const Deadline&){last_metrics.flag("riskAuditAborted",true);}
+            last_metrics.set("riskAuditSeconds",now()-audit_start);
+        }
+        if(options.queen_probe_opening&&side&&own_moves<2){
+            const char* requested=own_moves==0?"c2c4":"d1a4";
+            auto legal=fallback.scores();
+            for(auto& [candidate,score]:legal)if(uci(candidate)==requested){
+                (void)score;last_metrics.text("openingOriginalMove",uci(move));
+                bool changed=uci(move)!=requested;last_metrics.flag("openingOverride",changed);
+                move=candidate;last_metrics.fields["strategy"]="{"+quote(requested)+":1}";
+                last_metrics.set("mixedActions",1);
+                // This forced action is not the solved blueprint. Start a new
+                // tree next turn, retaining the real observations and own moves.
+                if(changed)reset_search();break;
             }
         }
         if(!solved)fallbacks++;

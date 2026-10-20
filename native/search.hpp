@@ -1,6 +1,7 @@
 // Native port of reference/search.py. Values are from the searching player's side.
 #pragma once
 #include "runtime.hpp"
+#include "sampling.hpp"
 
 namespace obscuro {
 struct Recall {
@@ -90,7 +91,7 @@ struct Node {
 };
 struct Root {
     NodePtr node;
-    double counter_reach=1.,opponent_reach=1.,gift=0.;
+    double counter_reach=1.,opponent_reach=1.,gift=0.,sampling_mass=1.;
     std::optional<double> alternate;
     bool fresh=false;
     explicit Root(NodePtr n):node(std::move(n)){}
@@ -165,6 +166,7 @@ public:
     std::vector<std::unique_ptr<Evaluator>>& evaluators;
     RNG& rng;
     size_t min_worlds;
+    bool king_sampling=false;
     std::vector<Root> roots;
     std::map<Identity,std::shared_ptr<Info>> infos;
     std::vector<Group> groups;
@@ -275,13 +277,17 @@ public:
         std::unordered_set<State,Hash> represented;size_t in_actual=0;
         for(auto& r:next)if(r.node->histories[me]==history){represented.insert(r.node->board);in_actual++;}
         size_t goal=std::min(belief.states.size(),min_worlds);
-        auto picked=sample_indices(belief.states.size(),goal>in_actual?goal-in_actual:0,rng,
-            [&](size_t index){return !represented.count(belief.states[index]);});
+        auto accept=[&](size_t index){return !represented.count(belief.states[index]);};
+        size_t wanted=goal>in_actual?goal-in_actual:0;
+        std::vector<SampledState> picked;
+        if(king_sampling&&wanted)
+            picked=king_sample(belief.states,wanted,me,rng,accept,hard_deadline);
+        else for(auto index:sample_indices(belief.states.size(),wanted,rng,accept))picked.push_back({index,1.});
         carried=next.size();outside_actual=carried-in_actual;fresh_roots=picked.size();
-        for(auto index:picked){
-            auto& board=belief.states[index];std::array<Hist,2> h{};
+        for(auto selected:picked){
+            auto& board=belief.states[selected.index];std::array<Hist,2> h{};
             h[me]=history;h[!me]=recall.append(0,"fresh:"+std::to_string(generation)+":"+to_fen(board));
-            Root root(leaf(board,h));root.fresh=true;next.push_back(std::move(root));
+            Root root(leaf(board,h));root.fresh=true;root.sampling_mass=selected.mass;next.push_back(std::move(root));
         }
         if(next.empty())throw std::runtime_error("Empty search root");
         roots=std::move(next);infos.clear();phase="register";
@@ -307,18 +313,27 @@ public:
             if(added)groups.emplace_back();
             groups[it->second].roots.push_back(r);
         }
-        Vec y;
+        Vec y,coverage;
         for(auto& g:groups){
-            double reach=0.;
-            for(auto& r:g.roots){g.chance.push_back(r.counter_reach);reach=std::max(reach,r.opponent_reach);}
+            double reach=0.,mass=0.;
+            for(auto& r:g.roots){
+                g.chance.push_back(r.counter_reach);
+                reach=std::max(reach,r.opponent_reach*(king_sampling?r.sampling_mass:1.));
+            }
+            for(auto& r:g.roots)mass+=r.sampling_mass;
             g.chance=normalized(std::move(g.chance));
             for(size_t i=0;i<g.roots.size();i++){
                 auto& r=g.roots[i];g.alt+=g.chance[i]*r.alternate.value_or(std::min(r.node->value,previous_value));
             }
             y.push_back(reach);
+            // Fresh roots each form a new opponent infoset. Correct their
+            // fresh-root prior for stratification. Carried groups keep
+            // their original mass (1); their reach/gift machinery is unchanged.
+            coverage.push_back(mass/g.roots.size());
         }
         y=normalized(std::move(y));
-        for(size_t i=0;i<groups.size();i++)groups[i].prior=.5*(y[i]+1./groups.size());
+        coverage=normalized(std::move(coverage));
+        for(size_t i=0;i<groups.size();i++)groups[i].prior=.5*(y[i]+(king_sampling?coverage[i]:1./groups.size()));
         selector=std::make_shared<Info>(Identity{!me,generation},std::vector<Move>(groups.size()));
         update_reaches();
     }
@@ -428,6 +443,7 @@ public:
         m.set("iterations",iterations-bi);m.set("expansions",expansions-be);
         m.set("constructionSeconds",constructed-start);m.set("searchSeconds",now()-start);m.set("pmax",pmax);
         m.set("recallEntries",recall.links.size());
+        if(king_sampling)m.text("rootSampling","king");
         m.set("mixedActions",std::count_if(played.begin(),played.end(),[](double p){return p>0;}));
         Metrics strategy;for(size_t i=0;i<played.size();i++)if(played[i]>0)strategy.set(uci(actual->actions[i]),played[i]);
         m.fields["strategy"]=strategy.json();return {actual->actions.at(choice),m};
