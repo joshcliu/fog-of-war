@@ -203,6 +203,8 @@ int main(int argc,char** argv) {
             else if(flag=="--king-retention")options.king_retention=true;
             else if(flag=="--risk-guard")options.risk_guard=std::stod(arg());
             else if(flag=="--queen-probe-opening")options.queen_probe_opening=true;
+            else if(flag=="--opening-d4")options.opening_d4=true;
+            else if(flag=="--opening-black-mix")options.opening_black_mix=true;
             else if(flag=="--opponent-model")options.opponent_model=true;
             else if(flag=="--model-uniform"){options.opponent_model=true;options.model_uniform=true;}
             else if(flag=="--threat-retention")options.threat_retention=true;
@@ -220,6 +222,7 @@ int main(int argc,char** argv) {
                     <<"--seed 1 --serial --rounds N --engine PATH --metrics PATH --diagnostics\n"
                     <<"Research: --retained-worlds 4096 --recovery-checkpoints 0|1|2\n"
                     <<"Experimental: --king-roots --king-retention --risk-guard FRACTION --queen-probe-opening\n"
+                    <<"Arena opening experiments: --opening-d4 --opening-black-mix (first move only)\n"
                     <<"Knowledge experiments: --opponent-model --model-uniform --threat-retention --continuations\n"
                     <<"Continuation safety: --continuation-risk-cap FRACTION\n";return 0;
             }else throw std::runtime_error("Unknown option "+flag);
@@ -229,6 +232,8 @@ int main(int argc,char** argv) {
            !std::isfinite(options.risk_guard)||options.risk_guard>1||options.risk_guard< -1||
            !std::isfinite(options.continuation_risk_cap)||options.continuation_risk_cap>1||options.continuation_risk_cap< -1)
             throw std::runtime_error("Invalid budget or count");
+        if(options.queen_probe_opening&&options.opening_d4)
+            throw std::runtime_error("Conflicting White opening experiments");
         if(!diagnostic.empty())return probe(diagnostic,options.engine);
         std::string line;if(!std::getline(std::cin,line)||line!="fow")return 0;
         if(!std::getline(std::cin,line))throw std::runtime_error("Missing protocol header");

@@ -173,6 +173,28 @@ void opening_checks() {
             "Opening override corrupted belief tracking");
     if(bot.last_metrics.fields.at("openingOverride")=="true")
         require(bot.search->roots.empty(),"Opening retained an unexecuted blueprint");
+    opt.queen_probe_opening=false;opt.opening_d4=true;
+    Agent d4(true,opt,true);d4.observe(observation(d4.belief.states[0],true));
+    require(uci(d4.choose(180.))=="d2d4","d4 opening not executed");
+    opt.opening_d4=false;opt.opening_black_mix=true;
+    std::unordered_set<std::string> selected;
+    for(int seed=1;seed<=8;seed++){
+        opt.seed=seed;Agent mixed(false,opt,true);
+        State initial=mixed.belief.states[0];
+        mixed.observe(observation(initial,false));
+        initial=::apply(initial,parse_move("d2d4"));
+        mixed.observe(observation(initial,false));
+        auto action=mixed.choose(180.);auto text=uci(action);
+        require(text=="c7c6"||text=="g8f6","Black mixture chose outside its support");
+        selected.insert(text);mixed.record_move(action);
+        initial=::apply(initial,action);mixed.observe(observation(initial,false));
+        initial=::apply(initial,parse_move("b1c3"));mixed.observe(observation(initial,false));
+        (void)mixed.choose(180.);
+        require(!mixed.last_metrics.fields.count("openingRequestedMove"),"Opening repeated on turn two");
+        require(std::find(mixed.belief.states.begin(),mixed.belief.states.end(),initial)!=mixed.belief.states.end(),
+                "One-move opening corrupted private-history tracking");
+    }
+    require(selected.size()==2,"Mixture fixture failed to cover both opening families");
 }
 void knowledge_checks() {
     State a=from_fen("r6k/8/8/8/8/8/8/K7 w - - 0 1");

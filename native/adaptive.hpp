@@ -158,6 +158,8 @@ struct Options {
     bool adaptive=false,parallel=true,diagnostics=false;
     bool king_roots=false,king_retention=false;
     bool queen_probe_opening=false;
+    // Optional one-move experiments motivated by public arena replays.
+    bool opening_d4=false,opening_black_mix=false;
     bool opponent_model=false,model_uniform=false,threat_retention=false,continuations=false;
     int rounds=0,recovery_checkpoints=0;
     size_t worlds=256,capacity=1000000,retained=4096;
@@ -361,11 +363,20 @@ public:
             }
             last_metrics.set("continuationSeconds",now()-begin);
         }
-        if(options.queen_probe_opening&&side&&own_moves<2){
-            const char* requested=own_moves==0?"c2c4":"d1a4";
+        std::string requested;
+        if(options.queen_probe_opening&&side&&own_moves<2)
+            requested=own_moves==0?"c2c4":"d1a4";
+        if(options.opening_d4&&side&&own_moves==0)requested="d2d4";
+        if(options.opening_black_mix&&!side&&own_moves==0){
+            // Independent of the search random stream and sampled once per game.
+            RNG opening_rng(options.seed^0x8ebc6af09c88c6e3ULL);
+            requested=(opening_rng()&1)?"c7c6":"g8f6";
+        }
+        if(!requested.empty()){
             auto legal=fallback.scores();
             for(auto& [candidate,score]:legal)if(uci(candidate)==requested){
                 (void)score;last_metrics.text("openingOriginalMove",uci(move));
+                last_metrics.text("openingRequestedMove",requested);
                 bool changed=uci(move)!=requested;last_metrics.flag("openingOverride",changed);
                 move=candidate;last_metrics.fields["strategy"]="{"+quote(requested)+":1}";
                 last_metrics.set("mixedActions",1);

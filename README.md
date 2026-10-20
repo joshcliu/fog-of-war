@@ -137,3 +137,9 @@ and a risk check on continuation overrides. It separates screening, fresh-seed
 confirmation, longer search budgets, and short-clock checks across 128 games.
 Prediction quality improved, but no challenger established stronger play.
 These features remain opt-in; the original Adaptive remains the default.
+
+The [public arena scouting study](docs/arena-scout-2026-10-20.md) examines 110
+top-team replays, mixed opening choices, castling, and hidden-defender traps.
+Its 16-game opening screen did not establish an improvement. The reproducible
+collector and replay analysis support ongoing scouting; experimental opening
+flags remain disabled by default.

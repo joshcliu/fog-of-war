@@ -150,3 +150,28 @@ loss-position reconstructions. All 62 local tests and native undefined-behavior
 checks passed. No challenger established a strength improvement, so the default
 remains unchanged. A state-by-state safety veto is a documented future
 hypothesis, not an implemented or validated result of this study.
+
+## October 20, 2026 — public arena scouting and opening ablations
+
+Tool: OpenAI Codex.
+
+Assistance: read the official public API documentation, inspected replays in
+the browser from player and true-state perspectives, and collected the newest
+16 games per color for each of the top four current bot versions. Deduplicated
+the sample to 110 games, reconstructed all boards, compared openings under
+identical private observation histories, and analyzed hidden-attacker endings.
+No team token or private opponent source code was used.
+
+Implemented default-off first-move d4 and c6/Nf6 opening experiments, with
+independent seeded randomness, legal-action checks and search-tree reset on
+override. Ran a predeclared, interleaved 16-game local screen with matched-color
+controls and frozen code. Neither variant met the advancement threshold, and
+the incumbent remained unchanged. All 62 tests and native undefined-behavior
+checks passed. Public tactics also motivated two offline private-history
+reconstructions through our tracker; those do not reproduce the arena teams'
+internal beliefs or establish how our full bot would play those histories.
+
+Preserved public replays, local games, diagnostics, source hashes and negative
+results. Set up a daily review in this thread, reporting useful new findings.
+No bot was uploaded or activated. See the public arena scouting report for
+sample limitations, tactical examples, and experimental results.
