@@ -135,6 +135,36 @@ class NativeTests(unittest.TestCase):
         finally:
             native.close()
 
+    def test_deadline_keeps_previous_complete_set_then_can_retry(self):
+        native = NativeBelief(False)
+        board = FowBoard()
+        native.observe(observation(board, False))
+        with self.assertRaises(TimeoutError):
+            native.observe(observation(board, False), seconds=0.)
+        interrupted = False
+        try:
+            for uci in ['g1f3', 'g8f6', 'b1c3', 'b8c6', 'f3g1', 'f6g8',
+                        'c3b1', 'c6b8', 'g1f3', 'g8f6']:
+                mover = board.turn
+                move = chess.Move.from_uci(uci)
+                if not mover:
+                    native.record_move(move)
+                before = set(native.positions) if mover and len(native.positions) > 1024 else None
+                board.push(move)
+                view = observation(board, False)
+                if before is not None:
+                    with self.assertRaises(TimeoutError):
+                        native.observe(view, seconds=1e-12)
+                    self.assertEqual(set(native.positions), before)
+                    native.observe(view)
+                    self.assertIn(key(board), set(native.positions))
+                    interrupted = True
+                    break
+                native.observe(view)
+            self.assertTrue(interrupted, 'fixture must grow enough to exercise the native timer')
+        finally:
+            native.close()
+
 
 if __name__ == '__main__':
     unittest.main()

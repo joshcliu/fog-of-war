@@ -71,6 +71,8 @@ class NativeBelief:
         return FowBoard(out.value.decode())
 
     def observe(self, view, seconds=None):
+        if seconds is not None and seconds <= 0:
+            raise TimeoutError('No enumeration time remaining')
         started = time.perf_counter()
         try:
             self.checked(self.lib.fb_observe(self.handle, view.encode(), seconds or 0.))

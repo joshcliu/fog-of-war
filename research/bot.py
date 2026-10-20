@@ -22,6 +22,7 @@ class AdaptiveAgent(ReferenceAgent):
         if not hasattr(self.belief, 'retain_sample'):
             raise ValueError('The research bot requires --backend native')
         self.increment = 2.
+        self.retained_worlds = 4096
         self.fallback = Agent(self.side, seed=self.search.rng.getrandbits(64), mode='visible')
         self.observations = []
         self.pending_move = None
@@ -31,6 +32,15 @@ class AdaptiveAgent(ReferenceAgent):
         self.fallbacks = 0
         self.sampling = random.Random(self.search.rng.getrandbits(64))
         self.construction_estimate = .003  # seconds per fresh world, updated online
+
+    def reduce_belief(self, deadline):
+        # Budget limits the approximation as well. Allow for generating many
+        # successors per retained state and for the native deadline check.
+        count = min(self.retained_worlds, max(1, self.belief.capacity // 64),
+                    max(32, int(max(0., deadline-time.perf_counter()) * 16000)))
+        self.belief.retain_sample(count, self.sampling)
+        self.approximate = True
+        self.reductions += 1
 
     def observe(self, view):
         self.observations.append(view)
@@ -59,9 +69,7 @@ class AdaptiveAgent(ReferenceAgent):
             self.depleted = True
             events.append('clock-emergency')
         if not self.depleted and len(self.belief.positions) > 8192 and turn_budget < .5:
-            self.belief.retain_sample(128, self.sampling)
-            self.approximate = True
-            self.reductions += 1
+            self.reduce_belief(hard_end)
             events.append('pre-move-clock-reduction')
         if self.pending_move is not None and not self.depleted:
             self.belief.record_move(self.pending_move)
@@ -79,9 +87,7 @@ class AdaptiveAgent(ReferenceAgent):
             except (BeliefLimit, TimeoutError) as error:
                 # Native updates are transactional: sample the last complete set,
                 # then apply the SAME missed observation, never skip evidence.
-                self.belief.retain_sample(128, self.sampling)
-                self.approximate = True
-                self.reductions += 1
+                self.reduce_belief(hard_end)
                 events.append(type(error).__name__)
                 try:
                     self.belief.observe(view, seconds=max(.001, min(.05, hard_end-time.perf_counter())))
@@ -125,6 +131,7 @@ class AdaptiveAgent(ReferenceAgent):
             'beliefSeconds': belief_seconds, 'beliefPeak': self.belief.peak,
             'approximateBelief': self.approximate, 'depleted': self.depleted,
             'reductions': self.reductions, 'fallbacks': self.fallbacks,
+            'retainedWorldsLimit': self.retained_worlds,
             'fallback': not bool(metrics), 'resourceEvents': events,
             'decisionSeconds': time.perf_counter()-started,
             'clockAtPrompt': remaining, 'turnBudget': turn_budget,

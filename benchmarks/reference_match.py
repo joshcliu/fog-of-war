@@ -47,6 +47,7 @@ def main():
     parser.add_argument('--seconds',type=float,default=5.)
     parser.add_argument('--worlds',type=int,default=256)
     parser.add_argument('--capacity',type=int,default=1_000_000)
+    parser.add_argument('--retained-worlds',type=int,default=4096)
     parser.add_argument('--candidate',choices=['reference','research'],default='reference')
     parser.add_argument('--opponent',choices=['belief','capture','reference'],default='belief')
     parser.add_argument('--baseline-root',type=Path,help='Frozen checkout for the heuristic comparator')
@@ -56,7 +57,7 @@ def main():
     parser.add_argument('--rounds',type=int)
     parser.add_argument('--output',type=Path)
     args=parser.parse_args()
-    if min(args.pairs,args.seconds,args.worlds,args.capacity,args.max_plies,args.base_time)<=0 or args.increment<0:
+    if min(args.pairs,args.seconds,args.worlds,args.capacity,args.retained_worlds,args.max_plies,args.base_time)<=0 or args.increment<0:
         parser.error('budgets and counts must be positive, increment nonnegative')
     stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
     output=(args.output or ROOT/'results'/f'{stamp}-reference-vs-{args.opponent}').resolve()
@@ -81,6 +82,7 @@ def main():
             metrics_path=output/f'{seed}-{color}-metrics.jsonl'
             candidate=[sys.executable,'-u',str(ROOT/f'{args.candidate}/bot.py'),'--seed',str(2*seed),
                        '--seconds',str(args.seconds),'--worlds',str(args.worlds),'--capacity',str(args.capacity),
+                       '--retained-worlds',str(args.retained_worlds),
                        '--metrics',str(metrics_path)]
             if args.rounds:
                 candidate+=['--rounds',str(args.rounds),'--serial']

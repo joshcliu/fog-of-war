@@ -130,7 +130,9 @@ reference. It budgets a turn using the increment plus 1/35 of the remaining bank
 reserves response time, estimates root-construction cost, and can reduce the
 number of fresh roots. It checks a deadline during native enumeration and search.
 If enumeration exceeds its capacity or time allocation, it uniformly retains
-128 states from the last complete set and retries the same observation. This is
+up to 4,096 states from the last complete set and retries the same observation.
+`--retained-worlds` controls this ceiling; the initial experiment used 128.
+The allowance is reduced further when the remaining clock or capacity is small. This is
 explicitly logged as approximation; it can exclude the true state. An empty set
 or exhausted search uses the observation-only heuristic from `agent/policy.py`.
 The heuristic itself receives no hidden board.

@@ -68,10 +68,12 @@ def main(agent_class=ReferenceAgent):
     parser.add_argument('--diagnostics', action='store_true')
     parser.add_argument('--engine', type=Path)
     parser.add_argument('--backend', choices=['native', 'python'], default='native')
+    parser.add_argument('--retained-worlds', type=int, default=4096,
+                        help='Research extension only: hypotheses to retain after a resource limit')
     parser.add_argument('--metrics', type=Path, help='Local JSONL diagnostics file (benchmark only)')
     args = parser.parse_args()
-    if min(args.seconds, args.worlds, args.capacity) <= 0:
-        parser.error('seconds, worlds and capacity must be positive')
+    if min(args.seconds, args.worlds, args.capacity, args.retained_worlds) <= 0:
+        parser.error('seconds, worlds, capacity and retained-worlds must be positive')
     if args.rounds is not None and args.rounds < 1:
         parser.error('rounds must be positive')
     if sys.stdin.readline().strip() != 'fow':
@@ -80,6 +82,7 @@ def main(agent_class=ReferenceAgent):
     bot = agent_class(side == 'w', args.seed, args.seconds, args.worlds,
                       args.capacity, args.rounds, not args.serial, args.engine, args.backend)
     bot.increment = float(increment)
+    bot.retained_worlds = args.retained_worlds
     try:
         print('ready', flush=True)
         pending = []
