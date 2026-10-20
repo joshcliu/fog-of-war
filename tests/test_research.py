@@ -10,6 +10,7 @@ from reference.search import repeated, repetition_key
 from reference.belief import BeliefLimit, key
 from reference.native import NativeBelief, LIBRARY
 from research.bot import AdaptiveAgent
+from research.recovery import Recovery
 
 
 class RepetitionTests(unittest.TestCase):
@@ -31,6 +32,83 @@ class RepetitionTests(unittest.TestCase):
 
 @unittest.skipUnless(LIBRARY.exists() and (LIBRARY.parent/'stockfish14').exists(), 'run make reference-setup')
 class AdaptiveTests(unittest.TestCase):
+    def test_depleted_agent_replays_deferred_move_and_both_views_before_search(self):
+        bot = AdaptiveAgent(False, seconds=.02, worlds=4, rounds=2, parallel=False)
+        bot.recovery.limit = 2
+        board = FowBoard()
+        try:
+            bot.observe(observation(board, False))
+            board.push_uci('e2e4')
+            bot.observe(observation(board, False))
+            bot.choose(180.)
+            bot.recovery.save()
+            bot.depleted = True
+            bot.record_move(chess.Move.from_uci('d7d5'))
+            board.push_uci('d7d5')
+            after_own = observation(board, False)
+            bot.observe(after_own)
+            board.push_uci('e4d5')
+            bot.observe(observation(board, False))
+            move = bot.choose(180.)
+            self.assertIn(key(board), set(bot.belief.positions))
+            self.assertIn(move, fow_moves(board))
+            self.assertFalse(bot.last_metrics['depleted'])
+            self.assertFalse(bot.last_metrics['fallback'])
+            self.assertEqual(bot.last_metrics['recoverySuccesses'], 1)
+            self.assertEqual(bot.recovery.operations[-3:], [
+                ('move', 'd7d5'),
+                ('observe', after_own),
+                ('observe', observation(board, False))])
+        finally:
+            bot.close()
+
+    def test_recovery_replays_own_move_and_new_evidence_from_broad_checkpoint(self):
+        belief = NativeBelief(False)
+        recovery = Recovery(belief, random.Random(8))
+        board = FowBoard()
+        try:
+            belief.observe(observation(board, False))
+            board.push_uci('e2e4')
+            belief.observe(observation(board, False))
+            recovery.save()
+            wrong = FowBoard()
+            wrong.push_uci('e2e3')
+            index = next(i for i, b in enumerate(belief.positions.values()) if key(b) == key(wrong))
+            with patch.object(recovery.rng, 'sample', return_value=[index]):
+                belief.retain_sample(1, recovery.rng)
+            move = chess.Move.from_uci('d7d5')
+            recovery.record('move', move.uci())
+            belief.record_move(move)
+            board.push(move)
+            view = observation(board, False)
+            recovery.record('observe', view)
+            with self.assertRaisesRegex(RuntimeError, 'empty'):
+                belief.observe(view)
+            self.assertTrue(recovery.recover(time.perf_counter()+2., 100, max_attempts=1))
+            self.assertIn(key(board), set(belief.positions))
+            self.assertTrue(all(observation(b, False) == view for b in belief.positions.values()))
+            self.assertEqual(recovery.successes, 1)
+        finally:
+            recovery.close()
+            belief.close()
+
+    def test_failed_recovery_is_transactional_and_deadline_is_respected(self):
+        belief = NativeBelief(True)
+        recovery = Recovery(belief, random.Random(1))
+        try:
+            belief.observe(observation(FowBoard(), True))
+            recovery.save()
+            recovery.record('observe', '?'*64)  # impossible: all our pieces are visible
+            before = set(belief.positions)
+            self.assertFalse(recovery.recover(time.perf_counter()+1., 64, max_attempts=2))
+            self.assertEqual(recovery.last_attempts, 2)
+            self.assertEqual(set(belief.positions), before)
+            self.assertFalse(recovery.recover(time.perf_counter()-1., 64))
+            self.assertEqual(recovery.last_attempts, 0)
+        finally:
+            recovery.close()
+            belief.close()
+
     def test_requested_root_target_is_respected(self):
         bot = AdaptiveAgent(False, worlds=4, seconds=.02, rounds=2, parallel=False)
         board = FowBoard()

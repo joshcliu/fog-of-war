@@ -113,6 +113,26 @@ class NativeTests(unittest.TestCase):
         finally:
             native.close()
 
+    def test_clone_preserves_pending_move_and_is_independent(self):
+        board = FowBoard()
+        self.native.observe(observation(board, True))
+        move = chess.Move.from_uci('e2e4')
+        self.native.record_move(move)
+        clone = self.native.clone()
+        try:
+            before = set(self.native.positions)
+            board.push(move)
+            clone.observe(observation(board, True))
+            board.push_uci('e7e5')
+            clone.observe(observation(board, True))
+            self.assertIn(key(board), set(clone.positions))
+            self.assertEqual(set(self.native.positions), before)
+            self.native.adopt(clone)
+            self.assertIn(key(board), set(self.native.positions))
+            self.assertIsNone(clone.handle)
+        finally:
+            clone.close()
+
     def test_uniform_sampling_without_replacement_and_exclusions(self):
         native = NativeBelief(False)
         try:

@@ -14,6 +14,7 @@ from policy import Agent
 from reference.belief import BeliefLimit
 from reference.bot import ReferenceAgent, main
 from reference.search import Search, SearchDeadline
+from research.recovery import Recovery
 
 
 class AdaptiveAgent(ReferenceAgent):
@@ -33,12 +34,25 @@ class AdaptiveAgent(ReferenceAgent):
         self.fallbacks = 0
         self.sampling = random.Random(self.search.rng.getrandbits(64))
         self.construction_estimate = .003  # seconds per fresh world, updated online
+        recovery_rng = random.Random()
+        recovery_rng.setstate(self.sampling.getstate())
+        self.recovery = Recovery(self.belief, recovery_rng)
+        self.recovery.limit = 0  # opt-in experiment; does not change the incumbent
 
-    def reduce_belief(self, deadline):
+    def close(self):
+        self.recovery.close()
+        super().close()
+
+    def reduce_belief(self, deadline, checkpoint_cursor=None):
         # Budget limits the approximation as well. Allow for generating many
         # successors per retained state and for the native deadline check.
         count = min(self.retained_worlds, max(1, self.belief.capacity // 64),
                     max(32, int(max(0., deadline-time.perf_counter()) * 16000)))
+        # Copying a broad checkpoint is optional work; don't put it on an
+        # emergency response path. This is a conservative estimate, not an OS
+        # hard deadline (the same limitation applies to native move updates).
+        if deadline-time.perf_counter() > .1 + len(self.belief.positions)*1e-7:
+            self.recovery.save(checkpoint_cursor)
         self.belief.retain_sample(count, self.sampling)
         self.approximate = True
         self.reductions += 1
@@ -72,14 +86,17 @@ class AdaptiveAgent(ReferenceAgent):
         if not self.depleted and len(self.belief.positions) > 8192 and turn_budget < .5:
             self.reduce_belief(hard_end)
             events.append('pre-move-clock-reduction')
-        if self.pending_move is not None and not self.depleted:
-            self.belief.record_move(self.pending_move)
+        if self.pending_move is not None:
+            self.recovery.record('move', self.pending_move.uci())
+            if not self.depleted:
+                self.belief.record_move(self.pending_move)
         self.pending_move = None
         belief_start = time.perf_counter()
         belief_end = min(turn_end, belief_start + max(.001, turn_budget * .35))
         for view in views:
+            self.recovery.record('observe', view)
             if self.depleted:
-                break
+                continue
             try:
                 budget = belief_end - time.perf_counter()
                 if budget <= .002:
@@ -88,7 +105,7 @@ class AdaptiveAgent(ReferenceAgent):
             except (BeliefLimit, TimeoutError) as error:
                 # Native updates are transactional: sample the last complete set,
                 # then apply the SAME missed observation, never skip evidence.
-                self.reduce_belief(hard_end)
+                self.reduce_belief(hard_end, len(self.recovery.operations)-1)
                 events.append(type(error).__name__)
                 try:
                     self.belief.observe(view, seconds=max(.001, min(.05, hard_end-time.perf_counter())))
@@ -100,6 +117,18 @@ class AdaptiveAgent(ReferenceAgent):
                     raise
                 self.depleted = True
                 events.append('depleted:empty')
+        recovery_started = time.perf_counter()
+        recovery_attempts = 0
+        if self.depleted and self.recovery.limit and turn_end-recovery_started > .1:
+            recovery_end = min(turn_end-.05, recovery_started + min(1., .2*turn_budget))
+            if self.recovery.recover(recovery_end, self.retained_worlds):
+                self.depleted = False
+                self.approximate = True
+                self.search = Search(self.side, self.recall, self.evaluators,
+                                     self.search.rng, self.worlds_ceiling, self.belief)
+                events.append('belief-recovered')
+            recovery_attempts = self.recovery.last_attempts
+        recovery_seconds = time.perf_counter()-recovery_started
         belief_seconds = time.perf_counter() - belief_start
         move, metrics = fallback_move, {}
         available = turn_end - time.perf_counter()
@@ -137,6 +166,10 @@ class AdaptiveAgent(ReferenceAgent):
             'fallback': not bool(metrics), 'resourceEvents': events,
             'decisionSeconds': time.perf_counter()-started,
             'clockAtPrompt': remaining, 'turnBudget': turn_budget,
+            'recoveryAttempts': recovery_attempts,
+            'recoverySuccesses': self.recovery.successes,
+            'recoverySeconds': recovery_seconds if recovery_attempts else 0.,
+            'checkpointPositions': sum(len(b.positions) for _, b in self.recovery.checkpoints),
             'stockfishCalls': sum(e.calls for e in self.evaluators),
             'castlingEvalFallbacks': sum(e.castle_fallbacks for e in self.evaluators),
         }

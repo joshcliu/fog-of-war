@@ -70,6 +70,8 @@ def main(agent_class=ReferenceAgent):
     parser.add_argument('--backend', choices=['native', 'python'], default='native')
     parser.add_argument('--retained-worlds', type=int, default=4096,
                         help='Research extension only: hypotheses to retain after a resource limit')
+    parser.add_argument('--recovery-checkpoints', type=int, choices=[0, 1, 2], default=0,
+                        help='Research only: earlier beliefs retained for bounded recovery')
     parser.add_argument('--metrics', type=Path, help='Local JSONL diagnostics file (benchmark only)')
     args = parser.parse_args()
     if min(args.seconds, args.worlds, args.capacity, args.retained_worlds) <= 0:
@@ -85,6 +87,8 @@ def main(agent_class=ReferenceAgent):
                       args.capacity, args.rounds, not args.serial, args.engine, args.backend)
     bot.increment = float(increment)
     bot.retained_worlds = args.retained_worlds
+    if hasattr(bot, 'recovery'):
+        bot.recovery.limit = args.recovery_checkpoints
     try:
         print('ready', flush=True)
         pending = []

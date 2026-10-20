@@ -35,6 +35,7 @@ class NativeBelief:
         self.lib = c.CDLL(str(library))
         signatures = {
             'fb_new': ([c.c_int, c.c_size_t], c.c_void_p),
+            'fb_clone': ([c.c_void_p, c.POINTER(c.c_size_t), c.c_size_t], c.c_void_p),
             'fb_delete': ([c.c_void_p], None),
             'fb_error': ([c.c_void_p], c.c_char_p),
             'fb_count': ([c.c_void_p], c.c_size_t),
@@ -124,6 +125,29 @@ class NativeBelief:
         indices = rng.sample(range(len(self.positions)), min(count, len(self.positions)))
         array = (c.c_size_t * len(indices))(*indices)
         self.checked(self.lib.fb_retain(self.handle, array, len(indices)))
+
+    def clone(self, count=None, rng=None):
+        """Independent checkpoint, including the pending-own-move phase."""
+        array = None
+        if count is not None:
+            indices = rng.sample(range(len(self.positions)), min(count, len(self.positions)))
+            array = (c.c_size_t * len(indices))(*indices)
+        handle = self.lib.fb_clone(self.handle, array, len(array) if array is not None else 0)
+        if not handle:
+            self.checked(-1)
+        result = object.__new__(NativeBelief)
+        result.side, result.capacity, result.lib = self.side, self.capacity, self.lib
+        result.handle, result.peak, result.seconds = handle, self.peak, 0.
+        result.positions = Positions(result)
+        return result
+
+    def adopt(self, other):
+        """Commit a fully replayed alternative without changing this adapter."""
+        if (self.side, self.capacity) != (other.side, other.capacity):
+            raise ValueError('Incompatible belief checkpoint')
+        self.handle, other.handle = other.handle, self.handle
+        self.peak = max(self.peak, other.peak)
+        other.close()
 
     def close(self):
         if getattr(self, 'handle', None):

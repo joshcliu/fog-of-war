@@ -15,7 +15,9 @@ def terminal(board):
         return 1. if board.turn else -1.
     if board.halfmove_clock >= 100:
         return 0.
-    if not list(board.generate_pseudo_legal_moves()):
+    # Existence only: this runs twice for most new leaves. Materializing every
+    # move here used to dominate a fixed-round search profile.
+    if next(board.generate_pseudo_legal_moves(), None) is None:
         return -1. if board.turn else 1.
     return None
 

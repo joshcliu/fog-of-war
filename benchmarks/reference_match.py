@@ -46,10 +46,13 @@ def main():
     parser.add_argument('--seed',type=int,default=3001)
     parser.add_argument('--seconds',type=float,default=5.)
     parser.add_argument('--worlds',type=int,default=256)
+    parser.add_argument('--opponent-worlds',type=int,
+                        help='Independent root target for reference/research opponents')
     parser.add_argument('--capacity',type=int,default=1_000_000)
     parser.add_argument('--retained-worlds',type=int,default=4096)
+    parser.add_argument('--recovery-checkpoints',type=int,choices=[0,1,2],default=0)
     parser.add_argument('--candidate',choices=['reference','research'],default='reference')
-    parser.add_argument('--opponent',choices=['belief','capture','reference'],default='belief')
+    parser.add_argument('--opponent',choices=['belief','capture','reference','research'],default='belief')
     parser.add_argument('--baseline-root',type=Path,help='Frozen checkout for the heuristic comparator')
     parser.add_argument('--base-time',type=float,default=180.)
     parser.add_argument('--increment',type=float,default=2.)
@@ -59,14 +62,21 @@ def main():
     args=parser.parse_args()
     if min(args.pairs,args.seconds,args.worlds,args.capacity,args.retained_worlds,args.max_plies,args.base_time)<=0 or args.increment<0:
         parser.error('budgets and counts must be positive, increment nonnegative')
+    if args.opponent_worlds is not None and args.opponent_worlds < 1:
+        parser.error('opponent-worlds must be positive')
     stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
     output=(args.output or ROOT/'results'/f'{stamp}-reference-vs-{args.opponent}').resolve()
     output.mkdir(parents=True,exist_ok=False)
     sources={str(p.relative_to(ROOT)):sha(p) for folder in ('agent','reference','research','benchmarks')
              for p in (ROOT/folder).glob('*.py')}
     sources['native/belief.cpp']=sha(ROOT/'native/belief.cpp')
+    comparator_root = args.baseline_root or ROOT
+    comparator_sources = {str(p.relative_to(comparator_root)): sha(p)
+                          for folder in ('agent','reference','research')
+                          for p in (comparator_root/folder).glob('*.py')}
     config={**vars(args),'baseline_root':str(args.baseline_root) if args.baseline_root else None,
             'output':str(output),'sourceSha256':sources,
+            'opponentSourceSha256':comparator_sources,
             'engineSha256':sha(ROOT/'reference/assets/stockfish14'),
             'nativeSha256':sha(ROOT/'reference/assets/libfogbelief.so'),
             'refereeSha256':sha(ROOT/'vendor/mit-starter/referee.py'),
@@ -83,13 +93,14 @@ def main():
             candidate=[sys.executable,'-u',str(ROOT/f'{args.candidate}/bot.py'),'--seed',str(2*seed),
                        '--seconds',str(args.seconds),'--worlds',str(args.worlds),'--capacity',str(args.capacity),
                        '--retained-worlds',str(args.retained_worlds),
+                       '--recovery-checkpoints',str(args.recovery_checkpoints),
                        '--metrics',str(metrics_path)]
             if args.rounds:
                 candidate+=['--rounds',str(args.rounds),'--serial']
             baseline = args.baseline_root or ROOT
-            if args.opponent=='reference':
-                opponent=[sys.executable,'-u',str(ROOT/'reference/bot.py'),
-                          '--seconds',str(args.seconds),'--worlds',str(args.worlds),
+            if args.opponent in ('reference','research'):
+                opponent=[sys.executable,'-u',str(baseline/f'{args.opponent}/bot.py'),
+                          '--seconds',str(args.seconds),'--worlds',str(args.opponent_worlds or args.worlds),
                           '--capacity',str(args.capacity),
                           '--metrics',str(output/f'{seed}-{color}-opponent-metrics.jsonl')]
             else:

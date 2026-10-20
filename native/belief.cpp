@@ -229,6 +229,24 @@ void copy_string(const std::string& s,char* out,size_t size) {
 }
 extern "C" {
 void* fb_new(int side,size_t capacity) {initialize();try{return new Pool(side!=0,capacity);}catch(...){return nullptr;}}
+// Research checkpoints preserve protocol phase as well as positions. Sampling
+// directly from a checkpoint avoids copying its entire vector on every retry.
+void* fb_clone(void* p,const size_t* indices,size_t count) {
+    auto& pool=*static_cast<Pool*>(p);
+    try {
+        auto next=new Pool(pool.side,pool.capacity);
+        try {
+            next->started=pool.started;next->pending=pool.pending;
+            next->states.clear();
+            if(indices) {
+                next->states.reserve(count);
+                for(size_t i=0;i<count;i++)next->states.push_back(pool.states.at(indices[i]));
+                if(next->states.empty())throw std::runtime_error("Cannot clone zero states");
+            } else next->states=pool.states;
+        } catch(...) {delete next;throw;}
+        return next;
+    } catch(const std::exception& e){pool.error=e.what();return nullptr;}
+}
 void fb_delete(void* p) {delete static_cast<Pool*>(p);}
 const char* fb_error(void* p) {return static_cast<Pool*>(p)->error.c_str();}
 size_t fb_count(void* p) {return static_cast<Pool*>(p)->states.size();}
