@@ -173,3 +173,74 @@ and verify a legal fallback with only 0.02 seconds available.
   --retained-worlds 4096 --base-time 2 --increment .05 \
   --output results/clock-stress-8001
 ```
+
+## Direct comparison with the reconstruction
+
+One paired seed, 7001, at 180+2; a five-second search ceiling and
+four-million-position capacity on both sides. The strict reference keeps its
+256-root target. The adaptive bot may reduce its work within that ceiling.
+
+- Adaptive White: draw by threefold repetition, 63 plies.
+- Adaptive Black: normal king-exposure loss, 48 plies.
+- No timeout or protocol forfeit for either side.
+
+This is **0 wins, 1 draw, 1 loss** for our adaptive version. It does not establish
+that our extension is stronger than the reference.
+
+| Completed-decision metric | Adaptive Fogitos | Strict reconstruction |
+|---|---:|---:|
+| Decisions | 56 | 55 |
+| Mean construction plus search | 3.624 s | 6.783 s |
+| Maximum construction plus search | 6.816 s | 11.923 s |
+| Mean information sets | 70.1 | 126.0 |
+
+The five-second setting bounds the reference's main solver/expander loop, not
+total preparation, in-flight work and settling time. All of that is charged to
+the game clock. The adaptive allocation is intentionally more conservative, so
+these games compare policies under the same game clock, not identical CPU time.
+
+As Black, the adaptive bot hit an enumeration deadline on its 11th move, reduced
+the set and continued. Its approximate set later depleted on move 18; it used
+the heuristic for seven moves before losing on move 24. That sequence highlights
+the remaining accuracy cost of approximation; it does not prove a counterfactual
+outcome with a different tracker.
+
+```sh
+.venv/bin/python benchmarks/reference_match.py --candidate research \
+  --opponent reference --pairs 1 --seed 7001 --seconds 5 \
+  --capacity 4000000 --retained-worlds 4096 \
+  --output results/research-v-reference-7001
+```
+
+Across these **32 newly played study games**, there were no timeouts. The three
+strict-reference state-cap forfeits remain in the results. This is development
+evidence, not a guarantee against timeouts or an arena rating estimate.
+
+## Checks and provenance
+
+`make check` passed **50 tests**: 13 official starter tests and 37 project tests.
+It also passed the two ordinary subprocess games and the two extracted-ZIP
+games. The original heuristic submission ZIP remains byte-identical:
+`7b350cd95b5c3ba93c7e2409d09702d671ab1b5eb1b7b4019d9221dd571ab584`.
+The research bot and native assets are not in that ZIP.
+
+The native tests cover more than 1,000 reachable positions, both private
+observations, every legal successor, special castling/en-passant/promotion
+cases, full-set equality against Python, unbiased sampling, and transactional
+capacity/deadline failures. Other tests retain the analytical game checks and
+exercise deferred observation/move processing, clock fallback, repetition, and
+the user-configured root target.
+
+The [machine-readable study](../benchmarks/studies/native-clock-2026-10-20.json)
+contains all completed move diagnostics, failures, build manifests and code
+hashes. Every recorded implementation hash was verified against its named Git
+commit: `6372c7d` for the first native/adaptive trials and `13b528f` for the larger
+retention, stress and head-to-head trials. The subsequent `2a83352` fix honors
+nondefault `--worlds` requests and rejects an unsupported research backend before
+engine startup; study runs used the unchanged default target of 256 and the
+native backend.
+
+The strongest measured improvement is removal of the enumeration bottleneck.
+Remaining work is concentrated in search throughput, belief recovery after
+approximation, and complete draw history. Neither implementation has been
+matched against the authors' executable or tested in the arena resource sandbox.

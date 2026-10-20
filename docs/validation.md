@@ -67,3 +67,25 @@ not uploaded or activated, and excluded from the original submission ZIP.
   all five losses were time forfeits. See the [benchmark report](obscuro-reference-benchmark-2026-10-20.md).
 - See [the fidelity audit](obscuro-fidelity.md) for scope: these checks do not
   establish equivalence to the authors' bot or its published playing strength.
+
+## Native reference and adaptive Fogitos
+
+October 20, 2026. Bot code through `2a83352`.
+
+- Local `make check`: **50 tests passed**, plus both subprocess games and both
+  games using the extracted original submission ZIP. ZIP bytes are unchanged.
+- Native rules were checked against the official referee on more than 1,000
+  reachable positions and every successor, and complete short-history belief
+  sets were checked against the Python enumerator.
+- All 145 old decision-position counts matched in a historical native replay;
+  aggregate observation processing fell from 479.648 to 3.343 seconds.
+- Thirty-two new study games had no timeouts. The strict reference still had
+  three explicit state-cap forfeits; all adaptive variants completed without
+  resource/protocol forfeits.
+- The direct five-second-ceiling match was one draw and one loss for adaptive
+  Fogitos, so no superiority over the reconstruction is established.
+- Linux CI independently built the native library and Stockfish and passed the
+  extended suite at [`13b528f`](https://github.com/joshcliu/fog-of-war/actions/runs/39461236254).
+  The final budget-control regression also passed locally.
+- See the [full experiment report](native-and-clock-study-2026-10-20.md) for
+  exact configurations, retention tradeoffs, provenance and limitations.

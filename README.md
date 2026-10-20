@@ -109,3 +109,5 @@ enumerator. See [the fidelity audit](docs/obscuro-fidelity.md) for the distincti
 between the strict reference and our resource-aware extension. The existing
 submission ZIP still contains the earlier lightweight heuristic; native research
 assets are local experiments and have not been uploaded.
+The [native and clock study](docs/native-and-clock-study-2026-10-20.md) records
+the new implementation, all local match outcomes and the remaining fidelity gaps.
