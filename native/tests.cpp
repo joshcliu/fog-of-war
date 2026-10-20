@@ -1,0 +1,126 @@
+// Structural checks for search reuse and controller state transitions. Numerical
+// CFR and chess evaluation are additionally checked against Python externally.
+#include "belief.cpp"
+#include "adaptive.hpp"
+using namespace obscuro;
+namespace {
+void require(bool ok,const char* message){if(!ok)throw std::runtime_error(message);}
+void close_to(double a,double b){require(std::abs(a-b)<1e-10,"Numerical mismatch");}
+NodePtr node(const State& s,std::array<Hist,2> h={},double v=0.) {
+    auto n=std::make_shared<Node>();n->board=s;n->histories=h;n->value=v;return n;
+}
+Group group(NodePtr n,double alt=0.,double reach=1.) {
+    Group g;g.roots.emplace_back(n);g.chance={1.};g.alt=alt;g.reach=reach;return g;
+}
+void structural() {
+    Pool initial(true,100000);State board=initial.states[0];Recall recall;RNG rng(1);
+    std::vector<std::unique_ptr<Evaluator>> eval;eval.push_back(std::make_unique<Evaluator>("",true));
+    Search search(true,recall,eval,rng);
+    auto actual=node(board,{7,11}),bluff=node(board,{7,12}),other=node(board,{8,13});
+    search.groups={group(actual,0.,1./3),group(bluff,0.,1./3),group(other,0.,1./3)};
+    auto kept=search.harvest(0,11);
+    require(kept.size()==2&&kept[0].node==actual&&kept[1].node==bluff,"Order-two carry");
+
+    auto after=::apply(board,parse_move("e2e4"));
+    auto a=node(::apply(after,parse_move("e7e5")),{7,11},-1.);
+    auto b=node(::apply(after,parse_move("d7d5")),{7,11},1.);
+    auto parent=node(after,{6,10});
+    parent->info=std::make_shared<Info>(Identity{false,6},std::vector<Move>(2));
+    parent->info->cf_values={999.,999.};parent->children={a,b};
+    search.groups={group(parent)};
+    kept=search.harvest(2,11);
+    require(kept.size()==2,"Gift roots");close_to(kept[0].gift,0.);close_to(kept[1].gift,1.);
+    close_to(*kept[0].alternate,-1.);close_to(*kept[1].alternate,0.);
+    require(parent->info->rm.updates==0,"Harvest changed blueprint regrets");
+
+    search.groups={group(node(board,{1,11},.8),.3,.5),group(node(board,{2,12},-.2),.3,.5)};
+    kept=search.harvest(0,11);close_to(kept.at(0).gift,.5);close_to(*kept[0].alternate,.3);
+    Hist h1=recall.append(recall.append(0,"oldA"),"same");
+    Hist h2=recall.append(recall.append(0,"oldB"),"same");require(h1!=h2,"Recall collapsed histories");
+    Hist old_max=recall.next;
+    recall.prune({h1});
+    require(recall.append(recall.append(0,"oldA"),"same")==h1,"GC changed active perfect recall");
+    Hist rebuilt=recall.append(recall.append(0,"oldB"),"same");
+    require(rebuilt>=old_max&&rebuilt!=h1,"GC reused history IDs");
+
+    search.groups.clear();std::array<Hist,2> h{};
+    for(bool side:{false,true})h[side]=recall.append(0,"o:"+observation(board,side));
+    auto root=search.leaf(board,h);search.expand(root,*eval[0]);
+    for(size_t i=0;i<root->children.size();i++){
+        auto child=root->children[i];auto ours=recall.append(h[true],"a:"+uci(root->info->actions[i]));
+        ours=recall.append(ours,"o:"+observation(child->board,true));
+        auto theirs=recall.append(h[false],"o:"+observation(child->board,false));
+        require(child->histories==std::array<Hist,2>{theirs,ours},"Observation timing");
+    }
+    auto trail=root->trail;State s=board;
+    for(auto text:{"g1f3","g8f6","f3g1","f6g8","g1f3","g8f6","f3g1","f6g8"}){
+        s=::apply(s,parse_move(text));trail=std::make_shared<Trail>(Trail{s,trail,trail->depth+1});
+    }
+    require(repeated(trail),"Threefold missed");
+    s=::apply(s,parse_move("e2e4"));trail=std::make_shared<Trail>(Trail{s,trail,trail->depth+1});
+    require(!repeated(trail),"Irreversible repetition");
+    State ep=from_fen("k3r3/8/8/3pP3/8/8/8/4K3 w - d6 0 1"),noep=ep;noep.ep=-1;
+    require(!(repetition_key(ep)==repetition_key(noep)),"Pinned EP must distinguish FoW repetition");
+
+    auto p=purified({.4,.3,.2,.1},{true,false,true,true},true);
+    close_to(p[0],.7);close_to(p[1],0.);close_to(p[2],.2);close_to(p[3],.1);
+    Info info({true,0},std::vector<Move>(2));info.utilities={.7,-.2};info.visit(0);
+    require(info.selected==Vec{1,0}&&info.count==Vec{3,3},"Variance action counts");
+    close_to(info.mean[0],.7/3);
+}
+void gadgets() {
+    Recall recall;RNG rng(1);std::vector<std::unique_ptr<Evaluator>> eval;
+    Search s(true,recall,eval,rng);
+    auto info=std::make_shared<Info>(Identity{true,1},std::vector<Move>(2));info->rm=PRM(2,0);
+    for(int i=0;i<2;i++){
+        auto root=node(State{});root->info=info;
+        root->children={node(State{}, {},i?-1.:1.),node(State{}, {},i?1.:-1.)};
+        auto g=group(root);g.prior=.5;s.groups.push_back(std::move(g));
+    }
+    s.selector=std::make_shared<Info>(Identity{false,0},std::vector<Move>(2));s.update_reaches();
+    for(int i=0;i<4000;i++)s.iteration();
+    require(std::abs(info->rm.strategy[0]-.5)<.015,"Safe gadget equilibrium");
+    for(auto& g:s.groups){g.alt=2.;g.roots[0].node->children[0]->value=1.;g.roots[0].node->children[1]->value=-1.;}
+    for(int i=0;i<200;i++)s.iteration();
+    close_to(s.pmax,1.);require(info->rm.strategy==Vec{1.,0.},"Unsafe gadget policy");
+}
+void controllers() {
+    Options opt;opt.adaptive=true;opt.worlds=4;opt.rounds=2;opt.parallel=false;opt.seconds=.02;opt.recovery_checkpoints=2;
+    Agent bot(false,opt,true);State board=bot.belief.states[0];
+    bot.observe(observation(board,false));board=::apply(board,parse_move("e2e4"));
+    bot.observe(observation(board,false));bot.choose(180.);
+    require(bot.search->roots.size()==4,"Adaptive root target");
+    bot.recovery.save();bot.depleted=true;
+    bot.record_move(parse_move("d7d5"));board=::apply(board,parse_move("d7d5"));
+    bot.observe(observation(board,false));board=::apply(board,parse_move("e4d5"));
+    bot.observe(observation(board,false));bot.choose(180.);
+    require(!bot.depleted&&bot.recovery.successes==1,"Recovery did not resume");
+    require(std::find(bot.belief.states.begin(),bot.belief.states.end(),board)!=bot.belief.states.end(),"Recovery lost truth with exhaustive checkpoint");
+    require(bot.recovery.operations[bot.recovery.operations.size()-3]==std::make_pair(true,std::string("d7d5")),"Recovery skipped own move");
+    for(auto& s:bot.belief.states)require(observation(s,false)==observation(board,false),"Recovery evidence skipped");
+
+    Pool p(true,100000);RNG rng(1);observe_pool(p,observation(p.states[0],true));
+    Recovery recovery(p,rng);recovery.limit=2;recovery.save();
+    auto before=p.states;bool pending=p.pending,started=p.started;
+    recovery.record(false,std::string(64,'?'));
+    require(!recovery.recover(now()+1.,64,2)&&recovery.last_attempts==2,"Impossible recovery succeeded");
+    require(p.states==before&&p.pending==pending&&p.started==started,"Failed recovery mutated live");
+    require(!recovery.recover(now()-1.,64)&&recovery.last_attempts==0,"Expired recovery");
+
+    Agent emergency(true,opt,true);emergency.observe(observation(emergency.belief.states[0],true));
+    auto move=emergency.choose(.02);auto legal=actions(emergency.belief.states[0]);
+    require(std::any_of(legal.begin(),legal.end(),[&](Move m){return uci(m)==uci(move);}),"Illegal emergency move");
+    require(emergency.fallbacks==1&&emergency.search->iterations==0,"Emergency did expensive search");
+
+    Pool limited(false,1);State start=limited.states[0];observe_pool(limited,observation(start,false));
+    bool failed=false;
+    try{observe_pool(limited,observation(::apply(start,parse_move("e2e4")),false));}
+    catch(const std::runtime_error& e){failed=std::string(e.what())=="Native belief: capacity";}
+    require(failed&&limited.states.size()==1&&limited.states[0]==start,"Strict capacity not transactional");
+}
+}
+int main() {
+    initialize();
+    try{structural();gadgets();controllers();std::cout<<"Native structural, gadget, repetition, recovery and deadline checks passed\n";}
+    catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;}
+}

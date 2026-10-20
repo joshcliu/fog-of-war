@@ -52,6 +52,8 @@ def main():
     parser.add_argument('--retained-worlds',type=int,default=4096)
     parser.add_argument('--recovery-checkpoints',type=int,choices=[0,1,2],default=0)
     parser.add_argument('--candidate',choices=['reference','research'],default='reference')
+    parser.add_argument('--implementation',choices=['cpp','python'],default='cpp')
+    parser.add_argument('--opponent-implementation',choices=['cpp','python'],default='cpp')
     parser.add_argument('--opponent',choices=['belief','capture','reference','research'],default='belief')
     parser.add_argument('--baseline-root',type=Path,help='Frozen checkout for the heuristic comparator')
     parser.add_argument('--base-time',type=float,default=180.)
@@ -69,16 +71,23 @@ def main():
     output.mkdir(parents=True,exist_ok=False)
     sources={str(p.relative_to(ROOT)):sha(p) for folder in ('agent','reference','research','benchmarks')
              for p in (ROOT/folder).glob('*.py')}
-    sources['native/belief.cpp']=sha(ROOT/'native/belief.cpp')
+    sources.update({str(p.relative_to(ROOT)):sha(p) for p in (ROOT/'native').glob('*')
+                    if p.suffix in ('.cpp','.hpp')})
     comparator_root = args.baseline_root or ROOT
     comparator_sources = {str(p.relative_to(comparator_root)): sha(p)
                           for folder in ('agent','reference','research')
                           for p in (comparator_root/folder).glob('*.py')}
+    comparator_sources.update({str(p.relative_to(comparator_root)):sha(p)
+                               for p in (comparator_root/'native').glob('*')
+                               if p.suffix in ('.cpp','.hpp')})
     config={**vars(args),'baseline_root':str(args.baseline_root) if args.baseline_root else None,
             'output':str(output),'sourceSha256':sources,
             'opponentSourceSha256':comparator_sources,
             'engineSha256':sha(ROOT/'reference/assets/stockfish14'),
             'nativeSha256':sha(ROOT/'reference/assets/libfogbelief.so'),
+            'cppSha256':sha(ROOT/'reference/assets/obscuro') if args.implementation=='cpp' else None,
+            'opponentCppSha256':sha(comparator_root/'reference/assets/obscuro')
+                if args.opponent in ('reference','research') and args.opponent_implementation=='cpp' else None,
             'refereeSha256':sha(ROOT/'vendor/mit-starter/referee.py'),
             'python':sys.version,'platform':platform.platform(),
             'commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
@@ -90,7 +99,9 @@ def main():
     for seed in range(args.seed,args.seed+args.pairs):
         for color in ('white','black'):
             metrics_path=output/f'{seed}-{color}-metrics.jsonl'
-            candidate=[sys.executable,'-u',str(ROOT/f'{args.candidate}/bot.py'),'--seed',str(2*seed),
+            candidate=([str(ROOT/'reference/assets/obscuro'),'--mode',args.candidate] if args.implementation=='cpp'
+                       else [sys.executable,'-u',str(ROOT/f'{args.candidate}/bot.py')])
+            candidate+=['--seed',str(2*seed),
                        '--seconds',str(args.seconds),'--worlds',str(args.worlds),'--capacity',str(args.capacity),
                        '--retained-worlds',str(args.retained_worlds),
                        '--recovery-checkpoints',str(args.recovery_checkpoints),
@@ -99,10 +110,14 @@ def main():
                 candidate+=['--rounds',str(args.rounds),'--serial']
             baseline = args.baseline_root or ROOT
             if args.opponent in ('reference','research'):
-                opponent=[sys.executable,'-u',str(baseline/f'{args.opponent}/bot.py'),
-                          '--seconds',str(args.seconds),'--worlds',str(args.opponent_worlds or args.worlds),
+                opponent=([str(baseline/'reference/assets/obscuro'),'--mode',args.opponent]
+                          if args.opponent_implementation=='cpp' else
+                          [sys.executable,'-u',str(baseline/f'{args.opponent}/bot.py')])
+                opponent+=['--seconds',str(args.seconds),'--worlds',str(args.opponent_worlds or args.worlds),
                           '--capacity',str(args.capacity),
                           '--metrics',str(output/f'{seed}-{color}-opponent-metrics.jsonl')]
+                if args.rounds:
+                    opponent+=['--rounds',str(args.rounds),'--serial']
             else:
                 opponent=(["env",f"PYTHON={sys.executable}","bash",str(baseline/'run.sh')] if args.opponent=='belief' else
                           [sys.executable,'-u',str(ROOT/'vendor/mit-starter/baseline.py')])

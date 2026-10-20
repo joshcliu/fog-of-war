@@ -1,0 +1,150 @@
+// One native executable for the strict reconstruction and adaptive extension.
+// The existing C ABI remains separately buildable for Python oracle comparisons.
+#include "belief.cpp"
+#include "adaptive.hpp"
+#include <filesystem>
+
+using namespace obscuro;
+
+namespace {
+// Explicit, offline diagnostics. Never enabled by the arena protocol or launcher.
+int probe(const std::string& kind,const std::string& engine) {
+    if(kind=="evaluate"){
+        Evaluator eval(engine);std::string fen;
+        while(std::getline(std::cin,fen)){
+            State s=from_fen(fen);auto list=actions(s);std::vector<State> children;
+            for(auto m:list)children.push_back(::apply(s,m));
+            auto values=eval.children(s,list,children);Metrics result,scores;
+            for(size_t i=0;i<list.size();i++)scores.set(uci(list[i]),values[i]);
+            result.fields["values"]=scores.json();result.set("calls",eval.calls);result.set("castles",eval.castle_fallbacks);
+            auto t=terminal(s);result.fields["terminal"]=t?number(*t):"null";
+            std::cout<<result.json()<<std::endl;
+        }return 0;
+    }
+    if(kind=="fallback"){
+        int side;U rights;std::string previous,current;
+        while(std::cin>>side>>rights>>previous>>current){
+            Fallback fallback(side,1);fallback.rights=rights;fallback.previous=previous=="-"?"":previous;fallback.current=current;
+            auto scores=fallback.scores();Metrics result;
+            for(auto& [move,v]:scores)result.set(uci(move),v);
+            std::cout<<result.json()<<std::endl;
+        }return 0;
+    }
+    if(kind=="cfr"){
+        // Shared-information trees supplied by the independent Python test.
+        size_t ni,nn,nr;int passes;std::cin>>ni>>nn>>nr>>passes;
+        std::vector<std::shared_ptr<Info>> infos;
+        for(size_t i=0;i<ni;i++){
+            int side;size_t n;std::cin>>side>>n;
+            auto info=std::make_shared<Info>(Identity{side,i},std::vector<Move>(n));
+            for(auto& p:info->rm.strategy)std::cin>>p;infos.push_back(std::move(info));
+        }
+        std::vector<NodePtr> nodes;
+        for(size_t i=0;i<nn;i++){
+            int info;double utility;size_t n;std::cin>>info>>utility>>n;
+            auto node=std::make_shared<Node>();node->value=utility;
+            if(info>=0)node->info=infos.at(size_t(info));
+            for(size_t j=0;j<n;j++){size_t child;std::cin>>child;node->children.push_back(nodes.at(child));}
+            nodes.push_back(std::move(node));
+        }
+        WeightedRoots roots;
+        for(size_t i=0;i<nr;i++){size_t n;double p;std::cin>>n>>p;roots.emplace_back(nodes.at(n),p);}
+        if(!std::cin)throw std::runtime_error("Invalid CFR fixture");
+        for(int i=0;i<passes;i++){cfr_pass(roots,true,true);cfr_pass(roots,false,true);}
+        double v=0;for(auto& [node,p]:roots)v+=p*value(node);
+        std::string result="{\"value\":"+number(v)+",\"infos\":[";
+        for(size_t i=0;i<infos.size();i++){
+            if(i)result+=",";
+            auto& info=*infos[i];Metrics m;
+            m.fields["strategy"]=array_json(info.rm.strategy);m.fields["q"]=array_json(info.rm.q);
+            m.fields["cf"]=array_json(info.cf_values);m.fields["utilities"]=array_json(info.utilities);
+            m.set("updates",info.rm.updates);result+=m.json();
+        }
+        std::cout<<result<<"]}"<<std::endl;return 0;
+    }
+    if(kind=="replay"){
+        // Force recorded own actions after a decision, so both implementations
+        // see the same private history in the performance comparison.
+        int side,rounds;size_t worlds;uint64_t seed;
+        std::cin>>side>>rounds>>worlds>>seed;
+        Options opt;opt.engine=engine;opt.rounds=rounds;opt.worlds=worlds;opt.seed=seed;opt.parallel=false;
+        Agent agent(side,opt);
+        std::string command,text;std::getline(std::cin,text);
+        while(std::getline(std::cin,text)){
+            if(text.rfind("observe ",0)==0)agent.observe(text.substr(8));
+            else if(text.rfind("move ",0)==0)agent.record_move(parse_move(text.substr(5)));
+            else if(text=="solve"){
+                double start=now();auto move=agent.choose(180.);
+                agent.last_metrics.text("move",uci(move));agent.last_metrics.set("decisionSeconds",now()-start);
+                std::cout<<agent.last_metrics.json()<<std::endl;
+            }else if(!text.empty())throw std::runtime_error("Unknown replay command");
+        }return 0;
+    }
+    throw std::runtime_error("Unknown probe");
+}
+}
+
+int main(int argc,char** argv) {
+    std::signal(SIGPIPE,SIG_IGN);initialize();
+    try {
+        Options options;
+        options.engine=(std::filesystem::absolute(argv[0]).parent_path()/"stockfish14").string();
+        std::string diagnostic;
+        auto integer=[](const std::string& v){
+            size_t used=0;long long n=std::stoll(v,&used);
+            if(used!=v.size()||n<0)throw std::runtime_error("Expected nonnegative integer");return n;
+        };
+        for(int i=1;i<argc;i++){
+            std::string flag=argv[i];
+            auto arg=[&](){if(++i>=argc)throw std::runtime_error("Missing value for "+flag);return std::string(argv[i]);};
+            if(flag=="--mode"){
+                auto mode=arg();if(mode!="reference"&&mode!="research")throw std::runtime_error("Mode must be reference or research");
+                options.adaptive=mode=="research";
+            }
+            else if(flag=="--seconds")options.seconds=std::stod(arg());
+            else if(flag=="--worlds")options.worlds=size_t(integer(arg()));
+            else if(flag=="--capacity")options.capacity=size_t(integer(arg()));
+            else if(flag=="--seed")options.seed=uint64_t(integer(arg()));
+            else if(flag=="--rounds"){options.rounds=int(integer(arg()));if(options.rounds<1)throw std::runtime_error("rounds must be positive");}
+            else if(flag=="--retained-worlds")options.retained=size_t(integer(arg()));
+            else if(flag=="--recovery-checkpoints")options.recovery_checkpoints=int(integer(arg()));
+            else if(flag=="--serial")options.parallel=false;
+            else if(flag=="--diagnostics")options.diagnostics=true;
+            else if(flag=="--metrics")options.metrics=arg();
+            else if(flag=="--engine")options.engine=arg();
+            else if(flag=="--probe")diagnostic=arg();
+            else if(flag=="--backend"){if(arg()!="native")throw std::runtime_error("C++ executable only supports native backend");}
+            else if(flag=="--help"){
+                std::cout<<"Native Obscuro reconstruction\n"
+                    <<"--mode reference|research --seconds 1 --worlds 256 --capacity 1000000\n"
+                    <<"--seed 1 --serial --rounds N --engine PATH --metrics PATH --diagnostics\n"
+                    <<"Research: --retained-worlds 4096 --recovery-checkpoints 0|1|2\n";return 0;
+            }else throw std::runtime_error("Unknown option "+flag);
+        }
+        if(!std::isfinite(options.seconds)||options.seconds<=0||!options.worlds||!options.capacity||!options.retained||
+           options.recovery_checkpoints<0||options.recovery_checkpoints>2)throw std::runtime_error("Invalid budget or count");
+        if(!diagnostic.empty())return probe(diagnostic,options.engine);
+        std::string line;if(!std::getline(std::cin,line)||line!="fow")return 0;
+        if(!std::getline(std::cin,line))throw std::runtime_error("Missing protocol header");
+        std::istringstream header(line);std::string side;double base,increment;
+        if(!(header>>side>>base>>increment)||(side!="w"&&side!="b")||!std::isfinite(base)||!std::isfinite(increment)||base<=0||increment<0)
+            throw std::runtime_error("Invalid protocol header");
+        Agent agent(side=="w",options);agent.increment=increment;
+        std::ofstream metrics;
+        if(!options.metrics.empty()){metrics.open(options.metrics,std::ios::app);if(!metrics)throw std::runtime_error("Cannot open metrics");}
+        std::cout<<"ready"<<std::endl;
+        while(std::getline(std::cin,line)){
+            if(!line.empty()&&line.back()=='\r')line.pop_back();
+            if(line.size()==64&&line.find_first_not_of("?-PNBRQKpnbrqk")==std::string::npos){agent.observe(line);continue;}
+            size_t used=0;double remaining;
+            try{remaining=std::stod(line,&used);}catch(const std::exception&){continue;}
+            if(used!=line.size()||!std::isfinite(remaining)||remaining<0)continue;
+            Move move=agent.choose(remaining);agent.record_move(move);
+            agent.last_metrics.text("move",uci(move));
+            if(options.diagnostics)std::cerr<<agent.last_metrics.json()<<std::endl;
+            if(metrics)metrics<<agent.last_metrics.json()<<std::endl;
+            std::cout<<"move "<<uci(move)<<std::endl;
+        }
+        return 0;
+    }catch(const std::exception& e){std::cerr<<"obscuro: "<<e.what()<<std::endl;return 1;}
+}

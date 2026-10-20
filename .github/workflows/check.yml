@@ -24,3 +24,10 @@ jobs:
       - run: .venv/bin/python -m pip install -r requirements.txt
       - run: make reference-setup
       - run: PYTHONPATH=.:agent:vendor/mit-starter .venv/bin/python -m unittest discover -s tests -v
+      - name: Native address and undefined-behavior checks
+        run: |
+          mkdir -p .build
+          g++ -std=c++17 -O1 -g -pthread -fsanitize=address,undefined -fno-omit-frame-pointer native/tests.cpp -o .build/native-sanitized-tests
+          .build/native-sanitized-tests
+          g++ -std=c++17 -O1 -g -pthread -fsanitize=address,undefined -fno-omit-frame-pointer native/obscuro.cpp -o .build/obscuro-sanitized
+          OBSCURO_BINARY="$PWD/.build/obscuro-sanitized" PYTHONPATH=.:agent:vendor/mit-starter .venv/bin/python -m unittest discover -s tests -p test_cpp.py -v
