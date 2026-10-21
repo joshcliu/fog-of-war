@@ -161,11 +161,13 @@ struct Options {
     // Optional one-move experiments motivated by public arena replays.
     bool opening_d4=false,opening_black_mix=false;
     bool opponent_model=false,model_uniform=false,threat_retention=false,continuations=false;
+    bool threat_search=false;
     int rounds=0,recovery_checkpoints=0;
     size_t worlds=256,capacity=1000000,retained=4096;
     uint64_t seed=1;
     double seconds=1.,risk_guard=-1.,continuation_risk_cap=-1.;
-    std::string engine,metrics;
+    double fog_blend=.15;
+    std::string engine,metrics,fog_model;
 };
 class Agent {
 public:
@@ -194,12 +196,16 @@ public:
         fallback(side,rng()),recovery(belief,sampling),model(side,opt.seed^0xa0761d6478bd642fULL) {
         recovery.limit=opt.recovery_checkpoints;
         model.use_policy=!opt.model_uniform;
-        for(int i=0;i<2;i++)evaluators.push_back(std::make_unique<Evaluator>(opt.engine,mock));
+        for(int i=0;i<2;i++){
+            evaluators.push_back(std::make_unique<Evaluator>(opt.engine,mock));
+            if(!opt.fog_model.empty())evaluators.back()->load_fog_model(opt.fog_model,opt.fog_blend);
+        }
         reset_search();
     }
     void reset_search(){
         search=std::make_unique<Search>(side,recall,evaluators,rng,options.worlds);
         search->king_sampling=options.king_roots;
+        search->threat_search=options.threat_search;
         search->opponent_weights=options.opponent_model?&model.weights:nullptr;
     }
     void observe(const std::string& view){observations.push_back(view);}
@@ -409,6 +415,7 @@ public:
         last_metrics.set("beliefPeak",peak);uint64_t calls=0,castles=0;
         for(auto& e:evaluators){calls+=e->calls;castles+=e->castle_fallbacks;}
         last_metrics.set("stockfishCalls",calls);last_metrics.set("castlingEvalFallbacks",castles);
+        if(!options.fog_model.empty())last_metrics.set("fogValueBlend",options.fog_blend);
     }
 };
 }

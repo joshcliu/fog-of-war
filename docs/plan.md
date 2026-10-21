@@ -56,3 +56,17 @@ their own observation histories. Hold out complete games/opponents to avoid leak
   action differs from this course's Fog of War rules.
 
 Implement and understand the belief/search baseline before attempting all extensions.
+
+## Current round: search and learned evaluation
+
+The native baseline and earlier studies are complete; none of the earlier
+challengers established a repeatable strength improvement. The active
+[search and value study](search-and-value-study-2026-10-20.md) runs three tracks:
+root breadth versus depth, latent-threat expansion priorities, and a small
+learned leaf evaluator. All heavy work shares one compute lock. The local
+coordinator at `results/research-round-2026-10-20/coordinator.json` records live
+runners and the next steps for the approved 30-minute research follow-up.
+
+Wait for all eligible screens before selecting one challenger. Require fresh
+confirmation, replication, and opponent-style checks before replacing Adaptive.
+Prediction improvements alone do not establish stronger play.

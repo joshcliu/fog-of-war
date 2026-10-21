@@ -175,3 +175,37 @@ Preserved public replays, local games, diagnostics, source hashes and negative
 results. Set up a daily review in this thread, reporting useful new findings.
 No bot was uploaded or activated. See the public arena scouting report for
 sample limitations, tactical examples, and experimental results.
+
+## October 20, 2026 — search allocation and learned leaf evaluation
+
+Tool: OpenAI Codex, including three explicitly authorized research subagents.
+
+Assistance: designed and launched color-paired root-budget and threat-search
+experiments; implemented default-off information-set expansion priorities and
+a fitted sampled-state leaf evaluator; built grouped train/validation/test
+splits, equal-game-weighted fitting, calibration and nonfog controls, public
+replay distribution checks, and runtime diagnostics. A structural feature audit
+removed a duplicate predictor from the full-model fit before held-out metrics
+were inspected. The original fit is retained as a superseded artifact.
+
+Added serialization for compute-heavy work, model-file hashing, frozen
+source/binary consistency checks, native fixtures, and default-path comparisons.
+The integrated implementation passed 65 tests and eight fixed-work default-parity
+decisions. Match screens are still running; this entry records implementation
+and experimental design, not an established improvement. Full referee states
+are offline training/evaluation inputs. Live inference uses sampled search
+hypotheses and does not receive referee truth.
+
+The user explicitly approved a separate research follow-up every 30 minutes.
+It continues local experiments under the declared selection rules and reports
+meaningful findings. No experimental feature was enabled by default or uploaded
+to the arena. See the search and value study for limitations and current status.
+
+The corrected evaluator passed its predeclared offline gate and entered a
+24-game prospective screen. Its held-out prediction gains have intervals that
+include no improvement, and visibility-specific benefits were not established
+locally. Four trainer checks and 11 final native integration checks also passed.
+Frozen coefficients, nonfog/calibration controls, complete feature tables, and
+finished game pairs are preserved in the study archive. One match driver paused
+only between completed pairs to give short model checks access to the machine,
+then resumed without discarding games or changing the plan.

@@ -143,3 +143,9 @@ top-team replays, mixed opening choices, castling, and hidden-defender traps.
 Its 16-game opening screen did not establish an improvement. The reproducible
 collector and replay analysis support ongoing scouting; experimental opening
 flags remain disabled by default.
+
+The [search and learned-value study](docs/search-and-value-study-2026-10-20.md)
+tests smaller root budgets, threat-directed expansion, and a fitted leaf evaluator.
+Its prospective match screens are in progress. It includes calibration and
+nonfog controls, frozen game splits, and fresh-seed confirmation before promotion.
+These experiments remain opt-in, and the incumbent has not changed.

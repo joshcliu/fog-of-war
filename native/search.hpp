@@ -2,6 +2,7 @@
 #pragma once
 #include "runtime.hpp"
 #include "sampling.hpp"
+#include "threat_search.hpp"
 
 namespace obscuro {
 struct Recall {
@@ -55,6 +56,7 @@ struct Info {
     std::vector<Move> actions;
     PRM rm;
     Vec utilities,cf_values,count,mean,m2,selected;
+    std::unique_ptr<ThreatAggregate> threats;
     uint64_t visits=0;
     Info(Identity id,std::vector<Move> actions_):identity(id),player(id.first),
         actions(std::move(actions_)),rm(actions.size()),utilities(actions.size()),cf_values(actions.size()),
@@ -88,6 +90,7 @@ struct Node {
     bool terminal=false,fresh=true,expanding=false;
     std::shared_ptr<Info> info;
     std::vector<NodePtr> children; // Empty means unexpanded.
+    std::unique_ptr<ThreatNode> threats;
 };
 struct Root {
     NodePtr node;
@@ -167,6 +170,7 @@ public:
     RNG& rng;
     size_t min_worlds;
     bool king_sampling=false;
+    bool threat_search=false;
     const StateWeights* opponent_weights=nullptr;
     std::vector<Root> roots;
     std::map<Identity,std::shared_ptr<Info>> infos;
@@ -174,6 +178,9 @@ public:
     std::shared_ptr<Info> actual,selector;
     double previous_value=infinity,hard_deadline=infinity,pmax=0.;
     uint64_t generation=0,iterations=0,expansions=0,step=0;
+    uint64_t threat_attempts=0,threat_choices=0,threat_expansions=0,threat_terminals=0;
+    uint64_t threat_wins=0,threat_losses=0,threat_draws=0;
+    int threat_root_ply=0,threat_max_depth=0;
     size_t carried=0,outside_actual=0,fresh_roots=0;
     std::string phase="idle";
     Search(bool side,Recall& history,std::vector<std::unique_ptr<Evaluator>>& eval,RNG& random,size_t worlds=256):
@@ -184,11 +191,16 @@ public:
         node->trail=std::make_shared<Trail>(Trail{board,parent,parent?parent->depth+1:0});
         auto result=terminal(board);
         if(!result&&repeated(node->trail))result=0.;
-        node->value=result.value_or(0.)*(me?1:-1);node->terminal=result.has_value();return node;
+        node->value=result.value_or(0.)*(me?1:-1);node->terminal=result.has_value();
+        if(threat_search&&!node->terminal){
+            check_time(hard_deadline);node->threats=std::make_unique<ThreatNode>();
+            node->threats->position=threat_position(board);
+        }
+        return node;
     }
     bool expand(const NodePtr& node,Evaluator& evaluator) {
         check_time(hard_deadline);
-        std::vector<Move> list;std::vector<NodePtr> children;std::vector<State> boards;
+        std::vector<Move> list;std::vector<NodePtr> children;std::vector<State> boards;Vec threat_scores;
         {
             std::lock_guard<std::mutex> guard(mutex);
             if(node->terminal||!node->children.empty()||node->expanding)return false;
@@ -205,6 +217,12 @@ public:
                     histories[node->board.turn]=recall.append(histories[node->board.turn],"a:"+uci(move));
                     for(bool side:{false,true})histories[side]=recall.append(histories[side],"o:"+observation(board,side));
                     children.push_back(leaf(board,histories,node->trail));boards.push_back(board);
+                    if(threat_search){
+                        // Terminal values are already exact, so deeper expansion
+                        // cannot improve them. Keep all their priority mass zero.
+                        auto& child=children.back();
+                        threat_scores.push_back(child->terminal?0.:threat_transition(node->threats->position,child->threats->position));
+                    }
                 }
             }
             auto values=evaluator.children(node->board,list,boards,hard_deadline);
@@ -223,6 +241,11 @@ public:
                 for(size_t i=0;i<old.size();i++)if(uci(old[i])!=uci(list[i]))throw std::runtime_error("Inconsistent infoset actions");
             }
             node->info=entry->second;node->value=children[best]->value;
+            if(threat_search){
+                node->threats->scores=std::move(threat_scores);
+                if(!node->info->threats)node->info->threats=std::make_unique<ThreatAggregate>(list.size());
+                node->info->threats->add(node->board,node->threats->scores);
+            }
             node->fresh=true;node->children=std::move(children);node->expanding=false;expansions++;return true;
         }catch(...){
             std::lock_guard<std::mutex> guard(mutex);node->expanding=false;throw;
@@ -299,7 +322,16 @@ public:
             if((++visited&1023)==0)check_time(hard_deadline);
             active.insert(active.end(),node->histories.begin(),node->histories.end());
             if(node->children.empty())return;
-            infos[node->info->identity]=node->info;for(auto& c:node->children)reg(c);
+            if(!threat_search)infos[node->info->identity]=node->info;
+            else {
+                auto [entry,inserted]=infos.emplace(node->info->identity,node->info);
+                // Rebuild from the retained tree: discarded worlds lose their
+                // votes, and duplicated roots/history paths do not multiply one
+                // board's priority. Cached scores avoid rescanning the boards.
+                if(inserted)entry->second->threats=std::make_unique<ThreatAggregate>(node->info->actions.size());
+                entry->second->threats->add(node->board,node->threats->scores);
+            }
+            for(auto& c:node->children)reg(c);
         };
         for(auto& r:roots)reg(r.node);
         // Only carried and freshly sampled nodes survive reconstruction. This
@@ -364,10 +396,12 @@ public:
         selector->utilities=utilities;selector->rm.observe(utilities);update_reaches();iterations++;
     }
     void expand_once(Evaluator& evaluator,RNG& random) {
-        NodePtr node;
+        NodePtr node;bool biased=false;
         {
             std::lock_guard<std::mutex> guard(mutex);
-            bool exploring=step++%2==0?me:!me;
+            auto attempt=step++;bool exploring=attempt%2==0?me:!me;
+            bool priority=threat_search&&threat_attempt(attempt);
+            if(priority)threat_attempts++;
             Vec reaches;for(auto& g:groups)reaches.push_back(g.reach);
             reaches=normalized(std::move(reaches));
             Vec distribution=exploring==me?reaches:selector->exploration(&reaches);
@@ -377,15 +411,32 @@ public:
                 if(node->fresh)return;
                 auto& info=*node->info;
                 distribution=info.player==exploring?info.exploration():info.rm.strategy;
+                if(priority&&!biased&&info.player==exploring&&info.threats){
+                    if(auto tactical=info.threats->distribution()){
+                        double difference=0.;
+                        for(size_t a=0;a<distribution.size();a++)difference+=std::abs(distribution[a]-(*tactical)[a]);
+                        if(difference>1e-12){distribution=std::move(*tactical);biased=true;threat_choices++;}
+                    }
+                }
                 size_t action=draw(distribution,random);info.visit(action);node=node->children[action];
             }
             if(node->terminal||node->expanding)return;
         }
-        expand(node,evaluator);
+        if(expand(node,evaluator)&&biased){
+            std::lock_guard<std::mutex> guard(mutex);threat_expansions++;
+            threat_max_depth=std::max(threat_max_depth,ply(node->board)-threat_root_ply);
+            for(auto& child:node->children)if(child->terminal){
+                threat_terminals++;
+                if(child->value>0)threat_wins++;else if(child->value<0)threat_losses++;else threat_draws++;
+            }
+        }
     }
     std::pair<Move,Metrics> solve(const Pool& belief,Hist history,double seconds=1.,int rounds=0,
                                  bool parallel=true,double deadline=infinity) {
         hard_deadline=deadline;double start=now();auto bi=iterations,be=expansions;
+        auto bta=threat_attempts,btc=threat_choices,bte=threat_expansions,btt=threat_terminals;
+        auto btw=threat_wins,btl=threat_losses,btd=threat_draws;
+        threat_root_ply=ply(belief.states.at(0));threat_max_depth=0;
         construct(belief,history);phase="solve";double constructed=now();step=0;stop=false;worker_error=nullptr;
         double loop_end=std::min(constructed+seconds,deadline),half=constructed+seconds/2;
         int completed=0;std::vector<bool> stable;bool seen=false;
@@ -448,6 +499,15 @@ public:
         m.set("recallEntries",recall.links.size());
         if(king_sampling)m.text("rootSampling","king");
         if(opponent_weights)m.text("rootSampling","opponent-mixture");
+        if(threat_search){
+            m.flag("threatSearch",true);m.set("threatPriorityAttempts",threat_attempts-bta);
+            m.set("threatPriorityChoices",threat_choices-btc);m.set("threatPriorityExpansions",threat_expansions-bte);
+            m.set("threatPriorityTerminalChildren",threat_terminals-btt);
+            m.set("threatPriorityWinningTerminalChildren",threat_wins-btw);
+            m.set("threatPriorityLosingTerminalChildren",threat_losses-btl);
+            m.set("threatPriorityDrawTerminalChildren",threat_draws-btd);
+            m.set("threatPriorityMaxExpansionDepth",threat_max_depth);
+        }
         m.set("mixedActions",std::count_if(played.begin(),played.end(),[](double p){return p>0;}));
         Metrics strategy;for(size_t i=0;i<played.size();i++)if(played[i]>0)strategy.set(uci(actual->actions[i]),played[i]);
         m.fields["strategy"]=strategy.json();return {actual->actions.at(choice),m};

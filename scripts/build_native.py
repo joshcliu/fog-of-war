@@ -30,7 +30,10 @@ def main():
               'compiler':subprocess.check_output([compiler,'--version'],text=True).splitlines()[0]}
     (output.parent/'obscuro-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     print(json.dumps(manifest,indent=2))
-    subprocess.run([compiler,'-std=c++17','-O2','-pthread','-Wall','-Wextra',
-                    str(ROOT/'native/tests.cpp'),'-o',str(output.parent/'obscuro-tests')],check=True)
+    for source_name,binary_name in [('tests.cpp','obscuro-tests'),
+                                    ('threat_search_tests.cpp','threat-search-tests'),
+                                    ('fog_evaluator_tests.cpp','fog-evaluator-tests')]:
+        subprocess.run([compiler,'-std=c++17','-O2','-pthread','-Wall','-Wextra',
+                        str(ROOT/'native'/source_name),'-o',str(output.parent/binary_name)],check=True)
 
 if __name__=='__main__':main()

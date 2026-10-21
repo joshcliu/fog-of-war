@@ -8,7 +8,7 @@ using namespace obscuro;
 
 namespace {
 // Explicit, offline diagnostics. Never enabled by the arena protocol or launcher.
-int probe(const std::string& kind,const std::string& engine) {
+int probe(const std::string& kind,const std::string& engine,const Options* options=nullptr) {
     if(kind=="opponent-policy"){
         std::string line;
         while(std::getline(std::cin,line)){
@@ -102,6 +102,7 @@ int probe(const std::string& kind,const std::string& engine) {
     }
     if(kind=="evaluate"){
         Evaluator eval(engine);std::string fen;
+        if(options&&!options->fog_model.empty())eval.load_fog_model(options->fog_model,options->fog_blend);
         while(std::getline(std::cin,fen)){
             State s=from_fen(fen);auto list=actions(s);std::vector<State> children;
             for(auto m:list)children.push_back(::apply(s,m));
@@ -208,6 +209,9 @@ int main(int argc,char** argv) {
             else if(flag=="--opponent-model")options.opponent_model=true;
             else if(flag=="--model-uniform"){options.opponent_model=true;options.model_uniform=true;}
             else if(flag=="--threat-retention")options.threat_retention=true;
+            else if(flag=="--threat-search")options.threat_search=true;
+            else if(flag=="--fog-model")options.fog_model=arg();
+            else if(flag=="--fog-blend")options.fog_blend=std::stod(arg());
             else if(flag=="--continuations")options.continuations=true;
             else if(flag=="--continuation-risk-cap"){options.continuations=true;options.continuation_risk_cap=std::stod(arg());}
             else if(flag=="--serial")options.parallel=false;
@@ -224,17 +228,19 @@ int main(int argc,char** argv) {
                     <<"Experimental: --king-roots --king-retention --risk-guard FRACTION --queen-probe-opening\n"
                     <<"Arena opening experiments: --opening-d4 --opening-black-mix (first move only)\n"
                     <<"Knowledge experiments: --opponent-model --model-uniform --threat-retention --continuations\n"
-                    <<"Continuation safety: --continuation-risk-cap FRACTION\n";return 0;
+                    <<"Continuation safety: --continuation-risk-cap FRACTION\n"
+                    <<"Search/value experiments: --threat-search --fog-model PATH --fog-blend 0.15\n";return 0;
             }else throw std::runtime_error("Unknown option "+flag);
         }
         if(!std::isfinite(options.seconds)||options.seconds<=0||!options.worlds||!options.capacity||!options.retained||
            options.recovery_checkpoints<0||options.recovery_checkpoints>2||
            !std::isfinite(options.risk_guard)||options.risk_guard>1||options.risk_guard< -1||
-           !std::isfinite(options.continuation_risk_cap)||options.continuation_risk_cap>1||options.continuation_risk_cap< -1)
+           !std::isfinite(options.continuation_risk_cap)||options.continuation_risk_cap>1||options.continuation_risk_cap< -1||
+           !std::isfinite(options.fog_blend)||options.fog_blend<0||options.fog_blend>.25)
             throw std::runtime_error("Invalid budget or count");
         if(options.queen_probe_opening&&options.opening_d4)
             throw std::runtime_error("Conflicting White opening experiments");
-        if(!diagnostic.empty())return probe(diagnostic,options.engine);
+        if(!diagnostic.empty())return probe(diagnostic,options.engine,&options);
         std::string line;if(!std::getline(std::cin,line)||line!="fow")return 0;
         if(!std::getline(std::cin,line))throw std::runtime_error("Missing protocol header");
         std::istringstream header(line);std::string side;double base,increment;

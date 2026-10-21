@@ -24,6 +24,7 @@
 #include <thread>
 #include <unistd.h>
 #include <unordered_map>
+#include "fog_evaluator.hpp"
 extern char** environ;
 
 namespace obscuro {
@@ -126,6 +127,7 @@ inline std::vector<size_t> sample_indices(size_t size,size_t count,RNG& rng) {
 // Each evaluator owns one UCI process. No Python wrapper or chess library is used.
 class Evaluator {
     std::string path,buffer;
+    std::optional<FogValueModel> fog_model;
     pid_t pid=-1;
     int input=-1,output=-1;
     void send(const std::string& line) {
@@ -217,6 +219,9 @@ public:
     bool zero=false; // Deterministic evaluator for differential fixtures only.
     std::unordered_map<std::string,std::map<std::string,double>> cache;
     explicit Evaluator(std::string engine,bool mock=false):path(std::move(engine)),zero(mock){if(!zero)start();}
+    void load_fog_model(const std::string& model_path,double blend=0.15) {
+        fog_model=FogValueModel::load(model_path,blend);
+    }
     Evaluator(const Evaluator&)=delete;
     ~Evaluator(){shutdown();}
     void restart(double deadline=infinity){if(!zero&&pid<0)start(deadline);}
@@ -249,6 +254,7 @@ public:
                 found[text]=scores.begin()->second;
             }
             values[i]=found.at(text);
+            if(fog_model)values[i]=fog_model->predict(children_[i],values[i]);
         }return values;
     }
 };

@@ -57,6 +57,44 @@ class CppTests(unittest.TestCase):
                                 text=True, timeout=30)
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_threat_search_structural_checks(self):
+        result = subprocess.run([str(ROOT/'reference/assets/threat-search-tests')],
+                                capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_fog_value_structural_checks(self):
+        result = subprocess.run([str(ROOT/'reference/assets/fog-evaluator-tests')],
+                                capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_fog_blend_cli_preserves_terminal_values_and_zero_blend(self):
+        names = ('sf_logit tempo material pawn_advance king_escapes king_ring_pressure '
+                 'king_attacked stage_sf stage_tempo visibility enemy_king_seen '
+                 'hidden_material hidden_majors hidden_king_ring_pressure').split()
+        # The zero-logit model predicts a draw, making its blend with the raw
+        # engine value independently calculable. Exact FoW terminals must win.
+        boards = [FowBoard(), FowBoard('4k3/8/8/8/8/8/4Q3/4K3 w - - 0 1')]
+        text = '\n'.join(b.fen(en_passant='fen', promoted=True) for b in boards)+'\n'
+        raw = probe('evaluate', text)
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)/'zero-model.txt'
+            path.write_text('fog-value-v1 14\n'+'\n'.join(n+' 0' for n in names)+'\n')
+            for blend in (0., .15):
+                result = subprocess.run([str(BINARY), '--engine', str(ENGINE), '--probe', 'evaluate',
+                                         '--fog-model', str(path), '--fog-blend', str(blend)],
+                                        input=text, capture_output=True, text=True, timeout=30)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                got = [json.loads(line) for line in result.stdout.splitlines()]
+                for board, baseline, changed in zip(boards, raw, got):
+                    for move, value in baseline['values'].items():
+                        child = board.copy(); child.push_uci(move)
+                        expected = value if terminal(child) is not None else value*(1.-blend)
+                        self.assertAlmostEqual(changed['values'][move], expected, delta=1e-12)
+            for invalid in ('nan', '-0.1', '0.3'):
+                result = subprocess.run([str(BINARY), '--fog-blend', invalid], input='',
+                                        capture_output=True, text=True, timeout=10)
+                self.assertNotEqual(result.returncode, 0)
+
     def test_counterfactual_passes_match_python_with_shared_information(self):
         roots, infos = kuhn()
         native = probe('cfr', cfr_fixture(roots, infos.values(), 50))[0]

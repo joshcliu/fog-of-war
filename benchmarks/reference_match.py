@@ -24,6 +24,27 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def model_assets(extra_arguments):
+    """Record the actual coefficients passed to the native model loader."""
+    assets = {}
+    for i, argument in enumerate(extra_arguments):
+        if argument == '--fog-model':
+            if i+1 == len(extra_arguments):
+                raise ValueError('Missing --fog-model path')
+            path = Path(extra_arguments[i+1]).resolve()
+            assets[str(path)] = sha(path)
+    return assets
+
+
+def model_asset_errors(config):
+    errors = []
+    for assets in config.get('modelAssetsSha256', {}).values():
+        for path, digest in assets.items():
+            if not Path(path).is_file() or sha(Path(path)) != digest:
+                errors.append('Model changed during the match: '+path)
+    return errors
+
+
 def summary(records):
     metrics=[m for r in records for m in r['metrics']]
     scores=[r['score'] for r in records]
@@ -103,10 +124,14 @@ def main():
             'dirty':bool(subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True).strip()),
             'harness':'Unmodified MIT subprocess referee, real clocks; no arena resource sandbox',
             'referenceStatus':'Independent paper reconstruction; see docs/obscuro-fidelity.md'}
+    config['modelAssetsSha256'] = {'candidate': model_assets(args.candidate_arg),
+                                  'opponent': model_assets(args.opponent_arg)}
     records=[]
     (output/'config.json').write_text(json.dumps(config,indent=2)+'\n')
     for seed in range(args.seed,args.seed+args.pairs):
         for color in (('white','black') if args.colors == 'both' else (args.colors,)):
+            if errors := model_asset_errors(config):
+                raise ValueError('; '.join(errors))
             metrics_path=output/f'{seed}-{color}-metrics.jsonl'
             candidate=([str(candidate_root/'reference/assets/obscuro'),'--mode',args.candidate] if args.implementation=='cpp'
                        else [sys.executable,'-u',str(candidate_root/f'{args.candidate}/bot.py')])
@@ -147,9 +172,13 @@ def main():
                     'reason':replay['reason'],'failure':replay.get('failedSide'),
                     'plies':len(replay['frames'])-1,'seconds':time.perf_counter()-started,
                     'metrics':metrics,'replay':filename}
+            if errors := model_asset_errors(config):
+                record['provenanceErrors'] = errors
             records.append(record)
             (output/'summary.json').write_text(json.dumps({'config':config,'summary':summary(records),'games':records},indent=2)+'\n')
             print(f'{seed} {color}: score={score:g}, {record["reason"]}, {record["plies"]} plies',flush=True)
+            if errors:
+                raise ValueError('; '.join(errors))
     print(json.dumps(summary(records),indent=2),flush=True)
     print(output,flush=True)
     if any(r['failure'] or r['result']=='*' for r in records):
