@@ -144,6 +144,9 @@ Its 16-game opening screen did not establish an improvement. The reproducible
 collector and replay analysis support ongoing scouting; experimental opening
 flags remain disabled by default.
 
+The [October 21 scouting update](docs/arena-scout-2026-10-21.md) adds 28 new
+replays and a small exact-belief fixture for an invisible queen threat.
+
 The [search and learned-value study](docs/search-and-value-study-2026-10-20.md)
 tests smaller root budgets, threat-directed expansion, and a fitted leaf evaluator.
 Its prospective match screens are in progress. It includes calibration and

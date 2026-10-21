@@ -207,6 +207,9 @@ would have saved these two games.
 
 ## Ongoing review
 
+The [October 21 update](arena-scout-2026-10-21.md) adds 28 new games and an
+exact-belief audit of an early invisible queen threat.
+
 A daily 10:00 Eastern thread follow-up checks for meaningful new patterns or
 experimental results. It should use these version-specific records to avoid
 duplicate work, retain negative results, and report only useful changes or

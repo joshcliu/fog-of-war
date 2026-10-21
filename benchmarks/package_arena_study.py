@@ -1,4 +1,4 @@
-"""Archive the public replay selection and complete local opening experiment."""
+"""Archive public scouting evidence and any completed local opening experiments."""
 import argparse
 import gzip
 import hashlib
@@ -51,7 +51,8 @@ def package(scout, plans, output):
                             'opponentMetrics': {p.name: [json.loads(line) for line in p.read_text().splitlines()]
                                                 for p in directory.glob('*opponent-metrics.jsonl')}})
         studies.append({'report': report, 'batches': batches})
-    source_paths = ['benchmarks/arena_scout.py', 'benchmarks/analyze_arena.py',
+    source_paths = ['benchmarks/arena_scout.py', 'benchmarks/arena_scout_delta.py',
+                    'benchmarks/analyze_arena.py', 'benchmarks/arena_scout_metrics.py',
                     'benchmarks/summarize_opening_plan.py', 'benchmarks/package_arena_study.py',
                     'benchmarks/audit_arena_cases.py',
                     'vendor/mit-starter/referee.py']
@@ -63,6 +64,13 @@ def package(scout, plans, output):
     audit_path = scout / 'belief-audit.json'
     if audit_path.exists():
         payload['beliefAudit'] = json.loads(audit_path.read_text())
+    payload['scoutingExtras'] = {
+        str(p.relative_to(scout)): json.loads(p.read_text())
+        for p in sorted(list((scout / 'pages').glob('*.json')) +
+                        [scout / name for name in ('leaderboard.json', 'case-notes.json',
+                                                  'scout-metrics.json', 'inspection-ledger.json')])
+        if p.exists()
+    }
     output.parent.mkdir(parents=True, exist_ok=True)
     data = gzip.compress(json.dumps(payload, separators=(',', ':')).encode(), mtime=0)
     output.write_bytes(data)
@@ -78,7 +86,7 @@ def package(scout, plans, output):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--scout', type=Path, required=True)
-    parser.add_argument('--plan', type=Path, action='append', required=True)
+    parser.add_argument('--plan', type=Path, action='append', default=[])
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     package(args.scout, args.plan, args.output)

@@ -209,3 +209,18 @@ Frozen coefficients, nonfog/calibration controls, complete feature tables, and
 finished game pairs are preserved in the study archive. One match driver paused
 only between completed pairs to give short model checks access to the machine,
 then resumed without discarding games or changing the plan.
+
+## October 21, 2026 — public scouting follow-up
+
+Tool: OpenAI Codex.
+
+Assistance: collected 28 new public replays from the top four active versions,
+balanced by color and win/loss cells, with sequential paced requests and cached
+IDs. Replayed every board, compared private-history opening choices, recorded
+clock and visibility descriptors, and inspected two endings in the browser.
+An offline reconstruction with the frozen incumbent retained all 18 feasible
+states in a short invisible-queen case, including truth; five moves had no
+immediate losses across that exact set. This is a diagnostic, not a strength
+result or a reproduction of the arena opponent's internals. Heavy analysis
+and the native probe acquired the shared compute lock. No new playing flag,
+default change, timed match batch, or arena upload was made by this follow-up.
