@@ -68,6 +68,19 @@ sides handled one capacity event. The observed mean total decision time was
 1.468 seconds for the candidate and 1.367 for its opponent, on different
 positions. This does not isolate implementation overhead or establish strength.
 
+An offline audit of the earliest completed threat-search loss (White, seed
+42001) found a concrete failure at ply 75. Black moved its hidden rook a7–c7,
+then White moved its king b3–c3 onto the rook's open file. On referee truth,
+9 of 12 legal moves avoided immediate king exposure; Kc2, Kc3, and Kc4 did not.
+There had been no fallback, depletion, capacity event, or belief reduction.
+Priority expansions occurred on all 38 decisions, including 517 on the final
+turn. The final search had 834 belief positions, 461 carried roots, and no fresh
+roots. Whether the true board was represented remains unverified. This case
+does not show that a better private-information decision was available or that
+an alternative would win. Preserve the fixed candidate until the screen ends;
+the next diagnostic is belief/root coverage and risk across represented worlds.
+Exact replay hashes and the move sequence are in `threat-loss-case.json`.
+
 ### Learned leaf evaluation
 
 This prototype predicts the eventual outcome of a sampled board, then blends
