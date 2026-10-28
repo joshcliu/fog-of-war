@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Fogitos · Experiment ledger</title><link rel="stylesheet" href="/experiments.css"><script src="/experiments.js" defer></script></head>
+<body>
+<header class="topbar"><a class="brand" href="/experiments"><span class="mark" aria-hidden="true">♞</span><span>FOGITOS <span class="brand-sub">/ RESEARCH</span></span></a><nav aria-label="Workspace"><span class="local-label">LOCAL · READ ONLY</span><a href="/">Replay room <span aria-hidden="true">↗</span></a></nav></header>
+<main>
+<section class="intro"><div><p class="eyebrow">Experiment ledger</p><h1>Every idea, on the record.</h1><p class="lede">The runs, the decisions, and the evidence behind our bot.</p></div><div class="refresh-box"><button id="refresh" class="button" type="button">Refresh</button><span id="freshness" class="muted small" aria-live="polite">Loading local evidence…</span></div></section>
+<div id="connection-error" class="error" role="alert" hidden></div>
+<section id="runner" class="runner" aria-label="Runner activity" hidden><span class="runner-dot" aria-hidden="true"></span><div><strong id="runner-title"></strong><p id="runner-detail"></p></div><a id="runner-select" href="#experiment-detail">View run ↓</a></section>
+<section class="experiments" aria-label="All experiments">
+<div class="toolbar"><div class="filters" role="group" aria-label="Filter experiments"><button data-filter="all" aria-pressed="true">All experiments</button><button data-filter="research" aria-pressed="false">Research</button><button data-filter="historical" aria-pressed="false">Earlier runs</button><button data-filter="scouting" aria-pressed="false">Scouting</button></div><label class="search"><span class="sr-only">Search experiments</span><input id="search" type="search" placeholder="Find an experiment…"></label></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Experiment</th><th scope="col">Games</th><th scope="col">Candidate points</th><th scope="col">W · D · L</th><th scope="col">State</th></tr></thead><tbody id="experiment-rows"></tbody></table></div>
+<div id="empty" class="empty" hidden>No experiments match this view.</div>
+<div class="table-footer"><span id="count"></span><span>Scores use each run’s candidate. Opponents and budgets differ.</span></div>
+</section>
+<section id="experiment-detail" class="detail" aria-labelledby="detail-title" hidden>
+<div class="detail-heading"><div><p class="eyebrow" id="detail-kind"></p><h2 id="detail-title"></h2></div><span id="detail-status" class="badge"></span></div>
+<div class="detail-columns"><section><h3>Hypothesis</h3><p id="hypothesis"></p></section><section><h3>Decision rule & interpretation</h3><p id="criterion"></p></section></div>
+<div id="settings" class="settings"></div>
+<div id="audit" class="audit" hidden></div>
+<div class="detail-tabs" role="tablist" aria-label="Experiment details"><button id="games-tab" role="tab" aria-selected="true" aria-controls="games-panel">Games <span id="detail-game-count"></span></button><button id="notes-tab" role="tab" aria-selected="false" aria-controls="notes-panel">Research notes</button><button id="log-tab" role="tab" aria-selected="false" aria-controls="log-panel">Run log</button></div>
+<section id="games-panel" role="tabpanel" aria-labelledby="games-tab"><div class="games-heading"><p class="small muted">Choose a completed game to open its replay.</p><span class="small muted">W win · D draw · L loss · — unscored</span></div><div id="games" class="games"></div><p id="games-empty" class="empty" hidden>No finished games yet.</p></section>
+<section id="notes-panel" role="tabpanel" aria-labelledby="notes-tab" hidden><div id="note-links" class="note-links"></div><details class="all-notes"><summary>All research notes</summary><div id="all-note-links" class="note-links"></div></details></section>
+<section id="log-panel" role="tabpanel" aria-labelledby="log-tab" hidden><div id="events" class="events"></div></section>
+</section>
+<footer class="footer"><span>Local files are the source of truth.</span><span>Refreshes every 20 seconds · no runner controls</span></footer>
+</main>
+<dialog id="note-dialog" aria-labelledby="note-title"><div class="note-heading"><h2 id="note-title">Research note</h2><button class="button" id="close-note" type="button">Close</button></div><pre id="note-body"></pre></dialog>
+</body></html>

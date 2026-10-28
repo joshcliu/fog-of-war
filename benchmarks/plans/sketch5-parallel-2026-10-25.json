@@ -1,0 +1,73 @@
+{
+  "study": "sketch5-parallel-2026-10-25",
+  "authorization": "User requested parallel research on Sketch5 after migration.",
+  "output": "results/sketch5-parallel-2026-10-25",
+  "after": "Inspect current jobs first; run after the locked sequential depth screen finishes or stops. Do not duplicate it or change its execution regime.",
+  "scope": "A scheduling calibration, excluded from playing-strength selection. No GPU use.",
+  "workerCounts": [
+    1,
+    2,
+    4
+  ],
+  "cpuLanes": [
+    [
+      126,
+      127,
+      254,
+      255
+    ],
+    [
+      124,
+      125,
+      252,
+      253
+    ],
+    [
+      122,
+      123,
+      250,
+      251
+    ],
+    [
+      120,
+      121,
+      248,
+      249
+    ]
+  ],
+  "resourcePolicy": "Two physical cores plus their SMT siblings per lane, same NUMA node; verify topology at run time. nice10. Parent holds compute_slot throughout. No simultaneous builds/training/other studies. Require at least32GiB MemAvailable before each block or wave; preserve stopped attempts.",
+  "microbenchmark": {
+    "blocks": 24,
+    "repeats": 6,
+    "targetConfigs": [
+      "incumbent-depth1",
+      "candidate-clock-depth"
+    ],
+    "privateFixtures": [
+      "initial White",
+      "Black after unseen e2e4"
+    ],
+    "decisionsPerCondition": 4,
+    "conditions": "Same four lane/seed/observation assignments in each block. Execute serially, in two waves of two, and in one wave of four. Rotate all six condition orders across repetitions. Every bot has1s outer search,256 worlds and180+2 clock.",
+    "targetSeedStart": 49001,
+    "gate": "No failures or fallback decisions. For each config and lane, geometric-mean expansions and iterations ratio versus serial in[0.90,1.10]. Cluster-bootstrap95% expansion interval over whole blocks must lie within[0.90,1.10]. P95 decision latency ratio<=1.10; throughput speedup>=1.6 for2 workers and>=2.8 for4. Record all measurements, never select on wins."
+  },
+  "fullGameGate": {
+    "conditionalOn": "Microbenchmark passes for that worker count; serial control always runs if any parallel count passes.",
+    "seeds": [
+      49101,
+      49102,
+      49103,
+      49104
+    ],
+    "gamesPerCondition": 8,
+    "clock": "180+2",
+    "comparison": "Same frozen Linux candidate versus incumbent, both colors; explicitly repeated scheduling controls, never counted as fresh strength evidence. Each seed/color stays on the same lane under every condition. Rotate condition order; no parallelism change within a game.",
+    "gate": "Complete all games; zero forfeits on either side, zero provenance errors, and no native/referee clock discrepancies. Record fallbacks, game wall times and peak worker memory; full-game expansion counts describe different trajectories and are not matched-position estimates.",
+    "interpretation": "Passing permits a bounded parallel research schedule on this server, not unlimited concurrency or proof of equal strength. Keep execution mode fixed and balanced across candidate/control in each future study."
+  },
+  "sourcePolicy": "Use frozen Linux builds from results/sketch5-2026-10-25; verify their locked-plan hashes before and after. No source edits to frozen bots.",
+  "failurePolicy": "A partial or failed attempt is retained and stops for review. No automatic rerun, timing threshold change, or discarded slow block.",
+  "status": "Ready for server launch after confirmed completion of sequential depth screen.",
+  "preflight": "Before measuring blocks, run gate regression tests and compile the tree probe; check two arms on a separate short private-history fixture. Exclude engineering checks from calibration and research samples; preserve and stop on failure."
+}

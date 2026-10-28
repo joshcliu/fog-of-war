@@ -1,0 +1,85 @@
+{
+  "study": "sketch5-fixed-work-2026-10-25",
+  "reason": "Original timed calibration completed with2.00x/4.00x throughput but failed preregistered work equivalence. Preserve that failure; do not use this study to admit timed games.",
+  "hypothesis": "Fixed serial search rounds produce identical decisions and diagnostic metrics on disjoint CPU lanes while independent tasks gain throughput.",
+  "output": "results/sketch5-fixed-work-2026-10-25",
+  "cpuLanes": [
+    [
+      126,
+      127,
+      254,
+      255
+    ],
+    [
+      124,
+      125,
+      252,
+      253
+    ],
+    [
+      122,
+      123,
+      250,
+      251
+    ],
+    [
+      120,
+      121,
+      248,
+      249
+    ]
+  ],
+  "compute": "Server-only parent holds compute_slot and source lock; two physical cores per lane, noGPU. Before every block/wave verify topology and32GiB available.",
+  "probe": "Derive from frozen tree_reuse_probe.cpp by replacing only the target solve with128 serial search rounds and no search deadline. Keep32-round serial prefix. Stockfish depth1;256 root worlds; retained/rebuilt arms differ only in Search object at target. Record original/generated sources and binary hashes.",
+  "calibration": {
+    "blocks": 12,
+    "repeats": 6,
+    "fixtures": [
+      "white after e2e4 e7e5",
+      "black after unseen e2e4"
+    ],
+    "seedStart": 49201,
+    "workerCounts": [
+      1,
+      2,
+      4
+    ],
+    "conditions": "Each block repeats the same4 lane/seed/private-history tasks at1/2/4 workers. Rotate all6 condition orders. Use retained arm; no task outcome influences selection.",
+    "gate": "Complete12 blocks, no worker failures, every non-timing output field including chosen move/values/root weights/prefix exactly equal to serial for each paired task. For task searchSeconds, geometric-mean ratio<=1.10 and p95 ratio<=1.20. Median batch throughput speedup>=1.5 for2 or>=2.5 for4. Use largest passing count; otherwise stop.",
+    "failure": "Preserve all attempts. No rerolls or revised threshold. A gate failure stops the research stage."
+  },
+  "experiment": {
+    "cases": [
+      [
+        45106,
+        "black"
+      ],
+      [
+        45104,
+        "black"
+      ],
+      [
+        45101,
+        "white"
+      ],
+      [
+        45110,
+        "black"
+      ]
+    ],
+    "seeds": [
+      799001,
+      799002,
+      799003
+    ],
+    "arms": [
+      "retain",
+      "rebuild-at-target"
+    ],
+    "pairs": 12,
+    "decisions": 24,
+    "execution": "One pair per lane, arms serial with alternating order, all non-timing prefix metrics must match. Same fixed-work128-round target in both arms; candidate branches can cost different elapsed time. Each subprocess timeout1200s.",
+    "interpretation": "Selected-loss mechanism diagnostic with synthetic32-round warm histories and128-round target, not historical live replay, equal-time comparison, playing-strength evidence or permission for parallel timed matches. Truth used only after decisions to audit actual immediate king threat.",
+    "failure": "Stop on prefix mismatch, invalid move, timeout, artifact change or worker error; preserve all attempts. Do not promote a bot."
+  }
+}

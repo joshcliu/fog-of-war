@@ -1,7 +1,9 @@
-name: checks
+name: repository integrity
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
-  research-data:
+  static-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -9,39 +11,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
-      - run: python -m pip install -r requirements-research.txt
-      - run: python -m unittest discover -s benchmarks -p fog_value_tests.py -v
-  check:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.14'
-      - run: python -m venv .venv
-      - run: .venv/bin/python -m pip install -r requirements.txt
-      - run: make check
-  reference:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.14'
-      - run: python -m venv .venv
-      - run: .venv/bin/python -m pip install -r requirements.txt
-      - run: make reference-setup
-      - run: PYTHONPATH=.:agent:vendor/mit-starter .venv/bin/python -m unittest discover -s tests -v
-      - name: Native address and undefined-behavior checks
-        run: |
-          mkdir -p .build
-          g++ -std=c++17 -O1 -g -pthread -fsanitize=address,undefined -fno-omit-frame-pointer native/tests.cpp -o .build/native-sanitized-tests
-          .build/native-sanitized-tests
-          g++ -std=c++17 -O1 -g -pthread -fsanitize=address,undefined -fno-omit-frame-pointer native/threat_search_tests.cpp -o .build/threat-sanitized-tests
-          .build/threat-sanitized-tests
-          g++ -std=c++17 -O1 -g -pthread -fsanitize=address,undefined -fno-omit-frame-pointer native/fog_evaluator_tests.cpp -o .build/fog-value-sanitized-tests
-          .build/fog-value-sanitized-tests
-          g++ -std=c++17 -O1 -g -pthread -fsanitize=address,undefined -fno-omit-frame-pointer native/obscuro.cpp -o .build/obscuro-sanitized
-          OBSCURO_BINARY="$PWD/.build/obscuro-sanitized" PYTHONPATH=.:agent:vendor/mit-starter .venv/bin/python -m unittest discover -s tests -p test_cpp.py -v
+      # Bots, tests, builds and training run on the authorized Sketch5 worker.
+      # CI never requires private SSH access or launches a historical experiment.
+      - run: python scripts/audit_repository.py

@@ -1,0 +1,322 @@
+{
+  "id": "sketch5-modeled-belief-budget-v1",
+  "createdAt": "2026-10-27T02:30:07.677826+00:00",
+  "status": "Design recorded; implementation and execution not started",
+  "request": "Design a larger modeled belief at the same total turn-budget rule and unchanged search breadth, then test likelihood-guided ordering separately.",
+  "hypothesis": "A 4096-particle opponent tracker can preserve useful trajectory support lost by the 256-particle tracker, improving root coverage while fitting within the existing turn and belief deadlines.",
+  "primaryCandidate": "L250",
+  "selectionPolicy": "L250 is the only candidate eligible for strength testing in this protocol. Diagnostic controls cannot substitute for it after results are observed. No size, temperature, budget or ordering sweep.",
+  "priorEvidence": {
+    "study": "results/sketch5-opponent-proposals-2026-10-26",
+    "moveNllRelativeReduction": 0.12615065684522908,
+    "weightedTruthMissingWhileSharedPoolContainsTruth": {
+      "missing": 61,
+      "eligible": 106
+    },
+    "previousGate": "Failed; no strength games. This new larger-capacity hypothesis does not overturn that result.",
+    "timing": {
+      "streamsWithQueryTiming": 23,
+      "meanOfStreamAverageSecondsPerObservation": 0.000791287614844629,
+      "p95OfIntervalAveragesSecondsPerObservation": 0.0021406009793281553,
+      "maximumIntervalAverageSecondsPerObservation": 0.0027899788692593575,
+      "qualification": "Cumulative timings sampled at queries, not per-call tail latencies. Inactive/invalid periods can lower averages. These data justify measuring a larger cap, not assuming linear scaling or claiming 35ms never binds."
+    },
+    "planningGameTime": {
+      "cohort": "24 archived residual-attacker normal-clock screen games",
+      "meanClockSpentSecondsPerGame": 90.46989412500001,
+      "maximumClockSpentSecondsPerGame": 180.68473800000004,
+      "qualification": "Clock spending excludes initialization/logging. Different policies and game lengths can change runtime."
+    },
+    "why4096": "A single 16-fold particle-cap increase, matching the existing main-pool retention ceiling in scale. It is not 16 times the search budget. No guarantee of4096distinct states because systematic resampling aggregates duplicates.",
+    "why250ms": "A bounded ceiling equal to12.5percent of the two-second increment, with additional10percent-of-turn-budget clipping. It allows headroom for larger updates but is not a target sleep duration or a measured optimum."
+  },
+  "invariants": {
+    "baseline": "results/sketch5-2026-10-25/incumbent",
+    "host": "Sketch5 only; no Mac/Linux pooling",
+    "baseSeconds": 180,
+    "incrementSeconds": 2,
+    "outerSearchSeconds": 1,
+    "stockfishDepth": 1,
+    "searchWorldTarget": 256,
+    "mainPoolCapacity": 1000000,
+    "mainRetainedCeiling": 4096,
+    "predictor": "Unchanged opponent_policy: temperature0.8, 20percent uniform action floor, current hypothetical opponent observation only.",
+    "particleFilter": "Existing trajectory-likelihood propagation, exact summation of merging states and systematic resampling. Configure limit; no new likelihood sorting, rejuvenation, fitting or full-support weighting.",
+    "rootSampler": "All experimental model arms use the frozen unique sampler: ceil(k/2) uniform distinct slots, remaining weighted without replacement, uniform refill, unit masses. This proposal changes the prior; no claim of unbiased posterior importance weighting.",
+    "carriedTrees": "Keep existing tree-reuse behavior and off-path support. Hold --worlds=256 and existing low-clock downshift rule fixed; actual root counts can differ with feasible states, carried trees and remaining time. Log those differences.",
+    "modelRecovery": "Disabled in all new model arms. An auxiliary tracker may be seeded from a valid main pool; it may never restore or change the main pool. Invalid model uses uniform root selection.",
+    "otherExperiments": "No incremental/restart recovery, capture-history guard, adaptive Stockfish depth, learned attacker, value blend, threat ordering or opening changes.",
+    "defaultsChanged": false,
+    "automationsResumed": false
+  },
+  "budget": {
+    "remaining": "R is remaining game-clock time at the start of this own turn; I is the configured increment.",
+    "reserve": "min(0.35, max(0.015, 0.15*R))",
+    "turnBudgetB": "min(max(0,R-reserve), I+R/35)",
+    "turnDeadline": "Unchanged incumbent turn_end/hard_end calculation.",
+    "sharedBeliefDeadline": "Unchanged: min(turn_end, belief_start + max(0.001, 0.35*B)). Model work is inside this allowance, never appended to it.",
+    "modelWorkAllowance": "min(arm.capSeconds, 0.10*B, max(0, sharedBeliefDeadline-now))",
+    "accounting": "One allowance per own turn covers pending own-move propagation, every queued observation, enumeration, normalization, resampling and any reseeding. Accumulate elapsed model-work segments. Reseeding after main update uses only unspent model allowance and unspent shared-belief time. Both observations share the allowance; no fresh cap per observation.",
+    "unusedBudget": "Unused model time remains available to the main update under its existing deadline. Root proposal construction and all actual work remain charged to the game clock. Preserve the existing one-second search setting and search deadline rule.",
+    "lowClock": "Allowance shrinks through0.10*B. Do not raise the global turn ceiling or promise a full4096-particle update under emergency time. Skip/reject incomplete model work; use uniform proposals if no current valid endpoint.",
+    "deadlineChecks": "Check during pending-move loops, at least every64 generated children, and during normalization/resampling/reseed loops; test expensive single-board operations. Stop on shared deadline too. Preserve atomic validity: incomplete observation cannot be treated as current posterior.",
+    "scratchLimitDistinctStates": 262144,
+    "scratchFailure": "Abort only the auxiliary update, record capacity failure and use uniform proposals. Never silently take the first generated states. This identical scratch bound applies to every experimental arm.",
+    "examples": [
+      {
+        "R": 180,
+        "I": 2,
+        "BApprox": 7.142857,
+        "beliefSecondsApprox": 2.5,
+        "L250ModelCeilingSeconds": 0.25
+      },
+      {
+        "R": 20,
+        "I": 2,
+        "BApprox": 2.571429,
+        "beliefSecondsApprox": 0.9,
+        "L250ModelCeilingSeconds": 0.25
+      },
+      {
+        "R": 2,
+        "I": 2,
+        "BApprox": 1.7,
+        "beliefSecondsApprox": 0.595,
+        "L250ModelCeilingSeconds": 0.17
+      },
+      {
+        "R": 0.2,
+        "I": 2,
+        "BApprox": 0.17,
+        "beliefSecondsApprox": 0.0595,
+        "L250ModelCeilingSeconds": 0.017
+      }
+    ],
+    "qualification": "Same clock and budget policy means equal resource opportunity, not equal actual CPU cycles or equal remaining clocks after divergent play. Model time may reduce later main-update/search work; measure the tradeoff."
+  },
+  "arms": [
+    {
+      "id": "S35",
+      "particles": 256,
+      "capSeconds": 0.035,
+      "policy": "modeled",
+      "purpose": "Small tracker, short cap; common new wrapper and unique sampler. Not a claim of exact historical35ms-path parity."
+    },
+    {
+      "id": "S250",
+      "particles": 256,
+      "capSeconds": 0.25,
+      "policy": "modeled",
+      "purpose": "Time-only control; main capacity comparison is L250 minus S250."
+    },
+    {
+      "id": "L35",
+      "particles": 4096,
+      "capSeconds": 0.035,
+      "policy": "modeled",
+      "purpose": "Capacity-only control; diagnoses whether the larger tracker needs extra time."
+    },
+    {
+      "id": "L250",
+      "particles": 4096,
+      "capSeconds": 0.25,
+      "policy": "modeled",
+      "purpose": "Preselected primary candidate; larger tracker with bounded clock-aware allowance."
+    },
+    {
+      "id": "U250",
+      "particles": 4096,
+      "capSeconds": 0.25,
+      "policy": "uniform legal opponent actions",
+      "purpose": "Same large tracker and sampler, without predictive likelihoods."
+    },
+    {
+      "id": "I",
+      "particles": null,
+      "capSeconds": 0,
+      "policy": "no model",
+      "purpose": "Uniform distinct-root reference on the common support; frozen incumbent in live games."
+    }
+  ],
+  "implementationContract": {
+    "scope": "New opt-in parameters in an isolated frozen-Linux snapshot; no implementation has been made by this design document.",
+    "offPath": "When experimental flags are disabled, do not allocate model work, consume its RNG or change sampling/controller paths. Require exact fixed-work move/strategy/non-timing parity versus frozen incumbent.",
+    "hashFreeze": "Hash plan, snapshot sources, executable, engine/NNUE, referee, sampler and analysis before any new data. Freeze all arms before trace generation; no source uploads while workers own source lock.",
+    "randomness": "Separate fixed RNG streams for main-pool reduction, modeled filtering, root sampling and search so changing model particle count does not mechanically consume the search RNG stream.",
+    "stageSeparation": "Runner must have durable non-overwriting stage markers. Refuse duplicate or previously completed stages and preserve partials/failures. No executable/run command is claimed to exist yet."
+  },
+  "preflight": {
+    "tests": [
+      "Frozen native/official regressions; exact default-off fixed-work parity for both colors.",
+      "Analytically enumerated small private histories: probabilities and merged trajectory weights match exact enumeration before resampling; normalization, finite values and particle-count accounting.",
+      "Private-information invariance and correct own-move/observation sequence, including two queued observations sharing a single model allowance. No referee truth reaches decisions.",
+      "Deadline and scratch-bound aborts; no stale posterior commit, no model-to-main restoration, uniform root fallback, bounded reseed, correct endpoint after reseed.",
+      "Unique root cardinality/eligibility/unit-mass tests at all arm limits; preserve carried-tree exclusion behavior.",
+      "Recorded development midgame private prefixes at remaining clocks180,20,2,0.2 and increment2, plus low-increment safety settings; verify budget formula and nested deadline accounting. These fixtures are engineering checks, not fresh efficacy evidence."
+    ],
+    "maxSeconds": 1800,
+    "failure": "Any regression, privacy, legality, deadline-accounting or provenance defect stops before new efficacy data. Preserve artifacts; repaired implementation needs a new version, not overwriting this attempt."
+  },
+  "diagnosticData": {
+    "source": "Generate24fresh frozen-incumbent versus frozen-incumbent normal-clock prefix games. No experimental candidate generates/selects these histories.",
+    "seedPairs": [
+      80001,
+      80012
+    ],
+    "colors": "Both assignments per seed; both players private perspectives retained (48streams). Entire seed family includes both games and both perspectives.",
+    "prefixMaxPlies": 120,
+    "maxGameSeconds": 900,
+    "stageMaxSeconds": 7200,
+    "interpretation": "Trajectory collection only; a prefix limit is not a scored draw or strength result. Include every prefix irrespective of outcomes/length. Failures stop review without replacement seeds.",
+    "queryPlies": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100
+    ],
+    "queryRule": "First available own decision at or after each target, before terminal. Short games may have fewer or zero queries; keep them in the cohort and report counts.",
+    "privateInput": "Selected side observations, actually executed own moves, its recorded remaining clock and increment only. Group observations exactly as live own-turn prompts. Opponent moves/full boards remain isolated in referee/post-hoc audit.",
+    "mainReferenceSupport": "One shared private-only enumerator per perspective at cap1million/retained4096, fixed RNG and no turn deadline, to isolate tracker/sampler quality. No model restoration. Capacity reduction once then empty/second failure makes later queries invalid. This offline reference does not establish live main-pool timing.",
+    "baselineRngSeed": 80000001,
+    "filterReplicates": 4,
+    "filterSeedRule": "80010001 + 100*streamIndex + replicateIndex; same seed assigned to every filter arm for that stream/replicate. Streams sorted seed, assignment black/white, perspective black/white.",
+    "samplerTrialsPerQuery": 16,
+    "samplerSeedRule": "801000001 + 10000*streamIndex + 100*queryIndex + trialIndex; common seeds across arms, filter replicate kept in separate output path.",
+    "runOrder": "Sequential. Rotate filter arm order by (streamIndex + replicateIndex) modulo5; isolate per-arm inference state. All permitted replicas run; no best-replica selection.",
+    "truthJoin": "Only after private inference completes. Compare exact full-state fingerprints, main support membership, posterior mass and root inclusion. Preserve labels separately and SHA256 source/replay/binary/input evidence.",
+    "runtimeMaxSeconds": 5400,
+    "status": "Not generated or run",
+    "gameRngSeeds": "Incumbent role A uses2*seed, role B uses2*seed+1; swap colors for the second game. Freeze every bot flag. This gives distinct seeded roles even though their code is identical.",
+    "baselineRngSeedRule": "80000001 + streamIndex; one shared private reference per perspective, reused across filter replicas."
+  },
+  "diagnosticMetrics": {
+    "primary": "L250 minus S250 true-full-state inclusion probability in a256-distinct-root sample, averaged over16sampler trials and4filter replicas, then within seed families and across families.",
+    "eligibleQueries": "Common reference valid and larger than256states; do not exclude cases where truth is absent or one tracker fails. Invalid model falls back to the deployed uniform sampler; missing output is an infrastructure failure, never a dropped row.",
+    "supportMetric": "Whether modeled tracker contains the true full state when the shared reference does; counts of unique states/ESS, mass and resets. Zero for invalid tracker. The conditional truth-present subset is defined by the common reference alone, never by an experimental arm. Average replicas within snapshot, then snapshots within seed family, then families equally.",
+    "otherComparisons": [
+      "L250-I: value over ordinary uniform roots",
+      "L250-U250: contribution of predictive likelihoods",
+      "S250-S35: time at fixed small capacity",
+      "L250-L35: time at fixed large capacity",
+      "L35-S35: capacity with short cap"
+    ],
+    "runtime": [
+      "Full model-work time per own turn, p50/p95/max and deadline overshoot",
+      "Observation time separately from move/normalize/reseed",
+      "Abort, scratch exhaustion, empty-model and reset rates",
+      "Main reference validity, true-state loss, root distinctness and sampler cost"
+    ],
+    "prediction": "Record frozen predictor NLL/Brier on fresh incumbent actions; not a model-selection target. Do not confuse better NLL with top-one accuracy or win rate.",
+    "uncertainty": "10000paired bootstrap resamples of the12seed families, including both assignments/perspectives and all their replicas; RNG80090001. Moves/trials/replicas are not independent games. All advancement contrasts are fixed in advance and jointly required; secondary controls are descriptive, with no alternate-candidate selection.",
+    "rootDistributionCaveat": "Unit proposal masses are not an exact posterior integration rule; passing is useful coverage evidence, not a proof of better decisions."
+  },
+  "diagnosticGate": {
+    "completeness": "All24source prefixes and48private streams across all declared arms/replicas; no infrastructure, privacy or provenance errors. At least72informative query snapshots across8seed families; at least90percent scheduled available queries have valid common reference.",
+    "retention": "Family-weighted true-state-presence improvement L250-S250 >=0.10, with paired95percent lower bound>0, on common-support-truth-present queries.",
+    "usefulRootCoverage": "L250-S250 paired95percent lower>0; L250-I mean gain>=0.02 and paired95percent lower>0; L250-U250 paired95percent lower>0.",
+    "runtime": "L250 p95 full model-work time<=0.100seconds on normal-clock source turns; all turns obey model/shared deadlines within5ms instrumentation tolerance. Model deadline/scratch aborts <=1percent of attempted own-turn updates and not more than S250 by0.5percentage points. Report skipped/invalid/inactive turns and their uniform-fallback rates separately; do not include them in the attempted-update denominator.",
+    "noSelection": "All conditions required. L35/S250/U250 never become alternate candidates after inspection. Failure/inadequate evidence means no safety/screen/confirmation from this protocol."
+  },
+  "safety": {
+    "eligibleCandidate": "L250 only, conditional on every diagnostic gate",
+    "seedPairs": [
+      80101,
+      80104
+    ],
+    "games": 8,
+    "colors": "Both",
+    "baseSeconds": 5,
+    "incrementSeconds": 0.05,
+    "opponent": "Frozen Linux incumbent",
+    "maxPlies": 1000,
+    "maxGameSeconds": 600,
+    "gate": "Zero forfeits either side; legal/current-endpoint decisions, clean source/binary/clock audits and hard/nested deadline accounting. Score is not selection evidence.",
+    "diagnostics": "Record fallback, resets/aborts, actual root targets, phase time and search work. Any implementation/infrastructure failure stops; preserve every game."
+  },
+  "screen": {
+    "eligibleCandidate": "Same frozen L250; conditional on safety",
+    "seedPairs": [
+      80201,
+      80212
+    ],
+    "games": 24,
+    "colors": "Both",
+    "baseSeconds": 180,
+    "incrementSeconds": 2,
+    "maxPlies": 1000,
+    "maxGameSeconds": 3000,
+    "opponent": "Frozen Linux incumbent",
+    "order": "Ascending seed, black assignment then white; play both colors for every pair. One timed game at a time.",
+    "advance": "Complete24games, >=15candidate points, zero forfeits either side, clean clock/provenance audits. Draw=0.5. No early win claim, outcome stopping or seed replacement.",
+    "interpretation": "Tests the complete large-model/unique-sampler package against incumbent. The paired diagnostics isolate capacity/time/model components; this one screen cannot causally separate their game-strength effects."
+  },
+  "confirmation": {
+    "eligibleCandidate": "Unchanged L250 binary/flags; conditional on screen",
+    "seedPairs": [
+      80301,
+      80350
+    ],
+    "games": 100,
+    "colors": "Both",
+    "baseSeconds": 180,
+    "incrementSeconds": 2,
+    "maxPlies": 1000,
+    "maxGameSeconds": 3000,
+    "opponent": "Frozen Linux incumbent",
+    "gate": "At least60points, paired95percent bootstrap lower strictly above50percent over50seed pairs, zero forfeits either side and clean clock/provenance audit.",
+    "bootstrapDraws": 10000,
+    "bootstrapSeed": 80390001,
+    "afterPass": "Separately preregister independent replication and other-opponent checks before any default proposal. No automatic promotion.",
+    "adjustment": "Any changed code/flags/model requires a new protocol and fresh confirmation seeds."
+  },
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "physicalCores": 2,
+    "nice": 10,
+    "addressSpaceLimitGiB": 8,
+    "gpu": false,
+    "locks": "remote_worker source lock; runner-owned compute_slot under --managed-lock. Use scripts/remote_compute.py with authenticated control socket only.",
+    "parallelism": "All builds/tests/diagnostics/timed games sequential on lane0. No new parallel calibration or lane permission implied.",
+    "pilotHardWallSeconds": 21600,
+    "confirmationHardWallSeconds": 21600,
+    "stop": "Stop for review on infrastructure/provenance failure. Phase/hard-wall budget exhaustion is partial/inconclusive, not a loss to discard or an excuse to reroll. Preserve in-flight artifacts and completed games.",
+    "maximumGames": 156,
+    "breakdown": "24prefix-generation games +8safety +24screen + conditional100confirmation; no strength score for prefix/safety phases.",
+    "planningEta": "Roughly2-4hours through diagnostics/safety/screen if eligible; conditional100confirmation roughly another3-5hours. Based on prior90.5seconds/game clock spending, not a guarantee. Measure first fresh pairs/diagnostic streams before updating ETA."
+  },
+  "gameAnalysis": {
+    "required": "After screen, inspect all losses and forfeits, plus first win of each color, using private observation histories. Compare fallback, posterior validity, discarded truth, captured-king threats, search work and clocks. Truth may label after decisions only.",
+    "separateOrderingHypothesis": "Do not change enumeration order in this study. If later justified, compare likelihood ordering at the same selected capacity/time budget under fresh seeds; the current transactional update gains nothing from sorting if it still discards unfinished work. Any partial-commit design needs explicit validity/bias accounting.",
+    "replayEvidence": "Record first loss of true-state support, actual private observations/own moves, candidate posterior weights, sampled-root inclusion and decision clocks. Referee truth is joined only after the private decision; a lost true world is a mechanism clue, not sufficient proof of the cause of a game loss."
+  },
+  "permissionsAndStatus": {
+    "designOnlyThisTurn": true,
+    "implemented": false,
+    "launched": false,
+    "publishOrArenaUpload": false,
+    "resumeAutomation": false,
+    "nextAction": "Implement the isolated parameters, budget accounting and runner, then remote preflight. This document is not an executable job."
+  },
+  "frozenInputsSha256": {
+    "results/sketch5-2026-10-25/locked-plan.json": "64beddf9296233716ccb9b2eae987b059c7956114cd3e263c2eddaeccfbd8fe2",
+    "results/sketch5-2026-10-25/incumbent/native/knowledge.hpp": "1fbd73bbb525307567632ff83761c6179f63493004cd95e763c503ced65abf98",
+    "results/sketch5-2026-10-25/incumbent/native/adaptive.hpp": "272bf563bec64ecddd8df7ca47b0977527bf69047bc3e261fa2210d7e6cd22c7",
+    "results/sketch5-2026-10-25/incumbent/native/search.hpp": "7a76cacec784d4591a3cd386b2e9b42a4f01d3449b2cd0ab241e4153c4d606db",
+    "results/sketch5-2026-10-25/incumbent/native/belief.cpp": "d789935cbb2547f8891666b8b1a7577d0209d31287ae6c4ae13e1ffb66f5ede0",
+    "benchmarks/opponent_model/unique_sampler.hpp": "9b56d47c84cf0936b1ed7925d85c3d4c16f627745aa981aa48782aaa71250797",
+    "results/sketch5-opponent-proposals-2026-10-26/diagnostic-summary.json": "9212699c4e9d46a49ea4daa31c2e98dacd3273f13f4f966b8138375fcd70ef74",
+    "results/sketch5-opponent-proposals-2026-10-26/completion-review.json": "0272bd245a13f8c8eaa263fd8b815d77a6fc74cb6e0edc93af4779d9426f24d9"
+  }
+}

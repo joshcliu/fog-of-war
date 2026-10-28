@@ -1,0 +1,121 @@
+{
+  "id": "sketch5-adaptive-search-time-v1",
+  "createdAt": "2026-10-27T20:02:42.138379+00:00",
+  "output": "results/sketch5-adaptive-search-time-2026-10-27",
+  "authorization": "User requested search adapt upward as well as downward and suggested a5second turn allowance at180seconds remaining. Implement opt-in timing and run bounded engineering/short-clock safety on Sketch5; no strength games or default change.",
+  "parent": "results/sketch5-anytime-search-2026-10-27/candidate",
+  "fixture": "results/research-round-2026-10-20/root-budget-128-41001/41001-white.json",
+  "candidate": {
+    "newFlag": "--adaptive-search-time",
+    "requires": [
+      "--mode research",
+      "--anytime-search"
+    ],
+    "modelParticles": 4096,
+    "maxWorlds": 4096,
+    "modelCap": 0.25,
+    "stockfishDepth": 1,
+    "auxRecovery": true,
+    "anytimeSearch": true,
+    "seconds": 1,
+    "secondsInterpretation": "Retained configured value only. Timed search overrides it with actual post-construction allocation when new flag enabled. Fixed-round diagnostics do not change work."
+  },
+  "design": [
+    "Total allowance B=min(max(0,R-reserve),increment+R/60), where reserve=min(.35,max(.015,.15R)). This gives5seconds at180+2,4at120+2,3at60+2. No hidden board inputs.",
+    "Existing main35percent belief share, auxiliary min250ms/10percent allowance, auxiliary recovery caps and up-to4096breadth cost controller remain structurally unchanged but derive from the new total allowance.",
+    "After construction, let L=max(0,search_deadline-now). Keep finish margin F=min50ms,10percentL. Allocate main loop(L-F)/1.1 and existing settle phase10percentofthat. Controller already reserves up to30ms outside search deadline.",
+    "Existing global deadline, current-history complete-policy checkpoints, error propagation and deferred unsafe-tree cleanup remain unchanged. Non-preemptible work may slightly overshoot soft budgets; log and gate it.",
+    "Off mode preserves parent behavior. New flag is invalid without research+anytime. Fixed-round mode ignores dynamic loop duration for deterministic parity.",
+    "No retuning sampler/evaluator/policy purification or increasing4096ceilings. No modification of frozen Linux/Mac/casual artifacts."
+  ],
+  "validation": {
+    "regressions": [
+      "monotone allowance and bank reserve",
+      "zero and low-clock budgets",
+      "construction-time subtraction",
+      "loop+settle+finish arithmetic",
+      "growth above1second",
+      "forced partial-CFR checkpoint recovery",
+      "native/aux/anytime regressions"
+    ],
+    "parity": "8default-off and8enabled fixed-round decisions using private observations/recorded own moves; timing fields and new enabled diagnostics excluded; prior anytime behavior preserved.",
+    "clockCases": 32,
+    "clockGrid": {
+      "colors": [
+        "black",
+        "white"
+      ],
+      "remaining": [
+        180,
+        20,
+        2,
+        0.2
+      ],
+      "modes": [
+        [
+          2,
+          "mock"
+        ],
+        [
+          0.05,
+          "mock"
+        ],
+        [
+          0,
+          "mock"
+        ],
+        [
+          2,
+          "engine"
+        ]
+      ]
+    },
+    "pass": "All regression/private-integrity/legality/budget audits pass. DecisionSeconds<=actual remaining clock and<=soft allowance+50ms. Both real180+2cases must have target and actual loop duration>1second. No diagnostic rerolls."
+  },
+  "safety": {
+    "games": 8,
+    "seedPairs": [
+      81401,
+      81404
+    ],
+    "baseSeconds": 5,
+    "incrementSeconds": 0.05,
+    "maxPlies": 1000,
+    "maxGameSeconds": 600,
+    "gate": "Engineering passes; all8games complete, zero forfeits either side, clean clocks/provenance/private-policy/soft-budget checks. Results diagnostic only."
+  },
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "addressSpaceLimitGiB": 8,
+    "nice": 10,
+    "gpu": false,
+    "parallelTimedGames": false,
+    "locks": "remote source lock plus parent compute_slot"
+  },
+  "hardWallSeconds": 3600,
+  "maximumGames": 8,
+  "stopping": "Stop on first failed gate, infrastructure/provenance/clock/forfeit error; preserve every output. No overwrites, seed rerolls or automatic continuation after failure. Changed code needs new attempt/version.",
+  "strengthEvaluation": "Separate future preregistered24game screen vs frozen Linux incumbent, at least15points and zero forfeits, then separate fresh100game confirmation/replication. Current protocol launches no strength games.",
+  "defaultsChanged": false,
+  "automationsResumed": false,
+  "expectedFilesSha256": {
+    "results/research-round-2026-10-20/root-budget-128-41001/41001-white.json": "3681597d866ef0b2cc8cd3d14b885b605583a775cd3007eb60afd3e7d56e394a",
+    "results/sketch5-anytime-search-2026-10-27/locked-artifacts.json": "74efe33570254e0f8ef65d6cafc949e88f95b3aa5793b21a29fa0b2cf8f33a1c",
+    "results/sketch5-anytime-search-2026-10-27/preflight/summary.json": "3156a717c2712c512d1a702e8808955914c19b83b06789e69f0413176ceb9bf8",
+    "benchmarks/run_adaptive_search_time_validation.py": "9e4c8e1a81f636dba770aab2a5e4b06a48ecaa9484f1b8f14b9e2e401d8dd7dd",
+    "benchmarks/adaptive_search_time/build.py": "d88a1d6d2f1e9860a5b652c52349088c7f2f0598e6e78fff1866335393a0ab78",
+    "benchmarks/adaptive_search_time/timing.hpp": "8b862e0901acbb3c4bf1cf9bf74d40442c10825f0829126beae244b93f354b4d",
+    "benchmarks/adaptive_search_time/audit.py": "0431b13cdb4f1fc0cd84858e48d6e24e5c6a5489b480322059e57913a324e77d",
+    "benchmarks/adaptive_search_time/replay_probe.cpp": "ce4be21d05c4e1461b1c4d600e71e70b540019118d59fb3a68d2315126af3dae",
+    "benchmarks/adaptive_search_time/tests.cpp": "8f67396e88ce588e40eded8b76cf68cf57cece29fc39bae7c5d9f3d8c9263341",
+    "benchmarks/anytime_search/tests.cpp": "7283d921bb9ad617ca414f98d672c6569b5917fd64ff785ad2fcd5eb17e8e9cc",
+    "benchmarks/aux_recovery/controller_probe.cpp": "73df3cb6ccd9ede4eb01a52df1519ecfb096a364538b3d557e8b7c7e0721cf3a",
+    "benchmarks/aux_recovery/tests.cpp": "214d9464c36852e8c4a63ca89e57ed58fcd57ca23992f94945920f08782915ec"
+  }
+}

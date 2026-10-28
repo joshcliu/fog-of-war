@@ -1,10 +1,10 @@
 {
   "archive": "search-value-2026-10-20.json.gz",
-  "archivedFiles": 309,
+  "archivedFiles": 596,
   "artifacts": {
     "results/research-round-2026-10-20/coordinator.json": {
-      "bytes": 7327,
-      "sha256": "dc8dcad59c3ee3827bfeab307689781270f5ba6ff1ac8a05dd7230eca5266f62"
+      "bytes": 13983,
+      "sha256": "9e0dc1389b5dfc807799123a296774cfaba1c64241c87c6719ae69c543598e93"
     },
     "results/research-round-2026-10-20/default-equivalence.json": {
       "bytes": 5375,
@@ -41,6 +41,10 @@
     "results/research-round-2026-10-20/fog-value-feature-audit.json": {
       "bytes": 933,
       "sha256": "70cefd6d82cdaef870b5d25452d1e35d17b6cae380e1ae9bfef666bc02747544"
+    },
+    "results/research-round-2026-10-20/fog-value-final-summary.json": {
+      "bytes": 1120,
+      "sha256": "477140ad3c84318c9e7153d84a5549561354e5df1f72a1271ad7b04fa573154f"
     },
     "results/research-round-2026-10-20/fog-value-fit-v2.fog.model": {
       "bytes": 467,
@@ -102,6 +106,10 @@
       "bytes": 1363,
       "sha256": "176af0a560e8ac296f537d61ba03da3674d26b4a96623b2cede78252f2e5b3e2"
     },
+    "results/research-round-2026-10-20/fog-value-shutdown-recovery.json.gz": {
+      "bytes": 123657,
+      "sha256": "d5ff22590f9cdf7b26cc9b1e80dafd7db25255936835aeb0b10cf9627734d411"
+    },
     "results/research-round-2026-10-20/fog-value-test-report-v2.json": {
       "bytes": 221336,
       "sha256": "b9f33cf081494d4f2a1450d9c1d54bce01a47270ce781fe1ec18b71e5eacac67"
@@ -129,6 +137,18 @@
     "results/research-round-2026-10-20/integration-checks.log": {
       "bytes": 12408,
       "sha256": "340a91847a1f35b18a123eb250ea731a3efea145eb9c6cc69d96a59ee8967022"
+    },
+    "results/research-round-2026-10-20/root-budget-confirmation-plan.json": {
+      "bytes": 45082,
+      "sha256": "5d6dfa25783529e0f99487c635e57fff807329a20ce4cbc99444bc9091ddea4f"
+    },
+    "results/research-round-2026-10-20/root-budget-final-diagnostics.json": {
+      "bytes": 21885,
+      "sha256": "ab778e6f89e768eff92e44a0507c3f4d75fb7175ac02645fa07a72212354b6d1"
+    },
+    "results/research-round-2026-10-20/root-budget-final-summary.json": {
+      "bytes": 2176,
+      "sha256": "f1dacb46da79684fad959b0ad5f0c18af28841aa17c04c8d34dba6a5bac2ee8d"
     },
     "results/research-round-2026-10-20/root-budget-handoff.json": {
       "bytes": 1798,
@@ -158,9 +178,17 @@
       "bytes": 3892,
       "sha256": "8261a914edc2207a3b0c13aa7fbf0ccba99cb367fe29b1bc310ede941dad68fe"
     },
+    "results/research-round-2026-10-20/root-budget-screen-selection.json": {
+      "bytes": 7169,
+      "sha256": "db02513917ad9e9aacb4a01e8b8096beb6c1186e4e6b4a08477fb2e21eb17de2"
+    },
     "results/research-round-2026-10-20/threat-design.md": {
       "bytes": 4768,
       "sha256": "21a7609dc82a5d924c22fcfe5e7abe68503843ca8fdf5d1d0e8e938fa4ebbc37"
+    },
+    "results/research-round-2026-10-20/threat-final-summary.json": {
+      "bytes": 1107,
+      "sha256": "855bbf1ea7ca419be4c853c26efef9825abbd1855d1080d35bb61e3ee485337c"
     },
     "results/research-round-2026-10-20/threat-initial-diagnostic.json": {
       "bytes": 13102,
@@ -180,296 +208,416 @@
     }
   },
   "batchStatuses": {
-    "complete": 13,
-    "pending_not_started": 35
+    "complete": 48,
+    "pending_not_started": 50
   },
-  "bytes": 2430112,
-  "completedGames": 26,
+  "bytes": 5503116,
+  "completedGames": 96,
   "pendingOrInvalidBatches": [
     {
       "games": 2,
-      "name": "fog-value-43002",
-      "output": "results/research-round-2026-10-20/fog-value-43002",
-      "seed": 43002,
-      "status": "pending_not_started",
-      "variant": "fogValue"
-    },
-    {
-      "games": 2,
-      "name": "fog-value-43003",
-      "output": "results/research-round-2026-10-20/fog-value-43003",
-      "seed": 43003,
-      "status": "pending_not_started",
-      "variant": "fogValue"
-    },
-    {
-      "games": 2,
-      "name": "fog-value-43004",
-      "output": "results/research-round-2026-10-20/fog-value-43004",
-      "seed": 43004,
-      "status": "pending_not_started",
-      "variant": "fogValue"
-    },
-    {
-      "games": 2,
-      "name": "fog-value-43005",
-      "output": "results/research-round-2026-10-20/fog-value-43005",
-      "seed": 43005,
-      "status": "pending_not_started",
-      "variant": "fogValue"
-    },
-    {
-      "games": 2,
-      "name": "fog-value-43006",
-      "output": "results/research-round-2026-10-20/fog-value-43006",
-      "seed": 43006,
-      "status": "pending_not_started",
-      "variant": "fogValue"
-    },
-    {
-      "games": 2,
-      "name": "fog-value-43007",
-      "output": "results/research-round-2026-10-20/fog-value-43007",
-      "seed": 43007,
-      "status": "pending_not_started",
-      "variant": "fogValue"
-    },
-    {
-      "games": 2,
-      "name": "fog-value-43008",
-      "output": "results/research-round-2026-10-20/fog-value-43008",
-      "seed": 43008,
-      "status": "pending_not_started",
-      "variant": "fogValue"
-    },
-    {
-      "games": 2,
-      "name": "fog-value-43009",
-      "output": "results/research-round-2026-10-20/fog-value-43009",
-      "seed": 43009,
-      "status": "pending_not_started",
-      "variant": "fogValue"
-    },
-    {
-      "games": 2,
-      "name": "fog-value-43010",
-      "output": "results/research-round-2026-10-20/fog-value-43010",
-      "seed": 43010,
-      "status": "pending_not_started",
-      "variant": "fogValue"
-    },
-    {
-      "games": 2,
-      "name": "fog-value-43011",
-      "output": "results/research-round-2026-10-20/fog-value-43011",
-      "seed": 43011,
-      "status": "pending_not_started",
-      "variant": "fogValue"
-    },
-    {
-      "games": 2,
-      "name": "fog-value-43012",
-      "output": "results/research-round-2026-10-20/fog-value-43012",
-      "seed": 43012,
-      "status": "pending_not_started",
-      "variant": "fogValue"
-    },
-    {
-      "games": 2,
-      "name": "root-budget-128-41005",
-      "output": "results/research-round-2026-10-20/root-budget-128-41005",
-      "seed": 41005,
+      "name": "confirm-roots128-44001",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44001",
+      "seed": 44001,
       "status": "pending_not_started",
       "variant": "roots128"
     },
     {
       "games": 2,
-      "name": "root-budget-128-41006",
-      "output": "results/research-round-2026-10-20/root-budget-128-41006",
-      "seed": 41006,
+      "name": "confirm-roots128-44002",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44002",
+      "seed": 44002,
       "status": "pending_not_started",
       "variant": "roots128"
     },
     {
       "games": 2,
-      "name": "root-budget-128-41007",
-      "output": "results/research-round-2026-10-20/root-budget-128-41007",
-      "seed": 41007,
+      "name": "confirm-roots128-44003",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44003",
+      "seed": 44003,
       "status": "pending_not_started",
       "variant": "roots128"
     },
     {
       "games": 2,
-      "name": "root-budget-128-41008",
-      "output": "results/research-round-2026-10-20/root-budget-128-41008",
-      "seed": 41008,
+      "name": "confirm-roots128-44004",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44004",
+      "seed": 44004,
       "status": "pending_not_started",
       "variant": "roots128"
     },
     {
       "games": 2,
-      "name": "root-budget-128-41009",
-      "output": "results/research-round-2026-10-20/root-budget-128-41009",
-      "seed": 41009,
+      "name": "confirm-roots128-44005",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44005",
+      "seed": 44005,
       "status": "pending_not_started",
       "variant": "roots128"
     },
     {
       "games": 2,
-      "name": "root-budget-128-41010",
-      "output": "results/research-round-2026-10-20/root-budget-128-41010",
-      "seed": 41010,
+      "name": "confirm-roots128-44006",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44006",
+      "seed": 44006,
       "status": "pending_not_started",
       "variant": "roots128"
     },
     {
       "games": 2,
-      "name": "root-budget-128-41011",
-      "output": "results/research-round-2026-10-20/root-budget-128-41011",
-      "seed": 41011,
+      "name": "confirm-roots128-44007",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44007",
+      "seed": 44007,
       "status": "pending_not_started",
       "variant": "roots128"
     },
     {
       "games": 2,
-      "name": "root-budget-128-41012",
-      "output": "results/research-round-2026-10-20/root-budget-128-41012",
-      "seed": 41012,
+      "name": "confirm-roots128-44008",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44008",
+      "seed": 44008,
       "status": "pending_not_started",
       "variant": "roots128"
     },
     {
       "games": 2,
-      "name": "root-budget-64-41004",
-      "output": "results/research-round-2026-10-20/root-budget-64-41004",
-      "seed": 41004,
+      "name": "confirm-roots128-44009",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44009",
+      "seed": 44009,
       "status": "pending_not_started",
-      "variant": "roots64"
+      "variant": "roots128"
     },
     {
       "games": 2,
-      "name": "root-budget-64-41005",
-      "output": "results/research-round-2026-10-20/root-budget-64-41005",
-      "seed": 41005,
+      "name": "confirm-roots128-44010",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44010",
+      "seed": 44010,
       "status": "pending_not_started",
-      "variant": "roots64"
+      "variant": "roots128"
     },
     {
       "games": 2,
-      "name": "root-budget-64-41006",
-      "output": "results/research-round-2026-10-20/root-budget-64-41006",
-      "seed": 41006,
+      "name": "confirm-roots128-44011",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44011",
+      "seed": 44011,
       "status": "pending_not_started",
-      "variant": "roots64"
+      "variant": "roots128"
     },
     {
       "games": 2,
-      "name": "root-budget-64-41007",
-      "output": "results/research-round-2026-10-20/root-budget-64-41007",
-      "seed": 41007,
+      "name": "confirm-roots128-44012",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44012",
+      "seed": 44012,
       "status": "pending_not_started",
-      "variant": "roots64"
+      "variant": "roots128"
     },
     {
       "games": 2,
-      "name": "root-budget-64-41008",
-      "output": "results/research-round-2026-10-20/root-budget-64-41008",
-      "seed": 41008,
+      "name": "confirm-roots128-44013",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44013",
+      "seed": 44013,
       "status": "pending_not_started",
-      "variant": "roots64"
+      "variant": "roots128"
     },
     {
       "games": 2,
-      "name": "root-budget-64-41009",
-      "output": "results/research-round-2026-10-20/root-budget-64-41009",
-      "seed": 41009,
+      "name": "confirm-roots128-44014",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44014",
+      "seed": 44014,
       "status": "pending_not_started",
-      "variant": "roots64"
+      "variant": "roots128"
     },
     {
       "games": 2,
-      "name": "root-budget-64-41010",
-      "output": "results/research-round-2026-10-20/root-budget-64-41010",
-      "seed": 41010,
+      "name": "confirm-roots128-44015",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44015",
+      "seed": 44015,
       "status": "pending_not_started",
-      "variant": "roots64"
+      "variant": "roots128"
     },
     {
       "games": 2,
-      "name": "root-budget-64-41011",
-      "output": "results/research-round-2026-10-20/root-budget-64-41011",
-      "seed": 41011,
+      "name": "confirm-roots128-44016",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44016",
+      "seed": 44016,
       "status": "pending_not_started",
-      "variant": "roots64"
+      "variant": "roots128"
     },
     {
       "games": 2,
-      "name": "root-budget-64-41012",
-      "output": "results/research-round-2026-10-20/root-budget-64-41012",
-      "seed": 41012,
+      "name": "confirm-roots128-44017",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44017",
+      "seed": 44017,
       "status": "pending_not_started",
-      "variant": "roots64"
+      "variant": "roots128"
     },
     {
       "games": 2,
-      "name": "threat-search-42006",
-      "output": "results/research-round-2026-10-20/threat-search-42006",
-      "seed": 42006,
+      "name": "confirm-roots128-44018",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44018",
+      "seed": 44018,
       "status": "pending_not_started",
-      "variant": "threatSearch"
+      "variant": "roots128"
     },
     {
       "games": 2,
-      "name": "threat-search-42007",
-      "output": "results/research-round-2026-10-20/threat-search-42007",
-      "seed": 42007,
+      "name": "confirm-roots128-44019",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44019",
+      "seed": 44019,
       "status": "pending_not_started",
-      "variant": "threatSearch"
+      "variant": "roots128"
     },
     {
       "games": 2,
-      "name": "threat-search-42008",
-      "output": "results/research-round-2026-10-20/threat-search-42008",
-      "seed": 42008,
+      "name": "confirm-roots128-44020",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44020",
+      "seed": 44020,
       "status": "pending_not_started",
-      "variant": "threatSearch"
+      "variant": "roots128"
     },
     {
       "games": 2,
-      "name": "threat-search-42009",
-      "output": "results/research-round-2026-10-20/threat-search-42009",
-      "seed": 42009,
+      "name": "confirm-roots128-44021",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44021",
+      "seed": 44021,
       "status": "pending_not_started",
-      "variant": "threatSearch"
+      "variant": "roots128"
     },
     {
       "games": 2,
-      "name": "threat-search-42010",
-      "output": "results/research-round-2026-10-20/threat-search-42010",
-      "seed": 42010,
+      "name": "confirm-roots128-44022",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44022",
+      "seed": 44022,
       "status": "pending_not_started",
-      "variant": "threatSearch"
+      "variant": "roots128"
     },
     {
       "games": 2,
-      "name": "threat-search-42011",
-      "output": "results/research-round-2026-10-20/threat-search-42011",
-      "seed": 42011,
+      "name": "confirm-roots128-44023",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44023",
+      "seed": 44023,
       "status": "pending_not_started",
-      "variant": "threatSearch"
+      "variant": "roots128"
     },
     {
       "games": 2,
-      "name": "threat-search-42012",
-      "output": "results/research-round-2026-10-20/threat-search-42012",
-      "seed": 42012,
+      "name": "confirm-roots128-44024",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44024",
+      "seed": 44024,
       "status": "pending_not_started",
-      "variant": "threatSearch"
+      "variant": "roots128"
+    },
+    {
+      "games": 2,
+      "name": "confirm-roots128-44025",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44025",
+      "seed": 44025,
+      "status": "pending_not_started",
+      "variant": "roots128"
+    },
+    {
+      "games": 2,
+      "name": "confirm-roots128-44026",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44026",
+      "seed": 44026,
+      "status": "pending_not_started",
+      "variant": "roots128"
+    },
+    {
+      "games": 2,
+      "name": "confirm-roots128-44027",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44027",
+      "seed": 44027,
+      "status": "pending_not_started",
+      "variant": "roots128"
+    },
+    {
+      "games": 2,
+      "name": "confirm-roots128-44028",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44028",
+      "seed": 44028,
+      "status": "pending_not_started",
+      "variant": "roots128"
+    },
+    {
+      "games": 2,
+      "name": "confirm-roots128-44029",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44029",
+      "seed": 44029,
+      "status": "pending_not_started",
+      "variant": "roots128"
+    },
+    {
+      "games": 2,
+      "name": "confirm-roots128-44030",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44030",
+      "seed": 44030,
+      "status": "pending_not_started",
+      "variant": "roots128"
+    },
+    {
+      "games": 2,
+      "name": "confirm-roots128-44031",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44031",
+      "seed": 44031,
+      "status": "pending_not_started",
+      "variant": "roots128"
+    },
+    {
+      "games": 2,
+      "name": "confirm-roots128-44032",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44032",
+      "seed": 44032,
+      "status": "pending_not_started",
+      "variant": "roots128"
+    },
+    {
+      "games": 2,
+      "name": "confirm-roots128-44033",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44033",
+      "seed": 44033,
+      "status": "pending_not_started",
+      "variant": "roots128"
+    },
+    {
+      "games": 2,
+      "name": "confirm-roots128-44034",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44034",
+      "seed": 44034,
+      "status": "pending_not_started",
+      "variant": "roots128"
+    },
+    {
+      "games": 2,
+      "name": "confirm-roots128-44035",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44035",
+      "seed": 44035,
+      "status": "pending_not_started",
+      "variant": "roots128"
+    },
+    {
+      "games": 2,
+      "name": "confirm-roots128-44036",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44036",
+      "seed": 44036,
+      "status": "pending_not_started",
+      "variant": "roots128"
+    },
+    {
+      "games": 2,
+      "name": "confirm-roots128-44037",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44037",
+      "seed": 44037,
+      "status": "pending_not_started",
+      "variant": "roots128"
+    },
+    {
+      "games": 2,
+      "name": "confirm-roots128-44038",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44038",
+      "seed": 44038,
+      "status": "pending_not_started",
+      "variant": "roots128"
+    },
+    {
+      "games": 2,
+      "name": "confirm-roots128-44039",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44039",
+      "seed": 44039,
+      "status": "pending_not_started",
+      "variant": "roots128"
+    },
+    {
+      "games": 2,
+      "name": "confirm-roots128-44040",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44040",
+      "seed": 44040,
+      "status": "pending_not_started",
+      "variant": "roots128"
+    },
+    {
+      "games": 2,
+      "name": "confirm-roots128-44041",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44041",
+      "seed": 44041,
+      "status": "pending_not_started",
+      "variant": "roots128"
+    },
+    {
+      "games": 2,
+      "name": "confirm-roots128-44042",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44042",
+      "seed": 44042,
+      "status": "pending_not_started",
+      "variant": "roots128"
+    },
+    {
+      "games": 2,
+      "name": "confirm-roots128-44043",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44043",
+      "seed": 44043,
+      "status": "pending_not_started",
+      "variant": "roots128"
+    },
+    {
+      "games": 2,
+      "name": "confirm-roots128-44044",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44044",
+      "seed": 44044,
+      "status": "pending_not_started",
+      "variant": "roots128"
+    },
+    {
+      "games": 2,
+      "name": "confirm-roots128-44045",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44045",
+      "seed": 44045,
+      "status": "pending_not_started",
+      "variant": "roots128"
+    },
+    {
+      "games": 2,
+      "name": "confirm-roots128-44046",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44046",
+      "seed": 44046,
+      "status": "pending_not_started",
+      "variant": "roots128"
+    },
+    {
+      "games": 2,
+      "name": "confirm-roots128-44047",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44047",
+      "seed": 44047,
+      "status": "pending_not_started",
+      "variant": "roots128"
+    },
+    {
+      "games": 2,
+      "name": "confirm-roots128-44048",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44048",
+      "seed": 44048,
+      "status": "pending_not_started",
+      "variant": "roots128"
+    },
+    {
+      "games": 2,
+      "name": "confirm-roots128-44049",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44049",
+      "seed": 44049,
+      "status": "pending_not_started",
+      "variant": "roots128"
+    },
+    {
+      "games": 2,
+      "name": "confirm-roots128-44050",
+      "output": "results/research-round-2026-10-20/confirm-roots128-44050",
+      "seed": 44050,
+      "status": "pending_not_started",
+      "variant": "roots128"
     }
   ],
   "qualification": "Whitelisted local experiment data and public replay-derived features; no credentials or runtime binaries.",
   "schema": "search-value-study-v1",
-  "sha256": "fbc82c2a0121959384a35e808fec28ce13b7fe21f6e93ac693430b90d48218ba",
+  "sha256": "f7c68cadb823dc0278f5f5b9b198a858f8da915617d5a143a43b1ab154bb140d",
   "snapshots": {
     "results/arena-openings-v1": {
       "manifest": "results/arena-openings-v1/snapshot.json",
@@ -549,5 +697,5 @@
     }
   },
   "sourceFiles": 155,
-  "uniqueBlobs": 211
+  "uniqueBlobs": 498
 }

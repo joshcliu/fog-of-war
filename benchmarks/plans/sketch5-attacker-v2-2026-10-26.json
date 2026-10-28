@@ -1,0 +1,86 @@
+{
+  "id": "sketch5-attacker-v2",
+  "hypothesis": "A compact private-history policy trained on terminal outcomes against a frozen incumbent can learn an offensive best response without a scripted opening or attack-count reward.",
+  "scope": "First feasibility pilot. Training rewards are not evidence of tournament strength. No default change, automated follow-up resumption, upload or publishing.",
+  "resourceBudget": {
+    "hardHoursIncludingSetup": 6,
+    "trainingHoursFromSetupStart": 3.5,
+    "gpuUuid": "GPU-f0b57ac4-0f17-b0ce-950e-bbcc657db849",
+    "gpuAllocatorGiB": 8,
+    "aggregateRssWatchdogGiB": 32,
+    "cpuLanes": 4,
+    "cpuPhysicalCores": 8,
+    "parallelism": "Round-capped training simulations only. Normal-clock evaluations are sequential."
+  },
+  "policy": {
+    "channels": 32,
+    "memory": "Current private view, last sightings, sighting ages, own last move, own castling rights, observation count. No full boards, opponent private history, opponent move coordinates, future frames or outcomes as features.",
+    "network": "Two 32-channel convolutions, 96-unit global representation, legal-candidate scorer and value head. Memory is explicit history features, not a recurrent neural network.",
+    "action": "Sample a legal move from the learned softmax; same sampling rule at train and evaluation. Official observation tracker generates legal actions."
+  },
+  "warmstart": {
+    "source": "results/sketch5-belief-capture-2026-10-26/matches",
+    "group": "Seed pair, both colors and both perspectives",
+    "trainSeeds": [
+      64001,
+      64014
+    ],
+    "validationSeeds": [
+      64015,
+      64017
+    ],
+    "testSeeds": [
+      64018,
+      64020
+    ],
+    "epochs": 12,
+    "batchSize": 128,
+    "learningRate": 0.0003,
+    "selection": "Reuse V1 frozen warmstart and passed grouped offline gate; no retraining or new test-set selection.",
+    "gate": "At least 200 test decisions, finite test NLL at least 10% below uniform-legal baseline, all legality/privacy/unit checks pass."
+  },
+  "training": {
+    "maxUpdates": 32,
+    "gamesPerUpdate": 16,
+    "maxGames": 512,
+    "seedStart": 71001,
+    "pairedColors": true,
+    "maxPlies": 200,
+    "reward": "Terminal win +1, loss -1, draw or 200-ply truncation 0. No intermediate attack/material bonus.",
+    "algorithm": "PPO, clip0.2, gamma0.99, lambda0.95, learning rate0.0001, value weight0.5, entropy0.01, max4 epochs, approximate KL stop0.03, gradient norm0.5",
+    "opponent": "Frozen Linux incumbent binary, --mode research --seconds 1 --worlds 64 --rounds 32 --serial --capacity 1000000 --retained-worlds 4096 --recovery-checkpoints 0. Controller deadlines remain active; this is a cheaper training opponent, not calibrated fixed-work strength evidence.",
+    "clocks": "Header180+2, virtual remaining180 reset each decision; wall-time is a resource guard, not a win condition.",
+    "selection": "Latest fully completed update before 3.5h from setup start, up to32 updates. Minimum2 updates/32 games required for normal-clock screen; no choosing model based on game wins.",
+    "gameTimeoutSeconds": 900
+  },
+  "evaluation": {
+    "sequential": true,
+    "opponent": "Frozen Linux incumbent, normal1s search,256worlds,capacity1million,retained4096,recovery0",
+    "maxPlies": 1000,
+    "baseline": "Eight diagnostic normal-clock games of frozen imitation model, seeds72001..72004 both colors; report without strength claim.",
+    "safety": {
+      "games": 8,
+      "seedStart": 72101,
+      "base": 5,
+      "increment": 0.05,
+      "gate": "Zero forfeits either side, complete, legal, finite metrics and clean replay/clock/provenance checks."
+    },
+    "screen": {
+      "games": 24,
+      "seedStart": 72201,
+      "base": 180,
+      "increment": 2,
+      "gate": "Complete24 games, >=15 points, zero forfeits either side and clean clock/provenance audits."
+    },
+    "selection": "Freeze a single final model before any evaluation. No tuning based on baseline/safety/screen. Stop launching evaluation games after5.5h from setup start; partial screens are inconclusive, not passed.",
+    "confirmation": "Not included in this six-hour feasibility pilot. A passing complete screen needs a separately preregistered100 fresh balanced-color confirmation with >=60% points and paired95% lower bound>50%, followed by independent replication and other opponents."
+  },
+  "failureRule": "Preserve every failed/partial run, stop on infrastructure, privacy, legality, nonfinite update, source/hash or protocol error. No seed rerolls or automatic retries. Failed warmstart gate means no RL or strength games. No promotion.",
+  "repair": {
+    "cause": "V1 stopped before its first update because cuDNN reduced-precision GPU arithmetic violated the CPU/GPU logprob audit. CPU replays reproduce recorded probabilities; strict IEEE float32 GPU convolution passed the unchanged 3e-4 threshold.",
+    "change": "Disable TF32 for GPU convolutions and matmul. Preserve V1 source, model,16 failed-batch games and numerical diagnostic. No parameter/selection changes.",
+    "parent": "results/sketch5-attacker-2026-10-26",
+    "freshTrainingGames": true,
+    "runtimeAccounting": "Use V1 initial setup timestamp for3.5h training cutoff and5.5h evaluation-launch cutoff; no reset of useful-work budget."
+  }
+}

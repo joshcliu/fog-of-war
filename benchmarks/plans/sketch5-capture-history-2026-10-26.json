@@ -1,0 +1,308 @@
+{
+  "id": "sketch5-capture-history-v1",
+  "createdAt": "2026-10-26T17:19:48.100085+00:00",
+  "authorization": "User-authorized ongoing bounded auto-research loop after completed failed incremental screen.",
+  "hypothesis": "A one-opponent-turn capture can reveal a just-hidden rook or queen from private observations. Adding its potential king ray to fallback scoring may reduce avoidable king losses, without changing normal search or visible legal actions.",
+  "baseline": "results/sketch5-2026-10-25/incumbent",
+  "candidate": {
+    "output": "results/sketch5-capture-history-2026-10-26/candidate",
+    "parent": "results/sketch5-2026-10-25/incumbent",
+    "flags": [
+      "--capture-history"
+    ],
+    "default": "disabled",
+    "scope": "Only Fallback.choose scoring. No repair/recovery/search/evaluator changes. All other scores() users keep unguarded behavior.",
+    "inference": "Record own move, then post-own observation, then exactly one opponent observation. Exactly one own non-pawn/non-king disappears; exactly one previously visible enemy vacates to visibly empty; its symbol must be rook or queen and have compatible capture geometry with no known prior blocker. All other jointly visible cells agree. Target now hidden. Clear at every following observation or own move.",
+    "scoring": "Preserve existing visible legal actions. Add inferred rook/queen to a separate threat board solely for the existing1000 king-danger penalty; no double penalty when visible threat already applies. Unknown ray blockers treated empty as in existing fallback, so a potential attack is not claimed certain. Keep same RNG shuffle; no added random sampling.",
+    "budget": "O(64) transition inspection and bounded legal-action scoring; original1secondsearch,180+2clock,256worlds,1millioncapacity,4096retained,stockfishdepth1. At most one inferred piece."
+  },
+  "priorStudy": "Incremental replay passed mechanism gate but failed strength screen13/24points with zero normal-clockrecoveries. Preserve all results, no confirmation.68005Black is development location example, not a demonstrated tactical rescue.",
+  "preflight": {
+    "requires": "Sketch5 only; source/compute lock, CPU affinity,8GiB,nice10; prior worker complete and all frozen manifests verified",
+    "tests": [
+      "Native regressions",
+      "Private-only inference and symmetry; reject ambiguous origins, lost pawns/kings, known blockers and impossible geometry",
+      "Own/opponent phase lifecycle and inference expiry",
+      "Visible legal actions unchanged; guard off scores unchanged",
+      "Synthetic legal king escape chooses a safe reply",
+      "8fixed-work default-off parity decisions",
+      "Gate and telemetry-scope audit tests"
+    ],
+    "gate": "All pass before historical diagnostics; stop and preserve any failure."
+  },
+  "mechanismGate": {
+    "cases": [
+      {
+        "seed": 68005,
+        "color": "black",
+        "role": "development",
+        "source": "results/sketch5-incremental-recovery-2026-10-26/matches/screen-incremental-recovery-68005/game/68005-black.json",
+        "sourceSha256": "76775156bd5f80d7f1a379a245c44297a944a57fb302273189d1e42c9f912d36"
+      },
+      {
+        "seed": 68001,
+        "color": "white",
+        "role": "heldout",
+        "source": "results/sketch5-incremental-recovery-2026-10-26/matches/screen-incremental-recovery-68001/game/68001-white.json",
+        "sourceSha256": "6c1a241f10d6469a4cd33de40a22bf9017904138024e2ba4b1011754849bb799"
+      },
+      {
+        "seed": 68001,
+        "color": "black",
+        "role": "heldout",
+        "source": "results/sketch5-incremental-recovery-2026-10-26/matches/screen-incremental-recovery-68001/game/68001-black.json",
+        "sourceSha256": "d27980bac4177a4b8f7c42372642f37db9c68a904ec0421e2e45b0631ea54022"
+      },
+      {
+        "seed": 68002,
+        "color": "black",
+        "role": "heldout",
+        "source": "results/sketch5-incremental-recovery-2026-10-26/matches/screen-incremental-recovery-68002/game/68002-black.json",
+        "sourceSha256": "b00f898675745302f7e6a91d35766df52254a878c9aa5d2bd023fc9f588f87d5"
+      },
+      {
+        "seed": 68003,
+        "color": "black",
+        "role": "heldout",
+        "source": "results/sketch5-incremental-recovery-2026-10-26/matches/screen-incremental-recovery-68003/game/68003-black.json",
+        "sourceSha256": "d191ab27e43558dcb60d41e170970a574bbe6c72aa9b381a27dba109105183c9"
+      },
+      {
+        "seed": 68004,
+        "color": "black",
+        "role": "heldout",
+        "source": "results/sketch5-incremental-recovery-2026-10-26/matches/screen-incremental-recovery-68004/game/68004-black.json",
+        "sourceSha256": "f4d0d5d71d58825c43841405a242506841303a6b583f4cb129ed0c9bcdd2570d"
+      },
+      {
+        "seed": 68005,
+        "color": "white",
+        "role": "heldout",
+        "source": "results/sketch5-incremental-recovery-2026-10-26/matches/screen-incremental-recovery-68005/game/68005-white.json",
+        "sourceSha256": "06c603349237473fb3b8397f6e9b7d290e63f0893d69e35a28984928da20af7c"
+      },
+      {
+        "seed": 68006,
+        "color": "white",
+        "role": "heldout",
+        "source": "results/sketch5-incremental-recovery-2026-10-26/matches/screen-incremental-recovery-68006/game/68006-white.json",
+        "sourceSha256": "2f5d9cdfbfd8309d6936486d05b3324f1e526e85969d91714dec115b2f5296f7"
+      },
+      {
+        "seed": 68006,
+        "color": "black",
+        "role": "heldout",
+        "source": "results/sketch5-incremental-recovery-2026-10-26/matches/screen-incremental-recovery-68006/game/68006-black.json",
+        "sourceSha256": "485ea38df5dce90a7d122ac11b8d29f59f3339efb52565aff06b5dc63b1b10b5"
+      },
+      {
+        "seed": 68007,
+        "color": "white",
+        "role": "heldout",
+        "source": "results/sketch5-incremental-recovery-2026-10-26/matches/screen-incremental-recovery-68007/game/68007-white.json",
+        "sourceSha256": "eae51cf0feeb79e5bb5e07ddacc216dfa4e34e7931bb252ae57cf298d31fd186"
+      },
+      {
+        "seed": 68007,
+        "color": "black",
+        "role": "heldout",
+        "source": "results/sketch5-incremental-recovery-2026-10-26/matches/screen-incremental-recovery-68007/game/68007-black.json",
+        "sourceSha256": "33f4e42d375e3c9ee72bd8837d0e7f7c98d3bb6f35447f41da6f864fa53c2c47"
+      },
+      {
+        "seed": 68008,
+        "color": "white",
+        "role": "heldout",
+        "source": "results/sketch5-incremental-recovery-2026-10-26/matches/screen-incremental-recovery-68008/game/68008-white.json",
+        "sourceSha256": "1183a7021a22f2363a334f744e89e3b0fc97c01ea6113632ad01f5fadbb66e9b"
+      },
+      {
+        "seed": 68008,
+        "color": "black",
+        "role": "heldout",
+        "source": "results/sketch5-incremental-recovery-2026-10-26/matches/screen-incremental-recovery-68008/game/68008-black.json",
+        "sourceSha256": "945fd28747c27997bcd9b12733b891f8401ce5c47976a4b096b0d77f26fc914e"
+      },
+      {
+        "seed": 68009,
+        "color": "white",
+        "role": "heldout",
+        "source": "results/sketch5-incremental-recovery-2026-10-26/matches/screen-incremental-recovery-68009/game/68009-white.json",
+        "sourceSha256": "a3898b484008b1e2d98252567e912afd7e81d338a79e90470ce45d6ee2a9a234"
+      },
+      {
+        "seed": 68009,
+        "color": "black",
+        "role": "heldout",
+        "source": "results/sketch5-incremental-recovery-2026-10-26/matches/screen-incremental-recovery-68009/game/68009-black.json",
+        "sourceSha256": "90f1fe187a4bad513bec80517ad43ef89b18b735d207d3e01da25e3a3d22f1a4"
+      },
+      {
+        "seed": 68010,
+        "color": "white",
+        "role": "heldout",
+        "source": "results/sketch5-incremental-recovery-2026-10-26/matches/screen-incremental-recovery-68010/game/68010-white.json",
+        "sourceSha256": "cd56c54ea0d06c347340a238ce1afb5fba28c55be2b57d0557269f385d485a47"
+      },
+      {
+        "seed": 68010,
+        "color": "black",
+        "role": "heldout",
+        "source": "results/sketch5-incremental-recovery-2026-10-26/matches/screen-incremental-recovery-68010/game/68010-black.json",
+        "sourceSha256": "877cb55c18b19add51fb177ff1fc57d4b09d1d950064bc33a479dd0d1771e1b0"
+      },
+      {
+        "seed": 68011,
+        "color": "white",
+        "role": "heldout",
+        "source": "results/sketch5-incremental-recovery-2026-10-26/matches/screen-incremental-recovery-68011/game/68011-white.json",
+        "sourceSha256": "d540790180700faadf88205a614e7e3a4fa48e0dfaa25dd02409552111e20a48"
+      },
+      {
+        "seed": 68011,
+        "color": "black",
+        "role": "heldout",
+        "source": "results/sketch5-incremental-recovery-2026-10-26/matches/screen-incremental-recovery-68011/game/68011-black.json",
+        "sourceSha256": "988bd9f984b46028c35253b7441a7b6285233ba2723e1513a3b8950db338655d"
+      },
+      {
+        "seed": 68012,
+        "color": "white",
+        "role": "heldout",
+        "source": "results/sketch5-incremental-recovery-2026-10-26/matches/screen-incremental-recovery-68012/game/68012-white.json",
+        "sourceSha256": "5cac80cdd16e2590f4d3f7218ba400a75250e4f649772abb46e1607aef7d7711"
+      },
+      {
+        "seed": 68012,
+        "color": "black",
+        "role": "heldout",
+        "source": "results/sketch5-incremental-recovery-2026-10-26/matches/screen-incremental-recovery-68012/game/68012-black.json",
+        "sourceSha256": "90b8e25be2377bae52212a151a6445d9a13ca86d1281b35127bcaaf275a08220"
+      }
+    ],
+    "gate": "Complete all21private streams; development68005Black correctly infersRd8 atply51(no escape/action-change requirement). Across20heldout streams require>=1inference, zero wrong inferred locations versus post-hoc referee labels, zero visible legal-set changes and zero chosen threatened moves when a safe visible reply exists on the conservative inferred threat board. No validation reroll.",
+    "informationBoundary": "Only side/private observations/recorded own moves enter decision probe. Referee boards used afterward solely to audit inferred piece location. Historical games are diagnostic evidence, not a strength comparison; candidate fallback is evaluated on every own turn whether original bot used search or fallback. Four previously inspected private histories excluded from heldout set.",
+    "timeoutSecondsPerCase": 60,
+    "strengthEvidence": false
+  },
+  "safety": {
+    "games": 8,
+    "seeds": [
+      68301,
+      68302,
+      68303,
+      68304
+    ],
+    "colors": "both",
+    "baseTime": 5,
+    "increment": 0.05,
+    "gate": "Zero forfeits either side, clean provenance and clocks, all queue/policy invariants; no outcome-based exclusion"
+  },
+  "screen": {
+    "games": 24,
+    "seeds": [
+      68401,
+      68402,
+      68403,
+      68404,
+      68405,
+      68406,
+      68407,
+      68408,
+      68409,
+      68410,
+      68411,
+      68412
+    ],
+    "colors": "both",
+    "baseTime": 180,
+    "increment": 2,
+    "gate": "Complete24games,>=15points,zero forfeits either side,clean provenance/clocks. Retain all results including fallback and losses."
+  },
+  "selection": "One frozen capture-history candidate; validity and8safety gates, then complete24screen>=15points with zero forfeits either side and clean clocks/provenance. Conditional100fresh confirmation>=60points and paired95%lower>.5. No promotion without independent replication/opponent checks.",
+  "confirmation": {
+    "games": 100,
+    "seeds": [
+      68501,
+      68502,
+      68503,
+      68504,
+      68505,
+      68506,
+      68507,
+      68508,
+      68509,
+      68510,
+      68511,
+      68512,
+      68513,
+      68514,
+      68515,
+      68516,
+      68517,
+      68518,
+      68519,
+      68520,
+      68521,
+      68522,
+      68523,
+      68524,
+      68525,
+      68526,
+      68527,
+      68528,
+      68529,
+      68530,
+      68531,
+      68532,
+      68533,
+      68534,
+      68535,
+      68536,
+      68537,
+      68538,
+      68539,
+      68540,
+      68541,
+      68542,
+      68543,
+      68544,
+      68545,
+      68546,
+      68547,
+      68548,
+      68549,
+      68550
+    ],
+    "colors": "both",
+    "baseTime": 180,
+    "increment": 2,
+    "gate": ">=60points and paired95%bootstrap lower bound strictly>.5,complete100games,zero forfeits and clean clocks/provenance",
+    "interval": "10000bootstrap resamples of50color pairs with RNGseed798062; degenerate interval cannot pass"
+  },
+  "limits": {
+    "host": "Sketch5",
+    "parallelTimedGames": 1,
+    "lane": 0,
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "addressSpaceGiB": 8,
+    "nice": 10,
+    "maxPairSeconds": 1800,
+    "maxScoredGames": 132,
+    "searchSeconds": 1,
+    "worlds": 256,
+    "retained": 4096,
+    "capacity": 1000000,
+    "stockfishDepth": 1,
+    "maxPlies": 1000,
+    "recoveryCheckpoints": 0
+  },
+  "stopping": "Stop on build, test, infrastructure, provenance, clock or diagnostic integrity errors. Failed diagnostic means no games. Complete safety then all24screen without outcome early stopping; conditional100freshconfirmation unchanged. Preserve failures; no reroll or duplicate launch.",
+  "promotion": "No default change. Passing confirmation requires separately preregistered independent replication and other-opponent checks.",
+  "interpretation": "One isolated emergency-policy improvement motivated by private-history analysis. Inferred piece location can be exact while the line threat remains conservative due unknown blockers. Rare triggers may yield no measurable strength change. No claim that the motivating lost game was savable."
+}

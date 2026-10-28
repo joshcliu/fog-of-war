@@ -1,0 +1,15 @@
+{
+  "study": "sketch5-adaptive-depth-2026-10-25",
+  "outputRoot": "results/sketch5-2026-10-25",
+  "decisionRecordedBeforeServerGames": true,
+  "hypothesis": "Unchanged clock-dependent Stockfish depth may outperform frozen depth1 under equal one-second outer search on Sketch5.",
+  "policy": "Depth4 at >=120 seconds, depth2 at >=40 seconds, depth1 below; retained values persist; 256 worlds, capacity1000000, retained4096, recovery off.",
+  "hardware": "Sketch5 Linux x86_64, affinity126,127,254,255 (2 physical cores, 4 threads); sequential games; nice10; 8GiB per-process address-space ceiling. Shared server, not an arena sandbox.",
+  "migration": "Preserve the 14-game Mac attempt including sleep-related clock anomalies. Do not merge hardware or rerun completed seeds. The unstarted Mac seeds47108-47112 are superseded by this fresh server screen.",
+  "safety": "8 games, fresh seeds48001-48004, both colors, 5+.05. Zero candidate forfeits and no clock anomalies required. Score does not gate safety.",
+  "screen": "24 games, fresh seeds48101-48112, both colors, 180+2. Complete all games before selection. At least15/24 points, zero candidate forfeits and clean clock audit to advance.",
+  "failures": "Retain all scored games and forfeits. Partial outputs, provenance changes or clock discrepancies stop for review; no silent rerolls.",
+  "promotion": "None automatically. Any adjustment requires fresh seeds. Advancement still requires100 fresh confirmation games, >=60% points, paired95% lower bound>50%, replication and other opponents before a default change.",
+  "stoppedExperiments": "128-world confirmation remains stopped at user request. Both automations remain paused.",
+  "externalActions": "No arena uploads, GitHub pushes or public endpoints. Local viewer consumes fetched results."
+}

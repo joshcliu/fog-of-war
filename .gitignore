@@ -1,4 +1,4 @@
-.venv/
+.venv*/
 __pycache__/
 *.py[cod]
 .DS_Store
@@ -17,3 +17,12 @@ vendor/mit-starter/starters/cpp/bot
 vendor/mit-starter/starters/rust/bot
 reference/assets/
 .build/
+.tools/
+.cache/
+.remote-compute.json
+transfer-manifest.json
+
+# Local credentials and editor scratch files
+*.pem
+*.key
+*.swp

@@ -1,0 +1,53 @@
+{
+  "id": "sketch5-residual-attacker-v1",
+  "hypothesis": "A small private-history policy can learn useful attacking deviations among near-valued moves proposed by the actual incumbent, while retaining its native belief tracker, Stockfish evaluator and search.",
+  "authorization": "User approved starting from the incumbent as a base; one Sketch5 GPU and CPUs were already authorized. This supersedes the standalone imitation-policy pilot, whose partial results must be preserved.",
+  "parent": "results/sketch5-2026-10-25/incumbent",
+  "defaultChanged": false,
+  "automationsResumed": false,
+  "architecture": {
+    "native": "Frozen Linux incumbent in isolated snapshot. New opt-in --residual-offer proposes a baseline and root utilities, receives a legal commit, then records the move actually executed.",
+    "candidates": "Baseline plus at most three other legal root actions, ordered by descending utility then UCI, each no more than 0.15 normalized utility below baseline. Fallback decisions remain baseline only.",
+    "history": "Persistent incumbent belief state. On a changed move, discard the old search blueprint, retain beliefs/private history, and record only the actual move. This extra reconstruction cost is part of the treatment.",
+    "features": "24 scalars per candidate: baseline indicator, root utility/gap/probability/visits; own piece type, observed capture, promotion, forward movement; last privately seen enemy king location/age, approach and visible-board attack count; visible-board own king danger, visibility, own move count, current visible king threat and unknown destination. Unknown squares are empty only for explicitly approximate feature computation. No referee board enters the model.",
+    "model": "Shared 24->48->32 tanh MLP; bounded 2*tanh actor correction; separate value head. Actor head starts at zero.",
+    "policy": "Enabled untrained policy has 0.8 probability on incumbent baseline and 0.2 divided over alternatives, reweighted by bounded learned logits. This deliberate exploration is NOT exact baseline behavior. Disabled mode bypasses the model and its RNG and must match incumbent fixed-work decisions.",
+    "clock": "Normal one-second search, 256 worlds, 180+2; wrapper reserves 20ms from reported remaining time for inference/commit. Real wall time including adapter and search reconstruction is charged. If less than 50ms remains after search, commit baseline without policy evaluation. No extra search or hidden compute allowance."
+  },
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "gpuUuid": "GPU-f0b57ac4-0f17-b0ce-950e-bbcc657db849",
+    "cudaAllocatorGiB": 8,
+    "aggregateRssWatchdogGiB": 32,
+    "physicalCpuCores": 8,
+    "trainingLanes": 4,
+    "timedStrengthLanes": 1,
+    "hardWallHours": 6,
+    "trainingStopNewBatchHours": 2.5,
+    "trainingGameTimeoutSeconds": 1800,
+    "evaluationStopNewGameHours": 5.5,
+    "locks": "remote_worker --gpu-pilot holds source, parent compute and GPU locks throughout. No other jobs or source upload while running."
+  },
+  "training": {
+    "maximumUpdates": 16,
+    "gamesPerUpdate": 8,
+    "maximumGames": 128,
+    "seedPairs": [73001,73064],
+    "bothColors": true,
+    "opponent": "Frozen incumbent, 64 worlds, 32 serial rounds; candidate native component uses identical training budgets. Virtual remaining clock 180 every turn, maximum 200 plies. These training simulations are not strength evidence.",
+    "reward": "Terminal win +1, loss -1, draw 0. Gamma 0.99 per own decision favors earlier successful outcomes. No reward for attacks or captures in isolation.",
+    "ppo": {"learningRate":0.0001,"clip":0.2,"gamma":0.99,"lambda":0.95,"epochs":4,"minibatch":128,"valueWeight":0.5,"entropyWeight":0.01,"gradientNorm":0.5,"earlyStopApproxKl":0.03},
+    "numeric": "Strict float32, both TF32 switches disabled. Audit every rollout log probability against unchanged GPU policy before an update; maximum absolute difference 0.0003. Reconstruct all features from private replay observations and own actions.",
+    "selection": "Latest fully completed update, at least two updates required. No win-rate checkpoint selection. Never train on held-out validation, controls, safety or screen games. Entire seed pairs stay in one split."
+  },
+  "gates": [
+    "Build isolated adapter; native regression tests; default-off fixed-work parity for both colors; native offer/commit integration with at least one nonbaseline committed action and next-turn parity against separately driven frozen Agent with same reset rule.",
+    "Private feature, legality, fallback exclusion, disabled RNG bypass, bounded action-set, mask and gradient tests; strict CPU/GPU probability parity.",
+    "After training freeze, eight held-out fixed-work validation games (73101-73104 both colors): no failures either side, exact private-feature reconstruction and logprob parity on every decision, at least one eligible multiaction decision and one executed nonbaseline move. Outcome does not select the model or establish strength.",
+    "Eight untrained exploration control games (73201-73204), 180+2 sequential. Diagnostic only.",
+    "Eight short-clock safety games (73301-73304), 5+0.05 sequential. Zero forfeits either side and clean provenance/clock audit.",
+    "Twenty-four fresh screen games (73401-73412), 180+2 sequential. At least 15 points, zero forfeits either side and clean clock/provenance audit required. Final model and flags immutable throughout."
+  ],
+  "stoppingRule": "Stop on any build, privacy, legality, numeric, protocol, clock or provenance failure. Preserve whole failed/partial batch; no rerolls. Runtime cap produces partial/inconclusive results. A failed gate blocks subsequent stages. No automatic confirmation or promotion; a successful screen needs a new 100-game confirmation protocol, then independent replication and other opponents.",
+  "interpretation": "This tests learning a narrow correction to incumbent choices, not learning all of Fog of War or proving a generally aggressive style. Native search quality, candidate coverage and tree-reset costs may limit it. Training results and fixed-work validation are diagnostic; only full normal-clock screen counts toward advancement."
+}

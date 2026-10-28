@@ -1,0 +1,42 @@
+{
+  "archive": "benchmarks/studies/parallel-calibration-2026-10-21.json.gz",
+  "sha256": "d5026a05e0d85f5c7ae482e0950df177f3b265a1a4567646d34c95a1f17f4dc0",
+  "bytes": 25406,
+  "summary": {
+    "blocks": 48,
+    "targetExpansionRatiosGeometricMean": {
+      "roots64": 0.5667302988579218,
+      "champion256": 0.5621045346352753,
+      "fogValue15": 0.5824818679481027,
+      "roots128": 0.5755799389923852
+    },
+    "targetIterationRatiosGeometricMean": {
+      "roots64": 2.010749104957246,
+      "champion256": 1.9634143348536364,
+      "fogValue15": 1.929456228468878,
+      "roots128": 1.9247237183708703
+    },
+    "pooledExpansionRatio": 0.5716699908846089,
+    "pooledExpansionBootstrap95": [
+      0.5515901094523147,
+      0.5939928260071333
+    ],
+    "buddyExpansionRatio": 0.5781974728236678,
+    "p95LatencySeconds": {
+      "isolated": 1.1038553852995392,
+      "parallel": 1.103680708212778
+    },
+    "p95LatencyRatio": 0.9998417572726578,
+    "medianTwoDecisionSpeedup": 1.9976670646038452,
+    "errors": [],
+    "fullGameSmokeEligible": false,
+    "scope": "Identical opening observations only. Full games may incur different memory, belief and tree costs; no strength conclusion."
+  },
+  "verification": {
+    "parallelSearchOverlapSecondsMin": 1.100675208028406,
+    "parallelStartSkewSecondsMax": 0.0002882500411942601,
+    "isolatedOverlapSecondsMax": -7.499475032091141e-07,
+    "decisions": 192,
+    "resultRecomputedExactly": true
+  }
+}

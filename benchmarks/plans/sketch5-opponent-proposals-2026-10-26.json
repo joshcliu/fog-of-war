@@ -1,0 +1,226 @@
+{
+  "id": "sketch5-opponent-proposals-v1",
+  "createdAt": "2026-10-27T00:21:58.028680+00:00",
+  "authorization": "User explicitly requested further work on experimental opponent modeling; remote-only compute authorization persists.",
+  "hypothesis": "A fixed visible-information opponent predictor can increase actual-world inclusion at a fixed distinct-root budget when sampling reserves uniform coverage and fills remaining slots by model-weighted sampling without replacement. The prior with-replacement sampler confounded modeling with lost distinct root breadth and multiplicity weights.",
+  "baseline": "results/sketch5-2026-10-25/incumbent",
+  "scope": "Offline diagnostic and sampler implementation only. No predictor fitting, bot integration, new matches, default changes or automation restart. A passing diagnostic requires separately preregistered integration/default-off parity,8safety and24screen before strength claims.",
+  "predictor": "Unchanged visible_policy softmax temperature0.8 with20percent uniform action floor; hypothesis opponent current observation and legal actions only. This is a Markov observation heuristic, not full private-history modeling.",
+  "filter": "Two independent256particle filters: unchanged policy-weighted and uniform-action. Same observation/own-move stream. No turn deadlines in this fixed-work diagnostic. Timings measured. Invalid model resets from shared current pool after observation; main pool is never restored from model. This is a reconstruction, not exact historical live belief.",
+  "sharedSupport": "Native enumerator cap1million; on capacity retain up to4096 uniformly and retry once. Empty or second capacity marks stream invalid and subsequent queries remain recorded. No deadline-based resampling, no rerolls. Unexpected errors stop review.",
+  "proposalArms": {
+    "baseline": "Up to256 unique uniform feasible worlds",
+    "legacy": "Original50/50posterior/uniform with replacement; aggregated duplicates and original multiplicities, diagnostic only",
+    "uniqueWeighted": "ceil(k/2)uniform distinct roots; remaining slots weighted without replacement among compatible modeled states; uniform distinct refill if needed; unit masses",
+    "uniqueUniform": "Same unique sampler but uniform-action auxiliary filter"
+  },
+  "samplerQualification": "Changes proposal distribution and removes duplicate-induced mass concentration. Unit weights are deliberately not claimed unbiased posterior importance weights. Diagnostic samples all eligible shared-support roots without carried-tree exclusions; carried exclusion covered structurally. End-to-end search integration is a later gate.",
+  "queryPlies": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60
+  ],
+  "maxPly": 61,
+  "trialsPerQuery": 16,
+  "maxCaseSeconds": 240,
+  "cases": [
+    {
+      "family": 73401,
+      "color": "black",
+      "source": "results/sketch5-residual-attacker-2026-10-26/evaluation/screen/73401-black/73401-black.json",
+      "sourceSha256": "5d89fb91493f72d2c0cbc8fc78ebe6c76a8b9718d700214f074ec756ac6046ee",
+      "diagnosticSeed": 798075001
+    },
+    {
+      "family": 73401,
+      "color": "white",
+      "source": "results/sketch5-residual-attacker-2026-10-26/evaluation/screen/73401-white/73401-white.json",
+      "sourceSha256": "5a746bdae84851be0557415adfc78c4bac2c73304497ab37519c94203da299f4",
+      "diagnosticSeed": 798075002
+    },
+    {
+      "family": 73402,
+      "color": "black",
+      "source": "results/sketch5-residual-attacker-2026-10-26/evaluation/screen/73402-black/73402-black.json",
+      "sourceSha256": "fcca350ff39a00eb6e34ee1371af96de89943809e21b13917f149941ce98f184",
+      "diagnosticSeed": 798075003
+    },
+    {
+      "family": 73402,
+      "color": "white",
+      "source": "results/sketch5-residual-attacker-2026-10-26/evaluation/screen/73402-white/73402-white.json",
+      "sourceSha256": "d74c2cdf00786a9b38ca695d681f1ff17e37030e2947e04cd76419950fe42514",
+      "diagnosticSeed": 798075004
+    },
+    {
+      "family": 73403,
+      "color": "black",
+      "source": "results/sketch5-residual-attacker-2026-10-26/evaluation/screen/73403-black/73403-black.json",
+      "sourceSha256": "7d7e73efa82824bdfda2f75d54bc616fa6237080972d43d0194e4d9698b266a4",
+      "diagnosticSeed": 798075005
+    },
+    {
+      "family": 73403,
+      "color": "white",
+      "source": "results/sketch5-residual-attacker-2026-10-26/evaluation/screen/73403-white/73403-white.json",
+      "sourceSha256": "043fce6b2ffbe3caeba31bb2f78f549ddd92df906be8161bc2bd6fe5d2c34edc",
+      "diagnosticSeed": 798075006
+    },
+    {
+      "family": 73404,
+      "color": "black",
+      "source": "results/sketch5-residual-attacker-2026-10-26/evaluation/screen/73404-black/73404-black.json",
+      "sourceSha256": "c92de3a9dae4bfcbb4be84929e5274852f3c8656bc3fdfe3e0519639d1f5ad74",
+      "diagnosticSeed": 798075007
+    },
+    {
+      "family": 73404,
+      "color": "white",
+      "source": "results/sketch5-residual-attacker-2026-10-26/evaluation/screen/73404-white/73404-white.json",
+      "sourceSha256": "b2282d5fde823404bad83a66289573d8660e06686d3152cf230b9a354fb07c9d",
+      "diagnosticSeed": 798075008
+    },
+    {
+      "family": 73405,
+      "color": "black",
+      "source": "results/sketch5-residual-attacker-2026-10-26/evaluation/screen/73405-black/73405-black.json",
+      "sourceSha256": "01ed3a7e28c948976d7813fd6bfa9d14a78d5535c54da82e8fafdfbd3b3bc578",
+      "diagnosticSeed": 798075009
+    },
+    {
+      "family": 73405,
+      "color": "white",
+      "source": "results/sketch5-residual-attacker-2026-10-26/evaluation/screen/73405-white/73405-white.json",
+      "sourceSha256": "190b34542519f7d514beaf3c530a70f9c4ce11fddf1c80d8dada60d9a07649ab",
+      "diagnosticSeed": 798075010
+    },
+    {
+      "family": 73406,
+      "color": "black",
+      "source": "results/sketch5-residual-attacker-2026-10-26/evaluation/screen/73406-black/73406-black.json",
+      "sourceSha256": "083612fdf05c5ae08a6910c3b4fe132c1a4be96d27f55799633572921c488392",
+      "diagnosticSeed": 798075011
+    },
+    {
+      "family": 73406,
+      "color": "white",
+      "source": "results/sketch5-residual-attacker-2026-10-26/evaluation/screen/73406-white/73406-white.json",
+      "sourceSha256": "d9cd0c4ea929d4e36475f28131e2a5071681f5382197b41a6f2bb81ce24cf8cc",
+      "diagnosticSeed": 798075012
+    },
+    {
+      "family": 73407,
+      "color": "black",
+      "source": "results/sketch5-residual-attacker-2026-10-26/evaluation/screen/73407-black/73407-black.json",
+      "sourceSha256": "a03992849c318fc06382dca5080d354755f0da2ce615688fc7c2bc2910965aa3",
+      "diagnosticSeed": 798075013
+    },
+    {
+      "family": 73407,
+      "color": "white",
+      "source": "results/sketch5-residual-attacker-2026-10-26/evaluation/screen/73407-white/73407-white.json",
+      "sourceSha256": "2ab310156f3dd7b4c7b3db2fa47d0fe7c86a645a90b62ed9a796b55e95b5d4c2",
+      "diagnosticSeed": 798075014
+    },
+    {
+      "family": 73408,
+      "color": "black",
+      "source": "results/sketch5-residual-attacker-2026-10-26/evaluation/screen/73408-black/73408-black.json",
+      "sourceSha256": "cc5a05babf09e7422ff05c46e479056b3b13864cb64b0452eb5369621951a746",
+      "diagnosticSeed": 798075015
+    },
+    {
+      "family": 73408,
+      "color": "white",
+      "source": "results/sketch5-residual-attacker-2026-10-26/evaluation/screen/73408-white/73408-white.json",
+      "sourceSha256": "430ee8dab49056c76d608c33bd19762405ce1c9cc93fe6c23e7d6ecd22f5b8a3",
+      "diagnosticSeed": 798075016
+    },
+    {
+      "family": 73409,
+      "color": "black",
+      "source": "results/sketch5-residual-attacker-2026-10-26/evaluation/screen/73409-black/73409-black.json",
+      "sourceSha256": "5a801d4aef4381a341a2acb8b2d5d29df1393eb041b10473c24e427a675b077a",
+      "diagnosticSeed": 798075017
+    },
+    {
+      "family": 73409,
+      "color": "white",
+      "source": "results/sketch5-residual-attacker-2026-10-26/evaluation/screen/73409-white/73409-white.json",
+      "sourceSha256": "e2327377cd57c5f5f3c68da8eb78d5125644e3f8a73d2a9f751f418d2cc88e84",
+      "diagnosticSeed": 798075018
+    },
+    {
+      "family": 73410,
+      "color": "black",
+      "source": "results/sketch5-residual-attacker-2026-10-26/evaluation/screen/73410-black/73410-black.json",
+      "sourceSha256": "4e519c8cddf7e58b68a0ef2a5ea2e6c0f5d189f16e7cc23c9d5e9b6584467ae1",
+      "diagnosticSeed": 798075019
+    },
+    {
+      "family": 73410,
+      "color": "white",
+      "source": "results/sketch5-residual-attacker-2026-10-26/evaluation/screen/73410-white/73410-white.json",
+      "sourceSha256": "096c2fee4e6a3fcbf4280ff8e011c13363dd1040394bd8164a096353b3a05d1d",
+      "diagnosticSeed": 798075020
+    },
+    {
+      "family": 73411,
+      "color": "black",
+      "source": "results/sketch5-residual-attacker-2026-10-26/evaluation/screen/73411-black/73411-black.json",
+      "sourceSha256": "c63491b2f7173a8ee53d94cafc140d51e47980dd9bf47f5f74f77513c4b650ff",
+      "diagnosticSeed": 798075021
+    },
+    {
+      "family": 73411,
+      "color": "white",
+      "source": "results/sketch5-residual-attacker-2026-10-26/evaluation/screen/73411-white/73411-white.json",
+      "sourceSha256": "8512565d9c0c1731ac0465e544af72a68aae622962e247ad8086e5aef342a88b",
+      "diagnosticSeed": 798075022
+    },
+    {
+      "family": 73412,
+      "color": "black",
+      "source": "results/sketch5-residual-attacker-2026-10-26/evaluation/screen/73412-black/73412-black.json",
+      "sourceSha256": "f8bdf45e66fefb847bb43bbdc9dc0ae97ff3b031d926b1e3497d3da0ed2365e7",
+      "diagnosticSeed": 798075023
+    },
+    {
+      "family": 73412,
+      "color": "white",
+      "source": "results/sketch5-residual-attacker-2026-10-26/evaluation/screen/73412-white/73412-white.json",
+      "sourceSha256": "0e38cdb36cd6f4a7b9c954b51ed1a2646cc754b3f372db4134572a5094d341ff",
+      "diagnosticSeed": 798075024
+    }
+  ],
+  "selection": "All24archived normal-clock residual-attacker screen games, candidate perspective; opponent is frozen incumbent. Chosen by complete cohort membership, not outcome. No fitted parameters and no cherry-picked positions. This corpus has prior analyses and is not an untouched validation or strength set.",
+  "privacy": "Only selected player private observations and recorded own moves enter inference executable. FEN fingerprints of inferred proposals emitted first. Referee truth joins afterward for coverage labels. Separate invocation measures fixed predictor on incumbent move labels, masking each board through the modeled opponent observation. Referee reconstruction validates observations.64bit FNV fingerprints are matching keys, not cryptographic provenance; SHA256 locks source/replay/binary evidence. Every valid query writes little-endian64 fingerprints for the whole shared support; Python joins the label afterward and retains compressed membership evidence. A missing true state is counted, not excluded from the primary gate.",
+  "metrics": [
+    "per-family opponent move NLL and Brier",
+    "actual full-state inclusion frequency in root sample",
+    "distinct worlds per requested256draws",
+    "modeled true-state mass/support and ESS",
+    "main-pool invalidity and auxiliary resets",
+    "proposal latency and filter runtime",
+    "post-hoc true-state membership in full shared support before sampling"
+  ],
+  "mechanismGate": {
+    "integrity": "All native/unit/privacy/fingerprint checks pass; no unexpected failures; complete24streams",
+    "minimumEvidence": "At least24queries with shared pool>256states across at least6paired families; at least90percent of scheduled available queries have valid main support",
+    "prediction": "At least5percent mean family-weighted NLL reduction versus uniform; paired95percent family-bootstrap difference upper<0",
+    "coverage": "Unique weighted sampler improves mean family-weighted actual-world inclusion by at least0.02 over uniform roots and paired95percent lower>0; also paired95percent lower>0 against unique uniform-filter control",
+    "latency": "95th percentile across queries of16trial-mean unique-weighted proposal time<=35ms; measured without concurrent jobs, not a match-clock guarantee",
+    "bootstrap": "4000resamples of parent seed families, both colors kept together; seed798075; no treating moves/MCtrials as independent games",
+    "failure": "Failed or insufficient gate ends this diagnostic, preserves all evidence, no games or trace rerolls"
+  },
+  "resources": "Sketch5 only, source lock and parent compute_slot, two physical CPUs on lane0,nice10,8GiB address limit; sequential streams, no GPU, no paid services; at most24*240seconds plus bounded preflight.",
+  "futureStrengthStandard": "Separate candidate remains opt-in;8safety then24fresh balanced-color180+2games at1secondsearch, >=15points and zero forfeits both sides; unchanged100freshconfirmation>=60percent and paired95percent lower>.5; replication and other opponents before promotion.",
+  "frozenInputsSha256": {
+    "results/sketch5-2026-10-25/incumbent/native/knowledge.hpp": "1fbd73bbb525307567632ff83761c6179f63493004cd95e763c503ced65abf98",
+    "results/sketch5-2026-10-25/incumbent/native/sampling.hpp": "632ff968bf4bcbc6aeaf8db2166b03e77795f7908d094b9b826758b27885c6e9",
+    "results/sketch5-2026-10-25/incumbent/native/belief.cpp": "d789935cbb2547f8891666b8b1a7577d0209d31287ae6c4ae13e1ffb66f5ede0"
+  }
+}

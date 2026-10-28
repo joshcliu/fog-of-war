@@ -1,0 +1,140 @@
+{
+  "id": "sketch5-clock-breadth-v1",
+  "version": 1,
+  "date": "2026-10-27",
+  "authorization": "User explicitly asked to test up to4096particles and up to4096starting boards, scaling with remaining time.",
+  "hypothesis": "Keeping the larger modeled belief and allowing more starting boards when the existing time/cost controller permits improves tournament strength over frozen Linux Adaptive.",
+  "priorResult": "Previous modeled-belief diagnostic failed root-capacity and cohort timing gates. It stays failed; no prior-protocol games launch. This separate user-authorized strength study does not require a true-board-inclusion proxy gain.",
+  "candidate": {
+    "modelParticles": 4096,
+    "modelCapSeconds": 0.25,
+    "modelMaxTurnShare": 0.1,
+    "sharedBeliefTurnShare": 0.35,
+    "maxWorlds": 4096,
+    "searchSeconds": 1,
+    "stockfishDepth": 1,
+    "capacity": 1000000,
+    "mainRetainedCeiling": 4096,
+    "flags": [
+      "--mode",
+      "research",
+      "--seconds",
+      "1",
+      "--worlds",
+      "4096",
+      "--capacity",
+      "1000000",
+      "--retained-worlds",
+      "4096",
+      "--recovery-checkpoints",
+      "0",
+      "--budget-model",
+      "--model-particles",
+      "4096",
+      "--model-cap",
+      "0.25"
+    ],
+    "breadthRule": "Existing controller unchanged: target=min(4096,floor(max(1,0.4*A/c))). A is time left inside existing turn deadline after belief work; c is previous construction cost estimate, initially0.003seconds/world and updated0.5old+0.5measured with0.0001floor. Search skipped if depleted or A<0.05. Main feasible state count and carried trees affect actual roots.",
+    "clockRule": "Existing turn allowance B=min(R-reserve,I+R/35), reserve=min(.35,max(.015,.15R)). Tracker allowance=min(.25,.1B), inside35%beliefphase. Same per-turn hard deadline; no added clock allocation. Search-loop setting1second, clipped to0.5A and global deadline; construction precedes loop.",
+    "sampling": "Same frozen half-uniform distinct / remaining weighted-without-replacement sampler, unit masses. Auxiliary tracker cannot restore main pool. No new opponent predictor.",
+    "qualification": "Not guaranteed4096distinctmodelstates or4096actualrootsonanyturn. Same budget policy is equal opportunity, not equal realized CPU or equal clock consumption. Telemetry counts attempted targets separately from completed roots.",
+    "defaultsChanged": false,
+    "sourceChange": "Clock target, available time and cost-estimate telemetry only atop prior isolated model build; no controller policy change."
+  },
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "physicalCores": 2,
+    "nice": 10,
+    "addressSpaceLimitGiB": 8,
+    "gpu": false,
+    "locks": "remote_worker source lock; runner-owned compute_slot under --managed-lock. Use scripts/remote_compute.py with authenticated control socket only.",
+    "parallelism": "All builds/tests/diagnostics/timed games sequential on lane0. No new parallel calibration or lane permission implied.",
+    "pilotHardWallSeconds": 21600,
+    "confirmationHardWallSeconds": 43200,
+    "stop": "Stop for review on infrastructure/provenance failure. Phase/hard-wall budget exhaustion is partial/inconclusive, not a loss to discard or an excuse to reroll. Preserve in-flight artifacts and completed games.",
+    "maximumGames": 132,
+    "breakdown": "8short-clock safety +24normal-clock screen + conditional100confirmation",
+    "planningEta": "Estimate after first fresh normal-clock pair; larger construction may cost more. Six-hour cap through screen, twelve-hour confirmation cap."
+  },
+  "preflight": {
+    "tests": [
+      "Frozen native/official regressions; exact default-off fixed-work parity for both colors.",
+      "Analytically enumerated small private histories: probabilities and merged trajectory weights match exact enumeration before resampling; normalization, finite values and particle-count accounting.",
+      "Private-information invariance and correct own-move/observation sequence, including two queued observations sharing a single model allowance. No referee truth reaches decisions.",
+      "Deadline and scratch-bound aborts; no stale posterior commit, no model-to-main restoration, uniform root fallback, bounded reseed, correct endpoint after reseed.",
+      "Unique root cardinality/eligibility/unit-mass tests at all arm limits; preserve carried-tree exclusion behavior.",
+      "Recorded development midgame private prefixes at remaining clocks180,20,2,0.2 and increment2, plus low-increment safety settings; verify budget formula and nested deadline accounting. These fixtures are engineering checks, not fresh efficacy evidence."
+    ],
+    "maxSeconds": 3600,
+    "failure": "Any regression, privacy, legality, deadline-accounting or provenance defect stops before new efficacy data. Preserve artifacts; repaired implementation needs a new version, not overwriting this attempt.",
+    "additional": "24mock and8real-Stockfish private-history clock probes with4096worldceiling, legal actions, exact breadth/clock telemetry. Warm-up uses16worldfixedwork; reset search before measured decision. Development fixture is engineering only, never strength evidence."
+  },
+  "safety": {
+    "eligibleCandidate": "Only L4096-clock; after engineering preflight",
+    "seedPairs": [
+      80401,
+      80404
+    ],
+    "games": 8,
+    "colors": "Both",
+    "baseSeconds": 5,
+    "incrementSeconds": 0.05,
+    "opponent": "Frozen Linux incumbent",
+    "maxPlies": 1000,
+    "maxGameSeconds": 600,
+    "gate": "Zero forfeits either side; legal/current-endpoint decisions, clean source/binary/clock audits and hard/nested deadline accounting. Score is not selection evidence.",
+    "diagnostics": "Record fallback, resets/aborts, actual root targets, phase time and search work. Any implementation/infrastructure failure stops; preserve every game."
+  },
+  "screen": {
+    "eligibleCandidate": "Only L4096-clock; after safety",
+    "seedPairs": [
+      80501,
+      80512
+    ],
+    "games": 24,
+    "colors": "Both",
+    "baseSeconds": 180,
+    "incrementSeconds": 2,
+    "maxPlies": 1000,
+    "maxGameSeconds": 3000,
+    "opponent": "Frozen Linux incumbent",
+    "order": "Ascending seed, black assignment then white; play both colors for every pair. One timed game at a time.",
+    "advance": "Complete24games, >=15candidate points, zero forfeits either side, clean clock/provenance audits. Draw=0.5. No early win claim, outcome stopping or seed replacement.",
+    "interpretation": "Tests large model plus adaptive broader search versus incumbent. Cannot isolate predictor, model capacity or breadth effects without a later ablation. Complete all24, report every fallback and failure."
+  },
+  "confirmation": {
+    "eligibleCandidate": "Unchanged L4096-clock after15/24screen",
+    "seedPairs": [
+      80601,
+      80650
+    ],
+    "games": 100,
+    "colors": "Both",
+    "baseSeconds": 180,
+    "incrementSeconds": 2,
+    "maxPlies": 1000,
+    "maxGameSeconds": 3000,
+    "opponent": "Frozen Linux incumbent",
+    "gate": "At least60points, paired95percent bootstrap lower strictly above50percent over50seed pairs, zero forfeits either side and clean clock/provenance audit.",
+    "bootstrapDraws": 10000,
+    "bootstrapSeed": 80690001,
+    "afterPass": "Separately preregister independent replication and other-opponent checks before any default proposal. No automatic promotion.",
+    "adjustment": "Any changed code/flags/model requires a new protocol and fresh confirmation seeds."
+  },
+  "stopping": "No seed rerolls, replacement games, alternate arms or outcome stopping. Infrastructure, legal action, provenance, clock errors stop for review with all outcomes preserved. Safety scores are diagnostic. No automatic promotion; independent replication and other opponents needed.",
+  "mechanismEvidence": "Describe target/actual root count, time and measured cost, iterations/expansions, model validity, fallback and search-abort rates. Do not gate strength on correct-board inclusion. Private replay packets for all losses and first win eachcolor; truth may label only after decision.",
+  "pausedState": "Both automations remain paused; root128confirmation remains stopped.",
+  "frozenInputsSha256": {
+    "benchmarks/modeled_belief_budget/build.py": "62a94fc45229285f2068ec806444c67115779066b028903c4b4e2085d3d51ac8",
+    "benchmarks/modeled_belief_budget/model.hpp": "e442afbe813afc54d33b09ab0dd88c088f2dcfc2ecbc4270a1e5d933cf3642e0",
+    "benchmarks/opponent_model/unique_sampler.hpp": "9b56d47c84cf0936b1ed7925d85c3d4c16f627745aa981aa48782aaa71250797",
+    "results/sketch5-2026-10-25/incumbent/native/adaptive.hpp": "272bf563bec64ecddd8df7ca47b0977527bf69047bc3e261fa2210d7e6cd22c7",
+    "results/sketch5-2026-10-25/incumbent/native/search.hpp": "7a76cacec784d4591a3cd386b2e9b42a4f01d3449b2cd0ab241e4153c4d606db"
+  }
+}

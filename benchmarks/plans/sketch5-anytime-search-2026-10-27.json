@@ -1,0 +1,82 @@
+{
+  "id": "sketch5-anytime-search-v1",
+  "createdAt": "2026-10-27T18:34:42.105115+00:00",
+  "output": "results/sketch5-anytime-search-2026-10-27",
+  "authorization": "User explicitly requested a clean anytime implementation protecting completed computation from search deadlines. Engineering plus bounded safety only; hold the earlier100-game request while the implementation changes.",
+  "parent": "results/sketch5-aux-recovery-2026-10-27/candidate",
+  "fixture": "results/research-round-2026-10-20/root-budget-128-41001/41001-white.json",
+  "candidate": "Unchanged auxiliary-recovery4096particles/4096rootceiling plus opt-in--anytime-search; no evaluator, belief, budget or sampler change.",
+  "design": [
+    "Turn-local owned policy copy; no search-node pointers; current history/action set/mass validation.",
+    "Provisional weighted leaf-value move recommendation after each fully evaluated current-history root; label as bootstrap, not CFR.",
+    "Publish full solver strategy only after an entire iteration returns, including both player updates and reach updates.",
+    "On Deadline, join workers and return latest publication; non-deadline errors still propagate.",
+    "Reuse bookkeeping updates previous_value transactionally; time failure cannot discard chosen policy.",
+    "Tainted trees are never reused; destruction deferred until a funded later decision and charged before allocating search time.",
+    "Before first complete root or after belief exhaustion, no searched policy is available; keep legal fallback.",
+    "No extra RNG draws while publishing; default-off and enabled fixed-work/no-interruption parity."
+  ],
+  "validation": {
+    "forcedFailures": [
+      "before first root",
+      "after first completed root",
+      "between CFR passes after a completed iteration",
+      "after full search before reuse bookkeeping"
+    ],
+    "invariants": [
+      "normalized legal current-history policy",
+      "no incomplete update published",
+      "next-turn fresh tree after interruption",
+      "no non-deadline error masking",
+      "multiple completed roots contribute to bootstrap",
+      "stale policy invalidation"
+    ],
+    "parityDecisionsPerMode": 8,
+    "clockCases": 32,
+    "clockDescription": "24mockand8realStockfishclocks:180,20,2,.2seconds; both colors, private histories only. Independent referee legality audit after inference."
+  },
+  "safety": {
+    "games": 8,
+    "seedPairs": [
+      81201,
+      81204
+    ],
+    "baseSeconds": 5,
+    "incrementSeconds": 0.05,
+    "maxPlies": 1000,
+    "maxGameSeconds": 600,
+    "gate": "All engineering checks pass, zero forfeits either side, clean clocks/integrity/provenance. Scores diagnostic only; no strength claim."
+  },
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "addressSpaceLimitGiB": 8,
+    "nice": 10,
+    "gpu": false,
+    "parallelTimedGames": false,
+    "locks": "source lock plus compute_slot, managed-lock runner"
+  },
+  "hardWallSeconds": 7200,
+  "maximumGames": 8,
+  "stopping": "Stop and preserve attempt on regression/infrastructure/integrity/clock/forfeit failure. Fixes require preserved old artifacts and new attempt/output. No rerolls or automatic strength games.",
+  "strengthEvaluation": "No100-game job launched. Changed binary requires a separately recorded fresh evaluation; prior100-game run remains on hold.",
+  "defaultsChanged": false,
+  "automationsResumed": false,
+  "expectedFilesSha256": {
+    "results/sketch5-aux-recovery-2026-10-27/locked-artifacts.json": "36615fe0b95c42c90bf5489366f1a501b2d7a1b3be4f4b6676f3b5232fe87163",
+    "results/sketch5-aux-recovery-2026-10-27/preflight/summary.json": "e62720a075b2909c2f6848b1315ac7786a0f814a39dad1b387dbafbbb22fadb3",
+    "results/research-round-2026-10-20/root-budget-128-41001/41001-white.json": "3681597d866ef0b2cc8cd3d14b885b605583a775cd3007eb60afd3e7d56e394a",
+    "benchmarks/anytime_search/build.py": "84a56821a4c051be5cc7d78c92ca3be7549b39482c25f397a1b634d1d8565673",
+    "benchmarks/anytime_search/audit.py": "70874e3d9217bba9a07626fb6edb9b77d28a1a492e096d6b918b9a5cc4629a1c",
+    "benchmarks/anytime_search/policy.hpp": "d414c295e1bab70c1f78771b2c4a3d777ac5088004e4c2bd4ee4689eb43fd6da",
+    "benchmarks/anytime_search/replay_probe.cpp": "b287aa54c2d104511c67a025a7ae45fa588ab1ec2d12267ae3c93fe4eaea23f7",
+    "benchmarks/anytime_search/tests.cpp": "7283d921bb9ad617ca414f98d672c6569b5917fd64ff785ad2fcd5eb17e8e9cc",
+    "benchmarks/anytime_search/methods.hpp": "7222182e2b26055cf4853e97611160b558339403d01254c50f6c02d032a44e2e",
+    "benchmarks/run_anytime_search_validation.py": "10c33d69e85198f8d85851335cd64e36ebe88199c107664439cd2e73563bb1b9"
+  }
+}

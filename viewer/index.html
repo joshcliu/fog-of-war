@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fogitos · Replay room</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<header class="topbar"><a class="brand" href="/" aria-label="Fogitos replay room"><span class="brand-icon">♞</span><span>FOGITOS <span class="brand-sub">/ REPLAY ROOM</span></span></a><div class="top-actions"><a class="small" href="/experiments">Experiments ↗</a><label class="button import">Open replay<input id="file" type="file" accept=".json,application/json" aria-label="Open replay JSON"></label></div></header>
+<main class="layout">
+<aside class="library"><div class="section-heading"><h1>Games</h1><button id="refresh" class="icon-button" aria-label="Refresh games" title="Refresh games">↻</button></div><p class="muted small">Explore the decisions behind the result.</p>
+<input id="search" type="search" placeholder="Search bots, seeds, results…" aria-label="Search games">
+<label class="select-label" for="group">Collection</label><select id="group"><option value="">All collections</option></select>
+<div class="filter-row"><span id="count" class="muted small">Loading library…</span><select id="outcome" aria-label="Filter result"><option value="">All results</option><option value="1-0">White wins</option><option value="0-1">Black wins</option><option value="1/2-1/2">Draws</option></select></div>
+<div id="games" class="game-list" aria-label="Saved games"></div><p class="library-foot">Finished games appear automatically.<br>Library refreshes every 20 seconds.</p></aside>
+<section class="stage" aria-label="Game replay"><div class="replay-heading"><div><p id="collection" class="eyebrow">LOCAL ANALYSIS</p><h2 id="match-title">Choose a game</h2></div><span id="result" class="result-badge">—</span></div>
+<div class="perspective-row"><div class="segmented" role="group" aria-label="Board perspective"><button data-view="board" aria-pressed="true">Full board</button><button data-view="white" aria-pressed="false">White POV</button><button data-view="black" aria-pressed="false">Black POV</button></div><button id="flip" class="icon-button" aria-label="Flip board" title="Flip board (F)">⇅</button></div>
+<div class="board-wrap"><div class="player-bar" id="top-player"><div><span class="player-dot black"></span><strong id="top-name">Black</strong><span id="top-turn" class="turn-label"></span></div><span id="top-clock" class="clock">—:—</span></div>
+<div id="board" class="board" role="img" aria-label="No game selected"></div>
+<div class="player-bar" id="bottom-player"><div><span class="player-dot white"></span><strong id="bottom-name">White</strong><span id="bottom-turn" class="turn-label"></span></div><span id="bottom-clock" class="clock">—:—</span></div>
+<div class="timeline"><input id="scrubber" type="range" min="0" max="0" value="0" aria-label="Replay position"><div class="timeline-meta"><span id="position">Starting position</span><span id="ply">0 / 0 plies</span></div></div>
+<div class="playback"><div class="transport"><button id="first" aria-label="First position" title="First position (Home)">|‹</button><button id="previous" aria-label="Previous move" title="Previous move (←)">‹</button><button id="play" class="play" aria-label="Play replay">▶</button><button id="next" aria-label="Next move" title="Next move (→)">›</button><button id="last" aria-label="Last position" title="Last position (End)">›|</button></div><select id="speed" aria-label="Playback speed"><option value="1600">0.5×</option><option value="800" selected>1×</option><option value="400">2×</option><option value="200">4×</option></select></div>
+<div class="board-options"><label><input id="vision" type="checkbox"> Highlight hidden pieces</label><button id="link" class="text-button">Copy position link</button></div>
+<p id="view-note" class="view-note">Full board · both players’ pieces are revealed.</p></div>
+<div id="message" role="status" class="message"></div><p class="shortcuts"><kbd>←</kbd><kbd>→</kbd> step <span>·</span> <kbd>Space</kbd> play <span>·</span> <kbd>F</kbd> flip</p></section>
+<aside class="analysis"><div class="section-heading"><h2>Move history</h2><span id="move-count" class="muted small">0 plies</span></div><p id="reason" class="muted small">Select a saved replay to begin.</p><div class="move-columns"><span>#</span><span>White</span><span>Black</span></div><div id="moves" class="move-list" aria-label="Move history"></div>
+<section class="inspector"><div class="section-heading"><h2>Decision details</h2><span id="metric-side" class="muted small">—</span></div><p id="metric-note" class="muted small">Select a move to inspect its recorded search.</p><div id="metrics" class="metric-grid"></div><div id="strategy"></div></section>
+<details class="details"><summary>Replay details</summary><dl id="details"></dl></details></aside>
+</main>
+</body></html>

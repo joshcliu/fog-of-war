@@ -1,0 +1,16 @@
+{
+  "study": "sketch5-tree-reuse-2026-10-25",
+  "purpose": "Mechanism diagnostic, not a strength screen: does rebuilding only the target decision's tree change values, root weights or immediate-loss risk?",
+  "cases": [[45106,"black"],[45104,"black"],[45101,"white"],[45110,"black"]],
+  "seeds": [798001,798002,798003],
+  "arms": ["retain","rebuild-at-target"],
+  "totalDecisions": 24,
+  "prefix": "Reconstruct each prescribed private history. Before every recorded own move, run32 serial search rounds with256 root worlds; discard the suggestion and advance the recorded move. Both arms must match all non-timing prefix metrics exactly. This controlled synthetic prefix does not reproduce the historical live tree.",
+  "target": "One-second outer search with2 internal evaluators, depth1,256 roots. Same recorded remaining clock and180+2 controller. Both arms retain identical evaluator caches, beliefs and RNG history; only one discards Search at the target. Keep all outcomes and failures.",
+  "execution": "Run one paired retain/rebuild task per CPU lane, serially within that pair, rotating arm order. Use the largest1/2/4 worker count admitted by the independent throughput and full-game reliability gates. Do not overlap other studies.",
+  "inputBoundary": "Probe accepts private observations and recorded own actions only. Referee truth scores the selected move after the result is returned; it never chooses states, moves or values for the bot.",
+  "metrics": "Distinct root boards and multiplicities; normalized solving weights; action values, raw mixed strategies and chosen move; exact-belief uniform immediate-loss fractions; final truth survival; work counts and latency; root weights on threatening boards.",
+  "interpretation": "Uniform feasible-state fractions and solver weights are not calibrated posterior probabilities. A safer final move is not proof of higher game value. These four selected losses are development data, never confirmation evidence.",
+  "nextStepRule": "If prefixes match, report per-case effects across all3 seeds. Propose one narrowly defined opt-in candidate only when a consistent mechanism is identified; require fresh full games before claiming stronger play. No automatic candidate promotion or arena upload.",
+  "failurePolicy": "Stop and preserve all attempts on prefix mismatch, invalid action, provenance change, worker failure or1200s timeout. No silent rerolls."
+}

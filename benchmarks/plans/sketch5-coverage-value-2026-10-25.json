@@ -1,0 +1,193 @@
+{
+  "study": "sketch5-coverage-value-2026-10-25",
+  "output": "results/sketch5-coverage-value-2026-10-25",
+  "authorization": "User authorized larger-scale remaining experiments to seek a candidate passing advancement. Bounded cohort; no rerolls or guarantees of success.",
+  "variants": [
+    {
+      "id": "coverage",
+      "args": [
+        "--repair-small-support"
+      ],
+      "hypothesis": "Complete distinct current-Pool root coverage only when Pool <=min(effective world target,256), preserving carried subtrees."
+    },
+    {
+      "id": "value-half",
+      "args": [
+        "--leaf-value-shrink"
+      ],
+      "hypothesis": "Multiply nonterminal Stockfish leaf values by0.5; leave native terminal and repetition values exact."
+    },
+    {
+      "id": "combined",
+      "args": [
+        "--repair-small-support",
+        "--leaf-value-shrink"
+      ],
+      "hypothesis": "Test the prespecified combination, without post-screen tuning."
+    }
+  ],
+  "baseline": "Frozen Linux Adaptive at results/sketch5-2026-10-25/incumbent; no defaults changed",
+  "mode": "180+2,1-second outer search,256worlds,4096retained,1million capacity,recoveryoff,Stockfishdepth1. All scored timed games sequential on lane0. At most4 pinned lanes for fixed-work development diagnostics only.",
+  "engineering": "Build isolated copy. Native structural tests, helper tests, eight default-off fixed-work parity decisions, exact flag/metrics checks. Preserve failed attempts. Synthetic fixed-work private-history diagnostics are excluded from strength selection.",
+  "diagnostics": {
+    "cases": [
+      [
+        45106,
+        "black"
+      ],
+      [
+        45104,
+        "black"
+      ],
+      [
+        45101,
+        "white"
+      ],
+      [
+        45110,
+        "black"
+      ]
+    ],
+    "seeds": [
+      801001,
+      801002,
+      801003
+    ],
+    "arms": [
+      "off",
+      "coverage",
+      "value-half",
+      "combined"
+    ],
+    "decisions": 48,
+    "prefixRounds": 32,
+    "targetRounds": 128,
+    "interpretation": "Each arm is enabled throughout its synthetic replayed private history; prescribed own moves override suggestions. Candidate prefixes may differ. This is a mechanism check, not a historical live tree or strength evidence."
+  },
+  "safety": {
+    "seeds": [
+      60001,
+      60002,
+      60003,
+      60004
+    ],
+    "gamesPerVariant": 8,
+    "clock": "5+.05",
+    "gate": "Complete8; zero candidate forfeits and no clock/provenance errors. Count all failures. Failed variants skip strength games."
+  },
+  "screen": {
+    "seeds": [
+      61001,
+      61002,
+      61003,
+      61004,
+      61005,
+      61006,
+      61007,
+      61008,
+      61009,
+      61010,
+      61011,
+      61012
+    ],
+    "gamesPerVariant": 24,
+    "gate": {
+      "minimumPoints": 15,
+      "candidateForfeits": 0,
+      "clockAnomalies": 0,
+      "opponentForfeits": 0
+    },
+    "schedule": "Interleave variants by seed; rotate variant order each seed. Each seed uses both colors. Complete every eligible screen before selection; no favorable early stop."
+  },
+  "selection": "At most1 winner: highest screen points among gates passed, then fewer candidate forfeits, then fewer candidate fallbacks, then plan variant order. All screens are exploratory selection evidence, not proof; do not rerun failed variants.",
+  "confirmation": {
+    "seeds": [
+      62001,
+      62002,
+      62003,
+      62004,
+      62005,
+      62006,
+      62007,
+      62008,
+      62009,
+      62010,
+      62011,
+      62012,
+      62013,
+      62014,
+      62015,
+      62016,
+      62017,
+      62018,
+      62019,
+      62020,
+      62021,
+      62022,
+      62023,
+      62024,
+      62025,
+      62026,
+      62027,
+      62028,
+      62029,
+      62030,
+      62031,
+      62032,
+      62033,
+      62034,
+      62035,
+      62036,
+      62037,
+      62038,
+      62039,
+      62040,
+      62041,
+      62042,
+      62043,
+      62044,
+      62045,
+      62046,
+      62047,
+      62048,
+      62049,
+      62050
+    ],
+    "games": 100,
+    "gate": {
+      "minimumPoints": 60,
+      "pairedBootstrap95LowerAbove": 0.5,
+      "candidateForfeits": 0,
+      "clockAnomalies": 0,
+      "opponentForfeits": 0
+    },
+    "schedule": "Only locked selected candidate, unchanged flags/binary/model. Finish100 without favorable early stopping. Pair-cluster bootstrap over50 color pairs,10000 draws,seed798062. Any adjustment requires new protocol and seeds."
+  },
+  "failures": "Forfeits remain scored. Partial pair, process/infrastructure failure, artifact mismatch or clock discrepancy stops for review; no automatic retry. Archive every attempted command/stdout/stderr/replay/metrics.",
+  "cap": "24 safety+72 screen+100 conditional confirmation=196 maximum scored games. If no screen passes, stop and report all negatives. If confirmation passes, stop for separately designed replication and opponent checks; no automatic promotion.",
+  "provenance": "Hash input protocol, runner, helper tests/sources, generated patched snapshot, engine, frozen artifacts, referee/harness before/after; lock source and compute throughout job.",
+  "dataset": "Preserve fresh full replays with both genuine private observation histories. Historical full-board data do not justify larger fog-aware leaf training. Data-design note records next collection requirements; no learned model trained in this cohort.",
+  "external": "No arena upload, GitHub push, default changes or automation resume.",
+  "datasetSplit": {
+    "group": "paired seed ordinal shared across all variants/colors",
+    "trainOrdinals": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "validationOrdinals": [
+      8,
+      9
+    ],
+    "internalAuditOrdinals": [
+      10,
+      11,
+      12
+    ],
+    "status": "These are future root-prediction data; outcome-based candidate selection makes them exploratory. A new independent holdout is required for a learned model. No training in this cohort."
+  }
+}

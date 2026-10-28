@@ -1,0 +1,43 @@
+{
+  "id": "sketch5-belief-preservation-v1",
+  "authorization": "User requested faithful independent implementations of belief-preservation ideas and tests of those bots.",
+  "output": "results/sketch5-belief-preservation-2026-10-27",
+  "baseline": "results/sketch5-2026-10-25/incumbent",
+  "sources": {
+    "exact": "https://arxiv.org/html/2506.01242v2 — full compatible support separate from sampled search roots; appendix enumeration time was excluded from paper search budget.",
+    "backlog": "https://github.com/ginoperrotta/reconchess-strangefish2/blob/master/strangefish/strangefish_mht_core.py and strangefish/utilities/board_set_backlog.py — save unexpanded parents, replay subsequent private feedback, most recent backlog first."
+  },
+  "hypotheses": [
+    {"id": "exact", "flag": "--belief-storage exact", "safetySeedPairs": [81701, 81704], "screenSeedPairs": [81801, 81812],
+     "mechanism": "Exact BFS filtering, complete current support required before search. Save input, child cursor, deduplicated successors, cleanup and publication progress through deadlines. Never reduce/prune for resource exhaustion. A one-million successor limit stalls without claiming contradiction or discarding the input.",
+     "fidelity": "Reproduces exact underlying support versus sampled-root separation, not the full paper implementation/runtime. Incremental suspension and total-clock charging are engineering adaptations. At a resource limit it may offer no search decision, explicitly counted as unresolved rather than exact empty."},
+    {"id": "backlog", "flag": "--belief-storage backlog", "safetySeedPairs": [81901, 81904], "screenSeedPairs": [82001, 82012],
+     "mechanism": "Current support target1000, older-backlog refill below30, saved parents newest first. Replay each branch through every subsequent private operation using resumable DFS. Publish only deduplicated current-endpoint states. Unvisited siblings remain archived. No newly invented boards, likelihood ordering or resampling.",
+     "fidelity": "Reproduces StrangeFish's saved-parent and private-journal mechanism and1000/30 thresholds; FoW rules, foreground-only work and resumable DFS replace RBC feedback, off-turn compute and whole-parent replay. This is an adapted mechanism, not a claimed reproduction of the complete StrangeFish bot."}
+  ],
+  "independence": "Mutually exclusive modes on one isolated source snapshot copied directly from frozen Linux Adaptive. Same depth1 Stockfish, evaluator, search reuse,256-root ceiling, one-second loop, total clock controller and35percent belief share. No4096-root model, auxiliary recovery, adaptive-search-time, anytime policy, learned attacker or capture-history guard. Defaults and frozen artifacts remain unchanged.",
+  "preflight": {
+    "requirements": ["All builds and tests on Sketch5 under source/compute locks after prior adaptive-time screen finishes", "Native regressions and8fixed-work default-off parity decisions", "Exact/full-history set equality against uninterrupted enumeration, both colors", "Seven-operation slices exercise child cursors, cleanup, late journal append and export interruption", "Backlog threshold interruption followed by full drain recovers deferred alternatives", "Capacity stall distinct from proven empty; no state discarded; resume with larger test-only capacity", "Tiny-clock fallback, current endpoint before search, zero lossy reductions", "Independent Python referee oracle on12fresh private streams", "Selection/clock/privacy audit unit tests"],
+    "maxSeconds": 1800,
+    "failure": "Stop and preserve artifacts on implementation/integrity errors. Any repair uses new output/job version. Never overwrite a scored or diagnostic attempt."
+  },
+  "diagnostic": {
+    "seeds": [81601, 81602, 81603, 81604, 81605, 81606],
+    "colors": ["white", "black"],
+    "plies": 6,
+    "sliceSeconds": 2.5,
+    "oracleCapacity": 200000,
+    "gate": "Per arm all12private streams complete, at least75percent decisions publish current support, zero capacity stalls or update overspends>150ms. Every emitted board must lie in independent full-history Python oracle support, exact arm must equal it, legal actions must equal official referee. All integrity discrepancies stop the cohort; a resource/availability gate can exclude one arm without replacing it.",
+    "interpretation": "Random safe histories test correctness and bounded integration only, not adversarial recovery efficacy. No strength claim or threshold tuning from these streams. Full state only enters generation and post-inference audit; probe input is observations and own moves."
+  },
+  "safety": {"gamesPerArm": 8, "baseSeconds": 5, "incrementSeconds": 0.05,
+             "gate": "Zero forfeits on either side, no stale/exact-empty/private-protocol failures, clean clocks/provenance. Scores diagnostic only."},
+  "screen": {"gamesPerArm": 24, "baseSeconds": 180, "incrementSeconds": 2,
+             "gate": "Complete24balanced games; at least15points, zero forfeits either side and clean clocks/provenance. Finish every eligible arm before selection. No outcome-based early stopping."},
+  "selection": "At most one eligible arm, ranked by screen points then fewer fallback decisions then exact before backlog. A separate fresh100-game confirmation protocol is required; no automatic confirmation or default promotion in this job.",
+  "resources": {"host": "sketch5.csail.mit.edu", "cpuAffinity": [126, 127, 254, 255], "nice": 10, "addressSpaceGiB": 8,
+                "timedLanes": 1, "maxScoredGames": 64, "maxPairSeconds": 1800, "hardWallSeconds": 21600,
+                "searchSeconds": 1, "worlds": 256, "capacity": 1000000, "retained": 4096, "journalOperations": 4096,
+                "maxPlies": 1000, "beliefFraction": 0.35, "beliefElapsedSlackSeconds": 0.15, "turnElapsedSlackSeconds": 0.35},
+  "stopping": "One unique data claim before diagnostics. No rerolls, duplicate/resumed stages, fallback seed substitutions, source upload during other jobs or parallel timed matches. Count all failures. Stop for review on test/integrity/provenance/infrastructure/clock/forfeit errors; preserve partial games. Max6hours including preflight."
+}

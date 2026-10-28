@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fogitos · Play room</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/play.css"><script type="module" src="/play.js"></script></head>
+<body>
+<header class="topbar"><a class="brand" href="/"><span class="brand-icon">♞</span><span>FOGITOS <span class="brand-sub">/ PLAY ROOM</span></span></a><span class="local-label"><i></i> Casual game · on your Mac</span></header>
+<main class="play-layout">
+<section class="play-stage"><div class="replay-heading"><div><p class="eyebrow">INTO THE UNKNOWN</p><h1>You vs. Anytime 4096</h1></div><span id="status" class="result-badge" role="status">Ready when you are</span></div>
+<div class="play-board-wrap"><div class="player-bar"><div><span id="bot-dot" class="player-dot black"></span><strong>Anytime 4096</strong><span id="bot-turn" class="turn-label"></span></div><span id="bot-clock" class="clock">3:00</span></div>
+<div id="board" class="board" role="group" aria-label="Your fog-of-war chess board"></div>
+<div class="player-bar"><div><span id="human-dot" class="player-dot white"></span><strong id="human-name">You · White</strong><span id="human-turn" class="turn-label"></span></div><span id="human-clock" class="clock">Untimed</span></div>
+<p id="board-note" class="view-note">Click a piece, then a highlighted square. Shaded squares are unknown.</p>
+<div id="promotion" class="promotion" hidden><span>Promote to</span><button data-promote="q">Queen</button><button data-promote="r">Rook</button><button data-promote="b">Bishop</button><button data-promote="n">Knight</button><button id="cancel-promotion">Cancel</button></div>
+<p id="message" class="message" role="alert"></p>
+<div class="game-actions"><button id="resign" disabled>Resign</button><button id="reveal" hidden>Reveal final board</button><button id="download" hidden>Save replay</button></div></div></section>
+<aside class="play-sidebar">
+<section class="setup"><p class="eyebrow">YOUR SEAT</p><h2>Play the experimental bot</h2><p class="muted">The same search features as the current evaluation, rebuilt for your Mac.</p>
+<label for="side">Choose your color</label><select id="side"><option value="white">White · you move first</option><option value="black">Black · bot moves first</option></select>
+<label for="mode">Time control</label><select id="mode"><option value="practice">Practice · take your time</option><option value="timed">180 + 2 · three minutes each</option></select>
+<p id="mode-note" class="small muted">You are untimed. The bot uses its usual 180 + 2 clock.</p>
+<button id="start" class="start-button">Play as White <span>↗</span></button>
+<p class="small muted setup-foot">Your Sketch5 benchmark keeps running separately.</p></section>
+<section class="rules"><h2>A different kind of chess</h2><p>You see your own pieces and the squares they can move to. The bot sees only its own view.</p><p>There is no check warning. A king becoming capturable ends the game. Castling through attacked squares is allowed.</p></section>
+<section class="history-panel"><div class="section-heading"><h2>Your moves</h2><span id="move-count" class="small muted">0 plies</span></div><ol id="history" class="human-history"></ol><p id="history-empty" class="small muted">Your opponent’s moves stay hidden.</p></section>
+</aside></main></body></html>

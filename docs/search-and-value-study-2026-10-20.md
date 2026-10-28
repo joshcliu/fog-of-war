@@ -238,10 +238,63 @@ data. The prospective game screen is consequently essential.
 
 ## Continuation and evidence
 
-The user approved a separate 30-minute research follow-up. It checks existing
-runners, continues the declared plan, and reports meaningful findings. It must
-preserve the incumbent until the promotion checks pass and pause once a stronger
-candidate is verified. The separate daily public-player scout remains scheduled.
+The user approved a separate 30-minute research follow-up, then paused both it
+and the daily public-player scout on October 21. The user subsequently restarted
+the unfinished games after a computer shutdown, and then requested another
+pause to test parallel execution. After the calibration below, the user resumed
+sequential execution. All 96 screening games are now complete. No default has
+been promoted.
+
+| Candidate | Wins | Draws | Losses | Points / 24 | Advances |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 64-world root target | 8 | 3 | 13 | 9.5 | No |
+| 128-world root target | 13 | 4 | 7 | 15 | Yes |
+| Hidden-threat search | 13 | 2 | 9 | 14 | No |
+| Learned fog evaluator | 9 | 2 | 13 | 10 | No |
+
+Every completed game has valid recorded provenance and no bot forfeit. The
+computer-shutdown interruption and the black-only recovery are preserved
+separately; the previously completed white game was retained unchanged.
+The 128-world configuration is the only candidate to meet the predeclared
+15-point advancement rule. Its locked 100-game confirmation run started on
+October 21 at 22:07 UTC, with user approval, using fresh paired seeds
+44001–44050. Games ran sequentially under the shared compute lock, with the
+same frozen executable and 1-second search setting at 180+2 clocks. The 62.5% screening
+point rate is exploratory selection evidence, not proof of superiority.
+Confirmation still requires at least 60% points with a paired 95% interval
+strictly above 50%, followed by replication and other-opponent checks.
+
+On October 21, the user stopped this confirmation to prioritize adaptive timing.
+The runner exited between completed pairs: 60/100 games (30 pairs, seeds
+44001–44030), 19 wins, 9 draws and 32 losses, for 23.5/60 points (39.2%).
+No games were interrupted and no forfeits occurred. This is an incomplete,
+user-stopped confirmation; its descriptive score does not establish superiority
+or qualify the candidate for promotion. All games and previously recorded clock
+anomalies remain in the research record. The stop record is
+`results/research-round-2026-10-20/root-budget-confirmation-user-stop-2026-10-21.json`.
+Do not resume without an explicit user request. The adaptive-clock evaluation
+continues with its original locked plan and the shared compute lock.
+
+The requested concurrency calibration used 48 matched blocks (192 decisions),
+four frozen bot configurations and two opening observation histories. Alternating
+isolated/concurrent order and identical seeds controlled the comparison. Two
+concurrent decisions finished about 2.00 times faster overall, but each bot
+retained only 57.2% of isolated search expansions (paired block bootstrap 95%
+interval 55.2–59.4%). Configuration means ranged from 56.2% to 58.2%; the
+concurrent champion partner retained 57.8%. Tail response time stayed near
+1.104 seconds, and no failures or fallbacks were observed. CFR iteration counts
+increased, so concurrency changed the mix of search work rather than scaling
+every operation uniformly.
+
+This failed the predeclared 90% expansion-throughput gate. The conditional
+full-game smoke test was therefore not launched. These are opening throughput
+measurements, not strength results or proof of a particular hardware bottleneck.
+The remaining strength-screen games were subsequently completed under their
+original sequential conditions. Both automations remain paused. The complete
+calibration, frozen hashes, raw block metrics, decision-overlap checks and plan
+are preserved in
+[`parallel-calibration-2026-10-21.json.gz`](../benchmarks/studies/parallel-calibration-2026-10-21.json.gz),
+with a readable [result index](../benchmarks/studies/parallel-calibration-2026-10-21.json).
 
 The local coordinator is
 `results/research-round-2026-10-20/coordinator.json`. It records plans, frozen

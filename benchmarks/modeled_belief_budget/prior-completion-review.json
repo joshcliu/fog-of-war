@@ -1,0 +1,126 @@
+{
+  "reviewedAt": "2026-10-27T00:32:57.536022+00:00",
+  "status": "Completed diagnostic; failed advancement mechanism gate; no strength games",
+  "summary": {
+    "complete": true,
+    "cases": 24,
+    "queries": 121,
+    "validQueries": 116,
+    "informativeQueries": 69,
+    "informativeFamilies": 12,
+    "predictionMoves": 646,
+    "strengthGames": 0,
+    "strengthEvidence": false,
+    "qualification": "Archived diagnostic cohort; not an untouched future strength test. No fit or threshold tuning.",
+    "trueInSharedSupportQueries": 106,
+    "informativeWithTrueSupport": 62,
+    "baselineHit": 0.21169113005050505,
+    "baselineDistinct": 256,
+    "legacyHit": 0.15948266143578643,
+    "legacyDistinct": 193.60960144927537,
+    "uniqueWeightedHit": 0.23933926316738818,
+    "uniqueWeightedDistinct": 256,
+    "uniqueUniformHit": 0.2362136994949495,
+    "uniqueUniformDistinct": 256,
+    "vsBaseline": {
+      "mean": 0.027648133116883116,
+      "paired95": [
+        -0.010099882756132756,
+        0.06925955988455988
+      ]
+    },
+    "vsUniformTracker": {
+      "mean": 0.0031255636724386716,
+      "paired95": [
+        -0.05698728354978355,
+        0.054068587662337665
+      ]
+    },
+    "movePrediction": {
+      "modeledNll": 3.082922242804548,
+      "uniformNll": 3.5279791270135674,
+      "relativeReduction": 0.12615065684522908,
+      "pairedDifference95": [
+        -0.5259415070062009,
+        -0.3608182757187379
+      ]
+    },
+    "proposalP95Seconds": 0.005066718731541187,
+    "validFraction": 0.9586776859504132,
+    "mechanismGatePassed": false
+  },
+  "preflight": {
+    "passed": true,
+    "probeSha256": "60170ad553d3b21dbcf2648b1e2f696a70d6f295f0d021d5d721f78c4b6d0f14",
+    "sourceUnchanged": true,
+    "experimentalSamplerOnly": true,
+    "botIntegrated": false
+  },
+  "infrastructureFailures": 0,
+  "inferenceFailures": {
+    "invalidQueries": 5,
+    "streamsWithEmptyPool": [
+      {
+        "family": 73405,
+        "color": "white",
+        "error": "Native belief: empty"
+      },
+      {
+        "family": 73409,
+        "color": "white",
+        "error": "Native belief: empty"
+      }
+    ],
+    "validQueriesMissingActualFullState": 10
+  },
+  "supportAudit": {
+    "queriesWithTruthInSharedPool": 106,
+    "weightedTrackerContainsTruth": 45,
+    "weightedTrackerMissingTruth": 61,
+    "uniformTrackerContainsTruth": 42
+  },
+  "interpretation": [
+    "The fixed current-observation heuristic predicts incumbent moves better than uniform on these archived games. This is log loss, not top-one accuracy or win rate.",
+    "The old with-replacement sampler returns193.61distinct roots on informative queries, versus256for the replacement. This is a design tradeoff, not an invalid probability distribution; preserving distinct coverage changes the search prior and must be tested end to end.",
+    "True-state inclusion improves by2.76percentage points versus uniform roots, but its paired95percent interval spans -1.01to6.93points. Gain versus the uniform-action tracker is0.31points with interval -5.70to5.41. Neither is established.",
+    "In61of106queries where the full shared pool still contains truth, the separate256particle modeled tracker gives it zero mass. This identifies a support bottleneck; does not prove a larger or shared weighted filter would win games.",
+    "Diagnostics use completion rather than live per-turn filtering deadlines. Root proposal p95is5.07ms; this is not a complete turn or match-clock guarantee.",
+    "No game score is available for this sampler. The archived cohort has prior analyses and is not a fresh strength holdout."
+  ],
+  "examples": [
+    {
+      "family": 73408,
+      "color": "black",
+      "ply": 51,
+      "case": "cases/14/audit.json",
+      "observationInferenceOnly": true,
+      "sharedWorlds": 6934,
+      "modeledTrueMass": 0.023887053012378735,
+      "newTrueInclusion": 1.0,
+      "uniformTrackerTrueInclusion": 0.0625,
+      "note": "Model support can help substantially on an individual private-history state; illustrative, not independent evidence."
+    },
+    {
+      "family": 73402,
+      "color": "black",
+      "ply": 51,
+      "case": "cases/02/audit.json",
+      "observationInferenceOnly": true,
+      "sharedWorlds": 1031,
+      "modeledWorlds": 2,
+      "modeledTrueMass": 0,
+      "newTrueInclusion": 0.3125,
+      "uniformTrackerTrueInclusion": 0.75,
+      "note": "The modeled tracker has collapsed to two wrong hypotheses while the shared pool retains truth. Uniform refill still permits inclusion."
+    }
+  ],
+  "nextHypothesis": {
+    "status": "Proposed only; no implementation or successor dispatch in this study",
+    "hypothesis": "Carry opponent trajectory likelihoods on the main feasible support rather than in a separate256particle tracker, with a fixed uniform coverage component.",
+    "rationale": "Preserve the already available support before asking the predictor to rank it; compare against the same support with uniform opponent actions.",
+    "requirements": "Separate preregistration, bounded memory/runtime, correct summation of merging histories, weight accounting across retention, private-only input, fresh diagnostic cohort and paired control. Integration/default-off parity, safety and fresh strength games only after its gate."
+  },
+  "defaultsChanged": false,
+  "automationsResumed": false,
+  "successorLaunched": false
+}

@@ -1,0 +1,266 @@
+{
+  "id": "sketch5-aux-recovery-v1",
+  "version": 1,
+  "date": "2026-10-27",
+  "authorization": "User said go for it after proposal to investigate failed main updates and continue search from surviving current auxiliary particles.",
+  "hypothesis": "Atomic checked transfer from the current4096-particle auxiliary tracker after main depletion reduces permanent fallback and improves strength over the frozen Linux incumbent.",
+  "priorResult": "Clock-breadth study failed7.5/24screen;13main-depleted games,12losses.128decisions had a valid auxiliary tracker while main was depleted. Preserve prior failure; this tests a separately opt-in recovery path.",
+  "candidate": {
+    "modelParticles": 4096,
+    "modelCapSeconds": 0.25,
+    "modelMaxTurnShare": 0.1,
+    "sharedBeliefTurnShare": 0.35,
+    "maxWorlds": 4096,
+    "searchSeconds": 1,
+    "stockfishDepth": 1,
+    "capacity": 1000000,
+    "mainRetainedCeiling": 4096,
+    "flags": [
+      "--mode",
+      "research",
+      "--seconds",
+      "1",
+      "--worlds",
+      "4096",
+      "--capacity",
+      "1000000",
+      "--retained-worlds",
+      "4096",
+      "--recovery-checkpoints",
+      "0",
+      "--budget-model",
+      "--model-particles",
+      "4096",
+      "--model-cap",
+      "0.25",
+      "--aux-recovery"
+    ],
+    "breadthRule": "Existing controller unchanged: target=min(4096,floor(max(1,0.4*A/c))). A is time left inside existing turn deadline after belief work; c is previous construction cost estimate, initially0.003seconds/world and updated0.5old+0.5measured with0.0001floor. Search skipped if depleted or A<0.05. Main feasible state count and carried trees affect actual roots.",
+    "clockRule": "Existing turn allowance B=min(R-reserve,I+R/35), reserve=min(.35,max(.015,.15R)). Tracker allowance=min(.25,.1B), inside35%beliefphase. Same per-turn hard deadline; no added clock allocation. Search-loop setting1second, clipped to0.5A and global deadline; construction precedes loop.",
+    "sampling": "Same frozen half-uniform distinct / remaining weighted-without-replacement sampler, unit masses. Auxiliary tracker may restore only through the newly audited path. No new opponent predictor.",
+    "qualification": "Not guaranteed4096distinctmodelstates or4096actualrootsonanyturn. Same budget policy is equal opportunity, not equal realized CPU or equal clock consumption. Telemetry counts attempted targets separately from completed roots.",
+    "defaultsChanged": false,
+    "sourceChange": "Add completed private-update serial guard, atomic validated state transfer, reset search blueprint and recovery telemetry. Main enumeration and50msretry unchanged.",
+    "auxRecovery": true,
+    "recoveryRule": "Only after main is marked depleted, require model valid/nonempty, complete latest update serial, started and not pending, current observation matches every board, correct side to move, identical nonempty legal action sets and normalized finite positive mass. Copy at most4096states; commit only after all validation. Set approximate main pool and reset old search tree. No invented boards or referee truth.",
+    "recoveryBudget": "Additional transfer/validation time within unchanged total turn deadline: min100ms,5%of existing turn budget, time remaining minus50mssearch reserve. Deadline checks before commit; include replaced pool/search cleanup in measured recovery cost. Invalid/stale/incomplete model never restores. No extra total turn time."
+  },
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "physicalCores": 2,
+    "nice": 10,
+    "addressSpaceLimitGiB": 8,
+    "gpu": false,
+    "locks": "remote_worker source lock; runner-owned compute_slot under --managed-lock. Use scripts/remote_compute.py with authenticated control socket only.",
+    "parallelism": "All builds/tests/diagnostics/timed games sequential on lane0. No new parallel calibration or lane permission implied.",
+    "pilotHardWallSeconds": 21600,
+    "confirmationHardWallSeconds": 43200,
+    "stop": "Stop for review on infrastructure/provenance failure. Phase/hard-wall budget exhaustion is partial/inconclusive, not a loss to discard or an excuse to reroll. Preserve in-flight artifacts and completed games.",
+    "maximumGames": 132,
+    "breakdown": "8short-clock safety +24normal-clock screen + conditional100confirmation",
+    "planningEta": "Estimate after first fresh normal-clock pair; larger construction may cost more. Six-hour cap through screen, twelve-hour confirmation cap."
+  },
+  "preflight": {
+    "tests": [
+      "Frozen native/official regressions; exact default-off fixed-work parity for both colors.",
+      "Analytically enumerated small private histories: probabilities and merged trajectory weights match exact enumeration before resampling; normalization, finite values and particle-count accounting.",
+      "Private-information invariance and correct own-move/observation sequence, including two queued observations sharing a single model allowance. No referee truth reaches decisions.",
+      "Deadline and scratch-bound aborts; no stale posterior commit, no model-to-main restoration, uniform root fallback, bounded reseed, correct endpoint after reseed.",
+      "Unique root cardinality/eligibility/unit-mass tests at all arm limits; preserve carried-tree exclusion behavior.",
+      "Recorded development midgame private prefixes at remaining clocks180,20,2,0.2 and increment2, plus low-increment safety settings; verify budget formula and nested deadline accounting. These fixtures are engineering checks, not fresh efficacy evidence."
+    ],
+    "maxSeconds": 5400,
+    "failure": "Any regression, privacy, legality, deadline-accounting or provenance defect stops before new efficacy data. Preserve artifacts; repaired implementation needs a new version, not overwriting this attempt.",
+    "additional": "Atomic/endpoints/phase/invalidmass/observation/expired/disabled-path and two-observation continuation regression tests. Exact default-off parity both with legacy incumbent and prior budget-model candidate.32clockcases with recovery enabled. All13preregistered archived failure prefixes, explicit main-failure injection, private observations/own actions only; mock search warmup is engineering evidence, not strength evidence."
+  },
+  "safety": {
+    "eligibleCandidate": "Only checked auxiliary recovery; after engineering",
+    "seedPairs": [
+      80701,
+      80704
+    ],
+    "games": 8,
+    "colors": "Both",
+    "baseSeconds": 5,
+    "incrementSeconds": 0.05,
+    "opponent": "Frozen Linux incumbent",
+    "maxPlies": 1000,
+    "maxGameSeconds": 600,
+    "gate": "Zero forfeits either side; legal/current-endpoint decisions, clean source/binary/clock audits and hard/nested deadline accounting. Score is not selection evidence.",
+    "diagnostics": "Record fallback, resets/aborts, actual root targets, phase time and search work. Any implementation/infrastructure failure stops; preserve every game."
+  },
+  "screen": {
+    "eligibleCandidate": "Unchanged auxiliary recovery after safety",
+    "seedPairs": [
+      80801,
+      80812
+    ],
+    "games": 24,
+    "colors": "Both",
+    "baseSeconds": 180,
+    "incrementSeconds": 2,
+    "maxPlies": 1000,
+    "maxGameSeconds": 3000,
+    "opponent": "Frozen Linux incumbent",
+    "order": "Ascending seed, black assignment then white; play both colors for every pair. One timed game at a time.",
+    "advance": "Complete24games, >=15candidate points, zero forfeits either side, clean clock/provenance audits. Draw=0.5. No early win claim, outcome stopping or seed replacement.",
+    "interpretation": "Recovery plus previous large model/breadth package versus incumbent. Does not isolate recovery strength against a failed predecessor without a later ablation."
+  },
+  "confirmation": {
+    "eligibleCandidate": "Unchanged auxiliary recovery if15/24screen",
+    "seedPairs": [
+      80901,
+      80950
+    ],
+    "games": 100,
+    "colors": "Both",
+    "baseSeconds": 180,
+    "incrementSeconds": 2,
+    "maxPlies": 1000,
+    "maxGameSeconds": 3000,
+    "opponent": "Frozen Linux incumbent",
+    "gate": "At least60points, paired95percent bootstrap lower strictly above50percent over50seed pairs, zero forfeits either side and clean clock/provenance audit.",
+    "bootstrapDraws": 10000,
+    "bootstrapSeed": 80990001,
+    "afterPass": "Separately preregister independent replication and other-opponent checks before any default proposal. No automatic promotion.",
+    "adjustment": "Any changed code/flags/model requires a new protocol and fresh confirmation seeds."
+  },
+  "stopping": "No seed rerolls, replacement games, alternate arms or outcome stopping. Infrastructure, legal action, provenance, clock errors stop for review with all outcomes preserved. Safety scores are diagnostic. No automatic promotion; independent replication and other opponents needed.",
+  "mechanismEvidence": "Describe target/actual root count, time and measured cost, iterations/expansions, model validity, fallback and search-abort rates. Do not gate strength on correct-board inclusion. Private replay packets for all losses and first win eachcolor; truth may label only after decision.",
+  "pausedState": "Both automations remain paused; root128confirmation remains stopped.",
+  "frozenInputsSha256": {
+    "benchmarks/modeled_belief_budget/build.py": "62a94fc45229285f2068ec806444c67115779066b028903c4b4e2085d3d51ac8",
+    "benchmarks/modeled_belief_budget/model.hpp": "e442afbe813afc54d33b09ab0dd88c088f2dcfc2ecbc4270a1e5d933cf3642e0",
+    "benchmarks/opponent_model/unique_sampler.hpp": "9b56d47c84cf0936b1ed7925d85c3d4c16f627745aa981aa48782aaa71250797",
+    "results/sketch5-2026-10-25/incumbent/native/adaptive.hpp": "272bf563bec64ecddd8df7ca47b0977527bf69047bc3e261fa2210d7e6cd22c7",
+    "results/sketch5-2026-10-25/incumbent/native/search.hpp": "7a76cacec784d4591a3cd386b2e9b42a4f01d3449b2cd0ab241e4153c4d606db",
+    "results/sketch5-clock-breadth-2026-10-27/matches/screen-80501-black/game/80501-black.json": "3f115c385f870f1cc55512b3d5d3719a368832fd084495471760a2d9a9a8e453",
+    "results/sketch5-clock-breadth-2026-10-27/matches/screen-80501-white/game/80501-white.json": "b0ef4ecb0d5078ffeacb750ac607a5432cde5b3aa8670ec1b453de5da014eb33",
+    "results/sketch5-clock-breadth-2026-10-27/matches/screen-80502-black/game/80502-black.json": "5dc5a4689122170a3cc0a6fa09952d6f16dc195faa4cf985efdd64a521d3fe46",
+    "results/sketch5-clock-breadth-2026-10-27/matches/screen-80503-white/game/80503-white.json": "fa97941f736062f7f2697e424633b88f133d96d10b3a5425ffd2369153ec0a70",
+    "results/sketch5-clock-breadth-2026-10-27/matches/screen-80504-black/game/80504-black.json": "7d7aaad2c223dd0b2f2d5d4d74ab92436824a9650d41af7880bea426d2cc942d",
+    "results/sketch5-clock-breadth-2026-10-27/matches/screen-80506-black/game/80506-black.json": "5f982068c458646a1770fcc625a3898667af8f3f8eaee49fc638af04995e1e74",
+    "results/sketch5-clock-breadth-2026-10-27/matches/screen-80508-black/game/80508-black.json": "cfbca3cfe5683aec8ecf9133721e03974a12965d46c88d13b8cbf4ee3db6cc1e",
+    "results/sketch5-clock-breadth-2026-10-27/matches/screen-80509-black/game/80509-black.json": "efe98b04aae81bb1ae8a82ecad6466fe4e0caf79205cd9edfaa160ab16d58669",
+    "results/sketch5-clock-breadth-2026-10-27/matches/screen-80509-white/game/80509-white.json": "d3b33ef8bb027fa009ac1bb31cbaca15923c0c5fe8a0d97cad946e8d92bf666b",
+    "results/sketch5-clock-breadth-2026-10-27/matches/screen-80510-white/game/80510-white.json": "f0849e00685a404b929cf45ab70a29c4ee2beec7dc3e5b6adf6c28e51bb35983",
+    "results/sketch5-clock-breadth-2026-10-27/matches/screen-80511-white/game/80511-white.json": "ec07b9bb266cb90af09077597bd3d3b12218a8c5437cc7b3ab1d45c2d87efad1",
+    "results/sketch5-clock-breadth-2026-10-27/matches/screen-80512-black/game/80512-black.json": "3a165222a584a035ab5078cd6be0ee08e12b2b8ab01948ba0585bc4621a82f27",
+    "results/sketch5-clock-breadth-2026-10-27/matches/screen-80512-white/game/80512-white.json": "42d3f9191cc93ba476511d76bbe6bd5ca1c010da9a8a25803206f1b4cb9432d4",
+    "benchmarks/clock_breadth/build.py": "fe23e180a269fb1e2bd7755989ab70edcf6b477a2d9a7836878350247b4ec806",
+    "results/sketch5-clock-breadth-2026-10-27/candidate/native/adaptive.hpp": "093ec6f70b6dc48e6d196909876c30bd8d62175a42877ec173e734b3c9b8169f"
+  },
+  "engineeringCases": [
+    {
+      "seed": 80501,
+      "color": "black",
+      "ply": 15,
+      "replay": "results/sketch5-clock-breadth-2026-10-27/matches/screen-80501-black/game/80501-black.json",
+      "replaySha256": "3f115c385f870f1cc55512b3d5d3719a368832fd084495471760a2d9a9a8e453",
+      "originalModelValid": true
+    },
+    {
+      "seed": 80501,
+      "color": "white",
+      "ply": 22,
+      "replay": "results/sketch5-clock-breadth-2026-10-27/matches/screen-80501-white/game/80501-white.json",
+      "replaySha256": "b0ef4ecb0d5078ffeacb750ac607a5432cde5b3aa8670ec1b453de5da014eb33",
+      "originalModelValid": true
+    },
+    {
+      "seed": 80502,
+      "color": "black",
+      "ply": 39,
+      "replay": "results/sketch5-clock-breadth-2026-10-27/matches/screen-80502-black/game/80502-black.json",
+      "replaySha256": "5dc5a4689122170a3cc0a6fa09952d6f16dc195faa4cf985efdd64a521d3fe46",
+      "originalModelValid": true
+    },
+    {
+      "seed": 80503,
+      "color": "white",
+      "ply": 16,
+      "replay": "results/sketch5-clock-breadth-2026-10-27/matches/screen-80503-white/game/80503-white.json",
+      "replaySha256": "fa97941f736062f7f2697e424633b88f133d96d10b3a5425ffd2369153ec0a70",
+      "originalModelValid": true
+    },
+    {
+      "seed": 80504,
+      "color": "black",
+      "ply": 31,
+      "replay": "results/sketch5-clock-breadth-2026-10-27/matches/screen-80504-black/game/80504-black.json",
+      "replaySha256": "7d7aaad2c223dd0b2f2d5d4d74ab92436824a9650d41af7880bea426d2cc942d",
+      "originalModelValid": true
+    },
+    {
+      "seed": 80506,
+      "color": "black",
+      "ply": 29,
+      "replay": "results/sketch5-clock-breadth-2026-10-27/matches/screen-80506-black/game/80506-black.json",
+      "replaySha256": "5f982068c458646a1770fcc625a3898667af8f3f8eaee49fc638af04995e1e74",
+      "originalModelValid": true
+    },
+    {
+      "seed": 80508,
+      "color": "black",
+      "ply": 19,
+      "replay": "results/sketch5-clock-breadth-2026-10-27/matches/screen-80508-black/game/80508-black.json",
+      "replaySha256": "cfbca3cfe5683aec8ecf9133721e03974a12965d46c88d13b8cbf4ee3db6cc1e",
+      "originalModelValid": true
+    },
+    {
+      "seed": 80509,
+      "color": "black",
+      "ply": 19,
+      "replay": "results/sketch5-clock-breadth-2026-10-27/matches/screen-80509-black/game/80509-black.json",
+      "replaySha256": "efe98b04aae81bb1ae8a82ecad6466fe4e0caf79205cd9edfaa160ab16d58669",
+      "originalModelValid": true
+    },
+    {
+      "seed": 80509,
+      "color": "white",
+      "ply": 62,
+      "replay": "results/sketch5-clock-breadth-2026-10-27/matches/screen-80509-white/game/80509-white.json",
+      "replaySha256": "d3b33ef8bb027fa009ac1bb31cbaca15923c0c5fe8a0d97cad946e8d92bf666b",
+      "originalModelValid": true
+    },
+    {
+      "seed": 80510,
+      "color": "white",
+      "ply": 48,
+      "replay": "results/sketch5-clock-breadth-2026-10-27/matches/screen-80510-white/game/80510-white.json",
+      "replaySha256": "f0849e00685a404b929cf45ab70a29c4ee2beec7dc3e5b6adf6c28e51bb35983",
+      "originalModelValid": false
+    },
+    {
+      "seed": 80511,
+      "color": "white",
+      "ply": 26,
+      "replay": "results/sketch5-clock-breadth-2026-10-27/matches/screen-80511-white/game/80511-white.json",
+      "replaySha256": "ec07b9bb266cb90af09077597bd3d3b12218a8c5437cc7b3ab1d45c2d87efad1",
+      "originalModelValid": true
+    },
+    {
+      "seed": 80512,
+      "color": "black",
+      "ply": 57,
+      "replay": "results/sketch5-clock-breadth-2026-10-27/matches/screen-80512-black/game/80512-black.json",
+      "replaySha256": "3a165222a584a035ab5078cd6be0ee08e12b2b8ab01948ba0585bc4621a82f27",
+      "originalModelValid": true
+    },
+    {
+      "seed": 80512,
+      "color": "white",
+      "ply": 20,
+      "replay": "results/sketch5-clock-breadth-2026-10-27/matches/screen-80512-white/game/80512-white.json",
+      "replaySha256": "42d3f9191cc93ba476511d76bbe6bd5ca1c010da9a8a25803206f1b4cb9432d4",
+      "originalModelValid": true
+    }
+  ],
+  "engineeringGate": "All13prefixes complete once; all recovered supports match exact private view and official legal action set, legal chosen actions, zero integrity/clock violations, at least1actual transfer and1resumed search. Actual true-board inclusion is descriptive after inference, never a selection gate or decision input. Do not reroll traces."
+}

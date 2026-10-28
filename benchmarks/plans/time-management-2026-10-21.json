@@ -1,0 +1,428 @@
+{
+  "study": "time-management-2026-10-21",
+  "createdAt": "2026-10-21T23:56:49.002429+00:00",
+  "status": "Adaptive-clock evaluation running: safety8 then conditional screen24. Fixed2/fixed3 arms unscheduled.",
+  "protocol": "docs/time-management-2026-10-21.md",
+  "runtimePreference": {
+    "userChoice": "Smaller pilot first, roughly 2\u20134 hours",
+    "initialGames": 24,
+    "initialGamesPerArm": 24,
+    "estimatedHours": [
+      2,
+      4
+    ],
+    "scope": "Adaptive-clock safety and 24-game screen replace the unstarted fixed-time pilot; initial roughly 2\u20134 hours remains an estimate, with queue time and sleep additional.",
+    "automaticContinuation": false,
+    "safetyGames": 8
+  },
+  "baseline": {
+    "root": "results/arena-openings-v1",
+    "mode": "research",
+    "worlds": 256,
+    "searchSeconds": 1,
+    "capacity": 1000000,
+    "retainedWorlds": 4096,
+    "artifacts": {
+      "reference/assets/obscuro": "4eebfd996d3af286c1032b09d18f4b873ac59d626ed36da1f27e1a4c3f58d93d",
+      "reference/assets/stockfish14": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7",
+      "reference/assets/libfogbelief.so": "30086d4ea545cc5c160fa5cf3798cd33368c0bc44d547da87c325ab6d473d451",
+      "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+      "vendor/mit-starter/baseline.py": "b2b9bfcde789a7c8bd86badd2c0c34d7cc243a8df1a1d75276acabd569498c3d"
+    },
+    "sourceSha256": {
+      "agent/policy.py": "dce33b475bae9ba737ac8bb67af619d8c5da6a2e864d92a4364c8c85a0f09365",
+      "agent/belief.py": "92e6181845bfd3a88d591317944e8b3ad3132bad0d8a0d3f6b909da4f3c4df75",
+      "agent/bot.py": "e97a5b36dff8e8052eda5f41aed85fcbda3e7278a50e4298a62ea1677d6fe7a0",
+      "reference/__init__.py": "23407664eb76262826df99f6ea974d82f302d7b360456aca953dfc683d575d9e",
+      "reference/native.py": "572346c70c104c367a1e63311d3d548fd56cc0b08e233c26a158cda18751c684",
+      "reference/belief.py": "51912e2f0eb85b0b762923b5a4bf0fa74be379bdf1b7b0caf8a5cc297fc16b91",
+      "reference/bot.py": "096e32b3532a57aa5f51f75a3742ad13d322018dc62380cf2658f3af1c22ed49",
+      "reference/search.py": "c9a0777175282bc1d57eff2f18b61868792c0bb82ec3a9a4e97951e10ba51e16",
+      "reference/evaluator.py": "a72235e390bdfeda2cc576d2fb0b69648256baed7b85a44a8a6c45a1a3096e2b",
+      "research/recovery.py": "df9f32fb6d1f915de6e092ec690412cfda28a1eb50650b8aefa8db6b0aa98abe",
+      "research/__init__.py": "f30da5859c00b688df975a8aa8558c08e762413cee62743df667ee06c3cb62c2",
+      "research/bot.py": "a4f9f32806392959b59bf1248bdd0c592cf219920f92ad836cc4cddc83a763e1",
+      "benchmarks/scenarios.py": "32c8e16ec49a351986b6cdb5dc4df0cb5fe17bdfe8d4a846cf5c4a640dc5248e",
+      "benchmarks/run_study.py": "d5b421381e8e1c3aa82c0f72eabac31a437a95f1b0c3a4e492f052286d8a3b6e",
+      "benchmarks/package_knowledge_study.py": "2bfdee6fa7fcfcf2c78ca54dd8a98c6cbba62342c06b5c87c5cf269f8f7d758e",
+      "benchmarks/reference_match.py": "a0a6f00f1cbe93d26a5fbfac3e87ba3d1ae10f5c7c3bfc1b13d857cde4411ee9",
+      "benchmarks/audit_beliefs.py": "88a4fd1052416a538c13de11d9cd54383f4a843a14b1e04160105e1710271a81",
+      "benchmarks/profile_reference.py": "809043c9962b3cbe14b29d675eae288cea1ad251f2a82ad0952af4cf4e17f7fc",
+      "benchmarks/simulate.py": "f4c68025222ae27db4152f8e4a9763b6147a632624a6edf1d1484a8525c9f115",
+      "benchmarks/replay_recovery.py": "cb4dab2374e5d3b2ce4d2546b5a113dadb857b3f538b7ffa241704b40adf5ba6",
+      "benchmarks/replay_belief.py": "7b3459cf1d894dc76b57a4a3b8d0939bf97e7e3ee72f341be3252bbc10ea2c33",
+      "benchmarks/analyze_games.py": "af90ad533a24a70d7168a2df487c94f600008f56125104093ad823131bf5f1aa",
+      "benchmarks/audit_retention.py": "2537e9853fcdd2528a56922ceeda36cd83a7a1e59bd15a845281370ecfdb9f1a",
+      "benchmarks/select_match_candidate.py": "bfb67782d70d6d27d71f9d2d0d7972596c6bca071d2e70122ef59acd99646b87",
+      "benchmarks/arena_scout.py": "3309c769c469a849267eba7dd906b261276deec45a23ccfe7a1a96c92d2d2d30",
+      "benchmarks/run_match_plan.py": "125c8af96a9e29bbd9badd768ad1a58451bc62abb3c89f0ec98bb13d1b2389e6",
+      "benchmarks/summarize_match_plan.py": "e26d61c310aba2bda56432d77d068e7575bafeadd45e607be26db833e817d3ec",
+      "benchmarks/audit_knowledge_games.py": "c708fa3a4fb662ad3f761d30e39523e6459175c9ba0fefb612e97bacda314555",
+      "benchmarks/policy_prediction.py": "32f8ef675fe1ddf6a10006cdd8b1d01bf266d7f23dae1e747600a067da130b0b",
+      "benchmarks/freeze.py": "84d4be1bb5dcd20760af015f09acc33d9820300a425e0cafbc63a17fba890669",
+      "benchmarks/replay_reduction.py": "f6ea0647c070e0f027872838870662d0207ca8d489ce04336b845661ace691fb",
+      "benchmarks/compare_cpp.py": "45719a6af5322072ebe52604f2dfced33d0a207ce7c16c8b61eafb3572895429",
+      "benchmarks/analyze_arena.py": "efa8cad5f2375aa76e9f9e5d7ec6cb5155f46d42316eb86bd09e1ae3b6069119",
+      "benchmarks/package_belief_study.py": "0b3b5361675a88221c708eaaa46c008b2664f2bc0e58288514c820c32e0e39f6",
+      "native/runtime.hpp": "ec61e3343771d90293c5ed5436a5ebf8620b0e0d5fdf9b3edbe7577606828769",
+      "native/sampling.hpp": "632ff968bf4bcbc6aeaf8db2166b03e77795f7908d094b9b826758b27885c6e9",
+      "native/knowledge.hpp": "1fbd73bbb525307567632ff83761c6179f63493004cd95e763c503ced65abf98",
+      "native/adaptive.hpp": "272bf563bec64ecddd8df7ca47b0977527bf69047bc3e261fa2210d7e6cd22c7",
+      "native/search.hpp": "7a76cacec784d4591a3cd386b2e9b42a4f01d3449b2cd0ab241e4153c4d606db",
+      "native/belief.cpp": "d789935cbb2547f8891666b8b1a7577d0209d31287ae6c4ae13e1ffb66f5ede0",
+      "native/tests.cpp": "f797965b304976186c8da1ac91a601bc3dac9397388f77e37f6302ae0fd3f4aa",
+      "native/obscuro.cpp": "08f93abea9e52acaefb51d991090eddf15d05a796c1b600a62ed27703bace6bf"
+    },
+    "artifactLocations": {
+      "reference/assets/obscuro": "results/arena-openings-v1/reference/assets/obscuro",
+      "reference/assets/stockfish14": "results/arena-openings-v1/reference/assets/stockfish14",
+      "reference/assets/libfogbelief.so": "results/arena-openings-v1/reference/assets/libfogbelief.so",
+      "vendor/mit-starter/referee.py": "vendor/mit-starter/referee.py",
+      "vendor/mit-starter/baseline.py": "vendor/mit-starter/baseline.py"
+    }
+  },
+  "controls": {
+    "baseSeconds": 180,
+    "incrementSeconds": 2,
+    "maxPlies": 1000,
+    "sequentialGames": true,
+    "globalComputeSlot": true,
+    "hardware": "same local Mac as the existing screening and confirmation",
+    "newFlagsDisabledByDefault": true,
+    "arenaUploads": false,
+    "automations": "remain paused"
+  },
+  "arms": {
+    "fixed1": {
+      "seconds": 1,
+      "role": "frozen incumbent"
+    },
+    "fixed2": {
+      "seconds": 2,
+      "binary": "frozen incumbent executable"
+    },
+    "fixed3": {
+      "seconds": 3,
+      "binary": "frozen incumbent executable"
+    },
+    "clock": {
+      "implementation": "implemented only in isolated smoke snapshot; preflight passed; full short-clock game gate still outstanding",
+      "flag": "--time-policy clock (implemented in isolated snapshot)",
+      "defaultFlagValue": "fixed",
+      "secondsCeiling": 4,
+      "requestedLoopFormula": "min(4.0, max(0.1, 0.5 * increment + max(0, remaining - 20.0) / 100.0))",
+      "effectiveLoopFormula": "min(requestedLoopSeconds, 0.5 * availableAfterBeliefWork)",
+      "existingReservesDeadlinesAndRootAllocation": "unchanged",
+      "requiresFixedModeCompatibilityGate": true,
+      "snapshot": "results/time-management-2026-10-21/clock-smoke-46501/candidate",
+      "binarySha256": "35d69f5b6493ad14d8ab7eb9cf3cfe21a518fa78d32a8276bae19622acf00eed"
+    }
+  },
+  "stages": [
+    {
+      "id": "preflight",
+      "normalSmokeGames": 8,
+      "normalSmokeSeeds": [
+        46305,
+        46308
+      ],
+      "clockStressGames": 8,
+      "clockStressSeeds": [
+        46301,
+        46304
+      ],
+      "offlinePrivateHistoryPositions": 12,
+      "outcomesUsedForStrengthSelection": false,
+      "normalSmokeConditional": "Only if additional implementation smoke checks are needed; excluded from the initial pilot and strength selection.",
+      "clockStressConditional": "After the clock policy is implemented; excluded from the initial fixed-time pilot.",
+      "privateHistoryDiagnosticSeeds": [
+        798001,
+        798002,
+        798003
+      ]
+    },
+    {
+      "id": "A_initial_pilot",
+      "plan": "benchmarks/plans/time-management-2026-10-21-pilot.json",
+      "games": 24,
+      "gamesPerArm": 12,
+      "seedRange": [
+        45001,
+        45006
+      ],
+      "variants": [
+        "fixed2",
+        "fixed3"
+      ],
+      "opponent": "fixed1",
+      "advance": null,
+      "automaticContinuation": false,
+      "interpretation": "Exploratory timing, reliability and score evidence only. These games are included in, not added to, the 48-game fixed screen.",
+      "status": "not scheduled; user chose direct adaptive timing evaluation"
+    },
+    {
+      "id": "A_fixed_screen",
+      "plan": "benchmarks/plans/time-management-2026-10-21-fixed-screen.json",
+      "games": 48,
+      "seedRange": [
+        45001,
+        45012
+      ],
+      "variants": [
+        "fixed2",
+        "fixed3"
+      ],
+      "opponent": "fixed1",
+      "advance": {
+        "minimumPointsOf24": 15,
+        "candidateForfeits": 0,
+        "allDeclaredScreenGamesCompleteBeforeSelection": true,
+        "selectionOnly": true
+      },
+      "gamesAlreadyInPilot": 24,
+      "additionalGamesAfterPilot": 24,
+      "continuation": "Finish both arms on seeds 45007\u201345012; --resume reuses the identical complete pilot jobs. No dropping an arm because of its pilot score.",
+      "status": "not scheduled; user chose direct adaptive timing evaluation"
+    },
+    {
+      "id": "B_clock_screen",
+      "games": 24,
+      "seedRange": [
+        45101,
+        45112
+      ],
+      "candidate": "clock",
+      "opponent": "fixed1",
+      "advance": {
+        "minimumPointsOf24": 15,
+        "candidateForfeits": 0,
+        "allDeclaredScreenGamesCompleteBeforeSelection": true,
+        "selectionOnly": true
+      },
+      "executionPlan": "benchmarks/plans/time-management-2026-10-21-clock-eval.json"
+    },
+    {
+      "id": "B_clock_head_to_head",
+      "conditional": "Both clock and at least one fixed candidate pass their complete incumbent screens.",
+      "games": 24,
+      "seedRange": [
+        45201,
+        45212
+      ],
+      "candidate": "clock",
+      "opponent": "best qualifying fixed arm",
+      "clockSelectionPointsAtLeast": 13,
+      "interpretation": "exploratory comparison at equal game clocks; not a matched-compute proof",
+      "disqualification": "Any forfeit disqualifies that arm. If exactly one remains eligible, select it; if neither remains, select none. Apply the 13-point clock rule only when both remain eligible.",
+      "status": "not scheduled; user chose direct adaptive timing evaluation"
+    },
+    {
+      "id": "C_confirmation",
+      "conditional": "One candidate is selected by the protocol.",
+      "games": 100,
+      "seedRange": [
+        46001,
+        46050
+      ],
+      "minimumPoints": 60,
+      "paired95LowerStrictlyAbove": 0.5,
+      "candidateForfeits": 0,
+      "opponent": "fixed1",
+      "noOutcomeBasedEarlyStopping": true
+    },
+    {
+      "id": "D_replication",
+      "conditional": "Confirmation passes; identical candidate hashes, flags, and thresholds.",
+      "games": 100,
+      "seedRange": [
+        46101,
+        46150
+      ],
+      "minimumPoints": 60,
+      "paired95LowerStrictlyAbove": 0.5,
+      "candidateForfeits": 0,
+      "opponent": "fixed1"
+    },
+    {
+      "id": "E_opponent_pool",
+      "conditional": "Confirmation and replication pass.",
+      "games": 144,
+      "seedRange": [
+        46201,
+        46236
+      ],
+      "gamesPerPolicyPerOpponent": 24,
+      "policies": [
+        "locked candidate",
+        "fixed1"
+      ],
+      "opponents": [
+        {
+          "id": "strict_reference",
+          "seeds": [
+            46201,
+            46212
+          ],
+          "root": "results/arena-openings-v1",
+          "mode": "reference",
+          "seconds": 1,
+          "worlds": 256
+        },
+        {
+          "id": "threat_search",
+          "seeds": [
+            46213,
+            46224
+          ],
+          "root": "results/search-value-v1",
+          "mode": "research",
+          "seconds": 1,
+          "worlds": 256,
+          "extraArgs": [
+            "--threat-search"
+          ]
+        },
+        {
+          "id": "capture",
+          "seeds": [
+            46225,
+            46236
+          ],
+          "implementation": "vendor/mit-starter/baseline.py"
+        }
+      ],
+      "pooledCandidatePointsAtLeastIncumbent": true,
+      "maximumPointDeficitPerOpponent": 2,
+      "candidateForfeits": 0,
+      "interpretation": "limited style-regression screen; does not establish statistical noninferiority against every opponent"
+    }
+  ],
+  "selection": {
+    "fixedWinner": "not scheduled; user replaced fixed-ceiling arms",
+    "finalWinner": "Clock qualifies if its complete 24-game screen is clock-clean, scores >=15/24 and has zero candidate forfeits, after passing the 8-game short-clock gate. Otherwise no candidate qualifies.",
+    "oneCandidateLockedBeforeConfirmation": true,
+    "failedConfirmation": "No fallback promotion or retuning on the holdout. A revision needs a new protocol and fresh seed range.",
+    "positionDifficultyPolicy": "separate follow-on study; not bundled into this clock experiment",
+    "activeRevision": "Fixed2/fixed3 and their direct comparison are no longer scheduled. Clock alone qualifies for fresh confirmation if its complete clean 24-game screen reaches 15 points with zero candidate forfeits."
+  },
+  "statistics": {
+    "unit": "color-paired seed",
+    "score": "win=1, draw=0.5, loss=0; pair mean of both colors",
+    "bootstrap": "percentile bootstrap of pair means, 10000 resamples, Python random.Random(7980), linear interpolation at 2.5% and 97.5%",
+    "primaryThreshold": 0.6,
+    "intervalLowerThresholdStrict": 0.5,
+    "screenIntervalsNotConfirmation": true,
+    "forfeitsRemainScored": true,
+    "poolIntervals": "stratified paired-seed bootstrap of candidate-minus-incumbent point fraction, descriptive only"
+  },
+  "optionalMechanismStudy": {
+    "conditional": "Clock wins selection and passes confirmation; only if a claim about allocation efficiency is desired.",
+    "description": "Timing-only calibration selects one constant ceiling, then 48 fresh direct games compare it to clock. Report an efficiency claim only if measured decision-time means are within 10%; otherwise interpret solely as equal-clock play.",
+    "calibrationCeilings": [
+      1,
+      1.25,
+      1.5,
+      1.75,
+      2,
+      2.25,
+      2.5,
+      2.75,
+      3,
+      3.25,
+      3.5,
+      3.75,
+      4
+    ],
+    "selection": "closest mean decision time to clock on the same 12 development positions, three repeats each; ties choose lower ceiling; do not inspect win rates for calibration",
+    "games": 48,
+    "seedRange": [
+      46401,
+      46424
+    ],
+    "strengthClaim": "This is diagnostic; a superiority claim requires a separately locked fresh confirmation, not this small comparison."
+  },
+  "evidence": [
+    "resolved commands and flags",
+    "frozen source/binary/Stockfish/referee hashes",
+    "both colors of every paired seed",
+    "per-game summaries and complete replays",
+    "both players per-move timing and search metrics",
+    "ending and minimum clocks",
+    "all failures, interruptions, resumptions and fallback events",
+    "complete-screen decisions and signed-off candidate lock before holdout"
+  ],
+  "updatedAt": "2026-10-22T00:02:24.568031+00:00",
+  "seedAudit": {
+    "checkedAt": "2026-10-22T00:02:24.568031+00:00",
+    "reservedFullGameRanges": [
+      [
+        45001,
+        45012
+      ],
+      [
+        45101,
+        45112
+      ],
+      [
+        45201,
+        45212
+      ],
+      [
+        46001,
+        46050
+      ],
+      [
+        46101,
+        46150
+      ],
+      [
+        46201,
+        46236
+      ],
+      [
+        46301,
+        46308
+      ],
+      [
+        46401,
+        46424
+      ]
+    ],
+    "existingPlanCollisionsFound": 0,
+    "scope": "Local JSON match plans under results and benchmarks, excluding this new study. Recheck before each future launch."
+  },
+  "designAudit": {
+    "checkedAt": "2026-10-22T00:03:35.094419+00:00",
+    "method": "Static JSON, command-construction and file-hash inspection only; no builds, engine calls or games.",
+    "pilotGames": 24,
+    "pilotGamesPerArm": 12,
+    "completeScreenGames": 48,
+    "pilotPrefixReusedExactly": true,
+    "frozenSourceFilesVerified": 42,
+    "artifactsVerified": 5,
+    "problems": []
+  },
+  "singleGameSmoke": {
+    "intent": "results/time-management-2026-10-21/clock-smoke-46501/intent.json",
+    "runner": "benchmarks/run_clock_smoke.py",
+    "games": 1,
+    "seed": 46501,
+    "color": "white",
+    "clock": "180+2",
+    "worldsBoth": 256,
+    "candidate": "isolated clock-policy snapshot, ceiling4",
+    "opponent": "frozen Fixed1",
+    "includedInScreenOrConfirmation": false,
+    "authorization": "User asked to test one game with the adaptive follow-up.",
+    "preflight": "Formula, invalid input, clipping/emergency controller checks; native structural suite; default fixed-mode private-history compatibility. Full eight-game stress gate remains outstanding before strength screen.",
+    "status": "completed",
+    "score": 1,
+    "reason": "King capturable",
+    "plies": 96,
+    "failures": 0,
+    "quality": "sleep-affected demonstration",
+    "report": "results/time-management-2026-10-21/clock-smoke-46501/timing-summary.json"
+  },
+  "activeEvaluationPlan": "benchmarks/plans/time-management-2026-10-21-clock-eval.json",
+  "activeProgress": "results/time-management-2026-10-21/clock-eval-progress.json"
+}
