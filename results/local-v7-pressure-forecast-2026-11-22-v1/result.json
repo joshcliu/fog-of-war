@@ -1,0 +1,26 @@
+{
+  "trainTurns": 18874,
+  "evaluationTurns": 4518,
+  "trainSeeds": 100,
+  "evalSeeds": 24,
+  "prevalence": 0.07016378928729526,
+  "models": {
+    "base": {
+      "logLoss": 0.2170165667638459,
+      "flagged": 0.10004426737494466,
+      "precision": 0.2942477876106195,
+      "recall": 0.4195583596214511
+    },
+    "rich": {
+      "logLoss": 0.19114666327138136,
+      "flagged": 0.08565737051792828,
+      "precision": 0.35658914728682173,
+      "recall": 0.4353312302839117
+    }
+  },
+  "pairedLossReduction95": [
+    0.018062058866352287,
+    0.031392125668160104
+  ],
+  "passes": true
+}

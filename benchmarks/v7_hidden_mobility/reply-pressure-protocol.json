@@ -1,0 +1,8 @@
+{
+  "id":"v7-relative-hidden-branching-offline-1",
+  "question":"Would accounting for the ambiguity of the next opponent reply improve whole-game outcomes in paired private decisions?",
+  "origin":"All 186 old paired-preference decision packets. The 78-case evaluation partition was reused for other hypotheses. It is an engineering screen only.",
+  "rule":"Use only the search player's weighted private roots and its two offered actions. Reject captures, promotions, attacks on either king, and terminal positions on either branch in any positive-mass root. Require at most .04 native utility regret. Compute opponent sibling ambiguity in bits plus entropy of our own immediate sighting minus expected log2 number of indistinguishable opponent replies under uniform legal replies per board. This last term approximates enumeration cost and makes no claim that replies are played uniformly. Prefer the alternative only if net improvement is at least one bit and .02 per bit exceeds its nonnegative native utility cost.",
+  "integrity":"Compute privately and seal all 186 proposals before looking up any terminal replay. Four paired continuations per action. Keep all abstentions at the ordinary score. Report both opening-family partitions separately.",
+  "advance":"On the 78-case original evaluation partition require switches in at least six opening families, >=3 percentage points in equal-opening mean terminal gain and paired 95 percent lower bound above zero. Otherwise shelve this extension without tuning these positions."
+}

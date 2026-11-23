@@ -24,12 +24,13 @@ def package(parent,field,destination):
         data=(field/"sources"/name).read_bytes()
         if sha(data)!=h:raise ValueError("Source mismatch: "+name)
         payload["native/"+name]=data
+    profile="targeted-hidden-mobility-research" if "pressure.hpp" in receipt["sources"] else "hidden-mobility-research"
     launch=payload["launch.py"].decode()
     key='        FOW_TACTICAL32="tactical",'
     if launch.count(key)!=1:raise ValueError("Unexpected v7 launcher")
     payload["launch.py"]=launch.replace(key,'        FOGITOS_HIDDEN_MOBILITY="1",\n'+key).replace(
-        'checkpoint="fogitos-tactical32"','checkpoint="v7-hidden-mobility-research"').encode()
-    payload["research-parent.json"]=(json.dumps(dict(parent=PARENT,brain=receipt["brain"],profile="hidden-mobility-research"),sort_keys=True)+"\n").encode()
+        'checkpoint="fogitos-tactical32"',f'checkpoint="v7-{profile}"').encode()
+    payload["research-parent.json"]=(json.dumps(dict(parent=PARENT,brain=receipt["brain"],profile=profile),sort_keys=True)+"\n").encode()
     payload["SHA256SUMS"]="".join(f"{sha(raw)}  {name}\n" for name,raw in sorted(payload.items())).encode()
     destination.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=destination.parent) as folder:

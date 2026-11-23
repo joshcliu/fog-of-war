@@ -1,0 +1,3 @@
+# Targeted Hidden Mobility on submitted v7
+
+The Linux worker enables the privately forecast pressure gate with `FOGITOS_HIDDEN_MOBILITY=1`. The parent release SHA and native source fingerprints accompany it in build.json. The model coefficients are compiled into the worker. Run the portable package builder from the research checkout with the submitted v7 archive, this directory and an output ZIP path. The full package hash is `a02ca65e6f9a09fd57e68104c94a6d4eb70831e3c25a608237401d67af31687d`. The Linux executable hash is `d8000b0b917c0fd827f9347e3ed817c8abbece8a30baf94e88cb2acbaa74ef0a`. Extraction into an empty directory yields run.sh for the arena wire protocol. See [field results and release decision](../../docs/v7-hidden-mobility.md).
