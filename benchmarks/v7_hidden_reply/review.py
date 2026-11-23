@@ -29,13 +29,15 @@ def run(study,stage,out):
         for d in row["decisions"]:
             assert d["ply"]>prefix and tokens[d["ply"]-1]==d["move"]
             tokens[d["ply"]-1]+="/"+d["parent"]
-        inputs.append(" ".join(tokens)+"\n")
+        mode="specialist" if (study/"sources/response_weights.hpp").is_file() and row["variant"]=="combined" else "generic"
+        inputs.append(mode+" "+" ".join(tokens)+"\n")
         cases.append((row,frames,logs,others))
     with tempfile.TemporaryDirectory() as d:
         t=Path(d);src=study/"sources";exe=t/"probe"
-        main=(src/"brain.cpp").read_text().split("int main(",1)[0]+(HERE/"review-probe.inc").read_text()
+        define="#define AUDIT_OBSCURO_RESPONSE 1\n" if (src/"response_weights.hpp").is_file() else ""
+        main=define+(src/"brain.cpp").read_text().split("int main(",1)[0]+(HERE/"review-probe.inc").read_text()
         (t/"probe.cpp").write_text(main)
-        subprocess.run(["c++","-O3","-std=c++17","-pthread","-I",src,t/"probe.cpp","-o",exe],check=True)
+        subprocess.run(["c++","-O3","-std=c++17","-pthread","-I",src,"-I",ROOT/"benchmarks/v7_offer_cost",t/"probe.cpp","-o",exe],check=True)
         results=subprocess.run([exe],input="".join(inputs),text=True,capture_output=True,check=True).stdout.split("end\n")
     assert results.pop()=="" and len(results)==len(cases)
     switches=[];games=[]
@@ -51,13 +53,13 @@ def run(study,stage,out):
         assert len(records)==len(row["decisions"])
         for raw,d in zip(records,row["decisions"]):
             ply=int(raw[0]);assert ply==d["ply"]
-            idx=ply//2-int(not white)
             # The next move after our ply p is the opponent's zero-indexed floor(p/2) turn.
             opp_index=(ply-1)//2 if white else ply//2
             who=others[opp_index] if d["reply"] and opp_index<len(others) else {}
             t=logs[(ply-1)//2]
             switches.append(dict(game=row["id"],variant=variant,rival=rival,points=points,side=row["color"],
-                **d,exampleReplyOnTrueBoard=raw[7] if len(raw)>7 else None,real=float(raw[1]),nativeReal=float(raw[2]),
+                **d,exampleReplyOnTrueBoard=None if raw[7]=="-" else raw[7],
+                offeredMaterial=int(raw[8]),parentOfferedMaterial=int(raw[9]),real=float(raw[1]),nativeReal=float(raw[2]),
                 replyFatal=int(raw[3]),sameReplyAfterParent=int(raw[4]),hiddenReplies=int(raw[5]),safe=int(raw[6]),
                 exact=t.get("approximateBelief") is False,source=who.get("decisionSource",who.get("source")),
                 oppExact=who.get("approximateBelief") is False,oppPositions=who.get("positions"),
@@ -71,6 +73,9 @@ def run(study,stage,out):
             actualResponseMatchesLoggedExample=sum(r["reply"]==r["predicted"] for r in sub),
             bothWouldLose=sum(r["terminalOnReply"] and r["sameReplyAfterParent"]==1 for r in sub),
             counterReplyLegalAndSafe=sum(r["terminalOnReply"] and r["sameReplyAfterParent"]==0 for r in sub),
+            onlyAttackOffersPiece=sum(r["offeredMaterial"]>=3>r["parentOfferedMaterial"] for r in sub),
+            onlyParentOffersPiece=sum(r["parentOfferedMaterial"]>=3>r["offeredMaterial"] for r in sub),
+            bothOfferPiece=sum(min(r["offeredMaterial"],r["parentOfferedMaterial"])>=3 for r in sub),
             lostMaterialOnReply=sum(r["materialAfterReply"]<=r["liveMaterial"]-3 for r in sub),
             medianModelProbability=median(r["rootModel"] for r in sub),medianTrueBoardModel=median(r["real"] for r in sub))
     groups={f"{v}/{s}":summary([r for r in switches if r["variant"]==v and (s=="all" or r["rival"]==s)])

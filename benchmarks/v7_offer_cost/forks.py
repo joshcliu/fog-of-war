@@ -29,7 +29,7 @@ def run(out=None):
     with tempfile.TemporaryDirectory() as d:
         d=Path(d);f=d/"main.cpp";exe=d/"offer"
         f.write_text((src/"brain.cpp").read_text().split("int main(",1)[0]+(HERE/"score.inc").read_text())
-        subprocess.run(["c++","-std=c++17","-O3","-pthread","-I",src,f,"-o",exe],check=True)
+        subprocess.run(["c++","-std=c++17","-O3","-pthread","-I",src,"-I",HERE,f,"-o",exe],check=True)
         data=iter(subprocess.run([exe],input="\n".join(lines)+"\n",capture_output=True,text=True,check=True).stdout.splitlines())
     sealed={}
     for folder,ply,actions,cost,weights in cases:
