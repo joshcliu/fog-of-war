@@ -87,3 +87,42 @@ I separated the compute result from the representation result. Another implement
 In the six separate equal-cap cases, every per-operation ordered pool signature, reserve signature and generated child count matched v7. Total prefix computation fell 15.8%. The overflow step itself fell 13.1%, short of its 15% minimum. There were no slower whole prefixes. These are Mac engineering measurements. Neither engineering variant has a field strength score. [All six private histories](../results/local-v7-geometry-cache-2026-11-22-v1/result.json)
 
 Ordinary v7 lost its king 21 times in the first field. In all 21 games the eventual attacking piece was hidden before the last move. In 19 there was a legal move that survived one more ply on the true board. Fourteen final decisions came from a still-exact belief and normal search. Among the ungated challenger's 33 king losses, 22 final decisions came from an exact belief and 32 had a hidden final attacker. The challenger’s move selector changed none of those 33 final decisions. This distinguishes a promising offensive target from the question of how often a bot runs out of worlds. The counts select on already-lost games and the availability of a one-ply escape does not establish an eventual draw or win. [Private views, legal escapes and terminal actions](../results/local-v7-hidden-mobility-terminals.json)
+
+## Targeted field and checkpoint decision
+
+Targeted Hidden Mobility scored **70/96**, versus **65/96** for ordinary v7 on its fresh field. Both arms completed every game without forfeiting. The opening-paired advantage was **+5.2 percentage points (95% interval −3.6 to +13.5)**. The directly observed score against v7 was 13½/24, or 56.25%, below the 60% requirement, and the lower bound on the field gain was below zero. The positive point estimates justify preserving the frozen research build. Submitted v7 retains the incumbent designation. There was no independent confirmation or arena upload. [Sealed field result](../results/sketch5-v7-pressure-gate-2026-11-22-v1/result.json)
+
+| Opponent | Targeted player | Ordinary v7 | Paired change in percentage points (95% interval) |
+|---|---:|---:|---:|
+| Frozen v7 | 13½/24 | 11½/24 | +8.3 (−20.8 to +35.4) |
+| Reconstructed Obscuro v6 | 15/24 | 13/24 | +8.3 (−16.7 to +33.3) |
+| Misty-based v4 | 17½/24 | 16½/24 | +4.2 (−18.8 to +31.3) |
+| Course greedy rules bot | 24/24 | 24/24 | 0 (0 to 0 in these openings) |
+
+Each confidence interval resamples all games from a given opening together. The greedy opponent is weak enough that a perfect control score left no room to establish upside. The two challengers had distinct sets of fresh openings. Their gains each use their own ordinary-v7 controls. Local comparisons used the Linux builds at 180+2. Actual arena ranks are outside this evidence.
+
+The targeted policy changed 56 of 3,328 free-play decisions in 27 of 96 games. The unrestricted policy changed 690 of 3,539 decisions in 93 of 96 games in its separate field. Against v7, games with targeted play averaged 85 plies versus 97 for the matched ordinary arm. The opposing v7 recorded nine overflows and 35 fallback moves versus five overflows and six fallback moves against ordinary v7. Our targeted bot recorded 17 fallback moves and ordinary v7 recorded 51. Against v6, the trade went the other way on our side with 16 fallback moves versus one. A few games can dominate counts of repeated fallbacks. [Complete field telemetry](../results/local-v7-pressure-gate-field-review.json)
+
+The forecast identified expensive replies. Across the 87 flagged v7 turns for which the next reply was observed, the opposing update averaged 6.80 seconds versus 0.32 seconds on 873 unflagged turns. None of those 87 immediate replies used fallback. The opponent's preceding decision had an exact pool of at least 100,000 worlds on 37/87 flagged turns, versus 36/870 other turns with measured prior pools. Against v6, flagged updates averaged 6.33 seconds versus 0.44 seconds, with four immediate fallbacks across 111 flagged opportunities. These comparisons describe which turns the forecast identified. A next-turn fallback is a different target. [On-field comparison against both native rivals](../results/local-v7-pressure-gate-live-forecast-audit.json)
+
+A concrete success came on White's 18th decision in seed 3199100002. Native search preferred a3. The targeted bot instead played Qb3. From that identical board and private history, Black's next pool contained 3,446,757 worlds after Qb3 versus 317,800 after a3. White's own next pool held 301,530 versus 1,051,676. The challenger won the played game in 94 plies, during which Black crossed the cap and took three fallbacks. Only the next private updates were forked. The alternative game outcome from that same position is unknown. In the nine direct-v7 games with a changed move, eight opposing next updates were exactly measurable. Five grew relative to the native alternative, two tied and one shrank; the median ratio was 6.02. In the ninth game both actions triggered sampling. [All paired private updates](../results/local-v7-pressure-gate-paired-views.json) · [Played game audit](../results/sketch5-v7-pressure-gate-2026-11-22-v1/match/v7-3199100002-challenger-white/audited.json)
+
+A more direct attack would use search to identify a reply that looks safe in the opponent's private view but exposes its king. The losing-side audit gives this idea an empirical starting point. In the targeting field ordinary v7 lost its king 27 times. In 26 cases the final attacker was invisible before v7 moved, and 17 final moves came from normal search with an exact pool. A next experiment can choose attacks from our own private histories, compare those attacks and native choices from identical positions, and grade terminal points and counterplay against opponents with functioning beliefs. [Terminal audit](../results/local-v7-pressure-gate-terminals.json)
+
+## Reproducing the players and scores
+
+The local Git branch `research/v7-hidden-mobility` contains the v7 parent source snapshot, both challenger workers and their exact source trees and manifests. The submitted parent ZIP has SHA-256 `c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258`. Both research players use that ZIP’s supervisor, trained sampler and Stockfish. The isolated worktree can reproduce the complete Linux x86-64 archives given that parent ZIP. From the worktree, with the parent archive path in `parent_zip`, run these commands.
+
+```sh
+python3 -m benchmarks.v7_hidden_mobility.package "$parent_zip" submission/v7-hidden-mobility /tmp/v7-hidden-mobility.zip
+python3 -m benchmarks.v7_hidden_mobility.package "$parent_zip" submission/v7-targeted-hidden-mobility /tmp/v7-targeted-hidden-mobility.zip
+```
+
+The full ZIP hashes are `e744f2271ef6369aec5dcd124fc15c868e4bbf97cd8df798fba6b1bf562f624a` and `a02ca65e6f9a09fd57e68104c94a6d4eb70831e3c25a608237401d67af31687d`, respectively. Each extracted archive plays through `run.sh` using the course protocol. The field manifests contain the exact openings, per-seat seeds, clock, identity of each frozen opponent and bootstrap seed. Each game directory contains the replay, per-seat logs where supported, process isolation records and audit. The first field used 48 concurrent CPU lanes and the second 45. Each lane was pinned to four hardware threads.
+
+To recompute a matched field with the fetched results in the research checkout, run:
+
+```sh
+python3 -m benchmarks.v7_hidden_mobility.field_review results/sketch5-v7-hidden-mobility-2026-11-22-v2 results/local-v7-hidden-mobility-field-review.json
+python3 -m benchmarks.v7_hidden_mobility.field_review results/sketch5-v7-pressure-gate-2026-11-22-v1 results/local-v7-pressure-gate-field-review.json
+```

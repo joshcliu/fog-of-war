@@ -1,3 +1,11 @@
+**Current research mission** — Build a challenger from submitted Fogitos v7 that exploits recurring search weaknesses and earns more points across a varied field. [Paired fields and private replay evidence](v7-hidden-mobility.md)
+
+November 23 — Two frozen challengers played 384 matched Linux field games at 180+2 with zero forfeits. Unrestricted concealment scored 61½/96 versus 72½/96 for ordinary v7. Targeted concealment scored 70/96 versus 65/96, an opening-paired +5.2 percentage points (95% interval −3.6 to +13.5). Its direct score was 13½/24 against v7. Keep submitted v7 as incumbent. On four private cap crossings, grouping draw counters saved the complete belief in one and cut update time by 28%. [Findings and playable research archives](v7-hidden-mobility.md)
+
+
+
+## Historical October handoff
+
 # Research status — October 27, 2026
 
 **Incumbent: frozen native Adaptive. No recent Linux candidate has been promoted.**

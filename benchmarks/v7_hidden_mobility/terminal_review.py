@@ -6,12 +6,15 @@ from pathlib import Path
 import sys
 from benchmarks.v7_hidden_mobility.endings import referee,chess
 
-def run(base,output):
+def run(base,output,opposing=False):
     records=[]
     for p in sorted((base/"match").glob("*/audited.json")):
         r=json.loads(p.read_bytes())
-        if r["points"]!=0 or r["reason"]!="King capturable":continue
-        side=r["color"];white=side=="white"
+        if r["points"]!=int(opposing) or r["reason"]!="King capturable":continue
+        if opposing and r["opponent"] not in ("v6","v7"):continue
+        side=r["color"]
+        if opposing:side="black" if side=="white" else "white"
+        white=side=="white"
         with gzip.open(p.parent/"replay.json.gz","rt") as g:frames=json.load(g)["frames"]
         with gzip.open(p.parent/(side+".jsonl.gz"),"rt") as g:turns=[json.loads(line) for line in g]
         if (len(frames)-2)%2!=int(not white):continue
@@ -45,4 +48,4 @@ def run(base,output):
             c["trueBoardOnePlyEscape"]+=bool(r["alternativesKeepingKingSafe"])
             c["differentLastMoveFromNative"]+=r["switch"]
     output.write_text(json.dumps(dict(summary={"/".join(k):dict(v) for k,v in groups.items()},cases=records),indent=2)+"\n")
-if __name__=="__main__":run(Path(sys.argv[1]),Path(sys.argv[2]))
+if __name__=="__main__":run(Path(sys.argv[1]),Path(sys.argv[2]),"--opposing-native" in sys.argv[3:])

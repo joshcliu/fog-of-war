@@ -1,0 +1,508 @@
+{
+  "scores": {
+    "games": 192,
+    "panels": {
+      "v7": {
+        "delta": 0.08333333333333333,
+        "paired95": [
+          -0.20833333333333334,
+          0.3541666666666667
+        ],
+        "ordinary": {
+          "points": 11.5,
+          "games": 24,
+          "byColor": {
+            "white": 5.5,
+            "black": 6.0
+          },
+          "score95": [
+            0.3125,
+            0.6458333333333334
+          ]
+        },
+        "challenger": {
+          "points": 13.5,
+          "games": 24,
+          "byColor": {
+            "white": 5.5,
+            "black": 8
+          },
+          "score95": [
+            0.3333333333333333,
+            0.7708333333333334
+          ]
+        }
+      },
+      "v6": {
+        "delta": 0.08333333333333333,
+        "paired95": [
+          -0.16666666666666666,
+          0.3333333333333333
+        ],
+        "ordinary": {
+          "points": 13.0,
+          "games": 24,
+          "byColor": {
+            "white": 6,
+            "black": 7.0
+          },
+          "score95": [
+            0.3541666666666667,
+            0.7291666666666666
+          ]
+        },
+        "challenger": {
+          "points": 15.0,
+          "games": 24,
+          "byColor": {
+            "white": 7.0,
+            "black": 8
+          },
+          "score95": [
+            0.5,
+            0.7708333333333334
+          ]
+        }
+      },
+      "misty": {
+        "delta": 0.041666666666666664,
+        "paired95": [
+          -0.1875,
+          0.3125
+        ],
+        "ordinary": {
+          "points": 16.5,
+          "games": 24,
+          "byColor": {
+            "white": 8.5,
+            "black": 8
+          },
+          "score95": [
+            0.4791666666666667,
+            0.875
+          ]
+        },
+        "challenger": {
+          "points": 17.5,
+          "games": 24,
+          "byColor": {
+            "white": 8,
+            "black": 9.5
+          },
+          "score95": [
+            0.5625,
+            0.875
+          ]
+        }
+      },
+      "greedy": {
+        "delta": 0,
+        "paired95": [
+          0,
+          0
+        ],
+        "ordinary": {
+          "points": 24,
+          "games": 24,
+          "byColor": {
+            "white": 12,
+            "black": 12
+          },
+          "score95": [
+            1,
+            1
+          ]
+        },
+        "challenger": {
+          "points": 24,
+          "games": 24,
+          "byColor": {
+            "white": 12,
+            "black": 12
+          },
+          "score95": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "delta": 0.052083333333333336,
+    "paired95": [
+      -0.036458333333333336,
+      0.13541666666666666
+    ],
+    "forfeits": [],
+    "qualifies": false
+  },
+  "telemetry": {
+    "v7": {
+      "ordinary": {
+        "own": {
+          "loggedGames": 24,
+          "overflowObservedGames": 5,
+          "emptyObservedGames": 4,
+          "fallbackTurns": 51,
+          "beliefSeconds": 543.8667396642268,
+          "switches": 0,
+          "compared": 0,
+          "loggedTurns": 1119,
+          "medianEndClock": 189.2353465
+        },
+        "opponent": {
+          "loggedGames": 24,
+          "overflowObservedGames": 5,
+          "emptyObservedGames": 0,
+          "fallbackTurns": 6,
+          "beliefSeconds": 829.6522282771766,
+          "switches": 0,
+          "compared": 0,
+          "loggedTurns": 1119,
+          "medianEndClock": 191.4748765
+        },
+        "meanPlies": 97.25,
+        "endings": {
+          "King capturable": 19,
+          "Threefold repetition": 5
+        }
+      },
+      "challenger": {
+        "own": {
+          "loggedGames": 24,
+          "overflowObservedGames": 5,
+          "emptyObservedGames": 2,
+          "fallbackTurns": 17,
+          "beliefSeconds": 633.9787412229925,
+          "switches": 12,
+          "compared": 35,
+          "loggedTurns": 971,
+          "medianEndClock": 188.4023425
+        },
+        "opponent": {
+          "loggedGames": 24,
+          "overflowObservedGames": 9,
+          "emptyObservedGames": 4,
+          "fallbackTurns": 35,
+          "beliefSeconds": 872.6133270841092,
+          "switches": 0,
+          "compared": 0,
+          "loggedTurns": 972,
+          "medianEndClock": 187.58575000000002
+        },
+        "meanPlies": 84.95833333333333,
+        "endings": {
+          "King capturable": 23,
+          "Threefold repetition": 1
+        }
+      }
+    },
+    "v6": {
+      "ordinary": {
+        "own": {
+          "loggedGames": 24,
+          "overflowObservedGames": 6,
+          "emptyObservedGames": 1,
+          "fallbackTurns": 1,
+          "beliefSeconds": 761.1762017086148,
+          "switches": 0,
+          "compared": 0,
+          "loggedTurns": 1174,
+          "medianEndClock": 192.94311249999998
+        },
+        "opponent": {
+          "loggedGames": 24,
+          "overflowObservedGames": 7,
+          "emptyObservedGames": 1,
+          "fallbackTurns": 28,
+          "beliefSeconds": 833.4770394898951,
+          "switches": 0,
+          "compared": 0,
+          "loggedTurns": 1176,
+          "medianEndClock": 181.184334
+        },
+        "meanPlies": 101.91666666666667,
+        "endings": {
+          "King capturable": 22,
+          "Threefold repetition": 2
+        }
+      },
+      "challenger": {
+        "own": {
+          "loggedGames": 24,
+          "overflowObservedGames": 6,
+          "emptyObservedGames": 2,
+          "fallbackTurns": 16,
+          "beliefSeconds": 715.2860494907945,
+          "switches": 27,
+          "compared": 52,
+          "loggedTurns": 959,
+          "medianEndClock": 188.523351
+        },
+        "opponent": {
+          "loggedGames": 24,
+          "overflowObservedGames": 9,
+          "emptyObservedGames": 2,
+          "fallbackTurns": 40,
+          "beliefSeconds": 1044.0595203861594,
+          "switches": 0,
+          "compared": 0,
+          "loggedTurns": 963,
+          "medianEndClock": 155.309293
+        },
+        "meanPlies": 84.08333333333333,
+        "endings": {
+          "King capturable": 22,
+          "Threefold repetition": 2
+        }
+      }
+    },
+    "misty": {
+      "ordinary": {
+        "own": {
+          "loggedGames": 24,
+          "overflowObservedGames": 4,
+          "emptyObservedGames": 0,
+          "fallbackTurns": 1,
+          "beliefSeconds": 425.0912366397679,
+          "switches": 0,
+          "compared": 0,
+          "loggedTurns": 968,
+          "medianEndClock": 194.875028
+        },
+        "opponent": {
+          "loggedGames": 24,
+          "overflowObservedGames": 0,
+          "emptyObservedGames": 0,
+          "fallbackTurns": 0,
+          "beliefSeconds": 0.0,
+          "switches": 0,
+          "compared": 0,
+          "loggedTurns": 973,
+          "medianEndClock": 120.236561
+        },
+        "meanPlies": 84.875,
+        "endings": {
+          "King capturable": 23,
+          "Threefold repetition": 1
+        }
+      },
+      "challenger": {
+        "own": {
+          "loggedGames": 24,
+          "overflowObservedGames": 4,
+          "emptyObservedGames": 0,
+          "fallbackTurns": 0,
+          "beliefSeconds": 407.1732755359262,
+          "switches": 13,
+          "compared": 30,
+          "loggedTurns": 1063,
+          "medianEndClock": 192.97735699999998
+        },
+        "opponent": {
+          "loggedGames": 24,
+          "overflowObservedGames": 0,
+          "emptyObservedGames": 0,
+          "fallbackTurns": 0,
+          "beliefSeconds": 0.0,
+          "switches": 0,
+          "compared": 0,
+          "loggedTurns": 1068,
+          "medianEndClock": 112.07939200000001
+        },
+        "meanPlies": 92.79166666666667,
+        "endings": {
+          "King capturable": 23,
+          "Threefold repetition": 1
+        }
+      }
+    },
+    "greedy": {
+      "ordinary": {
+        "own": {
+          "loggedGames": 24,
+          "overflowObservedGames": 0,
+          "emptyObservedGames": 0,
+          "fallbackTurns": 0,
+          "beliefSeconds": 1.21970110014081,
+          "switches": 0,
+          "compared": 0,
+          "loggedTurns": 315,
+          "medianEndClock": 190.36042700000002
+        },
+        "opponent": {
+          "medianEndClock": null
+        },
+        "meanPlies": 30.75,
+        "endings": {
+          "King capturable": 24
+        }
+      },
+      "challenger": {
+        "own": {
+          "loggedGames": 24,
+          "overflowObservedGames": 0,
+          "emptyObservedGames": 0,
+          "fallbackTurns": 0,
+          "beliefSeconds": 7.435189178213477,
+          "switches": 4,
+          "compared": 12,
+          "loggedTurns": 335,
+          "medianEndClock": 190.577122
+        },
+        "opponent": {
+          "medianEndClock": null
+        },
+        "meanPlies": 32.416666666666664,
+        "endings": {
+          "King capturable": 24
+        }
+      }
+    }
+  },
+  "firstSwitchesAgainstV7": [
+    {
+      "id": "v7-3199100002-challenger-white",
+      "control": "v7-3199100002-ordinary-white",
+      "points": 1,
+      "controlPoints": 0,
+      "turn": 18,
+      "original": "a2a3",
+      "chosen": "d1b3",
+      "privateView": "R--Q--KRPB-P--B---P-PP?-N?----P-??-???-P?-??????????????????????",
+      "knownSquares": 34,
+      "privateBoards": 1983821,
+      "opponentBits": 2.115269159708717,
+      "ownBits": 1.9246054726755808,
+      "nativeCost": 0.014330360599831171,
+      "clock": 172.445598183
+    },
+    {
+      "id": "v7-3199100003-challenger-black",
+      "control": "v7-3199100003-ordinary-black",
+      "points": 1,
+      "controlPoints": 0,
+      "turn": 5,
+      "original": "c7c6",
+      "chosen": "f8d6",
+      "privateView": "????????????????-????????-??---?-----p------pn--pppp--pprnbqkb-r",
+      "knownSquares": 37,
+      "privateBoards": 69580,
+      "opponentBits": 0.6158858333077926,
+      "ownBits": 1.1335135766538689,
+      "nativeCost": -0.03746488273120366,
+      "clock": 185.357662039
+    },
+    {
+      "id": "v7-3199100004-challenger-white",
+      "control": "v7-3199100004-ordinary-white",
+      "points": 0,
+      "controlPoints": 0,
+      "turn": 20,
+      "original": "b3d4",
+      "chosen": "d1a1",
+      "privateView": "---R-B--PPP-P-KR-NN---P--??--??Ppp-p???-????????????????????????",
+      "knownSquares": 33,
+      "privateBoards": 148602,
+      "opponentBits": 3.20111568466343,
+      "ownBits": -2.1598231809592034,
+      "nativeCost": -0.0002132760531550204,
+      "clock": 181.404908348
+    },
+    {
+      "id": "v7-3199100006-challenger-black",
+      "control": "v7-3199100006-ordinary-black",
+      "points": 0,
+      "controlPoints": 1,
+      "turn": 12,
+      "original": "b8d7",
+      "chosen": "f5d6",
+      "privateView": "????????????B???????-?-????P-??----P-n--------p-ppp--pbprnbqr-k-",
+      "knownSquares": 38,
+      "privateBoards": 249690,
+      "opponentBits": 0.49028828476273273,
+      "ownBits": 0.8477361863634274,
+      "nativeCost": 0.005088525179147846,
+      "clock": 182.632545497
+    },
+    {
+      "id": "v7-3199100008-challenger-black",
+      "control": "v7-3199100008-ordinary-black",
+      "points": 0,
+      "controlPoints": 0.5,
+      "turn": 9,
+      "original": "d7d5",
+      "chosen": "f6e8",
+      "privateView": "?????????????????????????-?-P--?--p--p----n-pn-ppp-pb-p-r-bq-rk-",
+      "knownSquares": 37,
+      "privateBoards": 29235,
+      "opponentBits": 4.334824295284486,
+      "ownBits": 0.12824292298852047,
+      "nativeCost": 0.022980922015970656,
+      "clock": 182.563908514
+    },
+    {
+      "id": "v7-3199100008-challenger-white",
+      "control": "v7-3199100008-ordinary-white",
+      "points": 0,
+      "controlPoints": 1,
+      "turn": 7,
+      "original": "b1c3",
+      "chosen": "d1c2",
+      "privateView": "RNBQK--RPP-PBPPP----PN----P--?--??-?-?-?????????????????????????",
+      "knownSquares": 34,
+      "privateBoards": 114697,
+      "opponentBits": 1.819954022962912,
+      "ownBits": 0.18165562085819886,
+      "nativeCost": -0.01625076157168312,
+      "clock": 185.444951935
+    },
+    {
+      "id": "v7-3199100010-challenger-black",
+      "control": "v7-3199100010-ordinary-black",
+      "points": 0,
+      "controlPoints": 1,
+      "turn": 20,
+      "original": "h7h6",
+      "chosen": "d5e6",
+      "privateView": "??????????????P??P???-????-?-?-?--pbN?-------n--ppq--ppp---rrbk-",
+      "knownSquares": 37,
+      "privateBoards": 3284868,
+      "opponentBits": 1.817009854067418,
+      "ownBits": 2.395791175352302,
+      "nativeCost": -0.010507871820322756,
+      "clock": 182.569003057
+    },
+    {
+      "id": "v7-3199100011-challenger-white",
+      "control": "v7-3199100011-ordinary-white",
+      "points": 0,
+      "controlPoints": 0,
+      "turn": 6,
+      "original": "e4e5",
+      "chosen": "c1e3",
+      "privateView": "R-BQK--RPPP--PPP--NB-N-----PP---?-?--?-?-??????-????????????????",
+      "knownSquares": 38,
+      "privateBoards": 22401,
+      "opponentBits": 4.667252073861024,
+      "ownBits": -2.231594181378621,
+      "nativeCost": -0.00023728759139396427,
+      "clock": 185.960815132
+    },
+    {
+      "id": "v7-3199100012-challenger-black",
+      "control": "v7-3199100012-ordinary-black",
+      "points": 1,
+      "controlPoints": 0,
+      "turn": 40,
+      "original": "d7c5",
+      "chosen": "d7b8",
+      "privateView": "?????-????-?-?????p-??????-?P??-?----?-pb-?p--p-r--nq-k---------",
+      "knownSquares": 37,
+      "privateBoards": 4680,
+      "opponentBits": 1.19666964535614,
+      "ownBits": 1.57586759095476,
+      "nativeCost": -0.004757399370735049,
+      "clock": 121.282367853
+    }
+  ]
+}
