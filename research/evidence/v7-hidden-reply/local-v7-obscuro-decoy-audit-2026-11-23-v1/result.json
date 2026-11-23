@@ -1,0 +1,76 @@
+{
+  "intercepts": {
+    "raw": -2.2923814016397728,
+    "adjusted": -1.9222363289812847
+  },
+  "devDecisions": 4954,
+  "devLosses": 160,
+  "groups": {
+    "sketch5-v7-hidden-mobility-2026-11-22-v2": {
+      "decisions": 1686,
+      "losses": 61,
+      "multi": 1018,
+      "rawLoss": 0.123930542459709,
+      "adjustedLoss": 0.13201466085072427,
+      "improvement": -0.008084118391015268,
+      "paired95": [
+        -0.014510724037459507,
+        -0.002439138872563045
+      ],
+      "openingBlocks": 12
+    },
+    "sketch5-v7-pressure-gate-2026-11-22-v1": {
+      "decisions": 2073,
+      "losses": 63,
+      "multi": 1343,
+      "rawLoss": 0.10717488687110958,
+      "adjustedLoss": 0.1081860369327555,
+      "improvement": -0.001011150061645904,
+      "paired95": [
+        -0.006386960681496591,
+        0.0036027617473099642
+      ],
+      "openingBlocks": 12
+    },
+    "v7": {
+      "decisions": 2686,
+      "losses": 83,
+      "multi": 1704,
+      "rawLoss": 0.11214346379268372,
+      "adjustedLoss": 0.11571816997761541,
+      "improvement": -0.003574706184931694,
+      "paired95": [
+        -0.00750921064779828,
+        -1.773305443570536e-06
+      ],
+      "openingBlocks": 24
+    },
+    "v6": {
+      "decisions": 1073,
+      "losses": 41,
+      "multi": 657,
+      "rawLoss": 0.12106532276209793,
+      "adjustedLoss": 0.126772943332757,
+      "improvement": -0.005707620570659057,
+      "paired95": [
+        -0.015549460031071553,
+        0.002938397104901385
+      ],
+      "openingBlocks": 24
+    },
+    "all": {
+      "decisions": 3759,
+      "losses": 124,
+      "multi": 2361,
+      "rawLoss": 0.11469019288930023,
+      "adjustedLoss": 0.11887373576906711,
+      "improvement": -0.004183542879766879,
+      "paired95": [
+        -0.008464088222681148,
+        -0.0003387784163229927
+      ],
+      "openingBlocks": 24
+    }
+  },
+  "passes": false
+}

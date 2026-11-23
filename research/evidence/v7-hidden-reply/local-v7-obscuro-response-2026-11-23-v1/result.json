@@ -1,0 +1,165 @@
+{
+  "passes": true,
+  "trainingDecisions": 8713,
+  "trainingPositives": 284,
+  "groups": {
+    "sketch5-v7-scheduled-opening-200-2026-11-22-v1": {
+      "decisions": 3099,
+      "losses": 103,
+      "models": {
+        "baseline": {
+          "logLoss": 0.10376777355355228,
+          "expected": 104.24763173621942,
+          "auc": 0.909362969396088
+        },
+        "obscuro": {
+          "logLoss": 0.09892714656556865,
+          "expected": 111.51675131592441,
+          "auc": 0.9075142260878585
+        }
+      },
+      "delta": 0.004840626987983604,
+      "paired95": [
+        -0.0018685066391037034,
+        0.011411440006330636
+      ],
+      "blocks": 99
+    },
+    "sketch5-v7-connected-book-200-2026-11-22-v1": {
+      "decisions": 2345,
+      "losses": 80,
+      "models": {
+        "baseline": {
+          "logLoss": 0.10548933421137338,
+          "expected": 76.31046572229648,
+          "auc": 0.9059299116997792
+        },
+        "obscuro": {
+          "logLoss": 0.09902014466536024,
+          "expected": 83.46380006495643,
+          "auc": 0.9134823399558499
+        }
+      },
+      "delta": 0.006469189546013131,
+      "paired95": [
+        -0.0019399027880887397,
+        0.014218709619844479
+      ],
+      "blocks": 100
+    },
+    "sketch5-v7-fitted-clock-reserve-2026-11-22-v3": {
+      "decisions": 1045,
+      "losses": 43,
+      "models": {
+        "baseline": {
+          "logLoss": 0.11887786156139606,
+          "expected": 34.90252475240919,
+          "auc": 0.9018010490646615
+        },
+        "obscuro": {
+          "logLoss": 0.11320788848735457,
+          "expected": 35.44092892244724,
+          "auc": 0.9072320475328415
+        }
+      },
+      "delta": 0.005669973074041499,
+      "paired95": [
+        -0.006143540681998941,
+        0.018405063165786873
+      ],
+      "blocks": 42
+    },
+    "v7": {
+      "decisions": 5903,
+      "losses": 198,
+      "models": {
+        "baseline": {
+          "logLoss": 0.10440539210210904,
+          "expected": 191.3910431047234,
+          "auc": 0.9072123513841304
+        },
+        "obscuro": {
+          "logLoss": 0.09961647511844528,
+          "expected": 204.13896682851052,
+          "auc": 0.9080241503554388
+        }
+      },
+      "delta": 0.004788916983663765,
+      "paired95": [
+        -0.00021645057778776834,
+        0.00951560267797074
+      ],
+      "blocks": 219
+    },
+    "v6": {
+      "decisions": 586,
+      "losses": 28,
+      "models": {
+        "baseline": {
+          "logLoss": 0.1311794449164475,
+          "expected": 24.06957910620168,
+          "auc": 0.9039298515104967
+        },
+        "obscuro": {
+          "logLoss": 0.11782194077145065,
+          "expected": 26.282513474817538,
+          "auc": 0.9190988223246287
+        }
+      },
+      "delta": 0.013357504144996842,
+      "paired95": [
+        -0.0019846704378333837,
+        0.03252776983556763
+      ],
+      "blocks": 22
+    },
+    "pooled": {
+      "decisions": 6489,
+      "losses": 226,
+      "models": {
+        "baseline": {
+          "logLoss": 0.10682326772997194,
+          "expected": 215.46062221092507,
+          "auc": 0.9068733494508413
+        },
+        "obscuro": {
+          "logLoss": 0.10126055014890624,
+          "expected": 230.42148030332805,
+          "auc": 0.9096873194021922
+        }
+      },
+      "delta": 0.005562717581065703,
+      "paired95": [
+        0.0008428141636195086,
+        0.010237889782928937
+      ],
+      "blocks": 241
+    }
+  },
+  "rosters": {
+    "sketch5-v6-tactical-sampler-200-2026-11-21-v1": {
+      "games": 200,
+      "excludedDuplicateSeats": 0
+    },
+    "sketch5-v7-hidden-mobility-2026-11-22-v2": {
+      "games": 144,
+      "excludedDuplicateSeats": 0
+    },
+    "sketch5-v7-pressure-gate-2026-11-22-v1": {
+      "games": 144,
+      "excludedDuplicateSeats": 0
+    },
+    "sketch5-v7-scheduled-opening-200-2026-11-22-v1": {
+      "games": 248,
+      "excludedDuplicateSeats": 0
+    },
+    "sketch5-v7-connected-book-200-2026-11-22-v1": {
+      "games": 200,
+      "excludedDuplicateSeats": 0
+    },
+    "sketch5-v7-fitted-clock-reserve-2026-11-22-v3": {
+      "games": 92,
+      "excludedDuplicateSeats": 0
+    }
+  }
+}
