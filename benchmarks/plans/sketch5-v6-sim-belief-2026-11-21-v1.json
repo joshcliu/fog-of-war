@@ -1,0 +1,48 @@
+{
+  "id": "sketch5-v6-sim-belief-2026-11-21-v1",
+  "output": "results/sketch5-v6-sim-belief-2026-11-21-v1",
+  "manifest": "results/local-v6-sim-belief-inputs-2026-11-21-v1.json",
+  "old": "results/local-raw-root-scorer-2026-11-13-v1/raw-2101132001.npz",
+  "seeds": [
+    2248203101,
+    2248203102
+  ],
+  "epochs": 14,
+  "draws": 128,
+  "batch": 192,
+  "workers": 8,
+  "validation": "lowest hidden-square Brier per seed; average both forecasts",
+  "testPlies": [
+    8,
+    24,
+    40,
+    64,
+    96,
+    128
+  ],
+  "trainEveryPlies": 4,
+  "maxTrainPly": 160,
+  "metrics": "game-balanced multiclass hidden-square Brier, unbiased for ancestral sampling; occupied square class accuracy; hidden king top1; per-opponent and phase",
+  "interval": "paired opening-cluster percentile bootstrap, 4000 resamples",
+  "gate": "lower 95% bound of old minus new Brier >0 on each panel; occupied and king accuracy must not decrease in point estimate on either",
+  "stopping": "fixed 14 epochs each, validation-only selection, evaluate the locked ensemble on both test panels once; no games",
+  "hashes": {
+    "benchmarks/v6_simulated_belief/register.py": "d94f13212f29ad6e18d9563b30548e7d5b86625f07cf925ced05aa4d4fa841f1",
+    "benchmarks/v6_simulated_belief/model.py": "c427ba35d837eb52827cbb944b6595a790a102e5a02e10631ee4e009df195cd1",
+    "benchmarks/v6_simulated_belief/data.py": "946fc88b3c90b17ff109dbcf75b7b5ba8b39d75cec29f95ee0d117919bde47ed",
+    "benchmarks/v6_simulated_belief/study.py": "e05f77a815fb6093e05e64f7a80dce80ebd10ab481f9af9a0c908410d985b3c7",
+    "results/local-raw-root-scorer-2026-11-13-v1/raw-2101132001.npz": "3c72b8d9e7ded74346b0979d65231d39f7c4bebf417ad3a724b74ea26cb00119",
+    "results/local-v6-sim-belief-inputs-2026-11-21-v1.json": "2480de89eb1dd4985315dc99f0e873abd73c777e3d20865d638b28850b638620",
+    "research/selfplay/private.py": "72896c5219fc228ce8d7e9841f5ae1b05ec2ce5c1abe463002881f5ff46518fb",
+    "research/selfplay/joint_belief.py": "0ed56331fbc61ae0505793f18ad13876da28f990a8fbf95d619e91a907d5aaf8",
+    "research/selfplay/sighting_belief.py": "a58017401b11386bcd4a5fa14ea40d1aecce3afeb8b082ce076e8b410274bf7c",
+    "research/belief_runtime.py": "6be531321f84acb624a5abe6f16e44b96de59883fa93fdc2424fa3538b05f22a",
+    "research/belief_runtime_v2.py": "2d9338f1c381449be4253d74d2042767929ab6f07995702d321ed7039b3ff008",
+    "research/belief_runtime_raw.py": "6f225939dfc0cc87c0f97d83ea3e663c5eb57203d4c015568bb520493367c395",
+    "benchmarks/v6_learned_root_prior/server.py": "4308bb2ae0c000cb3a27e32ccc3f817d91fdd433aa5c7363c300e2692eefb820",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c"
+  }
+}

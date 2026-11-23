@@ -1,0 +1,57 @@
+{
+  "id": "sketch5-v6-belief-parallel-probe-2026-11-21-v1",
+  "output": "results/sketch5-v6-belief-parallel-probe-2026-11-21-v1",
+  "base": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/belief.cpp",
+  "remoteHashes": {
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/belief.cpp": "87f9c4c4e4f82ec7fd057548e509f6cff49bf511e8003453df54595c0e2f7dfa",
+    "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635102-white/spec.json": "61e12c0113461b4e86d9ee72ee4ca41025fd250722ea25f70d1a0aca865c1493",
+    "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635102-white/replay.json.gz": "c1904627b2f50c96591bfa5c7249a596e9bed09b31e5e089e5a584c701ee9819",
+    "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635101-black/spec.json": "d6bfb20091e6eb5fb91cbb17d25c1e9fc0a45681b1004b4af643368399607fc8",
+    "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635101-black/replay.json.gz": "8535bc4254092a16712670afd62257209e97f3a9f4e6cfd9f200c0d159966871",
+    "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635105-white/spec.json": "f21a014ff303dcdf1f0ce35003f5fb4f642f7ace8a1a1ecb357983c67bee0c4e",
+    "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635105-white/replay.json.gz": "295c3e365e9208d6f7761415e8372ba1f90adf0de2adc7e305d0fe7a2cebf846",
+    "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635104-black/spec.json": "e8898a5d5c11508cf44b92f681aabf1713a7bde601151114925bd69dc137cec5",
+    "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635104-black/replay.json.gz": "ab4142c65bb361feabc0cfb7c3f23e32b31a1b9f008febe78cb3db6cba994052"
+  },
+  "hashes": {
+    "benchmarks/v6_belief_parallel/study.py": "455843d7ce14fd193cd915431cefe8ed89d2368145363a58c46c97eb9b48f729",
+    "benchmarks/v6_belief_parallel/probe.cpp": "a89d9c6a93f0babc102ee780a6413833624ec4cc760faca16471356e5d78a075",
+    "benchmarks/v6_belief_parallel/enumerate.inc": "6997af0cbca539e8c381565e6980776fe85aa31b44f14dfc3ed2f77942c1a804"
+  },
+  "cases": [
+    {
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635102-white",
+      "side": "white",
+      "turn": 13,
+      "expectedPositions": 262144,
+      "expectedOverflows": 1
+    },
+    {
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635101-black",
+      "side": "black",
+      "turn": 14,
+      "expectedPositions": 262144,
+      "expectedOverflows": 1
+    },
+    {
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635105-white",
+      "side": "white",
+      "turn": 12,
+      "expectedPositions": 2810661,
+      "expectedOverflows": 0
+    },
+    {
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635104-black",
+      "side": "black",
+      "turn": 12,
+      "expectedPositions": 1235467,
+      "expectedOverflows": 0
+    }
+  ],
+  "resources": {
+    "reserveGiB": 48,
+    "rssGateGiB": 8,
+    "placementSampleSeconds": 1
+  },
+  "design": "Four retrospective large normal-clock control decisions through own turn 14. First original logged belief phase >=4s for each first qualifying seed in each color and category, first overflow or pre-overflow. Four different seeds, both stopped at the target. Test the submitted serial filter vs one extra helper with 2048-parent tiles on the same pair of physical cores. Opponent reply enumeration only. Actual prior moves and private frames come from replays. Alternating ABBA and BAAB. No four-second cutoff, GPU, search or reserve recovery in the replay. Baseline-compatible cardinalities and the ordered digests of all active and spare boards plus counters must agree on all operations and both modes. Report per-case and pooled complete update wall times and peak process RSS. These are selected hard cases; no strength claim. Stop on discrepancy, do not reroll."
+}

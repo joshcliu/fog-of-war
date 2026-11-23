@@ -1,0 +1,37 @@
+{
+  "id": "sketch5-v7-compiled-view-field-2026-11-22-v1",
+  "release": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258",
+  "question": "Does compiling each private view into reusable visibility masks preserve the entire ordered belief and improve playing strength across a varied field under v7's actual 180+2 clock?",
+  "arms": [
+    "off",
+    "compiled"
+  ],
+  "opponents": [
+    "v7",
+    "v4",
+    "auxiliary"
+  ],
+  "clock": [
+    180,
+    2
+  ],
+  "safetyClock": [
+    90,
+    2
+  ],
+  "pairsPerOpponent": 24,
+  "probeSeed": 2675100001,
+  "safetySeed": 2675110001,
+  "firstSeed": 2675120001,
+  "bootstrapSeed": 2675100043,
+  "resources": {
+    "maximumWorkers": 20,
+    "rssGateGiB": 12,
+    "reserveGiB": 48,
+    "placementSampleSeconds": 1
+  },
+  "diagnostic": "First independently run all four production-cap private transcripts and differential contracts on Linux. Same-machine ABBA/BAAB timings, one pinned logical CPU. Compare every operation to that machine's original archived ordered main and spare boards, generated counts and overflow counts. Require >=15% less pooled target time, faster on at least 3 of 4, complete hash and referee parity. If it fails, stop before playing. Mac and Linux timings remain separate.",
+  "safety": "Check disabled and enabled fixed-work move/strategy/root/iteration/expansion parity against the frozen binary on both colors. Worker freeze/thaw contract on each lane. Twelve 90+2 games across both colors, both arms and all three opponents. Admit the field only on zero forfeits by either side, healthy isolation, and logged compiled filter calls on both colors against all opponents.",
+  "playing": "288 fresh natural 180+2 games. In each opponent/seed/color assignment compare enabling and disabling the same binary. Both v7 treatments use frozen Tactical32, supervisor, opponent sampler, search, deadline, reserve and number of roots. Preserve both raw private streams, replay, both clocks, hashes and failures. Measure total belief time, upper-tail update time, deadline/fallback turns and end bank, with explicit observation denominators. Limited views are the only playing inputs. No rerolls, tuning or interim selection.",
+  "advance": "At least five percentage points equal-field gain over disabled v7, paired 95% lower endpoint above zero, positive relative gain and strictly more than 24/48 points against submitted v7, nonnegative relative gains against Misty v4 and Auxiliary Recovery, and zero forfeits either side. Bootstrap whole two-color seed pairs within each opponent, 10000 draws with the registered seed. A pass merits independent replication with the frozen binary and flags before promotion. Score individual rivals and whole games separately. All three rivals are competitive frozen engines."
+}

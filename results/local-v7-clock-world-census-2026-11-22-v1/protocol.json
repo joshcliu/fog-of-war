@@ -1,0 +1,6 @@
+{
+ "hypothesis":"A sizeable fraction of apparently distinct compatible boards may be identical in every field except the number of plies since a pawn move or capture. If so, Fogitos could represent these worlds once with a set of draw counters and share move generation while preserving their individual rule outcomes.",
+ "enrollment":"All four previously assigned private first-overflow prefixes, exactly at 4000001 unique states in the submitted v7 engine. This is a census of the first 4000001 inserted states, before any sampling. Enumeration order can affect which further members are absent. No terminal scores enter enrollment.",
+ "scope":"Group only boards agreeing in full piece geometry, colors, promotion markers, castling rights, en passant, side and fullmove. Require full equality on hash collisions. Count the original distinct halfmove values for each group, and compare summed counts with input size. Do not alter draw semantics or alter the game engine.",
+ "gate":"Investigate a playable grouped enumerator only if exact grouping alone eliminates >=25% of objects pooled and >=25% in at least three of the four cap crossings. This is capacity headroom, not an end-to-end speed or strength result."
+}

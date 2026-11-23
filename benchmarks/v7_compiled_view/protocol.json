@@ -1,0 +1,14 @@
+{
+  "id": "v7-compiled-private-view-2026-11-22-v1",
+  "output": "results/local-v7-compiled-private-view-2026-11-22-v1",
+  "claim": "Reducing exact observation-filter work can shorten unusually long turns without altering any board or its order.",
+  "archive": "dist/fogitos-v7-tactical32.zip",
+  "archiveSha256": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258",
+  "beliefSha256": "87f9c4c4e4f82ec7fd057548e509f6cff49bf511e8003453df54595c0e2f7dfa",
+  "casesFrom": "benchmarks/plans/sketch5-v6-belief-parallel-probe-2026-11-21-v1.json",
+  "inputs": "All four previously selected private histories, with their existing side, search seed, turn, input hashes, expected endpoint and overflow count. Native production capacities, one serial process per trial, on/off under one host compute slot. No rerolls.",
+  "implementation": "Opt-in via FOW_COMPILED_VIEW=1. Hoist slider paths, king, knight and pawn geometry from each candidate to the observation. Check visible contents before checking attacks on the moving king. Both kings must exist for survival.",
+  "contracts": "Examine both perspectives, both mover survival checks, captures, castling paths/rights, promotions, both en passant colors, terminal kings, 50-move counter, blocked pawns, plus hard negatives after changing a single view square. Compare to original on neighboring states and replay states.",
+  "ordering": "Alternate ABBA and BAAB by original case number. Compare after every operation across all trials: active and backup board counts and ordered hashes, generation count, mode, overflow count. Cross-check old archived digests on Linux only. Time includes prepare/commit in the same entry point. No times during contract runs enter timings.",
+  "gate": "Zero contract or transcript discrepancies. At least 15% pooled reduction on the four target phases, and faster on at least three. Report total prefix and per-case wall time, including prior own move in the target phase, and early-turn overhead. Stop on correctness failure. Diagnostic only; full-game evaluation requires fresh paired games with real deadlines."
+}

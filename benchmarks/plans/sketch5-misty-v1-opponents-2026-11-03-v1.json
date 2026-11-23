@@ -1,0 +1,168 @@
+{
+  "id": "sketch5-misty-v1-opponents-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-03T01:19:10.186475+00:00",
+  "output": "results/sketch5-misty-v1-opponents-2026-11-03-v1",
+  "authorization": "User shortened incumbent evaluation to about 20 games and requested other-opponent tests before provisional v1 upload. No 100-game continuation, default change or upload.",
+  "rationale": "Check unchanged all-game resolving Misty against earlier bounded Misty and independent native auxiliary recovery. No feature tuning from the stopped confirmation.",
+  "manifest": "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json",
+  "manifestSha256": "d9fab6758897448d4436acc430f48dc1781f948111c488da1cc7b81cc40aa93f",
+  "frozenCandidate": "results/sketch5-misty-resolve-throughout-games-2026-11-02-v1/frozen-candidate.json",
+  "auxiliaryLock": "results/sketch5-aux-recovery-2026-10-27/locked-artifacts.json",
+  "auxiliaryFrozenRoot": "results/sketch5-aux-recovery-2026-10-27/candidate",
+  "auxiliaryFrozenFiles": 54,
+  "stoppedEvaluationAudit": "results/misty-confirmation-continuation-review-2026-11-02/user-shortened-final-audit.json",
+  "stoppedJob": "sketch5-misty-confirmation-segment2-v1",
+  "historicalOpponentProtocol": "benchmarks/plans/sketch5-three-bot-continuation-2026-10-30.json",
+  "preflightGame": "results/sketch5-misty-resolve-confirmation-thp-2026-11-02-v1/matches/confirmation-1592101-black/game",
+  "preflightBookGame": "results/sketch5-misty-confirmation-segment2-2026-11-02-v1/matches/confirmation-1592110-white/game",
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "physicalCPUs": 2,
+    "gpus": 0,
+    "addressSpaceLimitGiB": 8,
+    "measuredVASGateGiB": 6,
+    "concurrency": 1,
+    "locks": "remote source lock and parent compute_slot",
+    "nice": 10
+  },
+  "hostAdmission": {
+    "sampleSeconds": 20,
+    "consecutiveSamples": 3,
+    "maximumLoadPerLogicalCPU": 0.75,
+    "maximumCpuPressureAvg10": 10.0,
+    "maximumMemoryFullAvg10": 0.5,
+    "minimumPinnedIdleFraction": 0.0,
+    "maximumWaitPerGateSeconds": 900,
+    "maximumTotalWaitSeconds": 10800
+  },
+  "bots": {
+    "candidate": {
+      "kind": "bounded-misty",
+      "label": "All-game resolving Misty (provisional v1)",
+      "adapter": "benchmarks/misty_resolve_throughout/adapter.py",
+      "flags": [
+        "--bounded",
+        "--king-guard",
+        "--deadline-contract",
+        "--coalesced-kluss",
+        "--resolve-throughout"
+      ]
+    },
+    "parent": {
+      "kind": "bounded-misty",
+      "label": "Earlier bounded Misty (opening-only resolving)",
+      "adapter": "benchmarks/misty_system_allocator/adapter.py",
+      "flags": [
+        "--bounded",
+        "--king-guard",
+        "--deadline-contract",
+        "--coalesced-kluss",
+        "--system-allocator"
+      ]
+    },
+    "auxiliary": {
+      "kind": "native-auxiliary",
+      "label": "Frozen auxiliary recovery (historical 58/100)",
+      "binary": "results/sketch5-aux-recovery-2026-10-27/candidate/reference/assets/obscuro",
+      "flags": [
+        "--mode",
+        "research",
+        "--seconds",
+        "1",
+        "--worlds",
+        "4096",
+        "--capacity",
+        "1000000",
+        "--retained-worlds",
+        "4096",
+        "--recovery-checkpoints",
+        "0",
+        "--budget-model",
+        "--model-particles",
+        "4096",
+        "--model-cap",
+        "0.25",
+        "--aux-recovery"
+      ]
+    }
+  },
+  "opponents": {
+    "auxiliary": {
+      "smokeSeedStart": 1641101,
+      "screenSeedStart": 1642101
+    },
+    "parent": {
+      "smokeSeedStart": 1641102,
+      "screenSeedStart": 1643101
+    }
+  },
+  "smoke": {
+    "base": 180,
+    "increment": 2,
+    "maxPlies": 8,
+    "maxGameSeconds": 240,
+    "gamesPerOpponent": 2,
+    "strengthEvidence": false
+  },
+  "screen": {
+    "base": 180,
+    "increment": 2,
+    "maxPlies": 1000,
+    "maxGameSeconds": 3000,
+    "gamesPerOpponent": 20
+  },
+  "launchEnvironment": "PR_SET_THP_DISABLE for both bots/referee; unchanged 2 physical CPUs/4 threads,8GiB AS,nice10. Sequential; no GPU. Real 180+2 clocks; each frozen policy retains its own time allocation.",
+  "preflight": [
+    "Verify frozen candidate, runtime, auxiliary files, stopped-ledger audit and absent old worker.",
+    "Remote schedule, corruption, clock, private-wire, exact-command and pinned-book tests. No build or bot changes.",
+    "Two short normal-clock smoke games per opponent before strength games."
+  ],
+  "order": "Alternate which opponent is first on each seed pair; candidate Black then White per pair. Complete all 40 games before any opponent conclusion.",
+  "selection": "Report all 20 games per opponent separately. At least 12/20 points against each, zero forfeits on either side and clean provenance/clocks supports provisional v1 only. No formal 100-game confirmation, default promotion or automatic upload.",
+  "stopping": "Stop and preserve all attempts on infrastructure, provenance, clock or game failure; no reroll. Unchanged host-readiness gates; any stop requires review. No strength early stopping or adjustments.",
+  "evidence": "Private observations for decision evidence; full boards only for postgame audit. Preserve commands, clocks, metrics, replay, execution and source/runtime hashes. Historical Mac/Linux and THP contexts stay separate.",
+  "expectedFilesSha256": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/host_admission.py": "99ad7e527206e86f7747d424453b030547a227c784afb0d7fe679d80e8213e75",
+    "benchmarks/misty_bridge/upstream-5ba2c31.tar.gz": "648761e3d8b7ca0186c1ce42545b53d16d6ec738b44ca40d8f2e09651dd4c0f7",
+    "benchmarks/misty_soft_selection/guard_contract.py": "d01cfd33de9b33be5d3a1ecf2e483ae36525eef93d1723dd9e4b2bb6649d7eda",
+    "benchmarks/misty_soft_selection/startup_contract.py": "086b79d8c3b1d5881995d9de5f5f159e6c2cde61e891f156116547b1939d1425",
+    "benchmarks/misty_thp/launch.py": "0b23eca5763ffe0f8e3f1cf2e25b925b3aa982a0a8e64998f00096789bb3e3b3",
+    "benchmarks/misty_v1_opponents/decision_contract.py": "c9fc04f19e6a78c7b6f5bb5e2c82102e0e45629e4961d0bd389637467931920c",
+    "benchmarks/misty_v1_opponents/match.py": "bc7f23cbf5838e3e9bdfc054b4d232232827424fb380d606def66dc8135dfef6",
+    "benchmarks/misty_v1_opponents/preflight.py": "2bb0c78dfae6ed8ecdce08f8d71155167f49f340216d5ff7866c62097380286b",
+    "benchmarks/misty_v1_opponents/study.py": "e4b7c42fc0197d3ac28bb61c8cf810301ebb3a7002eee65449d51c50781d60be",
+    "benchmarks/plans/sketch5-three-bot-continuation-2026-10-30.json": "b28916c5a1f8b86c711aa294fb0404cae01dc4010d03eabbaaf9c11e80b8a7e9",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "benchmarks/run_misty_resolve_confirmation_thp.py": "7b85262df3c31c220e477ebf107e34efaccbb15e8a07098d318d647fbe388e34",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/three_bot_comparison/match.py": "7adaf33d78546f1d56cd988e7d14108dc7fb6986f17ef2cb76dd6351c35330f8",
+    "results/misty-confirmation-continuation-review-2026-11-02/user-shortened-final-audit.json": "9acaa3e12db56d102f9d261dd2c25c7d9ae7b54bbe4728c725d98e7a11f89f86",
+    "results/sketch5-aux-recovery-2026-10-27/locked-artifacts.json": "36615fe0b95c42c90bf5489366f1a501b2d7a1b3be4f4b6676f3b5232fe87163",
+    "results/sketch5-misty-confirmation-segment2-2026-11-02-v1/matches/confirmation-1592110-white/game/1592110-white-metrics.jsonl": "80dfaa52597d6dd26d5caea81c448aee53f32e87dfb6918b495519f1cec088e0",
+    "results/sketch5-misty-confirmation-segment2-2026-11-02-v1/matches/confirmation-1592110-white/game/1592110-white-metrics.startup.jsonl": "70be5328783e4d52afd24352b2e58505ce387aa9d1d96c1d0ebebb4c086516c5",
+    "results/sketch5-misty-confirmation-segment2-2026-11-02-v1/matches/confirmation-1592110-white/game/1592110-white-opponent-metrics.jsonl": "91706950032c6e444e8c44a5de91b83551bb997476f57841567425079f9207fa",
+    "results/sketch5-misty-confirmation-segment2-2026-11-02-v1/matches/confirmation-1592110-white/game/1592110-white.json": "62fa273e4fae11dd11d96093d5f599dea806a1967d72e894cde6b58a232d4802",
+    "results/sketch5-misty-confirmation-segment2-2026-11-02-v1/matches/confirmation-1592110-white/game/audit.json": "6a16f20d6a955809ac808236804ccff665e37bf16257418f48d7df1579bd4c12",
+    "results/sketch5-misty-confirmation-segment2-2026-11-02-v1/matches/confirmation-1592110-white/game/commands.json": "044f306783688a5bd543b8555a66d670b511565ffd86fd8ae984b1f9d700a136",
+    "results/sketch5-misty-confirmation-segment2-2026-11-02-v1/matches/confirmation-1592110-white/game/summary.json": "48fbdb733b408d96bbe81b8d7d5ab63bfff3efcea9d912a5fbec2d9d7faada30",
+    "results/sketch5-misty-resolve-confirmation-thp-2026-11-02-v1/matches/confirmation-1592101-black/game/1592101-black-metrics.jsonl": "3d44824da500a9140ecfd749108a6d44c12fa18bb64f492ab97533ffa871f290",
+    "results/sketch5-misty-resolve-confirmation-thp-2026-11-02-v1/matches/confirmation-1592101-black/game/1592101-black-metrics.startup.jsonl": "e68c45d238c7174b80a80ba0ad59f3896be565f567ea45a9c7e42a1cc3d57fda",
+    "results/sketch5-misty-resolve-confirmation-thp-2026-11-02-v1/matches/confirmation-1592101-black/game/1592101-black-opponent-metrics.jsonl": "0b17f88a0032b9cf0b495d144ad0bfc8b03774a6e990522cf0bb860ed0f6fa44",
+    "results/sketch5-misty-resolve-confirmation-thp-2026-11-02-v1/matches/confirmation-1592101-black/game/1592101-black.json": "8d95c1c9bc6d0c993cd8ee09d4acf4a22d42853a006c884f59d58a9100fe2bef",
+    "results/sketch5-misty-resolve-confirmation-thp-2026-11-02-v1/matches/confirmation-1592101-black/game/audit.json": "ea43fada16fb0a4db9339997fd95387546b640806a4ddfe41e36ffd15d4b5714",
+    "results/sketch5-misty-resolve-confirmation-thp-2026-11-02-v1/matches/confirmation-1592101-black/game/commands.json": "ec0f81b540aa2e9da25eb300bdf931406cf57ede39024e91c2c99bb7c7ee201c",
+    "results/sketch5-misty-resolve-confirmation-thp-2026-11-02-v1/matches/confirmation-1592101-black/game/summary.json": "5108be6fe650b339e22daa50a9c024572abfb3a81bb608578bc0783ddded5042",
+    "results/sketch5-misty-resolve-throughout-games-2026-11-02-v1/frozen-candidate.json": "169e26b1aed26620754786989b3a119ccc98968c800df6a6a1512ca068b479b9",
+    "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json": "d9fab6758897448d4436acc430f48dc1781f948111c488da1cc7b81cc40aa93f",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be"
+  }
+}

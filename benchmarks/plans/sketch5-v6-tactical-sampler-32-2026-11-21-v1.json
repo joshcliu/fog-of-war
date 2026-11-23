@@ -1,0 +1,104 @@
+{
+  "id": "sketch5-v6-tactical-sampler-32-2026-11-21-v1",
+  "output": "results/sketch5-v6-tactical-sampler-32-2026-11-21-v1",
+  "roster": "results/local-v6-tactical-sampler-roster-2026-11-21-v1.json",
+  "source": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources",
+  "baseline": "results/sketch5-v6-sim-belief-2026-11-21-v1/locked.json",
+  "hashes": {
+    "benchmarks/v6_simulated_belief/register.py": "d94f13212f29ad6e18d9563b30548e7d5b86625f07cf925ced05aa4d4fa841f1",
+    "benchmarks/v6_simulated_belief/model.py": "c427ba35d837eb52827cbb944b6595a790a102e5a02e10631ee4e009df195cd1",
+    "benchmarks/v6_simulated_belief/data.py": "946fc88b3c90b17ff109dbcf75b7b5ba8b39d75cec29f95ee0d117919bde47ed",
+    "benchmarks/v6_simulated_belief/study.py": "e05f77a815fb6093e05e64f7a80dce80ebd10ab481f9af9a0c908410d985b3c7",
+    "results/local-raw-root-scorer-2026-11-13-v1/raw-2101132001.npz": "3c72b8d9e7ded74346b0979d65231d39f7c4bebf417ad3a724b74ea26cb00119",
+    "results/local-v6-sim-belief-inputs-2026-11-21-v1.json": "2480de89eb1dd4985315dc99f0e873abd73c777e3d20865d638b28850b638620",
+    "research/selfplay/private.py": "72896c5219fc228ce8d7e9841f5ae1b05ec2ce5c1abe463002881f5ff46518fb",
+    "research/selfplay/joint_belief.py": "0ed56331fbc61ae0505793f18ad13876da28f990a8fbf95d619e91a907d5aaf8",
+    "research/selfplay/sighting_belief.py": "a58017401b11386bcd4a5fa14ea40d1aecce3afeb8b082ce076e8b410274bf7c",
+    "research/belief_runtime.py": "6be531321f84acb624a5abe6f16e44b96de59883fa93fdc2424fa3538b05f22a",
+    "research/belief_runtime_v2.py": "2d9338f1c381449be4253d74d2042767929ab6f07995702d321ed7039b3ff008",
+    "research/belief_runtime_raw.py": "6f225939dfc0cc87c0f97d83ea3e663c5eb57203d4c015568bb520493367c395",
+    "benchmarks/v6_learned_root_prior/server.py": "4308bb2ae0c000cb3a27e32ccc3f817d91fdd433aa5c7363c300e2692eefb820",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "benchmarks/plans/sketch5-v6-sim-belief-2026-11-21-v1.json": "d4de5fd22359fe9eb2e38bdafcf75a497ac64faeb56e052ad858f6e4377eb0f3",
+    "results/local-v6-invisible-forks-roster-2026-11-21-v1.json": "63ef015539ea9a85ae2ef168686df7bf3443633865373f56e61390837c8974ef",
+    "results/sketch5-v6-sim-belief-2026-11-21-v1/locked.json": "c9171073a112956eb53f6dd8b2f2d01d838a06a6a2d2ba196b78ba41659432c0",
+    "results/sketch5-v6-sim-belief-2026-11-21-v1/belief-2248203101.pt": "5adb1c6b5ed01424d1a7dc7bf3cb0ed4a37258939eb16956c6587c11298b821a",
+    "results/sketch5-v6-sim-belief-2026-11-21-v1/belief-2248203102.pt": "13a5d305e6e568a49012e6f527f8fbad1aef6aa7f66805b0dc96c7279db62002",
+    "benchmarks/v6_invisible_forks/register.py": "97f0b33788aee9352364c2ee6859ff0659d35041654daed6f6e3d11e114d60ce",
+    "benchmarks/v6_invisible_forks/simulate.py": "9b02b01db24c5b7b8b31338ddd28ce48eb9611f2e68d42446733679acedb9424",
+    "benchmarks/v6_invisible_forks/panel.py": "d5b286127d435ad0163af43f88d37260d770e9f00d3a389502510d32948a3c99",
+    "benchmarks/v6_invisible_forks/study.py": "a13bf7027418633928078f7f76d3f760127e7aaee45b5470bd96f2e178593711",
+    "benchmarks/v6_invisible_forks/pool.cpp": "85fcb998fec07ba1342f33af07d810f317c304b1ffc718a324a88fb7391de73c",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/fog_evaluator.hpp": "7883fd18a9c7a5e96a77f6284529a8cf72fa47c7377f97c2070600ac9147eb7d",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/runtime.hpp": "ab1574882336c34f3b59a0e545779352367f2ac4b604deed4fbeeee7ce6ff30d",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/fog_evaluator_tests.cpp": "64b08334ca89d1757e027e5d028460e124a58e3f0499e9c2c8392581eb3a8e18",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/sampling.hpp": "632ff968bf4bcbc6aeaf8db2166b03e77795f7908d094b9b826758b27885c6e9",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/deep.hpp": "b97aa5ac94de00dd92a1cee34d2ff1546cf7b7259db8c4b1850363cba44a934e",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/knowledge.hpp": "1fbd73bbb525307567632ff83761c6179f63493004cd95e763c503ced65abf98",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/adaptive.hpp": "96dc71588b8be6b459dbfa258e041b1a8cbff3c1b312938fb5bab72ad461ac7f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/contracts.cpp": "600ebec640cdef372b237872144d72e8bc3f77cccba5db70d1c62dc200d956ef",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/threat_search.hpp": "e6c330c0eca092dec2837852d62487dbd9f014a8405587b08e9604ca4697064c",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/search.hpp": "f52c7bde012b5187ec2b22030ebeb7309c255fdf5a4447bd7fb548c42b4cb5a5",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/update.inc": "2291104de6925c149a3ccd3f8fd2cfedea371e5b69fa214c45ff7321c77982ab",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/belief.cpp": "87f9c4c4e4f82ec7fd057548e509f6cff49bf511e8003453df54595c0e2f7dfa",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/brain.cpp": "bfb31fc992d837a2e20b8478babc24434fd128c8d50fd4886f62f567e15d2b2f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/tests.cpp": "5915857f2f5bb1fd7642c7b765ba4d91e32979223625b35df5fa7a6238593ef8",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/obscuro.cpp": "85a9f855bf9aa0cf2b7f620b563df638aafe2b339e9314e425981f1a70a6800f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/threat_search_tests.cpp": "fdab404fcd5092b6bb731052ace6ce42dbdc65075d0139806820f0b571d815ed",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/reserve.hpp": "284b43fc024d4e0dfd0e587b85a71c37c73bc5f404e7c9b7c9a2c6d5c80c3f1f",
+    "research/private_rollouts.py": "ac43de4db94386157fcd19ae343e354241610fc54744e1693a5c655fa97b2886",
+    "research/history_particles.py": "6770d58cde43bb2dfc3a9ac7ff8e29d0e067abb654ff15f80ab0f0227a515b72",
+    "research/history_particles_native.py": "83c53493482d7677a2448a9abfe0be28e172a908ad7612803ebe5159b0058b5f",
+    "results/local-v6-tactical-sampler-roster-2026-11-21-v1.json": "9da89c39c755ab76829ddfabce90b91de3591d25c1ebe882e9bb293205fe1498",
+    "benchmarks/v6_tactical_sampler/register.py": "ac6c1ab1a8161a7c14dcb8be46ef57279eecac21dfb31eeb7bdf924f08a13f0e",
+    "benchmarks/v6_tactical_sampler/study.py": "3191a80e0a239d4acf6507cf20fe666691b82358e1e4ad98ab532aad5f6e019c",
+    "benchmarks/v6_tactical_sampler/sampler.hpp": "6937b60403f1622f4528a68d235f0ef1d995ec032234094bf995ee97144d03c9",
+    "benchmarks/v6_tactical_sampler/bridge.cpp": "92a95ea2a0e620a2fcc751ddf55ba1da4b600064ad21d05503a6f0cbb2b5abf7"
+  },
+  "windows": [
+    [
+      12,
+      27
+    ],
+    [
+      28,
+      55
+    ],
+    [
+      56,
+      87
+    ],
+    [
+      88,
+      111
+    ]
+  ],
+  "rootDraws": 16,
+  "workers": 8,
+  "seats": "Both private perspectives of 56 games in 56 unseen opening and seed families; cluster both seats by physical game.",
+  "comparator": "Same frozen two-seed sim-belief ensemble. Same private histories, candidate samples of up to 512, same Gumbels and probability-weighted draw of 32 distinct compatible roots as previous parent-model control.",
+  "treatment": "Start with the control draw. Exchange at most four redundant roots. Preserve every baseline king square and exact (own move, immediate reply) signature. Maximize sum of posterior masses of newly covered reply signatures. Across the whole draw add at most one previously unflagged own move, only when its posterior capture risk is at least 5%; subtract 0.03 from gain for that extra move. Choose the lowest-mass removable donor. No truth inputs.",
+  "primary": "Invisible opponent move panel from new game/seed/first-eight-ply families. Game-balanced exact reply recall on threat-positive turns, false-alert fraction on true safe legal moves, hidden king coverage. Bootstrap paired differences over opening families, 4,000 resamples. Representative phase panel secondary; empty pool scores zero.",
+  "gate": "At least 20 independent threat-positive families. Lower paired 95% bound on exact-reply recall gain >0, upper paired 95% bound on false-alert increase <=0.01 absolute (one percentage point), no reduction in hidden king coverage or loss of any baseline coverage by construction. No retuning on the panel.",
+  "games": {
+    "opponent": "submitted Fogitos v6 deadline+reserve, unmodified",
+    "arms": [
+      "matched model 32",
+      "same model tactical 32"
+    ],
+    "weighting": "For fresh roots on both arms, assign candidate posterior mass to closest selected exact reply signatures among roots with matching enemy king square when represented, then minimize symmetric difference. Split ties proportional to the selected boards posterior. Scale to mean fresh-root mass one. Keep carried nodes intact.",
+    "control": "Identical learned model, carry rules and fresh-root budget on both arms. Each plays frozen v6. Preserve probability mass of tactical groups in search. Charge live inference and sampling to the clock.",
+    "safety": "2 paired seeds per arm at 15+1. Zero forfeits both sides; a sampler activation at normal clock required before interpreting performance.",
+    "safetySeed": 2251370001,
+    "firstSeed": 2251380001,
+    "pairs": 12,
+    "clock": [
+      180,
+      2
+    ],
+    "rule": "24 per arm, matched colors and seeds. Report all outcomes including forfeits. Candidate qualifies for further confirmation at 15/24 with zero forfeits and a positive paired difference against the control. No automatic submission."
+  }
+}
