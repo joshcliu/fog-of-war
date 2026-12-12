@@ -9,5 +9,4 @@
   specifically attributes the chess piece artwork; it does not clearly specify
   a license for all starter code. No new blanket license is asserted here.
 
-This private course repository contains the starter for development and attribution.
-Confirm source licensing before redistributing it publicly.
+The original course checkout already tracked the starter in commit `2d2be16`. The supplied credits identify the artwork and icon licenses. We have not verified a grant covering the course referee. The public release index lists hashes for the three older ZIPs that include that file. Their binaries are held separately pending clarification.

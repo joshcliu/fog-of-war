@@ -4,14 +4,14 @@ The strict dataset contains **23,613 distinct games and 2,226,369 plies**. It co
 
 | File | Games | Plies | Eligibility and content |
 | --- | ---: | ---: | --- |
-| [Local matches](https://github.com/joshcliu/fog-of-war/releases/download/course-archive-2026-12/local-v4plus.jsonl.gz) | 14,965 | 1,386,084 | Both seats have evidence of descent from submitted Fogitos v4 or later. Includes frozen releases and experimental descendants. Complete referee frames. |
-| [Arena matches](https://github.com/joshcliu/fog-of-war/releases/download/course-archive-2026-12/arena-top30-v4plus.jsonl.gz) | 8,648 | 840,285 | Both teams rank in the top 30 of the November 22 snapshot and both played submission v4 or later. Complete referee frames. |
-| [Earlier arena submissions](https://github.com/joshcliu/fog-of-war/releases/download/course-archive-2026-12/arena-top30-earlier.jsonl.gz) | 1,745 | 170,361 | Same top-30 rule with at least one earlier submission. Combine both arena files for a rank-only public sample. |
-| [Other RL histories](https://github.com/joshcliu/fog-of-war/releases/download/course-archive-2026-12/other-rl.jsonl.gz) | 142,363 | 6,531,693 | Complete moves and outcomes from RL training and evaluation, with batch and game locators. These lack verified v4-or-later lineage on both sides. |
+| Local matches (`local-v4plus.jsonl.gz`) | 14,965 | 1,386,084 | Both seats have evidence of descent from submitted Fogitos v4 or later. Includes frozen releases and experimental descendants. Complete referee frames. |
+| Arena matches (`arena-top30-v4plus.jsonl.gz`) | 8,648 | 840,285 | Both teams rank in the top 30 of the November 22 snapshot and both played submission v4 or later. Complete referee frames. |
+| Earlier arena submissions (`arena-top30-earlier.jsonl.gz`) | 1,745 | 170,361 | Same top-30 rule with at least one earlier submission. Combine both arena files for a rank-only public sample. |
+| Other RL histories (`other-rl.jsonl.gz`) | 142,363 | 6,531,693 | Complete moves and outcomes from RL training and evaluation, with batch and game locators. These lack verified v4-or-later lineage on both sides. |
 
 Rank is by team ID on a single date. The version is the one that played the particular game. Arena version numbers refer to each team's own sequence of submissions. The public sample covers collected replays. The November 23 internal census predates the new exact-engine 200-game head-to-head. [Frozen rankings and file checksums](manifest.json) · [Historical census](../../docs/sketch5-game-data-inventory.md)
 
-Download the desired gzip files to this directory before running the example. The manifest contains file sizes and SHA-256 hashes.
+The public repository includes the selection rules, [manifest](manifest.json), [audit](audit.json), and [corpus builder](../../scripts/build_quality_game_corpus.py). The raw datasets are held in the unpublished research archive. If you have an authorized copy, place the gzip files in this directory to use the example.
 
 ## Read one game
 
@@ -37,7 +37,7 @@ Frame 0 is the initial position. Frame i+1 contains the position *after* move i 
 
 ## Provenance and evaluation
 
-The SHA-256 key identifies the complete sequence of moves. A trajectory occurs at most once across all four files. Each local seat links its evidenceId to the release or engine evidence in the lineage index. Of 23,287 inventoried internal referee histories, 8,223 lacked sufficient lineage evidence, 96 had a historical arena opponent play the prefix before two v7 bots took over, and three eligible histories repeated a trajectory already included. Keep these exclusions when replicating the count. [Seat lineage](lineage.json) · [Excluded local records](https://github.com/joshcliu/fog-of-war/releases/download/course-archive-2026-12/excluded-local.jsonl.gz)
+The SHA-256 key identifies the complete sequence of moves. A trajectory occurs at most once across all four files. Each local seat links its evidenceId to the release or engine evidence in the lineage index. Of 23,287 inventoried internal referee histories, 8,223 lacked sufficient lineage evidence, 96 had a historical arena opponent play the prefix before two v7 bots took over, and three eligible histories repeated a trajectory already included. Keep these exclusions when replicating the count. [Seat lineage](lineage.json) · Excluded local records (`excluded-local.jsonl.gz`)
 
 There are 2,735 marked fork continuations in the strict local file. These include their shared prefixes. Group sibling forks, repeated openings and related opponent versions when making train/test splits. Study and forkOrigin locate the original records. A held-out game sharing a long prefix with a training game can inflate prediction accuracy. Keep terminal reasons when analyzing failures.
 

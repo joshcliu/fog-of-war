@@ -5,9 +5,9 @@ The December 11 receipt records **v14 (RC17) restored for both colors**. V15 (RC
 | Arena | Build | Download |
 | --- | --- | --- |
 | v1 | Random starter, left inactive | [Starter source](../vendor/mit-starter/uniform_random.py) |
-| v2 | Idle Budget | [misty-v2-rc1-unvalidated.zip](https://github.com/joshcliu/fog-of-war/releases/download/course-archive-2026-12/misty-v2-rc1-unvalidated.zip) |
-| v3 | Combined correctness repair | [fogitos-v3.zip](https://github.com/joshcliu/fog-of-war/releases/download/course-archive-2026-12/fogitos-v3.zip) |
-| v4 | En-passant repair | [fogitos-v5.zip](https://github.com/joshcliu/fog-of-war/releases/download/course-archive-2026-12/fogitos-v5.zip) |
+| v2 | Idle Budget | `misty-v2-rc1-unvalidated.zip` · [hash only](checkpoints.json) |
+| v3 | Combined correctness repair | `fogitos-v3.zip` · [hash only](checkpoints.json) |
+| v4 | En-passant repair | `fogitos-v5.zip` · [hash only](checkpoints.json) |
 | v5 | Reconstructed Obscuro | [fogitos-obscuro-overflow.zip](https://github.com/joshcliu/fog-of-war/releases/download/course-archive-2026-12/fogitos-obscuro-overflow.zip) |
 | v6 | Deadline and reserve | [fogitos-deadline-reserve-rc1.zip](https://github.com/joshcliu/fog-of-war/releases/download/course-archive-2026-12/fogitos-deadline-reserve-rc1.zip) |
 | v7 | Tactical 32 | [fogitos-v7-tactical32.zip](https://github.com/joshcliu/fog-of-war/releases/download/course-archive-2026-12/fogitos-v7-tactical32.zip) |
@@ -20,6 +20,8 @@ The December 11 receipt records **v14 (RC17) restored for both colors**. V15 (RC
 | v14 | RC17 | [fogitos-v12-rc17.zip](https://github.com/joshcliu/fog-of-war/releases/download/course-archive-2026-12/fogitos-v12-rc17.zip) |
 | v15 | RC18 | [fogitos-v12-rc18.zip](https://github.com/joshcliu/fog-of-war/releases/download/course-archive-2026-12/fogitos-v12-rc18.zip) |
 
-[Checkpoint manifest](checkpoints.json) · [SHA-256 checksums for all downloads](SHA256SUMS) · [Browse v14 source](../submission/arena-v14/) · [Submission instructions](../benchmarks/arena_route/release/SUBMISSION.md)
+[Checkpoint manifest](checkpoints.json) · [SHA-256 checksums for public downloads](SHA256SUMS) · [Browse v14 source](../submission/arena-v14/) · [Submission instructions](../benchmarks/arena_route/release/SUBMISSION.md)
 
 For an exact Linux run, unpack a ZIP in its own directory with executable permissions preserved. The source mirror in this repository lets you inspect the v14 player, belief updater, search, and native evaluator. The release ZIP supplies its matching binaries, models and vendored build inputs.
+
+The original v2–v4 ZIPs include the course referee. Their exact hashes are preserved while public redistribution of that file is clarified. [Upstream provenance](../docs/provenance.md)

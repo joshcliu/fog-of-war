@@ -1,6 +1,6 @@
 # Fogitos report evidence
 
-Working notes for the authors. Paths below point into this checkout or the downloadable [study records](../docs/research-status.md).
+Working notes for the authors. Paths below point into this checkout or the archived [study records](../docs/research-status.md).
 
 Course staff guidance: https://canvas.mit.edu/courses/40035/announcements/460899 and https://canvas.mit.edu/courses/40035/announcements/464989
 
