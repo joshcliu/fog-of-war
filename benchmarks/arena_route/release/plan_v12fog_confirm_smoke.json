@@ -1,0 +1,37 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-10",
+ "id": "arena-route-v12fog-confirm-smoke-2026-12-10-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc15",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v9-rc3",
+ "opponent": "release/v9-rc3",
+ "arms": {
+  "R10": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc10"
+  },
+  "RC15": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc15"
+  },
+  "RC16": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc16"
+  }
+ },
+ "pairsPerArm": 2,
+ "firstSeed": 2991999001,
+ "question": "Do the candidate packages play complete games with their settings in force?",
+ "rationale": "Written at 08:01 UTC on 2026-12-10. Smoke before the confirmation legs; not scored.",
+ "resources": "One lane a game.",
+ "stopping": "All games.",
+ "reading": "Failures, clocks, the terms' metrics by arm.",
+ "decision": "The legs start only if every row is in with no failure.",
+ "limits": "A smoke."
+}

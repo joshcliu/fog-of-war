@@ -1,0 +1,19 @@
+{
+  "id": "local-king-information-calibration-2026-11-14-v1",
+  "output": "results/local-king-information-calibration-2026-11-14-v1",
+  "registeredAt": "2026-11-14T22:59:56.975186+00:00",
+  "developmentChoices": "results/local-king-information-2026-11-14-v1/native-choices.json",
+  "developmentSources": "results/sketch5-submission-composition-2026-11-13-v1",
+  "replication": "benchmarks/plans/sketch5-public-shortlist-origins-2026-11-14-v1.json",
+  "hashes": {
+    "results/local-king-information-2026-11-14-v1/native-choices.json": "fe65ad692f66e8036b819566ba2b7cdc26fde6f0c9d1566a70d0a45514a5ccf7",
+    "benchmarks/plans/sketch5-public-shortlist-origins-2026-11-14-v1.json": "11432772a97f508d288c0a55b59285cd6925fcd5fc17929872351095cd0c9f4d",
+    "benchmarks/plans/sketch5-submission-composition-2026-11-13-v1.json": "6745127a47c98e5d8f2d8311efeed49c1a473719ba2d5c761c00267b65cc6112",
+    "benchmarks/king_information/calibration.py": "5599be9393b54bc973231c7a6c34f422e3ad6edfc5cebe85eb7826226b62c933",
+    "benchmarks/king_information/study.py": "d5a97500ba6c2940386c572c2beef13fe3db7f2b89332320903e78a875eccd38",
+    "benchmarks/king_information/policy.py": "8ec3161e4b228d474da21af1dd23724674a1ebad20cd3322024a71048807b917",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be"
+  },
+  "design": "Lock first native information decision per game with the exact checkpoint rule in a separate 72-game origin cohort. Exclude repeats within each cohort and histories from discovery from the replication. After choices are locked score the realized next private observation for both moves on the factual referee board. If enemy king visible assign probability one. Otherwise empirical king prior over still-hidden squares with total uniform pseudocount one, then add one pseudocount distributed as this prior to root-conditional exact observation counts. Score relative log probability gain in bits. Report missing observed replies, missing king/board and team/seed-family bootstrap. This is an information calibration diagnostic and makes no strength decision.",
+  "resources": "Local single compute slot; no executable bots, no sampling observational outcomes as counterfactual terminal returns."
+}

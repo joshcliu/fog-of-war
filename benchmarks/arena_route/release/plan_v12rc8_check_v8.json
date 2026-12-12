@@ -1,0 +1,35 @@
+{
+ "registeredAt": "2026-12-06",
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc8",
+ "id": "arena-route-v12-rc8-check-v8-2026-12-06-v1",
+ "question": "Is v12-rc8 at least as good as submitted v11 against v8?",
+ "rationale": "v12-rc6 (lines a3 and q half each as White, line e as Black, the opening defence and the line veto on worker fast69) scored 69.1% [64.9, 73.2] over 400 games against v11 (runs/v12rc6-confirm-v11), under the bar; v12-rc3 (the same lines on v11's worker, no defence, no veto, and a wrapper fault found afterwards) had scored 70.6% [66.6, 74.8]. The two runs agree on where the points come from. As White, line q (2.Qd2, 3.Qe3, 4.c4, 5.cxd5) scored 75% of 192 games and line a3 (2.c3, 3.Qa4) 64% of 208: a3 does not spring once Black has a pawn on c6 (107 games, 53%) and twelve times lost its queen on a4 to a bishop on d7 it could not see. release/v12-rc8 is v12-rc6 with a different wrapper only. White plays line qd alone: q, plus 5.d5 after 4...dxc4 when a black pawn is seen on e6 (16 of q's 192 games, 31%), and 3.dxc5 instead of 3.Qe3 when a black pawn is seen on c5 (14 of 192, 36%; the veto refuses 4.c4 there in any case). Black plays line ea: line e, but 4...Qa5 only if a white pawn was seen ready to retake on d5 (after 3.Nc3 exd5 4.Nxd5 the check was parried and the games scored 4 points of 24). Worker, engine, model, defence and veto are v12-rc6's. v12-rc7 (qd with the first branch only) was withdrawn after its smoke (40 games, no failure, 68.8%, not scored) because the smoke showed the other two cases; none of its registered runs was played. The lines were chosen on the games of the two 400-game runs and that smoke, so they are not evidence for this candidate; these games on fresh seeds are. A gain against our own previous build has before now failed to carry to other opponents; each older version is played by the candidate and by v11's settings on the same seeds.",
+ "intervention": "release/v12-rc8. Arm RC: as packaged (FOW_OPENING_LINES=1, FOW_KING_OPENING=12, FOW_KING_TRAP=0.05, FOW_KING_OPENING_COUNT=3, FOW_KING_OPENING_GAP=0.001, FOW_LINE_VETO=0.03, and the wrapper's default lines qd as White and ea as Black (v12-rc6: a3 and q half each, and e) on top of v11's settings). Arm V11: the same package with FOW_OPENING_LINES=0, FOW_KING_OPENING=0, which is submitted v11's behaviour on the same worker.",
+ "arms": {
+  "RC": {
+   "env": {}
+  },
+  "V11": {
+   "env": {
+    "FOW_OPENING_LINES": "0",
+    "FOW_KING_OPENING": "0"
+   }
+  }
+ },
+ "opponent": "Submitted v8 (v8-rc2).",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+ "pairsPerArm": 100,
+ "firstSeed": 2852000001,
+ "stoppingRule": "Play all 400 games; arms interleaved by pair.",
+ "reading": "Per arm: points with a paired bootstrap interval, W-D-L, failures, clocks; RC minus V11 on shared seeds. analysis/lines_report.py: games won at once and lost at once (king capture within 16 plies), the score of the other games, by colour and line; the games with 4...dxc4 (with and without 5.d5), with 2...c5 and 3.dxc5, and with a piece retaking on d5, listed. analysis/line_veto_report.py: scripted moves read, played and vetoed. analysis/defence_triggers.py: games in which the king check replaced a move in our turns 1 to 12.",
+ "selection": "The goal's bar: RC not below V11. Read as: the paired difference RC minus V11 is zero or above, or negative by less than its own resolution with an interval that includes zero and a point estimate no worse than -3 points; a difference below -3 points fails the check.",
+ "limits": "200 games an arm resolve about seven points either way; a small loss against one old version cannot be told from none. This is the third candidate played against the 70% bar: v12-rc3 cleared it by one win (70.6%) and was then found to have a wrapper fault and no defence; v12-rc6, the repair, missed it by three and a half points of 400 (69.1%); v12-rc4, v12-rc5 and v12-rc7 were withdrawn before any confirmation game. A pass or a miss by a few games is within what three tries produce, and all three results are reported together. The lines were chosen against v11 itself, so this score says how well they work against our own family, not in the arena. With FOW_OPENING_LINES=0 and FOW_KING_OPENING=0 the package plays as submitted v11 does, on worker fast69."
+}

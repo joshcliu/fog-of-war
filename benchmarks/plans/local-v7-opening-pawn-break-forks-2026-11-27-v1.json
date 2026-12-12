@@ -1,0 +1,652 @@
+{
+  "brain": "results/local-v7-alias-attack-private-replay-2026-11-27-v1/parent/brain",
+  "reader": ".build/local-v7-shadow-reader-20261127-v2/brain",
+  "engine": "results/arena-openings-v1/reference/assets/stockfish14",
+  "model": "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model",
+  "id": "local-v7-opening-pawn-break-forks-2026-11-27-v1",
+  "output": "results/local-v7-opening-pawn-break-forks-2026-11-27-v1",
+  "blackRoot": "77ec94b2f566e4586a24b2fa9dcbe52d7e293e1f1d8a84b53fac3d516a99e6e8",
+  "policy": "results/local-v7-natural-opening-best-response-2026-11-27-v1/policy.json",
+  "openers": [
+    "e2e4",
+    "d2d4",
+    "c2c4"
+  ],
+  "perOpening": 12,
+  "bootstrapSeed": 3398800701,
+  "cases": [
+    {
+      "first": "e2e4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100001-v7-white/replay.json.gz",
+      "sha256": "3214162a57fb0b4935a68341dca6fabec02cfa810db3f8855b630db91006dac0",
+      "clocks": [
+        [
+          180.896284,
+          180.0
+        ],
+        [
+          180.896284,
+          180.89042
+        ]
+      ],
+      "seed": 3398900001,
+      "orderSeed": 20487631
+    },
+    {
+      "first": "d2d4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100005-v7-white/replay.json.gz",
+      "sha256": "fc0b7d47237045c3bfefb3837c7487925105083e501559d9200c0c0dc101dcd9",
+      "clocks": [
+        [
+          180.896811,
+          180.0
+        ],
+        [
+          180.896811,
+          180.888767
+        ]
+      ],
+      "seed": 3398902049,
+      "orderSeed": 20487632
+    },
+    {
+      "first": "c2c4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100002-v7-white/replay.json.gz",
+      "sha256": "a3e2be11fa958201fb239e3ada0c0e0ff2488ac7a33ab8f0f579f3f0d178a4a8",
+      "clocks": [
+        [
+          180.896291,
+          180.0
+        ],
+        [
+          180.896291,
+          180.892846
+        ]
+      ],
+      "seed": 3398904097,
+      "orderSeed": 20487633
+    },
+    {
+      "first": "e2e4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100004-v7-white/replay.json.gz",
+      "sha256": "cade533056ea7ea22522d6b1bdb4c441d0f20d32e5dd9265cf321578ef1a17d2",
+      "clocks": [
+        [
+          180.895123,
+          180.0
+        ],
+        [
+          180.895123,
+          180.892223
+        ]
+      ],
+      "seed": 3398906145,
+      "orderSeed": 20487634
+    },
+    {
+      "first": "d2d4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100008-v7-white/replay.json.gz",
+      "sha256": "da69d6a9b219a426adf5b751316ff7a5e73e0a09ac5a86cfa375cd7b30a1ce28",
+      "clocks": [
+        [
+          180.896182,
+          180.0
+        ],
+        [
+          180.896182,
+          180.88464
+        ]
+      ],
+      "seed": 3398908193,
+      "orderSeed": 20487635
+    },
+    {
+      "first": "c2c4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100003-v7-white/replay.json.gz",
+      "sha256": "3c470c2db7cb22a83aa64608b48c7774a914fac34998ce6d0a95b425890f639d",
+      "clocks": [
+        [
+          180.895955,
+          180.0
+        ],
+        [
+          180.895955,
+          180.888878
+        ]
+      ],
+      "seed": 3398910241,
+      "orderSeed": 20487636
+    },
+    {
+      "first": "e2e4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100006-v7-white/replay.json.gz",
+      "sha256": "090c35e75fb0688323e34eb22a32048304d54e907da855e6328e224000ae66ee",
+      "clocks": [
+        [
+          180.895795,
+          180.0
+        ],
+        [
+          180.895795,
+          180.885696
+        ]
+      ],
+      "seed": 3398912289,
+      "orderSeed": 20487637
+    },
+    {
+      "first": "d2d4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100009-v7-white/replay.json.gz",
+      "sha256": "fd54bb9aa0a4c105675bc0fcb1bb45fb220109ca1ca425c3214102680d49ca24",
+      "clocks": [
+        [
+          180.89776,
+          180.0
+        ],
+        [
+          180.89776,
+          180.890936
+        ]
+      ],
+      "seed": 3398914337,
+      "orderSeed": 20487638
+    },
+    {
+      "first": "c2c4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100010-v7-white/replay.json.gz",
+      "sha256": "82f688ac95e5111dfb27747ff121f56bef8b5a8436f970519368dc4eb45e2611",
+      "clocks": [
+        [
+          180.895492,
+          180.0
+        ],
+        [
+          180.895492,
+          180.889295
+        ]
+      ],
+      "seed": 3398916385,
+      "orderSeed": 20487639
+    },
+    {
+      "first": "e2e4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100007-v7-white/replay.json.gz",
+      "sha256": "8b1903272e654435e510fbecfaaaba7d53e737108e5dbb669bfa3628ac578ba2",
+      "clocks": [
+        [
+          180.897387,
+          180.0
+        ],
+        [
+          180.897387,
+          180.884773
+        ]
+      ],
+      "seed": 3398918433,
+      "orderSeed": 20487640
+    },
+    {
+      "first": "d2d4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100011-v7-white/replay.json.gz",
+      "sha256": "e5191f30d5f395908b958d767bd178c563ea1c4eb3ae08062f2a53e727039750",
+      "clocks": [
+        [
+          180.897763,
+          180.0
+        ],
+        [
+          180.897763,
+          180.89126
+        ]
+      ],
+      "seed": 3398920481,
+      "orderSeed": 20487641
+    },
+    {
+      "first": "c2c4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100017-v7-white/replay.json.gz",
+      "sha256": "cea24caf7826b0191fc3c2de77e1b74acc24de6034954e1f8ca7a8f1fb7a393f",
+      "clocks": [
+        [
+          180.886509,
+          180.0
+        ],
+        [
+          180.886509,
+          180.888752
+        ]
+      ],
+      "seed": 3398922529,
+      "orderSeed": 20487642
+    },
+    {
+      "first": "e2e4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100013-v7-white/replay.json.gz",
+      "sha256": "7216a95fb75051ae9dc7cac46320252b31e9634659f210491ff88b6090415b13",
+      "clocks": [
+        [
+          180.897933,
+          180.0
+        ],
+        [
+          180.897933,
+          180.889931
+        ]
+      ],
+      "seed": 3398924577,
+      "orderSeed": 20487643
+    },
+    {
+      "first": "d2d4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100012-v7-white/replay.json.gz",
+      "sha256": "c0beab4984ee4eb0d2b7841f2b6b357a00fe49de68c607f0459f65c1685f876b",
+      "clocks": [
+        [
+          180.897937,
+          180.0
+        ],
+        [
+          180.897937,
+          180.891399
+        ]
+      ],
+      "seed": 3398926625,
+      "orderSeed": 20487644
+    },
+    {
+      "first": "c2c4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100018-v7-white/replay.json.gz",
+      "sha256": "145cfb633ab5480121166814879f3aee3b2486763490483efc5ebbe5beace143",
+      "clocks": [
+        [
+          180.897806,
+          180.0
+        ],
+        [
+          180.897806,
+          180.891354
+        ]
+      ],
+      "seed": 3398928673,
+      "orderSeed": 20487645
+    },
+    {
+      "first": "e2e4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100014-v7-white/replay.json.gz",
+      "sha256": "bc1ae0ffde900995499df54313c54fc2fc61002682d46619763287e98c15df3e",
+      "clocks": [
+        [
+          180.897198,
+          180.0
+        ],
+        [
+          180.897198,
+          180.888529
+        ]
+      ],
+      "seed": 3398930721,
+      "orderSeed": 20487646
+    },
+    {
+      "first": "d2d4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100019-v7-white/replay.json.gz",
+      "sha256": "fb40ebad34c74c41e199f599ff8a1b87f6eb679aa7adec94fef38c4fd36530a7",
+      "clocks": [
+        [
+          180.896038,
+          180.0
+        ],
+        [
+          180.896038,
+          180.886527
+        ]
+      ],
+      "seed": 3398932769,
+      "orderSeed": 20487647
+    },
+    {
+      "first": "c2c4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100023-v7-white/replay.json.gz",
+      "sha256": "3c591fcf737decaad3727277bfcf288c29f30cbd69bb5cf4b8b998fe4d36816d",
+      "clocks": [
+        [
+          180.898073,
+          180.0
+        ],
+        [
+          180.898073,
+          180.890565
+        ]
+      ],
+      "seed": 3398934817,
+      "orderSeed": 20487648
+    },
+    {
+      "first": "e2e4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100015-v7-white/replay.json.gz",
+      "sha256": "0b8c9844d2003f32e0a6e2db96229dc74c44b47ee20bfd63a61e3b24a3e6b45e",
+      "clocks": [
+        [
+          180.897463,
+          180.0
+        ],
+        [
+          180.897463,
+          180.890172
+        ]
+      ],
+      "seed": 3398936865,
+      "orderSeed": 20487649
+    },
+    {
+      "first": "d2d4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100020-v7-white/replay.json.gz",
+      "sha256": "1749ba7789c3fb2838ad38fd9202e94c1fcca9a9bb563a88c92e44bdb489ffc7",
+      "clocks": [
+        [
+          180.895845,
+          180.0
+        ],
+        [
+          180.895845,
+          180.886923
+        ]
+      ],
+      "seed": 3398938913,
+      "orderSeed": 20487650
+    },
+    {
+      "first": "c2c4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100028-v7-white/replay.json.gz",
+      "sha256": "e5d38d7a9bef92c9caef21265d74d6a5e223cb4ec5b6016bb98f3394b35db38e",
+      "clocks": [
+        [
+          180.894919,
+          180.0
+        ],
+        [
+          180.894919,
+          180.887304
+        ]
+      ],
+      "seed": 3398940961,
+      "orderSeed": 20487651
+    },
+    {
+      "first": "e2e4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100016-v7-white/replay.json.gz",
+      "sha256": "e6695719005a2fdaeb9f97b90e1503e5d1c32f6d68da91f6c05f81719c59929b",
+      "clocks": [
+        [
+          180.896106,
+          180.0
+        ],
+        [
+          180.896106,
+          180.88973
+        ]
+      ],
+      "seed": 3398943009,
+      "orderSeed": 20487652
+    },
+    {
+      "first": "d2d4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100021-v7-white/replay.json.gz",
+      "sha256": "2e87fccc7229cbeb40fb03395cd73f6149ec0a0a3e70942a4a6490ea70bfe9c5",
+      "clocks": [
+        [
+          180.896684,
+          180.0
+        ],
+        [
+          180.896684,
+          180.888347
+        ]
+      ],
+      "seed": 3398945057,
+      "orderSeed": 20487653
+    },
+    {
+      "first": "c2c4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100034-v7-white/replay.json.gz",
+      "sha256": "06b2cced4ed5989c90c93fbf54ab433333c54c4468fb7b78bacd7b41d4a4e023",
+      "clocks": [
+        [
+          180.887984,
+          180.0
+        ],
+        [
+          180.887984,
+          180.889262
+        ]
+      ],
+      "seed": 3398947105,
+      "orderSeed": 20487654
+    },
+    {
+      "first": "e2e4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100024-v7-white/replay.json.gz",
+      "sha256": "cbab4df045f1eceef24f1c15bece496b7efcc6a2fef90f2306920659f0b05990",
+      "clocks": [
+        [
+          180.897112,
+          180.0
+        ],
+        [
+          180.897112,
+          180.892283
+        ]
+      ],
+      "seed": 3398949153,
+      "orderSeed": 20487655
+    },
+    {
+      "first": "d2d4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100022-v7-white/replay.json.gz",
+      "sha256": "b9039c360341687a18d4aca6ac8c0b865249c5170db6f204e68c56e22d29e228",
+      "clocks": [
+        [
+          180.896723,
+          180.0
+        ],
+        [
+          180.896723,
+          180.890855
+        ]
+      ],
+      "seed": 3398951201,
+      "orderSeed": 20487656
+    },
+    {
+      "first": "c2c4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100035-v7-white/replay.json.gz",
+      "sha256": "26f360ac3362e41be2ec84d378bd231418cb6478f0314cdf59859e96c9b23794",
+      "clocks": [
+        [
+          180.897723,
+          180.0
+        ],
+        [
+          180.897723,
+          180.892349
+        ]
+      ],
+      "seed": 3398953249,
+      "orderSeed": 20487657
+    },
+    {
+      "first": "e2e4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100030-v7-white/replay.json.gz",
+      "sha256": "8ee498af3adde9a2536028b856c732acac932b17c2a5a7be682e38b438cb24e3",
+      "clocks": [
+        [
+          180.893649,
+          180.0
+        ],
+        [
+          180.893649,
+          180.88888
+        ]
+      ],
+      "seed": 3398955297,
+      "orderSeed": 20487658
+    },
+    {
+      "first": "d2d4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100025-v7-white/replay.json.gz",
+      "sha256": "89559cd05a66adfc6a6f21e83bb0d519f59889ac247fc0e40d828f7939996ec9",
+      "clocks": [
+        [
+          180.897223,
+          180.0
+        ],
+        [
+          180.897223,
+          180.882367
+        ]
+      ],
+      "seed": 3398957345,
+      "orderSeed": 20487659
+    },
+    {
+      "first": "c2c4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100038-v7-white/replay.json.gz",
+      "sha256": "8fcd1183fee9fcc815e3a8ae1406e711897bd54ce1b756dd06aa95253ab398cb",
+      "clocks": [
+        [
+          180.896589,
+          180.0
+        ],
+        [
+          180.896589,
+          180.88839
+        ]
+      ],
+      "seed": 3398959393,
+      "orderSeed": 20487660
+    },
+    {
+      "first": "e2e4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100031-v7-white/replay.json.gz",
+      "sha256": "e9bcc82209e2a6fa01b7d4883150b3fa6b14868aeb933249cc0ad5a3b892d42a",
+      "clocks": [
+        [
+          180.896304,
+          180.0
+        ],
+        [
+          180.896304,
+          180.887752
+        ]
+      ],
+      "seed": 3398961441,
+      "orderSeed": 20487661
+    },
+    {
+      "first": "d2d4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100026-v7-white/replay.json.gz",
+      "sha256": "bce23d77cf6d8687735f46016fce1413a1a2962e302241f72130639a2d1e3a4f",
+      "clocks": [
+        [
+          180.895212,
+          180.0
+        ],
+        [
+          180.895212,
+          180.890398
+        ]
+      ],
+      "seed": 3398963489,
+      "orderSeed": 20487662
+    },
+    {
+      "first": "c2c4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100042-v7-white/replay.json.gz",
+      "sha256": "0dcd7aefbcc7302d29418a6bcf80afad7326802a3eef931536078dac269c070b",
+      "clocks": [
+        [
+          180.895796,
+          180.0
+        ],
+        [
+          180.895796,
+          180.890675
+        ]
+      ],
+      "seed": 3398965537,
+      "orderSeed": 20487663
+    },
+    {
+      "first": "e2e4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100032-v7-white/replay.json.gz",
+      "sha256": "d503e72f5560fe25c2dd2e74cb5e15928df0804726f7ff1e7ab3d5a0c0dc11ab",
+      "clocks": [
+        [
+          180.89755,
+          180.0
+        ],
+        [
+          180.89755,
+          180.889854
+        ]
+      ],
+      "seed": 3398967585,
+      "orderSeed": 20487664
+    },
+    {
+      "first": "d2d4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100027-v7-white/replay.json.gz",
+      "sha256": "4d0551747d12036d73c752106be46ee805839d9f9c78bae1110c4fa29c65eb32",
+      "clocks": [
+        [
+          180.896799,
+          180.0
+        ],
+        [
+          180.896799,
+          180.884417
+        ]
+      ],
+      "seed": 3398969633,
+      "orderSeed": 20487665
+    },
+    {
+      "first": "c2c4",
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100049-v7-white/replay.json.gz",
+      "sha256": "bddb8995a86071300cd3420d9c1f64b620055de4d0e3691e628aff72df0d6720",
+      "clocks": [
+        [
+          180.897363,
+          180.0
+        ],
+        [
+          180.897363,
+          180.886076
+        ]
+      ],
+      "seed": 3398971681,
+      "orderSeed": 20487666
+    }
+  ],
+  "design": "Post-screen mechanism study. In the original natural-start assessment, the fixed-work White opponent opened e4 in 21 of 24 seeds. Test the first Black pawn break separately from the conditional second Black knight move. Stratify the first White move equally across e4, d4 and c4. Choose the first 12 archived timed-Linux replay seeds in each stratum by seed number. Import only White\u2019s first move and the first two post-move clocks. Use independent fresh game seeds in fixed-work Mac continuations. White is frozen-source v7 after the prescribed opening move. Black receives only its own private transcript and acts through the same reader in each arm. The selector cannot see the stratum. One arm always starts d5, one always starts c5, and one uses the sealed c5 plus conditional Nc6 table. All other Black decisions are v7. Enforce identical archived bank for both players after the first two plies. Randomize arm order within each triple and charge normal elapsed time and 2s increment thereafter. Two local lanes under one compute lock. No model fitting.",
+  "evaluation": "Report points, W/D/L, White replies, visibility and second-turn activation per stratum. Compare c5 minus d5, then the incremental knight rule relative to c5 alone. Bootstrap seed blocks within each prespecified opening, weighting the three openings equally. At least two positive opening strata and a positive lower paired 95% bound support transfer of the pawn break across these starts. Remaining positive effects limited to one stratum indicate a specific target matchup. Record all failures and stop on errors. A color-specific causal diagnostic with prescribed White first moves and four-round Mac continuations cannot qualify a Linux release or overturn the earlier whole-game gate.",
+  "pins": {
+    "benchmarks/plans/local-v7-natural-opening-best-response-2026-11-27-v1.json": "0c76979cf9b400593e66f920650fce956223c26d7a1cf96973a1613766fd3bf6",
+    "results/local-v7-natural-opening-best-response-2026-11-27-v1/replay-review.json": "9aaec6b85d37b9d879a1d5f0e43f66988f4b86683df76e053ad348e98de5b6b6",
+    "results/local-v7-natural-opening-best-response-2026-11-27-v1/policy.json": "f93a1cd671ec97e2fe444e048c775f5e87a45882bd8b562286449d009b2c2b52",
+    "results/local-v7-natural-opener-census-2026-11-27-v1.json": "97c16b3fcc649c481cc27d46e78841b594bc09efe9a35c387411a2d4245b6d46",
+    "benchmarks/v7_opening_best_response/pawn_break_forks.py": "0fa2f089183fabf078b91a4c3a87e5641eeb77d27260aeddfcc4af1bc7cc7acc",
+    "benchmarks/v7_opening_best_response/study.py": "7ac4d2ac4109119ed1ecb5bedf8fca3c41f6d31253ef7417b3da1c1116cf6a8d",
+    "benchmarks/v7_opening_best_response/policy.py": "23a624d8eb12b44719431cc482fd6fe8e0b55e786e46b9b8ca59a32f10a87da2",
+    "benchmarks/v7_alias_attack/local_check.py": "736ec31f90045eb503e7dc39c6b5c8fdd1ee6bbe8730c80e1299ea0efe895b7c",
+    "benchmarks/v6_live_forks/controller.py": "94419385acce326c232f0f91b189348133836e4baefd50056930384c57026564",
+    "benchmarks/v6_live_forks/family.py": "fc6a2d95be5974985a0212e44b68cc2d87379651b6f8e094edbc91e16d5703cf",
+    "benchmarks/v5_deadline_reserve/player.py": "75e573f90c495459b8f3d0c8bcaabb9b37b05aa8f2e89aaa6a8d1caa9b64fed0",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    ".build/local-v7-shadow-reader-20261127-v2/brain": "6a6de5740b5ca54f062b6c1b2bc48141aa3fc39bdb305b6a8921e5dcd2160c17",
+    "results/local-v7-alias-attack-private-replay-2026-11-27-v1/parent/brain": "14b4db3dc4ff3a2b1d6ba3872724433476f9f7086de17b5b10d5e67424d8a8d8",
+    "results/arena-openings-v1/reference/assets/stockfish14": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model/1.npz": "d10d54f560b08b2fd8f2a4b109b1ec9e7d9cb112caa8a30858b6d22ac2c46002",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model/0.npz": "430364bd44217dc6ec5fdbf24b6b7d2ce55b02c81c52b95ac90f0b66ff6d71a0"
+  }
+}

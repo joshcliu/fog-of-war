@@ -1,0 +1,38 @@
+{
+  "id": "arena-route-workers-2026-11-28-v1",
+  "registeredAt": "2026-11-28",
+  "question": "With the tree-growth fix in place, does Fogitos score more points against submitted v7 with three or four expansion workers than with two?",
+  "rationale": "The arena gives a bot two physical cores (four threads) and pauses the opponent on its turn. v7 runs two expansion workers, each with its own engine process, plus the solver thread. Since the fix, tree growth is limited by engine calls, so a third or fourth worker should expand more positions per second where the hardware threads allow. Final tree-growth results: lock fix plus one-pass evaluation 68.0-72.2% against a 47.0% mirror (200 games each).",
+  "intervention": "Same package in every arm (release/v8-rc4: v8-rc3 with a configurable worker count); arms set FOW_WORKERS.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc4",
+  "arms": {
+    "w2": {
+      "env": {}
+    },
+    "w3": {
+      "env": {
+        "FOW_WORKERS": "3"
+      }
+    },
+    "w4": {
+      "env": {
+        "FOW_WORKERS": "4"
+      }
+    }
+  },
+  "opponent": "The unmodified frozen v7 archive.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/v7-stock",
+  "pairsPerArm": 100,
+  "firstSeed": 2712900001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots, as in the arena, on Sketch5. The lane limit is what makes this test meaningful: extra workers compete for the same four threads.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "stoppingRule": "Play all 600 games; arms interleaved by pair.",
+  "reading": "Compare w3 and w4 with w2 on the same seed pairs; report positions expanded and solver passes per search, time per move, and peak memory.",
+  "limits": "Sketch5's cores are faster than the arena's and the server is shared, so contention inside a lane differs from the arena's."
+}

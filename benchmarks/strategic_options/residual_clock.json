@@ -1,0 +1,13 @@
+{
+  "id": "sketch5-residual-clock-origins-2026-11-17-v1",
+  "selector": "sketch5-residual-clock-choices-2026-11-17-v1",
+  "branches": "sketch5-residual-clock-returns-2026-11-17-v1",
+  "reason": "Test broader private support using the time left after frozen v5 commits. Compare the original 32-board plan with its own policy priced on 96 additional worlds.",
+  "origins": "Collect the native 32 roots first. Read 128 indices using a separate private-history-derived RNG in the current immutable ledger snapshot and retain the first 96 other distinct boards. Record remaining turn time after sampling. Preserve v5's actual move and RNG. Run 4 short-clock safety games and 96 normal 180+2 games, half versus v5 and half versus Misty Resolve, with colors balanced per seed. These produce observations only. A forfeit, stale snapshot or provenance error stops the study.",
+  "selectorDesign": "First eligible turn in each ten-ply window from ply 16 through 95 per game. Require verified 128-root samples, completed private guard and highest safe alternate by finite guard value (UCI tie break). Exclude fitting and previous selection seeds/openings. Run unchanged Linux Reuse.choose on the exact private history, original deep32 and these extra96. The deadline is recorded headroom minus 50ms delivery reserve. Both policies use the same completed deep32 stage. Compare the final wide choice to that stage, or native if interrupted before it. No change is credited from unfinished work. Seal choices before joining outcomes.",
+  "terminal": "Take the earliest disagreement per distinct seed and eight-ply opening, in SHA256 folder order, up to eight per color, even if supply is small. Two fresh paired seeds per frozen opponent (v5 and Resolve), both first moves, restored private histories and then v5 on all following hero turns. Charge both first moves the same recorded elapsed time plus the measured wide calculation; this isolates move choice. Require eight distinct origins including three per color, strictly more points against each opponent, positive lower paired 95% origin interval, no failures. Smaller studies are descriptive. No rerolls.",
+  "resources": "Sketch5, up to 32 disjoint two-core match lanes with 8 GiB process limits; up to 16 lanes for independent private timing replays. Use qualified frozen Linux library and pooled neural model unchanged.",
+  "seedBase": 866177000,
+  "returnSeedBase": 867177000
+}
+

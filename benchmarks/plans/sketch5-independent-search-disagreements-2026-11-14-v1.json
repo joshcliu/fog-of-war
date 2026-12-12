@@ -1,0 +1,412 @@
+{
+  "payload": "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated",
+  "rosterPlan": "benchmarks/plans/sketch5-catastrophe-goal-roster-2026-11-06-v1.json",
+  "nativePython": ".build/misty-system-allocator-v1/venv/bin/python",
+  "python": ".venv-attacker-v1/bin/python",
+  "maxSuffixPlies": 384,
+  "branchWallSeconds": 950,
+  "wallSeconds": 14400,
+  "resources": {
+    "maximumWorkers": 32
+  },
+  "resourceProfile": "learning-rss-v1",
+  "gpus": [],
+  "id": "sketch5-independent-search-disagreements-2026-11-14-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-14T21:40:40.474771+00:00",
+  "output": "results/sketch5-independent-search-disagreements-2026-11-14-v1",
+  "runner": "benchmarks/second_opinion/continuations.py",
+  "discovery": "results/local-independent-search-disagreements-2026-11-14-v1",
+  "cases": {
+    "0": {
+      "index": 0,
+      "id": "parent-000",
+      "side": "white",
+      "ply": 32,
+      "actions": [
+        "b2b3",
+        "d2d4"
+      ],
+      "rootSeconds": 1.1768694892525673,
+      "originGame": "population-auxiliary-115320001-white",
+      "originSeed": 115320001,
+      "originOpponent": "auxiliary",
+      "replaySha": "9d81a0f2449ecf13f59867f466687bcd61565399aefe27224bc93a769bf73463"
+    },
+    "7": {
+      "index": 7,
+      "id": "parent-007",
+      "side": "black",
+      "ply": 17,
+      "actions": [
+        "g8h6",
+        "g8e7"
+      ],
+      "rootSeconds": 4.333656216040254,
+      "originGame": "population-auxiliary-115320008-black",
+      "originSeed": 115320008,
+      "originOpponent": "auxiliary",
+      "replaySha": "2b88e6ebb6e15441148d543b0f7414bdf9267652b1d0927da9071d8f31cb5f33"
+    },
+    "13": {
+      "index": 13,
+      "id": "parent-013",
+      "side": "black",
+      "ply": 17,
+      "actions": [
+        "e7g6",
+        "g7g6"
+      ],
+      "rootSeconds": 4.6775935012847185,
+      "originGame": "population-misty-opening-115320106-black",
+      "originSeed": 115320106,
+      "originOpponent": "misty-opening",
+      "replaySha": "9048627e5de5680878ed18497bce02310b688eafffbf5c48da19c3fd897f5915"
+    },
+    "14": {
+      "index": 14,
+      "id": "parent-014",
+      "side": "white",
+      "ply": 16,
+      "actions": [
+        "e1g1",
+        "d2d4"
+      ],
+      "rootSeconds": 3.1573943942785263,
+      "originGame": "population-misty-opening-115320107-white",
+      "originSeed": 115320107,
+      "originOpponent": "misty-opening",
+      "replaySha": "7400dd9d06e4507fa5e3b42b0152a73764cfdea811c9a150ad9e5846434fddcb"
+    }
+  },
+  "jobs": [
+    {
+      "parent": 7,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 117900113,
+      "index": 0
+    },
+    {
+      "parent": 14,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 117900227,
+      "index": 1
+    },
+    {
+      "parent": 13,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 117900211,
+      "index": 2
+    },
+    {
+      "parent": 7,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 117900113,
+      "index": 3
+    },
+    {
+      "parent": 7,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 117900115,
+      "index": 4
+    },
+    {
+      "parent": 7,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 117900115,
+      "index": 5
+    },
+    {
+      "parent": 0,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 117900003,
+      "index": 6
+    },
+    {
+      "parent": 13,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 117900209,
+      "index": 7
+    },
+    {
+      "parent": 7,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 117900113,
+      "index": 8
+    },
+    {
+      "parent": 7,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 117900115,
+      "index": 9
+    },
+    {
+      "parent": 0,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 117900001,
+      "index": 10
+    },
+    {
+      "parent": 14,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 117900225,
+      "index": 11
+    },
+    {
+      "parent": 13,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 117900209,
+      "index": 12
+    },
+    {
+      "parent": 0,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 117900003,
+      "index": 13
+    },
+    {
+      "parent": 14,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 117900227,
+      "index": 14
+    },
+    {
+      "parent": 14,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 117900227,
+      "index": 15
+    },
+    {
+      "parent": 0,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 117900001,
+      "index": 16
+    },
+    {
+      "parent": 14,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 117900225,
+      "index": 17
+    },
+    {
+      "parent": 7,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 117900113,
+      "index": 18
+    },
+    {
+      "parent": 0,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 117900001,
+      "index": 19
+    },
+    {
+      "parent": 0,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 117900001,
+      "index": 20
+    },
+    {
+      "parent": 0,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 117900003,
+      "index": 21
+    },
+    {
+      "parent": 7,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 117900115,
+      "index": 22
+    },
+    {
+      "parent": 13,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 117900209,
+      "index": 23
+    },
+    {
+      "parent": 13,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 117900211,
+      "index": 24
+    },
+    {
+      "parent": 14,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 117900225,
+      "index": 25
+    },
+    {
+      "parent": 14,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 117900225,
+      "index": 26
+    },
+    {
+      "parent": 13,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 117900209,
+      "index": 27
+    },
+    {
+      "parent": 13,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 117900211,
+      "index": 28
+    },
+    {
+      "parent": 0,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 117900003,
+      "index": 29
+    },
+    {
+      "parent": 13,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 117900211,
+      "index": 30
+    },
+    {
+      "parent": 14,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 117900227,
+      "index": 31
+    }
+  ],
+  "hashes": {
+    "benchmarks/search_corrections/parent.py": "acdece1d5bb0fd2da154ddabd1d8cb4ed0d72f2dee0b0f7d6ec7f3625069b3e3",
+    "benchmarks/search_corrections/register.py": "87738df8e5326b319123654813b2452d83239876a8e2a9816418a47618c2534f",
+    "benchmarks/search_corrections/study.py": "c53e50ce4daf492518dd38660958540b6ed823e4f85800440ca988c81e87ef90",
+    "benchmarks/search_corrections/teacher.py": "216a76faeeaff7487bf9a4709564b2cd9e3fdb42c4857db6b13cbbc0d4b07af4",
+    "benchmarks/plans/sketch5-catastrophe-goal-roster-2026-11-06-v1.json": "45708487a9c411138735b27fa308799d2254e5eaf271baeae5abfed0e4dd0040",
+    "scripts/remote_search_corrections.py": "d8d95d34931cea41b146989848b8827f459f566b2afd65dcd60fe0fe92566758",
+    "scripts/learning/search_corrections_worker.py": "5e347874f2adb0639a701fe966af904808056d51857bdeadf9dd6c3021fe3420",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/remote_compute.py": "112bd791485553e156bcf5163007792442579292b33de94cf2461e6d7b9a113d",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "benchmarks/guard_monotonic_games/run.py": "14720a68ffff88f40b0f199d10307cedf2fc679713774e86e626b91e0ca1b798",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/belief_value/data.py": "29c91cc6d1fe788b2798f50a28368eb8ad40fb53f3b9dcfcd370a2f3d67df2f1",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continuation_value/study_v3.py": "d265039dcf3edc0be1325fb77266920496fa392bef35dd802a44363c77b217df",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/misty_rules_baselines/turn_isolation.py": "5b6493429af9657dd1d338585839aba6d187110a0b3f7fba1bf87709af4514c0",
+    "benchmarks/misty_validation/contracts.py": "5d0412085076fd44de817fa47b4ac4ade96e10f22701d406b0a04e3d7bd21e4b",
+    "benchmarks/opponent_portfolio/policy.py": "75c8650ec2f873c0c3166d40a3367e313f7af15419b844bbe3f20a238958d479",
+    "benchmarks/private_reply_value/probe.py": "a84fe9699a15766b4debc6d23c771f655354034c32500d3d9049ec575c8bd592",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/correction_returns/branch.py": "12c8789822f6e35688e02f638ef06803d90e9a9521406cf72a28840800ca09be",
+    "benchmarks/correction_returns/register.py": "68d3309fa377f0a66944f2b4c433b464b219dd38b8957abdc0b6935f02ea0087",
+    "benchmarks/correction_returns/resolve_actor.py": "6fa793a4e89d47430af2af775303a869276be75ca563c6fa48d1e2847a4a999e",
+    "benchmarks/correction_returns/study.py": "19c4095e75b0d4b74dae993282885ec01764328a9090175ea6479847950ed80e",
+    "benchmarks/continuation_value/actor_v3.py": "236eebc3f465c8505db9d60353f5310b7060fa0ec81656e13844026c2865c9a2",
+    "benchmarks/continuation_value/worker_v3.py": "42318400086e2e6f3407645c5df5d019a9a467ed5ae0f377d9af27ecbce36b80",
+    "benchmarks/calibrate_parallel.py": "f07e137b219a6300d6d1626921531ee9b3a63f790deaf20a6c75b93658fd41ee",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "scripts/remote_correction_returns.py": "dba208a16be05c7865161217832e00900061384cf421015a805b6ded0c1a1004",
+    "scripts/learning/correction_returns_worker.py": "c05839952a5ddbe991bfd4d7ba0b55abd58615c9e5528189a4e2c42d8f16b89e",
+    "benchmarks/correction_returns/survival_register.py": "789b8bd9b02ea5b9192c14105b67ed3b55855240ae9db0207157ea0d76df4bc4",
+    "benchmarks/correction_returns/survival_study.py": "3b23c46d5c69971c1c18b965771bd2343848e3251d86a1a9b425fe2f0e8e3f89",
+    "scripts/remote_survival_returns.py": "9fb8b54ed573090b9113517bbce6e2e999bf7a4e7328e79c6c1425c84d26dee2",
+    "scripts/learning/survival_returns_worker.py": "6ecf091af6e67ed7bda282585b5af158f3803fe7821e3a93aa8bcd8c4bc62669",
+    "benchmarks/plans/sketch5-survival-continuations-2026-11-14-v1.json": "5b79e24e6b3e52830894c9a144fdf687555158a94554885fd62aece8a3ac282d",
+    "benchmarks/second_opinion/continuations.py": "77b2b25c7ad7e3b6bb5ea5eb884d145343e12adab612026db05f7dd189238d0e",
+    "benchmarks/second_opinion/register_branches.py": "0bffa91ae9b6d11df7c04367ae87a4333b7e2e544c1fe601a73dac6bd9715121",
+    "results/local-independent-search-disagreements-2026-11-14-v1/parent-000/black-private.json": "78c360b96407b5a5346ec62c02ebfbd462d4b60e14724fdf9ff10ca298717284",
+    "results/local-independent-search-disagreements-2026-11-14-v1/parent-000/white-private.json": "c67bb031136bd011c5f182e0ebd35aeee5bd1e59492efe8e3dfb4a6cea00ef5b",
+    "results/local-independent-search-disagreements-2026-11-14-v1/parent-000/prefix.json": "2f89020f5a1da33025c2b726207c0f0071f172637ddddcb8c399d46d81b3fedf",
+    "results/local-independent-search-disagreements-2026-11-14-v1/parent-007/black-private.json": "5ef1d278ed5b875e91cf9b87eba3f01315f6f9106e5907eceee6150005fe4930",
+    "results/local-independent-search-disagreements-2026-11-14-v1/parent-007/white-private.json": "5f0fd662ec8b3ac2e61600fd19c6c591a1f79fcea2a705ef7c64750843909db0",
+    "results/local-independent-search-disagreements-2026-11-14-v1/parent-007/prefix.json": "5f394d9aec1557c07ea4302bd615c4116b36ae6f3ff01c827cf0330f489cb7b7",
+    "results/local-independent-search-disagreements-2026-11-14-v1/parent-013/black-private.json": "54256a4ee9f2e88ca58ce9eaabd45f4fbd766ecb9cc582349e51c72da80d54e5",
+    "results/local-independent-search-disagreements-2026-11-14-v1/parent-013/white-private.json": "55a990e7df0269f8ad3a62453070433c5ddf828d9b78765fba1982e27a6ddeb6",
+    "results/local-independent-search-disagreements-2026-11-14-v1/parent-013/prefix.json": "ec02791232ac227f3706477e18ffd18cd9d9431b937508f002cf8bbd85f76860",
+    "results/local-independent-search-disagreements-2026-11-14-v1/parent-014/black-private.json": "221b1e93afeee345fa33810c9447b6b5c52d3ea98311eb1734341467977b04fb",
+    "results/local-independent-search-disagreements-2026-11-14-v1/parent-014/white-private.json": "3966325e5dd0f5287cc4fc3a6d7e4391c0663f70a7e86675ed8f4f2d9a2f48db",
+    "results/local-independent-search-disagreements-2026-11-14-v1/parent-014/prefix.json": "c0e2e9c099d34ff0489f85cc4236f7652b3ac4861e9afbef2ee2f74c6a79f97d"
+  },
+  "remoteHashes": {
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated/package-manifest.json": "bd87858cf8fe679730386c4d90d2f8c2115d6d1bf76d483fd6a0190351709c8d",
+    "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json": "d9fab6758897448d4436acc430f48dc1781f948111c488da1cc7b81cc40aa93f",
+    "results/sketch5-compiled-second-look-synced-2026-11-14-rc3/protocol.json": "516ada24d2a96c102aed21f2c8b6ece8aa5b2dbdc5e507ad00b6e34816f019c0",
+    "results/sketch5-compiled-second-look-synced-2026-11-14-rc3/gate.json": "fede3894da6e4fd106a0aa3d8af13e9d1fc0397d2a8457bd38dc3433702347a0",
+    "results/sketch5-opponent-slip-games-2026-11-14-rc1/population-auxiliary-115320001-white/game/replay.json": "9d81a0f2449ecf13f59867f466687bcd61565399aefe27224bc93a769bf73463",
+    "results/sketch5-compiled-second-look-synced-2026-11-14-rc3/case-00/private.json": "64546ef9e8ec30d67ff4559b84a84c76e4e0fc018b8e18456b45f271af1553fc",
+    "results/sketch5-compiled-second-look-synced-2026-11-14-rc3/case-00/decision.json": "5dbe76b0af44952140a6019f0b225d2bf0c9a56b0a6bc8e3da428a4fd6a12d43",
+    "results/sketch5-opponent-slip-games-2026-11-14-rc1/population-auxiliary-115320008-black/game/replay.json": "2b88e6ebb6e15441148d543b0f7414bdf9267652b1d0927da9071d8f31cb5f33",
+    "results/sketch5-compiled-second-look-synced-2026-11-14-rc3/case-07/private.json": "46b1eda8787bd7682e03a6df7e99f19a38635bb67e8f8d6d938521dc4332f538",
+    "results/sketch5-compiled-second-look-synced-2026-11-14-rc3/case-07/decision.json": "29c9b97536ddf06a385833d87ce090577c44a4fd49270b0a9d2a1489a59a4257",
+    "results/sketch5-opponent-slip-games-2026-11-14-rc1/population-misty-opening-115320106-black/game/replay.json": "9048627e5de5680878ed18497bce02310b688eafffbf5c48da19c3fd897f5915",
+    "results/sketch5-compiled-second-look-synced-2026-11-14-rc3/case-13/private.json": "9686f2a9bcb6f63d3053aeb158421a54704f57c8b9115c0488ef060974f56b07",
+    "results/sketch5-compiled-second-look-synced-2026-11-14-rc3/case-13/decision.json": "8274451931d2ff9f42d7a78e30ddb7e8c95cbec6ed2d6a2727d7fc3c5ec678e8",
+    "results/sketch5-opponent-slip-games-2026-11-14-rc1/population-misty-opening-115320107-white/game/replay.json": "7400dd9d06e4507fa5e3b42b0152a73764cfdea811c9a150ad9e5846434fddcb",
+    "results/sketch5-compiled-second-look-synced-2026-11-14-rc3/case-14/private.json": "deb9d0565b7ad719c5a28c0923c38c3d7ba1d03f1b02d3708faa270dc2f22966",
+    "results/sketch5-compiled-second-look-synced-2026-11-14-rc3/case-14/decision.json": "2a31cf4144965808f84efb4feee5511813b96c09802bd746bd80b1a0ee0ed78e"
+  },
+  "diagnosticOnly": true,
+  "design": "All eligible families from the named completed cohort; actions frozen before terminal labels. One archived hidden board per decision, identical root time, full clocks and private histories. Two repeat seeds and two frozen opponent policies. Censored branches receive worst possible paired gain. Never pool opponents. Describe uncertainty by original game. No strength inference or promotion from branch results alone."
+}

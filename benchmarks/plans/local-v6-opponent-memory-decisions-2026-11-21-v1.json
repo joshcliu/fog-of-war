@@ -1,0 +1,23 @@
+{
+  "id": "local-v6-opponent-memory-decisions-2026-11-21-v1",
+  "examples": "results/local-v6-opponent-history-siblings-2026-11-21.json",
+  "memory": "results/local-v6-opponent-memory-comparison-2026-11-21-v1.json",
+  "binary": "results/local-v6-primary-phase-2026-11-21-v2/ordinary",
+  "engine": "reference/assets/stockfish14",
+  "seed": 2127527201,
+  "rounds": 4,
+  "design": "Use every existing registered sibling witness (13 same history and 13 same view only) and the previously found transposition example. For each path independently replay the opposing seat through the ordinary Mac V6 worker, 4 fixed refinement rounds, same initial seed and 180s input. It only receives the views and own moves from that hypothetical history. Require full-history twins to agree exactly on move, distribution, count, iterations and expansions. Compare chosen actions in the current-view-only pairs and identify any lost distinctions under last-sighting-plus-age memory. Count all missing decisions. These selected openings measure whether memory changes V6 decisions; no rate inference, superiority claim or strength match.",
+  "hashes": {
+    "results/local-v6-opponent-history-siblings-2026-11-21.json": "b91fd5f67f02ccdd1d3929a5b0b27baa592de83255c68c4a210971bc406652ec",
+    "results/local-v6-opponent-memory-comparison-2026-11-21-v1.json": "e0760d6fc4b5e768534782944140b4b1a8d200ce520ee0136053411083d06ba5",
+    "results/local-v6-primary-phase-2026-11-21-v2/ordinary": "c26b0c71ca1495eb0ef88f15f2f09ecbfdc748e6c618b761b33a37fb0b31568a",
+    "reference/assets/stockfish14": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7",
+    "benchmarks/v6_opponent_history/decision_memory.py": "adfdf15ac1d1e270b186ff5d03e57f8f068d79c14fdd3f6a36e72ed68c7d0305",
+    "benchmarks/v6_opponent_history/memory_comparison.py": "6b05a9003046760d7712f903508880af9617a560687d9a17d919ff1f4c75c424",
+    "benchmarks/v6_opponent_history/siblings.py": "df661195de975c4ce5efa51b25cc8fae254e64f5d61ad1e255f74592eb2fd902",
+    "benchmarks/v6_phase_clock/contracts.py": "b3e49b22e9e0246ee11c9557d61d4b92e187925ec3b3edcfa892418c2120007c",
+    "benchmarks/v5_deadline_reserve/player.py": "75e573f90c495459b8f3d0c8bcaabb9b37b05aa8f2e89aaa6a8d1caa9b64fed0",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d"
+  }
+}

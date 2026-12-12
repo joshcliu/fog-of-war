@@ -1,0 +1,19 @@
+{
+  "id": "local-private-dynamics-foundation-2026-11-16-v1",
+  "scope": "Developmental mechanics and training receipt for an action-conditioned stochastic private-history model. No playing-strength claim or release selection.",
+  "publicCorpus": "results/local-public-dynamics-corpus-2026-11-16-v1",
+  "interventions": "results/local-private-dynamics-corpus-2026-11-16-v1",
+  "output": "results/local-private-dynamics-foundation-2026-11-16-v1",
+  "features": "Last 24 private observations with previous own move or hidden-move marker, canonicalized by seat. Proposed action input includes promotion. Game metadata, opponent moves, board truth and result are excluded from inputs.",
+  "targets": "Two subsequent full private views, termination before the following own decision, eventual actor points, and the observed own move for policy initialization. The model uses a shared categorical outcome for the entire pair of views. An intervening terminal position is absorbing.",
+  "design": "One shared history encoder, masked at the true sequence length, a direct policy, and a stochastic transition and value model. The development run checks that the full loss can be optimized, parameter and probability tensors are finite, and a portable reload reproduces predictions.",
+  "seed": 153890017,
+  "historyPlies": 24,
+  "chanceOutcomes": 4,
+  "hidden": 64,
+  "steps": 120,
+  "batch": 32,
+  "learningRate": 0.002,
+  "sources": "Even and odd minibatch rows draw respectively from public training games and matched terminal branches. Give each opening family equal sampling probability within source. Draw an actor trajectory followed by one of its own turns uniformly. Validation uses a frozen sample from public validation groups, never the public test split.",
+  "stopping": "One fixed CPU development run, two Torch threads. Stop on nonfinite loss, inconsistent private history, failed causal input checks or failed save/reload. The next scaled test will compare the whole learned agent, its direct policy and native search on independent complete games."
+}

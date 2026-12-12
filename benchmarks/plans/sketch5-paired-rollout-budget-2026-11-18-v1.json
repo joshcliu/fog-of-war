@@ -1,0 +1,35 @@
+{
+  "id": "sketch5-paired-rollout-budget-2026-11-18-v1",
+  "output": "results/sketch5-paired-rollout-budget-2026-11-18-v1",
+  "origins": "results/local-paired-rollout-inputs-2026-11-18-v1/origins.json",
+  "hashes": {
+    "benchmarks/full_belief/rollout_budget.py": "d4e3df7ddbe69ff0f4a255ec638301f716ce50a9d24eb4f1887133bd9a74c1a5",
+    "benchmarks/full_belief/rollout_budget_design.json": "a6c9b77a78de17ed3a52dc61f80932d56cf213441aaa311b66dc768fa507abd4",
+    "benchmarks/full_belief/register_rollout_budget.py": "92a5c3feca94e4dda8988c60c53643c36eeed9432e3ab4e7cf2b3e489d90fbec",
+    "results/local-paired-rollout-inputs-2026-11-18-v1/origins.json": "89a217627f501be62bdc194bcee64154b28217998e7b290a8e81f4750198e383",
+    "results/local-paired-rollout-inputs-2026-11-18-v1/provenance.json": "31f03268f5094516b1aac1156bcc14e363ef3d98c50eeca050815762d97a8a8f",
+    "results/local-full-menu-search-fit-2026-11-16-v1/player.json": "9106a04d564381e3e876ea75429783dc1a79f6e710529260f991814b4cfb5bf1",
+    "research/full_menu_player.py": "70713b2cc33565e81b0d408f34c6ce74a538715616e97147e048224b53c536f9",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a"
+  },
+  "method": {
+    "id": "sketch5-paired-rollout-budget-2026-11-18-v1",
+    "question": "Using one fixed amount of turn time, do many short evaluations of competing moves select higher-scoring actions than either v5 or simulating pairs of moves to terminal?",
+    "inputs": "Lock both actions, the acting side's original private transcript, and at most its 32 original search boards before scoring. Primary is all 32 paired-hidden-situation families in the twin study, using only the first situation's proposals and private search boards; use the same chosen action on both hidden situations. The secondary panel is the 32 middlegame exchange origins, excluding any origin sharing seed or first eight referee plies with primary, regardless of outcome. No actor sees referee boards, opposing private histories or outcomes of the games being scored. The frozen learned policy is a pre-existing research component; the new terminal assessment branches postdate its training. Samples are a convenience panel of actual competing proposals.",
+    "actor": "Use the fixed full-menu actor and value head from November 16. Supply the focal actor with its genuine transcript at time of choice. Supply the hypothetical opponent only its sampled initial private view, prior own castling rights in that world and subsequent observations. Both simulated seats remember latest visible pieces or empties and receive the legal menu generated from their observations. Process both simulated private views following each move. Stop at official king capture/exposure, stalemate, 50-move or repetition rules, counting repetitions only from the sampled root forward. For a live six-ply leaf evaluate both players from their own current memories and average in focal point units.",
+    "budgets": "Use 400 milliseconds per selector and per private history/seed, on a single logical CPU. Charge all private-history processing and query setup after loading the shared model and input. One arm ends at six plies (including forced move), the other at actual terminal. Schedule shuffled cycles through the logged roots so a whole pair is publishable as soon as finished. Use the same root order and indexed random uniforms across alternatives and horizons. Alternate the first simulated alternative. Only complete two-action pairs count. Stop scheduling at 395 ms and retain the latest complete estimate by 400 ms. Default to the archived choice on no pair or a predicted gain at most 0.03; retain a first-short-pair control. Use three independent forecast seeds for timing and repeatability, with a per-position alternating method order. Do not choose the best seed. Record work, elapsed, full and incomplete trajectories, selected moves, effective root coverage and within-position agreement. Model scores and choices must be committed before reading evaluation branches.",
+    "grading": "Evaluate actual terminal point difference at the same private decision using prior audited paired branches against frozen v5 and Misty Resolve. Average the three independent recommendations; each is an estimate of deployment with one 400ms budget. Report separately for the two held panels and defenders. Cluster by origin family. For the missing twin branch repeat the full calculation with zero, half, and one point; treat its family as absent in the primary complete-case analysis. A playing experiment requires positive lower two-sided 95% paired bootstrap bounds on the primary panel versus both v5's recorded proposal and the equal-budget terminal arm; nonnegative mean on each defender and positive mean in the secondary panel for both contrasts; at least 90% of decisions have a completed short pair, with no illegal predictions or invalid private inputs. Report all time overruns and startup failures. This stage qualifies an algorithm only; game scores from the initial position require a separate screen.",
+    "independent_repeat_check": "In the four-repeat middlegame archive, independently grade the first two proposals under each defender by leave-one-seed-out. Compare using one, two, and all three other terminal point pairs to select (ties favor the original). Average all combinations at each count, never tune on the reserved repeat. Report family-paired CIs and the native reference. These are offline upper-information diagnostics without tournament time limits.",
+    "milliseconds": 400,
+    "seed": 936311313,
+    "forecastRepeats": 3,
+    "horizon": 6,
+    "model": "results/local-full-menu-search-fit-2026-11-16-v1/player.json",
+    "twins": "benchmarks/plans/sketch5-twin-action-advantages-2026-11-18-v1.json",
+    "middle": "benchmarks/plans/sketch5-middlegame-exchange-transfer-2026-11-16-v1.json",
+    "workers": 24
+  }
+}

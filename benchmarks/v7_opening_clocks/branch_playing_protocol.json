@@ -1,0 +1,11 @@
+{
+  "id": "local-v7-branch-playing-2026-11-22-v1",
+  "qualification": "local-v7-branch-preparation-2026-11-22-v1",
+  "question": "At the same opening allowance, does planning after we choose our move improve the eventual result over using the allowance after the opponent replies?",
+  "arms": ["off", "late", "split"],
+  "allocation": "On own turns 2, 4, 6 and 8, both active arms earn 0.60 seconds after an ordinary completed search with 90 seconds bank and 2 seconds deadline headroom. Split runs the qualified post-choice branch preparation and saves the remaining allowance. Late saves the whole allowance. On the immediately following turn only, if the assigned move was actually played, spend the saved allowance in the native search after construction. Divide the spend by 1.1 to allow for the native 10 percent settling interval, preserve a 250ms publication margin and never delay an earlier move just to match clocks. Report measured spend, clipping, expiration and actual clocks. Extra work may also change trees, future actions and clocks.",
+  "comparators": "Natural 180+2 full games, both focal colors against frozen submitted v7, the original frozen Mac Adaptive and the official capture-first player. Two fresh base seeds per opponent starting at 2473651001, 2473651101 and 2473651201. Three arms per opponent, color and seed, giving 36 games. Within each assignment use identical color-specific RNG seeds across arms. Three local CPU lanes under the compute lock. Count every forfeit, no rerolls. Stop for investigation on replay/provenance errors.",
+  "evaluation": "Require off parity on six fixed-work releases. Independently check the boards and clocks, earned and spent allowances, and next-root receipts. This small comparison justifies a larger fresh Linux field trial only if all 36 finish, neither side forfeits, the split arm actually uses prepared roots against every style, at least one active following credit is used against every style in both active arms, and split scores at least as many points as both other arms with a strict gain over at least one. Report by opponent even on failure. Promotion still requires independent general-strength evidence. Do not pool the 12 diagnostic prefixes with the full games.",
+  "firstSeed": 2473651001,
+  "opponents": ["v7", "adaptive", "capture"]
+}

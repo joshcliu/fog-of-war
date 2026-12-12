@@ -4,6 +4,7 @@ This does not reclassify the failed 24-game screen. No rebuild, parameter
 selection, automatic promotion, resume, seed replacement, or outcome stopping.
 """
 from datetime import datetime, timezone
+import argparse
 import json
 import os
 from pathlib import Path
@@ -23,6 +24,20 @@ from run_aux_recovery_study import game_review
 PLAN = ROOT / 'benchmarks/plans/sketch5-aux-recovery-100-2026-10-27.json'
 
 
+def revalidated_lock(original, updates):
+    """Explicit launcher-only provenance revision; never rewrites an old lock."""
+    result = {'expectedFilesSha256': dict(original['expectedFilesSha256'])}
+    for path, spec in updates.items():
+        if path != 'scripts/remote_worker.py':
+            raise ValueError('Only the independently reviewed launcher may change')
+        if result['expectedFilesSha256'].get(path) != spec['previousSha256']:
+            raise ValueError('Unexpected original launcher hash')
+        if sha(ROOT/path) != spec['currentSha256']:
+            raise ValueError('Unexpected current launcher hash')
+        result['expectedFilesSha256'][path] = spec['currentSha256']
+    return result
+
+
 def paired_scores(games):
     pairs = {}
     for game in games:
@@ -36,6 +51,11 @@ def paired_scores(games):
 
 
 def main():
+    global PLAN
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--plan', type=Path, default=PLAN)
+    args = parser.parse_args()
+    PLAN = args.plan if args.plan.is_absolute() else ROOT/args.plan
     plan = json.loads(PLAN.read_text())
     out = ROOT / plan['output']
     out.mkdir(exist_ok=False)
@@ -60,7 +80,9 @@ def main():
             save(out / 'hardware.json', hardware_gate())
             deadline = time.monotonic() + plan['resources']['hardWallSeconds']
             verify_files({'expectedFilesSha256': plan['expectedFilesSha256']})
-            old_lock = json.loads((prior / 'locked-artifacts.json').read_text())
+            original_lock = json.loads((prior / 'locked-artifacts.json').read_text())
+            old_lock = revalidated_lock(original_lock, plan.get('infrastructureUpdates', {}))
+            save(out/'infrastructure-review.json', plan.get('infrastructureUpdates', {}))
             baseline_lock = json.loads((incumbent.parent / 'locked-plan.json').read_text())
             verify_files(old_lock)
             verify_files(baseline_lock)
@@ -81,7 +103,8 @@ def main():
                 raise ValueError('Candidate binary changed')
 
             files = [PLAN, Path(__file__), ROOT / 'tests/test_coverage_value_study.py',
-                     ROOT / 'tests/test_aux_recovery_extended.py']
+                     ROOT / 'tests/test_aux_recovery_extended.py',
+                     ROOT / 'tests/test_aux_recovery_revalidation.py']
             locked = {'expectedFilesSha256': dict(old_lock['expectedFilesSha256'])}
             locked['expectedFilesSha256'].update({str(p.relative_to(ROOT)): sha(p) for p in files})
             save(out / 'locked-artifacts.json', locked)
@@ -105,6 +128,10 @@ def main():
                              '-p', 'test_aux_recovery_extended.py', '-v'], 'preflight/pair-tests', 180)
             if check['returncode']:
                 raise ValueError('Extended evaluation pairing regression failed')
+            check = execute([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests',
+                             '-p', 'test_aux_recovery_revalidation.py', '-v'], 'preflight/provenance-tests', 180)
+            if check['returncode']:
+                raise ValueError('Launcher-only provenance regression failed')
             verify()
             save(out / 'preflight/summary.json', {
                 'passed': True, 'rebuild': False, 'newCandidateTestsNeeded': False,

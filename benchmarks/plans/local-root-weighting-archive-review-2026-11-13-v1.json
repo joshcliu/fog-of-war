@@ -1,0 +1,27 @@
+{
+  "id": "local-root-weighting-archive-review-2026-11-13-v1",
+  "registeredAt": "2026-11-13T19:28:00.286091+00:00",
+  "runner": "benchmarks/root_weighting/archive_review.py",
+  "output": "results/local-root-weighting-archive-review-2026-11-13-v1",
+  "studyProtocol": "benchmarks/plans/sketch5-root-weighting-qualification-2026-11-13-v2.json",
+  "closedStatus": "results/root-weighting-final-status-20261113-v2.json",
+  "wallSeconds": 1200,
+  "resources": {
+    "host": "local",
+    "threads": 1,
+    "computeSlot": true
+  },
+  "preconditions": "Exact remote supervisor absent, completed exit0 and clean terminal; one fetch of closed outputs before auditing. Never run against a live archive.",
+  "purpose": "Independently reconstruct source bindings, every replay/clock/outcome, root orientation/visibility/labels, paired weights/metrics and the original qualification gate. No changed thresholds, model selection or neural inference.",
+  "stoppingRule": "Preserve all failures and inputs; no rerolls or automatic integration.",
+  "hashes": {
+    "benchmarks/root_weighting/archive_review.py": "b08c0347c5a0b9f227b19285792303c2721f584b86a953b5c5c2950d5dca619d",
+    "benchmarks/root_weighting/archive_contract.py": "d34d5184be2920613c992865c9d788fb63c7e2473ae3cc49112a15f639b71b2a",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/submission_analysis/root_likelihood_review.py": "72c787b684c4a12a90cb8e6cf688fa114aa515f73fc88f8ca0211e071b0dadfd",
+    "benchmarks/submission_analysis/root_likelihood_diagnostic.py": "af0cf8cfcb9436a88fea5f8dc19e63b7cc06e9af4d3feb8947762751972d99fd",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/plans/sketch5-root-weighting-qualification-2026-11-13-v2.json": "78dcba63d803b8a26c5349324ccb732e67b2e31ce3904fe8c1418e2822584aae",
+    "results/local-root-weighting-archive-contract-2026-11-13-v1/review.json": "374e0d5b494eb9f713002e67bfca3085e6141778387cb310fca52c7f5b61c791"
+  }
+}

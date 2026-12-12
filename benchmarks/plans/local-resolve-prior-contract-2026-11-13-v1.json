@@ -1,0 +1,28 @@
+{
+  "id": "local-resolve-prior-contract-2026-11-13-v1",
+  "registeredAt": "2026-11-13T12:57:02.768508+00:00",
+  "runner": "benchmarks/belief_runtime/prior_contract.py",
+  "output": "results/local-resolve-prior-contract-2026-11-13-v1",
+  "purpose": "Qualify a finite-root positive prior compiler against exact two-action Resolve games before any trained model or playing-bot integration.",
+  "seed": 101200001,
+  "matrixCases": 24,
+  "iterations": 20000,
+  "maximumExactGap": 0.01,
+  "archive": "dist/fogitos-selected-2026-11-13.zip",
+  "gadgetMember": "correctness/source/src/fow_chess/cfr/gadget.py",
+  "gadgetSha256": "6e7d4f5c92613c0f18b3af7b58f7a1d29088c1414c77562fea5673e54a5643a2",
+  "resources": {
+    "host": "local",
+    "threads": 1,
+    "computeLock": "results/.compute-slot.lock",
+    "wallSeconds": 240
+  },
+  "gate": "All24exact finite-game gaps<=0.01,128uniform/default packaged-gadget updates identical, all permutations/duplicate-mass/endpoint/finite-input/atomic-deadline contracts, immutable input hashes. This is engineering evidence only.",
+  "stoppingRule": "Preserve first failure; no parameter changes or rerun into same output. Do not access trained models or change the live inventory-learning protocol, defaults, bot/package or source lock. New model integration needs its prediction gate and a separate protocol.",
+  "hashes": {
+    "research/resolve_prior.py": "f9f63e7f67310bf970313e5ec743c2db97f1154c42164f47c27e8f45499f0696",
+    "benchmarks/belief_runtime/prior_contract.py": "5e9c1f0d7eb7db0734df3787509a33637351adc362ad83a23d03360758b4dd04",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "dist/fogitos-selected-2026-11-13.zip": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d"
+  }
+}

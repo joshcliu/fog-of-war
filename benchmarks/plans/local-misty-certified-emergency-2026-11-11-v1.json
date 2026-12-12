@@ -1,0 +1,95 @@
+{
+  "id": "local-misty-certified-emergency-2026-11-11-v1",
+  "registeredAt": "2026-11-11T10:23:36.791236+00:00",
+  "output": "results/local-misty-certified-emergency-2026-11-11-v1",
+  "hypothesis": "An emergency-only immediate-royal-capture/certain-visible-loss filter prevents concrete arena blunders without changing search decisions or assuming unknown squares are empty.",
+  "rationale": "New development arena logs8nuyq4pi/4yyjj12b confirm zero current boards, pending enumeration and alphabetical emergency choices. Earlier exposure policy failed activation on an older cohort; this is a separately bounded current-version validation, not a reroll or expanded old gate.",
+  "candidate": "policy.choose enabled only for recorded source emergency. Prefer an immediately visible king capture; otherwise retain raw choice unless it provably permits an immediate visible king capture; then select first UCI legal action without that certificate. If all certified or deadline expires retain original.",
+  "selection": "First six uncached, nondevelopment games per color from frozen arena-v4 metadata pages, preserving order and ignoring outcomes. No additional pages, cases, retries or replacement.",
+  "cases": [
+    {
+      "id": "hwyd5m0z",
+      "side": "white",
+      "version": 4
+    },
+    {
+      "id": "t6iifs4l",
+      "side": "white",
+      "version": 4
+    },
+    {
+      "id": "o050hxho",
+      "side": "white",
+      "version": 4
+    },
+    {
+      "id": "rygpodbc",
+      "side": "white",
+      "version": 4
+    },
+    {
+      "id": "e8s21w5g",
+      "side": "white",
+      "version": 4
+    },
+    {
+      "id": "iebsms2f",
+      "side": "white",
+      "version": 4
+    },
+    {
+      "id": "lbfy0i87",
+      "side": "black",
+      "version": 4
+    },
+    {
+      "id": "vcpkq3yr",
+      "side": "black",
+      "version": 4
+    },
+    {
+      "id": "u30azemi",
+      "side": "black",
+      "version": 4
+    },
+    {
+      "id": "zlb7ini8",
+      "side": "black",
+      "version": 4
+    },
+    {
+      "id": "uozx2gju",
+      "side": "black",
+      "version": 4
+    },
+    {
+      "id": "2pt3ycso",
+      "side": "black",
+      "version": 4
+    }
+  ],
+  "perDecisionSeconds": 0.02,
+  "elapsedLimitSeconds": 0.05,
+  "minimumUsefulGames": 2,
+  "diagnosticGate": "At least two distinct held-out games with an immediate loss avoided or immediate win newly taken; zero false certificates, illegal moves, non-emergency changes, introduced immediate losses or deadline failures. Verify final telemetry and private observations against public replays. Early stderr tail truncation recorded.",
+  "resources": "Deliberate local CPU-only fixed-history diagnostic under compute_slot; no engine calls or search. Six unit contracts first. Two-minute study cap. Remote learning remains unchanged.",
+  "stoppingRule": "Any correctness/provenance/clock failure stops review; a failed activation gate means no game launch or additional traces. No parameter tuning or gate revisions.",
+  "nextIfPassed": "Separate whole-controller integration/default-off parity/deadline preflight, then new eight safety and24-game balanced-color screen against frozen repaired Misty under unchanged budgets, fresh seeds,15points and zero either-side forfeits. This diagnostic alone does not authorize promotion.",
+  "newGames": 0,
+  "strengthEvidence": false,
+  "defaultsChanged": false,
+  "pins": {
+    "benchmarks/misty_certified_emergency/policy.py": "41a6e6683900c1166db3439622c8e9d37deefb68d60ae96dbbe880aa433b715f",
+    "benchmarks/misty_certified_emergency/study.py": "a017d5dd0e863a39231984dccb0374cd81860a8b78d266349d4049f9ee237dde",
+    "benchmarks/misty_certified_emergency/collect.py": "b8d86b225a6073df5ab4f1863504d8a048e68aea6e69671cced4459b6cb9c3fe",
+    "tests/test_misty_certified_emergency.py": "3b115171a2df5480160d77a77494f141c6eb7ae5f490e2d13a5c43d17ce899f2",
+    "research/selfplay/private_tactics.py": "817bc51848ea6a2218687ab6e4c813be61c66023d875c4ddd1d4f11d447c7f6f",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a",
+    "submission/fogitos_v5/arena_logging.py": "2ca9e3ac0fb7381fc61a3113f107ca8e87d969b1f6c2ffbfc94d2bb8442b755c",
+    "results/arena-goal-2026-11-11/collection-protocol.json": "ef02165ad307ef1a49dab06ec7ce1fa9a9c665f4808df78b67132cf1bc948ee4",
+    "results/arena-goal-2026-11-11/replay-selection.json": "5bd82d64294e3983df43f7fa156502ad8285f59db796ae3cc5be41e809ee9423",
+    "results/arena-goal-2026-11-11/pages/5-white.json": "0892dc2ef2e5b97b2f15efa9926a0faa056cee492556eaa7bd6f44747867c6ef",
+    "results/arena-goal-2026-11-11/pages/5-black.json": "dfc98183518b58dc00ae46cbea1d66aa0760e62295010529263cfce2f9d9b21c"
+  }
+}

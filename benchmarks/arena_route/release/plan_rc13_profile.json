@@ -1,0 +1,37 @@
+{
+  "id": "arena-route-rc13-profile",
+  "registeredAt": "2026-11-28",
+  "question": "Where does an expansion worker's time go? (timing counters only)",
+  "rationale": "Top arena bots spend 4 to 7 seconds a move for their first 30 moves; Fogitos leaves a median 172 of 180 seconds unused. But in this search the boards carried over from the previous tree are never limited: in v8-rc2's 17,590 confirmation searches 17% started from more than 4,096 carried boards, took a median 1.5 s to set up and then ran a median 65 solver passes (282 when fewer than 64 boards were carried); with four-second searches 17% of searches ran a median 29 passes or fewer. Most carried boards (about 70%) are ones we already know to be impossible and are kept only for the opponent's side of the game. arena-route-clock-share-2026-11-28-v1 was stopped after its first games to run this combined design.",
+  "intervention": "Same package in every arm (release/v8-rc11). Clock: t1 arms use the release default; bank arms set the search limit to (bank - 30) / 20 seconds, at most 8 and never below 1, count set-up time against it and let the solver stay off the tree up to 0.25 s. Carried boards: A keeps no more impossible boards than consistent ones (never fewer than 64); B keeps at most the 256 likeliest consistent boards and the 256 likeliest impossible ones.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc13",
+  "arms": {
+    "t1": {
+      "env": {}
+    },
+    "bank": {
+      "env": {
+        "FOW_SEARCH_CAP": "8",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1"
+      }
+    }
+  },
+  "opponent": "Release candidate v8-rc2 at its submitted settings.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+  "pairsPerArm": 2,
+  "firstSeed": 2714890001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side.",
+  "stoppingRule": "Play all 1,200 games; arms interleaved by pair.",
+  "reading": "Main effects pool arms: clock (bank arms against t1 arms, 600 games each) and carried boards (A or B against none, 400 games each), with paired bootstrap intervals; then each arm. Also seconds per move by move number, lowest clock, forfeits, solver passes and positions expanded per search, set-up seconds, boards dropped, material lead at plies 40 and 60, peak memory.",
+  "limits": "Lanes give the thinking bot four hardware threads; the arena gives two cores. One opponent. Six arms of 200 games can only show large single-arm differences."
+}

@@ -1,0 +1,40 @@
+{
+  "id": "local-v6-twin-match-2026-11-20-v1",
+  "output": "results/local-v6-twin-match-2026-11-20-v1",
+  "platform": "mac",
+  "brain": "results/local-v6-twin-reply-search-2026-11-20-v1/brain",
+  "native": "results/local-v6-playing-allocator-contract-2026-11-20-v1/native",
+  "stockfish": "reference/assets/stockfish14",
+  "rounds": 24,
+  "workers": 3,
+  "pairs": 2,
+  "firstSeed": 1941977000,
+  "safetySeed": 1941976900,
+  "cells": [
+    [
+      "same",
+      "reserve"
+    ],
+    [
+      "blind",
+      "reserve"
+    ],
+    [
+      "same",
+      "blind"
+    ]
+  ],
+  "clock": "180+2, full games with fixed 24 solver rounds",
+  "hypothesis": "Completing an opponent reply menu when two moves are privately indistinguishable helps beyond completing an arbitrary menu. The blind control has identical scheduling opportunities but can spend them in additional positions.",
+  "decision": "Twelve engineering games, two seeds per color per condition. Require complete replays, valid private-history expansion telemetry, activation in both colors for both candidates and zero forfeits to dispatch Linux. All scores descriptive and do not select variants. Earlier four normal-clock games and 108 fixed-work release comparisons are separate.",
+  "hashes": {
+    "results/local-v6-twin-reply-search-2026-11-20-v1/brain": "cc792b2f3085685b7eafdc0936d762bd94ee5f13dec7925fec8784509bca9dc4",
+    "results/local-v6-playing-allocator-contract-2026-11-20-v1/native": "efb14769ab3625891b875f6d11dfcb1c407ea3e6a7929aedbb0950ce32fa30fc",
+    "reference/assets/stockfish14": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7",
+    "benchmarks/v6_search_allocation/twin_match.py": "825e64f2b041795b446b495f828e8ec3d4f5460448869b2c25cc04519de516ca",
+    "benchmarks/v6_search_allocation/twin_study.py": "80e035f13dd95b93a21830a7194b5e9809af5e8feb9e0b3ffcc364ec62301e3f",
+    "benchmarks/v6_live_forks/family.py": "fc6a2d95be5974985a0212e44b68cc2d87379651b6f8e094edbc91e16d5703cf",
+    "benchmarks/v5_deadline_reserve/player.py": "75e573f90c495459b8f3d0c8bcaabb9b37b05aa8f2e89aaa6a8d1caa9b64fed0",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be"
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "id": "sketch5-banked-recovery-2026-11-14-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-14T23:14:00.939887+00:00",
+  "output": "results/sketch5-banked-recovery-2026-11-14-v1",
+  "nativeBuild": ".build/streaming-witness-20261113-v1",
+  "python": ".build/misty-system-allocator-v1/venv/bin/python",
+  "hashes": {
+    "benchmarks/suffix_witness/banked_recovery.py": "2fab00253c0164b1a93f4f296b380603acbb85f4c363ea2016dd1c08962b614c",
+    "benchmarks/suffix_witness/probe_v3.py": "8749672a4a2cb5e97aeeb2444a1920b16072365b53c7a6a3f92f2267911b6fe1",
+    "benchmarks/suffix_witness/streaming_probe.py": "cef6a12c7bcb4ccc589db1c333dd9f5349c4ae699569c501d645302b1d0a0dec",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/plans/sketch5-recovery-confirmation-2026-11-13-v1.json": "fdb97c01f61d891f62eeb4c2f69f71cbbb12fe86f0734f5c286b36179e83d754",
+    "benchmarks/plans/sketch5-submission-composition-2026-11-13-v1.json": "6745127a47c98e5d8f2d8311efeed49c1a473719ba2d5c761c00267b65cc6112",
+    "results/local-banked-recovery-2026-11-14-v1/discovery-population-auxiliary-101220003-white/follow.json": "8a1e6f4524659c253c460d0e44d0a69e048ef3270b8cb20cea5fb5d4a507a31c",
+    "results/local-banked-recovery-2026-11-14-v1/discovery-population-auxiliary-101220003-white/private.json": "c9511e48819e44826debb57b20c9a39594fad9637f08ff840537c413a3915ee8",
+    "results/local-banked-recovery-2026-11-14-v1/discovery-population-misty-idle-101220206-black/follow.json": "4de14fd37175e0566e302267cb5a5e038f0bb27f4000d0dac8e65dc80fe3bc18",
+    "results/local-banked-recovery-2026-11-14-v1/discovery-population-misty-idle-101220206-black/private.json": "07f8620fc1620e774107de69d370d96ce281e5445783a9da2e37248816296094",
+    "results/local-banked-recovery-2026-11-14-v1/discovery-population-auxiliary-101220007-white/follow.json": "143419cefc2ef3fcfc535df8739f8928b0669850dcab902db0d1998bcf9c1788",
+    "results/local-banked-recovery-2026-11-14-v1/discovery-population-auxiliary-101220007-white/private.json": "6e1c8d9e028d6b74b0585c16fa31cc65812869ecfc47a85fd217c68a76152852",
+    "results/local-banked-recovery-2026-11-14-v1/discovery-population-misty-idle-101220207-black/follow.json": "e2c8043534037e0cf189d8ded35c2d263b4b28327444fdee3dc479fc1c4688ad",
+    "results/local-banked-recovery-2026-11-14-v1/discovery-population-misty-idle-101220207-black/private.json": "4129f381372538ecb322d23d6f509ee6a6a33e08677ace450d3a53586203c76b",
+    "results/local-banked-recovery-2026-11-14-v1/discovery-population-misty-idle-101220209-black/follow.json": "5827041579164e7f176e509ea5f7db1f652bb21aceda61ab14580455e8d1fb03",
+    "results/local-banked-recovery-2026-11-14-v1/discovery-population-misty-idle-101220209-black/private.json": "f40a2c823f3616bea1e7368c0dca164adc08705da6b99914abbaab4142d94c23",
+    "results/local-banked-recovery-2026-11-14-v1/discovery-population-misty-idle-101220211-black/follow.json": "53b02a6daf6aa2163d0d5c1d8038b2251588f4f3f10625b0e475d6654b37fb5a",
+    "results/local-banked-recovery-2026-11-14-v1/discovery-population-misty-idle-101220211-black/private.json": "ce65b5b53b707164a24280402248fa46b72ba35fe6d0bff5dcf111804a385ae4",
+    "results/local-banked-recovery-2026-11-14-v1/discovery-population-misty-resolve-101220112-black/follow.json": "53d8eda5db481258d9dd83b6808ca4af700099b477f3c611f6f7502d05820809",
+    "results/local-banked-recovery-2026-11-14-v1/discovery-population-misty-resolve-101220112-black/private.json": "7cb7876020b250871daa5f5789080a3bcf3e3a6d75c066a9aae09fd6e7c51ae7",
+    "benchmarks/plans/sketch5-public-shortlist-origins-2026-11-14-v1.json": "11432772a97f508d288c0a55b59285cd6925fcd5fc17929872351095cd0c9f4d",
+    "results/local-banked-recovery-2026-11-14-v1/replication-population-auxiliary-2199132005-black/follow.json": "2de8c15e7c9b8c33b18120e095593ea71df461c801f0c1504289d1c9498d10ea",
+    "results/local-banked-recovery-2026-11-14-v1/replication-population-auxiliary-2199132005-black/private.json": "e385985e2f8414330cc82118f46e3b0978560578b77604b46f917e608e84a009",
+    "results/local-banked-recovery-2026-11-14-v1/replication-population-auxiliary-2199132011-white/follow.json": "539ac488141d831ed8e43c549eb967202cbe8fa14a1f8dad1f66654a1b65f658",
+    "results/local-banked-recovery-2026-11-14-v1/replication-population-auxiliary-2199132011-white/private.json": "73daa8502fffd796bcc78ea1f0c17527851277f8ec61735a2c3f6fde2657eb22",
+    "results/local-banked-recovery-2026-11-14-v1/replication-population-misty-resolve-2199132101-black/follow.json": "18d8deca432e49151d32e0090ac76b33f42de1a12ab49bc9f9a86a72f312ec60",
+    "results/local-banked-recovery-2026-11-14-v1/replication-population-misty-resolve-2199132101-black/private.json": "2cbc784334dff79baa7695f81b1d1a66fc4e2615c926f57184493c2399d9e1a7",
+    "results/local-banked-recovery-2026-11-14-v1/replication-population-misty-resolve-2199132104-black/follow.json": "20c2934307c3db7dea26d22b6284c1908e138f8a46c593de1bec8d131b226411",
+    "results/local-banked-recovery-2026-11-14-v1/replication-population-misty-resolve-2199132104-black/private.json": "827b49c5173ff37079fc2782afa43a78734f24f3fec27983adbb2b47ac2c25fb",
+    "results/local-banked-recovery-2026-11-14-v1/replication-population-misty-idle-2199132201-white/follow.json": "a65ef128611091777ef39bc99577c9005e1d18c15977cb21336f833b6618b359",
+    "results/local-banked-recovery-2026-11-14-v1/replication-population-misty-idle-2199132201-white/private.json": "3114f4b25c986bc9427ac58ae5f3af24ca583c079433d1e8bfec63bea15cee67",
+    "results/local-banked-recovery-2026-11-14-v1/replication-population-misty-idle-2199132202-black/follow.json": "5c0294d85e48bf1d6c8f0cec041a1eebdadff51511c8b7addb563c609292a886",
+    "results/local-banked-recovery-2026-11-14-v1/replication-population-misty-idle-2199132202-black/private.json": "c4071ab9dd8e75804c63fe61b5d6ab8673002305adeb5fb61b214eb642192d9b",
+    "results/local-banked-recovery-2026-11-14-v1/replication-population-misty-idle-2199132203-black/follow.json": "dcfb7b2b3d77e99aae1ed643e891aca15bbdda58f1940841793922fa79300e70",
+    "results/local-banked-recovery-2026-11-14-v1/replication-population-misty-idle-2199132203-black/private.json": "29a5af761465a1b63b876f7348902a185a8dfe5269e7bf2b3e7dbc30613e7186"
+  },
+  "remoteHashes": {
+    ".build/streaming-witness-20261113-v1/native/fow_rust/fow_rust.cpython-314-x86_64-linux-gnu.so": "5cf048153d949f4f647f5529164b83bdf89e174d4b6c84d4913349de7188e3d6",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220003-white/game/candidate.jsonl": "cc9575402cc1dcfd11a58a0c8322edc735a2b8fb3e13a36088d9fae05685eacf",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220003-white/game/replay.json": "8ee47daf4f55c40a94e448c97f278931713c3924e488b8b569a007846f4c499d",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220003-white/game/audit.json": "eb8254c248531df323b33f4a8d282c5b57f94590d4d3b76bd139796b3af8b5a9",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220206-black/game/candidate.jsonl": "97187c91286b70972d3e208b4ee67fc208b233c90bbcc17b5623ed28c98edd4a",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220206-black/game/replay.json": "41d1dc4c6897dc9fd388f52298b358df4bdbca00da05e6125f00f9ca0ca0103d",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220206-black/game/audit.json": "ca107f0721da8e4726480d66fb1ccfcab9f31910a77d5f8a6212266274bd9e2d",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220007-white/game/candidate.jsonl": "87d952b89724b1901fe838cda5fbfdf3add1c47c9c51f9e9fa882ec6e6ac6193",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220007-white/game/replay.json": "ea267833e37307211f0d6a8be6fe12f6d59ae09494eaa0090cb5171bec5f7ed2",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220007-white/game/audit.json": "88fa86338c8b793fd13af7fa1addf34ba2fe8ddea5f558bb05abb4d386094e6d",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220207-black/game/candidate.jsonl": "55199672e8de0d3eb8046419853e97dfedf9be8c5d19c59e2c9301600ae0bb8b",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220207-black/game/replay.json": "24e5ad9956e19b37c7e299b4197a53ff557a375e709f43ff88103af05fd752a4",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220207-black/game/audit.json": "b752e48e6f10b240a237c1526b61698e3ba2f525174bb8572e9cec404128932e",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220209-black/game/candidate.jsonl": "a59d81c481b535710977e18f57f6e233b2021e9e28be2858bf92d1ff1a032733",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220209-black/game/replay.json": "7c6f009a8ed5a0a006d1c3273793bce48fa05caaef2bea80da559477441ae8da",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220209-black/game/audit.json": "ffcc4eb7005efabbe6ec419851f3c0f5cfe3d4c301dd6322c5546653b629c8e9",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220211-black/game/candidate.jsonl": "d02ad78407cba3c20dc001a144e19968d2e9300e3a5f2a5f9c3629d35307b9e2",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220211-black/game/replay.json": "8ad672813bb4310b9702e5856303cd56db89afc887bdd103e0db9c685230a4dd",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220211-black/game/audit.json": "f9c7cc27bffce39b440f0eff30beb65a4c0d494bd020f5045c5ade6b0a9035be",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220112-black/game/candidate.jsonl": "3d65c17d66898685ec235d2d4a77fcad2bc736c7647fbb04142bba913da1aa22",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220112-black/game/replay.json": "d4e6b0b60b767c928ebb51e94bd786912570153ba7df1c8955eac6f82ac8c136",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220112-black/game/audit.json": "9a5a933f4305b9c08a72d74fcfb879cf8a8163726e2bf762d3476e075f0b4d02",
+    "results/sketch5-public-shortlist-origins-2026-11-14-v1/population-auxiliary-2199132005-black/game/candidate.jsonl": "e7845cff6aad1158bdfca81eb1f8812e711084aba5dcbc6d7d8dd0d6679e9700",
+    "results/sketch5-public-shortlist-origins-2026-11-14-v1/population-auxiliary-2199132005-black/game/replay.json": "e417cf0be7b713305a8c3f03d6fb30feb2b6d7fae1998bf426605246f1cab88d",
+    "results/sketch5-public-shortlist-origins-2026-11-14-v1/population-auxiliary-2199132005-black/game/audit.json": "30b69ded53f67fba1ab8d8e79f9ae400e7c56d83e37c4d7f5b1463fd00d8500c",
+    "results/sketch5-public-shortlist-origins-2026-11-14-v1/population-auxiliary-2199132011-white/game/candidate.jsonl": "a1db7010e65e7f80652f70671e4fe1679e5532803ca9ba35c597b9dffc172750",
+    "results/sketch5-public-shortlist-origins-2026-11-14-v1/population-auxiliary-2199132011-white/game/replay.json": "a64d4ff6be5034ef7ea967752dce9436f0fd2666f7d30275087ea47df24680cb",
+    "results/sketch5-public-shortlist-origins-2026-11-14-v1/population-auxiliary-2199132011-white/game/audit.json": "536221638a9334d219b26a767ac2f232e1acd24308b11c440971ded35b749de2",
+    "results/sketch5-public-shortlist-origins-2026-11-14-v1/population-misty-resolve-2199132101-black/game/candidate.jsonl": "71e9c13810f7a2203031c290e6a1212085a7b5eceb7406ad860c78998b6cbe77",
+    "results/sketch5-public-shortlist-origins-2026-11-14-v1/population-misty-resolve-2199132101-black/game/replay.json": "c42c13a166c86da2011317ed767c0f52e9369994b5aaff9be28415452dae8ad9",
+    "results/sketch5-public-shortlist-origins-2026-11-14-v1/population-misty-resolve-2199132101-black/game/audit.json": "1c5efe15004516664b96466125eba272d437294c5aa559d52ed9cd68e923bc47",
+    "results/sketch5-public-shortlist-origins-2026-11-14-v1/population-misty-resolve-2199132104-black/game/candidate.jsonl": "61a3765825d15ec961bb0c23ab0bd24eb5a6b3bf935c6b6740496f8a39b53065",
+    "results/sketch5-public-shortlist-origins-2026-11-14-v1/population-misty-resolve-2199132104-black/game/replay.json": "b68f4d9321ef266e0a327c4597392ac58c12c2095108751995d393b17e0139bd",
+    "results/sketch5-public-shortlist-origins-2026-11-14-v1/population-misty-resolve-2199132104-black/game/audit.json": "f29b0e8b810c51964751aa931c180c18927a3486a5c036d88f33297f63d57083",
+    "results/sketch5-public-shortlist-origins-2026-11-14-v1/population-misty-idle-2199132201-white/game/candidate.jsonl": "d416da42433c9a7af606874ff48daa57e7526058da3f07806da5705b5f270357",
+    "results/sketch5-public-shortlist-origins-2026-11-14-v1/population-misty-idle-2199132201-white/game/replay.json": "cb8cbe2abf1e31ccbe2cd1dc09294c26296fc8934e5fb9f552c3d79157a57fbe",
+    "results/sketch5-public-shortlist-origins-2026-11-14-v1/population-misty-idle-2199132201-white/game/audit.json": "70811590250825af81f8f6af31bdef0c3e689bf192f75750ae2848824c552d34",
+    "results/sketch5-public-shortlist-origins-2026-11-14-v1/population-misty-idle-2199132202-black/game/candidate.jsonl": "9de07d5f24609131d0cd9173b39242c7a87ffeecb44b2d0cdd68e9060fe01d61",
+    "results/sketch5-public-shortlist-origins-2026-11-14-v1/population-misty-idle-2199132202-black/game/replay.json": "f800acad94bb507c9f5e9ae189759e697c24af6b896ab1ac8e923b24ebb1ab83",
+    "results/sketch5-public-shortlist-origins-2026-11-14-v1/population-misty-idle-2199132202-black/game/audit.json": "0cbf48b5712c5f62a88b8558ba3f3dc17b8903525e3e82db07d89265fa5efd60",
+    "results/sketch5-public-shortlist-origins-2026-11-14-v1/population-misty-idle-2199132203-black/game/candidate.jsonl": "16429a1c9d0ae4073df3b34009378447ecd2d515b29f43c38e0b8e4240f2c9c9",
+    "results/sketch5-public-shortlist-origins-2026-11-14-v1/population-misty-idle-2199132203-black/game/replay.json": "f5963fa5af7a929e06fb0f35260bf394925a546e6783c539be54d78dc76b0c9a",
+    "results/sketch5-public-shortlist-origins-2026-11-14-v1/population-misty-idle-2199132203-black/game/audit.json": "05ef06141ab1642abfa870fcc3451346107a25190893c99c46003bdf048db3a6"
+  },
+  "cases": [
+    {
+      "id": "discovery-population-auxiliary-101220003-white",
+      "cohort": "discovery",
+      "private": "results/local-banked-recovery-2026-11-14-v1/discovery-population-auxiliary-101220003-white/private.json",
+      "follow": "results/local-banked-recovery-2026-11-14-v1/discovery-population-auxiliary-101220003-white/follow.json",
+      "seed": 120410000
+    },
+    {
+      "id": "discovery-population-misty-idle-101220206-black",
+      "cohort": "discovery",
+      "private": "results/local-banked-recovery-2026-11-14-v1/discovery-population-misty-idle-101220206-black/private.json",
+      "follow": "results/local-banked-recovery-2026-11-14-v1/discovery-population-misty-idle-101220206-black/follow.json",
+      "seed": 120410001
+    },
+    {
+      "id": "discovery-population-auxiliary-101220007-white",
+      "cohort": "discovery",
+      "private": "results/local-banked-recovery-2026-11-14-v1/discovery-population-auxiliary-101220007-white/private.json",
+      "follow": "results/local-banked-recovery-2026-11-14-v1/discovery-population-auxiliary-101220007-white/follow.json",
+      "seed": 120410002
+    },
+    {
+      "id": "discovery-population-misty-idle-101220207-black",
+      "cohort": "discovery",
+      "private": "results/local-banked-recovery-2026-11-14-v1/discovery-population-misty-idle-101220207-black/private.json",
+      "follow": "results/local-banked-recovery-2026-11-14-v1/discovery-population-misty-idle-101220207-black/follow.json",
+      "seed": 120410003
+    },
+    {
+      "id": "discovery-population-misty-idle-101220209-black",
+      "cohort": "discovery",
+      "private": "results/local-banked-recovery-2026-11-14-v1/discovery-population-misty-idle-101220209-black/private.json",
+      "follow": "results/local-banked-recovery-2026-11-14-v1/discovery-population-misty-idle-101220209-black/follow.json",
+      "seed": 120410004
+    },
+    {
+      "id": "discovery-population-misty-idle-101220211-black",
+      "cohort": "discovery",
+      "private": "results/local-banked-recovery-2026-11-14-v1/discovery-population-misty-idle-101220211-black/private.json",
+      "follow": "results/local-banked-recovery-2026-11-14-v1/discovery-population-misty-idle-101220211-black/follow.json",
+      "seed": 120410005
+    },
+    {
+      "id": "discovery-population-misty-resolve-101220112-black",
+      "cohort": "discovery",
+      "private": "results/local-banked-recovery-2026-11-14-v1/discovery-population-misty-resolve-101220112-black/private.json",
+      "follow": "results/local-banked-recovery-2026-11-14-v1/discovery-population-misty-resolve-101220112-black/follow.json",
+      "seed": 120410006
+    },
+    {
+      "id": "replication-population-auxiliary-2199132005-black",
+      "cohort": "replication",
+      "private": "results/local-banked-recovery-2026-11-14-v1/replication-population-auxiliary-2199132005-black/private.json",
+      "follow": "results/local-banked-recovery-2026-11-14-v1/replication-population-auxiliary-2199132005-black/follow.json",
+      "seed": 120410007
+    },
+    {
+      "id": "replication-population-auxiliary-2199132011-white",
+      "cohort": "replication",
+      "private": "results/local-banked-recovery-2026-11-14-v1/replication-population-auxiliary-2199132011-white/private.json",
+      "follow": "results/local-banked-recovery-2026-11-14-v1/replication-population-auxiliary-2199132011-white/follow.json",
+      "seed": 120410008
+    },
+    {
+      "id": "replication-population-misty-resolve-2199132101-black",
+      "cohort": "replication",
+      "private": "results/local-banked-recovery-2026-11-14-v1/replication-population-misty-resolve-2199132101-black/private.json",
+      "follow": "results/local-banked-recovery-2026-11-14-v1/replication-population-misty-resolve-2199132101-black/follow.json",
+      "seed": 120410009
+    },
+    {
+      "id": "replication-population-misty-resolve-2199132104-black",
+      "cohort": "replication",
+      "private": "results/local-banked-recovery-2026-11-14-v1/replication-population-misty-resolve-2199132104-black/private.json",
+      "follow": "results/local-banked-recovery-2026-11-14-v1/replication-population-misty-resolve-2199132104-black/follow.json",
+      "seed": 120410010
+    },
+    {
+      "id": "replication-population-misty-idle-2199132201-white",
+      "cohort": "replication",
+      "private": "results/local-banked-recovery-2026-11-14-v1/replication-population-misty-idle-2199132201-white/private.json",
+      "follow": "results/local-banked-recovery-2026-11-14-v1/replication-population-misty-idle-2199132201-white/follow.json",
+      "seed": 120410011
+    },
+    {
+      "id": "replication-population-misty-idle-2199132202-black",
+      "cohort": "replication",
+      "private": "results/local-banked-recovery-2026-11-14-v1/replication-population-misty-idle-2199132202-black/private.json",
+      "follow": "results/local-banked-recovery-2026-11-14-v1/replication-population-misty-idle-2199132202-black/follow.json",
+      "seed": 120410012
+    },
+    {
+      "id": "replication-population-misty-idle-2199132203-black",
+      "cohort": "replication",
+      "private": "results/local-banked-recovery-2026-11-14-v1/replication-population-misty-idle-2199132203-black/private.json",
+      "follow": "results/local-banked-recovery-2026-11-14-v1/replication-population-misty-idle-2199132203-black/follow.json",
+      "seed": 120410013
+    }
+  ],
+  "design": "Use the first naturally exhausted main-belief turn of every full population game in two frozen 72-game release cohorts. Exactly one opportunity per game, regardless of outcome. Reconstruct most recent recorded exact checkpoint with at most 4096 states (or start position on retained-set mismatch), charge all setup. Resume one deterministic private-history cursor. Compare its outputs at 750ms to at most one third of remaining game clock with 2.25s minimum remaining; stop at 32 history-certified worlds or exhausted cursor. Audit full witness suffix, and separately advance the recovered pool on up to three recorded future own moves without retrospective truth; at most 750ms ordinary continuation processing per decision. Report feasible witnesses, diversity, one-time cost, and persistence on each cohort; actual-board membership and escape quality are offline labels. To proceed require at least one additional two-turn persistent rescue per cohort and at least three overall, integrity checks intact. Historical replay only, no strength claim. Reserve 100ms inside the one-third ceiling for the final native slice and export; abort on crossing the actual ceiling."
+}

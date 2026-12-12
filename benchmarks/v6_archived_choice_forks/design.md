@@ -1,0 +1,7 @@
+# Was escaping the move-54 net worth a game point?
+
+Diagnostic on the archived game control-2243702014-black. Compare White's original 54.Be3 with the legal 54.Kg2, named before new outcomes. The second move was selected in a retrospective true-board audit. Its result measures the opportunity on this one known position. It cannot validate a private move selector or a stronger bot.
+
+Replay the original private views, own actions and archived clocks for each side from move one into the frozen V6 laboratory worker. Use normal timed searches. Record differences from the original choices; supply the actual archived own action as feedback. The original process image is unavailable. Require the correct belief counts for both seats at their last decision and a complete searched focal endpoint. Restore the exact referee position, repetition history and pending private views, and charge both interventions the same historic decision cost. No referee board enters a bot.
+
+Use eight independently reconstructed prefix pairs in parallel with eight distinct registered future RNG seeds. Within each pair both alternatives fork the same process state for each side. Check the signatures and future RNG probes. Play both alternatives and every subsequent move to the ordinary 180+2 result with V6 on both sides. Count failures, report both scores, lengths and immediate survival. Do not discard a losing or drawn future. All uncertainty is within this game. This is separate from the prospective whole-game candidate match.

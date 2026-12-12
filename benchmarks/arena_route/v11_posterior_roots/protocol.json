@@ -1,0 +1,74 @@
+{
+  "id": "v11-posterior-roots-20261203-v1",
+  "base": "v11-rc12c",
+  "baseSHA256": "e52e9c333c926f580224cb5f3aeebc6c40a16fb3120261575af5eca85b5497ad",
+  "opponentHashes": {
+    "v11-rc12c": "e52e9c333c926f580224cb5f3aeebc6c40a16fb3120261575af5eca85b5497ad"
+  },
+  "candidate": "v11-posterior-roots",
+  "arms": {
+    "stock": {},
+    "warm": {
+      "FOW_POSTERIOR_ROOTS": "warm"
+    },
+    "cold": {
+      "FOW_POSTERIOR_ROOTS": "cold"
+    }
+  },
+  "lanes": 40,
+  "reservedCPUs": [
+    60,
+    61,
+    62,
+    63,
+    188,
+    189,
+    190,
+    191
+  ],
+  "opponentSeedOffset": 1000000,
+  "safety": {
+    "v11-rc12c": {
+      "pairs": 4,
+      "firstSeed": 4271000001,
+      "arms": [
+        "stock",
+        "warm",
+        "cold"
+      ]
+    }
+  },
+  "panels": {
+    "v11-rc12c": {
+      "pairs": 100,
+      "firstSeed": 4275000001,
+      "arms": [
+        "stock",
+        "warm",
+        "cold"
+      ]
+    }
+  },
+  "question": "Does replacing all own search roots from the current posterior improve tournament score? Conditional on this replacement, how much does subtree reuse contribute?",
+  "treatment": "Stock is the unmodified frozen submission on both seats. Both challenger arms draw up to 128 compatible boards, 96 highest priority plus up to 32 distinct sampled remainder, from the same frozen board weighting. Use matching witness/selector metadata and independent draw RNG. At most 256 opponent-only witness roots are separate. Warm reuses matching subtrees, cold discards them. Preserve all other search, tracking, tactical and clock settings. The independently trained model is excluded.",
+  "starts": "All arms play from the canonical initial board. Match policy seeds by player role across all three arms on both seat assignments, with independent opposing seed role offset. These are 100 seed blocks rather than 100 forced opening lines. Record the opening played and 2-, 4-, and 8-ply prefix agreement.",
+  "preflight": "Check prior code, frozen release, exact derived source diff, compiler and executable hashes, native fixture, six fixed-work stock/flag-off decisions, exact packaged two-seat test and freshness of seeds. Compare common-history roster, root masses and warm/cold restored subtrees in the native fixture.",
+  "safetyGate": "24 safety games at 45+1, separate seeds. All packages authenticated, no infrastructure errors/forfeits, native mode active in each color for both variants, warm reused at least one expanded subtree and cold observed expanded overlap while reusing zero; posterior size, matching rules and mass checks on every measured search. Otherwise stop and preserve all slots.",
+  "field": "600 full games at 180+2. Same frozen stock opponent for all arms. Interleave arm order within matched seed and color. Four hardware threads, two physical cores per lane; max 40 leased lanes, 8 GiB process limit. Stop new games on audit errors or either side forfeiting, count all failures, preserve in-flight results, never reroll.",
+  "decision": "10,000 opening-seed-block bootstrap resamples, keeping both colors and all arms together. Report two-sided percentile 95% intervals for individual scores and paired contrasts. Qualify an arm for independent replication only when its score is above 50% against frozen stock, its one-sided Bonferroni-adjusted 97.5% lower bound for gain over the contemporaneous self-play control is positive, and its absolute 95% lower bound exceeds 50%. Warm minus cold and color splits are descriptive. If both qualify choose highest score, preferring warm for an exact tie. No submission or automatic promotion.",
+  "dependencySHA256": {
+    "runs/rc13-clock-validation-20261130-v1/run.py": "79b14c532d189cac648b0be65ef24d35bf5bbe3c11992db286276888f63e2103",
+    "runs/rc13-clock-validation-20261130-v1/capacity/capacity.py": "41dc05d77931113dcf0977fc4b45f5134dd8001df7e213c2c8b9d5b5b23a36c1",
+    "runs/rc13-clock-validation-20261130-v1/grade.py": "06c0e785578dbc06b103343224738ce0ff4303ffea6f9b1d5a5b51bedff320b2",
+    "runs/rc13-clock-validation-20261130-v1/clock_audit.py": "2e58da11dbadd2674a2fb6c75fd5c6f80feba48a13c8a9af1404b1ba1de819d6",
+    "runs/rc13-castling-leaf-repair-20261130-v1/lane_tools/field.py": "80a41197a99ae47f9d392f669c3bcf8358ee298f9f240fac6b985bff207789e2",
+    "runs/rc13-castling-leaf-repair-20261130-v1/lane_tools/trap_study.py": "a1b4199a3d33ff805a92e1988ca2106fe28f5220c18fdf9b5e2e45556ffed9ab",
+    "runs/rc12c-overnight-belief-20261201-v1/overnight.py": "77e81665eb4ef6ee3fbb084161e51b6218f73081d22e80810a89708377b51379",
+    "runs/rc12c-overnight-belief-20261201-v1/diagnostics.py": "e5ded4ed15abf638359c04b046ba9999b9c22b45941df03c794f5141c107c9c0",
+    "runs/rc12c-overnight-belief-20261201-v1/archived_recaptures.py": "5d8b0678d07375868552e8142643f21ad87928d8bef1af023556722c1c31d90d",
+    "runs/rc12c-overnight-belief-20261201-v1/score.py": "872bac2c414543d2bfc3e0bfc3aaef66089588696da1bfdc47fbeb8296ebb862",
+    "src/zip_check.py": "d973b8ced23bf7ba453352de4a1713e5aa516a0ed877910bd25a020a2a5857fd",
+    "runs/rc13-castling-leaf-repair-20261130-v1/parity.py": "086b1e6a7b243825a38fd19b798fa6d56e8537086ffff8e3f8f9860d5ce4ec9b",
+    "runs/rc18-quiet-frontier-20261202-v1/build.py": "be4fba7d3c88d864f6f82d37948e9a3a73d2b98d4ed16cc69a1491ebdf3f3acd"
+  }
+}

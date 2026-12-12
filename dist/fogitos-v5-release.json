@@ -1,0 +1,54 @@
+{
+  "name": "Fogitos v5 diagnostic checkpoint",
+  "candidate": "Combined correctness + fog EP repair + Idle Budget + catastrophe shortcut",
+  "archive": "dist/fogitos-v5.zip",
+  "sha256": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d",
+  "parent": "dist/fogitos-v4.zip",
+  "prepared": true,
+  "localLoggingValidated": true,
+  "linuxValidated": true,
+  "arenaValidated": true,
+  "uploaded": true,
+  "localGate": "results/macos-fogitos-v5-release-2026-11-07-v3/gate.json",
+  "linuxProtocol": "benchmarks/plans/sketch5-fogitos-v5-release-2026-11-07-v1.json",
+  "logging": {
+    "passed": true,
+    "decisions": 5830,
+    "games": 120,
+    "unchangedInput": true,
+    "maxTurnBytes": 2000,
+    "rootTruncationRecords": 104,
+    "full500TurnBytes": 867140,
+    "maxFormatSeconds": 0.0008827499113976955,
+    "elapsedSeconds": 2.953461666125804,
+    "syntheticCases": [
+      "500-turn byte cap",
+      "oversized line",
+      "broken pipe",
+      "oversized detail",
+      "rolling tail",
+      "wrapper parity",
+      "policy exceptions propagate"
+    ],
+    "strengthEvidence": false
+  },
+  "blockers": [],
+  "strengthEvidence": {
+    "parentScreen": "16.5/24",
+    "goalRoster": {
+      "adaptive": "16/24",
+      "auxiliary": "14.5/24",
+      "mistyOpening": "13.5/24",
+      "mistyResolve": "12/24",
+      "mistyIdle": "14.5/24"
+    },
+    "promotedDefault": false
+  },
+  "limits": "Private arena logs retain only a rolling tail. Root details explicitly reduced in 104 of 5830 historical logging checks. Exact archive passed Linux and arena validation and is active as arena v4; local filename v5 is not the arena version. No general-strength or default-promotion claim.",
+  "linuxGate": "results/sketch5-fogitos-v5-release-2026-11-07-v1/gate.json",
+  "terminalAudit": "results/sketch5-fogitos-v5-release-2026-11-07-v1/terminal-release-audit.json",
+  "checkedAt": "2026-11-08T19:27:02.602513+00:00",
+  "arenaVersion": 4,
+  "activated": true,
+  "arenaEvidence": "results/arena-fogitos-v4-submission-2026-11-08/release.json"
+}

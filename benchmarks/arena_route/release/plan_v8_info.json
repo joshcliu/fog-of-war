@@ -1,0 +1,43 @@
+{
+  "registeredAt": "2026-11-28",
+  "opponent": "Release candidate v8-rc2, the package submitted as the arena checkpoint and the owner's new baseline, launched exactly as the arena launches it.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots, as in the arena, on Sketch5.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "limits": "Both bots now use several threads on their own turns. Effects under about eight points will not be resolved in 200 games per arm. Sketch5 is shared and its cores are faster than the arena's.",
+  "id": "arena-route-v8-baseline-information-2026-11-28-v1",
+  "question": "Against the new baseline v8-rc2, does crediting information inside the search score above 50%?",
+  "rationale": "Owner's direction: seek positions with asymmetric information, and use v8 as the baseline. Applying see/hide terms after the search by replacing its move failed (29% and 25% where it used the see term). Here the terms enter leaf values so the search weighs them. The same study against v7 (arena-route-leaf-information-2026-11-28-v1) was stopped at 33 games when the baseline changed.",
+  "intervention": "Same package in every arm (release/v8-rc5, solver pausing once). see002 and see005 add 0.002 and 0.005 to a leaf value per square we see beyond what the opponent sees; hide010 subtracts 0.01 per piece of ours the opponent sees.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc5",
+  "arms": {
+    "base": {
+      "env": {}
+    },
+    "see002": {
+      "env": {
+        "FOW_LEAF_SEE": "0.002"
+      }
+    },
+    "see005": {
+      "env": {
+        "FOW_LEAF_SEE": "0.005"
+      }
+    },
+    "hide010": {
+      "env": {
+        "FOW_LEAF_HIDE": "0.01"
+      }
+    }
+  },
+  "pairsPerArm": 100,
+  "firstSeed": 2713600001,
+  "stoppingRule": "Play all 800 games; arms interleaved by pair.",
+  "reading": "Compare each arm with base on the same seed pairs. Report positions expanded per search, squares seen by each side and our pieces visible to the opponent over plies 10-40, and material at plies 24 and 40."
+}

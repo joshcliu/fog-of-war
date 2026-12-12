@@ -1,0 +1,520 @@
+{
+  "registeredAt": "2026-11-14T21:54:56.185222+00:00",
+  "id": "local-defended-queen-tempo-rc1",
+  "output": "results/local-defended-queen-tempo-rc1",
+  "rationale": "In a different cohort, a pawn threat displaced a hidden queen in all four terminal replays, whereas the alternative knight move didn't attack it. That hand-picked position is development only.",
+  "design": "Only the first qualifying move per fresh archived full game. At least 16 distinct actor-private roots. Every sampled board must agree a quiet pawn push attacks an enemy queen and another friendly pawn defends the destination. Reject if the primary's mover already attacks or takes an enemy queen on any sampled board. Alternative must be within the existing 0.20 guard value band of the primary and no riskier on the completed private guard scan. Lock all choices before any retrospective true-board labeling.",
+  "threshold": "At least eight distinct original opponent/seed families, at least 80% true tactical premises, no new immediate king exposures. A pass warrants prospective matched terminal continuations, not promotion. Retain all results; no adjustments on these families.",
+  "games": [
+    {
+      "game": "population-auxiliary-101220001-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220001-black/game/candidate.jsonl",
+      "metricsHash": "f20ffdf3b6f6c5084748a10abef9a5f4015ab2ac1028e97173dfe8abcfac7222",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220001-black/game/replay.json",
+      "replayHash": "be591ae9b8d92b8c2eca53d3c0761d435df57e4b1f13848ddbbe7e799838a03b"
+    },
+    {
+      "game": "population-auxiliary-101220001-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220001-white/game/candidate.jsonl",
+      "metricsHash": "bda69f645bfec66c73e2c30b75a0edd5cda05953092142c0fb77a3ae32b7b7f7",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220001-white/game/replay.json",
+      "replayHash": "42262ba67997407e1fc7e0d70c0cf671c9d8e3bc13ee61db41bf3a89228e3f70"
+    },
+    {
+      "game": "population-auxiliary-101220002-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220002-black/game/candidate.jsonl",
+      "metricsHash": "39f46b20056dc3e2d6ca7a361ff6bcdf57f6e85a03904196427149bcd9e7b556",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220002-black/game/replay.json",
+      "replayHash": "bee7903bc18c4fe46bf8802ab994438dc16e9c2bce694e73776975d94457868b"
+    },
+    {
+      "game": "population-auxiliary-101220002-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220002-white/game/candidate.jsonl",
+      "metricsHash": "4bb02f24efabf2dc144b227d785177a6bb38900932a8d155e37feaabe93c516b",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220002-white/game/replay.json",
+      "replayHash": "394b5b55d1d4accce66a2c7bf40881f2349dca0e1dd622055f804933696e0b18"
+    },
+    {
+      "game": "population-auxiliary-101220003-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220003-black/game/candidate.jsonl",
+      "metricsHash": "bdcf9f9a7f7cb35f19403406c85d7f05db411c59edd56453fcfe5efe679ba019",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220003-black/game/replay.json",
+      "replayHash": "c15330e5bb9983245e8a15c14de9488b5569f99374cde502e374f52692db8823"
+    },
+    {
+      "game": "population-auxiliary-101220003-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220003-white/game/candidate.jsonl",
+      "metricsHash": "cc9575402cc1dcfd11a58a0c8322edc735a2b8fb3e13a36088d9fae05685eacf",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220003-white/game/replay.json",
+      "replayHash": "8ee47daf4f55c40a94e448c97f278931713c3924e488b8b569a007846f4c499d"
+    },
+    {
+      "game": "population-auxiliary-101220004-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220004-black/game/candidate.jsonl",
+      "metricsHash": "ce2932320705e98e05fc14e27e33c964bfe704a4d5cfde5aa1a926dba92bc504",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220004-black/game/replay.json",
+      "replayHash": "cf3fa79c57a7690b55690f9d00478d296446d1cd206b799762332e8689fa6f43"
+    },
+    {
+      "game": "population-auxiliary-101220004-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220004-white/game/candidate.jsonl",
+      "metricsHash": "003221231561bff8595dddcf160896730e33223618ac2f219b329e8f85644c21",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220004-white/game/replay.json",
+      "replayHash": "ebd77214e2168046a2db121417778ef249dc2928f5f83b2a8aa0476ca445b951"
+    },
+    {
+      "game": "population-auxiliary-101220005-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220005-black/game/candidate.jsonl",
+      "metricsHash": "57aa21bb70a29e06319c158ec2e574125ec0bfb93079c943a6babd09a0d90ca7",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220005-black/game/replay.json",
+      "replayHash": "f88c351563da366075478482c47100d8fc93c77808aad6bff7a21b7a73a34b40"
+    },
+    {
+      "game": "population-auxiliary-101220005-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220005-white/game/candidate.jsonl",
+      "metricsHash": "c8dc3bcaf6948513578e6c236ceb985b488e60b84fac256de7dd1aa09fc6256f",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220005-white/game/replay.json",
+      "replayHash": "8f6cb9fe30113370ef7679e307960a25c6e540ea8165ed0db0ef8c4d6f3f85c8"
+    },
+    {
+      "game": "population-auxiliary-101220006-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220006-black/game/candidate.jsonl",
+      "metricsHash": "6410cfa34af8d8955b92d9c8a4db09e6f71418706ea1030a20dd1d8500afccfb",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220006-black/game/replay.json",
+      "replayHash": "720243c517c31993b553dcdd5218c8bb3a719b960ad067c1bfe76e317f733cc5"
+    },
+    {
+      "game": "population-auxiliary-101220006-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220006-white/game/candidate.jsonl",
+      "metricsHash": "767a6e6f83265ae2675cbe5a4c3cdd19e1fc323e06617081a57b94192280789d",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220006-white/game/replay.json",
+      "replayHash": "bfd990f025fe6477ebea064c3797d049f1bba3691279421bc7b5469134e9c251"
+    },
+    {
+      "game": "population-auxiliary-101220007-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220007-black/game/candidate.jsonl",
+      "metricsHash": "388c48f15dcd538e17ecefe9db4e75b952973a0c8865750cb0080d7c29b8379d",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220007-black/game/replay.json",
+      "replayHash": "c7cd05e194cd0557519dfa4bcc240969a7dfb58fb18f24757e44c600cd332483"
+    },
+    {
+      "game": "population-auxiliary-101220007-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220007-white/game/candidate.jsonl",
+      "metricsHash": "87d952b89724b1901fe838cda5fbfdf3add1c47c9c51f9e9fa882ec6e6ac6193",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220007-white/game/replay.json",
+      "replayHash": "ea267833e37307211f0d6a8be6fe12f6d59ae09494eaa0090cb5171bec5f7ed2"
+    },
+    {
+      "game": "population-auxiliary-101220008-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220008-black/game/candidate.jsonl",
+      "metricsHash": "911b56b723023570b7b47e31559274667f910a6e31ff2645037976a053240fa4",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220008-black/game/replay.json",
+      "replayHash": "ed1aee1baa1d74e53d15a7b11981abf0e16615bdcd4ef02be257e1e35b0de020"
+    },
+    {
+      "game": "population-auxiliary-101220008-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220008-white/game/candidate.jsonl",
+      "metricsHash": "878e8bc6a1bcd739231a60d110f057c328a2de33d9505c527b3c25a349dc82a4",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220008-white/game/replay.json",
+      "replayHash": "a8c11ddf286d7d0a8e0d267d97c7e2f7d4e965660bb0d2726b8ecb5ef3db2740"
+    },
+    {
+      "game": "population-auxiliary-101220009-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220009-black/game/candidate.jsonl",
+      "metricsHash": "67b111a9e423e84e6efbb8c54fd8204eba4a2e404367a489607070188b4bd0c3",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220009-black/game/replay.json",
+      "replayHash": "12dd36a17c3bdc317d11e5e457986f12141b10959df01ac7e35de96213c5f807"
+    },
+    {
+      "game": "population-auxiliary-101220009-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220009-white/game/candidate.jsonl",
+      "metricsHash": "2f7b043396a65eaa7bb287452fb33b0c20da33c6121485b9164e5745fe623f69",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220009-white/game/replay.json",
+      "replayHash": "83e0e0336152d6f1f99752837c2ec518fe3e1053971510d678c1b1c40bb86a9f"
+    },
+    {
+      "game": "population-auxiliary-101220010-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220010-black/game/candidate.jsonl",
+      "metricsHash": "cc27521c8706295282e154e98e9d1f20b61772dcd5db183ee4468020dbfa9ea8",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220010-black/game/replay.json",
+      "replayHash": "fe59d51f757aad87e6560f337dd3bc53b604d4d574ec9718a86ca3cc381cfea7"
+    },
+    {
+      "game": "population-auxiliary-101220010-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220010-white/game/candidate.jsonl",
+      "metricsHash": "53244c7b5dc6126ca4a9013efd1ddc85bb64edecbd30afe451c098d8a7af2a2f",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220010-white/game/replay.json",
+      "replayHash": "9884124b037017c5bad566415ec0ffa5f22d39000aba20b696931cfc34545971"
+    },
+    {
+      "game": "population-auxiliary-101220011-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220011-black/game/candidate.jsonl",
+      "metricsHash": "5ca739e40dde40ee31afccac63d5520f3a2cfc9bec1518da92706dd95a763383",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220011-black/game/replay.json",
+      "replayHash": "52c8038c7a975023326d0733fd7451e2661ea2c64f050c1addb5987ae356af07"
+    },
+    {
+      "game": "population-auxiliary-101220011-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220011-white/game/candidate.jsonl",
+      "metricsHash": "52e097750e21abbb164458524a7e581b68eae429e40576e9def8d88193d6ebb6",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220011-white/game/replay.json",
+      "replayHash": "51fb49bac9ae167cc2a47dbce0e330173f1d858054654ab60c355dd94ce27d60"
+    },
+    {
+      "game": "population-auxiliary-101220012-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220012-black/game/candidate.jsonl",
+      "metricsHash": "5e254dfda7997b6b5f7e6076759c0e994399b559a1dca205b88c343900f3b17f",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220012-black/game/replay.json",
+      "replayHash": "48343e60adc72462cac2c7a85594b9e38693c99480604bec1a93dfcca9be0c91"
+    },
+    {
+      "game": "population-auxiliary-101220012-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220012-white/game/candidate.jsonl",
+      "metricsHash": "c6fd6209e62ad4274b129cc1934bdfdd13eb55b6cd6e57f23033f508f5cc83e3",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220012-white/game/replay.json",
+      "replayHash": "53d7b9d91d86007abc177a90abda95901def427655edcc627d6e6610f0b4ac80"
+    },
+    {
+      "game": "population-misty-idle-101220201-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220201-black/game/candidate.jsonl",
+      "metricsHash": "bc17396e47f38b6b5a857eb9ecdb0abe644effd81e2dbfd32c0acffe14cde590",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220201-black/game/replay.json",
+      "replayHash": "280d1e66578b7ac0839816a4ec07ccfec7dc1fd62355bba1f1360d985ecf3499"
+    },
+    {
+      "game": "population-misty-idle-101220201-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220201-white/game/candidate.jsonl",
+      "metricsHash": "7da7d460af26a06c74c9466e4aaef459f5e56a247cecfee33d1c272681f53636",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220201-white/game/replay.json",
+      "replayHash": "14e215daaccb2eb5010fee7fb1ae3e01d458ff1a34198d3e24ae397a09011fe3"
+    },
+    {
+      "game": "population-misty-idle-101220202-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220202-black/game/candidate.jsonl",
+      "metricsHash": "53fdd9e14163ff7163ac30b989b944bbc09c6262f2b20442918192769cea7d2b",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220202-black/game/replay.json",
+      "replayHash": "9d32d85e4ffd8d1cb2f47ee540bae8bfbb550db498f26b39e4f7806b4b17e22d"
+    },
+    {
+      "game": "population-misty-idle-101220202-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220202-white/game/candidate.jsonl",
+      "metricsHash": "0ce5a9f4c7b22604d98599937c0175bd6674090ea3748b64de260fc522d86dd3",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220202-white/game/replay.json",
+      "replayHash": "186afe50e62c28203b2e35299ffd234d65f26bc7607b42bcb56469eb2af9bbfc"
+    },
+    {
+      "game": "population-misty-idle-101220203-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220203-black/game/candidate.jsonl",
+      "metricsHash": "4da60f752f947359d61fdb28f8353b368eec2cd63f868d6fafadf6dc490ed3ae",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220203-black/game/replay.json",
+      "replayHash": "db065abcd8aafee8d94d2e3e95bba663f6dfd5c4728f077f49b98fbd58468cd5"
+    },
+    {
+      "game": "population-misty-idle-101220203-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220203-white/game/candidate.jsonl",
+      "metricsHash": "efaa8f337ffaed38013018d93fae8fd3c5435f2bff92bb8887c0281dd921c009",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220203-white/game/replay.json",
+      "replayHash": "5fa7ad85a4a98a081001b329a691229d311fa80605c1fc1c8adcd19655dd6bf1"
+    },
+    {
+      "game": "population-misty-idle-101220204-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220204-black/game/candidate.jsonl",
+      "metricsHash": "c3f105b09b17f6235f1cd49ae285bbf9f0ae31d697d86b805bcc30cd198fdcdb",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220204-black/game/replay.json",
+      "replayHash": "e4199ca83fac0ff00c592c95d2673bf747255fd511dd30f33c563284c2249049"
+    },
+    {
+      "game": "population-misty-idle-101220204-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220204-white/game/candidate.jsonl",
+      "metricsHash": "c19be4082daa3b46daa55fd1cd97cb06f9eecad5522505b8d90c7e00200cd7cb",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220204-white/game/replay.json",
+      "replayHash": "b781b4c206678b5931b3730360248646fc6c1a262b5f73d6e8d0413f3d28432d"
+    },
+    {
+      "game": "population-misty-idle-101220205-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220205-black/game/candidate.jsonl",
+      "metricsHash": "60751c8230abecf453bd52452db40789986c6d57de9cba8d161d8a06506ade3e",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220205-black/game/replay.json",
+      "replayHash": "16d069937290c5b0a495ca34e4a348457fa8a7d510b2672fff418d6754253b10"
+    },
+    {
+      "game": "population-misty-idle-101220205-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220205-white/game/candidate.jsonl",
+      "metricsHash": "39dcaa968d1187839e5e24731e2c5ae815fa548f994fc23ba5d82e4751d3fb5c",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220205-white/game/replay.json",
+      "replayHash": "9403a5ea0f72e0ea92df54a72f24d13abbb85f6e88e635b365c3f745123d9939"
+    },
+    {
+      "game": "population-misty-idle-101220206-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220206-black/game/candidate.jsonl",
+      "metricsHash": "97187c91286b70972d3e208b4ee67fc208b233c90bbcc17b5623ed28c98edd4a",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220206-black/game/replay.json",
+      "replayHash": "41d1dc4c6897dc9fd388f52298b358df4bdbca00da05e6125f00f9ca0ca0103d"
+    },
+    {
+      "game": "population-misty-idle-101220206-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220206-white/game/candidate.jsonl",
+      "metricsHash": "a101043ae9f4ac2dab2baad6a422fc9f4c1a6fe088e9599999a2389c45a15e24",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220206-white/game/replay.json",
+      "replayHash": "0b8ffe76ee8e00c2786b444bf4edcd8ae82ce6b5d74bfde8c52b452653d37f3a"
+    },
+    {
+      "game": "population-misty-idle-101220207-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220207-black/game/candidate.jsonl",
+      "metricsHash": "55199672e8de0d3eb8046419853e97dfedf9be8c5d19c59e2c9301600ae0bb8b",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220207-black/game/replay.json",
+      "replayHash": "24e5ad9956e19b37c7e299b4197a53ff557a375e709f43ff88103af05fd752a4"
+    },
+    {
+      "game": "population-misty-idle-101220207-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220207-white/game/candidate.jsonl",
+      "metricsHash": "20ad42c6279d420947bf43ae1de4a4ffd27e8738dfe17c66f0bdf9d9cdc9eac6",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220207-white/game/replay.json",
+      "replayHash": "014de7a3f6e743b39b44aa73f368b0a07b9dbbb0dc52cc40dac48404e8f12396"
+    },
+    {
+      "game": "population-misty-idle-101220208-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220208-black/game/candidate.jsonl",
+      "metricsHash": "a59941b07b2f2b4ed89cdc188240f1cea5fa7dab3882f1618f2f39714e6b1c0a",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220208-black/game/replay.json",
+      "replayHash": "59f1341140ec9dd4cbc3a2bd99493a72fd2ec797ca20359e58afd20442ea6ea0"
+    },
+    {
+      "game": "population-misty-idle-101220208-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220208-white/game/candidate.jsonl",
+      "metricsHash": "c1ed454ca3453e261e29f863a9704bac22f5af8b3f1d2c00b8b7e356e9e3ea6d",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220208-white/game/replay.json",
+      "replayHash": "177ddd08df6ba7fe56fa874a629787adbd56ff2ba45aa6fd99587215387d9081"
+    },
+    {
+      "game": "population-misty-idle-101220209-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220209-black/game/candidate.jsonl",
+      "metricsHash": "a59d81c481b535710977e18f57f6e233b2021e9e28be2858bf92d1ff1a032733",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220209-black/game/replay.json",
+      "replayHash": "7c6f009a8ed5a0a006d1c3273793bce48fa05caaef2bea80da559477441ae8da"
+    },
+    {
+      "game": "population-misty-idle-101220209-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220209-white/game/candidate.jsonl",
+      "metricsHash": "4ca5c98fe284c2344640bbffce663ee091c772b7ba9ae21040026bd0cd929bfa",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220209-white/game/replay.json",
+      "replayHash": "070da4cb64ef537cc72b3ca85a2823677a69243cf0d5589469b517f91354c1b6"
+    },
+    {
+      "game": "population-misty-idle-101220210-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220210-black/game/candidate.jsonl",
+      "metricsHash": "ba4bd5dd8c97f77f291828a230cb3a74bb610202f9ce63bc89e85590be996761",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220210-black/game/replay.json",
+      "replayHash": "339ab411062b2204f7da3fd434aa1c95ae1ef9d3b527936799e644f45717062d"
+    },
+    {
+      "game": "population-misty-idle-101220210-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220210-white/game/candidate.jsonl",
+      "metricsHash": "9176704b9fa3c58edbb2b4a369273060c11ae447f46494ea29c2dcf56adea5c8",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220210-white/game/replay.json",
+      "replayHash": "d82127e742aeea4de1928c22202a9abd2261ea177efdf00b924f7023c5ef8129"
+    },
+    {
+      "game": "population-misty-idle-101220211-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220211-black/game/candidate.jsonl",
+      "metricsHash": "d02ad78407cba3c20dc001a144e19968d2e9300e3a5f2a5f9c3629d35307b9e2",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220211-black/game/replay.json",
+      "replayHash": "8ad672813bb4310b9702e5856303cd56db89afc887bdd103e0db9c685230a4dd"
+    },
+    {
+      "game": "population-misty-idle-101220211-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220211-white/game/candidate.jsonl",
+      "metricsHash": "cf9642d3ff83d8a2a8447d28526eb1756fea89efbf45a24472734351a8ab3129",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220211-white/game/replay.json",
+      "replayHash": "4b6eaa2360b560da025e3dc011cde927de8b439a2769c9cf9c318998937b9d56"
+    },
+    {
+      "game": "population-misty-idle-101220212-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220212-black/game/candidate.jsonl",
+      "metricsHash": "044e754d7958e04ad50b93a3f5075acba70ef86da8c6073bed2421c6c9e0479d",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220212-black/game/replay.json",
+      "replayHash": "5b0c2d67752b0701e16088bacdc93ced5dec7da8b2773a1928c66825efca8b0c"
+    },
+    {
+      "game": "population-misty-idle-101220212-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220212-white/game/candidate.jsonl",
+      "metricsHash": "96553bac49e0f4f4d6df306b8a73245f1e1625874baf37b4d4eb8fd47fbfa581",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220212-white/game/replay.json",
+      "replayHash": "ce5cd267f7fcc787816c30b141433e4d9e60b1985335e81f37e35211f05051c2"
+    },
+    {
+      "game": "population-misty-resolve-101220101-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220101-black/game/candidate.jsonl",
+      "metricsHash": "07e6e236994f3c44a93eb6e988caec3cf4715d068df0e6a769dd4545cc089cfa",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220101-black/game/replay.json",
+      "replayHash": "3622ebe04d6476460997dcd7436ce9373bfdaf849dc2715f6540490a4b9a67d3"
+    },
+    {
+      "game": "population-misty-resolve-101220101-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220101-white/game/candidate.jsonl",
+      "metricsHash": "b6d87a06c206cbfaad1163ae71a3bde4ad4521cc64f4015be1d836cab47f4030",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220101-white/game/replay.json",
+      "replayHash": "432c5246cf1750c30b16e277ad76c568e6f2ef2dcb8d018ce93c31bd59bb2269"
+    },
+    {
+      "game": "population-misty-resolve-101220102-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220102-black/game/candidate.jsonl",
+      "metricsHash": "9c28844884f2c329da31d2bcb21517776632391e609555ffef0856ea0359a463",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220102-black/game/replay.json",
+      "replayHash": "4f0a9f583ea54384514a134264005ac15e9e6a4702654cd7f83d1e0d630c813f"
+    },
+    {
+      "game": "population-misty-resolve-101220102-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220102-white/game/candidate.jsonl",
+      "metricsHash": "e95404a04bcdc3c46ecd0fea27aebe6e59ef373c681156cec3a622f244b39c92",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220102-white/game/replay.json",
+      "replayHash": "15ca54cdf059e4b34d00d5d6f85515df7d5423d951c313904f708f9bdfb8809e"
+    },
+    {
+      "game": "population-misty-resolve-101220103-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220103-black/game/candidate.jsonl",
+      "metricsHash": "715bbe4df4a650058ee206649d16154caa135065c8b418bf6ff20954804fb7ab",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220103-black/game/replay.json",
+      "replayHash": "3892e88bed4b18d240276c228a6df99c86630c77e5dc61cc7f142ce9ac173b64"
+    },
+    {
+      "game": "population-misty-resolve-101220103-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220103-white/game/candidate.jsonl",
+      "metricsHash": "ec172897bbc865457018ba750b1fda0595f7c943136c1872afed6c838b7be9fd",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220103-white/game/replay.json",
+      "replayHash": "51c3b579640035764e4581dec61ed205d3f0156a556f1af9c584e8a828847ab5"
+    },
+    {
+      "game": "population-misty-resolve-101220104-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220104-black/game/candidate.jsonl",
+      "metricsHash": "bd3cceac65bcfbdec38680f9c206715b317a751d67d11c37f50bf90fb7c17aa4",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220104-black/game/replay.json",
+      "replayHash": "025fc7e1778af98808d038ad5b86b7c2de10e6671fed2eb3b21a86b8caa2a6fa"
+    },
+    {
+      "game": "population-misty-resolve-101220104-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220104-white/game/candidate.jsonl",
+      "metricsHash": "a4a340f02316bdb06df02189af80b5cb9429b5daa6de04eb1fe5ef9c04d2cbae",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220104-white/game/replay.json",
+      "replayHash": "d3936bb1684656700fc93249062854b7622288734424b8ca55b6627834303b72"
+    },
+    {
+      "game": "population-misty-resolve-101220105-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220105-black/game/candidate.jsonl",
+      "metricsHash": "62526f2503c502a610cc37cdba8ec950d795ff321ddeffbf3bb2ebb5fcfdb3af",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220105-black/game/replay.json",
+      "replayHash": "92e42d1c610c94dec75658b63c01d1466265e1b8a8db1a820f81d1ebadb87002"
+    },
+    {
+      "game": "population-misty-resolve-101220105-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220105-white/game/candidate.jsonl",
+      "metricsHash": "583bd5eaa4075d439a61413008d82a3f636d40c7d49dd99a47a72d8fb64a9c7e",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220105-white/game/replay.json",
+      "replayHash": "f534bb28c3dea9d84697eb41a37bc5c2885ee5064cf4d9e87b7f35bf676bfbf7"
+    },
+    {
+      "game": "population-misty-resolve-101220106-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220106-black/game/candidate.jsonl",
+      "metricsHash": "f60f38d8103e43ac2e282efb75a80175208fb935d946f636d16c420a34e17493",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220106-black/game/replay.json",
+      "replayHash": "ee5aba799295fd7301d7be2fb427e0bb49842e967da357a1c8c40fce3bba5a61"
+    },
+    {
+      "game": "population-misty-resolve-101220106-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220106-white/game/candidate.jsonl",
+      "metricsHash": "e46758df7abb93822ff6e5b39180ab6091e7900c865a47a443aa7fe0dd9f64ee",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220106-white/game/replay.json",
+      "replayHash": "cac92053180145eab890f5f7838e70adc5d2509fbde0c3f4f1aee8ef1a638e9d"
+    },
+    {
+      "game": "population-misty-resolve-101220107-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220107-black/game/candidate.jsonl",
+      "metricsHash": "e64e2d13d3f9a09c9d75d9b4bce7cb9c7a35262ca48418c8a99c67dccea4ca65",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220107-black/game/replay.json",
+      "replayHash": "914fd9451502b90393a23a2e3445fbbfbfbb9c30c53b88c786292c9e56d69041"
+    },
+    {
+      "game": "population-misty-resolve-101220107-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220107-white/game/candidate.jsonl",
+      "metricsHash": "ee7b467712989c097fa467ed2b2854b279ca1c290074678797c34675744cddf2",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220107-white/game/replay.json",
+      "replayHash": "4a49abce826302622a8a894a8c3f528c4a055ef4ce20da19675cacea9a56b818"
+    },
+    {
+      "game": "population-misty-resolve-101220108-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220108-black/game/candidate.jsonl",
+      "metricsHash": "3e2c40c044fc5180084f6655e2dcfbe053f3205429b188be08843fa16ae4a03b",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220108-black/game/replay.json",
+      "replayHash": "416d4bf4fc92fcd068355dd6a0679839b116608ba5582e1cad254e5be974d5f2"
+    },
+    {
+      "game": "population-misty-resolve-101220108-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220108-white/game/candidate.jsonl",
+      "metricsHash": "143fcc111424ff2220f3677cec442ecf472811ff12f8ac2f9f54f5202b432d3a",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220108-white/game/replay.json",
+      "replayHash": "b55466ddb053a3feb435c51d0cb345779431010ed3bbbd6f1d81cb9d145b00ef"
+    },
+    {
+      "game": "population-misty-resolve-101220109-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220109-black/game/candidate.jsonl",
+      "metricsHash": "f69516e62bf5d3d028a66cb7018fdc1663390e4d67b43d159e49b4c69fceb5f7",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220109-black/game/replay.json",
+      "replayHash": "1cbf8c1237c2581ca66d76343c805b947bce1ac0768a5e06a6d966b91864db3c"
+    },
+    {
+      "game": "population-misty-resolve-101220109-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220109-white/game/candidate.jsonl",
+      "metricsHash": "5ffcdd20b9a834c5fd6787147e37b27788bca1e4ab14d850f72e46a450c96724",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220109-white/game/replay.json",
+      "replayHash": "d5a75fddac74ba75ca6c1827327942a1e3b74df7d4f5a57aa2dec3c6417bab76"
+    },
+    {
+      "game": "population-misty-resolve-101220110-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220110-black/game/candidate.jsonl",
+      "metricsHash": "ff0cf93e99c398cd7f9584fe366f4d8ab26d15a2a1ceff54b5cf690b73ca5bf7",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220110-black/game/replay.json",
+      "replayHash": "ba180a158067351db62dc5c84e14df5e4d9d5d4a872c7e4d93da09b8fde61523"
+    },
+    {
+      "game": "population-misty-resolve-101220110-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220110-white/game/candidate.jsonl",
+      "metricsHash": "a1ad66468e8b70890007e2ef3b76ab7a3d788783c6963b97a2343ef3ac51c1c0",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220110-white/game/replay.json",
+      "replayHash": "7ab79ee1261dde8fee33fdbdebef6694718587282b79c63f68f0687c86d3c86f"
+    },
+    {
+      "game": "population-misty-resolve-101220111-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220111-black/game/candidate.jsonl",
+      "metricsHash": "74b6a4cc499b5b26a8fb76907fe542ce4dac29931195eab708dd5f01096ded86",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220111-black/game/replay.json",
+      "replayHash": "0452d35f1798b32208d80ee798536a8cb54938144bdb68be6a0d930c4dd6bf22"
+    },
+    {
+      "game": "population-misty-resolve-101220111-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220111-white/game/candidate.jsonl",
+      "metricsHash": "4099730dab6bb4abc737994a8d56b755a0bb7faf73cc0b543f1566594d65e173",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220111-white/game/replay.json",
+      "replayHash": "9edbe1d0f2e366d151b3c07bc17a59dabec8eb614c1cabcdfe8007dcb49e75ff"
+    },
+    {
+      "game": "population-misty-resolve-101220112-black",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220112-black/game/candidate.jsonl",
+      "metricsHash": "3d65c17d66898685ec235d2d4a77fcad2bc736c7647fbb04142bba913da1aa22",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220112-black/game/replay.json",
+      "replayHash": "d4e6b0b60b767c928ebb51e94bd786912570153ba7df1c8955eac6f82ac8c136"
+    },
+    {
+      "game": "population-misty-resolve-101220112-white",
+      "metrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220112-white/game/candidate.jsonl",
+      "metricsHash": "d22ec6135f8ce2d607e82e509be7d43fe8a41b2a4b1c2ad3776352a5ca32d704",
+      "replay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220112-white/game/replay.json",
+      "replayHash": "c2716f1a473946f7878f6104991bec9790d0dbf4c40acc8b0cfb65195859b9a0"
+    }
+  ],
+  "hashes": {
+    "benchmarks/second_opinion/queen_tempo_screen.py": "1335d0dfe666168d3208431c2f921075573eb501c044e7cda5b5a9c89674c5cf",
+    "benchmarks/second_opinion/queen_tempo.py": "b4d7a0840a82137b6432c72375967730be2a3a39230752fc372e30598d1d0466",
+    "benchmarks/checkpoint_rollouts/escape_support.py": "6f7bc37e41ae20fd8fa2fd65aeb068c13019c298954ddaff1fc8f8c8434f6ea5",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be"
+  }
+}

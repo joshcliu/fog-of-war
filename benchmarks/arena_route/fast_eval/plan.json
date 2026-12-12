@@ -1,0 +1,25 @@
+{
+  "id": "arena-route-fast-eval-2026-11-28-v1",
+  "registeredAt": "2026-11-28",
+  "question": "Does submitted Fogitos v7 score more points against itself when its engine values each expanded position in one pass, so the same one-second search covers more positions?",
+  "rationale": "v7 values the children of a position with `go depth 1` at MultiPV 256, which re-searches the move list once per move. On 600 positions from today's games the one-pass command returned the same values (median difference 0 centipawns, same best move 96%) in 169 microseconds against 465 for the shipped engine, 2.75 times faster. v7 expands only about 1,700 positions per one-second search. In today's partial studies a 16-fold range of search time moved the score from about 40% to 54%, roughly 3.5 points per doubling.",
+  "intervention": "v7-fast: frozen v7 sources plus the opt-in options (all unset here except the one named), and Stockfish 14 rebuilt from the packaged sources with the added `evalmoves` command and AVX2. Arms: plain is the untouched frozen v7 archive; engine uses v7-fast with nothing set, which isolates the rebuilt AVX2 engine; evalmoves sets FOW_EVAL_COMMAND=evalmoves.",
+  "releaseSha256": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258",
+  "arms": {
+    "plain": {"package": "/mnt/md0/jcliu/fow-arena-route/v7-stock", "env": {}},
+    "engine": {"package": "/mnt/md0/jcliu/fow-arena-route/v7-fast", "env": {}},
+    "evalmoves": {"package": "/mnt/md0/jcliu/fow-arena-route/v7-fast", "env": {"FOW_EVAL_COMMAND": "evalmoves"}}
+  },
+  "opponent": "The unmodified frozen v7 archive, original binary and engine, in every game.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/v7-stock",
+  "pairsPerArm": 100,
+  "firstSeed": 2711900001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "clock": [180, 2],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores on Sketch5; the owner allowed the whole machine when idle on 2026-11-28.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "stoppingRule": "Play all 600 games; arms interleaved by pair.",
+  "reading": "plain against stock v7 is a true mirror and should be near 50%. Report positions expanded and engine calls per search for each arm, points with paired bootstrap intervals, and peak memory per bot.",
+  "limits": "The arena's CPU may not support AVX2; a submission needs an SSE2 build of the patched engine as a fallback, chosen at start-up. Sketch5 cores differ from the arena's."
+}

@@ -1,0 +1,1265 @@
+{
+  "id": "local-v7-black-exact-reply-preparation-2026-11-27-v1",
+  "pins": {
+    "benchmarks/v7_opening_best_response/defended_policy.py": "82f53e84be049569936920f1f51cd8b843a909c39061bd697bcc09fe94516415",
+    "benchmarks/plans/local-v7-transferred-private-replies-2026-11-27-v1.json": "35a45d6c727c1525426d9050f2f0ac4bf9cd63a0aaa95a265b8bc51a9e78afbd",
+    "benchmarks/plans/local-v7-certified-queen-prefix-2026-11-27-v3.json": "4a93dfc18939e59ebbfd884144709553eb55a41458afef830b56d7edc9bfd38f",
+    "dist/fogitos-v7-tactical32.zip": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258",
+    "results/arena-openings-v1/reference/assets/stockfish14": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7",
+    "results/local-v7-alias-attack-private-replay-2026-11-27-v1/parent/brain": "14b4db3dc4ff3a2b1d6ba3872724433476f9f7086de17b5b10d5e67424d8a8d8",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a",
+    "benchmarks/v7_opening_best_response/certified_queen_prefix.py": "d3723c2c242d1f5d6234c9923a070d81bc249d1ba7aa662903e1505a92698696",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100001-v7-white/replay.json.gz": "c0de37df52c864aaaf010d2b8fa91eedd877cff8aa19d7aebe12a7a6ecdd5884",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100001-v7-white/spec.json": "8f27700359509d35a96596298c842ecffb06b36c13b512e14b0bf5e4bcd219b8",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100001-v7-white/white.jsonl.gz": "72579774cba58b3bfa75ad36d855337e5d556a9ea70a1af9cf0d0b05530c0efe",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100001-v7-white/black.jsonl.gz": "0e77ddae8c183bf5ec342eb38ef0a47854a868792b82445d04b7db34a6c1fc92",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100002-v7-white/replay.json.gz": "72f682f017f3192795137dfb5e5ffa98fcb33e0331302d30854baf095af61195",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100002-v7-white/spec.json": "1d7814f68050effa67568fa1d328a976012720e59e647eba15a1e59225b464b4",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100002-v7-white/white.jsonl.gz": "b5c638464542e6ee6d5fcf34c88dede78e9cf3be8c576e2d892aba0793d2fb49",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100002-v7-white/black.jsonl.gz": "cb0422072af87dda0ed182c5b642b82b8e245a5700850ec2533731feffea7bb6",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100003-v7-white/replay.json.gz": "04ef596ff26add8d67ea732772f7cd2e8998ed4a3f251732cecb459ad335233f",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100003-v7-white/spec.json": "5081ac65de61ccca6142e647c91205d0496903abd0fa66e5e21b515ab51062ed",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100003-v7-white/white.jsonl.gz": "c6dd656d4747b3ef25df2a93bb5d5d4961745f464defd9ea35cdd97d01ca28da",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100003-v7-white/black.jsonl.gz": "0d649ad1eade23cf521f21160b1aefcf3d019dbaf15eadab8d94501df874a208",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100004-v7-white/replay.json.gz": "9be1f29ecaf7608ba198ee5f684608d579f3d61aaf4ce2b7cf8d3fe7922f9685",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100004-v7-white/spec.json": "277c65d7722a558bec222707b1986a7067bbf7901836f91c50adef33879a5780",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100004-v7-white/white.jsonl.gz": "4db68ac25c296e0e166975e55bb8710f6c611f6f166615824147ed1708b28e2e",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100004-v7-white/black.jsonl.gz": "9b7277510852ef4d9a66b9d1187b6d66959ba085ad943e2cbf65ddd9d1a61a90",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100005-v7-white/replay.json.gz": "576d76a32d1e1aaf1edbc7c0c9f11e11817da9f3734fc5d6c220476325a78437",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100005-v7-white/spec.json": "1f5c8471c5c1698b41d359154b04d9da596790ed5d6a64559210de9962acd8df",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100005-v7-white/white.jsonl.gz": "5e17050ecfbd89a8b73b26362d951ee122513629b382360fb9c9ad77ed229fd7",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100005-v7-white/black.jsonl.gz": "b8084efbfa6a37342ae9417ba2512874b5387a54aa09999305780f19a89eff84",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100006-v7-white/replay.json.gz": "637a508c985fb95f4058d3dc420e874095f14eb60262382b8ff5158e9e76bc91",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100006-v7-white/spec.json": "a136ec82c1955ab0a5634a2a715393b0a94d7c9a8ee19aa6b8e62d930e4cf765",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100006-v7-white/white.jsonl.gz": "bd696621e19f1b4bc0f0b42655ce2812be349a2ab737419678ae17613cfd9009",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100006-v7-white/black.jsonl.gz": "628d23b31b0bfaa3a91dd4dd663e2185c99819526342384e6e321438afc02d58",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100007-v7-white/replay.json.gz": "1407aef8c5bdb50455645d2d5bd311dfdb2b8d98ed4a5c71d9bc21fc2e5ee7d4",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100007-v7-white/spec.json": "49fd1a925cee893a0d3f5817f0fbd43cb704285f41f7271f837c4da0f05698d5",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100007-v7-white/white.jsonl.gz": "d76734212f53d26cf9076b7ccdf0884f6ed6879d9875b707370a8484f418cd76",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100007-v7-white/black.jsonl.gz": "6497474574f2b254f595aa9fc63cd89b9df0df271130dc56ade24880e5c32489",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100008-v7-white/replay.json.gz": "e6ab5b3a82358fb2539dc7a5a0ed9233b7fe256f93538e52fa46bf6f6cee1ee8",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100008-v7-white/spec.json": "1504bc3175bca4449a6cd2c9e0cfbc01a0b4aa403393be97ffd99b964201cc91",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100008-v7-white/white.jsonl.gz": "e86320c012ade2d0521d00bbe86829ebcfaaa8577a1c3d91f69cb3607878a12f",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100008-v7-white/black.jsonl.gz": "1e3008653862658c62bfe26a1de640b2fc97b8e52ef28a807e668f2c8ec58062",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100009-v7-white/replay.json.gz": "d84d8c9c5a08a21459c7d322fb237e4b700294c4ce2794a7846dec3df9a313b4",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100009-v7-white/spec.json": "91f1710701b65e9a53ac7741b94cc58ec2c8ba47f60287b3cd9e6813f10414ea",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100009-v7-white/white.jsonl.gz": "8056091ac31268f668aaafdbfab63ffe1701c30fefb5a350d6d5bd971ea35978",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100009-v7-white/black.jsonl.gz": "f1e4aaa5a443ee4232a713ddf0ada0b146dba6d32e2694b5f849cddab477863c",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100010-v7-white/replay.json.gz": "39859f1f0c26c55db3543773fa32bcccb626a37a453161ac9fd809aa81b68406",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100010-v7-white/spec.json": "4a17e905a86b533509d404565cf7e796865d82e507ac9c9efd1ba80b9ec774a5",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100010-v7-white/white.jsonl.gz": "0fe7414fb3e0ff5b3e7f5c09ecbd5e412cc6257344a33fcd98ff379d818f325b",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100010-v7-white/black.jsonl.gz": "14006cba318ab5c23d8acd2f0c771ac958e06ddfeef96f72465198fc8cbf667e",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100011-v7-white/replay.json.gz": "865e66b7fabdab3dd89226de369305e7842680a247e03a3b0d637f7c086c96aa",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100011-v7-white/spec.json": "725a8d2ab7a13f8c5d9b907f323a96b13073f41f54df92df97092aaa2c5cc96f",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100011-v7-white/white.jsonl.gz": "a7ff5784e6d380fa693f234fbcf17a08c04770a3ef084fedd9716adc02fe78ff",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100011-v7-white/black.jsonl.gz": "f240285410f1707786f6e236d639fbb9eeb6ae68a8065eeb870fff537d5c0346",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100012-v7-white/replay.json.gz": "5aeba60792ec00ee05d9c80fb7dacba3a262057864f98fcd6458c903438daf75",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100012-v7-white/spec.json": "645bd05b5c1e7d046a73bd92b12ce29a4434ecd4acf145e44d5d973b9f8c8783",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100012-v7-white/white.jsonl.gz": "6643b011be772e077aa978b1d2a4fa124a713d02f6b269fcaeb3942b4d6d756e",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100012-v7-white/black.jsonl.gz": "cce65a0b877a49bf165009d903e914d2655194a4965f968d8531bec1151b1eec",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100013-v7-white/replay.json.gz": "746847922ca6e75760c7ccbcc94167130ed969c3f73aadee3d7d1e2d32f40551",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100013-v7-white/spec.json": "e1a4668c8986c777120a860787843fce376be864ec935897a7c6cee32bc1e70b",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100013-v7-white/white.jsonl.gz": "ba767d611eb8208808f8e7684e86364087cdec83cad046217e42557fc04fe79d",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100013-v7-white/black.jsonl.gz": "3741c47f4b42d40462566699f9994741d81eecc3d109eb936fa90f704fbc2780",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100014-v7-white/replay.json.gz": "b044a4088f883440418fdcb5390b9683c7603b36386ad1060cd7b1a45b23f5d0",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100014-v7-white/spec.json": "c3f94fc18049d12e4b6458138a5fe6aa3cd2864ea8b93f3d5d5d71a6ec4a79ff",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100014-v7-white/white.jsonl.gz": "6dadac21d77ccd4e62140368bf1945e79cc5a5b44ac6fb6ff34f9440b1dc13cb",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100014-v7-white/black.jsonl.gz": "135e3a19488613a29ea45d5ade5f0569991953d426d14bf802ae669974971873",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100015-v7-white/replay.json.gz": "43e4db6d0339c997704906cbbd4b1e7702bde4aaba0174d2ce5a0d536823a687",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100015-v7-white/spec.json": "f6595376167751eb9479cbb06f8cc7d50c0f3bbef0fdf3c82edde4dafdd87fa2",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100015-v7-white/white.jsonl.gz": "746c84f0920673602bcbe5423c165e3c4b6947328fe3029bea5a51946402d738",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100015-v7-white/black.jsonl.gz": "e1afd00fb7fddaa90564ff26c5ca70c7a3e210e5b197120eee2a82667df00a36",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100016-v7-white/replay.json.gz": "6f1a2bbce36e6bdea2a653c432b336b5497aaa656e9c62d5ef4a299110d81c94",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100016-v7-white/spec.json": "5ba967509173232a9e9dca2f54c64b445aa9814b254343f10ac71adae0e05659",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100016-v7-white/white.jsonl.gz": "76862a5ca7f1329eb148701a8e49a44a49f825686d8fa70f56917b9ae24d8d5c",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100016-v7-white/black.jsonl.gz": "c71f9b51df677d4957e25f8af96b4a6c91a8ffb098f644b9b79c53dbc274a880",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100017-v7-white/replay.json.gz": "fa4b8bd6cf972898bfa522bd9e870e5144c27948344842292345a606b34022f4",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100017-v7-white/spec.json": "47de4fe2dd5e7910abfc22249ddd15acbeb8f6043f9d6cb7a154e805ca6b9873",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100017-v7-white/white.jsonl.gz": "d2c782f0d6391030e38df6531321abdb6b9e2a207565f7be309e8c096123c2f3",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100017-v7-white/black.jsonl.gz": "89e9e4e529afc55a7478a2577b9da87abd45c78782e0e4179e096e0ee667d7f2",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100018-v7-white/replay.json.gz": "6e2f663e56f3ee11420e5b2b89dba8c2457dedc3a5ac825fb493d40cabc243e0",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100018-v7-white/spec.json": "a6ffd745d97ce4fa2bedac8238c83fec1c8efbbbb1f3f674ad570367707b524c",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100018-v7-white/white.jsonl.gz": "5c0fae24272ac551501984b520a88ab86939f050b64f7bf14f82ee863894dedd",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100018-v7-white/black.jsonl.gz": "af3ba1e208888e9edef0df17e70e5ecb063bb7f0b14951e62675aadbbe15a227",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100019-v7-white/replay.json.gz": "cf5c87389aea09d3e64526ef3e53c72cc70179df5a8ba0bea0521a357d2b6f66",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100019-v7-white/spec.json": "4a081c433bd4b591cf2509fefde9fed96e5151861cec388a603cea5aeac0ed83",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100019-v7-white/white.jsonl.gz": "44382c017d1d25d5f006fd815b6c01aa428df9dcfec3285ae3ad24e34e4b62a0",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100019-v7-white/black.jsonl.gz": "c48367e09e0fa2cedc355eabfbbb2639e41c36826d8cffbd956a90c7620759ae",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100020-v7-white/replay.json.gz": "ef817279bddb7a1c3906c7280e4f5a68803d11adf76f6e760ed86ee865271895",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100020-v7-white/spec.json": "6caf1124fa7f37bbfbf18fd2f0b8a0466447cbbc96b4d4cc6e58efcb44cc0df8",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100020-v7-white/white.jsonl.gz": "aecad61147a977c108c7d7669eed4ccd9ca432df95e7648b7194c52f644b3648",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100020-v7-white/black.jsonl.gz": "89ee51221917f9081eb9d4cec116996d11601c4417d70ba87e789e157942b13b",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100021-v7-white/replay.json.gz": "08f07f3cb5df9da523be31e642e0020ca01d5875c99d40b18cd88b6e14f16f74",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100021-v7-white/spec.json": "cd35c6408b793339e2dbc580aa80fcd0f65025f83e6be69cedf37d0d15dcfd4d",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100021-v7-white/white.jsonl.gz": "432ad357c8fb65484fce77a8ce4436b73ba7482b8fa62921acdaa47482b76829",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100021-v7-white/black.jsonl.gz": "e54cfe755081bcd99718264ee1da10cbf3b38e56bcb6675686fbfb75f400d2a9",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100022-v7-white/replay.json.gz": "3488d0e5caca698447efbcc8563e39cd915a5b678a3f11666ab12e4ae7b70bbb",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100022-v7-white/spec.json": "ae1c4871fc98b7a0463b9d1ebf373a9681344cd4f09be8909d376dcc5637df20",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100022-v7-white/white.jsonl.gz": "83bfa44abe174433c29a8d73ff548b8927b77e68e0fac08f7c1704072ae41609",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100022-v7-white/black.jsonl.gz": "943cce557ba90453367d87c59f3039618f73a7c1fa874afec0e35e8f352f29c1",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100023-v7-white/replay.json.gz": "e7f1e4cbd626851c4782fae96dc0ae9805fccced15b7632332ff4bd1e252fa21",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100023-v7-white/spec.json": "c1ee334480b6e080dd066a0e7e93cda226ee80486358adcee4f54629473631e2",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100023-v7-white/white.jsonl.gz": "9e132f0c0a1427ecf7de91b8f0c72359ae5016cff3f2c2cd40fd452c464c05ec",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100023-v7-white/black.jsonl.gz": "b3b20b0b1915185c33e109e138af6452075a5f04e2ff780795a7b78b0ae31aa9",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100024-v7-white/replay.json.gz": "016b780eceedfc382ea57152ccafcd1f1eb2bfdfcb6b6d2b2f9543446e08a6fd",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100024-v7-white/spec.json": "13b7c3965ffe245c1a3b5551d958b94d79b68852267bdbc858a7cd5c066b6b3c",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100024-v7-white/white.jsonl.gz": "a6a08cd5127f7e22f997ab3a7f018745f3159b95a29a15a75b679b294cdb92a4",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100024-v7-white/black.jsonl.gz": "bb48617ea22c19b7c9c81a38dfb676f4b3bd46603189efaf371f9ab16003b292",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100025-v7-white/replay.json.gz": "82bb841ad0dab9924bad2b3c46af276b722dd7a198bbbeb95e10b200b9954076",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100025-v7-white/spec.json": "88e827bfeab441ee135e83904a0f6727cbe0892f8604e2180399d972e7e80765",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100025-v7-white/white.jsonl.gz": "35d520db95d3f95b65b47d92bb97b7843eb282c8fcb87a67c44d39527d5207b4",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100025-v7-white/black.jsonl.gz": "aff667088f59e729ff5b54e9a8f19ab508e889b7e2dae94f50c3274e79563a1b",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100026-v7-white/replay.json.gz": "08a9e97e28c8512224162f8a2ca919e6f2015e085152517e3550053da3590e3f",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100026-v7-white/spec.json": "2d915c26281e7ffe8069a93f469c51ccde0dd4702ff922903a9dbdd8d73a9891",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100026-v7-white/white.jsonl.gz": "0337549f6f93c1341f3e23c0edc94fac34c4cd75a6922cb33cad6abe86400733",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100026-v7-white/black.jsonl.gz": "f780e571a08dbefc6bb3748cb83009b948aa9fb8b68663a5baca452e708e4dd1",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100027-v7-white/replay.json.gz": "259d2a7ba0483cb90a0a7b16df94a431434af3449ff7e881219e2ee79dd6901a",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100027-v7-white/spec.json": "123b2f56eac7a0810eeafbb220b5aa703201845539dca837f3ba2c74adc16420",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100027-v7-white/white.jsonl.gz": "43527ad7b312a44c0aa12447b69b1158ac5cc0b7b9441e4104ce3fc9aabf5f37",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100027-v7-white/black.jsonl.gz": "f637391a7fc5b3da5e73c0a67fbc6af98d9f235ab011f584752b36b26950b641",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100028-v7-white/replay.json.gz": "3135fb1d8cebaae28c045dcef3132235422a326952439858071eabcd88c98016",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100028-v7-white/spec.json": "00088ec479daec23bb76a8560c62ba8789d5d0b156afa1be3ce5ee9949c56ec8",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100028-v7-white/white.jsonl.gz": "dc9e8c5602b500a6ce711c899b627c4b8cccf15165ba8796f559a633dda991b7",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100028-v7-white/black.jsonl.gz": "bf78a0ad7109099147841efcc970abc6a1d68032ce3e3d7b78454b94f3a101b3",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100029-v7-white/replay.json.gz": "db47812249d6207dd49e3d762f3e85d2c8f6781f91a0e08172e8f80f198a294c",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100029-v7-white/spec.json": "b92b62242d29ccb99e0832e863b11d3e7735f21a9afbe3ec8852d4625ec46c51",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100029-v7-white/white.jsonl.gz": "7b44821b120c9fad6851ed86b87967d9813f2ae1335312b64105698696c5d06e",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100029-v7-white/black.jsonl.gz": "8bb508a4e9068b59beb5a807142a2ed6b6fe17ba4bef80560488659a60217a47",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100030-v7-white/replay.json.gz": "405f1cf2898c2459b062947a9abd84fc9af15b6f2a21ce594510114dcb13acc0",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100030-v7-white/spec.json": "484d7e9c8c7c770ccb593e4ebb60050e583a92ae078d8d57e71306a025d567b4",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100030-v7-white/white.jsonl.gz": "6c6984ac431ce2f7bd7cd95332421b63b62a9ebce71055ab0caf4af6a00beab6",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100030-v7-white/black.jsonl.gz": "ba6d9ba474304dd3f78877c5b6af49efed4dcb8cc22f8653448afdfede3068f3",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100031-v7-white/replay.json.gz": "d45e768a8c649236213bce86b09ee33c406ac337b4d7276eee64101da49cb9b0",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100031-v7-white/spec.json": "34951f358efa0fd70325a0c88e5709ca1d6316e3d5d7255d21fc5fdb6e79eb25",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100031-v7-white/white.jsonl.gz": "3bd53c8b93bfa79ebf10c46bafc1b07c2bbb26c4a17d07877185dec1f7a137ba",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100031-v7-white/black.jsonl.gz": "7499a79d4b1f51558c46457d06bc8fefd57a36cb790ca513a505cdd9552793b4",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100032-v7-white/replay.json.gz": "f84bdc4c2d3a2507657efbe492f147d3cd51d4adb9d96485058c851886e38279",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100032-v7-white/spec.json": "c9f0b87aa4f9d4df1f32ceac4b005448fe559283c04a70c74307dafe638aec95",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100032-v7-white/white.jsonl.gz": "9591946e195bbc4ae210172adf78d44ee7d030c4354f29ffd622a88c40866ce7",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100032-v7-white/black.jsonl.gz": "6353b1a65d1f205b1df6a9bb81512dd77697daad8bcb33f6f885232706d38cff",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100033-v7-white/replay.json.gz": "62a5ef062cee70198f1579ef0ee0085e61e68cf802cbbc762463a3f79815b678",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100033-v7-white/spec.json": "29ec0f3b5cdabb588fbce6036ed6dcbb1a094cd76d44689f2987a34685e77f67",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100033-v7-white/white.jsonl.gz": "0af944b1ff601a10264b9f670a46b8e40417bc62ceb82982f678299b281d26f0",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100033-v7-white/black.jsonl.gz": "a6c1e1e5cbcc3c8f116f50427d7eaf93fde0625734d65a6af79f6ff252b3378d",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100034-v7-white/replay.json.gz": "a4c403596426a7f052ee45f42567b91c515e7b1c7caa1a1fd4f582caf78047ce",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100034-v7-white/spec.json": "ca24d96c8b5fafb2aeb7367edede0fc61e718c67416e77b58abdcc495d24b781",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100034-v7-white/white.jsonl.gz": "04ffa67ab06d61c94443d91c2ae805f85804d8511a4ea09c1367a5391b3b1f6d",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100034-v7-white/black.jsonl.gz": "76d65fc933ca91a7aa2e7c86462e42e0772d8ab45d64c64196bb0456109d1d8c",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100035-v7-white/replay.json.gz": "5e0ef1c5c915bd2c44120eeef83fc250e44768732b4beb49fd706874c78e328f",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100035-v7-white/spec.json": "689aed61a16bbed50878341e0d07a22802214193c270c92fb7d8037b07940a82",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100035-v7-white/white.jsonl.gz": "301109bcc8af789987a2402d935fbe0df798666bac898d4444379e033b6f0449",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100035-v7-white/black.jsonl.gz": "997cfbc7a28f2c488461c98bd52fbeffc56b989c348a61307648c51744fae74f",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100036-v7-white/replay.json.gz": "833eb578f684063bc42fb554d5b4fe55e8c0f7dfc081007a4a0850e706482cce",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100036-v7-white/spec.json": "c503503cbb32ec2750b742e5ad300ffaf774c9a31fd66ec1db0e04ba71cc326c",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100036-v7-white/white.jsonl.gz": "e986eb6ea03d96fef91f46fe6a2691cb736f2a9a9f60b1f75533d322aabb1b01",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100036-v7-white/black.jsonl.gz": "2fbf75c59d562fb576b40150e070eb16f6c0ba0231718ac61447e0b0daa38f7a",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100037-v7-white/replay.json.gz": "0499f0582067c4bdbe432250e7f702b1d3bc84da40073cb90411f20051c906c5",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100037-v7-white/spec.json": "48e59706a69f12e6b57cceacddee6703c758d999d377ae04f1332da2c73b939b",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100037-v7-white/white.jsonl.gz": "3006dc6f074a1abc0949b64feee09ea21e9186b82b1d83f1a926537713b05a29",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100037-v7-white/black.jsonl.gz": "53e0f3f0c9901e6e3a1e3b6bab1b0d2b6973116160e213b5c1543bab7523b421",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100038-v7-white/replay.json.gz": "059c4720a87336e7d43bb121d84ca3a000b042700fdb18290c99ff69c5bbbe9b",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100038-v7-white/spec.json": "7fcbf803f9ca4d2e09f4cedba2a63c58b8ae12c9474c53fa2ae94f4c1def5084",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100038-v7-white/white.jsonl.gz": "3e1f68a9ed66baef928fdee840e24702c16665f8818cf40664d98ce5bbfc9a5d",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100038-v7-white/black.jsonl.gz": "b4039dca514f1d399886a00c9be80f74cc449f6732d427c993ea0ec8e291400c",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100039-v7-white/replay.json.gz": "6a39dacff78bc446020c1024d7e53a7341b7979025f890fbab263948a1a55a31",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100039-v7-white/spec.json": "4bdf00a6e42d0ed03ff895d091abc96e0c503365d0559bd4fa980cf8bd78588d",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100039-v7-white/white.jsonl.gz": "1b900f936f9e4a8c72c4cbd1d7521d3de6095e03fe589f4086b7ed35fd517b04",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100039-v7-white/black.jsonl.gz": "aa7a7ec5238262cc6d0b4a2c16a7ead5c9e0b8d0e5c17e4788e68b6db5b19458",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100040-v7-white/replay.json.gz": "e1298b0d482f087c4a8fdd80122183e979283c6e91c11399d2ed491a181fcdc4",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100040-v7-white/spec.json": "54cf9dd0ad3561749c478e387dc0fa8ed26858cd23073a82f6cdead960b51af2",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100040-v7-white/white.jsonl.gz": "a39eb4001c00edd95b4444adae1c79507f89db9d9fc537c5debf9978063353a0",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100040-v7-white/black.jsonl.gz": "f7b8b26b29d2e5899a283ccc70010387048b7f0aa852b556e8b3ea916d506b71",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100041-v7-white/replay.json.gz": "f91eb35efbfd49fb76c35dc1acb3ec7fe0fef0c11629b34ccac39013bad5e33a",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100041-v7-white/spec.json": "ab349d9ca98d35df647aa76aacea554fbedeed5706f46758f1301988f1911bda",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100041-v7-white/white.jsonl.gz": "6b201bbaeb6d21fb12bedcb0381930ebe292ee617d031ece311bc6a54f94bdb7",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100041-v7-white/black.jsonl.gz": "45155072b8ff31d20d9dee0b7264a79f782457ae5ae1c0d2352cb79dce27554c",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100042-v7-white/replay.json.gz": "5681a0e458acd1096b1735f3e969846b3016a1ee0074183d2ce533acb8b35ca9",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100042-v7-white/spec.json": "337492d87e4e56354b0028714131c1fdd5bf6a806799744790ab324147c5584b",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100042-v7-white/white.jsonl.gz": "84c218c8b803d01c4db16a472ab0163e149a7f61e1feec929c997ae99b4e0d99",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100042-v7-white/black.jsonl.gz": "f39e62813d8b6e3bc6549e484ffacd10d0398f0a0efe6a8601c46deea17dd307",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100043-v7-white/replay.json.gz": "638b676bc130047763c262d32af9e655b80fa4ede3ac9673212e94a277fc1d6a",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100043-v7-white/spec.json": "ec795177efe6d6e5a06b8e5fad1f3f42a8e5e2750658de2a2b2a5ac312a8042b",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100043-v7-white/white.jsonl.gz": "ea18c76fd6604e3555bbfba39dae8e268f964bb6a30a711667598737c9943a27",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100043-v7-white/black.jsonl.gz": "ca713dc5663d249d1dc03a64448dc7318c587e3c68dd14ae50d563b03d1b1702",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100044-v7-white/replay.json.gz": "1e3575c86d61ee91bd850ee6fc06a46aab7a66ebeb0da41807ef7ea79e134210",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100044-v7-white/spec.json": "3df2559e6e5884d652ee01209e51a2e1e0103866160e267628fe682691f6f790",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100044-v7-white/white.jsonl.gz": "86e84ce711a1ba8eb76a0627f66c52450a0ddc3d0cf6baf9a79acf8073074b16",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100044-v7-white/black.jsonl.gz": "cde178a6986c7ac3a281feaa08653271c1d2601d2b8dd641fc6d26ea8e359491",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100045-v7-white/replay.json.gz": "663c568efec5c815c5e0a31c5c6d0deec7f87fda4a114acdd77d7a5aade37e3a",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100045-v7-white/spec.json": "20feeda5cfb51364c75d48b8e51595c0607336bb0876dfc78bdc79d1e548bf1b",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100045-v7-white/white.jsonl.gz": "cb897d6be1909d9d760e8722177693bf5618497ebaf9247b8352af5796a871aa",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100045-v7-white/black.jsonl.gz": "9fe4df16a8cd59dbf6a9d70c16cffecf9e0d6caf137e86039314b5273db5874b",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100046-v7-white/replay.json.gz": "bc4e1fa31ae0d67d892cf4a0e3266fc00e20b3d55b71040d094051aa3f602089",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100046-v7-white/spec.json": "167e0925820e147a1c401e1f9f156a69f64256ddb5739fc27123b1ba9846bb89",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100046-v7-white/white.jsonl.gz": "d9a8c8334fb64fc20277f031fb25253751255b752eb8cad6b5ac9c83b76ae8bf",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100046-v7-white/black.jsonl.gz": "897aa31a04e2339e6f20848218a2a8a4f2a406fab6944055c24d520b948859f9",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100047-v7-white/replay.json.gz": "eaa7f9280bc68abb8fb796cf6f0141af9f040b8fba508cea167ee2b597afc9fe",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100047-v7-white/spec.json": "2750415516d2b68cf92c8b5f5df506b619589437f4faa3e9c25e06706077e7c2",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100047-v7-white/white.jsonl.gz": "3e77033679ec8622b8f6f17df3a556d21854283925958c9e4397d8ab1a8100f0",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100047-v7-white/black.jsonl.gz": "cbd1901cb161fe3652c7d4366067b7d92f241ef9fca24b650386beeabe122182",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100048-v7-white/replay.json.gz": "772c5e6a3e703d211145264a95f441be6ad0f669a5c25637323ac1b47f7a4579",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100048-v7-white/spec.json": "65bbabaa2d50d3530cabc19f6bb51b4449351964e00f7cde74c5fec3dd4e9e0a",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100048-v7-white/white.jsonl.gz": "511f41d5c959c56eb8247bd70929c377b4e1a8bba614b8115ce778308efe854b",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100048-v7-white/black.jsonl.gz": "74e5b340e2618a846c0804cab0993efe9967dd12b10d5e7e03861a539c81e5cc",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100049-v7-white/replay.json.gz": "aec0362cd9dfe5d11b7f71cd59a7c0ca0b48e5694de48921c2e878091fc70dee",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100049-v7-white/spec.json": "cecacf416d5a932588d2a7ba49feaaf3c4ff95566992ae890e92a4e7aab60a6c",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100049-v7-white/white.jsonl.gz": "e71c2bd357834dbd3468884d7e68e60e767dbe23f279fbd71cc3198741b90c9a",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100049-v7-white/black.jsonl.gz": "0a6d914680b101102dbbdbf062dba4c4d9aa1724070a2cbbbd47278ace00c048",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100050-v7-white/replay.json.gz": "4dd76fc7634993ca449d6798c4153527ce9de2cf9307bc48751923762061b288",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100050-v7-white/spec.json": "11d21d7e46cd3a0498aecaab675b194c879c978be43b464f6feebaee394792d8",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100050-v7-white/white.jsonl.gz": "1414d6e75a8c723872d6247faf013f96661626bbbb964ea214689c677ac00392",
+    "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100050-v7-white/black.jsonl.gz": "1a559cdba0cedd224f59971b5eae41bb51b09bbe5fe4ed943abcdeec4d129737",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100001-v7-white/replay.json.gz": "3214162a57fb0b4935a68341dca6fabec02cfa810db3f8855b630db91006dac0",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100001-v7-white/spec.json": "bc4a2a15c9938d26faff7a468d43d81de1eb7632f806c26e1bc34475cc26889b",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100001-v7-white/white.jsonl.gz": "1d1708633a444655160ced61b1b3d773c284906db20d89b6e068b17db4e3db96",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100001-v7-white/black.jsonl.gz": "a883adc9b44eb84668344165ea3559b2d80ed872149d3861aef1197bb01f87b1",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100002-v7-white/replay.json.gz": "a3e2be11fa958201fb239e3ada0c0e0ff2488ac7a33ab8f0f579f3f0d178a4a8",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100002-v7-white/spec.json": "22097f5978b96b2cb7d74a05bd2466910d5f1178856d91ef4b372f13a0612c11",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100002-v7-white/white.jsonl.gz": "050f97f14684661e910d64de0b61f4842d97c41e091b6d4710155b0b06561e8a",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100002-v7-white/black.jsonl.gz": "d7716a4b98777b1e502fe35d05cbac2935ac281fbdbcdee41c9185ae4fc5aa73",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100003-v7-white/replay.json.gz": "3c470c2db7cb22a83aa64608b48c7774a914fac34998ce6d0a95b425890f639d",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100003-v7-white/spec.json": "b8b70a482fe1e6a3c9b42c5314c60c62f76d6d5831af25a5443e6c8170f23659",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100003-v7-white/white.jsonl.gz": "c60ec8384715337e6bb4384968370a64f37686daecb20ab0611c7a0f684578ed",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100003-v7-white/black.jsonl.gz": "a6ea86ff4bef966f31632f20c45683bfebd0a28fab5900ef4662e989dff27113",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100004-v7-white/replay.json.gz": "cade533056ea7ea22522d6b1bdb4c441d0f20d32e5dd9265cf321578ef1a17d2",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100004-v7-white/spec.json": "7c57d0f84b21f3d9e2452d2fafeea4f302ab05241419e4779f024ce142260c1b",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100004-v7-white/white.jsonl.gz": "ca7e678019c951a4e0a00ee56a2398ddba8f57710f5f0bc857bea54ab463afe8",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100004-v7-white/black.jsonl.gz": "d9e1c37d67b6510aa3225b6fcb136e6bc6b62c011812e5455c28dc4fdce8f7a1",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100005-v7-white/replay.json.gz": "fc0b7d47237045c3bfefb3837c7487925105083e501559d9200c0c0dc101dcd9",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100005-v7-white/spec.json": "04323e96fa78baaaa53966e3a5d53bbadc65a2089f8c524fdd2fe289c0893a16",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100005-v7-white/white.jsonl.gz": "9c9160e550ffcb5b176b44c5ac21730ca31c76216144b63ae3979f8baecf2e9c",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100005-v7-white/black.jsonl.gz": "f96a3594d56356cfee4128b0a246c869c174c92a337e673de35b3c4f3801501c",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100006-v7-white/replay.json.gz": "090c35e75fb0688323e34eb22a32048304d54e907da855e6328e224000ae66ee",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100006-v7-white/spec.json": "a294ba1224a3ba6308a0cf83e210060587011a12cd729e6d20cc8490eeb7d676",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100006-v7-white/white.jsonl.gz": "2bb9b1ee3f0c1993ec3388a27310f40401029b332e682fd374caab2a3291abfc",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100006-v7-white/black.jsonl.gz": "5777032f80b41168d523f5402311f4c4e0d36943193b0ea8149d3568942b049e",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100007-v7-white/replay.json.gz": "8b1903272e654435e510fbecfaaaba7d53e737108e5dbb669bfa3628ac578ba2",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100007-v7-white/spec.json": "b98818add0ec5ef6011c4cf27bf249ffe137bd93f9972874bab8841e34cba31f",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100007-v7-white/white.jsonl.gz": "f11230cc83277b9f922b85a9588f26d8422e7ae91df72306cfb05120b47fe338",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100007-v7-white/black.jsonl.gz": "887960e25d3fefce929e01656818523907a2e8769fd234e24b1a1751dba805bf",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100008-v7-white/replay.json.gz": "da69d6a9b219a426adf5b751316ff7a5e73e0a09ac5a86cfa375cd7b30a1ce28",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100008-v7-white/spec.json": "73ee34068db13807bcb92da33d961dcb7a4e9c18be1e36dd603fa880cc3b6829",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100008-v7-white/white.jsonl.gz": "934a465c195a9a818009c884f31ae1e719a289c5336574475b25084d1f975ace",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100008-v7-white/black.jsonl.gz": "a5aa7a07213706f84e9a9461f92d1a073d790daebbf7ee3de1fffe631b0facb5",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100009-v7-white/replay.json.gz": "fd54bb9aa0a4c105675bc0fcb1bb45fb220109ca1ca425c3214102680d49ca24",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100009-v7-white/spec.json": "b4fd829e05776df6007a942634cbff6ba8058c136c14ecdf8de3b41289493dea",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100009-v7-white/white.jsonl.gz": "e2e9f85e4437d45967f4cf7765d4c81962c2b9c81fbb6410fea38a618227aba1",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100009-v7-white/black.jsonl.gz": "707d12c98372e646c1e5784073cf6496dcddcb0aaf1000e8738e5d1e5749fcb5",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100010-v7-white/replay.json.gz": "82f688ac95e5111dfb27747ff121f56bef8b5a8436f970519368dc4eb45e2611",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100010-v7-white/spec.json": "ab59639b30d1d8367aced3d269244d8e4d22ef92deec87d1279cc99c52ba6e4c",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100010-v7-white/white.jsonl.gz": "baee73db4813f2fa1b52e663676790bb143d5bb98b6c758e874cd1a32f8f0e5c",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100010-v7-white/black.jsonl.gz": "8938f00f34f55db30fc5ca5e7354273e3a2e8d1d4cb8dace9de84cc7a0bc500d",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100011-v7-white/replay.json.gz": "e5191f30d5f395908b958d767bd178c563ea1c4eb3ae08062f2a53e727039750",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100011-v7-white/spec.json": "3341bd4be88bd8c7f7d0f742c656b0e74bd935d0dfbf269423bcd5c214d2888c",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100011-v7-white/white.jsonl.gz": "d67aa5213eb492719034a8cb83582f35f7a6212ef45b3fada6891cfc5438a1d6",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100011-v7-white/black.jsonl.gz": "441e848c4ec2090bfbb47679d391d7c72470557b2c36cb8175955289e9dc76da",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100012-v7-white/replay.json.gz": "c0beab4984ee4eb0d2b7841f2b6b357a00fe49de68c607f0459f65c1685f876b",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100012-v7-white/spec.json": "931891a3a806d4f288d8c3730e89c6eb2a9635ef95039ef381198d2f2fd8127f",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100012-v7-white/white.jsonl.gz": "127a6229ec371cc56adc0def168a0c4a944d1f1b99fd56e4e50f74f72c6e05b5",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100012-v7-white/black.jsonl.gz": "dc24fe0a7ae0acae8509a87903a1fea538f0dd966af031d0c9dacff20f501b56",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100013-v7-white/replay.json.gz": "7216a95fb75051ae9dc7cac46320252b31e9634659f210491ff88b6090415b13",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100013-v7-white/spec.json": "74fcc679b67bbc2561cef041f882487bfaa74dbdf93174918efa8081c9dfd757",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100013-v7-white/white.jsonl.gz": "21028401e94c2677b855c7e445cd3a6bbc63cd81b03f1366bd91267229dc4c50",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100013-v7-white/black.jsonl.gz": "9df27c48e5472a0e3e94e87ab8ba5269793e9be293c518809e2afe1212ef305a",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100014-v7-white/replay.json.gz": "bc1ae0ffde900995499df54313c54fc2fc61002682d46619763287e98c15df3e",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100014-v7-white/spec.json": "18661ecf4a980b1d9499b41328bfd7712fa8ffc3a4da9a39c5a2af0c37944e08",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100014-v7-white/white.jsonl.gz": "aae5303d20529159484e95e222b61e7ce6836be96a33f2bc54e23103797437bd",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100014-v7-white/black.jsonl.gz": "0e0f53a43c4081b2339f63aba932e44d9c87dbc6206b39bf77eb15aad6da8ec2",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100015-v7-white/replay.json.gz": "0b8c9844d2003f32e0a6e2db96229dc74c44b47ee20bfd63a61e3b24a3e6b45e",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100015-v7-white/spec.json": "0c234699dfb618dea1d4cffb1ed27ca875ee32a5a7938a1f0b2b43f5cb32c829",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100015-v7-white/white.jsonl.gz": "07395c8ce9ac7494f7f1a1c33aeff0818ec7bc0cf32e33833d3d25397fbce98a",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100015-v7-white/black.jsonl.gz": "67cb600b99a8539db3a733c90bffefa4006a65f5e1f4f3773952e812df0fa754",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100016-v7-white/replay.json.gz": "e6695719005a2fdaeb9f97b90e1503e5d1c32f6d68da91f6c05f81719c59929b",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100016-v7-white/spec.json": "adc6c783e6b03adfad2efe124f7a1100fae707e84420b3fb9e1657a389387f25",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100016-v7-white/white.jsonl.gz": "d4dc578ba63d033353f58f941d07feb6d9ed0da787ab56de62696b8c9d2fde97",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100016-v7-white/black.jsonl.gz": "ab17f64bdd5ace43196162c884e3ce218eb0df94ae5050ca0624c6150be4012b",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100017-v7-white/replay.json.gz": "cea24caf7826b0191fc3c2de77e1b74acc24de6034954e1f8ca7a8f1fb7a393f",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100017-v7-white/spec.json": "9ad440478e243123510f0630ff91b4d1597a090c3cb57a5efb8a4fae3fe8b65a",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100017-v7-white/white.jsonl.gz": "5f9479aaf3213b935c8dda6d69beb363409e30c7706e760ce5aaa8a0e1d2a527",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100017-v7-white/black.jsonl.gz": "94773ec61b8d4f9060117b8a1f7a91906edc0d3889ec9333be87d909c2a8d213",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100018-v7-white/replay.json.gz": "145cfb633ab5480121166814879f3aee3b2486763490483efc5ebbe5beace143",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100018-v7-white/spec.json": "3fa2871deaded04c944f0df58939af735e890855f9130705ab2e2012529de4e0",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100018-v7-white/white.jsonl.gz": "3715e5d4bf883cff40fb354d6550612bc955aa2c2ec94e2ec691ad6f7a4a8cbc",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100018-v7-white/black.jsonl.gz": "d8d21af358db45d798db918aa0e36a64aa70c31eadfe6a5bd9207ae5a6207457",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100019-v7-white/replay.json.gz": "fb40ebad34c74c41e199f599ff8a1b87f6eb679aa7adec94fef38c4fd36530a7",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100019-v7-white/spec.json": "500ba8674bebe1c9ed19fa9eb809bdf1ab5d82a32960fa0a946f09dfbde54532",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100019-v7-white/white.jsonl.gz": "86e13e630d5e20aa8e4bc290c5830f6bfffde4403ca387af8f4b0cb43d16703a",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100019-v7-white/black.jsonl.gz": "3d10862471f6c0748a25c6d71cb98c29cfc76be11bfdf15625d709940443a712",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100020-v7-white/replay.json.gz": "1749ba7789c3fb2838ad38fd9202e94c1fcca9a9bb563a88c92e44bdb489ffc7",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100020-v7-white/spec.json": "ed7604fd066ad3cb1df7832a53927f74dcbcf38b17f287388694086efbd8c8b5",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100020-v7-white/white.jsonl.gz": "03046dbdb4a19443410516cf967daf07bf2ccd6548d8f191e368bd42f0e3c5ef",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100020-v7-white/black.jsonl.gz": "c509556b8feb7022d09e41c81d796b9b98b62f25b6137a6042a36cf57f16c772",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100021-v7-white/replay.json.gz": "2e87fccc7229cbeb40fb03395cd73f6149ec0a0a3e70942a4a6490ea70bfe9c5",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100021-v7-white/spec.json": "7950f3cb0f379f102f08aaac0963e9893faf7bfe3bbb7ca0f1ff69a06ec19fc3",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100021-v7-white/white.jsonl.gz": "29840bad54c973f64e0e23227cde652c62ba40f0655bde3dc8494513b1c7f869",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100021-v7-white/black.jsonl.gz": "16f9b2aa2fffc42b6d5fb9e0b38305bdaa58aa964d62ed0001e552972ab7b198",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100022-v7-white/replay.json.gz": "b9039c360341687a18d4aca6ac8c0b865249c5170db6f204e68c56e22d29e228",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100022-v7-white/spec.json": "363e430fae82135dc2baa5be9e3ba11f679697bf1281109ee22ecbc79c367741",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100022-v7-white/white.jsonl.gz": "b095688aa942851b17659093b19620b9b8dfb9fc6e878c43751d18fe42b90109",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100022-v7-white/black.jsonl.gz": "373c3a085455bdb5a4e0b2c1d711fab09a0d65e1c148eb28c8a8c6aae9d51957",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100023-v7-white/replay.json.gz": "3c591fcf737decaad3727277bfcf288c29f30cbd69bb5cf4b8b998fe4d36816d",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100023-v7-white/spec.json": "a8d7bddd1d046f4abc7bf58576b95da8bd772f8ff947af464d06e6f5b086be8f",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100023-v7-white/white.jsonl.gz": "92a7c266c889dc20de755afe172ad7222de2b1884f443def8ddbaaf4192703c4",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100023-v7-white/black.jsonl.gz": "e302fff30bddb8f1221ba22d05aad274294fdce0ce91c75949a03d78f461e9df",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100024-v7-white/replay.json.gz": "cbab4df045f1eceef24f1c15bece496b7efcc6a2fef90f2306920659f0b05990",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100024-v7-white/spec.json": "3095864fc8f34d48d5f65b36b7e1e6ce5f75cca58aeaac8142c222e7bbf02757",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100024-v7-white/white.jsonl.gz": "a5854f15e7ff28c11f369381c0b2249c51bdef4045456360814d283e131e617b",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100024-v7-white/black.jsonl.gz": "04745a16f5ef839ec3b2d1fd442b7279e240ee498cbc37aed445e3f903aaf5f4",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100025-v7-white/replay.json.gz": "89559cd05a66adfc6a6f21e83bb0d519f59889ac247fc0e40d828f7939996ec9",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100025-v7-white/spec.json": "89f01c0c2a1ead8ab04acd509d65ae355d6e6648bccbe476d34e60d73dd134ed",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100025-v7-white/white.jsonl.gz": "53b6a920303d5b5d3b20da97bf42c2abbcd1985c1554c97211bb990cd0c0575e",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100025-v7-white/black.jsonl.gz": "4730340fa879684c4076eaca5c463f408525db78cc3c360cbeda493b11f40dc2",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100026-v7-white/replay.json.gz": "bce23d77cf6d8687735f46016fce1413a1a2962e302241f72130639a2d1e3a4f",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100026-v7-white/spec.json": "9ca8ed5ff3e2b0d44111ef703b23b1c277845fd0a16035bb9bdc4306ab3a8416",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100026-v7-white/white.jsonl.gz": "afb2f2e0215e7eec27645b4c725b85da94f84807abb5d7846df7f0d51179f657",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100026-v7-white/black.jsonl.gz": "6d34f4233f3fe4618cbfb2b93d0b55d7a596e1838126f9fb149d2af1261e3064",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100027-v7-white/replay.json.gz": "4d0551747d12036d73c752106be46ee805839d9f9c78bae1110c4fa29c65eb32",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100027-v7-white/spec.json": "bf494185a1e2d16a268c9fc55742a39e517ba065d8b8cb290454187f3a4e441e",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100027-v7-white/white.jsonl.gz": "d2b38c25df57e6c09553f8dc690dbf733d12131268d4761f6e6ada7e917f109a",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100027-v7-white/black.jsonl.gz": "6f25ae21ba50f465c42df59c5e88ec6b1357575a838aaa573586125cd354c20f",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100028-v7-white/replay.json.gz": "e5d38d7a9bef92c9caef21265d74d6a5e223cb4ec5b6016bb98f3394b35db38e",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100028-v7-white/spec.json": "9801502799c8e46b1b4e606f078041a084f8b973625fd6a2379b98e78697185f",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100028-v7-white/white.jsonl.gz": "62382613c824781d1d77978dd05b5dbc45b56518100c26b99df82931ff97f849",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100028-v7-white/black.jsonl.gz": "a6cc5fca4eabcf4220ff0aeed8848ffc5cd5f6ef0f2c817e6192ecca6b3d0286",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100029-v7-white/replay.json.gz": "ce4887f7d11c940d2ebb401d56497e252bc744d8c84e0965830a1e31bda13a09",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100029-v7-white/spec.json": "dc35f73fe3804179c8e41a6ade98d18ce3eb9f178edcc39415ed2a329939bf07",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100029-v7-white/white.jsonl.gz": "fcec269d29fdf9c4c232e489ea03eb9d4d0fbf233b1d7e644b8ea380fdcf1aaa",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100029-v7-white/black.jsonl.gz": "1e158b10842d7b1ba3d876c3ca870ca20d70b33868b3bcf8747609aabbe62952",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100030-v7-white/replay.json.gz": "8ee498af3adde9a2536028b856c732acac932b17c2a5a7be682e38b438cb24e3",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100030-v7-white/spec.json": "2abe77ac46065adebe6ac54fae50578b55df71abc13a2c849b5554e42ce60bf7",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100030-v7-white/white.jsonl.gz": "76ff6c7f6431996bd5e033f75764a15e7b5fa600381d2bc63250d5c6847d468c",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100030-v7-white/black.jsonl.gz": "89715e6a99f624b9e1b4208ee77e54dcf331784f46fa42104f29929df68ae426",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100031-v7-white/replay.json.gz": "e9bcc82209e2a6fa01b7d4883150b3fa6b14868aeb933249cc0ad5a3b892d42a",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100031-v7-white/spec.json": "e3d20bdea83088183f466cdeba6ff61cec4a186709d1f193fa1f717e5627c3b5",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100031-v7-white/white.jsonl.gz": "84b4f8ecfaf52d12f668bf4524eb15f64de1bb4d6633c509369c6b3766cf23bf",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100031-v7-white/black.jsonl.gz": "1f6022af1f452083b8d0d587e7bf0d7536767493283d2547dd65554577f39230",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100032-v7-white/replay.json.gz": "d503e72f5560fe25c2dd2e74cb5e15928df0804726f7ff1e7ab3d5a0c0dc11ab",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100032-v7-white/spec.json": "43575d73a03553a5fd157ce70207329072d7698277eec80c1d7293b2da05c194",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100032-v7-white/white.jsonl.gz": "c0a3cd9ac44b5d5ca0046693336dcf5a36c645d55b57eb633e147e52671f729d",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100032-v7-white/black.jsonl.gz": "d55f27c77e000865cb44fae4da8f606a344b144296b1dff87c9ba7be33bb9f87",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100033-v7-white/replay.json.gz": "4fc6ae5821cc1e8e52d884613072a5b7e563730139e8f27db7caf71737824bd5",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100033-v7-white/spec.json": "cf4f95c474e8489efd56111f4b8931f8d0b3cb48dcfa597a9f715fb67e501206",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100033-v7-white/white.jsonl.gz": "25e6f0a67b4049063d37b10464c4c3070e09662dedfc332164d10b40e1783d9a",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100033-v7-white/black.jsonl.gz": "626828e8b0e54789eec2bc7800a1a482fb40f189b310c8851fb133965d14c9b4",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100034-v7-white/replay.json.gz": "06b2cced4ed5989c90c93fbf54ab433333c54c4468fb7b78bacd7b41d4a4e023",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100034-v7-white/spec.json": "e7be0772ef72c05035087ca16059fd77d489a42c4a293e7080eff6b28d154336",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100034-v7-white/white.jsonl.gz": "07251fdbba2b2cc93382f9da9c3ea37e7b74795b98edf23168ea6fc06aeac28c",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100034-v7-white/black.jsonl.gz": "8ddc9591bd3a9973d6926f995af2b37ea20c9bfb33da6fd4d61c61aeddcf6bd0",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100035-v7-white/replay.json.gz": "26f360ac3362e41be2ec84d378bd231418cb6478f0314cdf59859e96c9b23794",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100035-v7-white/spec.json": "20ae6c218fe3cbbf7eb3d4eb23ac64dcc6e24935e2662dca7fc70fa6d4d70926",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100035-v7-white/white.jsonl.gz": "1571a7d3271741165e219b850393bd6634834789f71089f9e7c19f054f532796",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100035-v7-white/black.jsonl.gz": "6b4b479a34a2f9dc73bff70d94c4b7ee06eebe37bb193df18ba0a25b2fbdd63a",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100036-v7-white/replay.json.gz": "f9f05bd9cd51ad7fb200558fef7952f92f9cdf5ede0aad55a62568f58bc6bcbf",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100036-v7-white/spec.json": "f8a2659946b9cc8adcfdaca3c70badd68828d46b183a63b40c4eb8cfb043d4e6",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100036-v7-white/white.jsonl.gz": "faa2c0d03875160ea87e54361c5b1fe3b3832d468714c9de75cba4bf11690601",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100036-v7-white/black.jsonl.gz": "f0032bfcedc6048fe8b6fd030634041704fef6412ad0e7db4b89f88744fccff1",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100037-v7-white/replay.json.gz": "edbe22ca3996330e7247b5eabed8858ec8bbaf35f4d01f0acc772e2b86899afe",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100037-v7-white/spec.json": "afb64509636809e0baedabe50ea052cd786d4b399ee1ef371aeb86673a05aa0d",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100037-v7-white/white.jsonl.gz": "3d17d10ae7b55ef78ad66506a7f2b94f22b5e6de9537373235c38b69dceb6aad",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100037-v7-white/black.jsonl.gz": "c2d31196e0624f0a990617be42f47be7837c663e50c7861ed569e75474c2ccb1",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100038-v7-white/replay.json.gz": "8fcd1183fee9fcc815e3a8ae1406e711897bd54ce1b756dd06aa95253ab398cb",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100038-v7-white/spec.json": "245b437be75f1e845e2297838132d332a6d0f737409e81ea0777c4819a1fb98a",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100038-v7-white/white.jsonl.gz": "8a3865402f5081be34c7e26444f94db0eb35610e6808f91920ae448d41fbf7a5",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100038-v7-white/black.jsonl.gz": "c4cdc3147cd9dae3d594dda36f3c58be18ff0224b570c5e893aefa949f8e8dc6",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100039-v7-white/replay.json.gz": "efb00a22e8dca7efa3011aa24a7e76955ac51274a47d194b04b08e345571a920",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100039-v7-white/spec.json": "b26b53f4868a40558486d9c31412d668a2f047e58789a62a018c008047d6227f",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100039-v7-white/white.jsonl.gz": "9ed85ff303ea0dfa8ba5d3dadb4e7132723e91d0ec56900eea4abbc4d65a2273",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100039-v7-white/black.jsonl.gz": "ed060ad3b05a8bfb3deedae3cab099e866269d9b9b5fd13b31e869a5f9ed8a2e",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100040-v7-white/replay.json.gz": "8367d12453d785352b97b4d25baed6f6ec0d679fb81dc43327aca4c24b1c4d65",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100040-v7-white/spec.json": "84b0436c1f55651a0f13324094af6f3ea22a538b0b18622f03edb67970d279bb",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100040-v7-white/white.jsonl.gz": "9de671be9f3f77b302a58ab9e8fbb3b2c4f2c10888d8c0ffa82baa137dd88a82",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100040-v7-white/black.jsonl.gz": "d809761d91b76920b536acf1723c2f6901ddb500c9250e58ec5d13b3f5a399c6",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100041-v7-white/replay.json.gz": "9bb814efe9ce97de8349b6275d1ff2793f09abf96cbf46fcca01a18c89838d71",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100041-v7-white/spec.json": "bf8a18a1272ea7292ab7d3efe0c866603062c2401e35b2b0ebb7ce8970721a0c",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100041-v7-white/white.jsonl.gz": "325542a88b8e84f165e04840d09d788d8103ffc627ee73b4743f6767edf871f5",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100041-v7-white/black.jsonl.gz": "7f41a66c4cf72042b778db9859f53316072332b98ef776154403eda8c86074ff",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100042-v7-white/replay.json.gz": "0dcd7aefbcc7302d29418a6bcf80afad7326802a3eef931536078dac269c070b",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100042-v7-white/spec.json": "73b90ca50870abedd78e7e9639f0b2512f94cc4bc3415999c7e65ea6f7f8a54a",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100042-v7-white/white.jsonl.gz": "eaee065753bd880e0ec4f381874a726e005828729ec6cc73024423e36564e451",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100042-v7-white/black.jsonl.gz": "29041836e4a427077bd648abb65a63eae21237b67afe8b4de653689c1c0c2a77",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100043-v7-white/replay.json.gz": "1f2b27dc6f1ce7d1202eae47cf884147fb4c893e076caeabfcc7b41c2c066a0e",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100043-v7-white/spec.json": "f7cc74bfeefa1a52b67326d38dbc1efe2cfc44cc1b462d46fb2178b4fab4dc01",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100043-v7-white/white.jsonl.gz": "ca327e3e31e424c041f1e21958faf53039155d096adc85feed69024b6dfec2d8",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100043-v7-white/black.jsonl.gz": "fd992399899c791d2c898077cc1f3273f7507f00cb7846686879478a9d031c6d",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100044-v7-white/replay.json.gz": "c41489a5c0c32c0a5d410767dace3bb35f3430c8967ec5cabec60252810d1214",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100044-v7-white/spec.json": "68e71776460bb106f502f34bf04933d1b42fb4c23f240f46a0b048d7ed549bb9",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100044-v7-white/white.jsonl.gz": "b7d405759db940f3a01d08ffd83dd73d8f10c9508b6a1df4de95c41ec9e478ec",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100044-v7-white/black.jsonl.gz": "b060358b17bb7f5a48fce1da96e38b1ec2380081f261c4aa64c7ee467e605392",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100045-v7-white/replay.json.gz": "45b7980aac889a07dc1c5a978fa43ba843cf8359947f4db3dab17fa61d81a403",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100045-v7-white/spec.json": "ecc91443e9737fe3235b34f3f9bbb8ce0d7cf4656b6040c25530a8bef376770e",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100045-v7-white/white.jsonl.gz": "b6b1729429c12d5b4bc363cd3c792248fedc50d54b5b31523fc592f107a84ffe",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100045-v7-white/black.jsonl.gz": "88fb40b0d03f64e1b49781249676735a40413a38ea059887ded885c707ad8070",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100046-v7-white/replay.json.gz": "c8a6b2bfe68531e6edd06ddca8e4aa91a874c612ed37471c2c6c0009e082f285",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100046-v7-white/spec.json": "d91fe1b053ee796aeba19bd5134f656c97540b9641dd5ffd99e28d9bf44fbe6b",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100046-v7-white/white.jsonl.gz": "67192105b9cdc408e1aa824785c3de982a09c9747d6d59a2c1a74cc3582fed78",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100046-v7-white/black.jsonl.gz": "8b6552684d8fead29ed76a50c1bf619d2364ec79981d4301269315a1db89083a",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100047-v7-white/replay.json.gz": "5f2a69b212fcf345f2b294a3ec64af06935fb203b535aea3513dfbe1b91129ca",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100047-v7-white/spec.json": "c23f0db0361a98cbe78b94b6c57bdc9239e5f196428a39b2602d988be6878271",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100047-v7-white/white.jsonl.gz": "69fffcbfcbbc1fec267a1351462527fe91cdbbb3a30149e55ce072d76eab6830",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100047-v7-white/black.jsonl.gz": "bc75c392ebfecd84d67fad622bcc3dd3be8171087cf163543c5b14838e8a5909",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100048-v7-white/replay.json.gz": "03b72ac4931d541bf530aeca14e09cc51a2a30f9c1fe004da90041b40f08f921",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100048-v7-white/spec.json": "08bd53d17bc012a82cd13fdaaaccc0a5401e659f7546047731945adc2d410b2c",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100048-v7-white/white.jsonl.gz": "8ca3aca1aa252ce52f385e6c20a584913585445abbb5bc6bf97607747edfc183",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100048-v7-white/black.jsonl.gz": "d5e1e6d604d3ccdbd3bfa8e0e502a8377cc36768144481da2f23a35e0dd32348",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100049-v7-white/replay.json.gz": "bddb8995a86071300cd3420d9c1f64b620055de4d0e3691e628aff72df0d6720",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100049-v7-white/spec.json": "12e3f8a1596a87605b2bd56bec068bb13c06ea356ccae0e8c1288b4178c656b0",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100049-v7-white/white.jsonl.gz": "e37439032fdd90db3b1fe34f85e0fe7f4de1fe9141a6a70739303abcb7940544",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100049-v7-white/black.jsonl.gz": "d1d2bdea78eac5df86522441d005b16dd3da76153e4d01920e43b39bda855d55",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100050-v7-white/replay.json.gz": "9221ef4a459f2be37422e6cdb1da360fb068b5465ef36a10a56192fce4b6689e",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100050-v7-white/spec.json": "72f3a3f59439f3d243038fa13e7827e010e91e0df4acd35a8b3c371b340eb23b",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100050-v7-white/white.jsonl.gz": "fb4dc60e850a0c1bbba287a806881674cb91079f1d636a0c8c8339194dc378bf",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100050-v7-white/black.jsonl.gz": "4db27019443d37c2b5e475cff221ee95146f285100b8d3ed02bd61806c7c6d96",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100001-v7-white/replay.json.gz": "a8a60fcd8d31e005ae0cc6e0b45f26535fd222e746bf427d16091ca902787057",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100001-v7-white/spec.json": "9d72c2ee2ba708020f0c67d553fe14923bdb129cea38b5823760f29429a22c92",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100001-v7-white/white.jsonl.gz": "99d00ecda5db415bc961f2ca2f23b44cbf7c7a488c938831f07787a05fbc6a43",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100001-v7-white/black.jsonl.gz": "f4ea20bae93106270484445c77a008f3172a328da1d8f15ff0f7c73d4a4c94b2",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100002-v7-white/replay.json.gz": "7b3ea8c8f39c89bb43c1caa6310b3dec5e8f44f89ea97b28549de6954eaedbcd",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100002-v7-white/spec.json": "92fcbf2b62395d5a07f6527bf5bffb3092e45680d80bfd8602e7a49c71115cac",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100002-v7-white/white.jsonl.gz": "a5aae8ab976d7ec18f254bbf6194cfa7258ac5151f04317b7d7dcfa4e7e385b6",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100002-v7-white/black.jsonl.gz": "23c71cbdb3c5577ad0ae603ec046049578600d4ccabd7bb2df6845e26c259806",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100003-v7-white/replay.json.gz": "814e1120c007b6949fdebb5309b9307447fb5123a15ff8a87890ed1424c0bdcc",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100003-v7-white/spec.json": "d3f5bf245cf155d7a4b1a4866625121899b3923b45c7afa7d8985d3c18dcdf6c",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100003-v7-white/white.jsonl.gz": "a481628f5777d3787e3385b50da83cfdce661d4da81d0504b04bdfa752973181",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100003-v7-white/black.jsonl.gz": "cf056ac88257a7968924272723c66ddd0109b31577916409a6760852ae1319a2",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100004-v7-white/replay.json.gz": "69a00031dd77371a7978afc790665700a112064c944c7809a6972d12bd943dec",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100004-v7-white/spec.json": "793aadcf0631d1d94a36a1dae8a7a6c23aa3861edd862ce0a6d4cabf127fbd83",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100004-v7-white/white.jsonl.gz": "b9d214bf154bba8b81905f30f583ade71db7211b6e09fc7c6b368044c54b7c5f",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100004-v7-white/black.jsonl.gz": "d536fc9d712bd9308a099cba2515a7ff8d8f540b5f3ddde4f816d10b2a753a02",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100005-v7-white/replay.json.gz": "8b3f8266b9d69e7230d98dea3924d8be6b37a21b578ce4b8419b826bfcfc0215",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100005-v7-white/spec.json": "7049ce746146bd02be5cece5022fa19e729794adb6b827b124f4b205708ebd32",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100005-v7-white/white.jsonl.gz": "42a89f961b5f33d6c223a50ced4b62bbf2667a9e9b285d214266183731237c9c",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100005-v7-white/black.jsonl.gz": "de9ad01afd5e797ee99bab81b86ba8edb798a02b85cc3dc3aa2bb07f065957a9",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100006-v7-white/replay.json.gz": "e24e6debcd0ca01c270deff4ad250a6d61fbf1c43bef6eaad603cb1c4977402b",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100006-v7-white/spec.json": "d21e25514dca8e9b423df710cd31b4cec4324da060975c79bc04d6feb4f005cc",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100006-v7-white/white.jsonl.gz": "fbb2e8ca791e017421617dd4943f0184edc55589f26eb8adda379385e4af5b6e",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100006-v7-white/black.jsonl.gz": "e15811a86416ce4a4ceef0ac772f30766d3b725027944b12522df934c2f51fa7",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100007-v7-white/replay.json.gz": "2513877055b6e640462451808cb2b1763c1561217c4394eec24be590056e72d2",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100007-v7-white/spec.json": "1667e196a5449191b1c496aed96500ead325b11a724b5531d2a3ad315895b50f",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100007-v7-white/white.jsonl.gz": "710161cfdcb9af2e647b034002b1191b0595a70799ea98fff1b2a014a61a34cf",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100007-v7-white/black.jsonl.gz": "691aede23d1f958a339d91685a5074a68dd964ed9ae84db3653249db2ba5a8b2",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100008-v7-white/replay.json.gz": "053c19e4d084f6d43e3c5187d597b395f9c13dbec961e7a072c25de8a1e4b94a",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100008-v7-white/spec.json": "188fea3c5deea2307364a8a8227257dd45fab6b70fcfed0fcdd8f76d24c499f3",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100008-v7-white/white.jsonl.gz": "524136b584ad63a19416feb3ea7e633529d35f2d6ee634474d70441d354d6b26",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100008-v7-white/black.jsonl.gz": "a0f946c25acb1677c6a454acd475175ffc13b14394dca19ce72524963ee001c6",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100009-v7-white/replay.json.gz": "78d6a78a31e198f333813b3b6851a39e23df7797114dd109e291392984b37235",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100009-v7-white/spec.json": "2ec85cc6f63fdf2e7f74789a93f405070d450d69adbc62ef40ac5e79640fe58d",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100009-v7-white/white.jsonl.gz": "f7e4379f766b77ba5befd680e5909e54ea1ff13288101d46fa0283b4468a1334",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100009-v7-white/black.jsonl.gz": "2b7892518eb3aadb95ca31f0f31b4e9809008bb6152610e70db9d5b8b964902c",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100010-v7-white/replay.json.gz": "f9b2ac5807d323851e9b4f0c68a80fec47bcad0e3d2782ad7dbb92c0da402775",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100010-v7-white/spec.json": "f897f6258ed0778c0d119d9787e457e175022d96713f47219be9406a7fa84e51",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100010-v7-white/white.jsonl.gz": "2221455c3e30db8489a80229534cc7ff6bd91a801e8da540d86622a64f0fa2e8",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100010-v7-white/black.jsonl.gz": "5740e11d896affce3e2a73212a0d64bcb663e1cfe77f860a3ccaa75507b6ccf0",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100011-v7-white/replay.json.gz": "681e165a5283695d8abf47274fd082ab2e9119e20013edd5318f44daaddf5e53",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100011-v7-white/spec.json": "8abdb4062117fbdf527bf73f8444caadec8522eafc851d68fa5a94f384055204",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100011-v7-white/white.jsonl.gz": "b7f1ee659c5c84f9dfd7eed6a514038833426d74a474039869ec35ae24f26fb7",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100011-v7-white/black.jsonl.gz": "572479b254a6502fecbd6ae8d346de8d497b4868c6d1e7cd5b071a6cf289d992",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100012-v7-white/replay.json.gz": "3e9adff7ef580b68099749b21dddef8bb3d025c8d12777b05f942afc3e07a0d6",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100012-v7-white/spec.json": "54746313802b8592cda1c47fc9d641176e9fab78c089c48f97ac987cbbc6c5a8",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100012-v7-white/white.jsonl.gz": "b846eaf5f3022b207e221ba95c0675aaa4bdaa03aa39b8742091b03d96f560f9",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100012-v7-white/black.jsonl.gz": "820513043f3baad768b292803d8302ca37982e65fc577b791d6a965b4865b1a1",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100013-v7-white/replay.json.gz": "b41d643798fdd0f37b4fdd1082b26d7a631b1d49be10d4c34029dc49e9ff124e",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100013-v7-white/spec.json": "e91359c540cd45af99108e0e2e90fca3a8630f8e36b1c715ed1ac848e80a587c",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100013-v7-white/white.jsonl.gz": "5b950c6095a42ea97a41b6d499502c771c3f19ddd1627a822f461a916c434dd1",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100013-v7-white/black.jsonl.gz": "389968edefd859aed9c2274a22f99a9a5575dc3b935832cf6253ebd8510ec417",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100014-v7-white/replay.json.gz": "ed19af7713855555d2fc4a266d60975b6ec8a3439f33bc83b66a5386d2832cd1",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100014-v7-white/spec.json": "8ba309100afa7c7ad064410cd849be013fdbc397f7f14a6a09c3938e9791f444",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100014-v7-white/white.jsonl.gz": "21e72b98d2836a2fa212e526e3e78d1a2a4a8704922f86b468c69617c7157f63",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100014-v7-white/black.jsonl.gz": "c67abe4ad77c2995893a558054695b30ac8767a3e03d0e4dcef9258ac2556d09",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100015-v7-white/replay.json.gz": "0879d5567f9fcdd307be35a68b3d3ee9c98880b4fa8defcac78ff114ffa04a52",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100015-v7-white/spec.json": "2e9aacc75b5a07f71ab43b2c74d2593ecb0a0030cc2b6409254beadaad185d41",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100015-v7-white/white.jsonl.gz": "249acd043fbb17ecfb67fd30ed3ac444f095b0775b4486670f9de5c068853b70",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100015-v7-white/black.jsonl.gz": "7fe3f26316c9a3dbddfec8a57c0de1a3415e4ed8c1e330da90334fb847fa91f3",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100016-v7-white/replay.json.gz": "2528e54d8b98b9c81c7de544e3c2a5cd20e8673f65e54ce004e0cc341b72129b",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100016-v7-white/spec.json": "9cab3fa2808704ff92a5bfe7531edbb0687a4f1738b678ed107cab0e3694ac98",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100016-v7-white/white.jsonl.gz": "2c5a2bed580fa094b11888e30714781caa6fe87134a468e6ba675537b194de6d",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100016-v7-white/black.jsonl.gz": "861a716a9767b2651ad1463a10748f5ac0ec9e504ae3ed15ed33efb92db8a754",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100017-v7-white/replay.json.gz": "6439604c08c44018a63fdf95d00e643d7c75a14fa5cbaaad617f2eb9ba283a8f",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100017-v7-white/spec.json": "c8b227cd5c4f404194c33ac37d8accb54dd1a698a33194b56782fa2ef3b19f6a",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100017-v7-white/white.jsonl.gz": "c259c4f44d5240ba69e597877437a1df845ea470754c1468e7bbfc82d3ce737f",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100017-v7-white/black.jsonl.gz": "bc204edf85d5f43beca221410ad8319d97f979e794e33ba0c2700f80693c6375",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100018-v7-white/replay.json.gz": "7f5c15190b991fb50c4cc9cc134bc32aed06159ea9d5b3efacb1970fbad8eb93",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100018-v7-white/spec.json": "49ffa8e625943f81e7d341e39d9813399e57a2a667989b0b4ac531416122db45",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100018-v7-white/white.jsonl.gz": "34c76751bda0c0cb8d8b04fa27448a1a883cd9d7b965c724deb3861d1e48031e",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100018-v7-white/black.jsonl.gz": "832a62e6c2c2c5d2738aca9f3d09d540ee267a649f1612e486da21ac5be890e9",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100019-v7-white/replay.json.gz": "cdf8e88939db62f3e069c74fd471f9ed357447fa6b776647d90efd6e25e8fcd1",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100019-v7-white/spec.json": "c373b4a4fbdaf0848cedc7d2a39e8ea2148a368fedbfc64dc91dcbc887b6166f",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100019-v7-white/white.jsonl.gz": "ef78df8f2f1e21ff6d7970800ef69dab8918da2b375ad6945689d3600795802b",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100019-v7-white/black.jsonl.gz": "703c3428e270829aa285ff77f95745f2937f32a365a8e466c377513f223f1580",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100020-v7-white/replay.json.gz": "ef086570b7f27fce8ddc5e7e3f8765c22c5716ee90d8dc4f55a709f8197f96b1",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100020-v7-white/spec.json": "a914961856848ddf3c5a10b08f6d9a2047e24242c3b792ed840e59638422a07b",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100020-v7-white/white.jsonl.gz": "8e68f5404fac267a712838603a83c1a8548938e8e35cd7200b28198efd17071e",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100020-v7-white/black.jsonl.gz": "e1dc056cda5b6a28a5d862eb4c7df004900f095d79383aa15bf3f7be82d4b03d",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100021-v7-white/replay.json.gz": "bf456d2e23b8d97e6e56b03b92560cb81cc126e1a926ff1eec098337875327e6",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100021-v7-white/spec.json": "a986669a281c1c0d13e0fcdcc8fc07d8ef709d0a9e5b8064ab569b5129a7f685",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100021-v7-white/white.jsonl.gz": "888f5b89eb2692d42f2cc86f3bf47886a2956fd44fa6e96cfb01f3b57c0c67fd",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100021-v7-white/black.jsonl.gz": "581f59f86844c53c4374735462c3de65a11e18dba37007b2ccd0e2fd8d3cf359",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100022-v7-white/replay.json.gz": "4177a8e8050216226c7ce1a15c50fbb9543f1ec78161e9acdec074f78938f905",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100022-v7-white/spec.json": "e566443d6d2d7b8cabd5384515db51f855641a4ebc539fb70c18b5a486445cb9",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100022-v7-white/white.jsonl.gz": "2c7bbf13bc36a5eca40cea17d251bf6c25e78ed1c246b769158501a50c416622",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100022-v7-white/black.jsonl.gz": "366d719d0037f2b46bf0a6c1488f57056c04fa90b8b6d568f3aa0acb1e06b7a1",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100023-v7-white/replay.json.gz": "63687625cbbe7e3fbc8f69555c5772828b3e51b7c5475884a945ff4eb130ee28",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100023-v7-white/spec.json": "5a31ec098db7b8f37b18c64952937d5138fbd3896ac895a257e7d3385d29551e",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100023-v7-white/white.jsonl.gz": "ebd9c508aba2a86293581ac78edb46a439518630063284a0a7063f24c3d42f5f",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100023-v7-white/black.jsonl.gz": "5ddc299931cb46ddee4de8da782cd4fe1f5a1cd26eb2f5ef6e920b1c1f26a986",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100024-v7-white/replay.json.gz": "e87c995d8967c423e46d8ba89df350f1ed06762538223905994eb8f1c2cfa935",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100024-v7-white/spec.json": "ec4f2de5253ef5521614d5155b7f8ae22849f98faafe05e583830308b788f884",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100024-v7-white/white.jsonl.gz": "948743befaa56d49e79cc3d79650e442519f5f45f750ceadb423ab9fcc972d5e",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100024-v7-white/black.jsonl.gz": "00fff20cca283b05531e707f9270c1420d21bc935bb8cda72a94e5d75f2c3d87",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100025-v7-white/replay.json.gz": "5c848f91650c424a2df933968d98401c1da6d63c2c347bd6ba12af3f6b7bad56",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100025-v7-white/spec.json": "f10b26573b4a2aa568a343b24b4f1d6b299a2bd70f1efa5605544e188aea5c21",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100025-v7-white/white.jsonl.gz": "12204e72ab644b59b1892b406931d6e342db786cfeacb190fab81884c2de672b",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100025-v7-white/black.jsonl.gz": "4430d36b281bcdf3ed39bbd956e7713cf92005eff217e1fb1b1b0b7fc8bf475b",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100026-v7-white/replay.json.gz": "1cca01dd8a1821fb67a3153c10e254715e749b656920499d37153cb590033ab5",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100026-v7-white/spec.json": "f7f43ca15ba8784a68929e7179ce7b2942797c0f41824d78ccc6976ee8903311",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100026-v7-white/white.jsonl.gz": "12f614d461290221820045de8a42d3b6c33187073c0ff483f137204705041d39",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100026-v7-white/black.jsonl.gz": "849e41dd86280a16d1e14832411494310838362ed0717ef81637945e82d78e03",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100027-v7-white/replay.json.gz": "08b175ac7327f28663d99373723c96db18dba405d30e8c803eb73b212995fd33",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100027-v7-white/spec.json": "de8574895477032946e2b81cc0142790dc6d2076942d8d2fdfdedcedb5e5f894",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100027-v7-white/white.jsonl.gz": "c81c4d12b18ad2510bd7c0bebd908166adee920c72ce8340fbf7b54996c8ab3c",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100027-v7-white/black.jsonl.gz": "c44ed01afcd101605df493fdfa2782c4dc2fd283189702b44cb3caccecec44fb",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100028-v7-white/replay.json.gz": "b37210bd06a0f70304491db7049289b30f384ca72983610e8c3924f030b949e6",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100028-v7-white/spec.json": "9c74d5eec4780a037836f5fa20d425d16d08c811a63bc7478b090206f36cc7de",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100028-v7-white/white.jsonl.gz": "4e4d5762906085741e86181b1e038fcc12d70bcf93ff75dcf72c2145a93e07b3",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100028-v7-white/black.jsonl.gz": "81814dad998165802ec694fee87c965300a5151d3e9ea99d818220c44ddb2f88",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100029-v7-white/replay.json.gz": "5681b25b7e68cc141e906b163adcf169440a479c18b844ca7af3775e6ce9f8ac",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100029-v7-white/spec.json": "455d713ac5223d5b8487dee73d84b34e8c5e00ff3ef203101aff46fc8b54a691",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100029-v7-white/white.jsonl.gz": "dbb98bfbe51ab0fa76f08d36ff37c42daceee96d368b0ad0da377557e40d1cfe",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100029-v7-white/black.jsonl.gz": "c4ce8604f8646fdb8fe00163b4d7bd875bdcf3ee84fb18e6b05c9dffe0ae9c89",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100030-v7-white/replay.json.gz": "41bea2291d449c4457a77221c5f73d7fd8e7c7597c420d33b8283e5e48867ed3",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100030-v7-white/spec.json": "cbc451c86ec5cbaac0baa1b334d2145e14d901e81202b2fa02a9985f18cedafe",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100030-v7-white/white.jsonl.gz": "c666164f07db9f6d149a3b95185e3ca317abeb9fbad5feaec23dcccd4393eb75",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100030-v7-white/black.jsonl.gz": "4f3ea52fcaeaf1c8bc34709f694c3e6918754b7102e2668983baef670f2dfea9",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100031-v7-white/replay.json.gz": "12a7b35f8a141f1006e0ccfd5d87f5a4c2f5ec21512fa98f29000b2fdb98a9a3",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100031-v7-white/spec.json": "b0286f75a947af5d9dbe62de149bad62fdde92dc77fad86d79630900a8383069",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100031-v7-white/white.jsonl.gz": "712e8f176229ff71d60396bc724e4c9b5e2b649a21c09faed7236842b57fd1e0",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100031-v7-white/black.jsonl.gz": "f4209bc2dc8675a46097eaf7786f2f8b410cfb25b0b3379175646808d33daf91",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100032-v7-white/replay.json.gz": "e15f73b6207ad9f7bb5b481f8b8b83291fbc45d06a8a99bfcd3b2885b0b34263",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100032-v7-white/spec.json": "e96e8216ff4c94d938e3ffaf74a945c3c690194bedf0392bfae42b7fcb2fd2c9",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100032-v7-white/white.jsonl.gz": "f0b3b7ce018a70b762d12ea655465fb99a251aa5353cae477d27d43599f85b00",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100032-v7-white/black.jsonl.gz": "2a7deccbce76f68779d00e583751018026e1687c2c9652193ea98e34a087beb5",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100033-v7-white/replay.json.gz": "d033a1698d59f56701e4a3eebb45a660bfc460f15b2c851debc4ee1bc3f1a14d",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100033-v7-white/spec.json": "6571bab521d859158c32ffa024b1d2fc08e98286f1ae3033b6e4de52fb72d73f",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100033-v7-white/white.jsonl.gz": "bbf47ed205fed77a3bef0ab49d24e6d2ba6fe3f37f4ed8789f46b6ffa706afaf",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100033-v7-white/black.jsonl.gz": "648da2aaed06b6ac97183c7e58247d9ab742d2b27d8fdfd3cb77358d1b0f0e92",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100034-v7-white/replay.json.gz": "2fbbcb5425790a7501e48152914b53e009a522b9bdcab1a622377addc5f56695",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100034-v7-white/spec.json": "f5a9f2503869336b15ab2fb08f43584f649626a5fba9c4514fcef6c72cc1ca0c",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100034-v7-white/white.jsonl.gz": "cfbf214f25f716de2f6e734061b77dbf18055ba6ad1b6f8d89843da55da0938e",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100034-v7-white/black.jsonl.gz": "b01d570f6167478f46bbd905eafd27c9c26859a05a131e429657a24ea32d3b8d",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100035-v7-white/replay.json.gz": "7ef0b917c3f9e2da7e04e01e32d6b654bf859db12a1480fa0beb789144cde291",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100035-v7-white/spec.json": "8d9a1df68977c0abe2bd0e59c637347f9fb56318e090a712f8926940fc91414d",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100035-v7-white/white.jsonl.gz": "2c45f09533ae71ab3e31a63324d52288504f69e8bec390fe434319f6d1fdf093",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100035-v7-white/black.jsonl.gz": "8ef2171fd79fddf56442e339490bf6d4311629d75f8b92bc5d51db145861f4af",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100036-v7-white/replay.json.gz": "69d338c24e2437f88689b1a461ef7fb1c86fcb7188157971b81bcf6e9f661487",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100036-v7-white/spec.json": "6dbe5ce3cf38bc8e739c033b1608e83707dea21a344616e9e762199d9836bb32",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100036-v7-white/white.jsonl.gz": "198bebc9b1a715ef95aa1a1ae41d51a262aba9b82efb47eb8ac9c15c59d5b0b1",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100036-v7-white/black.jsonl.gz": "79cb7d2637efd138adca7b67cef4ec6238f6c3ad69eb4fee79d86050363a6e71",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100037-v7-white/replay.json.gz": "38c17c467b029efdcafc239503400a473aa2b053d4a3cb0fb83a42ed08afdf30",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100037-v7-white/spec.json": "04a63d575b294ce1f870058702a4d61eeee32429644886089d4890f4443982e4",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100037-v7-white/white.jsonl.gz": "04bd811f31300c1bf8650d3d180d42119e212baf37137e0bd5904387f5b75435",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100037-v7-white/black.jsonl.gz": "5ba403b83e59f3d9799b52d01e64f99eecdc023881732b52da611445b330f15f",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100038-v7-white/replay.json.gz": "59bbf1a4d9ad2eda90e807c47e8a755d260dfd8e429a453379fbfee6240bef80",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100038-v7-white/spec.json": "61c5653e2435e2eb0ae368496c03b482716b563dbc97e354097557c20050c752",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100038-v7-white/white.jsonl.gz": "ec099c346404a7dfea19cc645295a8820d5c0416cd2dd1f13e3e0679b9ccdeb0",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100038-v7-white/black.jsonl.gz": "1827f20abce8d18633e786215fb7fb0c8a616749fd6a7bd5bc2f14928aa71386",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100039-v7-white/replay.json.gz": "8d17006c8a01b52fbd588435528271a20dfb4056dcce085971be1982f982a22e",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100039-v7-white/spec.json": "e971c035fb95bd60682a37c40875ab61ac56e5a79873f59a4acaa73a4500d999",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100039-v7-white/white.jsonl.gz": "8db9a6577c324f0666d0f0478d031ba1f163fee78dc443b2942ae58b9e12a522",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100039-v7-white/black.jsonl.gz": "10c5b0d48c6d4a9241d49c0a719b5227fb6491d0fc670124a1a2da53c46b573d",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100040-v7-white/replay.json.gz": "aebd2e08522ba5eeb0c19836b89799c79415c4482e1e7cb2c364843f20b43f93",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100040-v7-white/spec.json": "c8fb6fbd40efb328c85d27a042dff47582cf836c26cdddfae1165f4902cbe424",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100040-v7-white/white.jsonl.gz": "ac03033f84f7a536d5a0cf76c05fda371d1f40a8edd167d43102d2510319bc0f",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100040-v7-white/black.jsonl.gz": "fea1f5094937b57e5310212fe51824079f43cacd5949fb73fa8466e2e31ae774",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100041-v7-white/replay.json.gz": "c255b023ce9946a5f6c35a096d9647d54cd2fc3bb7d8ee0f7432c2c502c698d5",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100041-v7-white/spec.json": "bb8c4761f9fcf91d9eee890fbbfa53cccfeb33876440b3a1d0299a4a60267cd0",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100041-v7-white/white.jsonl.gz": "e6501bf7012fa5d8fe402e4e66dbf1a09b66dca1a5bd52ee00de50d5e1038f2d",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100041-v7-white/black.jsonl.gz": "2119d83d3b8830c07a27ea1611e877ebfc20f014b1e9bac4c509576bfd3eb518",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100042-v7-white/replay.json.gz": "ce35d9586edbd6b8c069b41b3689ab5ffac0f68c410d1c56ad6c6a532b58a5d2",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100042-v7-white/spec.json": "0e792a08ef197d9c15e61f11fb7fcfa4a844cc31efd42ebc566179a7b0e38aa0",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100042-v7-white/white.jsonl.gz": "a1747a72dc1c772473ce8cd89b8cc2da3bb887521dd39e6e31d2ed818a351d8d",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100042-v7-white/black.jsonl.gz": "d3eaee5ac542b59d6069036c5ffa31fc74e6257e2b05aa442586343abeb703fc",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100043-v7-white/replay.json.gz": "154daad7c576d1a1746d5483bde2440d9d99ef6613d1a6baf314a7dde33c1efe",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100043-v7-white/spec.json": "e998faab521da1bc59f22a93e71f53540a164ad15bb6dc121daefcfd9c394a85",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100043-v7-white/white.jsonl.gz": "7d3a173951ef6d9385f9647baf97e66e55e877765aeb78f7cbed400bc054e722",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100043-v7-white/black.jsonl.gz": "5b3ed2c5dae3027a1c319f8f4390630fc961efe9fae7592c5fd5a390911c22b2",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100044-v7-white/replay.json.gz": "6fa233b98933f535cc505160dd11e3739310e48c73c0977e5165a4b06aef2547",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100044-v7-white/spec.json": "d2c9c1dee524d65ad19c082ce6ebd2e6226d002d3f4cfed7072f6e5c35dedbe7",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100044-v7-white/white.jsonl.gz": "710785a568179a4100fd0a08f94fe73c471e2d1aaabf1bf977944b3ae8306818",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100044-v7-white/black.jsonl.gz": "a79be4788a312385e4ddc55afd4d4fde30cc43c7bf06c5c462fc52f42eeecae2",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100045-v7-white/replay.json.gz": "ca63ef025c88dc06318acac5648ef66d7f4f4b4866b6cdd09704cf6b81ecb4e1",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100045-v7-white/spec.json": "cc4e63d6d7b70cc35108e17c44b148a9cc68b6c96773b7a75636fb6b0ce17446",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100045-v7-white/white.jsonl.gz": "74259c075e99d18d291fa8741a9b25361d0aa1259114a1b3b156a8aada2d7c5a",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100045-v7-white/black.jsonl.gz": "fc640f8baaeacca173c411db77b5d815b82052552689a0ff24b8fce23e6277ee",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100046-v7-white/replay.json.gz": "f875323b672f4d368e91161036ee82d677733ffc0156431f412cfbcd86e6c546",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100046-v7-white/spec.json": "e128e2bc4c0599a23361e928c1133b41ba24752aee51790e0e82c8a5d3aa2aad",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100046-v7-white/white.jsonl.gz": "fa95520b956d2cf0dd07fd7407b8b30a17012adbd3d3cb67eee63e83f1c334f7",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100046-v7-white/black.jsonl.gz": "1c3d652c2e22d98ffacfa13152b9f313e0218b7e77b3882f38d32fedd0ddfc7e",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100047-v7-white/replay.json.gz": "8e23d53394872cf7050176f6155734fc95fcf418ebcef6389bdd2868c35e10b6",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100047-v7-white/spec.json": "52c1c4aa090627ab6cf7273c45cb982ce941a7c42c70434aacfff413e37c5935",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100047-v7-white/white.jsonl.gz": "cfdd35b75db4d8d24a11b1d229b9af819c7b4cc8f2c120a628e8d491947c1e3d",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100047-v7-white/black.jsonl.gz": "5dc315436ffcf5488f263ab8b08872cc8ec7c4c7ec70845336042d3c3a54cc9b",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100048-v7-white/replay.json.gz": "1e36437e8fe59a388c215955879f6d71508c8539f268efe51f9b91ae26b06be3",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100048-v7-white/spec.json": "a4113d42bf0e0240c691379303104942cdf85fcb864fb123135fb87d37e50cab",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100048-v7-white/white.jsonl.gz": "e6d8b4754539c94b0a799ff71082eb9cfbe7c74dc7c7e8446091215ec066d3a1",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100048-v7-white/black.jsonl.gz": "f42a3e7fe55d04c82a30b0a2da8bf040d37c1d40d13eef345eebef6c871edc66",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100049-v7-white/replay.json.gz": "69be7cc72154fd049d56c2d62e8de28a27a6ba83d09083752ab04797ce6c753f",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100049-v7-white/spec.json": "91ac680361fc676caf82f864c2425bb76c7052c17d035967ec4fbd9132429b82",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100049-v7-white/white.jsonl.gz": "b0a329a8dbd9b9c36fa7f32aaab5f0e33c74e95dd88fc416223b02c97150ac77",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100049-v7-white/black.jsonl.gz": "ce43a12972a8508c596d85a12e552098ac928a2b1bc34ae2374b3f45b34d60f3",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100050-v7-white/replay.json.gz": "61a5067ca9d9b3c0d51f9bc9ab12212b1a99fe2d5200a874cfb9fc5a45490542",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100050-v7-white/spec.json": "cdff026fbf5ea3370f36d7cc2d057f3ae0980097f45087c24ec7acd3376ee853",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100050-v7-white/white.jsonl.gz": "0a3ba2e5ba495c11e715fea5bfce0b5ec9fc800b449b3a671d2bd6b771142f8b",
+    "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100050-v7-white/black.jsonl.gz": "94d62b01d9cf7e216b3d1cec95b8335daf646d0fc82fc4f26b6f5cbb2337560b",
+    "benchmarks/v7_opening_best_response/black_exact_reply.py": "e13f688587f0c68a60708f6ade973444861ec56c0062963433c06498c974da1f",
+    "benchmarks/plans/local-v7-defended-private-substitutions-2026-11-27-v1.json": "269c1f773f520f357dada03b742d9a5d3a9a9c7a4563e0f9cdd0c6df565f83fa",
+    "benchmarks/v7_target_structure/queen_diagonal_audit.py": "4ff6678e7db3f6ecd47f974ee0a935a8210bfa19ec1e5941f8dc89801880a528"
+  },
+  "proof": {
+    "input": "0e044a393342c9cf8f00424f74c273cd38c93c031ce359dfd96cde0a2c3614be",
+    "compatibleBlackHistories": [
+      [
+        "d2d4",
+        "d7d5",
+        "c2c4"
+      ]
+    ],
+    "indistinguishable": [
+      "a7a5",
+      "a7a6",
+      "b7b6",
+      "b8a6",
+      "b8c6",
+      "b8d7",
+      "c7c6",
+      "c8d7",
+      "c8e6",
+      "c8f5",
+      "d8d6",
+      "d8d7",
+      "e7e6",
+      "e8d7",
+      "f7f5",
+      "f7f6",
+      "g7g6",
+      "g8f6",
+      "h7h5"
+    ],
+    "captureWhiteHistories": 1
+  },
+  "train": [
+    {
+      "seed": 462100001,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100001-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100002,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100002-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100003,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100003-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100004,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100004-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100005,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100005-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100006,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100006-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100007,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100007-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100008,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100008-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100009,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100009-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100010,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100010-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100011,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100011-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100012,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100012-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100013,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100013-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100014,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100014-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100015,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100015-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100016,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100016-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100017,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100017-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100018,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100018-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100019,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100019-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100020,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100020-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100021,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100021-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100022,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100022-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100023,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100023-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100024,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100024-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100025,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100025-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100026,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100026-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100027,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100027-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100028,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100028-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100029,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100029-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100030,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100030-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100031,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100031-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100032,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100032-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100033,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100033-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100034,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100034-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100035,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100035-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100036,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100036-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100037,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100037-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100038,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100038-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100039,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100039-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100040,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100040-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100041,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100041-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100042,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100042-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100043,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100043-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100044,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100044-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100045,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100045-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100046,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100046-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100047,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100047-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100048,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100048-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100049,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100049-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 462100050,
+      "source": "results/sketch5-v8-white-sighting-rc2-2026-11-24-v1/direct/direct-v7-462100050-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100001,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100001-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100002,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100002-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100003,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100003-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100004,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100004-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100005,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100005-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100006,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100006-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100007,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100007-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100008,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100008-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100009,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100009-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100010,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100010-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100011,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100011-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100012,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100012-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100013,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100013-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100014,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100014-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100015,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100015-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100016,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100016-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100017,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100017-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100018,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100018-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100019,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100019-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100020,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100020-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100021,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100021-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100022,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100022-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100023,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100023-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100024,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100024-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100025,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100025-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100026,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100026-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100027,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100027-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100028,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100028-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100029,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100029-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100030,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100030-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100031,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100031-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100032,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100032-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100033,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100033-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100034,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100034-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100035,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100035-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100036,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100036-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100037,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100037-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100038,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100038-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100039,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100039-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100040,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100040-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100041,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100041-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100042,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100042-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100043,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100043-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100044,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100044-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100045,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100045-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100046,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100046-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100047,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100047-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100048,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100048-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100049,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100049-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 477100050,
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100050-v7-white/replay.json.gz"
+    }
+  ],
+  "test": [
+    {
+      "seed": 483100001,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100001-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100002,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100002-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100003,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100003-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100004,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100004-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100005,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100005-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100006,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100006-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100007,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100007-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100008,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100008-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100009,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100009-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100010,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100010-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100011,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100011-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100012,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100012-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100013,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100013-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100014,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100014-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100015,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100015-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100016,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100016-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100017,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100017-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100018,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100018-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100019,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100019-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100020,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100020-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100021,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100021-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100022,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100022-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100023,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100023-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100024,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100024-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100025,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100025-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100026,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100026-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100027,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100027-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100028,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100028-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100029,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100029-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100030,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100030-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100031,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100031-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100032,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100032-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100033,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100033-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100034,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100034-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100035,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100035-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100036,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100036-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100037,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100037-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100038,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100038-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100039,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100039-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100040,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100040-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100041,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100041-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100042,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100042-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100043,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100043-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100044,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100044-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100045,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100045-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100046,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100046-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100047,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100047-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100048,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100048-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100049,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100049-v7-white/replay.json.gz"
+    },
+    {
+      "seed": 483100050,
+      "source": "results/sketch5-v8-sighting-both-seats-2026-11-25-v2/direct/direct-v7-483100050-v7-white/replay.json.gz"
+    }
+  ],
+  "gradeDepth": 12,
+  "bootSeed": 3471200001,
+  "reference": [
+    "d2d4",
+    "d7d5",
+    "c2c4"
+  ],
+  "engine": "results/arena-openings-v1/reference/assets/stockfish14",
+  "question": "Can Black exploit the single White information set shared by 19 distinct continuations of the Queen\u2019s Gambit? Black knows the complete board and move history from its own private inputs before choosing. Estimate the value of changing Black\u2019s ordinary quiet reply conditional on what timed White v7 plays at this exact information set.",
+  "design": "Replay the 100 development games. At this exact Black information set and for native moves in the 19-way alias, pool White replies across all native Black quiet moves. Verify the full White transcript, legal menu and clocks/seat metadata before transfer. Give historical seeds equal weight. For each of the 19 moves evaluate the resulting board and the board after each observed White reply using one-thread Stockfish depth 12 with independent search state on each FEN and fog terminal overrides. Choose highest mean value after actual responses among moves with mean gain against best-defense proxy >=0 relative to historical native, then break ties by strongest best-defense value and lexical UCI. Require at least 12 eligible development games and an advantage of observed over best-defense gain >=0.02, positive observed gain, else stop. Freeze the ordinary-protocol player that changes only other quiet proposals at this private key; native capture and all other play retained.",
+  "gate": "On the separate 50-game assessment archive require at least 8 eligible games, at least 4 actual changes, nonnegative best-defense average, a response-specific premium >=0.02, and a strictly positive lower 95% paired game bootstrap on the positional value gain. Report all-start and reached estimates and W/D/L only for subsequent causal matches. Same third archive has informed earlier hypotheses and is development evidence. A pass earns a fresh prospective causal match vs v7. No retuning on this file.",
+  "next": "If it qualifies, compare the frozen policy vs ordinary play from fresh seeds at 180+2. Compare independently with the earlier Black empirical-disagreement policy before any combined checkpoint."
+}

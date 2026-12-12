@@ -1,0 +1,9 @@
+{
+  "id": "before-fog-book-coverage-diagnostic",
+  "type": "offline generalization diagnostic only",
+  "hypothesis": "The registered opening response rule may cover recurrent positions beyond the discovered queen position. Compute tables on the 48 archived King Escape RC1 games only, then apply the unchanged 0.08 native value tolerance and 0.20 gain threshold to first-six-move traces from the two distinct Verified Escape cohorts.",
+  "training": "Select exact private single-world FENs seen on at least three distinct training games between plies 0 and 11. For each selected FEN enumerate all moves and legal replies, group by the player's own private observations and estimate maximin survival bounds with the existing certified solver.",
+  "evaluation": "Replay the original parent moves on all 72 normal-clock Verified Escape RC2 games. Report new position matches, recommendations and terminal outcomes of the original games as descriptive only. The evaluation cohorts were previously inspected for opening recurrence; no strength estimate or independent game score follows from this comparison.",
+  "resources": "One CPU for local diagnostic under benchmarks/compute_slot.py; the full game lanes remain allocated on Sketch5.",
+  "gate": "Consider a future, separately registered checkpoint only if at least two previously unregistered positions yield recommendations across at least three distinct evaluation games. If the gate fails, stop expanding this exact-FEN opening book from this data."
+}

@@ -1,0 +1,356 @@
+{
+  "posthoc": true,
+  "selection": "Lower raw seed, two largest Brier harms and gains; not representative or a policy test",
+  "cases": [
+    {
+      "selection": "harm",
+      "id": "population-misty-idle-101220208-black",
+      "side": "black",
+      "ply": 35,
+      "score": 1.0,
+      "hiddenBrierGain": -0.23216740849970358,
+      "actualPlacementPresent": false,
+      "distinctPlacements": 32,
+      "actualMass": {
+        "structure": 0.0,
+        "raw-2101132001": 0.0
+      },
+      "recordedMove": "f7f5",
+      "currentWorlds": 18885,
+      "coverage": "exact",
+      "source": "search",
+      "hiddenEnemyPieces": [
+        {
+          "square": "c4",
+          "piece": "B",
+          "structureProbability": 0.25,
+          "learnedProbability": 0.1253269261124598
+        },
+        {
+          "square": "g4",
+          "piece": "P",
+          "structureProbability": 0.375,
+          "learnedProbability": 0.1944135273880893
+        },
+        {
+          "square": "e3",
+          "piece": "Q",
+          "structureProbability": 0.5,
+          "learnedProbability": 0.25225067727028117
+        },
+        {
+          "square": "f3",
+          "piece": "P",
+          "structureProbability": 1.0,
+          "learnedProbability": 1.0000000000000002
+        },
+        {
+          "square": "a2",
+          "piece": "P",
+          "structureProbability": 1.0,
+          "learnedProbability": 1.0000000000000002
+        },
+        {
+          "square": "b2",
+          "piece": "P",
+          "structureProbability": 0.6875,
+          "learnedProbability": 0.8423287617701298
+        },
+        {
+          "square": "e2",
+          "piece": "R",
+          "structureProbability": 0.0625,
+          "learnedProbability": 0.03131557729335427
+        },
+        {
+          "square": "c1",
+          "piece": "K",
+          "structureProbability": 0.28125,
+          "learnedProbability": 0.1584690749787458
+        },
+        {
+          "square": "d1",
+          "piece": "R",
+          "structureProbability": 0.3125,
+          "learnedProbability": 0.18863369886406559
+        }
+      ],
+      "playerVisibleObservation": "???????????????P-?P???-?--?-N-?-----q-----b-----ppp-bpppr----r-k",
+      "decisionNotReplayed": true
+    },
+    {
+      "selection": "harm",
+      "id": "population-misty-idle-101220210-black",
+      "side": "black",
+      "ply": 47,
+      "score": 0.0,
+      "hiddenBrierGain": -0.201530221098567,
+      "actualPlacementPresent": false,
+      "distinctPlacements": 32,
+      "actualMass": {
+        "structure": 0.0,
+        "raw-2101132001": 0.0
+      },
+      "recordedMove": "b5b4",
+      "currentWorlds": 83159,
+      "coverage": "exact",
+      "source": "search",
+      "hiddenEnemyPieces": [
+        {
+          "square": "h4",
+          "piece": "P",
+          "structureProbability": 0.4375,
+          "learnedProbability": 0.28271268287429246
+        },
+        {
+          "square": "a3",
+          "piece": "P",
+          "structureProbability": 0.40625,
+          "learnedProbability": 0.21678613779677036
+        },
+        {
+          "square": "c3",
+          "piece": "N",
+          "structureProbability": 0.21875,
+          "learnedProbability": 0.5385479781465496
+        },
+        {
+          "square": "d3",
+          "piece": "N",
+          "structureProbability": 0.40625,
+          "learnedProbability": 0.24884286794711027
+        },
+        {
+          "square": "h3",
+          "piece": "R",
+          "structureProbability": 0.03125,
+          "learnedProbability": 0.015625005558445874
+        },
+        {
+          "square": "b2",
+          "piece": "P",
+          "structureProbability": 1.0,
+          "learnedProbability": 1.0000000000000002
+        },
+        {
+          "square": "d2",
+          "piece": "B",
+          "structureProbability": 0.15625,
+          "learnedProbability": 0.09910578748490056
+        },
+        {
+          "square": "f2",
+          "piece": "P",
+          "structureProbability": 0.53125,
+          "learnedProbability": 0.732505208871193
+        },
+        {
+          "square": "g2",
+          "piece": "P",
+          "structureProbability": 0.4375,
+          "learnedProbability": 0.28595281353243995
+        },
+        {
+          "square": "d1",
+          "piece": "K",
+          "structureProbability": 0.3125,
+          "learnedProbability": 0.18842379555920116
+        },
+        {
+          "square": "f1",
+          "piece": "B",
+          "structureProbability": 0.53125,
+          "learnedProbability": 0.3300993527200406
+        }
+      ],
+      "playerVisibleObservation": "????-?????-?-????-??--??--?n-?-?pp------??---n----p--ppp-k-rr---",
+      "decisionNotReplayed": true
+    },
+    {
+      "selection": "gain",
+      "id": "population-misty-idle-101220203-white",
+      "side": "white",
+      "ply": 24,
+      "score": 0.0,
+      "hiddenBrierGain": 0.2796958799315785,
+      "actualPlacementPresent": true,
+      "distinctPlacements": 32,
+      "actualMass": {
+        "structure": 0.03125,
+        "raw-2101132001": 0.2240437280591504
+      },
+      "recordedMove": "f1d3",
+      "currentWorlds": 103,
+      "coverage": "exact",
+      "source": "search",
+      "hiddenEnemyPieces": [
+        {
+          "square": "h5",
+          "piece": "n",
+          "structureProbability": 0.21875,
+          "learnedProbability": 0.5243494459455253
+        },
+        {
+          "square": "c6",
+          "piece": "n",
+          "structureProbability": 0.40625,
+          "learnedProbability": 0.61129267968311
+        },
+        {
+          "square": "g6",
+          "piece": "p",
+          "structureProbability": 1.0,
+          "learnedProbability": 1.0
+        },
+        {
+          "square": "a7",
+          "piece": "p",
+          "structureProbability": 1.0,
+          "learnedProbability": 1.0
+        },
+        {
+          "square": "b7",
+          "piece": "p",
+          "structureProbability": 0.46875,
+          "learnedProbability": 0.6429197195902124
+        },
+        {
+          "square": "c7",
+          "piece": "q",
+          "structureProbability": 0.25,
+          "learnedProbability": 0.33371448242494506
+        },
+        {
+          "square": "f7",
+          "piece": "p",
+          "structureProbability": 0.9375,
+          "learnedProbability": 0.9687475694384271
+        },
+        {
+          "square": "g7",
+          "piece": "b",
+          "structureProbability": 0.46875,
+          "learnedProbability": 0.7334228534434125
+        },
+        {
+          "square": "h7",
+          "piece": "p",
+          "structureProbability": 0.9375,
+          "learnedProbability": 0.9687477409234893
+        },
+        {
+          "square": "a8",
+          "piece": "r",
+          "structureProbability": 0.21875,
+          "learnedProbability": 0.6076787939657111
+        },
+        {
+          "square": "c8",
+          "piece": "b",
+          "structureProbability": 0.21875,
+          "learnedProbability": 0.6076787939657111
+        },
+        {
+          "square": "g8",
+          "piece": "k",
+          "structureProbability": 0.21875,
+          "learnedProbability": 0.6076787939657111
+        }
+      ],
+      "playerVisibleObservation": "R-BQRBK--PP--PPP--N--N--P---------?-P?-?-??--??-???-???????r????",
+      "decisionNotReplayed": true
+    },
+    {
+      "selection": "gain",
+      "id": "population-auxiliary-101220003-black",
+      "side": "black",
+      "ply": 29,
+      "score": 0.5,
+      "hiddenBrierGain": 0.2816905896415866,
+      "actualPlacementPresent": false,
+      "distinctPlacements": 32,
+      "actualMass": {
+        "structure": 0.0,
+        "raw-2101132001": 0.0
+      },
+      "recordedMove": "a5b4",
+      "currentWorlds": 2363,
+      "coverage": "exact",
+      "source": "search",
+      "hiddenEnemyPieces": [
+        {
+          "square": "a3",
+          "piece": "P",
+          "structureProbability": 1.0,
+          "learnedProbability": 1.0000000000000002
+        },
+        {
+          "square": "f3",
+          "piece": "N",
+          "structureProbability": 0.21875,
+          "learnedProbability": 0.5934681235662197
+        },
+        {
+          "square": "g3",
+          "piece": "P",
+          "structureProbability": 0.4375,
+          "learnedProbability": 0.7108495899701601
+        },
+        {
+          "square": "d2",
+          "piece": "B",
+          "structureProbability": 0.25,
+          "learnedProbability": 0.33035702595565414
+        },
+        {
+          "square": "e2",
+          "piece": "P",
+          "structureProbability": 1.0,
+          "learnedProbability": 1.0000000000000002
+        },
+        {
+          "square": "f2",
+          "piece": "P",
+          "structureProbability": 0.59375,
+          "learnedProbability": 0.7967885868205361
+        },
+        {
+          "square": "g2",
+          "piece": "B",
+          "structureProbability": 0.21875,
+          "learnedProbability": 0.5999135293636099
+        },
+        {
+          "square": "c1",
+          "piece": "R",
+          "structureProbability": 0.0625,
+          "learnedProbability": 0.31811043129660255
+        },
+        {
+          "square": "d1",
+          "piece": "Q",
+          "structureProbability": 0.3125,
+          "learnedProbability": 0.4510487252742565
+        },
+        {
+          "square": "e1",
+          "piece": "R",
+          "structureProbability": 0.0625,
+          "learnedProbability": 0.22851564152726767
+        },
+        {
+          "square": "g1",
+          "piece": "K",
+          "structureProbability": 0.125,
+          "learnedProbability": 0.5484262378200132
+        }
+      ],
+      "playerVisibleObservation": "????????-????????-?P???--P-p-?-Pp-n-p-----?-b----p--bpppr--q-rk-",
+      "decisionNotReplayed": true
+    }
+  ],
+  "sourceSha256": "aed36cbbfc11a75f4488672504fe960885572264a95ff23fb9471a7b502cf7c9",
+  "auditSha256": "167aad9e550ea0b238977b6f42634713e139b9e55924e3be6aac2b6ba39c48db",
+  "predictionsSha256": "c4e2d2cd873a496e720343463c79a67ea531cd3f87b3898f71e3c19944b174cd",
+  "gamesSha256": "d438eee685fbb577a0fbfd37ff7c31b78f2e7f1be0a2e912b63b616c43a3db48"
+}

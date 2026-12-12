@@ -1,0 +1,54 @@
+{
+  "id": "macos-arena-v3-en-passant-2026-11-05-v1",
+  "createdAt": "2026-11-05T06:33:15.161967+00:00",
+  "hypothesis": "Released root_fen uses orthodox legal EP serialization; a hidden pin suppresses fog-legal en passant in only some otherwise observation-equivalent roots, causing the observed information-set action error.",
+  "archive": "dist/fogitos-v3.zip",
+  "nativeImport": ".build/misty-macos-private-castling-v1/native",
+  "output": "results/macos-arena-v3-en-passant-2026-11-05-v1",
+  "resources": {
+    "backend": "local",
+    "computeLock": "benchmarks/compute_slot.py",
+    "processes": 1,
+    "maxCases": 2,
+    "searchDepth": 1,
+    "stockfish": false,
+    "build": false,
+    "games": 0,
+    "wallSeconds": 30
+  },
+  "cases": [
+    {
+      "id": "black-hidden-pin",
+      "mirror": false,
+      "seed": 71105001,
+      "fens": [
+        "4k3/8/8/8/3Pp3/8/4Q3/7K b - d3 0 9",
+        "4k3/8/8/8/3Pp3/8/Q7/7K b - d3 0 9"
+      ]
+    },
+    {
+      "id": "white-hidden-pin",
+      "mirror": true,
+      "seed": 71105002,
+      "fens": [
+        "4k3/8/8/8/3Pp3/8/4Q3/7K b - d3 0 9",
+        "4k3/8/8/8/3Pp3/8/Q7/7K b - d3 0 9"
+      ]
+    }
+  ],
+  "flags": {
+    "nativePrivateCastling": true,
+    "nativeCounterfactualPass": true,
+    "productionChanges": false
+  },
+  "gate": "Both pairs have identical authentic-rule private observations and fog moves. Released serializer must lose exactly one EP action and native pass must produce the same error; XFEN control preserves all moves/observations and completes. Otherwise preserve failure and review; no reroll.",
+  "selectionRule": "No selection or strength claim. A positive result identifies a real serialization defect, not proof of the exact arena root sample.",
+  "stopRule": "Stop after two fixed cases or on any unanticipated assertion/infrastructure failure. No full games, source/package modifications, arena uploads or activation changes.",
+  "hashes": {
+    "dist/fogitos-v3.zip": "10e37f77963deda2309aa0220781aac594d98c3e9b221c6bd2c1a3d662b0e7ff",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/arena_en_passant_diagnostic/probe.py": "d6d6e376df4e72e74a8a1f5dedf5be59b25c171c8ae8a4bafa029bdabaee0d67",
+    ".build/misty-macos-private-castling-v1/native/fow_rust/fow_rust.cpython-314-darwin.so": "b3b66e405056a32354ef71659b59a262c6f27f807693c012d6873cd4b9522dd3",
+    ".build/misty-macos-private-castling-v1/source/fow_rust/src/lib.rs": "d126b8b3ea54d334849728b83975b91a3ace0082e0c3536eeedbaa8e3ee4da44"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "local-rc1-defense-hazard-transfer-2026-11-19-v1",
+  "parent": "results/local-rc1-defense-hazard-2026-11-19-v1",
+  "modelSha256": "874a265bbe0907b84d0a2dcf0397e494daa961c2d499aa823d6dc0107b22b703",
+  "sources": [
+    "sketch5-rc1-reply-weighted-search-2026-11-19-v1",
+    "sketch5-rc1-paired-hidden-replies-2026-11-19-v1",
+    "sketch5-rc1-exact-escape-2026-11-19-v1",
+    "sketch5-v5-deadline-only-2026-11-19-v1",
+    "sketch5-v5-hard-deadline-reserve-2026-11-19-v1"
+  ],
+  "selection": "Before producing any hazard labels, exclude openings from every previous training, public evaluation, and historical-population game in the original roster. Take at most one fresh full game per unique eight-ply opening and per new master seed simultaneously, via deterministic maximum bipartite matching ordered by SHA256(id + game path). Distinct logged file hashes required. Include all scored sides and eligible turns independent of outcome; freeze roster before auditing. The prior Linux cohort remains inconclusive because it had one independent cluster.",
+  "gate": "No refitting, exact same weights, visibility control, feature calculation and per-game Brier difference. Require at least 30 games with threats, at least 8 independent opening/seed clusters, mean Brier improvement >=.005, paired 95% interval strictly above zero, and positive mean in at least two source cohorts each contributing at least five eligible games. A pass permits a native decision probe on other origins, not a claim of playing strength. If the model misses the gate stop investigating this trained variant.",
+  "localResource": "Four CPU processes under the local compute slot. No public downloads."
+}

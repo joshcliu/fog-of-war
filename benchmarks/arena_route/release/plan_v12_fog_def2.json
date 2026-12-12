@@ -1,0 +1,83 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponent": "release/v12-def: rc9 with its opening lines off, playing in the fog; an opponent of our own strength, closest of our yardsticks to the teams ranked 8 to 40 against which the live bot drops 66% of its points.",
+ "registeredAt": "2026-12-10",
+ "id": "arena-route-v12-fog-def-2026-12-10-v2",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-fg",
+ "arms": {
+  "R11": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-fg"
+  },
+  "RN10B": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_LEAF_RUN": "0.10",
+    "FOW_LEAF_RUN_THEIRS": "0.10"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-fg"
+  },
+  "RN25B": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_LEAF_RUN": "0.25",
+    "FOW_LEAF_RUN_THEIRS": "0.25"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-fg"
+  },
+  "BC15": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_LEAF_SILENT": "0.15",
+    "FOW_SLIP": "1"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-fg"
+  },
+  "BC25": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_LEAF_SILENT": "0.25",
+    "FOW_SLIP": "1"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-fg"
+  },
+  "ALL": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_LEAF_SHELTER": "0.12",
+    "FOW_LEAF_RUN": "0.10",
+    "FOW_LEAF_RUN_THEIRS": "0.10"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-fg"
+  },
+  "ALLBC": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_LEAF_SHELTER": "0.12",
+    "FOW_LEAF_RUN": "0.10",
+    "FOW_LEAF_RUN_THEIRS": "0.10",
+    "FOW_LEAF_SILENT": "0.15",
+    "FOW_SLIP": "1"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-fg"
+  }
+ },
+ "pairsPerArm": 50,
+ "firstSeed": 2992000001,
+ "question": "Three corrections for what the search's all-seeing opponent hides from it: do runners (our unseen advanced pawns, and a price on theirs), the unanswered check (an attack on the king from the fog keeps its chance of winning at once), and the fog shelter gain alone and together?",
+ "rationale": "Version 2, written at 06:12 UTC on 2026-12-10 before any game of this screen. It differs from version 1 (plan_v12_fog_def.json, written 05:31 UTC, never played, its queue stopped by PID at 06:12 UTC during the smoke) in one thing: the mixes ALL and ALLBC carry the fog shelter at 0.12 WITHOUT the mirror credit. The board-told shelter screen (runs/v12-shelter-spar, read at 06:10 UTC) gave shelter 0.12 with mirror credit 0.12 a paired -8.0 [-20.0, +4.0] and shelter 0.24 with mirror credit 0.12 a paired -7.0 [-18.0, +3.5] where plain shelter 0.12 was -1.0 [-12.5, +10.5]; the shelter line's rule registered at 04:57 UTC closes an arm at -8 there, so the mirror credit at 0.12 is closed and cannot be in a mix. Fresh seeds; everything else as version 1. Version 1's text: Written at 05:31 UTC on 2026-12-10 before any game; the board-told shelter screen is playing and unread. It replaces the runner screen registered at 05:25 UTC (plan_v12_run_def.json, unplayed, its seeds not reused) so that the unanswered check, designed after it, is screened in the same hour; if worker fast91 does not build, the queue plays that plan as registered instead. Runners: as registered at 05:25 UTC (fast_eval/run_install.py). Unanswered check (fast_eval/slip_install.py; analysis/blind_check_value.py): the arena ends a game when a side leaves its king capturable, and an attack on the king from an unseen man goes unanswered in 14 to 34% of cases among the top twenty (18 to 21% of ours at level material; 30 to 58% from three or more ahead; teams below the top ten answer only 45 to 78% of those they face); games won that way per 100: Farsight 36, Greek Gift 30 to 32, Foggy Fischer v19 and Magnus RLsen 24, Fogitos 18; given per game 1.0 to 1.3 by the top five, 0.6 to 0.7 by us; against our own family 18% go unanswered (9% at level material). The search's opponent always answers, so the value is invisible to it; the old leaf credit FOW_LEAF_SILENT vanished as soon as the node was expanded, which made the least examined attacks look best (its record: +10 against v10, -10 against v9, later -6 and -16). With FOW_SLIP=1 a node where the opponent must answer such an attack is worth q + (1 - q) times its replies, expanded or not. Arms on release/v12-fg (worker fast91, rc11's settings): R11; RN10B, RN25B (runners both ways at 0.10 and 0.25); BC15, BC25 (unanswered check at q 0.15 and 0.25); ALL (shelter 0.12 with its mirror credit 0.12, runners 0.10); ALLBC (ALL with the check at 0.15). Every arm with the truth observer.",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5. Runner: src/runner.py, 62 lanes, started by src/queue-fog.sh when the board-told shelter screen has ended, worker fast91 is built and packaged and an eight-game smoke is clean; the speed rule applies.",
+ "stopping": "All pairs are played (700 games). The host script stops the runner if the opponent's speed over games started in the last ten minutes (at least 20) is under 1,100 expansions per search second twice in a row; that is recorded as an early stop.",
+ "reading": "In this order. (1) First moves by colour per arm (src/first_moves.py). (2) Mechanism per term: runners by first promotions ours / theirs / none in games reaching ply 80 (analysis/promotion_record.py) and draws; the check by attacks from the fog given per game, the share unanswered and games won by one per 100 (analysis/blind_check_value.py), and what it costs (kings lost, material at ply 60); the shelter by open lines and blind king losses (arena_blind_exposure.py). (3) Scores as paired differences from R11 with intervals, failures, clocks, speed, by colour.",
+ "decision": "An arm at +8 or more gets 100 fresh pairs before it is called a gain; an arm at -8 or below is closed at that dose and its term leaves the mix. The next release candidate (rc10's base: Black's opening line and the no-repeat rule) takes ALLBC if it is +3 or more over R11 and within 5 of the best single-term arm; else ALL by the same test; else the best single-term arm at +3 or more with its mechanism shown; no arm at +3: nothing is packaged from these terms and the shelter line's own rule (04:57 UTC) decides alone. Whatever is packaged is confirmed from its zip beside rc10 on fresh seeds against release/v12-def, the board-told opponent and release/v9-rc3 (a stand-in for the mid-table, where three quarters of our dropped points are) before it is offered; nothing is uploaded by me. Plain shelter 0.12 stands in the mixes on its two screens (+3.5 [-9.0, +16.0] against v12-def, -1.0 [-12.5, +10.5] against the board-told opponent): by its own rule it may be packaged, and neither screen shows it better than level.",
+ "limits": "50 pairs resolve about twelve points; six arms against one reference, so the best of six flatters by several points. Our own family answers attacks from the fog about twice as often as arena teams and sees our men better than the mid-table does, so this yardstick should understate the check and the runners; it cannot overstate them for that reason."
+}

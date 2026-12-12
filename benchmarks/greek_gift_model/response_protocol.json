@@ -1,0 +1,15 @@
+{
+  "id": "sketch5-v7-greek-opening-response-2026-11-21-v1",
+  "test": "Greek Gift opening opponent as Black; first targeted White response, using ordinary Fogitos v7 after the first two moves. The opponent plays the pilot's frozen private opening book through turn six at most, with immediate permanent handoff on an unsupported history. Use two separate search continuations, submitted v6 and v7; they share ancestry. The model does not copy Greek Gift's think times. The native search runs during opening turns, preserves its history and is charged to its clock.",
+  "qualification": "Enter Linux games only if the fresh 24-game Black prediction and coverage check in book_protocol.json passes. The 24 White development games are descriptive only.",
+  "arms": ["control", "center"],
+  "continuations": ["v6", "v7"],
+  "seeds": 24,
+  "safetySeed": 2422851000,
+  "firstSeed": 2422853000,
+  "clock": [180, 2],
+  "safetyClock": [30, 2],
+  "stages": "Four short safety games, stop on any forfeit. Then 24 fresh matched seeds crossed with 2 White arms and 2 Black continuations, for 96 White-response games. Use the same private sampling stream for both arms within each seed. Count every forfeit and preserve every result. Starts are standard and each trajectory plays to completion.",
+  "rule": "Advance only for positive paired gains against both continuations, overall paired gain at least ten percentage points, paired game-seed bootstrap 95% lower bound above zero, and zero forfeits. In each continuation require mean book coverage after turn one of at least one move in both arms and an absolute difference of at most 0.75 moves between arms. Advances require field tests and prospective real arena validation.",
+  "errorHandling": "Do not start games on failed Black qualification. Preserve a stopped run; no reroll. These proxy games are distinct from real Greek Gift meetings."
+}

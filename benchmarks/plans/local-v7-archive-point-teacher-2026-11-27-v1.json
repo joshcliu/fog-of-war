@@ -1,0 +1,22 @@
+{
+  "id": "local-v7-archive-point-teacher-2026-11-27-v1",
+  "at": "2026-11-27T20:48:59.988692+00:00",
+  "inputs": {
+    "benchmarks/v7_target_points/archive_teacher.py": "79179216517e2aa20e6e76f8ef7824f86e8308df28838f27b9ea8be6ab62347f",
+    "benchmarks/plans/sketch5-v7-target-response-forks-2026-11-27-v1.json": "0348d4fd96d4361164e640e17ddf1f5fcd61ace5eb78d93602e909c183e214a0",
+    "benchmarks/plans/sketch5-v7-points-override-600-2026-11-27-v1.json": "27c7d7d9f27cdc903977ad44db8ff0c84fdfdcbc3f40c9edfb1babb08f9aa3bc",
+    "data/quality-games-2026-11-23/local-v4plus.jsonl.gz": "d8690994ed69e061da8ef9415b2ca801a921e65a1cc71600aea715f7e367f610",
+    "benchmarks/v7_target_points/analyze.py": "4e048cb358835f63dc449e103405f54e736f3990f5ddbd95b1278fafe22c7a3f",
+    "benchmarks/v7_target_response/policy.py": "23b2c871ba4be71f0f89ad1b248de7daaea4755eb3bb432d46f9173093ceda6a"
+  },
+  "source": "results/sketch5-v7-target-response-forks-2026-11-27-v1",
+  "objective": "Use archived private positions to reduce noise in paired terminal rewards. Change only the training label. Keep the 16-feature decision rule, penalty, proposal and strict positive threshold.",
+  "archive": "Use non-forfeited, non-forked verified v4+ simulated games. Exclude all 64 original collector and 100 new whole-game opening families by first move pair. Keep a deterministic fifth of remaining families for critic validation. Pick one opening-stage turn per seat per archived game using its digest. Use a position four plies later if still playing. Each input contains only the acting seat's current view and last four private sight transitions. Predict terminal points. Weight each training family equally. Fit a regularized linear critic with fixed penalty 64, and compare it with a color and turn baseline.",
+  "moveTest": "Leave out each of the 48 original development families in turn. Fit the original ridge rule on the other families using terminal point differences, and a new ridge rule on a 50/50 blend of terminal point difference and predicted four-ply continuation value difference. A branch already terminal by four plies uses its realized points for both terms. Both rules see exactly the same seven feature differences plus color terms at decision time. Grade only actual terminal points in excluded folds. Skip missing fork decisions for absolute totals and count zero gain per scheduled start.",
+  "gate": "Advance to a fresh independent test if the teacher beats color/turn on held-out archive families and the lower endpoint of the opening-paired 95% interval for the new rule over original ridge exceeds zero. Report mean, intervals, switches and WDL even on a miss. Use no original 16 assessment or new match outcomes. Do not retune on the resulting labels.",
+  "mix": 0.5,
+  "criticPenalty": 64.0,
+  "movePenalty": 4.0,
+  "horizon": 4,
+  "bootstrapSeed": 3916509883
+}

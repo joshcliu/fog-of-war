@@ -1,0 +1,28 @@
+{
+  "registeredAt": "2026-11-28",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors. Natural starts. Fresh seeds, used in no earlier study.",
+  "id": "arena-route-v9-rc7-confirmation-vs-v7-2026-11-28-v1",
+  "question": "Fresh-seed confirmation: how does packaged v9-rc7 score against frozen v7 at the arena clock?",
+  "rationale": "v9-rc3 scored 81.6% against frozen v7 and 68.2% against v8 over 400 fresh-seed games each. Selection studies for the two additions: arena-route-king-watch-2026-11-28-v1 (with the replay screening it cites) and arena-route-unseen-attack-credit-2026-11-28-v1.",
+  "intervention": "The packaged release candidate v9-rc7 exactly as it would be uploaded: v9-rc3's settings plus the king watch (strength 20, up to 8 added boards) and the unseen attack credit (0.15), on the newer worker; no environment overrides.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v9-rc7",
+  "arms": {
+    "v9": {
+      "env": {}
+    }
+  },
+  "opponent": "Frozen v7 (fogitos-v7-tactical32) as submitted.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/v7-stock",
+  "pairsPerArm": 200,
+  "firstSeed": 2716700001,
+  "stoppingRule": "Play all 400 games.",
+  "reading": "Points with a paired bootstrap interval; wins, draws, losses; failures by side; lowest and final clocks; peak memory.",
+  "limits": "The opponent is our own older bot."
+}

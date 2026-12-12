@@ -1,0 +1,20 @@
+{
+  "defaults": {
+    "FOW_BELIEF_THREADS": "3",
+    "FOW_SEARCH_CAP": "8",
+    "FOW_CLOCK_RESERVE": "30",
+    "FOW_CLOCK_SHARE": "20",
+    "FOW_EXPAND_PAUSE_CAP": "0.25",
+    "FOW_BUDGET_FROM_START": "1",
+    "FOW_BELIEF_RATE": "14000",
+    "FOW_ROOTS_ON_CAP": "256",
+    "FOW_ROOTS_OFF_CAP": "256",
+    "FOW_PRIOR_LIKE": "0.5",
+    "FOW_PRIOR_REACH": "0.25",
+    "FOW_LIKE_MEMORY": "1",
+    "FOW_KING_WATCH": "20",
+    "FOW_KING_EXTRA": "8",
+    "FOW_LEAF_SILENT": "0.15"
+  },
+  "notes": "**Board weights.** Each search starts from a set of boards that fit what we have seen. v7 and v8 weigh\nthem by a prior that is half even and half the previous search's solution; in logged games that second\nhalf gave the true board under a tenth of an even share in more than half of the searches. Here each\nboard carried over from the previous search also remembers how plausible the opponent's last moves were\non that board, judged by the engine's own values for the positions those moves led to, and the prior is\n50% that plausibility, 25% the previous solution and 25% even.\n\n**Belief update.** After each opponent move the set of compatible boards is rebuilt. An exact pre-check\nnow skips moves the new observation rules out before the resulting board is built, and boards are\ngenerated on three threads while the main thread removes duplicates. The resulting set is the same;\nlarge updates take less than half the time.\n\n**Clock.** v7 and v8 search for at most one second a move and usually finish with most of the three\nminutes unused, while the leading arena bots spend four to seven seconds a move for their first thirty\nmoves. Here the search limit is (clock left after the belief update - 30) / 20 seconds, at most 8 and\nnever below 1, with set-up time counted against it. The number of compatible boards kept before sampling\nfalls with the clock (14,000 per second left, never below the sample size), so that a belief update\ncannot cost more than a fixed share of the time left.\n\n**Carried boards.** Each search keeps at most the 256 most plausible boards carried over from the\nprevious search that fit what we have seen, and the 256 likeliest of the others. v7 and v8 keep all of\nthem; one search in six then starts from more than 4,096 boards and spends its time setting up.\n\n**King watch.** An attack on our king by a piece we cannot see loses the game at once if it goes\nunanswered. Opponents look for such moves, but the engine's values see nothing special in them, so the\nplausibility weights alone do not single those boards out. Here a board on which our king is under such\nan attack counts 20 times as plausible, and up to 8 such boards from the belief are added to the search\nboards when they are not there already. On 282 positions from arena games in which the side to move\nfaced such an attack, unsafe replies fell from 36.2% to 18.4% at a one-second search (55 positions\nsaved, 5 broken); the bots that actually played those positions lost their king in 27.0% of them.\n\n**Unseen attack credit.** The same event from the other side: a position reached by our move in which\nthe enemy king is attacked by pieces of ours that the opponent cannot see has its value raised by 0.15 of\nthe remaining distance to a win. Across the top 30 arena bots the defender loses at once to about a\nquarter of such attacks, and the engine's value gives them no credit. The credit is given inside the\nsearch, board by board, so it counts only where the attack is real and unseen."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "local-v7-paired-opening-routes-2026-11-27-v1",
+  "pins": {
+    "benchmarks/v7_opening_best_response/paired_routes.py": "72d9f6f13d777a55303ba01c1e4800313478e1db302887ddb9b2a039f07db6ea",
+    "results/local-v7-same-seed-private-history-reproducibility-2026-11-27.json": "4b6ddf3e2077b9d502bf2b9c1501a399f2e71bc0ac3137ea1cbdef3f6a87436a",
+    "benchmarks/v7_target_structure/twin_histories.py": "52dadf3a99498d437516178000af26fe5459e10de73486d060bd867a45ef1b29",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "dist/fogitos-v7-tactical32.zip": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258"
+  },
+  "development": [
+    "sketch5-v8-white-sighting-rc2-2026-11-24-v1",
+    "sketch5-v8-sighting-refinement-rc3-2026-11-25-v1"
+  ],
+  "assessment": "sketch5-v8-sighting-both-seats-2026-11-25-v2",
+  "sample": "Use all 300 twin seed blocks in the release-pinned 180+2 v7 archive. Both executions have the same colors, seeds, and prescribed opening. Start at the first divergent committed move after the prefix, where the entire prior board and both private transcripts still agree. Keep for denominator blocks with no eligible comparison. Wall-clock timing and carried internal search can differ in the two executions. The archive has been used in other studies.",
+  "policy": "At a fixed own turn from 1 through 6, select the first move if it is legal and quiet from our view, native also chose a quiet move, and native completed normal search. On the very next own turn try the second move with the same rules if our first was played. Otherwise take the native decision. A scripted first action never activates the rule. Preserve captures including en passant and promotions. Only own observations, moves, turn count and decision source enter the player.",
+  "discovery": "Generate options from consecutive free, quiet, normally searched moves of the same seat adjacent to a paired divergence in development. For entry credit every eligible pair splitting on the first action, whether the nominated second move was later played or not. In separate follow-up pairs, both executions naturally played the proposed first action and split on whether to play the second. Credit the terminal point difference on each matched pair separately. At least four entry and three follow-up paired origins, both development sources represented overall, with nonnegative gain on each contrast and at least one positive gain. For each seat choose at most one route by the smaller of its two sum-of-differences/(pairs+4), then by their sum, then by number of pairs, then lexically. Freeze before opening the remaining 100 blocks.",
+  "gate": "Report each frozen seat separately. Require at least three entry and three follow-up assessment pairs with strictly positive net terminal differences on both to nominate a whole-game comparison. Positions without a compatible comparison remain explicitly ungraded. The samples for the two decisions differ and their gains cannot be added. A passing route earns a randomized timed comparison of ordinary v7, first move only, and the full contingent pair on fresh starts. No game-strength promotion from archive associations."
+}

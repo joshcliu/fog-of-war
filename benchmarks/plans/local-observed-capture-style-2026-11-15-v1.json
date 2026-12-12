@@ -1,0 +1,15 @@
+{
+  "id": "local-observed-capture-style-2026-11-15-v1",
+  "output": "results/local-observed-capture-style-2026-11-15-v1",
+  "registeredAt": "2026-11-15T02:44:01.235000+00:00",
+  "manifest": "data/public-top20-2026-11-13-v1/manifest.json",
+  "policy": "Among legal moves after the first six observed enemy turns, estimate the probability the opposing player will take a most valuable visible target if both that class and some other move exist. Fit the static model on phase, maximum available material and share of legal moves in the highest target class. Smooth towards the global capture offer rate with 40 prior observations. Compare to a 50/50 mixture of uniform legal and uniform best-capture. An adaptive model additionally uses the number of our pieces lost in the previous six turns of this opponent, capped at three, with 40 observations from static distribution as a prior. Previous losses are extracted solely from our own views. Opponent menus use their own observation tracker; a bot at runtime would need to estimate menus on its private simulated worlds. No hidden-board inputs.",
+  "partition": "Use cached both-top-20 games from frozen manifest, lexicographic ID deduplication by physical move trajectory, unordered matchup hash 6:2:2 into fit/validation/test. Both held-out panels scored once. Equal weight to each matchup. 5000 seeded matchup-cluster bootstrap draws, report all failures. Min .004 nat/offer improvement and 95% lower bound above zero on both independent panels for each comparison. A qualified static or adaptive response kernel merits fresh frozen-bot replay calibration and then a matched search test. No tournament game selected on this result.",
+  "pins": {
+    "data/public-top20-2026-11-13-v1/manifest.json": "36ec81bdc4366378ba3449747ebc7981dce8b1e1ad378892eaad26c13c4e1149",
+    "benchmarks/scouting_value/opponent_style.py": "c91b95812289502578f16922f555f5536cce553b1ba1e2071093583ba95c9d58",
+    "benchmarks/public_policy/private_stream.py": "7095cbb3627f91dbcc5ab57d6c30085cd85d4a4604115b8efd82baea659b1a8c",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a",
+    "benchmarks/scouting_value/study.py": "c9358e3d191a72f6985c366f497fd1769926b25419ecc4ece4e9c1c684d29766"
+  }
+}

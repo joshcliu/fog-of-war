@@ -1,0 +1,41 @@
+{
+ "registeredAt": "2026-12-06",
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-lines4",
+ "id": "arena-route-v12-lines4-screen-v11-2026-12-06-v1",
+ "question": "What does shutting the a5-e1 diagonal with a bishop or a knight on d2 cost White's line against submitted v11?",
+ "rationale": "release/v12-rc8 met the goal's criteria on 2026-12-06 with one hole known and open: its White line (1.d4 d5 2.Qd2, 3.Qe3, 4.c4, 5.cxd5) leaves the a5-e1 diagonal open from 3.Qe3 on, a black queen that reaches a5 after ...c6 is seen by nothing of ours, and the veto reads the scripted 4.c4 at about 1% and plays it. On 2026-12-06 the saved arena replays were read again for that order and it is played: Magnus RLsen as Black went ...d5, ...c6, ...Qa5 by move three in two games and ...Qa5 at move four in a third, of its five saved games that began 1.d4 d5 (my earlier statement that the order had been seen in no arena game was wrong). The belief at move four is the same whether or not the queen has gone to a5, so no reading of it can tell the two apart; the hole is shut only by a man on d2 or c3 before the c-pawn moves, which costs one move, or by another order of moves. Playing the c-pawn before the queen leaves d2 was set aside on rc8's own games: v11 has its pawn on e6 by move three in 94 of 196 games and by move four in 162, and the queen on d2 cannot see e6. release/v12-lines4 is v12-rc8 with a wrapper that adds two White lines: qb (2.Qd2, 3.Qe3, 4.Bd2, 5.c4, 6.cxd5 or 6.d5) and qn (the same with 4.Nd2). The bishop also sees a5, b4 and c3, and a black man seen there ends the line. The extra move gives Black one more move before the e-file opens (a bishop or queen on e7 stops the capture), so a cost against v11 is expected; this screen measures it.",
+ "intervention": "release/v12-lines4 (worker, engine, model, defence, veto and Black line of v12-rc8). Arm QD: FOW_LINE_WHITE=qd, which is v12-rc8's play. Arm QB: FOW_LINE_WHITE=qb. Arm QN: FOW_LINE_WHITE=qn.",
+ "arms": {
+  "QD": {
+   "env": {
+    "FOW_LINE_WHITE": "qd"
+   }
+  },
+  "QB": {
+   "env": {
+    "FOW_LINE_WHITE": "qb"
+   }
+  },
+  "QN": {
+   "env": {
+    "FOW_LINE_WHITE": "qn"
+   }
+  }
+ },
+ "opponent": "Submitted v11: release candidate v11-rc12c.",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc12c",
+ "pairsPerArm": 100,
+ "firstSeed": 2856000001,
+ "stoppingRule": "Play all 600 games; arms interleaved by pair. Stop for review on any worker failure or forfeit by the candidate.",
+ "reading": "Per arm: points with a paired bootstrap interval, W-D-L, failures; QB minus QD and QN minus QD on shared seeds (study_pairs.py); analysis/lines_report.py: games won at once and lost at once (king capture within 16 plies) by colour and line, and where the White line went; analysis/line_veto_report.py; Black's move after the blocking move, tabulated.",
+ "selection": "A screen, not a confirmation. The blocking arm with the higher score becomes the White line of v12-rc9 (within one point of each other: QB, whose bishop also sees a5), provided 70% is not above its 95% interval. If 70% is above both intervals no candidate is built from this screen and another repair is sought. Whatever is chosen is then played over 400 registered games against v11 on fresh seeds, with the checks against v10, v9 and v8; this screen is not pooled into them. Arm QD is the reference (v12-rc8 scored 76.4% over 400 games).",
+ "limits": "200 games an arm resolve about seven points either way, and only the 100 White games of an arm differ between arms. The opponent is our own previous build; the cost of the extra move against other teams is not measured here."
+}

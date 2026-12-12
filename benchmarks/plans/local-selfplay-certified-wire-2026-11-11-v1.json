@@ -1,0 +1,123 @@
+{
+  "id": "local-selfplay-certified-wire-2026-11-11-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-11T08:53:36.432616+00:00",
+  "runner": "benchmarks/selfplay_foundation/certified_wire_study.py",
+  "output": "results/local-selfplay-certified-wire-2026-11-11-v1",
+  "model": "results/sketch5-selfplay-league-2026-11-10-v2/seed1-current/final.pt",
+  "modelSha256": "13608b1fe88aeeb48197aa8e077838c0f87e101c74d83bd640ee857563411a7b",
+  "pilotReview": "results/selfplay-certified-policy-terminal-review-v2-2026-11-11.json",
+  "parityReplay": "results/sketch5-selfplay-continued-wire-2026-11-11-v1/normal-79310101-white/replay.json",
+  "paritySide": "white",
+  "runtimeFreezeSha256": "09f27684fac5da0f1e1eccfc1a286cdcc24f7b79463fcd50fa3c5e59035510f6",
+  "wallSeconds": 1200,
+  "gameWallSeconds": 180,
+  "contractSeconds": 45,
+  "opponents": {
+    "uniform": "vendor/mit-starter/uniform_random.py",
+    "capture": "vendor/mit-starter/baseline.py"
+  },
+  "games": [
+    {
+      "id": "short-uniform-81910001-white",
+      "seed": 81910001,
+      "white": true,
+      "opponent": "uniform",
+      "base": 15,
+      "increment": 0.1
+    },
+    {
+      "id": "short-uniform-81910001-black",
+      "seed": 81910001,
+      "white": false,
+      "opponent": "uniform",
+      "base": 15,
+      "increment": 0.1
+    },
+    {
+      "id": "short-capture-81910002-white",
+      "seed": 81910002,
+      "white": true,
+      "opponent": "capture",
+      "base": 15,
+      "increment": 0.1
+    },
+    {
+      "id": "short-capture-81910002-black",
+      "seed": 81910002,
+      "white": false,
+      "opponent": "capture",
+      "base": 15,
+      "increment": 0.1
+    },
+    {
+      "id": "normal-uniform-81910003-white",
+      "seed": 81910003,
+      "white": true,
+      "opponent": "uniform",
+      "base": 180,
+      "increment": 2
+    },
+    {
+      "id": "normal-uniform-81910003-black",
+      "seed": 81910003,
+      "white": false,
+      "opponent": "uniform",
+      "base": 180,
+      "increment": 2
+    },
+    {
+      "id": "normal-capture-81910004-white",
+      "seed": 81910004,
+      "white": true,
+      "opponent": "capture",
+      "base": 180,
+      "increment": 2
+    },
+    {
+      "id": "normal-capture-81910004-black",
+      "seed": 81910004,
+      "white": false,
+      "opponent": "capture",
+      "base": 180,
+      "increment": 2
+    }
+  ],
+  "hypothesis": "The frozen private-tactical certificate policy can run through the actual observation/clock protocol without lost observations, altered private decisions, process/clock failures or material latency overhead.",
+  "exactFlags": [
+    "--private-tactics"
+  ],
+  "compute": "Local Mac CPU; one Torch thread; exclusive compute slot; sequential complete games; no CUDA/MPS, model training or remote upload.",
+  "limits": {
+    "sampledBotRssGiB": 4,
+    "maxPlies": 1000,
+    "adapterMaxChargeSeconds": 0.1
+  },
+  "selectionRule": "All8fullgames,zero failures/forfeits/warnings on either side; exact default-off transcript parity; reproduce every candidate decision from only private streams; correct masks and clocks; maximum candidate charged time <=0.1seconds. Scores are safety observations only, no strength selection.",
+  "stoppingRule": "Stop on first integrity, provenance, clock, legality, wall or memory failure. Preserve every attempt; no reroll, invented draw or changes to existing frozen policy/active remote cohort.",
+  "advance": "Clean qualification permits separately preregistered Mac historical-opponent pilot or Linux wire qualification. No arena packaging/promotion authorized by this gate.",
+  "limitations": "Local process groups and clocks, not Linux/arena dependency or gVisor qualification. Official cached capture starter differs slightly from offline capture policy (e.g. en passant). Do not pool scores.",
+  "hashes": {
+    "results/sketch5-selfplay-league-2026-11-10-v2/seed1-current/final.pt": "13608b1fe88aeeb48197aa8e077838c0f87e101c74d83bd640ee857563411a7b",
+    "results/sketch5-selfplay-continued-wire-2026-11-11-v1/normal-79310101-white/replay.json": "d9af28187e163539cf94c9fd026e3526b12cc361b37719a10b5fc8da6f3cda15",
+    "results/selfplay-certified-policy-terminal-review-v2-2026-11-11.json": "8a21c43e23be3da0d13adf21b2f8a8f1d2a1dc60a5aa9f2925f274a7bb7e617a",
+    "research/selfplay/certified_bot.py": "590a19e9e5bd6ba69b9e4e04adf1ba1402ddd340cfa9b1b1c37dd131dab4511c",
+    "research/selfplay/certified_policy.py": "bf7aba7b70a98af8b87f5a6c3693e8b659906fdc2040344d21539922f17bedf1",
+    "research/selfplay/private_tactics.py": "817bc51848ea6a2218687ab6e4c813be61c66023d875c4ddd1d4f11d447c7f6f",
+    "research/selfplay/bot.py": "1badafbe07af31eac9c2f3e511f2253988a44331c9541a6541344f5476da8bdf",
+    "research/selfplay/private.py": "72896c5219fc228ce8d7e9841f5ae1b05ec2ce5c1abe463002881f5ff46518fb",
+    "research/selfplay/model.py": "dffeae7614d6c70e8defb20ce7cc1f3f132bea07742b4f6ec187811d7c0bc590",
+    "research/selfplay/episodes.py": "ab0a9d3babbe4394769cbb4c8d20884ecad5f93bd50879a7e18fe3bd3af55a46",
+    "research/selfplay/environment.py": "39fb98268027e3ca5788a5f9641e7e671962c8722fccca9301395d9f9c3cd783",
+    "benchmarks/selfplay_foundation/certified_wire_study.py": "76d8dcf74c3a29e783dde3a474d04954ec45b59939a8b9121ea3357b7a2affc2",
+    "benchmarks/selfplay_foundation/certified_policy_pilot.py": "3ebdf960fca4281ee9c040302a161f6ad35c9c6df7b40c538bf2ed2c475e77a8",
+    "benchmarks/selfplay_foundation/audit_wire.py": "7fb0ce19953f3057ded84debcfb6d446c4bd38f9b5b4ef793bb82af93954e3e1",
+    "benchmarks/selfplay_foundation/audit_training.py": "539f5669ff9fbf3a2be29a1ce9ccc8d82f548e7d107fcdbd602f0179940137c8",
+    "benchmarks/misty_rules_baselines/turn_isolation.py": "5b6493429af9657dd1d338585839aba6d187110a0b3f7fba1bf87709af4514c0",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "scripts/local_study_dispatch.py": "235dc0d41f3c67ef65a3512b932225b3070898f997393e49388959063020c506",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a",
+    "vendor/mit-starter/baseline.py": "b2b9bfcde789a7c8bd86badd2c0c34d7cc243a8df1a1d75276acabd569498c3d"
+  }
+}

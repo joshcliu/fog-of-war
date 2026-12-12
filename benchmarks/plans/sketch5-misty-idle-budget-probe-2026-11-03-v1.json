@@ -1,0 +1,168 @@
+{
+  "id": "sketch5-misty-idle-budget-probe-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-03T08:10:55.980702+00:00",
+  "output": "results/sketch5-misty-idle-budget-probe-2026-11-03-v1",
+  "afterJobs": [
+    "sketch5-misty-v1-opponents-v1",
+    "sketch5-misty-counter-redundancy-v1"
+  ],
+  "runner": "benchmarks/misty_belief_rules_audit/idle_budget.py",
+  "manifest": "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json",
+  "frozenIdentity": "results/sketch5-misty-resolve-throughout-games-2026-11-02-v1/frozen-candidate.json",
+  "rationale": "All40game audit identified55unfinished-empty decisions with3.04to4.00seconds of unused allocated turn time, versus26finished-empty decisions. Test whether continuing the very same unfinished cursor rescues current support within the existing turn allowance, reserving1second for search and the existing commit reserve. Completed-empty recovery and counter compression remain separate.",
+  "authorization": "User-authorized bounded research; original100remainsstopped. No candidate change or new strength games.",
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "physicalCPUs": 2,
+    "addressSpaceLimitGiB": 8,
+    "nice": 10,
+    "gpus": 0,
+    "concurrency": 1,
+    "locks": "remote source and parent compute_slot",
+    "maximumRuntimeSeconds": 1200,
+    "maximumSecondsPerCase": 120
+  },
+  "searchReserveSeconds": 1.0,
+  "maximumOvershootSeconds": 0.1,
+  "minimumReproductions": 4,
+  "minimumRescues": 2,
+  "minimumRescueFraction": 0.5,
+  "cases": [
+    {
+      "id": "parent-1643102-black",
+      "opponent": "parent",
+      "seed": 1643102,
+      "color": "black",
+      "targetPly": 25,
+      "game": "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643102-black/game"
+    },
+    {
+      "id": "parent-1643102-white",
+      "opponent": "parent",
+      "seed": 1643102,
+      "color": "white",
+      "targetPly": 74,
+      "game": "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643102-white/game"
+    },
+    {
+      "id": "auxiliary-1642103-black",
+      "opponent": "auxiliary",
+      "seed": 1642103,
+      "color": "black",
+      "targetPly": 41,
+      "game": "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642103-black/game"
+    },
+    {
+      "id": "parent-1643104-white",
+      "opponent": "parent",
+      "seed": 1643104,
+      "color": "white",
+      "targetPly": 96,
+      "game": "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643104-white/game"
+    },
+    {
+      "id": "auxiliary-1642105-white",
+      "opponent": "auxiliary",
+      "seed": 1642105,
+      "color": "white",
+      "targetPly": 28,
+      "game": "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642105-white/game"
+    },
+    {
+      "id": "auxiliary-1642106-black",
+      "opponent": "auxiliary",
+      "seed": 1642106,
+      "color": "black",
+      "targetPly": 23,
+      "game": "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642106-black/game"
+    },
+    {
+      "id": "auxiliary-1642107-black",
+      "opponent": "auxiliary",
+      "seed": 1642107,
+      "color": "black",
+      "targetPly": 39,
+      "game": "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642107-black/game"
+    },
+    {
+      "id": "auxiliary-1642109-black",
+      "opponent": "auxiliary",
+      "seed": 1642109,
+      "color": "black",
+      "targetPly": 19,
+      "game": "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642109-black/game"
+    },
+    {
+      "id": "auxiliary-1642109-white",
+      "opponent": "auxiliary",
+      "seed": 1642109,
+      "color": "white",
+      "targetPly": 20,
+      "game": "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642109-white/game"
+    },
+    {
+      "id": "auxiliary-1642110-white",
+      "opponent": "auxiliary",
+      "seed": 1642110,
+      "color": "white",
+      "targetPly": 58,
+      "game": "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642110-white/game"
+    }
+  ],
+  "selection": "All10fixed procedures and integrity/timing checks must pass. At least4recorded first unfinished-empty targets must reproduce in the new timed replay; at least2and at least50%of those reproduced targets must gain current support from the extension. Non-reproductions remain counted and are never replaced. This only motivates an opt-in controller implementation with separate preflight, default-off parity, fresh safety and strength protocols; it cannot claim strength.",
+  "procedure": "Replay each observer private wire history and recorded own actions from publicinitialposition with original fixed seed and ordinarymin(1s,.30turnbudget) at all own turns. Stop at first recorded unfinished-empty decision in each of the10affected histories. If it reproduces, continue that same enumerator in5ms slices until currentWorlds>0, finished, or start+turnbudget-min(.15,.10turnbudget)-1.0. No native reset, new seed, alternate particle sampler or full board. Validate unchanged endpoint/digest and up to32evenly-spaced returned FENs against the current private observation.",
+  "measurement": "Baseline before-extension state, after state, transitions, elapsed time, live generation/history identity and recovered support. This is a counterfactual continuation of a newly replayed cursor, not a bit-exact restore of the old timed process, nor a move/game result.",
+  "stopping": "Stop and preserve partial per-turn rows on integrity/runtime/timing errors. No retries, alternative targets, seed rerolls, gate relaxation, games, uploads or default changes. Missing reproduction or failed mechanism ends the probe.",
+  "expectedFilesSha256": {
+    "benchmarks/misty_belief_rules_audit/idle_budget.py": "666f962ad8056bb48cf8345766e8e1ffd9178f110bb962753ef4120bd7e36815",
+    "benchmarks/misty_belief_rules_audit/redundancy.py": "05151381aa1aeba467439b9c94cc7bf37fccd82c27705cd4daae03b5ec776e15",
+    "benchmarks/misty_belief_rules_audit/locate.py": "f5b713552dd1e5c6d11d718b821811b110f444fa7786bb8b2ff9abcd6c76405d",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "benchmarks/misty_deadline_contract/adapter.py": "f3f624014e7e28fb3f676210ba93797a91346d7f1f62abe3fae9beb456702d60",
+    "benchmarks/misty_bridge/adapter.py": "20eae2f1fd85493b54b1730cdd320b99ed4b3531d3aae91aed779c1d34355fec",
+    "benchmarks/misty_uci/cursor.rs": "b2c040e7a8fdab0dd5afba4b3b71a04fc29edf06ab8a15f79802f37f38e36401",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "results/misty-v1-opponents-review-2026-11-03/all-emergency-mechanisms.json": "08153a0b79abe19993dca2ceff22a278469135128e28de1881ba6b111ca309f4",
+    "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json": "d9fab6758897448d4436acc430f48dc1781f948111c488da1cc7b81cc40aa93f",
+    "results/sketch5-misty-resolve-throughout-games-2026-11-02-v1/frozen-candidate.json": "169e26b1aed26620754786989b3a119ccc98968c800df6a6a1512ca068b479b9",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643102-black/game/summary.json": "1daa0d8d5a925845b8e6c4e57035a9d1a346644eb41dc83aad8966a8d1692a7f",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643102-black/game/audit.json": "1d4594bb92989e4776f08ff7c7757bc222224689677019d4715b3b997a887e80",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643102-black/game/1643102-black.json": "b84fe5cc0645830d296715574e863c290f9cef0ee5f24bcbd95650d6bb8b43bf",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643102-white/game/summary.json": "bbeb09f3256d5e296330b3526c739a89d0bb3add0eed9f6ea02778838d4e6636",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643102-white/game/audit.json": "47c6e815590d6aacfd1a2abb6188b7e9c214cb5c09a44d591d09a046501dabd6",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643102-white/game/1643102-white.json": "04e344013c06b30d2885de099c88a0797d1a9420e76563e906968ed3b70ee1de",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642103-black/game/summary.json": "fe12db55fa2eb66c34dd468ddf879108174c0599e8bdeb92120f00b55e08ce91",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642103-black/game/audit.json": "780e6ff362fc2d764f314074307e89d774c8cd45f3bfc446f3fa5636879ec387",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642103-black/game/1642103-black.json": "9cff16e58544c28bb4111719aabc2ae89205f01cb1cb14990cb62472ec753854",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643104-white/game/summary.json": "11a9564e4540c5bed21490fa5e4bc4fc1dc00e4ee8a7e9c0a54a0cbd850095a0",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643104-white/game/audit.json": "36740679a0c3d6eb74d9b911c4c96823c68b426b30d45148bc8db20e3ebd569f",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643104-white/game/1643104-white.json": "ed1b9ce64654a24d06da6ab931ec040327d95842d5eb8c93d3b8c9f3693565c1",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642105-white/game/summary.json": "c1bccfdc7b3cfe4d5b2a84e8cea7b76e7edf97e2a82c1c4ae7a4455a326f38f7",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642105-white/game/audit.json": "8d8580c5e35bede9971d4742acc31c3c7adf63ebd16f408fa2049af8ed2b6b09",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642105-white/game/1642105-white.json": "bdfc114fc387b719b41b1dbfd3075a2cb632c1980e9f5b90d2c94ada8cfc6018",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642106-black/game/summary.json": "7309c52838340724433eb1b903be0ca5b93997de83f643e76218f17434b4dce5",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642106-black/game/audit.json": "9e42c61a5be34f0975b072abb50000eb208ec71e2655ec5af968f4de82e2ba2c",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642106-black/game/1642106-black.json": "d8239b4c48ad6839ffccff663bf55e6cfd5eb36700bfe31b087e192efbccb8cb",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642107-black/game/summary.json": "6e2236dc78fc4413cd5d7e643a422f3977cbee3f066be85cd2c0574899e8fea0",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642107-black/game/audit.json": "1785ffa442698ec4606c7c318355e77a11831957d940d9c849a14e241f080340",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642107-black/game/1642107-black.json": "a1b0b15697fe0daa757bee144b88e28d51d5cd1c28a2109d28a896859fa25b95",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642109-black/game/summary.json": "f790e7f792cca91cf5ac4ecd8e985cad0bae15894e8c259552ba0afebc9b2b8f",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642109-black/game/audit.json": "4232b689e7b9cb32bde8f348540125a42e93a8f324f2d6ff50b0608d90c02d5a",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642109-black/game/1642109-black.json": "b9601cbc93955b747611c523b65ceb7b82ea6af90eb9ac2af037b91bd1811fad",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642109-white/game/summary.json": "ee5efd8175ddf9d171dc0be099b8b4a394eda17b57c604a486e4706f3d7dc731",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642109-white/game/audit.json": "16d8098935eb7e0137d8c8f311d2ee13ebba3441b39c18e77ae73db913c8b130",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642109-white/game/1642109-white.json": "3024e3dd528f6023ff5b83affee8abc8297203ce7e2b3c0cde048f7ba6ad8016",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642110-white/game/summary.json": "14f7aa15555e397487094bff6137bccf004fee7d99bebcb2cbff633c4645cc06",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642110-white/game/audit.json": "afcc315a7470194c58ee70d391ba5062b1e8cabfec3544e5c38fa6d783711622",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642110-white/game/1642110-white.json": "ce91bb41242ef2f8b76827ab66de2952c127c9956010f2218cd267bf1e0badcd"
+  }
+}

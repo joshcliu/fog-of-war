@@ -1,0 +1,8 @@
+# Handing a physical core back to the primary
+
+The full worker needs to tell the supervisor when its completed private belief is ready. The notification must never make the primary wait for a permission message before ordinary search. Qualify this part independently before measuring a full race on the four registered fixtures.
+
+Use a private datagram socket for phase records. Mark its descriptor close-on-exec before starting the evaluator. Publish at most one small nonblocking record when the primary has consumed the current real action and every new private view, finished any reserve recovery, has at least one complete board, and has time to search. Include seat, turn, cumulative private-event fingerprint and board count. A failed send costs one notification. The primary proceeds with its full policy and the supervisor still owns the deadline. Accept a notification only from the primary, for the expected turn, side and consumed history. It can request the helper to park. It cannot commit a move. A notification from a stale backlog packet goes unacknowledged.
+
+Qualify both seats at eight deterministic fixed-work turns per seat. Require equality of action, strategy, search iterations, expansions and world counts with the ordinary primary on all sixteen. Verify each cumulative fingerprint and count against the supplied history and resulting full response. On independent opening prefixes stop reading the socket until its send queue fills, then close the receiver. Require ordinary legal replies and exact policy parity under both failures. Verify that an expired private packet cannot trigger a phase record. These are delivery and equivalence checks. They have no score in the 24 timed-turn roster.
+

@@ -1,0 +1,14 @@
+{
+  "id": "local-multiworld-supply-2026-11-14-v1",
+  "code": "3ad178331f05077c46e3938a41f446c31ca20c5d145b6092eb71076a00fd89f6",
+  "output": "results/local-multiworld-supply-2026-11-14-v1",
+  "source": "benchmarks/plans/sketch5-public-shortlist-origins-2026-11-14-v1.json",
+  "inputs": {
+    "benchmarks/plans/sketch5-public-shortlist-origins-2026-11-14-v1.json": "11432772a97f508d288c0a55b59285cd6925fcd5fc17929872351095cd0c9f4d",
+    "benchmarks/plans/private-multiworld-checkpoint-design-2026-11-14.json": "f167aedf8d6e6965fcf152632544d2eb421659b70433f0360009950223717433",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be"
+  },
+  "mechanism": "Independent archived feasibility check only; never use these played prefixes as training/test for the proposed fresh study. Select first eligible post-ply-23 private move per game under the exact action/value/kingGuard rule. Seal choices before reading referee frames. Enumerate sibling last-opponent replies with identical complete player history and legal move menu, nonterminal positions, and distinct repetition key. Deduplicate identical private histories. Disallow any outcome-based selection. Do not resample. No strength results.",
+  "decision": "Generating 192 expensive fresh source games needs 48 of 96 families for the main study. Require this archive to supply >=18 of 36 families, at least 5 unique histories of each color and all three opponents. If lower, do not launch the prospective 192-game design. Preserve this negative opportunity finding. If higher, proceed to separate fresh registration and collection.",
+  "resources": "Local compute slot for a single replay scan; no matches."
+}

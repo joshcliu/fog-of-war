@@ -1,0 +1,7 @@
+{
+  "cohort": "benchmarks/plans/local-submission-material-history-2026-11-13-v1.json",
+  "hypothesis": "Fogitos may itself be vulnerable to threats that produce no change in its own observed board. Count all turns and hidden-threat legal escapes before designing a defensive checkpoint. Reconstruct every submitted player's own move under the official referee. Exclude initial position and turns with no observed reply. Do not inspect protected correction-study results.",
+  "outputs": "results/local-defender-alert-incidence-2026-11-14-v1",
+  "endpoints": "Turn and game counts for unchanged and changed 64-square own observations, threatened and escapable threatened turns, immediate losses after the actual choice. For every unchanged-view escapable threat that immediately lost, evaluate all own moves in the deduplicated saved private roots. Count turns where some legal move has strictly lower sampled immediate risk than the choice AND that move would actually have saved the king for the next turn. Record ties and roots count. The actual hidden board is a retrospective label only.",
+  "decision": "Investigate a private-input defensive checkpoint only if at least three distinct nonwinning games end after an unchanged-view escapable threat and at least two such games have a lower-sampled-risk actual escape. Even passing this incidence gate is insufficient to build a playing override. Report the unchanged-view alert frequency and base rate so false alarms can be assessed. On failure, close this specific direction."
+}

@@ -1,0 +1,40 @@
+{
+  "id": "macos-misty-dfs-preflight-v2",
+  "stage": "build",
+  "status": "registered",
+  "registeredAt": "2026-11-03T20:16:59.803117+00:00",
+  "output": "results/macos-misty-dfs-preflight-2026-11-03-v2",
+  "build": ".build/misty-dfs-replay-v2",
+  "crate": ".build/misty-macos-descendant-diagnostic-v1/source/fow_rust",
+  "manifest": "results/macos-misty-descendant-diagnostic-2026-11-03-v1/runtime-manifest.json",
+  "wallSeconds": 720,
+  "seed": 1700002,
+  "hypothesis": "Strict depth-first replay retains each unexamined sibling cursor and all current witnesses across deadlines/observations; no capacity hash eviction.",
+  "gate": "Exact tiny-history parity with unchanged native cursor, single-step resumption parity, append-at-partial-output parity, zero-time no-op, explicit capacity failure retaining parent, observation agreement. Build only; no games.",
+  "resources": {
+    "computeLock": "benchmarks/compute_slot.py",
+    "nice": 10,
+    "buildJobs": 2,
+    "concurrency": 1,
+    "aggregateRssGiB": 6,
+    "gpus": 0
+  },
+  "stoppingRule": "Stop on first error; preserve output; corrected source requires new version and seeds. Frozen runtime never modified.",
+  "hashes": {
+    "benchmarks/misty_dfs_replay/run.py": "a67d2330e0566f002751a306ea8f099bd00ac85d847403cd67aeccaff05789d2",
+    "benchmarks/misty_dfs_replay/checks.py": "a040c230056e893e5a31ff652254fb03d4ee00d8bc77360cf87083e62bde7a1b",
+    "benchmarks/misty_dfs_replay/native.py": "86461d45dc881c6c17ffe556149f4608f3df9c5f392a23a3a4d65c442c27309c",
+    "benchmarks/misty_dfs_replay/cursor.rs": "c2747b0c71f1cfb2ab331fa0a755523cbf9ce2a2335d6784f295f5ca97d51663",
+    ".build/misty-macos-descendant-diagnostic-v1/source/fow_rust/Cargo.toml": "b6a6757775ad56c4bbd251a791e6c61117d1103a362dff287c088cb5c8310983",
+    ".build/misty-macos-descendant-diagnostic-v1/source/fow_rust/Cargo.lock": "abc4b1d1b861f08a84162ea0130e69df5f79bfe6d8ebaeed5bf6efac178fb044",
+    ".build/misty-macos-descendant-diagnostic-v1/source/fow_rust/pyproject.toml": "1a59ec2445e860de7e682910a23baf1fa7034229359f520ac408de01d39f22a5",
+    ".build/misty-macos-descendant-diagnostic-v1/source/fow_rust/src/king_risk.rs": "6e0b2a9e9f80f544aad8b9fd00cf490e814d50e6ee6c2dc662a8c7d770f25646",
+    ".build/misty-macos-descendant-diagnostic-v1/source/fow_rust/src/lib.rs": "0b3c888913e7737d290ca730b0611545aabd1a446de4ad663e3cf31dce34b0a5",
+    ".build/misty-macos-descendant-diagnostic-v1/source/fow_rust/src/bounded.rs": "b2c040e7a8fdab0dd5afba4b3b71a04fc29edf06ab8a15f79802f37f38e36401",
+    "benchmarks/misty_descendant_search/macos_diagnostic.py": "69b2d61e50c09d3a556eb3a8852974c29694e9e6844259dfcd9f778e76a212e3",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/misty_deadline_contract/adapter.py": "f3f624014e7e28fb3f676210ba93797a91346d7f1f62abe3fae9beb456702d60",
+    "benchmarks/misty_bridge/adapter.py": "20eae2f1fd85493b54b1730cdd320b99ed4b3531d3aae91aed779c1d34355fec"
+  },
+  "supersedes": "V1 failed zero-time no-op regression: yield counter incremented even though no work occurred. Return immediately for zero seconds or steps. Prior artifacts retained; no game/history simulations ran."
+}

@@ -1,0 +1,28 @@
+{
+  "pins": {
+    "results/local-v7-forcing-material-2026-11-27-v1-historical-fixtures.json": "75743e0bceb9b90db56f493a5b00dd1e6ad6898d6b25574cee7ba85eba730139",
+    "results/sketch5-private-danger-origins-2026-11-14-v1/population-misty-opening-114340108-white/game/replay.json": "588ccdebefa91d0ded9c74d1310caea9e53aa868eb09a6505bda15f16f7b482b",
+    "results/sketch5-private-danger-origins-2026-11-14-v1/population-misty-opening-114340108-white/game/candidate.jsonl": "05c0d2b0baddb2e0536683e88c6ce517390110869fbc4c12dffafffccd16ba41",
+    "benchmarks/v7_target_structure/forcing_private_case.py": "e577dd0c57334c3f366b6c70d680a5c3279454b8d8de9340d32ab58ff942922a",
+    "benchmarks/v7_line_plans/private_exchange.py": "012bbc2387784f7270149b989c7adf3eefbf5e508fb31a2387b285bb010d8173",
+    "benchmarks/v7_target_structure/forcing_material.py": "f98af6eaccf1a34d29ae96f2f06687de1308c60cc3000107be5e1dea62b3c093",
+    "benchmarks/v7_alias_attack/local_check.py": "736ec31f90045eb503e7dc39c6b5c8fdd1ee6bbe8730c80e1299ea0efe895b7c",
+    "reference/native.py": "572346c70c104c367a1e63311d3d548fd56cc0b08e233c26a158cda18751c684",
+    "reference/assets/libfogbelief.so": "30086d4ea545cc5c160fa5cf3798cd33368c0bc44d547da87c325ab6d473d451",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be"
+  },
+  "fixture": {
+    "file": "results/sketch5-private-danger-origins-2026-11-14-v1/population-misty-opening-114340108-white/game/replay.json",
+    "ply": 66,
+    "action": "e4f6",
+    "givesCheck": true,
+    "capture": false,
+    "certificate": {
+      "defenses": 2,
+      "kingLosing": 21,
+      "observationClasses": 1,
+      "netFloor": 6
+    }
+  },
+  "question": "Does the missed fork in this deliberately selected older loss survive the entire acting seat belief? Reconstruct from its own observations/moves and enumerate all legal quiet actions before reading the actual board. Count supporting boards and test whether one common continuation works on all of them. Separate equal board counts from likelihoods. Full prior keys may be discarded after an irreversible move; if any halfmove clock is positive report unknown historical repetition and withhold any all-world certificate. Compare all recorded belief sizes and verify true state containment only after sealing the private result. This is a diagnostic fixture, independent of the v7 archive panel."
+}

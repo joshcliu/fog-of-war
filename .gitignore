@@ -26,3 +26,10 @@ transfer-manifest.json
 *.pem
 *.key
 *.swp
+
+# Generated collections and per-machine state
+.ruff_cache/
+data/.public-replay-collection.lock
+data/public-top*/
+data/quality-games-*/**/*.jsonl.gz
+data/quality-games-*/*.jsonl.gz

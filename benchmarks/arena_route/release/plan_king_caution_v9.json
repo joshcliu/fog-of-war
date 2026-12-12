@@ -1,0 +1,32 @@
+{
+  "registeredAt": "2026-11-29",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors. Natural starts. Fresh seeds, used in no earlier study.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc13",
+  "id": "arena-route-king-caution-v9-2026-11-29-v1",
+  "question": "Does the stricter king check recover what attack credit loses against v9-rc3?",
+  "rationale": "The top-20 teams' games against each other at their live versions (results/arena-route/arena-2026-11-29/field/teams.txt, 1,128 games): Greek Gift's unattacked king stepped onto a square attacked only by unseen men in 2 of 864 king steps (0.2%), the next four teams in 1.3% to 2.4%, ours in 3.6%, and half of our losses were such walk-ins. In our games against the top ten the king check's chance of losing the king added up to 7.7 lost kings where 18 were lost; with engine values and the larger of the weight share and the plain share of boards it comes to 17.4. A king lost is the game, while a point of material is worth less than the search's value scale says (6 of our 18 losses to the top ten came while level or ahead), so the arm also counts that chance twice and lets the check act whenever a safer move then reads better, not only when the search understated the chance. Arm A3 (v11-rc13's settings) scored 53.5% [46.0, 62.0] against v9-rc3 over 100 games where v10 scores 64.2% [58.5, 69.8]; in those games v9's unseen attacks on our king succeeded in 26% of cases (v10's in 11%, v8's in 3%) and 8 of our 20 lost kings were walk-ins.",
+  "intervention": "release/v11-rc13 (worker fast54) with FOW_KING_COUNT=1 and FOW_KING_AVERSION=1.",
+  "arms": {
+    "K2": {
+      "env": {
+        "FOW_KING_COUNT": "1",
+        "FOW_KING_AVERSION": "1"
+      }
+    }
+  },
+  "opponent": "Release candidate v9-rc3 as uploaded by the owner (arena v9).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v9-rc3",
+  "pairsPerArm": 100,
+  "firstSeed": 2750000001,
+  "stoppingRule": "Play all 200 games.",
+  "reading": "Points with a paired bootstrap interval, beside arm A3 of attack-confirm-v9 (53.5% over 100 games) and v10's 64.2%.",
+  "selection": "See the companion study.",
+  "limits": "200 games: about seven points either way."
+}

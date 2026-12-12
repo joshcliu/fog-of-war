@@ -1,0 +1,32 @@
+{
+  "reader": ".build/local-v7-shadow-reader-20261127-v2/brain",
+  "brain": "results/local-v7-alias-attack-private-replay-2026-11-27-v1/parent/brain",
+  "engine": "results/arena-openings-v1/reference/assets/stockfish14",
+  "model": "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model",
+  "id": "local-v7-natural-opening-best-response-2026-11-27-v1",
+  "output": "results/local-v7-natural-opening-best-response-2026-11-27-v1",
+  "trainingSeeds": 64,
+  "testSeeds": 24,
+  "trainStart": 3386000001,
+  "testStart": 3388000001,
+  "orderSeed": 3389400003,
+  "bootstrapSeed": 3389400009,
+  "motivation": "In 50 archived natural-start v7-v7 games, one per seed, White opened e4/d4/c4 in 19/19/12 games and Black opened d5 in 48. White has 20 legal first moves yielding the same Black private input. Target-specific openings can exploit this policy concentration and optimize terminal points over several linked decisions. Frequency alone establishes no winning opening.",
+  "design": "From the natural start only, train an opening policy tree separately for White and Black against an actual frozen-source v7 defender. Use only the focal seat\u2019s cumulative private observations and past played actions for keys. Across its first six decisions choose a legal move via UCB with exploration 0.8, progressive widening of 2+floor(sqrt(visits/4)) explicit moves ranked by mean solver/board value, plus a native action representing the ordinary v7 policy (which may itself mix). Earliest unvisited edge ends exploration for that trajectory and remaining moves are ordinary. Back up full terminal points to visited edges only. No hand-selected opening move, target hidden state, synthetic opponent, leaf shaping, data rerolls or external model. 64 training seed pairs. Freeze only explicit moves with >=4 visits, >=4 ordinary-policy visits at that node and posterior mean points (two wins and two losses prior) >=0.08 ahead of ordinary. All other keys use v7. Hash the exact frozen table before reading any evaluation seed. Research keys may repeat across natural starts as they will during actual play.",
+  "evaluation": "24 fresh natural-start seed blocks. In each block frozen table and ordinary player each face the same real release-source v7, in both colors, matched seeds and clocks. Randomize arm order. Report 48 games per arm, points, W/D/L, switched games, colors, forfeits, and paired 95% interval over 24 whole seed blocks. The single starting position is not a population of varied opening families. At least 60% points, positive lower paired bound, eight switched games and clean clocks/provenance are prerequisites for a separately registered Linux study. This is not 85% qualification. Fixed four refinement rounds on Mac for both seats, actual 180+2 referee clock, two games in parallel. Store all replays and selection receipts. If no policy qualifies during training the sealed empty table still gets the entire test. Stop on failure; never overwrite evidence.",
+  "pins": {
+    "benchmarks/plans/local-v7-private-shadow-forks-2026-11-27-v2.json": "f0729a9a7511307f07cf1b498a05cba976fd3d86f4436519041b57744280da7f",
+    "benchmarks/v7_opening_best_response/study.py": "7ac4d2ac4109119ed1ecb5bedf8fca3c41f6d31253ef7417b3da1c1116cf6a8d",
+    "benchmarks/v7_opening_best_response/policy.py": "23a624d8eb12b44719431cc482fd6fe8e0b55e786e46b9b8ca59a32f10a87da2",
+    "benchmarks/v6_live_forks/controller.py": "94419385acce326c232f0f91b189348133836e4baefd50056930384c57026564",
+    "benchmarks/v6_live_forks/family.py": "fc6a2d95be5974985a0212e44b68cc2d87379651b6f8e094edbc91e16d5703cf",
+    "benchmarks/v5_deadline_reserve/player.py": "75e573f90c495459b8f3d0c8bcaabb9b37b05aa8f2e89aaa6a8d1caa9b64fed0",
+    "benchmarks/greek_gift_model/expert_choice_study.py": "9d12e0c58ec735e5436c74d93060a2342c8687925b2c19322bfeac2e3faf485f",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "results/local-v7-alias-attack-private-replay-2026-11-27-v1/parent/brain": "14b4db3dc4ff3a2b1d6ba3872724433476f9f7086de17b5b10d5e67424d8a8d8",
+    ".build/local-v7-shadow-reader-20261127-v2/brain": "6a6de5740b5ca54f062b6c1b2bc48141aa3fc39bdb305b6a8921e5dcd2160c17",
+    "results/arena-openings-v1/reference/assets/stockfish14": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model/1.npz": "d10d54f560b08b2fd8f2a4b109b1ec9e7d9cb112caa8a30858b6d22ac2c46002",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model/0.npz": "430364bd44217dc6ec5fdbf24b6b7d2ce55b02c81c52b95ac90f0b66ff6d71a0"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "id": "arena-route-grid-2026-11-28-v1",
+  "registeredAt": "2026-11-28",
+  "question": "Against v8-rc2 at the arena clock, which of three changes help and do they combine: spending a share of the bank on every move, batched expansion, and starting from a narrower or a wider set of boards?",
+  "rationale": "Evidence so far, each from a study stopped early to run this one on a single build: (1) search time at a 900+5 clock, about 68 games an arm: 44% at a quarter second, 54% at one second, 58% at four (arena-route-search-scaling-2026-11-28-v2); top arena bots spend 4 to 7 s a move early and Fogitos leaves a median 172 s unused. (2) With the true board always among the search boards the bot scored 61% against 54% without, about 89 games each (arena-route-true-board-what-if-2026-11-28-v1); unaided, the true board is among the search boards on 72 to 88% of moves, 42% when more than 30,000 boards are compatible. (3) Boards carried from the previous tree are unlimited: 17% of v8-rc2's searches carried over 4,096, spent a median 1.5 s on set-up and ran 65 solver passes. (4) Expansion workers wait for the tree lock 42% of the time; batched expansion raised positions expanded per second from 2,380 to 3,510 in a 14-game profile. arena-route-clock-and-carried-boards-2026-11-28-v1 (64 games) and the unstarted wide-roots study are superseded.",
+  "intervention": "Same package in every arm (release/v8-rc15); every arm reports, without using it, whether the true board was in the belief and among the search boards. Clock: 'one' arms keep the one-second limit; 'bank' arms set the limit to (bank - 30) / 20 seconds, at most 8, never below 1, count set-up against it and let the solver stay off the tree up to 0.25 s. Batching (B): workers pick up to 32 positions per hold of the tree lock and the solver stays off the tree 0.3 of a pass instead of 1. Boards: default as submitted; narrow (N) keeps at most the 256 likeliest carried boards consistent with what we have seen and the 256 likeliest others; wide (W) asks for 2,000 boards per search, keeps at most 2,000 consistent carried boards and half as many others.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc15",
+  "arms": {
+    "one": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0"
+      }
+    },
+    "oneN": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "256",
+        "FOW_ROOTS_OFF_CAP": "256"
+      }
+    },
+    "oneW": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_MID": "2000",
+        "FOW_SEARCH_MID_TURNS": "999",
+        "FOW_ROOTS_ON_CAP": "2000",
+        "FOW_ROOTS_OFF_RATIO": "0.5"
+      }
+    },
+    "oneB": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_EXPAND_BATCH": "32",
+        "FOW_EXPAND_PAUSE": "0.3"
+      }
+    },
+    "oneBN": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_EXPAND_BATCH": "32",
+        "FOW_EXPAND_PAUSE": "0.3",
+        "FOW_ROOTS_ON_CAP": "256",
+        "FOW_ROOTS_OFF_CAP": "256"
+      }
+    },
+    "oneBW": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_EXPAND_BATCH": "32",
+        "FOW_EXPAND_PAUSE": "0.3",
+        "FOW_ROOTS_MID": "2000",
+        "FOW_SEARCH_MID_TURNS": "999",
+        "FOW_ROOTS_ON_CAP": "2000",
+        "FOW_ROOTS_OFF_RATIO": "0.5"
+      }
+    },
+    "bank": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1"
+      }
+    },
+    "bankN": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_ROOTS_ON_CAP": "256",
+        "FOW_ROOTS_OFF_CAP": "256"
+      }
+    },
+    "bankW": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_ROOTS_MID": "2000",
+        "FOW_SEARCH_MID_TURNS": "999",
+        "FOW_ROOTS_ON_CAP": "2000",
+        "FOW_ROOTS_OFF_RATIO": "0.5"
+      }
+    },
+    "bankB": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_EXPAND_BATCH": "32",
+        "FOW_EXPAND_PAUSE": "0.3"
+      }
+    },
+    "bankBN": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_EXPAND_BATCH": "32",
+        "FOW_EXPAND_PAUSE": "0.3",
+        "FOW_ROOTS_ON_CAP": "256",
+        "FOW_ROOTS_OFF_CAP": "256"
+      }
+    },
+    "bankBW": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_EXPAND_BATCH": "32",
+        "FOW_EXPAND_PAUSE": "0.3",
+        "FOW_ROOTS_MID": "2000",
+        "FOW_SEARCH_MID_TURNS": "999",
+        "FOW_ROOTS_ON_CAP": "2000",
+        "FOW_ROOTS_OFF_RATIO": "0.5"
+      }
+    }
+  },
+  "opponent": "Release candidate v8-rc2 at its submitted settings.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+  "pairsPerArm": 100,
+  "firstSeed": 2715000001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side.",
+  "stoppingRule": "Play all 2,400 games; arms interleaved by pair.",
+  "reading": "Main effects pool arms: clock and batching 1,200 games a side, board set 800 a level, with paired bootstrap intervals; then two-way tables; then single arms (200 games each, large differences only). Also seconds per move, lowest clock, forfeits, solver passes and positions expanded per second, set-up seconds, share of moves with the true board among the search boards, pawns lost to unseen capturers, material lead at plies 40 and 60, peak memory.",
+  "selection": "The next candidate takes the level of each factor whose main effect is positive with an interval above zero, or the simpler level otherwise, unless a two-way table shows a clear clash. It is then confirmed on fresh seeds against v8-rc2 and against frozen v7.",
+  "limits": "One opponent, itself Fogitos. Single arms have 200 games."
+}

@@ -1,0 +1,50 @@
+{
+  "id": "rc13-bulk-visibility-field-20261130-v1",
+  "parent": "rc13-bulk-visibility-20261130-v1",
+  "entry": "Require original parent decision passed=true at stage 'private timed search', six-decision parity and unchanged Linux build and release hashes. This follow-up is conditional. A failed parent closes this design without games.",
+  "parentBuild": "f2529ba3ea3dcb12b5f8cc10311c6b25f4d7a1ba44b09f43e5518e37b976dfbd",
+  "candidateBrain": "ddf0e8662f19f54cec04987dc4521dd7fe25b313b647e4749da432a6d64d9224",
+  "candidateManifest": "6d10d54e0a26b2caa55e4f2e43de66007afac9c1e2b537f95e7086e80f0a0180",
+  "stockZip": "2752116c4b4a05bdd596a901d40079320cb4a211aa52091cdb989429a6b3e9de",
+  "packages": {
+    "v10-rc19": "66d5a0bff1896b72e1ae133add16dc5d975c4fcb5f8194386beae478d0fdf9d9",
+    "v9-rc3": "2087562aedde03aea2b7232d6a5176d5c13faa213bc4f23e7c61a8873efa2a56",
+    "v8-rc2": "8fee449a4e142900e64a89a330d42280c55298253c64438e41ca2d2c7d7c5f61"
+  },
+  "armMeaning": {
+    "lookup": "Bit-for-bit equivalent square visibility, compiled into the qualified RC13 brain",
+    "stock": "Frozen castling-repaired RC13 stock clock, no settings changed"
+  },
+  "safety": {
+    "pairs": 2,
+    "clock": [
+      45,
+      1
+    ],
+    "opponents": {
+      "v10-rc19": 3431113001
+    },
+    "arms": [
+      "lookup",
+      "stock"
+    ]
+  },
+  "screen": {
+    "pairs": 12,
+    "clock": [
+      180,
+      2
+    ],
+    "opponents": {
+      "v10-rc19": 3433213001,
+      "v9-rc3": 3435313001,
+      "v8-rc2": 3437413001
+    },
+    "arms": [
+      "lookup",
+      "stock"
+    ]
+  },
+  "mechanics": "Up to four available exclusive two-core/four-thread lanes in assigned Sketch5 half, 8 GiB per process. Reverse colors within seed and match seeds across both arms, opponent seed +1000000. Check local course referee, hashes, seeds, opening pairs, timing/provenance and completion of all slots. Stop on forfeits, worker or provenance error. Preserve every first completion and never reroll.",
+  "gate": "After all 144 normal-clock games require direct arm >=16/24 points and >=15 outright wins vs v10 and more of each than matched stock. Require >=14/24 vs v9, >=16/24 vs v8, and at least stock points on each. Report W/D/L, color splits and opening-paired uncertainty. A pass qualifies independent confirmation, not a 70% result or an upload."
+}

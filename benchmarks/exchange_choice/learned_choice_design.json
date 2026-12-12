@@ -1,0 +1,15 @@
+{
+  "id": "local-learned-exchange-choice-2026-11-18-v1",
+  "branchProtocol": "benchmarks/plans/sketch5-exchange-choice-2026-11-18-v1.json",
+  "forecastProtocol": "benchmarks/exchange_choice/reply_forecast_design.json",
+  "gateReceipt": "results/local-exchange-reply-transfer-2026-11-18-v1/review.json",
+  "model": "results/local-full-menu-search-fit-2026-11-16-v1/player.json",
+  "excludedOrigin": 0,
+  "beforeLabelUse": "Exclude the entire pilot origin because its first pair was inspected. Seal all remaining 31 action decisions before fetching any nonpilot branch results. Both first moves and game seeds predate this selector.",
+  "method": "For each sealed first move and all archived native search roots, simulate that move. If the king is capturable use exact terminal points. Otherwise sample four stratified replies using the learned full legal menu on the simulated opponent's current private view and known rights, supplying no stale sightings. Use common quantiles shared across all roots and both choices. At two plies score king-capturable, 50-move or no-move terminals exactly; otherwise average the two seats' frozen private value estimates expressed in focal points. Cold current-view-only leaf estimates. Repetition history preceding the sampled root is unknown. Estimate paired point difference. Keep v5 unless both actions on ALL roots finish within 400ms including preprocessing and gain exceeds 0.03. Record full uncapped research time and late estimates separately.",
+  "seed": 138529521,
+  "threshold": 0.03,
+  "seconds": 0.4,
+  "samples": 4,
+  "decisionGate": "At least four actual timely switches among 31 distinct held-out sources, all private legal menus match, and both original packages pass wire/clock audit. If the future terminal game receipts are complete, compare expected points of these sealed choices against both fixed alternatives on exactly the same paired seeds. Require pooled family-paired 95% lower bound above zero against both baselines, and nonnegative mean versus original v5 selection against each defender, before playing as a standalone candidate. No new games, tuning or reruns on these labels."
+}

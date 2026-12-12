@@ -1,0 +1,41 @@
+{
+  "id": "local-v7-alias-defender-queries-2026-11-27-v1",
+  "output": "results/local-v7-alias-defender-queries-2026-11-27-v1",
+  "tailPlan": "benchmarks/plans/local-v7-alias-fixed-tails-2026-11-27-v1.json",
+  "seeds": [
+    3372200001,
+    3372200002,
+    3372200003,
+    3372200004,
+    3372200005,
+    3372200006,
+    3372200007,
+    3372200008,
+    3372200009,
+    3372200010,
+    3372200011,
+    3372200012,
+    3372200013,
+    3372200014,
+    3372200015,
+    3372200016
+  ],
+  "pins": {
+    "benchmarks/plans/local-v7-alias-fixed-tails-2026-11-27-v1.json": "0589529069849b848c803c7f34b37f841daa9df20ca72e2bfbb24ed7b17b5c00",
+    "benchmarks/v7_alias_attack/defender_queries.py": "33e6619cc9714182ede99c640078f5274c6fbd1d895fe2c542bde2ed5019e2ea",
+    "benchmarks/v7_alias_attack/local_check.py": "736ec31f90045eb503e7dc39c6b5c8fdd1ee6bbe8730c80e1299ea0efe895b7c",
+    "benchmarks/v7_target_structure/indistinguishable_moves.py": "df41310cce7a486aa7625f269830c51ab671ee3ba17a02b486f0ffac3d398a8f",
+    "results/local-v7-alias-attack-private-replay-2026-11-27-v1/parent/brain": "14b4db3dc4ff3a2b1d6ba3872724433476f9f7086de17b5b10d5e67424d8a8d8",
+    "results/arena-openings-v1/reference/assets/stockfish14": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7",
+    "results/local-v7-alias-fixed-tails-2026-11-27-v1/result.json": "0e866c673bc6f455ef77eee7943e5b202437d6a343220ab037183d5f8290b290",
+    "results/local-v7-alias-fixed-tails-2026-11-27-v1/0/native.json.gz": "ab4839b221895a90cb65550926f8fbf295acc7be3aec03947699f3ac4ef23440",
+    "results/local-v7-alias-fixed-tails-2026-11-27-v1/0/alternative.json.gz": "6eb600a671a41502d83562adbfc37977b0c5822519fae250a188683c269be8b7",
+    "results/local-v7-alias-fixed-tails-2026-11-27-v1/1/native.json.gz": "2338fa424c570ac51616e81d4c93fc34dd01d8cf23f4b47a9ed02ae08ea239cd",
+    "results/local-v7-alias-fixed-tails-2026-11-27-v1/1/alternative.json.gz": "6759a319e78006975d655bf3e23adca11c83e0127e9795612da2ee3db136add9",
+    "results/local-v7-alias-fixed-tails-2026-11-27-v1/2/native.json.gz": "962c3a82347a8eb7d57a5d98604643be5a65c6ba090a26bfe2ad28a8f6b84d84",
+    "results/local-v7-alias-fixed-tails-2026-11-27-v1/2/alternative.json.gz": "5a786549137f09ede1b4226470d5416374ea7c2922e7f8357958a75b5fed71ec",
+    "results/local-v7-alias-fixed-tails-2026-11-27-v1/3/native.json.gz": "69e02a46fd4f8b1c38b91097f4401bdc50e1562fb8bf7babc7cc89af1676fba4",
+    "results/local-v7-alias-fixed-tails-2026-11-27-v1/3/alternative.json.gz": "77c308fdf9b34b15b4843b2ecd2babfd9361037628ae3d7c20dc67d5e7b963d1"
+  },
+  "design": "Exploratory mechanism audit after seeing all four fork outcomes and one defense per position. Use all four choices, query every pair with identical legal menu, prior private observations, recorded own actions and clock inputs for the defending seat. Replay release-source Mac v7 at four fixed refinement rounds, under 16 previously unused deterministic seeds per eligible case. The referee lists replies leaving its king capturable after either move only for scoring. Record every actual decision and changes in the king-losing reply set, including overlap across positions. Compare the fraction of newly losing replies under uniform legal moves with the fraction chosen by the actual worker. Equal or higher exposure for the real worker counts against overpricing a legal-uniform reply prior. Identical histories within a game and multiple seeds are repeated measurements. These are conditional reply measurements on three overlapping private inputs, zero independent matches for scoring, and cannot establish a general playing-strength effect. Local serialized compute, one worker, native model and engine from parent plan. Stop on any mismatch or illegal or incomplete decision. No rerolls."
+}

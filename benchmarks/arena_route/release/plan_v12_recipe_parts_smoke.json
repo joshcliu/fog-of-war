@@ -1,0 +1,42 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-09",
+ "id": "arena-route-v12-recipe-parts-smoke-2026-12-09-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-hf",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponentEnv": {
+  "FOW_POSTERIOR_ROOTS": "warm",
+  "FOW_TRUTH_SHARE": "0",
+  "FOW_TRUTH_LIFT": "1000000"
+ },
+ "opponent": "The sparring opponent of the earlier studies: release/v12-def told the true board at every root draw (FOW_POSTERIOR_ROOTS=warm, FOW_TRUTH_SHARE=0, FOW_TRUTH_LIFT=1000000; the runner keeps its truth file). It stands in for the arena's top teams.",
+ "arms": {
+  "GG75": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_WEIGHT_TOP": "0",
+    "FOW_ROOTS_EVEN": "0.75",
+    "FOW_GADGET_KL": "0.15"
+   }
+  },
+  "GE": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_WEIGHT_TOP": "0",
+    "FOW_ROOTS_EVEN": "0.5"
+   }
+  }
+ },
+ "pairsPerArm": 2,
+ "firstSeed": 2899999401,
+ "question": "Smoke: whole games without failure for the two arms of the parts screen whose settings have not been played on worker fast84 (even share 0.75; fresh and even roots with the free choice).",
+ "rationale": "Plumbing only; never scored.",
+ "stopping": "8 games.",
+ "decision": "None."
+}

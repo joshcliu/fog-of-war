@@ -1,0 +1,37 @@
+{
+  "id": "arena-route-clock-share-2026-11-28-v1",
+  "registeredAt": "2026-11-28",
+  "question": "Does spending the clock the way the top bots do (a share of the remaining bank on every move, about 7 s at first, falling to the increment) beat the one-second limit against v8-rc2 at the arena clock?",
+  "rationale": "In 10,393 top-30 arena games every leading bot spends 4 to 7 seconds a move for its first 30 moves and finishes with 20 to 70 seconds left; Fogitos v7 spends a median 1 to 2 seconds and finishes with a median 172 of its 180 seconds unused. The earlier four-second study (arena-route-early-lead-2026-11-28-v1) stopped at about 90 games an arm with the long arms at 50 to 56% against a 50% base; its build could let the history table outgrow its clean-up in long searches, which v8-rc10 repairs.",
+  "intervention": "Same package in both arms (release/v8-rc10). t1 is the release default. bank20 sets the search limit to (bank - 30) / 20 seconds, at most 8 and never below 1, counts set-up time against it, and lets the solver stay off the tree for up to 0.25 s after a pass.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc10",
+  "arms": {
+    "t1": {
+      "env": {}
+    },
+    "bank20": {
+      "env": {
+        "FOW_SEARCH_CAP": "8",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1"
+      }
+    }
+  },
+  "opponent": "Release candidate v8-rc2 at its submitted settings.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+  "pairsPerArm": 200,
+  "firstSeed": 2714600001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in both arms. Natural starts. Fresh seeds.",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side.",
+  "stoppingRule": "Play all 800 games; arms interleaved by pair.",
+  "reading": "Report each arm's points with a paired bootstrap interval, seconds per move by move number, the lowest clock reached, forfeits, positions expanded per search, material lead at plies 40 and 60, and peak memory.",
+  "limits": "Lanes give the thinking bot four hardware threads; the arena gives two cores. One opponent."
+}

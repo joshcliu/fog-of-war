@@ -1,0 +1,23 @@
+{
+  "id": "local-root-weighting-contract-2026-11-13-v1",
+  "registeredAt": "2026-11-13T17:34:12.188296+00:00",
+  "runner": "benchmarks/root_weighting/contracts.py",
+  "output": "results/local-root-weighting-contract-2026-11-13-v1",
+  "scope": "Admission failure and owned-child cleanup checks; synthetic metrics, no training or games",
+  "resources": {
+    "host": "local",
+    "threads": 1,
+    "computeLock": true
+  },
+  "stoppingRule": "Preserve any contract failure. No remote launch until repaired under a new contract.",
+  "hashes": {
+    "benchmarks/root_weighting/qualification_study.py": "f95ff03dd05153114ebf10c9a711faac5e924a54c5103fadbe055d8880850971",
+    "benchmarks/root_weighting/contracts.py": "a559f2cec6e5cf75e763af27348ddc3e43b8662a553c440633c4d56e942c9d46",
+    "benchmarks/submission_analysis/root_likelihood_diagnostic.py": "af0cf8cfcb9436a88fea5f8dc19e63b7cc06e9af4d3feb8947762751972d99fd",
+    "benchmarks/submission_analysis/root_likelihood_review.py": "72c787b684c4a12a90cb8e6cf688fa114aa515f73fc88f8ca0211e071b0dadfd",
+    "benchmarks/inventory_learning/study.py": "06b67b3660c82823421a6d8463992b017cda3a3bb5b9df5daacfc9a3d62ce646",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "scripts/remote_root_weighting.py": "c0d1d63c062867476793f4aab0030170560af385864169d3e50a65706725892a",
+    "scripts/learning/root_weighting_worker.py": "c8d1c8c912a4ecac6050a4909332777240bbed10c9b2b479627145466cb90e6c"
+  }
+}

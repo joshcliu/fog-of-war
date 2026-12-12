@@ -1,0 +1,23 @@
+{
+  "id": "material-reply-accounting-repair-2026-11-07-v2",
+  "registeredAt": "2026-11-07T07:25:35.515376+00:00",
+  "runner": "benchmarks/misty_sharp_tactics/reply_coverage_review.py",
+  "originalProtocol": "benchmarks/plans/sketch5-material-reply-coverage-2026-11-07-v1.json",
+  "output": "results/coverage-followup-2026-11-07/material-reply-closed-review-v2.json",
+  "mode": "Pure stdlib accounting of sealed closed artifacts; no referee, engine, native, test, training, or match execution.",
+  "rationale": "V1 selected all5830decisions and sealed all forecasts, then crashed assembling its final summary due to duplicate decisions keyword from seal. Repair only final reporting and independently verify the already-written join.",
+  "selectionRule": "All sealed forecasts, every original material event, identical original classification and thresholds. Verify original join output unchanged and all385inputpins; no new forecasts, cases or games.",
+  "stoppingRule": "Any mismatch stops for review; preserve original failed run. No overwrite or rerun of selected or forecast stages.",
+  "hashes": {
+    "benchmarks/misty_sharp_tactics/reply_coverage_review.py": "7fc76617a7127d9c8039aeaec8aa4bbd012fb3775c53fcfd33fd790bf235f3e8",
+    "benchmarks/plans/sketch5-material-reply-coverage-2026-11-07-v1.json": "e474d265c1814c1e866c77803ff1d90ebda37a4fabb369d2827fc669f5ef0232",
+    "results/sketch5-material-reply-coverage-2026-11-07-v1/protocol.json": "e474d265c1814c1e866c77803ff1d90ebda37a4fabb369d2827fc669f5ef0232",
+    "results/sketch5-material-reply-coverage-2026-11-07-v1/failure.json": "a3f7495843b321c311ae6c88b30e81bdd35b9a2f055ed90c2d554fc09aee8464",
+    "results/sketch5-material-reply-coverage-2026-11-07-v1/join/stderr.txt": "b33a8b80f5bc486dc7c259b6cb60da77f26bb0e0639a46f3ae5cef7a1210ad42",
+    "results/sketch5-material-reply-coverage-2026-11-07-v1/analysis/contracts.json": "9c232d69086a962f90d31dd8cb2570ad95bcc06dd6f49098843b57a9e7f16845",
+    "results/sketch5-material-reply-coverage-2026-11-07-v1/analysis/forecast-seal.json": "46d205911084d7abf7d60a3401e3dddc7e23a8b8553badc6eec14817c0f353ec",
+    "results/sketch5-material-reply-coverage-2026-11-07-v1/analysis/private-inputs.json": "15594754dc68bdd5842aa4b4dda011cc94524bcf93dc1f96aea7122bbefcc4dd",
+    "results/sketch5-material-reply-coverage-2026-11-07-v1/analysis/private-forecasts.json": "d57c15a42ecfd079eed7091b64d87e13949f01d5078949c2e569bffcd564adce",
+    "results/sketch5-material-reply-coverage-2026-11-07-v1/analysis/event-audit.json": "1a62e72376e4fb813a0b5c20b940bed6b1a4796b5c2efb60badc758dd5244502"
+  }
+}

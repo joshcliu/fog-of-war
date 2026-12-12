@@ -1,0 +1,33 @@
+{
+  "id": "sketch5-king-information-wire-2026-11-14-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-14T23:05:19.241024+00:00",
+  "output": "results/sketch5-king-information-wire-2026-11-14-v1",
+  "python": ".build/misty-system-allocator-v1/venv/bin/python",
+  "archiveSha256": "2c90debd884e7590bf6b75447b75d22b3be7e3d608d69e79719deb9ab63575d8",
+  "wireSeed": 120390001,
+  "cases": [
+    "results/local-king-information-wire-2026-11-14-v1/white.json",
+    "results/local-king-information-wire-2026-11-14-v1/black.json"
+  ],
+  "hashes": {
+    "results/local-king-information-2026-11-14-v1/native-choices.json": "fe65ad692f66e8036b819566ba2b7cdc26fde6f0c9d1566a70d0a45514a5ccf7",
+    "benchmarks/king_information/controller.py": "65ed174d87ec271e48631f01150acb4d0a44e1941474f40919f95abf8554241e",
+    "benchmarks/king_information/package.py": "07c3ccdc28ebbe50864d3dd6ad6034251709564f69cf40ccf6c120a276a31d78",
+    "benchmarks/king_information/qualify.py": "6b663bdc598d5d575fe69b92bfeb1f8ab9e7bab22c26c7ad33b1dcbd19ac93bf",
+    "benchmarks/king_information/policy.py": "8ec3161e4b228d474da21af1dd23724674a1ebad20cd3322024a71048807b917",
+    "benchmarks/king_information/qualify_actor.py": "13e8515bfb5afe03efc7424ea49892ad1ffcaa1344c96d070a9fd36de43c56c9",
+    "benchmarks/reply_frequency/probe.py": "c7686e53f398d75394bac6e257995421f2e597c4686eef5616ce52e19eebf68e",
+    "benchmarks/reply_frequency/package.py": "a2e6285ee8b085270962f9fdea51e9a89e96155bb836d1276df800d1c3fcbec7",
+    "benchmarks/checkpoint_rollouts/build.py": "0736278bec2c259aff9f0e4a01af6075c772503b9330ff61239ca2086f4f98d8",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "results/local-king-information-wire-2026-11-14-v1/white.json": "c067b73b3c4bf5575f7a3f89bf8a42e32f4de66fd4974c06053fe2369e178eb5",
+    "results/local-king-information-wire-2026-11-14-v1/black.json": "7ced3cba43d8adfd9642cc26eb5cec1ae9984ba8dfea94f27d07e397d9507f39"
+  },
+  "remoteHashes": {
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/fogitos-v5.zip": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d"
+  },
+  "design": "Package qualification only. Two Linux wire seats. Restore two archived private positions selected by minimum native world count per seat. Verify published move, engine history and snapshot, one-use guard, expired comparison and an ordinary fresh search. Held-out strength assessed separately."
+}

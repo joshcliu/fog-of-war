@@ -1,0 +1,10 @@
+{
+  "id": "local-contingent-king-support-2026-11-16-v1",
+  "parent": "results/local-contingent-king-full-games-2026-11-16-v1",
+  "output": "results/local-contingent-king-support-2026-11-16-v1",
+  "question": "Across all 1128 acting turns in the 24 archived games, count actual four-ply winning opportunities and distinguish those the sampled belief omitted from those the incumbent declined despite some sample support.",
+  "design": "Offline audit of both archived choices and the complete move menu using the played board with its original repetition ledger. For a physically winning first action, each logged compatible world independently supplies a perfect-information upper bound and a private shared-reply witness beginning with a fresh root ledger. Count winning worlds, count accurate position keys and survival on the first opponent turn. Count cases, games and opportunity phase; choose no new moves or parameters from this cohort. Examine the first missed win per original game and observe its actual game outcome.",
+  "selection": "All 24 archived release seats and every nonterminal decision. Count only confirmed private-policy wins within four plies. No retries or advancement to games from these audit results.",
+  "resources": "3 processes, local Mac, exclusive compute slot",
+  "clock": "descriptive replay, independent of Sketch5 job"
+}

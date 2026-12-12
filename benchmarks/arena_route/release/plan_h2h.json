@@ -1,0 +1,32 @@
+{
+  "registeredAt": "2026-11-28",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in both arms. Natural starts. Fresh seeds.",
+  "id": "arena-route-v9-rc10-against-v9-rc3-2026-11-28-v1",
+  "question": "Head to head against submitted v9 (v9-rc3): is v9-rc10, which adds the calibrated king watch, better, worse or level?",
+  "rationale": "The owner submitted v9-rc3 on 2026-11-28 and wants new candidates judged against it. v9-rc10 cuts unsafe replies on 289 real arena king-attack positions from 30.1% to 22.1% but scored 63.7% against v8 where the same settings without the king watch scored 67.2% on the same seeds (-3.5 points [-11.2, +4.2]), and 80.8% against v7 where v9-rc3 scored 81.6%.",
+  "intervention": "v9-rc10 is the packaged candidate with its own defaults. same is release/v9-rc9 with its defaults, which are v9-rc3's settings on the newer worker: a control that should score 50%.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v9-rc10",
+  "arms": {
+    "rc10": {
+      "env": {}
+    },
+    "same": {
+      "package": "/mnt/md0/jcliu/fow-arena-route/release/v9-rc9",
+      "env": {}
+    }
+  },
+  "opponent": "Release candidate v9-rc3 as submitted (arena v9).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v9-rc3",
+  "pairsPerArm": 200,
+  "firstSeed": 2717200001,
+  "stoppingRule": "Play all 800 games; arms interleaved by pair.",
+  "reading": "Each arm's points with a paired bootstrap interval, and rc10 against same on the same pairs. How games end (king lost to an unanswered unseen attack, by side), clocks, failures.",
+  "limits": "The opponent is our own bot, which plays unseen king attacks less often than arena bots do."
+}

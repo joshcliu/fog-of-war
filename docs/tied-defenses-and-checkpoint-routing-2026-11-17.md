@@ -1,0 +1,25 @@
+# Can Fogitos choose the right defense or the right checkpoint?
+
+Threat Reply scored 15.5/24 against the release and 22/48 against Auxiliary Recovery and Misty Opening. The release scored 29/48 on the same historical-opponent schedule. We tested two ways to use this matchup evidence before spending another tournament on a candidate. [Full-game results and Linux checkpoint](threat-reply-checkpoint-2026-11-16.md)
+
+## Choosing a defense when sampled boards disagree
+
+Black lost to a hidden pawn on g6 after moving its king from f8 to f7. The bot held 3,751 compatible boards. In the 32 boards used for search, both Kf7 and Ke8 exposed the king on six boards. The separate 1,000-board evaluation found 243 exposures for Kf7 and 179 for Ke8. Both the larger scan and one more turn of planning picked Ke8. On the referee board that move survives the immediate threat. The later game outcome is unknown. [Game replay](../results/sketch5-threat-reply-2026-11-16-rc1/threat/threat-population-auxiliary-389714102-black/game/replay.json)
+
+We searched 7,992 decisions from 216 finished games for the first qualifying tie per game. The lookahead included every legal opponent reply on the sampled boards and required Fogitos to make the same follow-up whenever two histories gave it the same private observations. We froze predictions before scoring them on the referee board. Three small trees checked the implementation against the official rules. Hypothetical later moves lack full repetition histories. [Fixed design](../benchmarks/tied_defense/design.json) · [Qualification](../results/local-tied-defense-2026-11-17-v1/qualification.json) · [Forecast hashes](../results/local-tied-defense-2026-11-17-v1/sealed.json)
+
+| Selected positions | Original move survives immediate threat | Larger or independent scan | Scan plus private lookahead |
+| --- | ---: | ---: | ---: |
+| Threat Reply development games | 36/47 | 36/47 | 36/47 |
+| V5 in Live Belief tournament | 16/18 | 16/18 | 16/18 |
+| V5 in Search and Value tournament | 9/10 | 10/10 | 10/10 |
+
+In the 28 transfer cases the scan and lookahead each gained one immediate survivor. In that game, Black could move its king from d7 to c7 instead of e8. Under the frozen opponent model, lookahead improved three-ply survival by 3.57 percentage points relative to the played move, with a paired 95% interval of −0.11 to +10.97 across 26 seed groups. Its advantage over using the scan alone was 0.32 points. Neither method cleared its stated threshold against the played move. These are short-horizon estimates from archived games. [Scores and individual cases](../results/local-tied-defense-2026-11-17-v1/review.json) · [Second replay](../results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614005-black/game/replay.json)
+
+## Choosing a search engine from the opening
+
+We gave a selector only Fogitos's color, first three moves and private observations through its fourth decision. The first version distinguished Auxiliary Recovery from Misty Opening with 77% balanced accuracy on 48 held-out openings. It chose Live Belief over v5 in all 48 because Live Belief had the higher training score against both opponents with either color. Played from the start, the frozen bots earned 28.5/48 and 27/48 respectively. Only 15 matched pairs had identical recorded move prefixes and private inputs at the switch. Their clocks and internal search states could still differ, so those scores cannot establish how the switching bot would play. [Study design](../benchmarks/checkpoint_routing/design.json) · [Held-out decisions](../results/local-checkpoint-routing-2026-11-17-v1/review.json)
+
+The second version used two engines with complementary records. Tactical Frontier gained 3.5 points in 24 games over Live Belief against v5, lost 4.5 against Auxiliary and lost 1.5 against Misty Opening on their matched training schedule. In a separate 72-game archive the selector chose Tactical in 9/24 openings against v5, 10/24 against Auxiliary and 7/24 against Misty Opening. Its 44.4% three-way recognition accuracy exceeded chance, but it switched most often against the opponent where switching had the worst training record. Its qualification rule closed the proposed 272-game study before games. [Design and switch rule](../benchmarks/checkpoint_routing/search_routing_design.json) · [Forecasts and decisions](../results/local-search-checkpoint-routing-2026-11-17-v1/review.json)
+
+The 72 openings produced just 35 distinct private transcripts. In 33 games, exactly the same transcript also occurred against a different opponent. That limits what extra training on those opening views could resolve. The next question is whether the position itself tells us which search to trust. A prospective test can freeze positions where the engines disagree, use the same histories and opponent for both continuations, and measure terminal points. Any training and evaluation for that selector should use separate games and compare against always using either engine. [Identical private openings](../results/local-search-checkpoint-routing-2026-11-17-v1/private-ambiguity.json)

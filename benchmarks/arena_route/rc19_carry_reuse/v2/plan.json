@@ -1,0 +1,23 @@
+{
+  "id": "rc19-transition-reuse-fixed-cap-20261202-v2",
+  "base": "frozen v11-RC12c",
+  "dependencies": {
+    "runs/rc13-clock-validation-20261130-v1/run.py": "79b14c532d189cac648b0be65ef24d35bf5bbe3c11992db286276888f63e2103",
+    "runs/rc13-clock-validation-20261130-v1/capacity/capacity.py": "41dc05d77931113dcf0977fc4b45f5134dd8001df7e213c2c8b9d5b5b23a36c1",
+    "runs/rc13-castling-leaf-repair-20261130-v1/lane_tools/field.py": "80a41197a99ae47f9d392f669c3bcf8358ee298f9f240fac6b985bff207789e2",
+    "runs/rc13-castling-leaf-repair-20261130-v1/lane_tools/trap_study.py": "a1b4199a3d33ff805a92e1988ca2106fe28f5220c18fdf9b5e2e45556ffed9ab",
+    "runs/rc13-castling-leaf-repair-20261130-v1/parity.py": "086b1e6a7b243825a38fd19b798fa6d56e8537086ffff8e3f8f9860d5ce4ec9b",
+    "runs/rc18-carry-selection-audit-20261201-v1/complete.json": "a7b21d23d920ca7fab135c226f24527ab3ee435b7e1156dca985fea5f58895cc",
+    "runs/rc18-carry-selection-audit-20261201-v1/enrollment.json": "2f8ec1f314dba867e7f76d6b72b12dc5456884fbdb5a583cfb005a725d90ffed",
+    "runs/rc18-carry-selection-audit-20261201-v1/enroll.py": "1b8aca89d36b8bef89baef1fe1c50fa5d6dd05739fbf495ad0ae1f09764ffc48",
+    "runs/rc19-transition-reuse-feasibility-20261202-v1/error.json": "51795efefcb2957ea75f535189d5ae4b8fd15145052623e3d5781e60c4347559",
+    "runs/rc19-failed-prefix-diagnosis-20261202-v1/complete.json": "57ef478456a1a2259eef3f3d102a1f6acb6dc54e879424befc4568cbf748a77f"
+  },
+  "selection": "Matched repeat of the 24 preselected private diagnostic histories only (same order, colors, banks, seeds, mechanism strata and fixed work). V1 stopped because the two arms could receive different input board pools. Every initial case is retained without reference to prior outcomes. No games, strength launches, rerolls or production changes.",
+  "intervention": "Fresh selected roots whose entire expanded coverage was discarded get exact one-ply successors and event hashes from the previous generation. Rebuild trails, infosets, evaluator scores, weights, opponent histories and gifts. Capture and retrieval both pay their real cost. One leased lane, 4 logical CPUs, 8 GiB.",
+  "qualification": "Include all earlier gates, plus cap mapping/order/weight fixture, unmodified stock vs neutral and patched-disabled parity on six frozen decisions, and permanent first-failure receipts. Per-case reports attach peak RSS, old work, cache reuse and prior/current combined wall cost.",
+  "failure": "Stop on first mismatch or zero modeled hits across 24 cases, retain evidence. Even if builds match in six frozen parity cases, any divergent per-turn traces in the exact test are unreconciled until audited; no scaling.",
+  "timing": "If semantics pass, run 5 paired repeats on each case with fresh processes and alternating order by case/repeat. Compare sum of wall-clock time on prior and current turns, with witness disabled, plus per-turn construction, peak RSS, cache hits and rejections. For each game take median paired saving then report mean and paired bootstrap 95% interval separately across 12 per stratum. Feasibility passes only if representative lower bound >0 and mean paired saving >=2% of two-turn stock wall time; no strength dispatch.",
+  "inputCorrection": "Verify all 24 complete game and 24 private-turn metric files against inputs.json. Unmodified production launch and sources stay frozen. Construct separate neutral RC12c diagnostic without the candidate cache. For each full private prefix, run neutral once with stock capacity at each view, fixed solver work and the actual bank; skip in-loop pool fingerprinting when recording. Save its realized cap schedule and search trace before testing either arm. Re-run neutral with those exact capacities and fingerprint the complete ordered board list and exact binary32 weights after each observation. Require identical neutral solver trace, including root witness and policy. For each tested arm and repetition require exact per-view cap/ordered-board/weight signatures and search trace against this fixed neutral reference. No tolerance for drift. Signed schedule has one entry per observation and cannot be resized or remapped. Hashing costs apply to both timed arms, and timed runs omit only the larger search-root witness.",
+  "stopping": "Stop on first discrepancy including neutral reference vs neutral recording and any timing-stage comparison. No resampling of cases or schedules. If all 24 case semantics pass and at least one root reuses geometry, proceed to the five repetitions already defined. No matches follow a positive result."
+}

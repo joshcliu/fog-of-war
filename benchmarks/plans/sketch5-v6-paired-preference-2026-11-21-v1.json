@@ -1,0 +1,3752 @@
+{
+  "bootstrapSeed": 2141836201,
+  "design": "benchmarks/v6_paired_preference/design.md",
+  "familyWallSeconds": 10800,
+  "gates": {
+    "minEvaluationOpenings": 20,
+    "minIdenticalOrigins": 6,
+    "minMeanPointsGain": 0.04,
+    "minSwitchOpenings": 8,
+    "minTrainingOpenings": 40,
+    "positiveLowerBound": 0.95
+  },
+  "hashes": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/resources.py": "5170949181b74fc761a7790b0921b4359bdd6a5c826c7091d841c83bd5f7e334",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/deep_clocked_overflow/deep.hpp": "2c6b08c8851bc457ac9b41640a6bd1f0e034207dcf1e549da9fdccac9bce382d",
+    "benchmarks/guard_monotonic_games/run.py": "14720a68ffff88f40b0f199d10307cedf2fc679713774e86e626b91e0ca1b798",
+    "benchmarks/misty_capacity_early/terminal_review.py": "7e1fae68e1e20c64255e5d885b1e46208466703b7d368ce49f3f5f5b9869bb8e",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "8cf05519572bfa83ee92d0f5526991dabeddbead821e38961ff578911f86df6a",
+    "benchmarks/misty_rules_baselines/turn_isolation.py": "5b6493429af9657dd1d338585839aba6d187110a0b3f7fba1bf87709af4514c0",
+    "benchmarks/misty_thp/launch.py": "0b23eca5763ffe0f8e3f1cf2e25b925b3aa982a0a8e64998f00096789bb3e3b3",
+    "benchmarks/misty_validation/contracts.py": "5d0412085076fd44de817fa47b4ac4ade96e10f22701d406b0a04e3d7bd21e4b",
+    "benchmarks/obscuro_factorial/study.py": "8633d4678b4bc2c71e484f5ed2265cf0518d5ea67f240a1087b1243b607d67df",
+    "benchmarks/obscuro_retention/study.py": "85f88d7cd93eee88ffbfc01b45264cf092e2687481b3de9da27ab0e024a47ffa",
+    "benchmarks/obscuro_transfer/study.py": "8a80bba987ef34c57c7994f7b9f8876e6667eed7099dc28903b2c4b773ddc196",
+    "benchmarks/overflow_fork/family.py": "2190327f9c7d1cddc5b21522c0c2fe0addd2cc5c35dd1a511f772419f3075aa0",
+    "benchmarks/paper_clock/package.py": "e9c8dac387ba090ca4d666f441e30289188bcef4c34117e9d9823d6cdbd0162e",
+    "benchmarks/paper_clock/study.py": "7eebd9cb237d2254278d79dbbb0d5fc6c22c298b74d34de71729311d693a19ff",
+    "benchmarks/plans/sketch5-threat-reply-2026-11-16-rc1-roster.json": "accab39e4e659c17e61b42ed1bf8b01773d78346b173e51d1a06018bf6215169",
+    "benchmarks/rc1_population/study.py": "bcf174bcc198b11d2adc3985f03c4cbd539ef17c00ed2b8798f51fbccd62c7dc",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "benchmarks/v5_deadline_reserve/ablation.py": "4844493d966f332a7e320229c1080a64de72d9a8eacf9cba4e83685c1e0a3e23",
+    "benchmarks/v5_deadline_reserve/brain.cpp": "bfb31fc992d837a2e20b8478babc24434fd128c8d50fd4886f62f567e15d2b2f",
+    "benchmarks/v5_deadline_reserve/contracts.py": "0495aa0e0786c25fadb6f631c2b9f1743fec4e1127a3d4704c1489797f945470",
+    "benchmarks/v5_deadline_reserve/player.py": "75e573f90c495459b8f3d0c8bcaabb9b37b05aa8f2e89aaa6a8d1caa9b64fed0",
+    "benchmarks/v5_deadline_reserve/study.py": "f8f0405c26446e6b179c574d67219e468e46e1e991c6f8b2c983ddba7dafdda8",
+    "benchmarks/v5_deep_reserve/contracts.cpp": "600ebec640cdef372b237872144d72e8bc3f77cccba5db70d1c62dc200d956ef",
+    "benchmarks/v5_deep_reserve/reserve.hpp": "284b43fc024d4e0dfd0e587b85a71c37c73bc5f404e7c9b7c9a2c6d5c80c3f1f",
+    "benchmarks/v5_deep_reserve/reserve.patch": "000046ea6b0b26585a9b013a7249eb486c3f7c8949a8298cdd660c4ef25e31ef",
+    "benchmarks/v5_deep_reserve/study.py": "ed9eb85af57beb6af75ab889b312bd0d07de99de7868c4147603a504911461b1",
+    "benchmarks/v5_deep_reserve/update.inc": "2291104de6925c149a3ccd3f8fd2cfedea371e5b69fa214c45ff7321c77982ab",
+    "benchmarks/v6_forced_pairs/build.py": "f5a3103df4557fa07da8dabb8446dfeea37f6b3d17907c482e85be605ce82c27",
+    "benchmarks/v6_forced_pairs/family.py": "ac83e83236da98dfe99535db0ae6953e8e497837ac15ed16fb82642b33f25e7f",
+    "benchmarks/v6_forced_pairs/pair.hpp": "23cad4e5664b9eb99fc30234b5be42196fa7287461d2c9063423c3404f67d098",
+    "benchmarks/v6_forced_pairs/study.py": "a62726ac7a88b96b64c171da281aec17b1d331470976f997990e2caf34685e34",
+    "benchmarks/v6_live_forks/build.py": "8f3153bb2be973bbd6ea0c9ba1a4cfc4286e70d9f60bd8995c2e1060b2e303d6",
+    "benchmarks/v6_live_forks/controller.py": "94419385acce326c232f0f91b189348133836e4baefd50056930384c57026564",
+    "benchmarks/v6_live_forks/family.py": "fc6a2d95be5974985a0212e44b68cc2d87379651b6f8e094edbc91e16d5703cf",
+    "benchmarks/v6_live_forks/ranking.hpp": "cefcb8c1cf71ac07d858370f4e02cb9a7f4ddb91e0394fcd346f61c076249d19",
+    "benchmarks/v6_live_forks/snapshot.hpp": "f3504df4611e7ffc28fcc784fa5e6c0af39ea07aa503d0d3daa72404c355dd11",
+    "benchmarks/v6_live_forks/study.py": "fdde8632eca0fddcda6ef7346644b19f73fe6f0d67e40fb3d0ea3a9c53b1b234",
+    "benchmarks/v6_paired_preference/design.md": "9d7fa769f2949ef1236543a7d0fd386bfdd624bdd648cc1ce7998880f8490e39",
+    "benchmarks/v6_paired_preference/model.py": "e7a2d26bf0ced4038b1e45c4d9385dc8d85a0fdc8780ed629bdf3c996547c6a8",
+    "benchmarks/v6_paired_preference/prepare.py": "1ff2247ddf2830db2f3e30b507d881ff52e12216dcf8b3d9b0dda8c6c7c4b403",
+    "benchmarks/v6_paired_preference/study.py": "9bfe7a39aa8bc8c8194c8601fa4bacc57b37bb0be4457912a72712af172984b8",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/remote_compute.py": "d688ebea3c11973b67a3f6295aacea977a04c52d89a50afd7ee31f5a123d6e11",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "vendor/mit-starter/baseline.py": "b2b9bfcde789a7c8bd86badd2c0c34d7cc243a8df1a1d75276acabd569498c3d",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a"
+  },
+  "id": "sketch5-v6-paired-preference-2026-11-21-v1",
+  "localFeatureQualification": "901f064f9e12b41dda48e095d5d1f9f89a83649d6697d9bb6d24babc6b21804c",
+  "originalBrain": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/brain",
+  "output": "results/sketch5-v6-paired-preference-2026-11-21-v1",
+  "qualification": [
+    {
+      "firstPly": 4,
+      "futureSeeds": [
+        2054404001,
+        2054404005
+      ],
+      "id": "qualification-000",
+      "lastPly": 4,
+      "opponent": "candidate",
+      "phase": "fixture",
+      "prefixSeeds": [
+        2044117001
+      ],
+      "side": 0,
+      "stage": "qualification"
+    },
+    {
+      "firstPly": 5,
+      "futureSeeds": [
+        2054404033,
+        2054404037
+      ],
+      "id": "qualification-001",
+      "lastPly": 5,
+      "opponent": "candidate",
+      "phase": "fixture",
+      "prefixSeeds": [
+        2044117002
+      ],
+      "side": 1,
+      "stage": "qualification"
+    },
+    {
+      "firstPly": 4,
+      "futureSeeds": [
+        2054404065,
+        2054404069
+      ],
+      "id": "qualification-002",
+      "lastPly": 4,
+      "opponent": "candidate",
+      "phase": "fixture",
+      "prefixSeeds": [
+        2044117003
+      ],
+      "side": 0,
+      "stage": "qualification"
+    },
+    {
+      "firstPly": 5,
+      "futureSeeds": [
+        2054404097,
+        2054404101
+      ],
+      "id": "qualification-003",
+      "lastPly": 5,
+      "opponent": "candidate",
+      "phase": "fixture",
+      "prefixSeeds": [
+        2044117004
+      ],
+      "side": 1,
+      "stage": "qualification"
+    }
+  ],
+  "releasedV6ZipSha256": "a105fa03ba34c20e0fd9fa4b7e10ed48fdc1fcd636730af2133b5fa4f1267dd8",
+  "remoteHashes": {
+    "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14": "165241d4bd9ba53b28a24b2469e329cd3eed5fdbda7abbb16856ab136f60db37",
+    "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1/obscuro": "1b1460439a4e2476bd664f1093a311f306e132551fccb2d43caa87d2b8dee965",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/brain": "d0742582b3f4021855864a2ec48d2d9a951aaed13e93f0d9f77f08db31de0843",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/adaptive.hpp": "96dc71588b8be6b459dbfa258e041b1a8cbff3c1b312938fb5bab72ad461ac7f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/belief.cpp": "87f9c4c4e4f82ec7fd057548e509f6cff49bf511e8003453df54595c0e2f7dfa",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/brain.cpp": "bfb31fc992d837a2e20b8478babc24434fd128c8d50fd4886f62f567e15d2b2f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/contracts.cpp": "600ebec640cdef372b237872144d72e8bc3f77cccba5db70d1c62dc200d956ef",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/deep.hpp": "b97aa5ac94de00dd92a1cee34d2ff1546cf7b7259db8c4b1850363cba44a934e",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/fog_evaluator.hpp": "7883fd18a9c7a5e96a77f6284529a8cf72fa47c7377f97c2070600ac9147eb7d",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/fog_evaluator_tests.cpp": "64b08334ca89d1757e027e5d028460e124a58e3f0499e9c2c8392581eb3a8e18",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/knowledge.hpp": "1fbd73bbb525307567632ff83761c6179f63493004cd95e763c503ced65abf98",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/obscuro.cpp": "85a9f855bf9aa0cf2b7f620b563df638aafe2b339e9314e425981f1a70a6800f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/reserve.hpp": "284b43fc024d4e0dfd0e587b85a71c37c73bc5f404e7c9b7c9a2c6d5c80c3f1f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/runtime.hpp": "ab1574882336c34f3b59a0e545779352367f2ac4b604deed4fbeeee7ce6ff30d",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/sampling.hpp": "632ff968bf4bcbc6aeaf8db2166b03e77795f7908d094b9b826758b27885c6e9",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/search.hpp": "f52c7bde012b5187ec2b22030ebeb7309c255fdf5a4447bd7fb548c42b4cb5a5",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/tests.cpp": "5915857f2f5bb1fd7642c7b765ba4d91e32979223625b35df5fa7a6238593ef8",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/threat_search.hpp": "e6c330c0eca092dec2837852d62487dbd9f014a8405587b08e9604ca4697064c",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/threat_search_tests.cpp": "fdab404fcd5092b6bb731052ace6ce42dbdc65075d0139806820f0b571d815ed",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/update.inc": "2291104de6925c149a3ccd3f8fd2cfedea371e5b69fa214c45ff7321c77982ab"
+  },
+  "resources": {
+    "maximumWorkers": 64,
+    "placementSampleSeconds": 1,
+    "reserveGiB": 48,
+    "rssGateGiB": 12
+  },
+  "slots": [
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054407521,
+        2054407525,
+        2054407529,
+        2054407533
+      ],
+      "id": "pilot-098",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117111
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054404865,
+        2054404869,
+        2054404873,
+        2054404877
+      ],
+      "id": "pilot-015",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117028
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054409025,
+        2054409029,
+        2054409033,
+        2054409037
+      ],
+      "id": "pilot-145",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117158
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054405473,
+        2054405477,
+        2054405481,
+        2054405485
+      ],
+      "id": "pilot-034",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117047
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054406785,
+        2054406789,
+        2054406793,
+        2054406797
+      ],
+      "id": "pilot-075",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117088
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054407393,
+        2054407397,
+        2054407401,
+        2054407405
+      ],
+      "id": "pilot-094",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117107
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054407713,
+        2054407717,
+        2054407721,
+        2054407725
+      ],
+      "id": "pilot-104",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117117
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054409121,
+        2054409125,
+        2054409129,
+        2054409133
+      ],
+      "id": "pilot-148",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117161
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054406177,
+        2054406181,
+        2054406185,
+        2054406189
+      ],
+      "id": "pilot-056",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117069
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054405345,
+        2054405349,
+        2054405353,
+        2054405357
+      ],
+      "id": "pilot-030",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117043
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054405569,
+        2054405573,
+        2054405577,
+        2054405581
+      ],
+      "id": "pilot-037",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117050
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054408449,
+        2054408453,
+        2054408457,
+        2054408461
+      ],
+      "id": "pilot-127",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117140
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054407297,
+        2054407301,
+        2054407305,
+        2054407309
+      ],
+      "id": "pilot-091",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117104
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054405153,
+        2054405157,
+        2054405161,
+        2054405165
+      ],
+      "id": "pilot-024",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117037
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054404993,
+        2054404997,
+        2054405001,
+        2054405005
+      ],
+      "id": "pilot-019",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117032
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054406017,
+        2054406021,
+        2054406025,
+        2054406029
+      ],
+      "id": "pilot-051",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117064
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054409729,
+        2054409733,
+        2054409737,
+        2054409741
+      ],
+      "id": "pilot-167",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117180
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054408833,
+        2054408837,
+        2054408841,
+        2054408845
+      ],
+      "id": "pilot-139",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117152
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054405889,
+        2054405893,
+        2054405897,
+        2054405901
+      ],
+      "id": "pilot-047",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117060
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054406913,
+        2054406917,
+        2054406921,
+        2054406925
+      ],
+      "id": "pilot-079",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117092
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054404193,
+        2054404197
+      ],
+      "id": "control-002",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117007
+      ],
+      "side": 0,
+      "stage": "control"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054407585,
+        2054407589,
+        2054407593,
+        2054407597
+      ],
+      "id": "pilot-100",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117113
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054408353,
+        2054408357,
+        2054408361,
+        2054408365
+      ],
+      "id": "pilot-124",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117137
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054405537,
+        2054405541,
+        2054405545,
+        2054405549
+      ],
+      "id": "pilot-036",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117049
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054407905,
+        2054407909,
+        2054407913,
+        2054407917
+      ],
+      "id": "pilot-110",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117123
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054405729,
+        2054405733,
+        2054405737,
+        2054405741
+      ],
+      "id": "pilot-042",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117055
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054405601,
+        2054405605,
+        2054405609,
+        2054405613
+      ],
+      "id": "pilot-038",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117051
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054404801,
+        2054404805,
+        2054404809,
+        2054404813
+      ],
+      "id": "pilot-013",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117026
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054409793,
+        2054409797,
+        2054409801,
+        2054409805
+      ],
+      "id": "pilot-169",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117182
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054404353,
+        2054404357
+      ],
+      "id": "control-007",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117012
+      ],
+      "side": 1,
+      "stage": "control"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054404129,
+        2054404133
+      ],
+      "id": "control-000",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117005
+      ],
+      "side": 0,
+      "stage": "control"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054409377,
+        2054409381,
+        2054409385,
+        2054409389
+      ],
+      "id": "pilot-156",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117169
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054409825,
+        2054409829,
+        2054409833,
+        2054409837
+      ],
+      "id": "pilot-170",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117183
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054409153,
+        2054409157,
+        2054409161,
+        2054409165
+      ],
+      "id": "pilot-149",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117162
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054409281,
+        2054409285,
+        2054409289,
+        2054409293
+      ],
+      "id": "pilot-153",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117166
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054409217,
+        2054409221,
+        2054409225,
+        2054409229
+      ],
+      "id": "pilot-151",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117164
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054410017,
+        2054410021,
+        2054410025,
+        2054410029
+      ],
+      "id": "pilot-176",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117189
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054407745,
+        2054407749,
+        2054407753,
+        2054407757
+      ],
+      "id": "pilot-105",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117118
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054405921,
+        2054405925,
+        2054405929,
+        2054405933
+      ],
+      "id": "pilot-048",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117061
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054406465,
+        2054406469,
+        2054406473,
+        2054406477
+      ],
+      "id": "pilot-065",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117078
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054405825,
+        2054405829,
+        2054405833,
+        2054405837
+      ],
+      "id": "pilot-045",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117058
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054407937,
+        2054407941,
+        2054407945,
+        2054407949
+      ],
+      "id": "pilot-111",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117124
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054410433,
+        2054410437,
+        2054410441,
+        2054410445
+      ],
+      "id": "pilot-189",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117202
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054408161,
+        2054408165,
+        2054408169,
+        2054408173
+      ],
+      "id": "pilot-118",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117131
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054407425,
+        2054407429,
+        2054407433,
+        2054407437
+      ],
+      "id": "pilot-095",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117108
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054404897,
+        2054404901,
+        2054404905,
+        2054404909
+      ],
+      "id": "pilot-016",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117029
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054410145,
+        2054410149,
+        2054410153,
+        2054410157
+      ],
+      "id": "pilot-180",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117193
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054405281,
+        2054405285,
+        2054405289,
+        2054405293
+      ],
+      "id": "pilot-028",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117041
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054409185,
+        2054409189,
+        2054409193,
+        2054409197
+      ],
+      "id": "pilot-150",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117163
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054409633,
+        2054409637,
+        2054409641,
+        2054409645
+      ],
+      "id": "pilot-164",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117177
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054408673,
+        2054408677,
+        2054408681,
+        2054408685
+      ],
+      "id": "pilot-134",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117147
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054409313,
+        2054409317,
+        2054409321,
+        2054409325
+      ],
+      "id": "pilot-154",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117167
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054407969,
+        2054407973,
+        2054407977,
+        2054407981
+      ],
+      "id": "pilot-112",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117125
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054404641,
+        2054404645,
+        2054404649,
+        2054404653
+      ],
+      "id": "pilot-008",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117021
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054410369,
+        2054410373,
+        2054410377,
+        2054410381
+      ],
+      "id": "pilot-187",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117200
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054409921,
+        2054409925,
+        2054409929,
+        2054409933
+      ],
+      "id": "pilot-173",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117186
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054409505,
+        2054409509,
+        2054409513,
+        2054409517
+      ],
+      "id": "pilot-160",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117173
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054406081,
+        2054406085,
+        2054406089,
+        2054406093
+      ],
+      "id": "pilot-053",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117066
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054408257,
+        2054408261,
+        2054408265,
+        2054408269
+      ],
+      "id": "pilot-121",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117134
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054408033,
+        2054408037,
+        2054408041,
+        2054408045
+      ],
+      "id": "pilot-114",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117127
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054405121,
+        2054405125,
+        2054405129,
+        2054405133
+      ],
+      "id": "pilot-023",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117036
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054407489,
+        2054407493,
+        2054407497,
+        2054407501
+      ],
+      "id": "pilot-097",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117110
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054408385,
+        2054408389,
+        2054408393,
+        2054408397
+      ],
+      "id": "pilot-125",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117138
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054404673,
+        2054404677,
+        2054404681,
+        2054404685
+      ],
+      "id": "pilot-009",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117022
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054410209,
+        2054410213,
+        2054410217,
+        2054410221
+      ],
+      "id": "pilot-182",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117195
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054406497,
+        2054406501,
+        2054406505,
+        2054406509
+      ],
+      "id": "pilot-066",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117079
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054405505,
+        2054405509,
+        2054405513,
+        2054405517
+      ],
+      "id": "pilot-035",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117048
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054405409,
+        2054405413,
+        2054405417,
+        2054405421
+      ],
+      "id": "pilot-032",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117045
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054405761,
+        2054405765,
+        2054405769,
+        2054405773
+      ],
+      "id": "pilot-043",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117056
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054406753,
+        2054406757,
+        2054406761,
+        2054406765
+      ],
+      "id": "pilot-074",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117087
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054408129,
+        2054408133,
+        2054408137,
+        2054408141
+      ],
+      "id": "pilot-117",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117130
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054406273,
+        2054406277,
+        2054406281,
+        2054406285
+      ],
+      "id": "pilot-059",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117072
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054410497,
+        2054410501,
+        2054410505,
+        2054410509
+      ],
+      "id": "pilot-191",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117204
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054404961,
+        2054404965,
+        2054404969,
+        2054404973
+      ],
+      "id": "pilot-018",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117031
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054407361,
+        2054407365,
+        2054407369,
+        2054407373
+      ],
+      "id": "pilot-093",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117106
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054405185,
+        2054405189,
+        2054405193,
+        2054405197
+      ],
+      "id": "pilot-025",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117038
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054408993,
+        2054408997,
+        2054409001,
+        2054409005
+      ],
+      "id": "pilot-144",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117157
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054408481,
+        2054408485,
+        2054408489,
+        2054408493
+      ],
+      "id": "pilot-128",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117141
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054407041,
+        2054407045,
+        2054407049,
+        2054407053
+      ],
+      "id": "pilot-083",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117096
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054406625,
+        2054406629,
+        2054406633,
+        2054406637
+      ],
+      "id": "pilot-070",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117083
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054407681,
+        2054407685,
+        2054407689,
+        2054407693
+      ],
+      "id": "pilot-103",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117116
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054407617,
+        2054407621,
+        2054407625,
+        2054407629
+      ],
+      "id": "pilot-101",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117114
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054407105,
+        2054407109,
+        2054407113,
+        2054407117
+      ],
+      "id": "pilot-085",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117098
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054408609,
+        2054408613,
+        2054408617,
+        2054408621
+      ],
+      "id": "pilot-132",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117145
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054407137,
+        2054407141,
+        2054407145,
+        2054407149
+      ],
+      "id": "pilot-086",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117099
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054408961,
+        2054408965,
+        2054408969,
+        2054408973
+      ],
+      "id": "pilot-143",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117156
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054405953,
+        2054405957,
+        2054405961,
+        2054405965
+      ],
+      "id": "pilot-049",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117062
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054408897,
+        2054408901,
+        2054408905,
+        2054408909
+      ],
+      "id": "pilot-141",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117154
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054408705,
+        2054408709,
+        2054408713,
+        2054408717
+      ],
+      "id": "pilot-135",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117148
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054409857,
+        2054409861,
+        2054409865,
+        2054409869
+      ],
+      "id": "pilot-171",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117184
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054404833,
+        2054404837,
+        2054404841,
+        2054404845
+      ],
+      "id": "pilot-014",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117027
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054405025,
+        2054405029,
+        2054405033,
+        2054405037
+      ],
+      "id": "pilot-020",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117033
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054408065,
+        2054408069,
+        2054408073,
+        2054408077
+      ],
+      "id": "pilot-115",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117128
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054405057,
+        2054405061,
+        2054405065,
+        2054405069
+      ],
+      "id": "pilot-021",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117034
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054405089,
+        2054405093,
+        2054405097,
+        2054405101
+      ],
+      "id": "pilot-022",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117035
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054404513,
+        2054404517,
+        2054404521,
+        2054404525
+      ],
+      "id": "pilot-004",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117017
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054408417,
+        2054408421,
+        2054408425,
+        2054408429
+      ],
+      "id": "pilot-126",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117139
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054408929,
+        2054408933,
+        2054408937,
+        2054408941
+      ],
+      "id": "pilot-142",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117155
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054405697,
+        2054405701,
+        2054405705,
+        2054405709
+      ],
+      "id": "pilot-041",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117054
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054409473,
+        2054409477,
+        2054409481,
+        2054409485
+      ],
+      "id": "pilot-159",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117172
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054410305,
+        2054410309,
+        2054410313,
+        2054410317
+      ],
+      "id": "pilot-185",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117198
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054404417,
+        2054404421,
+        2054404425,
+        2054404429
+      ],
+      "id": "pilot-001",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117014
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054406849,
+        2054406853,
+        2054406857,
+        2054406861
+      ],
+      "id": "pilot-077",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117090
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054408289,
+        2054408293,
+        2054408297,
+        2054408301
+      ],
+      "id": "pilot-122",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117135
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054404769,
+        2054404773,
+        2054404777,
+        2054404781
+      ],
+      "id": "pilot-012",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117025
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054407841,
+        2054407845,
+        2054407849,
+        2054407853
+      ],
+      "id": "pilot-108",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117121
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054409345,
+        2054409349,
+        2054409353,
+        2054409357
+      ],
+      "id": "pilot-155",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117168
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054408737,
+        2054408741,
+        2054408745,
+        2054408749
+      ],
+      "id": "pilot-136",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117149
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054407777,
+        2054407781,
+        2054407785,
+        2054407789
+      ],
+      "id": "pilot-106",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117119
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054409761,
+        2054409765,
+        2054409769,
+        2054409773
+      ],
+      "id": "pilot-168",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117181
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054407457,
+        2054407461,
+        2054407465,
+        2054407469
+      ],
+      "id": "pilot-096",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117109
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054406369,
+        2054406373,
+        2054406377,
+        2054406381
+      ],
+      "id": "pilot-062",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117075
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054409249,
+        2054409253,
+        2054409257,
+        2054409261
+      ],
+      "id": "pilot-152",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117165
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054408545,
+        2054408549,
+        2054408553,
+        2054408557
+      ],
+      "id": "pilot-130",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117143
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054408001,
+        2054408005,
+        2054408009,
+        2054408013
+      ],
+      "id": "pilot-113",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117126
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054409889,
+        2054409893,
+        2054409897,
+        2054409901
+      ],
+      "id": "pilot-172",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117185
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054408321,
+        2054408325,
+        2054408329,
+        2054408333
+      ],
+      "id": "pilot-123",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117136
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054406689,
+        2054406693,
+        2054406697,
+        2054406701
+      ],
+      "id": "pilot-072",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117085
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054409057,
+        2054409061,
+        2054409065,
+        2054409069
+      ],
+      "id": "pilot-146",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117159
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054407809,
+        2054407813,
+        2054407817,
+        2054407821
+      ],
+      "id": "pilot-107",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117120
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054405441,
+        2054405445,
+        2054405449,
+        2054405453
+      ],
+      "id": "pilot-033",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117046
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054404705,
+        2054404709,
+        2054404713,
+        2054404717
+      ],
+      "id": "pilot-010",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117023
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054407201,
+        2054407205,
+        2054407209,
+        2054407213
+      ],
+      "id": "pilot-088",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117101
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054408865,
+        2054408869,
+        2054408873,
+        2054408877
+      ],
+      "id": "pilot-140",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117153
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054409089,
+        2054409093,
+        2054409097,
+        2054409101
+      ],
+      "id": "pilot-147",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117160
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054409697,
+        2054409701,
+        2054409705,
+        2054409709
+      ],
+      "id": "pilot-166",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117179
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054406881,
+        2054406885,
+        2054406889,
+        2054406893
+      ],
+      "id": "pilot-078",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117091
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054404737,
+        2054404741,
+        2054404745,
+        2054404749
+      ],
+      "id": "pilot-011",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117024
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054410049,
+        2054410053,
+        2054410057,
+        2054410061
+      ],
+      "id": "pilot-177",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117190
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054404449,
+        2054404453,
+        2054404457,
+        2054404461
+      ],
+      "id": "pilot-002",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117015
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054404289,
+        2054404293
+      ],
+      "id": "control-005",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117010
+      ],
+      "side": 1,
+      "stage": "control"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054405377,
+        2054405381,
+        2054405385,
+        2054405389
+      ],
+      "id": "pilot-031",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117044
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054408641,
+        2054408645,
+        2054408649,
+        2054408653
+      ],
+      "id": "pilot-133",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117146
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054406401,
+        2054406405,
+        2054406409,
+        2054406413
+      ],
+      "id": "pilot-063",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117076
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054409601,
+        2054409605,
+        2054409609,
+        2054409613
+      ],
+      "id": "pilot-163",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117176
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054404257,
+        2054404261
+      ],
+      "id": "control-004",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117009
+      ],
+      "side": 0,
+      "stage": "control"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054406657,
+        2054406661,
+        2054406665,
+        2054406669
+      ],
+      "id": "pilot-071",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117084
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054409665,
+        2054409669,
+        2054409673,
+        2054409677
+      ],
+      "id": "pilot-165",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117178
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054406593,
+        2054406597,
+        2054406601,
+        2054406605
+      ],
+      "id": "pilot-069",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117082
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054407233,
+        2054407237,
+        2054407241,
+        2054407245
+      ],
+      "id": "pilot-089",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117102
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054406529,
+        2054406533,
+        2054406537,
+        2054406541
+      ],
+      "id": "pilot-067",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117080
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054405217,
+        2054405221,
+        2054405225,
+        2054405229
+      ],
+      "id": "pilot-026",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117039
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054407649,
+        2054407653,
+        2054407657,
+        2054407661
+      ],
+      "id": "pilot-102",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117115
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054408801,
+        2054408805,
+        2054408809,
+        2054408813
+      ],
+      "id": "pilot-138",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117151
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054406209,
+        2054406213,
+        2054406217,
+        2054406221
+      ],
+      "id": "pilot-057",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117070
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054410177,
+        2054410181,
+        2054410185,
+        2054410189
+      ],
+      "id": "pilot-181",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117194
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054404385,
+        2054404389,
+        2054404393,
+        2054404397
+      ],
+      "id": "pilot-000",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117013
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054406977,
+        2054406981,
+        2054406985,
+        2054406989
+      ],
+      "id": "pilot-081",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117094
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054404929,
+        2054404933,
+        2054404937,
+        2054404941
+      ],
+      "id": "pilot-017",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117030
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054409953,
+        2054409957,
+        2054409961,
+        2054409965
+      ],
+      "id": "pilot-174",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117187
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054405249,
+        2054405253,
+        2054405257,
+        2054405261
+      ],
+      "id": "pilot-027",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117040
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054407873,
+        2054407877,
+        2054407881,
+        2054407885
+      ],
+      "id": "pilot-109",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117122
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054409985,
+        2054409989,
+        2054409993,
+        2054409997
+      ],
+      "id": "pilot-175",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117188
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054410113,
+        2054410117,
+        2054410121,
+        2054410125
+      ],
+      "id": "pilot-179",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117192
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054406561,
+        2054406565,
+        2054406569,
+        2054406573
+      ],
+      "id": "pilot-068",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117081
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054404545,
+        2054404549,
+        2054404553,
+        2054404557
+      ],
+      "id": "pilot-005",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117018
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054405793,
+        2054405797,
+        2054405801,
+        2054405805
+      ],
+      "id": "pilot-044",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117057
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054408193,
+        2054408197,
+        2054408201,
+        2054408205
+      ],
+      "id": "pilot-119",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117132
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054408225,
+        2054408229,
+        2054408233,
+        2054408237
+      ],
+      "id": "pilot-120",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117133
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054408513,
+        2054408517,
+        2054408521,
+        2054408525
+      ],
+      "id": "pilot-129",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117142
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054404609,
+        2054404613,
+        2054404617,
+        2054404621
+      ],
+      "id": "pilot-007",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117020
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054409537,
+        2054409541,
+        2054409545,
+        2054409549
+      ],
+      "id": "pilot-161",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117174
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054404321,
+        2054404325
+      ],
+      "id": "control-006",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117011
+      ],
+      "side": 0,
+      "stage": "control"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054406241,
+        2054406245,
+        2054406249,
+        2054406253
+      ],
+      "id": "pilot-058",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117071
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054410465,
+        2054410469,
+        2054410473,
+        2054410477
+      ],
+      "id": "pilot-190",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117203
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054406305,
+        2054406309,
+        2054406313,
+        2054406317
+      ],
+      "id": "pilot-060",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117073
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054410337,
+        2054410341,
+        2054410345,
+        2054410349
+      ],
+      "id": "pilot-186",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117199
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054408769,
+        2054408773,
+        2054408777,
+        2054408781
+      ],
+      "id": "pilot-137",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117150
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054405633,
+        2054405637,
+        2054405641,
+        2054405645
+      ],
+      "id": "pilot-039",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117052
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054407329,
+        2054407333,
+        2054407337,
+        2054407341
+      ],
+      "id": "pilot-092",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117105
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054410401,
+        2054410405,
+        2054410409,
+        2054410413
+      ],
+      "id": "pilot-188",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117201
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054406945,
+        2054406949,
+        2054406953,
+        2054406957
+      ],
+      "id": "pilot-080",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117093
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054409569,
+        2054409573,
+        2054409577,
+        2054409581
+      ],
+      "id": "pilot-162",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117175
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054407073,
+        2054407077,
+        2054407081,
+        2054407085
+      ],
+      "id": "pilot-084",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117097
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054406049,
+        2054406053,
+        2054406057,
+        2054406061
+      ],
+      "id": "pilot-052",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117065
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054410081,
+        2054410085,
+        2054410089,
+        2054410093
+      ],
+      "id": "pilot-178",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117191
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054408097,
+        2054408101,
+        2054408105,
+        2054408109
+      ],
+      "id": "pilot-116",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117129
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054406817,
+        2054406821,
+        2054406825,
+        2054406829
+      ],
+      "id": "pilot-076",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117089
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054404161,
+        2054404165
+      ],
+      "id": "control-001",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117006
+      ],
+      "side": 1,
+      "stage": "control"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054405313,
+        2054405317,
+        2054405321,
+        2054405325
+      ],
+      "id": "pilot-029",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117042
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054406113,
+        2054406117,
+        2054406121,
+        2054406125
+      ],
+      "id": "pilot-054",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117067
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054407169,
+        2054407173,
+        2054407177,
+        2054407181
+      ],
+      "id": "pilot-087",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117100
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054406145,
+        2054406149,
+        2054406153,
+        2054406157
+      ],
+      "id": "pilot-055",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117068
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054405665,
+        2054405669,
+        2054405673,
+        2054405677
+      ],
+      "id": "pilot-040",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117053
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054404577,
+        2054404581,
+        2054404585,
+        2054404589
+      ],
+      "id": "pilot-006",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117019
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054404225,
+        2054404229
+      ],
+      "id": "control-003",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117008
+      ],
+      "side": 1,
+      "stage": "control"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054407009,
+        2054407013,
+        2054407017,
+        2054407021
+      ],
+      "id": "pilot-082",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117095
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054405857,
+        2054405861,
+        2054405865,
+        2054405869
+      ],
+      "id": "pilot-046",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117059
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054406433,
+        2054406437,
+        2054406441,
+        2054406445
+      ],
+      "id": "pilot-064",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117077
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 41,
+      "futureSeeds": [
+        2054408577,
+        2054408581,
+        2054408585,
+        2054408589
+      ],
+      "id": "pilot-131",
+      "lastPly": 46,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117144
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054405985,
+        2054405989,
+        2054405993,
+        2054405997
+      ],
+      "id": "pilot-050",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117063
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 40,
+      "futureSeeds": [
+        2054410273,
+        2054410277,
+        2054410281,
+        2054410285
+      ],
+      "id": "pilot-184",
+      "lastPly": 45,
+      "opponent": "candidate",
+      "phase": "late",
+      "prefixSeeds": [
+        2044117197
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 24,
+      "futureSeeds": [
+        2054409441,
+        2054409445,
+        2054409449,
+        2054409453
+      ],
+      "id": "pilot-158",
+      "lastPly": 29,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117171
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 10,
+      "futureSeeds": [
+        2054407265,
+        2054407269,
+        2054407273,
+        2054407277
+      ],
+      "id": "pilot-090",
+      "lastPly": 15,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117103
+      ],
+      "side": 0,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054406337,
+        2054406341,
+        2054406345,
+        2054406349
+      ],
+      "id": "pilot-061",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117074
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054410241,
+        2054410245,
+        2054410249,
+        2054410253
+      ],
+      "id": "pilot-183",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117196
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054406721,
+        2054406725,
+        2054406729,
+        2054406733
+      ],
+      "id": "pilot-073",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117086
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054404481,
+        2054404485,
+        2054404489,
+        2054404493
+      ],
+      "id": "pilot-003",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117016
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 11,
+      "futureSeeds": [
+        2054409409,
+        2054409413,
+        2054409417,
+        2054409421
+      ],
+      "id": "pilot-157",
+      "lastPly": 16,
+      "opponent": "candidate",
+      "phase": "opening",
+      "prefixSeeds": [
+        2044117170
+      ],
+      "side": 1,
+      "stage": "pilot"
+    },
+    {
+      "firstPly": 25,
+      "futureSeeds": [
+        2054407553,
+        2054407557,
+        2054407561,
+        2054407565
+      ],
+      "id": "pilot-099",
+      "lastPly": 30,
+      "opponent": "candidate",
+      "phase": "middle",
+      "prefixSeeds": [
+        2044117112
+      ],
+      "side": 1,
+      "stage": "pilot"
+    }
+  ],
+  "stockfish": "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14",
+  "v5Binary": "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1/obscuro"
+}

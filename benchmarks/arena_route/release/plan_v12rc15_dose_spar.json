@@ -1,0 +1,54 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-10",
+ "id": "arena-route-v12rc15-dose-spar-2026-12-10-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc15",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponent": "release/v12-def told the true board at every root draw (the stand-in for the top seven)",
+ "arms": {
+  "SL25": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc15"
+  },
+  "OFF": {
+   "env": {
+    "FOW_SLIP": "0",
+    "FOW_LEAF_SILENT": "0"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc15"
+  },
+  "SL40": {
+   "env": {
+    "FOW_LEAF_SILENT": "0.40"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc15"
+  },
+  "SL25E": {
+   "env": {
+    "FOW_SLIP_FROM": "2",
+    "FOW_SLIP_FULL": "12"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc15"
+  }
+ },
+ "pairsPerArm": 50,
+ "firstSeed": 3002000001,
+ "question": "Is rc15's gain over rc10 the unanswered-check term's or the newer worker's, and does a larger or earlier dose of the term do more?",
+ "rationale": "Written at 19:13 UTC on 2026-12-10 before any game. rc15 (the term at 0.25 on worker fast91) beat rc10 (worker fast72) by +8.7 [+1.8, +15.7] over three legs, most against the twin and the board-told opponent, but the games it wins by an unanswered check did not rise in the fresh sample, and the two packages differ in worker build. All four arms here are rc15's package: SL25 as packaged; OFF with the term off (rc10's play on fast91); SL40 at 0.40; SL25E at 0.25 but ramped from our move 2 to 12 instead of 8 to 24.",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5. Runner: src/runner_spar.py, 62 lanes; the speed rule applies (src/queue-dose.sh).",
+ "stopping": "All 400 games. The host script stops the runner under the speed rule (opponent under 1,100 expansions per search second twice in a row over at least 20 games started in the last ten minutes), recorded as an early stop.",
+ "reading": "First moves by arm and colour; attacks from the fog given and unanswered; then each arm minus SL25 as a paired difference with its interval, by colour.",
+ "decision": "OFF minus SL25 is read as the term's own share of the gain: at -5 or below the term is credited; at 0 or above the gain is recorded as unexplained by the term (rc15 stays offered, since the packages were compared). SL40 or SL25E at +8 or more over SL25 gets 100 fresh pairs before it is called better; at -8 or below that dose is closed; between, rc15's own dose stays. Nothing is packaged from this screen alone.",
+ "limits": "50 pairs resolve about twelve points. One opponent, our own family, told the true board at its root draws.",
+ "opponentEnv": {
+  "FOW_POSTERIOR_ROOTS": "warm",
+  "FOW_TRUTH_SHARE": "0",
+  "FOW_TRUTH_LIFT": "1000000"
+ }
+}

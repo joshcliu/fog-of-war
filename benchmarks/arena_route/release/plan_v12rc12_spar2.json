@@ -1,0 +1,38 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-09",
+ "id": "arena-route-v12-rc12-spar2-2026-12-09-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-mr2",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponentEnv": {
+  "FOW_POSTERIOR_ROOTS": "warm",
+  "FOW_TRUTH_SHARE": "0",
+  "FOW_TRUTH_LIFT": "1000000"
+ },
+ "opponent": "The sparring opponent of the earlier studies: release/v12-def told the true board at every root draw (FOW_POSTERIOR_ROOTS=warm, FOW_TRUTH_SHARE=0, FOW_TRUTH_LIFT=1000000; the runner keeps its truth file). It stands in for the arena's top teams.",
+ "arms": {
+  "R11": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-mr2"
+  },
+  "RC12": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc12"
+  }
+ },
+ "pairsPerArm": 200,
+ "firstSeed": 2966000001,
+ "question": "On fresh seeds, is v12-rc12 as packaged (rc11 plus Greek Gift's root recipe: fresh roots, half drawn evenly, priced choice at lambda 0.15) stronger than v12-rc11's settings against the opponent that is told the true board?",
+ "rationale": "Written at 14:27 UTC on 2026-12-09, before any game, while the solve-only-tail screen (runs/v12-tail-def) was at about a third and unread. The recipe is zero against our own fog-bound builds over 950 seed pairs (White +2.8, Black -2.7) and -2.6 [-7.1, +1.8] against the five earlier builds; its one positive reading is against the board-told opponent, +5.8 [-2.5, +13.8] on 100 pairs (runs/v12rc12-spar; as White 41.5% against 27.5%). That opponent is the yardstick with the shape of the arena's top seven (level at ply 60 in three quarters of games, about a quarter of the points from there), and a priced choice among the opponent's information sets is by construction a defence against an opponent that knows more than the belief allows. Two earlier readings of recipe variants against the same opponent were -1.3 (layers off) and +0.5 (priced choice alone), so +5.8 is the largest of three and is expected to shrink; today the hide term went from +8.8 to +0.5 on fresh pairs. This run settles which of the two zips in dist/ is put to the owner for the Greek Gift goal.",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5. Runner: src/runner_spar.py, 62 lanes, started when runs/v12-tail-def has ended with 900 rows and no failure.",
+ "stopping": "Fixed 800 games (200 pairs an arm, both colours). Stop for review on any failure or forfeit. Speed rule: the opponent's speed over games started in the last ten minutes under 1,100 expansions per search second on two readings in a row stops the runner until the load falls.",
+ "reading": "First moves by colour before the score. Then per arm: points with an interval, failures, clocks, by colour; RC12 minus R11 on shared pairs with a paired interval, alone and pooled with the 100 pairs of runs/v12rc12-spar (same packages, same opponent). Beside the score: material at plies 60 and 80, score from level at ply 60, exchanges lost, the kings table. Not read unless R11 scores 10 to 45%.",
+ "decision": "If the fresh pairs give +3 or more and the pool of 300 pairs has a 95% paired interval clear of zero, the recipe is taken as shown against the board-told opponent and rc12 becomes the zip recommended to the owner for the Greek Gift goal, with its record against the earlier builds stated beside it. Otherwise the recipe is closed on this yardstick as on the others, the recommendation stays rc11, and no variant of the recipe is played again. rc12 is withdrawn on any failure, forfeit or final clock under 10 s of its own. No arm is added and no pair is replayed.",
+ "limits": "One opponent, of our own family, told the board: it cannot be bluffed or hidden from, so it shows only how we play against knowledge, not what the top teams do with theirs."
+}

@@ -1,0 +1,11 @@
+{
+  "question": "On identical middlegame decisions, do Greek Gift and its field opponents more often choose a quiet move that gains fresh sight while leaving the other player's visible board unchanged than submitted Fogitos v7?",
+  "panels": {
+    "Greek Gift v30": "results/sketch5-v7-greek-attack-choices-2026-11-22-v1",
+    "Top-30 opposing seats": "results/sketch5-v7-greek-private-defense-2026-11-22-v1"
+  },
+  "origin": "Use all decisions on own moves 7 through 30 in the 80 existing paired games. Compare the recorded move with the previously frozen v7 recommendation from the same acting seat, private history and bank. The primary comparison requires both moves to be noncaptures, nonpromotions and neither creating nor conceding an immediate king capture on the referee board. Keep agreement cases and all outcomes. Repeat across all moves in the band as a sensitivity check.",
+  "measure": "An action gains fresh sight if its immediate post-move view covers a square on the opposing half that was hidden in every own view at the last four plies and current ply. A qualifying scouting move also leaves the opponent's 64-square view identical to its pre-move view. This is an after-choice referee measurement. It is not an assertion about the opponent's inferred move, legal-menu observations, the value of the acquired square or the player's intent.",
+  "inference": "Primary difference is historical minus v7 proportion of qualifying moves. Draw 4000 paired stratified game bootstrap resamples by historical actor color with fixed seed 2472152317. Report both colors, agreement, separate sight and concealment rates, newly seen enemy pieces, and the all-move sensitivity. Treat both panels as related samples from the same games. These are previously studied games and the endpoint is new.",
+  "decision": "Study a private-board scouting estimator for a playable candidate if the Greek-seat primary difference is at least +0.05 with lower 95% endpoint above zero, positive in each color, and the field-seat point difference is positive. Otherwise close this specific intervention. Do not tune the metric or launch matches from a failing result."
+}

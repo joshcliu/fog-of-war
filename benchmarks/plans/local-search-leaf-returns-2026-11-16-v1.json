@@ -1,0 +1,11 @@
+{
+  "id": "local-search-leaf-returns-2026-11-16-v1",
+  "output": "results/local-search-leaf-returns-2026-11-16-v1",
+  "historical": "benchmarks/plans/sketch5-observation-planner-returns-2026-11-15-v1.json",
+  "fresh": "benchmarks/plans/sketch5-population-planner-returns-2026-11-16-v1.json",
+  "hypothesis": "Evaluating ordinary simulated continuations with the acting incumbent's own information-set search eight plies later improves the ranking of native versus independently proposed alternative moves.",
+  "method": "Native and four-board actions only. For each training-side branch, return the actual points if it finishes within eight plies. Otherwise read the native actor's chosen-action value at exactly ply+8, from its private endpoint- and digest-matched completed scan. Verify the chosen move against branch traffic and the current view against that actor's private input. Transform the bounded actor value to points by (1+clip(value,-1,1))/2. Use 0.5 for missing private score, never use terminal outcome as a substitute. Average training targets across both defenders, tie to native, evaluate solely on terminal points on the disjoint half of repeats, swap halves and average. Compare to training-side terminal outcomes under identical switching and tie rules, and always keep native. Real hidden starts supply an offline teacher with extra information.",
+  "threshold": "On fresh test require usable native search scores or early endings on at least 80% of branches and positive family-paired 95% lower bounds for the search teacher over native and over the terminal teacher against both defenders. Never promote from this test. Historical check reported descriptively. No target variants selected after scoring.",
+  "resources": "one local CPU, preexisting terminal continuations and logs only, complete parent audit first",
+  "horizon": 8
+}

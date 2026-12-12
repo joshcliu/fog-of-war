@@ -1,0 +1,48 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-07",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-de",
+ "arms": {
+  "OFF": {
+   "env": {}
+  },
+  "DE": {
+   "env": {
+    "FOW_DEEP_DEPTH": "8",
+    "FOW_DEEP_MOVES": "8",
+    "FOW_DEEP_SCAN": "4",
+    "FOW_DEEP_BOARDS": "128",
+    "FOW_DEEP_MAX": "256",
+    "FOW_DEEP_SECONDS": "2",
+    "FOW_DEEP_BLEND": "1",
+    "FOW_DEEP_BROAD": "-1",
+    "FOW_DEEP_EVEN": "0.25",
+    "FOW_DEEP_BANK": "20"
+   }
+  }
+ },
+ "pairsPerArm": 100,
+ "rationale": "The owner's goal of 2026-12-07 is a bot that beats Greek Gift or comes close with Greek Gift's own methods. Against Greek Gift we lose on one late error from a level or better position (7.6 large errors per 100 moves from move 31 to 45 against their 1.1), and on the 74 positions our lost arena games turned on the bot repeats a costly move on 59% of replays. A third of all our turns have a belief of 256 boards or fewer; on the 22 turning positions of that kind the true board is in the belief and searched, and the search's move still costs 0.53 (0.06 on ordinary positions of that size). Replayed with the deep check's whole table written out (runs/small-bench/DCD, 120 rows, decision_bench/deep_rules.py): the deep mean with the belief's own weights 0.39 (-0.14 [-0.31, +0.01]); with a quarter of the weight spread evenly over the boards 0.27 (-0.26 [-0.43, -0.10]), 0.3 or more on 26% of replays instead of 61%, king left 1.5% instead of 7.6%; ordinary positions 0.059 in both. The even share is Greek Gift's root recipe (half the roots by weight, half evenly) applied to the deep check: the belief's small weights are honest on ordinary turns and not on the turns that lose games. The rule was chosen on those 22 and 54 positions, so the bench number is in-sample; these games are the test.",
+ "intervention": "Candidate release/v12-de (worker fast80 = fast76 plus fast_eval/leaf_blind_install.py, deep_gate_install.py, deep_dump_install.py, deep_even_install.py; rc9's settings, opening lines off, no-repeat rule off; zip sha256 17a3cbeb...4a49). Arm OFF: nothing set (plays as v12-def). Arm DE: after the search, when the belief has at most 256 boards and at least 20 s are on the clock, the chosen move, the search's next seven and up to four more found by a depth-4 scan of every legal move on the 8 heaviest boards are each searched by the engine to depth 8 on the 128 heaviest boards (at most 2 s, heaviest first); a move that leaves our king to be taken at once counts as lost on that board; each candidate's value is 0.75 times its mean by weight plus 0.25 times its plain mean over the finished boards; the best replaces the chosen move if it is better by 0.03 and does not lose the king at once more often over the whole belief.",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena. Runner: src/runner_spar.py.",
+ "id": "arena-route-v12-spar-deep-2026-12-07-v1",
+ "question": "Against an opponent that takes what is left for it as the arena's top teams do, does the deep check on small beliefs with a quarter of the weight spread evenly keep more games than rc9's own settings?",
+ "opponent": "The sparring opponent of the earlier studies: release/v12-def (rc9 with the opening lines off) told the true board at every root draw (FOW_POSTERIOR_ROOTS=warm, FOW_TRUTH_SHARE=0, FOW_TRUTH_LIFT=1000000; the runner keeps its truth file). It stands in for the arena's top teams.",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponentEnv": {
+  "FOW_POSTERIOR_ROOTS": "warm",
+  "FOW_TRUTH_SHARE": "0",
+  "FOW_TRUTH_LIFT": "1000000"
+ },
+ "firstSeed": 2910000001,
+ "stoppingRule": "Play all 400 games; arms interleaved by pair. Stop for review on any worker failure or forfeit.",
+ "reading": "Per arm: points with a paired bootstrap interval, failures, lowest and median final clock, draws. DE minus OFF on shared seeds (study_pairs.py). From the candidate's log: turns on which the deep check ran, replaced the move, and its seconds. From the games: large unforced errors per 100 live moves by stage (arena_accuracy.py) and kings lost.",
+ "selection": "Not read unless OFF scores between 10% and 45%. DE at +8 points or more over OFF with a paired interval clear of zero: the deep check goes into the next release candidate (rc10's settings plus arm DE), which is then confirmed from its zip. At +4 to +8: a second sample of 100 pairs on fresh seeds, pooled. Below +4: it stays out unless the run against release/v12-def (arena-route-v12-deep-def-2026-12-07-v1) shows +5 or more. In every case no final clock under 10 s and no failure, or the time limit is cut and the arm replayed.",
+ "limits": "The opponent is told the board, which is more than any arena team knows, and it is our own search. 200 games an arm resolve about eight points either way. The host is shared; both bots of a game share a lane."
+}

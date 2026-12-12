@@ -1,0 +1,80 @@
+{
+  "id": "macos-misty-forcing-proof-2026-11-04-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-04T22:29:53.556852+00:00",
+  "manifest": "results/macos-misty-descendant-diagnostic-2026-11-03-v1/runtime-manifest.json",
+  "output": "results/macos-misty-forcing-proof-2026-11-04-v1",
+  "fixture": "results/misty-forcing-proof-inputs-2026-11-04-v1/private-development.json",
+  "hypothesis": "A bounded universal-reply check over a small exact private belief can certify a missed forcing pawn attack that immediate-capture shortcuts do not select. Test correctness on the already known development example and synthetic counterexamples; do not estimate strength or independent usefulness.",
+  "caseSeconds": 0.25,
+  "maxNodes": 50000,
+  "wallSeconds": 120,
+  "resources": {
+    "compute": "local deliberately selected",
+    "lock": "benchmarks.compute_slot via locked_job",
+    "nice": 10,
+    "maxRssGiB": 6,
+    "gpus": 0,
+    "concurrency": 1,
+    "nativeBuilds": 0,
+    "botGames": 0
+  },
+  "counterexampleFen": "8/7Q/P4k2/3ppp2/2n2B1P/2R3P1/5P1K/4R3 w - - 1 38",
+  "ruleCases": [
+    {
+      "id": "en passant is irreversible but not forcing",
+      "fen": "7k/8/8/3pP3/8/8/8/K7 w - d6 0 20",
+      "move": "e5d6",
+      "expected": "refuted"
+    },
+    {
+      "id": "promotion q",
+      "fen": "7k/P7/8/8/8/8/8/K7 w - - 99 20",
+      "move": "a7a8q",
+      "expected": "refuted"
+    },
+    {
+      "id": "promotion r",
+      "fen": "7k/P7/8/8/8/8/8/K7 w - - 99 20",
+      "move": "a7a8r",
+      "expected": "refuted"
+    },
+    {
+      "id": "promotion b",
+      "fen": "7k/P7/8/8/8/8/8/K7 w - - 99 20",
+      "move": "a7a8b",
+      "expected": "refuted"
+    },
+    {
+      "id": "promotion n",
+      "fen": "7k/P7/8/8/8/8/8/K7 w - - 99 20",
+      "move": "a7a8n",
+      "expected": "refuted"
+    },
+    {
+      "id": "adjacent kings already have immediate capture",
+      "fen": "8/8/8/8/8/8/P3k3/4K3 w - - 0 1",
+      "move": "a2a3",
+      "expected": "ineligible"
+    }
+  ],
+  "gate": "All declared contracts must pass, complete reply-set equality and visible continuations on development proof; the observation-compatible alternative must refute. No independent or strength gate is passed by this study.",
+  "stoppingRule": "Stop and preserve all artifacts on any failure. No automatic repair/reroll or games. A changed implementation requires a new version/output.",
+  "seeds": "No RNG or new games: named known development example and explicitly listed synthetic rules fixtures only.",
+  "selectionRule": "No candidate selection, live controller integration or promotion is authorized by this diagnostic. Need independently preregistered private-stream activation and budget checks later.",
+  "strengthEvidence": false,
+  "defaultChanged": false,
+  "uploadAuthorized": false,
+  "hashes": {
+    "results/misty-forcing-proof-inputs-2026-11-04-v1/private-development.json": "6cc152a30759c6542a97891a2c53808dea5a9723caf8a9624be3bf3adb1aea39",
+    "benchmarks/misty_forcing_proof/proof.py": "66b3a19409eb6fd43d5b2938ab346825082624f733fac991498fd500a32653fd",
+    "benchmarks/misty_forcing_proof/study.py": "6d3030ce32ecfbe08571a1739d10441e351bcbddcdf5531d9bb1502ba66db385",
+    "benchmarks/misty_reachability/local.py": "89323368335bcf1273c0fe13c4d4cb6ad5764d7531ff2c4b84d068245634d58d",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/misty_descendant_search/macos_diagnostic.py": "69b2d61e50c09d3a556eb3a8852974c29694e9e6844259dfcd9f778e76a212e3",
+    "benchmarks/misty_bridge/install.py": "10580331435c9bacc5848f20a1ebdc0b0c698b7a055a7cad6ad182d72d044c78",
+    "benchmarks/misty_system_allocator/build.py": "56d3a5f23aadcfea2821e46aead2a9a75477f8862d0bbc81cca2fd717e5c254e",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "results/macos-misty-descendant-diagnostic-2026-11-03-v1/runtime-manifest.json": "cfdcdcf4e14702cfb031c75cd703acd563222b5e58f831b830739314eb7a13b2"
+  }
+}

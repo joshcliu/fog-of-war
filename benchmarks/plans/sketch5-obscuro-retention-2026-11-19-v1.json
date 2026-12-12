@@ -1,0 +1,101 @@
+{
+  "original": "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1/obscuro",
+  "stockfish": "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14",
+  "resources": {
+    "maximumWorkers": 48,
+    "reserveGiB": 32,
+    "rssGateGiB": 8,
+    "placementSampleSeconds": 1
+  },
+  "python": ".build/misty-system-allocator-v1/venv/bin/python",
+  "id": "sketch5-obscuro-retention-2026-11-19-v1",
+  "output": "results/sketch5-obscuro-retention-2026-11-19-v1",
+  "pairs": 12,
+  "firstSeed": 1766921000,
+  "safetySeed": 1766920000,
+  "orderSeed": 319769,
+  "hashes": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/resources.py": "5170949181b74fc761a7790b0921b4359bdd6a5c826c7091d841c83bd5f7e334",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/guard_monotonic_games/run.py": "14720a68ffff88f40b0f199d10307cedf2fc679713774e86e626b91e0ca1b798",
+    "benchmarks/misty_capacity_early/terminal_review.py": "7e1fae68e1e20c64255e5d885b1e46208466703b7d368ce49f3f5f5b9869bb8e",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "8cf05519572bfa83ee92d0f5526991dabeddbead821e38961ff578911f86df6a",
+    "benchmarks/misty_rules_baselines/turn_isolation.py": "5b6493429af9657dd1d338585839aba6d187110a0b3f7fba1bf87709af4514c0",
+    "benchmarks/paper_clock/package.py": "e9c8dac387ba090ca4d666f441e30289188bcef4c34117e9d9823d6cdbd0162e",
+    "benchmarks/paper_clock/study.py": "7eebd9cb237d2254278d79dbbb0d5fc6c22c298b74d34de71729311d693a19ff",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/misty_thp/launch.py": "0b23eca5763ffe0f8e3f1cf2e25b925b3aa982a0a8e64998f00096789bb3e3b3",
+    "benchmarks/obscuro_factorial/study.py": "8633d4678b4bc2c71e484f5ed2265cf0518d5ea67f240a1087b1243b607d67df",
+    "vendor/mit-starter/baseline.py": "b2b9bfcde789a7c8bd86badd2c0c34d7cc243a8df1a1d75276acabd569498c3d",
+    "benchmarks/obscuro_transfer/study.py": "8a80bba987ef34c57c7994f7b9f8876e6667eed7099dc28903b2c4b773ddc196",
+    "benchmarks/obscuro_retention/study.py": "85f88d7cd93eee88ffbfc01b45264cf092e2687481b3de9da27ab0e024a47ffa"
+  },
+  "remoteHashes": {
+    "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14": "165241d4bd9ba53b28a24b2469e329cd3eed5fdbda7abbb16856ab136f60db37",
+    "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1/obscuro": "1b1460439a4e2476bd664f1093a311f306e132551fccb2d43caa87d2b8dee965",
+    "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1/match/paper-v5-1747051006-white/replay.json.gz": "006124eb472a458a0ba60232f32278d0265cf466a9d68b22aaf29b1a5e4ba764",
+    "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1/match/paper-v5-1747051006-white/white.jsonl.gz": "4c8a628dae398562dc3a68150dd8b8cd42e0678f69e242b37680c58d1701dcc9",
+    "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1/match/paper-v5-1747051008-black/replay.json.gz": "8e7bb4391e6d9eb2801caa0c7ade412679061106abad05441332588cb39a4673",
+    "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1/match/paper-v5-1747051008-black/black.jsonl.gz": "2888a9958fc3efd3756ac15d1c22eb97d44e0152db1c7fe6cb46f5015a292b3f",
+    "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1/match/paper-v5-1747051011-white/replay.json.gz": "4bed755408636d5fe4bb328abc9c0bbe2e8d2f90e42f2ab64b93bdbd7161effc",
+    "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1/match/paper-v5-1747051011-white/white.jsonl.gz": "8bd886b8311d6fbafba9b61e64a4a43db553c8525a31e7e8f00969eb4e128525",
+    "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1/match/paper-v5-1747051016-black/replay.json.gz": "7689ced740f532da70a2dfe3e344ac872f95575e70046bfb6312c1d8c4c13813",
+    "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1/match/paper-v5-1747051016-black/black.jsonl.gz": "723195a120dde9f759ba623e05bf999ad0450f2744150b3b9176b3a8605b315d",
+    "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1/match/paper-v5-1747051017-black/replay.json.gz": "40de8c31aedc9f95230c2dad91783d2994ea4e5f6a9a3db1bc977cfcd0497355",
+    "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1/match/paper-v5-1747051017-black/black.jsonl.gz": "18a205f48395b94a4845383437c45b29ca8e240feb52c1dde9ab59781c80d26b"
+  },
+  "cases": [
+    {
+      "id": "paper-v5-1747051006-white",
+      "color": "white",
+      "seed": 1747051006,
+      "replay": "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1/match/paper-v5-1747051006-white/replay.json.gz",
+      "trace": "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1/match/paper-v5-1747051006-white/white.jsonl.gz"
+    },
+    {
+      "id": "paper-v5-1747051008-black",
+      "color": "black",
+      "seed": 1747051008,
+      "replay": "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1/match/paper-v5-1747051008-black/replay.json.gz",
+      "trace": "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1/match/paper-v5-1747051008-black/black.jsonl.gz"
+    },
+    {
+      "id": "paper-v5-1747051011-white",
+      "color": "white",
+      "seed": 1747051011,
+      "replay": "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1/match/paper-v5-1747051011-white/replay.json.gz",
+      "trace": "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1/match/paper-v5-1747051011-white/white.jsonl.gz"
+    },
+    {
+      "id": "paper-v5-1747051016-black",
+      "color": "black",
+      "seed": 1747051016,
+      "replay": "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1/match/paper-v5-1747051016-black/replay.json.gz",
+      "trace": "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1/match/paper-v5-1747051016-black/black.jsonl.gz"
+    },
+    {
+      "id": "paper-v5-1747051017-black",
+      "color": "black",
+      "seed": 1747051017,
+      "replay": "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1/match/paper-v5-1747051017-black/replay.json.gz",
+      "trace": "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1/match/paper-v5-1747051017-black/black.jsonl.gz"
+    }
+  ],
+  "design": {
+    "question": "Does retaining twice or four times as many compatible boards on overflow improve scored play after paying all enumeration and memory costs? Only --overflow-sample changes, on the identical frozen executable in both seats; CPU and clocks per seat fixed.",
+    "arms": {
+      "baseline": 262144,
+      "double": 524288,
+      "quad": 1048576
+    },
+    "clock": "180+2. 256 root replenishment, carry on, four million cap, one second refinement, original shipped SF14 checksum, THP off, no pondering. CPU lanes each four logical CPUs with 8GiB whole-worker RSS watchdog.",
+    "mechanism": "Use all five games with logged primary overflow from the other 50-game 256-carry study; different seeds from the three failed DFS replays. Original hidden boards and opposing moves are excluded from the probe input. Compare completed prefix length, empty return, elapsed and peak RSS under replay across widths, verify control matches the prior live belief counts on every accepted own move. Those diagnostics omit search clock costs. They do not determine eligibility based on a particular failure being rescued.",
+    "screen": "Verify original engine and evaluator hashes; six separate safety games must complete cleanly before 72 fresh full games and 15 private belief-only replays share 48 CPU lanes. All arms use the same 12 fresh seed pairs and colors against the same unmodified original at baseline retention. Candidate and opponent seeds fixed per paired color, offset +1000000 for opponent. Count every bot forfeit. Verify reconstructed private frames and clocks including forfeit prefixes, move/metrics agreement, root count and width argument in both seats. Preserve all failures, stop on infrastructure or integrity error. No repeated seeds.",
+    "analysis": "Full 24-game results for each arm, activation rates, WDL, charged clocks, failures and matched differences vs mirror control reported with paired bootstrap. The wider pool can change subsequent clocks and choices. Outcomes after natural overflow are descriptive, not a randomized subgroup. A contender must clear 15/24, clean provenance and zero forfeits on both sides. Pick at most one after the whole cohort. Separate confirmation and opponents before deployment. Modest power especially where overflow is rare."
+  }
+}

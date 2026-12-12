@@ -151,7 +151,11 @@ def planned_files(plans):
                     name == 'dist/fogitos-deadline-reserve-rc1.zip'
                     and expected == 'a105fa03ba34c20e0fd9fa4b7e10ed48fdc1fcd636730af2133b5fa4f1267dd8'
                 )
-                if feature_cache or frozen_player:
+                quality_replays = name in {
+                    'data/quality-games-2026-11-23/local-v4plus.jsonl.gz',
+                    'data/quality-games-2026-11-23/arena-top30-v4plus.jsonl.gz',
+                }
+                if feature_cache or frozen_player or quality_replays:
                     candidate = ROOT / relative
                     if (candidate.is_file() and not any(p.is_symlink() for p in
                             [candidate, *candidate.parents]) and candidate.resolve().is_relative_to(ROOT)):
@@ -166,11 +170,12 @@ def planned_files(plans):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('action', choices=['upload', 'status', 'fetch', 'snapshot-games', 'runtime-metadata', 'run', 'logs', 'resources', 'stop-after-game'])
+    p.add_argument('action', choices=['upload', 'status', 'fetch', 'game-inventory', 'game-inventory-supplement', 'fetch-game-records', 'snapshot-games', 'runtime-metadata', 'run', 'logs', 'resources', 'storage', 'stop-after-game', 'cancel-queued'])
     p.add_argument('--runtime-manifest', type=Path, help='Frozen installation manifest for read-only dependency inventory')
     p.add_argument('--upload-plan', type=Path, action='append', default=[],
                    help='Upload only pinned inputs of these protocols; repeat for multiple studies')
     p.add_argument('--fetch-study', help='Fetch only this existing sketch5-* results directory and its matching job record')
+    p.add_argument('--game-roster', type=Path, help='Closed replay path list for fetch-game-records')
     p.add_argument('--id')
     p.add_argument('--minimum-games', type=int, help='User-authorized stop-after-game boundary')
     p.add_argument('--limit', type=int, default=4, help='Maximum closed games for snapshot-games (1-8)')
@@ -187,6 +192,8 @@ def main():
     p.add_argument('--managed-lock', action='store_true')
     p.add_argument('--gpu-pilot', action='store_true', help='Bounded, explicitly authorized attacker GPU profile')
     args, command = p.parse_known_args()
+    if (args.action == 'fetch-game-records') != (args.game_roster is not None):
+        p.error('fetch-game-records requires --game-roster')
     if args.upload_plan and args.action != 'upload':
         p.error('--upload-plan only applies to upload')
     if args.fetch_study is not None and (args.action != 'fetch' or
@@ -228,11 +235,37 @@ def main():
                 print(error.stderr, file=sys.stderr)
             raise
     remote_root = config['root']
-    if args.action == 'stop-after-game':
+    if args.action in ('game-inventory', 'game-inventory-supplement'):
+        # The census runs read-only and streams a compressed index to the caller.
+        with Path(__file__).with_name('sketch5_game_inventory.py').open('rb') as source:
+            mode = ['supplement'] if args.action.endswith('-supplement') else []
+            remote(['python3', '-', remote_root + '/results', *mode], stdin=source, stdout=sys.stdout.buffer)
+    elif args.action == 'fetch-game-records':
+        reader = Path(__file__).with_name('sketch5_replay_bundle.py').read_text()
+        with args.game_roster.open('rb') as roster:
+            remote(['python3', '-c', reader, remote_root + '/results'], stdin=roster, stdout=sys.stdout.buffer)
+    elif args.action == 'cancel-queued':
+        if not args.id or not args.id.startswith('sketch5-') or not all(c.isalnum() or c in '-_' for c in args.id):
+            p.error('cancel-queued requires a Sketch5 job ID')
+        remote(['python3', '-c', Path(__file__).with_name('cancel_queued_remote.py').read_text(),
+                remote_root, args.id])
+    elif args.action == 'stop-after-game':
         if not args.id or args.minimum_games is None or args.minimum_games < 1:
             p.error('stop-after-game requires --id and --minimum-games')
-        code = (Path(__file__).with_name('stop_confirmation_boundary.py')).read_text()
+        controller = ('drain_v7_overnight.py' if args.id == 'sketch5-v7-overnight-field-2026-11-24-v2'
+                      else 'stop_confirmation_boundary.py')
+        code = Path(__file__).with_name(controller).read_text()
         remote(['python3', '-c', code, remote_root, args.id, str(args.minimum_games)], timeout=3610)
+    elif args.action == 'storage':
+        # Match output, the checkout and the worker's temporary directory can be on different mounts.
+        code = """import json, os, pathlib, sys, tempfile
+paths = [pathlib.Path(sys.argv[1]) / 'results', pathlib.Path.home(), pathlib.Path(tempfile.gettempdir()), pathlib.Path('/dev/shm')]
+for path in paths:
+    if path.is_dir():
+        usage = os.statvfs(path)
+        print(json.dumps(dict(path=str(path), device=path.stat().st_dev, availableBytes=usage.f_bavail*usage.f_frsize, availableInodes=usage.f_favail)))
+"""
+        remote(['python3', '-c', code, remote_root])
     elif args.action == 'resources':
         # Read-only inventory; expose only this account's process identities.
         code = '''import json,os,pathlib,subprocess,time,sys

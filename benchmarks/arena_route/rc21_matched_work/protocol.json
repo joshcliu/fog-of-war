@@ -1,0 +1,54 @@
+{
+  "id": "rc21-matched-work-20261202-v3",
+  "preFieldCorrection": "The v1 controller hit a module-name collision before its first build. Its Python-only restart passed the native fixture then stopped on an extra character in the expected parity-script fingerprint. The frozen parity script matched the original audit manifest. No origin or qualification game began. Keep v1 evidence, identical native code and original seed assignments.",
+  "reuseCleanBuild": "rc21-matched-work-20261202-v2",
+  "twinQualification": "Before any prospective game, v2 stopped on a Black fixed-work same-action twin after its second ordinary move differed (169 vs 170 total expansions), with correct seed, bank and fork receipts. The four-arm fixture-only rc21-fork-repeatability-20261202-v1 showed the two-worker configuration produced differing posterior/strategy values while the one-worker setting gave identical moves, strategies, effective belief, root counts, solver iterations and expansions on all 16 compared seat replies. Reuse the exact v2 compiled packages, COW source, native fixture and production flags. Set FOW_WORKERS=1, FOW_BELIEF_THREADS=1, FOW_ENGINE_SECONDS=30 only on the four-round two-ply qualification, and demand receipt-level equality across those strategy and work fields as well. Production-clock live comparison fixtures repeat both allocations on the same COW snapshot. Use unchanged normal concurrent settings for the original 64 prospective games and all terminal continuations.",
+  "maxLanes": 40,
+  "stockAudit": "rc21-stock-paired-coverage-20261202-v1",
+  "auditLedgerSHA256": "eaff1462962664f2a94ac2b29fd593cc14f5405986e0cf681eb2146fb0e5f4e6",
+  "auditDecisionSHA256": "900c3a6399bbc5f6ad25c9435a27e5e74aab02b7dd28fdbf65ec72653c7f940a",
+  "base": "v11-rc12c",
+  "baseSHA256": "e52e9c333c926f580224cb5f3aeebc6c40a16fb3120261575af5eca85b5497ad",
+  "opponent": "v10-rc19",
+  "opponentSHA256": "66d5a0bff1896b72e1ae133add16dc5d975c4fcb5f8194386beae478d0fdf9d9",
+  "hypothesis": "Equalizing the depth of one opponent reply across two moves that give that opponent identical information improves our move choice and terminal points at matched completed work.",
+  "origins": {
+    "familyCount": 32,
+    "firstSeed": 4214000001,
+    "colors": [
+      "white",
+      "black"
+    ],
+    "opponentOffset": 1000000,
+    "initialSeconds": 180,
+    "incrementSeconds": 2
+  },
+  "repeats": {
+    "perDisagreement": 4,
+    "firstSeed": 4217000001,
+    "assignment": "4 * (2 * zero-based family index + target color index) + zero-based repetition, added to firstSeed. The target has color index 0 for White and 1 for Black. Add 1000000 for the opposing player."
+  },
+  "menus": 2,
+  "updates": 8,
+  "proposal": {
+    "depth": "Match the same sampled board, both actual player actions, fully witnessed simulated opponent history and identical complete legal reply menu, per the frozen stock audit. Select an actionable discrepancy from the trees for the actual chosen action and leading final-own-value alternative.",
+    "rootWeight": "Stock positive on-path belief weight within eligible roots",
+    "replyWeight": "0.9 mean of available native reply probabilities and 0.1 uniform legal reply probability, renormalized over actionable candidates. If both policies unavailable use uniform. Share origin, proposal and origin's random state between work allocations."
+  },
+  "intervention": {
+    "productionSchedule": "At most one two-menu, eight-update paired attempt on each eligible ordinary search, within the ordinary bank and turn deadline. Keep the stock action available if the work expires. The later full-game comparison measures repeated use and changes to the carried tree.",
+    "productionAllowance": "Reserve the smaller of 0.50 s and 20% of the ordinary solver time from that turn for the paired attempt. Charge actual wall time. Record allocation, spent time, completed work and unused reserved time if no matched target can use it.",
+    "paired": "First complete the target shallow continuation. If needed publish the opposing legal reply menu first and charge it. Spend unused quota by the ordinary independent ranking.",
+    "independent": "Use the ordinary native leaf selector with the same work limits. A natural hit on the proposed pair counts toward independent coverage. Keep the proposal for before/after measurement.",
+    "incomplete": "If either mode cannot finish due to the bank, work availability or quota, keep the stock move in the common prefix and record both work receipts; no credit given for partial menus or iterations."
+  },
+  "advance": {
+    "denominator": "All 64 prospective origins. An origin contributes the mean four matched terminal point differences at its first changed move, otherwise zero. Count incomplete, unavailable and unchanged attempts.",
+    "coverage": "At least one complete matched comparison and a higher fraction of selected replies resolved under both moves with paired allocation than with independent allocation on those same completed comparisons.",
+    "points": "Across 32 color-paired seed families the lower 2.5th percentile of 20000 paired family bootstrap means must be strictly positive. PRNG seed 212102.",
+    "integrity": "Both seed roles/clock banks/terminal adjudication verified. Zero forfeits or unreviewed infrastructure or provenance failures. Sealed packages, receipts for published work, and parity/snapshot fixtures precede play.",
+    "onPass": "Freeze one candidate using these expansion priorities. Run the concurrent-stock 200-game screen and conditional 400-game confirmation as registered in the stock protocol.",
+    "onFail": "Close this intervention and retain its decision and all evidence."
+  },
+  "report": "Report completed and incomplete comparisons, coverage in each arm, changed decisions, points saved and lost on matched continuations, arm clocks, actual branch nodes/evaluator calls/CPU work as available, color and decision-depth concentration, and game-family paired uncertainty."
+}

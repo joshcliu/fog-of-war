@@ -1,0 +1,162 @@
+{
+  "id": "sketch5-public-prior-foundation-2026-11-12-v2",
+  "status": "registered",
+  "registeredAt": "2026-11-12T09:45:33.515672+00:00",
+  "runner": "benchmarks/public_prior/study.py",
+  "output": "results/sketch5-public-prior-foundation-2026-11-12-v2",
+  "protocol": "docs/public-prior-foundation-repair-2026-11-12-v2.md",
+  "resourceProfile": "learning-rss-v1",
+  "python": ".build/misty-system-allocator-v1/venv/bin/python",
+  "learningPython": ".venv-attacker-v1/bin/python",
+  "archive": "results/sketch5-fogitos-v5-release-2026-11-07-v1/fogitos-v5.zip",
+  "payload": "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated",
+  "build": ".build/public-prior-linux-20261112-v2",
+  "rustBase": ".build/misty-5ba2c31-v1",
+  "resources": {
+    "maximumWorkers": 8,
+    "logicalCpusPerLane": 4,
+    "startupSlots": 2,
+    "workerRssGiB": 8,
+    "aggregateRssGiB": 64
+  },
+  "mixture": 0.25,
+  "iterations": 64,
+  "contractSeed": 95220002,
+  "cases": [
+    {
+      "id": "j2h6xk9p",
+      "replay": "data/public-top20-2026-11-12-v1/replays/j2h6xk9p.json",
+      "group": "j2h6xk9p",
+      "sha256": "c99de025ccf1ef477358e5f04d25b2cbce02e7b33ccc08c6aead28119dfa99e0",
+      "ply": 24,
+      "side": "white",
+      "seed": 95230001
+    },
+    {
+      "id": "0kzcsyma",
+      "replay": "data/public-top20-2026-11-12-v1/replays/0kzcsyma.json",
+      "group": "0kzcsyma",
+      "sha256": "3f91b93c9b0201b627a92e312fb72d9155ed3ae531c3dfa913e72c2b192af86a",
+      "ply": 25,
+      "side": "black",
+      "seed": 95230002
+    },
+    {
+      "id": "bv40nxk1",
+      "replay": "data/public-top20-2026-11-12-v1/replays/bv40nxk1.json",
+      "group": "bv40nxk1",
+      "sha256": "3e88d6cc4c782a332658582214eaa898ffab5979ef4d7b3ac1ae55588849b275",
+      "ply": 40,
+      "side": "white",
+      "seed": 95230003
+    },
+    {
+      "id": "2wa2zvs3",
+      "replay": "data/public-top20-2026-11-12-v1/replays/2wa2zvs3.json",
+      "group": "11aqo8wm",
+      "sha256": "aab3aaa9eb7b94c26574495bc4611c56d8d80607cb8ad0d4e96f3ccfa802211d",
+      "ply": 41,
+      "side": "black",
+      "seed": 95230004
+    },
+    {
+      "id": "jyup7lzn",
+      "replay": "data/public-top20-2026-11-12-v1/replays/jyup7lzn.json",
+      "group": "jyup7lzn",
+      "sha256": "bafa45b64d17b02bc40bfdbc48c7b6124e0d5560f480f43c7cd51f08b42cef24",
+      "ply": 64,
+      "side": "white",
+      "seed": 95230005
+    },
+    {
+      "id": "hdawxt32",
+      "replay": "data/public-top20-2026-11-12-v1/replays/hdawxt32.json",
+      "group": "08lpbszl",
+      "sha256": "66742808fa0a91c7a61c899132906b89eb7d7748b8289ac8e15ac50bc1c2a6df",
+      "ply": 65,
+      "side": "black",
+      "seed": 95230006
+    },
+    {
+      "id": "k5aw6upz",
+      "replay": "data/public-top20-2026-11-12-v1/replays/k5aw6upz.json",
+      "group": "k5aw6upz",
+      "sha256": "983ff1b00768e06a5ee98d104bf46d5c9d6e9d2fe35f0d97d076abc93059a785",
+      "ply": 96,
+      "side": "white",
+      "seed": 95230007
+    },
+    {
+      "id": "rg8zz7gj",
+      "replay": "data/public-top20-2026-11-12-v1/replays/rg8zz7gj.json",
+      "group": "1zbglx7z",
+      "sha256": "dff51e1ac793bdbc402cf9475ba827674879fae967efbc9ea396df79d594ab7d",
+      "ply": 97,
+      "side": "black",
+      "seed": 95230008
+    }
+  ],
+  "models": [
+    {
+      "seed": 95110001,
+      "path": "results/sketch5-public-policy-model-2026-11-12-v1/current-95110001/epoch-36.pt",
+      "sha256": "9f8d82607d6be464f19a183c181adc70f5c3282a5aa1a501e61ed625c59f763b"
+    },
+    {
+      "seed": 95110002,
+      "path": "results/sketch5-public-policy-model-2026-11-12-v1/current-95110002/epoch-38.pt",
+      "sha256": "19beb90e8c53f7b751e4752c04c8edc2afe8d63f2dd40685cd4e1caa296827a1"
+    }
+  ],
+  "wallSeconds": 7200,
+  "hashes": {
+    "benchmarks/belief_value/data.py": "29c91cc6d1fe788b2798f50a28368eb8ad40fb53f3b9dcfcd370a2f3d67df2f1",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/continuation_value/study_v3.py": "d265039dcf3edc0be1325fb77266920496fa392bef35dd802a44363c77b217df",
+    "benchmarks/misty_thp/launch.py": "0b23eca5763ffe0f8e3f1cf2e25b925b3aa982a0a8e64998f00096789bb3e3b3",
+    "benchmarks/public_policy/learning_data.py": "841c33f58548c1939b2444981b4eadd215af433e82dede768eb52a21c538742c",
+    "benchmarks/public_policy/learning_model.py": "cfb2fd1a5d86e86c7a0df9899f6680993473f93f70c070d720645fed5f8441a2",
+    "benchmarks/public_policy/private_stream.py": "7095cbb3627f91dbcc5ab57d6c30085cd85d4a4604115b8efd82baea659b1a8c",
+    "benchmarks/public_prior/build.py": "c826db801fa27af3468f52635bd6b8d07f8194c9621618af19f6da343a2f026d",
+    "benchmarks/public_prior/contracts.py": "06dcc72cab095c02cec428fb89611ba8e259d0129fcf9f02b2529f8815dfec36",
+    "benchmarks/public_prior/exploration.rs.inc": "211943374c927349ade3a868db786c93d4f1f9a88dfe36e5e92651709eb6de70",
+    "benchmarks/public_prior/export.py": "93003e66c617cb666e39659df8b03642640ddd959dd741cf0055735fa5be1229",
+    "benchmarks/public_prior/features.py": "72ae5f665b3186fa4521271c8a4cc46d837816b7236301aa4b62a4bf9bb95a68",
+    "benchmarks/public_prior/inference.py": "0a71cbe0e43cdd3bccdee6e7eb6a786f06e471cf21ece938b331816e8e963ba5",
+    "benchmarks/public_prior/probe.py": "66cdc874a010d9b8e86383b8ea42e6acfe346ac3b09742b94df672d40739a50b",
+    "benchmarks/public_prior/register.py": "6459e242e0489bad070c971638a3b20ea8d35364bf0bbcbcd2d8be58e6a84b09",
+    "benchmarks/public_prior/register_v2.py": "e0326e1ed80dbb98c2364960cc77582e25f96a4885635a280e613883ed74fd55",
+    "benchmarks/public_prior/review.py": "2c9251417393d1e728e174c8309e0f217a663f9a98e6eb5b4063aaf236c28674",
+    "benchmarks/public_prior/study.py": "bef3c2d6b960ba555ccf65ed5cc83dc82b3940deffbeb681cfe0b03a54d82977",
+    "data/public-top20-2026-11-12-v1/replays/0kzcsyma.json": "3f91b93c9b0201b627a92e312fb72d9155ed3ae531c3dfa913e72c2b192af86a",
+    "data/public-top20-2026-11-12-v1/replays/2wa2zvs3.json": "aab3aaa9eb7b94c26574495bc4611c56d8d80607cb8ad0d4e96f3ccfa802211d",
+    "data/public-top20-2026-11-12-v1/replays/bv40nxk1.json": "3e88d6cc4c782a332658582214eaa898ffab5979ef4d7b3ac1ae55588849b275",
+    "data/public-top20-2026-11-12-v1/replays/hdawxt32.json": "66742808fa0a91c7a61c899132906b89eb7d7748b8289ac8e15ac50bc1c2a6df",
+    "data/public-top20-2026-11-12-v1/replays/j2h6xk9p.json": "c99de025ccf1ef477358e5f04d25b2cbce02e7b33ccc08c6aead28119dfa99e0",
+    "data/public-top20-2026-11-12-v1/replays/jyup7lzn.json": "bafa45b64d17b02bc40bfdbc48c7b6124e0d5560f480f43c7cd51f08b42cef24",
+    "data/public-top20-2026-11-12-v1/replays/k5aw6upz.json": "983ff1b00768e06a5ee98d104bf46d5c9d6e9d2fe35f0d97d076abc93059a785",
+    "data/public-top20-2026-11-12-v1/replays/rg8zz7gj.json": "dff51e1ac793bdbc402cf9475ba827674879fae967efbc9ea396df79d594ab7d",
+    "docs/public-prior-foundation-2026-11-12.md": "ef5b6c88869e97401061129745babfd5689365ec6203d90c5240acffd2567bc9",
+    "docs/public-prior-foundation-repair-2026-11-12-v2.md": "1750ae80387b7a3205d375d5f4d0623bd5faae18898554a7bba42cd568392efa",
+    "results/frozen-public-policy-2026-11-12-v1.json": "b65b89a73b7ad4ee10152f1ae9bc2e5b1df30cd0d73f41cec1fee9ede263582b",
+    "results/sketch5-public-policy-foundation-2026-11-12-v1/inventory.json": "597823ea046d9c5fee0f92903148070962e2b4c1d6f510f86f86ef0ebe689d00",
+    "scripts/learning/prior_worker.py": "52d545368ddc56aa098d5e71b2c7d261c18f44537e105984c383b91d29f88035",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/remote_prior.py": "795e69d8111cb45bb0c37f10bdbaef64604858cd94cd5cf7cbcc23336a05c69e",
+    "scripts/remote_prior_status.py": "f8aeb041925645add72b4b6a2fd8af4ce05e8b3875df7fb6e6c2d4ab26e4459c",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a"
+  },
+  "remoteHashes": {
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/fogitos-v5.zip": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d",
+    "results/sketch5-public-policy-model-2026-11-12-v1/current-95110001/epoch-36.pt": "9f8d82607d6be464f19a183c181adc70f5c3282a5aa1a501e61ed625c59f763b",
+    "results/sketch5-public-policy-model-2026-11-12-v1/current-95110002/epoch-38.pt": "19beb90e8c53f7b751e4752c04c8edc2afe8d63f2dd40685cd4e1caa296827a1"
+  },
+  "modelTrained": false,
+  "automaticGames": false,
+  "defaultChanged": false,
+  "caseSelectionSeed": 95220001,
+  "repairOf": "benchmarks/plans/sketch5-public-prior-foundation-2026-11-12-v1.json",
+  "repair": "Close missing Rust method delimiter; no algorithm, model, gate or budget change."
+}

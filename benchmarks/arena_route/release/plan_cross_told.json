@@ -1,0 +1,47 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-11",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc18",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "id": "arena-route-cross-told-2026-12-11-v1",
+ "opponent": "release/v12-def told the true board at every root draw (the stand-in for the top seven)",
+ "arms": {
+  "RC10": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc10"
+  },
+  "RC17": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc17"
+  },
+  "RC18": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc18"
+  },
+  "RC19": {
+   "env": {
+    "FOW_OPENING_LINES": "0"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc18"
+  }
+ },
+ "pairsPerArm": 60,
+ "firstSeed": 3026000001,
+ "question": "How do rc10, rc17, rc18 and rc19 compare against the board-told opponent?",
+ "rationale": "Registered 09:43 UTC on 2026-12-11 before any game of it. runs/rc18-spar was meant to play the board-told opponent, but src/queue-rc18.sh started src/runner.py, which does not read the plan's opponentEnv; the opponent was the plain v12-def (rc9 with no scripted lines), told nothing. Those 300 games stand as that: RC17 48.7%, RC18 48.3%. They are no better than rc10's line scores against v12-def, so the gains may belong to games against our own newest builds.",
+ "resources": "Up to 62 lanes on Sketch5, src/runner_spar.py; speed rule (src/queue-cross.sh).",
+ "stopping": "All 480 games. Stops for review if any of the first games failed or the opponent's searches do not show the lifted board; speed rule.",
+ "reading": "That the opponent was told (truthLifted); first moves; then scores and paired differences from RC17 by colour.",
+ "decision": "Both legs of this check together, pooled over the 135 pairs an arm (RC17's and RC18's plain-opponent pairs are those of runs/rc18-spar). rc18 stays the build to upload over rc17 unless it pools 4 points or more below it. rc19 (rc18 without its Black line; 54.0% of 400 against rc18, its registered bar of 53% passed) is recommended over rc18 if it does not pool below it. RC10 is there to show how much of the head-to-head gains (57.0% of rc17 over rc10, 57.7% of rc18 over rc17) carries over to other opponents; the owner is told that number whatever it is.",
+ "opponentEnv": {
+  "FOW_POSTERIOR_ROOTS": "warm",
+  "FOW_TRUTH_SHARE": "0",
+  "FOW_TRUTH_LIFT": "1000000"
+ }
+}

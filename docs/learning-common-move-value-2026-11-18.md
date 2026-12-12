@@ -1,0 +1,51 @@
+# Do Fogitos and Misty Resolve punish different moves?
+
+Across 4,280 terminal continuations, the two defenders showed a reproducible shared preference between possible Fogitos moves. A move picked using one earlier repeat against each defender gained 2.78 game points per hundred on new repeats compared with choosing randomly between the same two proposals (95% interval +1.27 to +4.34). Giving the decision maker the defender’s identity and using only its previous repeat gave up 0.85 points per hundred relative to pooling (−1.81 to +0.12). This comparison provides a training target for choosing between moves already proposed by search. The fair coin is a measurement baseline. A new bot has to beat the original move.
+
+## Can we recognize the opponent from our side of the fog?
+
+The player sees whether the opponent just took its queen or moved without changing anything visible. We trained one distribution of such events for each historical opponent. At a new game the player starts with equal weights. After observing what actually happened, it increases the weights of the models that predicted that observation. The comparison holds constant the weights on those same predictors. Both methods already have access to the last six observed captures. Neither needs the opposing team's name. In current Linux continuations the defender joins at a branch, so its history of evidence starts at that branch. [Protocol](../benchmarks/scouting_value/private_style_filter.json) · [Model](../research/private_opponent_style.py)
+
+| Test | Games or branches | Reply forecasts after warmup | Change in log loss, 95% interval |
+|---|---:|---:|---:|
+| Arena, both teams in the archived top 20 | 1,157 | 101,667 | −0.00162 [−0.00226, −0.00099], grouped by 53 team matchups |
+| Sketch5 expert follow-through, two native defenders | 192 | 6,379 | +0.00131 [+0.00035, +0.00236], grouped by 23 openings with scored replies |
+
+Lower log loss is better. The change in squared material-loss prediction error also favored adaptation on the public games and favored fixed weights on Linux. On the public games, supplying the actual opponent's identity and using just its individual model scored worse than either mixture. Adaptive weights can track changes in what is happening in the game, even if they do not identify a team. On the two Linux defenders the average posterior weight on the correct opponent was 0.5005. The joint criterion failed, so the candidate stopped before move-selection or whole-game tests. [Fitted models and results](../results/local-private-opponent-style-filter-2026-11-18-v1/referee-audited-attempt/review.json)
+
+The initial collection attempt stopped before fitting when it found the cached public manifest lacked a blanket referee-audit flag. We preserved the failed attempt and verified each included public trajectory directly against the referee, including both players’ private boards. All included outcomes had standard recognized termination reasons. Excluding test openings removed 709 potential public training games and 260 Linux branches. The study checked 300,889 private reply labels against actual captures. An independent pass verified causal updates and invariance to a swapped team label on 360 player streams. [Source and split receipts](../results/local-private-opponent-style-filter-2026-11-18-v1/referee-audited-attempt/roster.json) · [Independent review](../results/local-paired-defender-action-signal-2026-11-18-v1/registered-archives/independent-audit.json)
+
+## How much does the defender change the better move?
+
+For each pair of moves at one private position, we calculated the difference in terminal points between the moves against v5 and separately against Resolve. Their average measures a shared advantage. Half the difference measures an opponent-specific advantage. We multiplied estimates from independent repeats to estimate how much of each signal recurs on a different seed. Counting large differences on only one repeat would also count ordinary sampling noise. Each eight-ply opening has equal overall weight. Both halves of the cohort list showed a positive shared signal. The two opponents share Misty ancestry. More varied arena defenders could reward different decisions. [Method and criteria](../benchmarks/scouting_value/paired_style_signal.json) · [All 15 cohorts and intervals](../results/local-paired-defender-action-signal-2026-11-18-v1/registered-archives/review.json)
+
+| Reproducible mean-square advantage | Estimate | 95% opening interval |
+|---|---:|---:|
+| Shared across defenders | 0.03377 | [0.01583, 0.05239] |
+| Changes with the defender | 0.00012 | [−0.01030, 0.01044] |
+| Shared minus defender-specific | 0.03365 | [0.01259, 0.05519] |
+
+The audit replayed all 264,040 half-moves to the referee's terminal result, checked the original clock charges, paired seeds and both player exits, and independently recalculated all 515 move-pair effects. Of 392 origins, 373 had a real choice, coming from 215 openings. The first verification attempt stopped because a previous study stored its generated return plan beside its collector. We verified that exact saved plan before reading the results. None of these studies played new games. [Per-origin evidence](../results/local-paired-defender-action-signal-2026-11-18-v1/registered-archives/origins.json)
+
+## Can cheaper paired outcomes train the policy?
+
+We fitted a correction on 1,856 historical continuations. It combines the native value four moves later and the change in material known from the acting player's own observations. At a new position one complete continuation supplies a genuine terminal label. Two further short prefixes estimate the average correction. Training and testing share no eight-ply opening. An independent check verified that, holding the set of short draws fixed and averaging over which draw continues, the estimator preserves the average terminal label. [Estimator and resource accounting](../benchmarks/scouting_value/paired_multifidelity.json) · [Fitted slope and held-out result](../results/local-paired-rollout-control-variate-2026-11-18-v1/review.json)
+
+On 1,840 held-out continuations from 105 positions and 83 openings, the corrected estimator used 64.8% of the charged bot time required by two full repeats. It produced noisier move labels (squared error 0.2006 versus 0.1480), and selected moves scored 0.68 percentage points lower (95% −1.55 to +0.14). The three-prefix search evaluation by itself selected moves worth 4.09 points per hundred above a fair tie, compared with 4.28 for two full repeats. Its gain over the explicitly identified original moves on 64 openings was 1.09 points per hundred (95% −1.22 to +3.34). A truncated branch here still has access to its particular simulated history. These are teacher and compute-cost measurements. The variance-reduction scheme missed its replacement criterion.
+
+## A player that predicts its own future evaluation
+
+I implemented a move scorer that runs on the player's private observations and legal candidates. It learns to predict what Fogitos will think of the position four of its turns later. A second fit learns how much to trust that prediction when comparing terminal results from two moves in the same position. We also trained a matched ranker on the same visible features without the future-score input. The future-score model saw 29,013 ordinary training decisions across 131 openings, including 3,608 that ended within its forecast horizon. Another 309 lacked a usable subsequent search value and were omitted from supervision. [Player code](../research/future_search_value.py) · [Training, split and switch rule](../benchmarks/scouting_value/future_search_distillation.json)
+
+At 67 held-out decisions from 64 openings, both the original move and each proposed alternative had been played to the end on four paired seeds per defender. We froze the scorer's choices before comparing them. It switched 24 moves across 23 openings. Below are mean game points per hundred at those decision points.
+
+| Defender | Original move | Direct ranker | Ranker with future-search prediction | Future prediction alone |
+|---|---:|---:|---:|---:|
+| Frozen v5 | 59.0 | 58.6 | 58.0 | 54.2 |
+| Misty Resolve | 52.5 | 52.0 | 50.4 | 46.5 |
+
+The augmented ranker scored 1.60 percentage points below the original move (95% −6.35 to +2.80). It scored 1.07 below the direct ranker (−3.71 to +0.98). The independent review reproduced all 67 selections from private inputs. The future-score model ranked alternatives in the same direction as the actual eight-ply evaluations 45.8% of the time, counting ties as half. Its interval was 34.4% to 57.0%. Predicting the absolute value of an ordinary played position had given it too little evidence about which of two candidate moves would lead to a better one. New training examples would need *both* candidate actions at the same private history, including their consequences on plausible hidden boards. The test gives no reason to submit these weights. [Frozen weights and selections](../results/local-distilled-future-search-2026-11-18-v1/sealed.json) · [Results](../results/local-distilled-future-search-2026-11-18-v1/review.json) · [Independent comparison](../results/local-distilled-future-search-2026-11-18-v1/independent-audit.json)
+
+The largest adverse switch was White's 14.Nxc6 in place of Bf4. The pawn on c6 was visible, but the black queen on e7 was hidden. After Nxc6, all eight continuations began …Qxe1, Qxe1. After Bf4, all eight began …Nxe5, Bxe5. The pawn capture scored 0.875 points per game worse against each defender in this position. In a different game, the model's …Rd8 did help: White moved its knight and Black took the rook on d1 in every continuation. These are selected extremes and the eventual score also reflects play after these exchanges. [White's private snapshot](../results/local-middlegame-exchange-transfer-2026-11-16-v1/origin-020/white-private.json) · [Black's private snapshot](../results/local-middlegame-exchange-transfer-2026-11-16-v1/origin-021/black-private.json)
+
+At 18:36 UTC on November 18, Fogitos was 26th of 63, rated 1675, and fifth place was rated 1971. The active arena version was 4, our internal frozen v5 checkpoint. [Dated response](../results/local-private-style-rank-2026-11-18-v1.json)

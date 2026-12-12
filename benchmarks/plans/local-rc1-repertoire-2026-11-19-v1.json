@@ -1,0 +1,8 @@
+{
+  "id": "local-rc1-repertoire-2026-11-19-v1",
+  "dataset": "data/public-top20-greek-gift-black-2026-11-19-v1",
+  "sample": "At most 80 newest games where current rank one plays Black against a current top-20 opponent, both played active snapshot versions. Up to six pages of 100 metadata records, include all outcomes. Reuse eligible cached replays. One public request per 1.05 s.",
+  "training": "First four Black decisions. The key is the full sequence of Black observations and earlier committed Black moves since the initial position. Split by White team, every fourth team in hash order held out. Never select on results. Accept each action only after at least two different training opponents support it; weight by empirical action frequency with equal weight per training opponent within key. Unknown history delegates to ordinary RC1.",
+  "evaluation": "Freeze the table from fitting teams only. Require at least four train and two held-out teams, at least 12 held-out games, and at least 25% of held-out Black decisions at turns 2 through 4 with a supported table entry. Require at least 25% probability away from d7d5 at the start averaged across all held-out games (zero if no lookup). No widening keys, rerolls or refits on failure.",
+  "next": "Only after a pass, apply the frozen distribution after ordinary native search and only if the selected action is legal. Full-game paired Black-only RC1 comparison across submitted v5, Adaptive and Auxiliary, 16 fresh seeds per opponent and arm, 96 games total. Count all games, report intervention exposure and opponent breakdown. Candidate advances only with a positive paired 95% lower bound across seeds, no own forfeits, and no opponent deficit greater than two points out of 16."
+}

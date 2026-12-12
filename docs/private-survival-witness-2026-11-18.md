@@ -1,0 +1,32 @@
+# Can private continuations distinguish a better escape?
+
+The experiment traced a compatible sequence of moves to each sampled board and simulated two candidate actions using only what each player would have seen. It changed zero decisions on the six completed positions. Three more positions stopped at an endpoint assertion. A separate diagnostic identified the exact mismatch on those three. The original experiment failed qualification and produced zero strength games. [Sketch5 result](../results/sketch5-private-survival-witness-2026-11-18-v1/review.json) · [Independent replay](../results/local-private-survival-witness-review-2026-11-18-v1.json)
+
+## Where the time and information went
+
+The first disagreement between v5 and a lower-risk legal alternative in each of nine previously examined games supplied the panel. They came from six color-paired seed families, at plies 65–110. The Rust experiment attaches a shared move-history link to v5's native pending and current boards. It retains one representative after multiple paths reach the same board. The original move and alternative share a board and future random draws. Three replies follow the forced move, with separate private observation histories for each player. A terminal result earns its actual points. At four plies, the frozen private value model estimates the score of a still-live position. [Study protocol](../benchmarks/plans/sketch5-private-survival-witness-2026-11-18-v1.json) · [Native implementation](../benchmarks/survival_value/witness_patch.py)
+
+| Measure on the six completed positions | Result |
+|---|---:|
+| Sampled boards | 192 |
+| Histories that reached a live position and completed both branches within the 400 ms allowance | 159 |
+| Histories the referee would already have ended because a king was capturable | 33 |
+| Simulated actions verified from scratch | 318 |
+| Branches that actually reached a terminal result in the rollout | 76 |
+| Positions with at least 24 timely pairs | 4 of 6 |
+| Positions where the alternative cleared the selection rule | 0 of 6 |
+| Median native belief-update time with linked histories relative to frozen replay | 1.182× |
+
+Both native arms matched at every checked milestone on those six and produced identical draws. Replaying archived work grants reconstructed slightly different endpoint counts from the original live game in two of the six. The gates apply to the complete nine positions; partial memory and parity measurements cannot certify them. No valid branch in the six missed the 400 ms limit. Their median time for the entire 32-root query was 256 ms, excluding the belief maintenance charged separately. [Complete measurements](../results/local-private-survival-witness-review-2026-11-18-v1.json)
+
+For example, at White's ply 106 in seed 131820406, the native move h6–g6 and the alternative h6–g5 shared 32 boards. The referee would already have ended 15 of the 32 representative histories. Across the 17 usable pairs the model estimated the alternative cost 0.070 points on average. This is a mean four-ply estimate, with no held-out terminal match adjudication. One rejected route does not establish that every history reaching the same board was impossible. On the two completed positions where the alternative had a positive estimated gain, the gains were 0.002 and 0.009 points, below the registered 0.03. [Private case](../results/local-private-survival-inputs-2026-11-18-v1/case-05.json) · [Paired move evidence](../results/sketch5-private-survival-witness-2026-11-18-v1/05-tracked.json)
+
+## Why the other three stopped
+
+The diagnostic compared the same 96 roots with the original draws and the same hashed native module. Sixty-two histories matched exactly, 24 had already terminated, and ten differed only on the serialized en-passant target. Python retained the square after a pawn's two-square push even when no opposing pawn could capture. Rust omitted the target in precisely those ten cases. Both players' observations, the legal move sets, the repetition keys and the halfmove count and the fullmove number agreed. This is a comparison bug in the new diagnostic. A separate referee fixture verifies that the corrected comparison still distinguishes en passant when a pinned pawn can make the capture under fog rules. No new actions or game outcomes were scored in this follow-up. The three cases remain failures in the original study. [Field comparison](../results/sketch5-private-endpoint-audit-2026-11-18-v1/review.json) · [Independent verification and fixture](../benchmarks/survival_value/verify_endpoints.py) · [Receipt](../results/local-private-endpoint-review-2026-11-18-v1.json)
+
+## Which decision to test next
+
+A previous native Live Belief checkpoint already removed successors where the referee would have ended the game. It scored 10.5/24 against v5, 15.5/24 against Auxiliary Recovery, and 16/24 against Misty Opening. Repeating that filter alone would answer a question already tested. Earlier game analysis also showed that several kings became exposed only after their side had spent many plies materially behind. [Live Belief matches](visible-defense-and-live-belief-checkpoints-2026-11-16.md) · [Early Solve games](early-solve-128-2026-11-18.md)
+
+The next comparison I would prioritize asks whether v5 can recognize a bad exchange **before** it commits. Use the first privately identified opportunity per fresh seed family at plies 16–64 where v5 intends a capture or leaves a rook or queen en prise in at least one current root, and a fully supported legal alternative exists. Seal the original action and the highest native-value such alternative with a lower two-ply exchange loss. Both use exactly the same private roots and hypothetical opponent observations. Use 32 distinct families selected without outcomes, including games ultimately won or drawn, and record how many games have an eligible turn. Keep actual hidden continuations sealed until both choices are fixed. Play both branches to terminal against frozen v5 and RC4 on paired seeds and clocks. Score points and report losses introduced as well as prevented. Preregister the static exchange convention, archival population, hashes, exact seeds and time limits before collecting labels. Require a family-paired 95% lower bound above zero for the gain over native and a nonnegative point estimate against each opponent before spending a game screen. That study would measure the value of an earlier move even when both candidate moves survive immediately.

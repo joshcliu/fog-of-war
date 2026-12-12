@@ -1,0 +1,60 @@
+{
+  "id": "sketch5-conditional-king-2026-11-17-v1",
+  "purpose": "Estimate the conditional distribution of the hidden enemy king over locations represented by current native roots. A limited, uniform set of compatible boards can contain truth while their relative frequencies are poor. Fit one history-conditioned model against frozen board counting and a 64-square private tracker, then decide whether to integrate into the playing search.",
+  "fit": [
+    [
+      "sketch5-learned-search-value-2026-11-16-v1",
+      "release"
+    ],
+    [
+      "sketch5-contextual-replies-2026-11-16-v1",
+      "release"
+    ],
+    [
+      "sketch5-search-value-checkpoint-2026-11-16-rc1",
+      "release"
+    ],
+    [
+      "sketch5-tactical-frontier-2026-11-16-rc1",
+      "release"
+    ],
+    [
+      "sketch5-compiled-small-pool-2026-11-14-rc1",
+      ""
+    ],
+    [
+      "sketch5-compiled-reach-games-2026-11-14-rc1",
+      ""
+    ]
+  ],
+  "fitOpponents": [
+    "auxiliary",
+    "misty-opening"
+  ],
+  "test": [
+    [
+      "sketch5-private-danger-origins-2026-11-14-v1",
+      "",
+      "adaptive"
+    ],
+    [
+      "sketch5-public-shortlist-origins-2026-11-14-v1",
+      "",
+      "misty-idle"
+    ],
+    [
+      "sketch5-threat-reply-2026-11-16-rc1",
+      "threat",
+      "frontier"
+    ]
+  ],
+  "selection": "All declared, completed population games of both colors. Group two colors by seed/opponent; link any families sharing the same 16-ply opening, or entire game for a shorter game. Prefer test in any shared group and exclude overlapping fit groups. No choice uses results or forecasts. Test games are retrospective with opponents absent from fitting. Score all hidden current-root turns even when truth falls outside sampled support. Tabulate absent roots and unsupported targets. Independently score the subset with all native retained roots available.",
+  "model": "Fixed conditional log-linear model on supported squares, with native log frequency offset. Features include the old learned filter mass, current-root frequency, king home/castle squares, relative rank/center, last sighting distance and elapsed time, local recent visibility, own king distance, and phase interactions. Fixed penalized conditional cross entropy, equal weight per training game, standardized within-position contrasts, ridge 0.02, deterministic full batch Adam 220 steps at 0.03. Include every hidden training turn with a supported target and multiple possibilities. Predict a fixed 95:5 mixture with the original root counts to preserve support. Fit once with no model selection. No test labels enter the predictions.",
+  "controls": "Uniform mass per board, earlier frozen full movement filter, that filter restricted and renormalized to the same root support, and the fixed equal geometric blend of the histogram and restricted prior. Evaluate Brier over 64 squares without discarding missing labels; secondary mean cross-entropy with common 0.1% uniform smoothing for all arms and probability errors for immediate king-adjacency threats on legal own-king destinations. Summarize by opponent and by entire retained support versus larger pool. Bootstrap held-out game-family means, 10000 draws frozen seed 460117601. Archive inputs, common masks and model parameters before independent scoring.",
+  "gate": "Require a positive game-weighted Brier improvement over both raw board counts and the earlier full filter with paired 95% lower bounds above zero. Require a positive mean versus raw counts within each of the three unseen opponent groups and on full retained-root positions with multiple king locations. Report the simpler blend as a control and choose the learned model only if it also beats this fixed control on mean Brier. Passing qualifies a frozen Linux playing candidate using these probabilities in the native search; playing results are assessed separately. If a gate fails, stop this learned version and use the archived examples to design the next experiment.",
+  "previous": "benchmarks/plans/sketch5-private-attacking-plans-2026-11-17-v2.json",
+  "rates": "results/private-enemy-king-filter-v1/model.json",
+  "seed": 460117601,
+  "workers": 24,
+  "resourcePolicy": "24 CPU workers on Sketch5 for independent private feature/label exports. CPU linear fit, one thread. No public replay downloads or new timed games in the diagnostic. No retries on audit failure. Local fixtures deliberately run separately."
+}

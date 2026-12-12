@@ -1,0 +1,9 @@
+{
+  "id": "king-escape-generalization-rc1",
+  "source": "benchmarks/plans/sketch5-survival-continuations-2026-11-14-v1.json",
+  "selection": "All 53 locked archived start positions; report all eight proposed switches explicitly, including insufficient data. Do not use outcomes or change the checkpoint.",
+  "question": "When the same private search trees are tested on different supported positions, is the predicted two-turn gain still present? Do planned second moves transfer to repeated observations?",
+  "method": "Recreate the checkpoint's first eight uniformly shuffled distinct roots using original decision seeds. Verify its scores against sealed choices. For each action choose the best follow-up on the training roots for every distinct own observation-history/menu, breaking ties by UCI. Then apply this frozen plan to all compatible unselected search roots. For previously unseen groups use private capture priority, UCI ties. Also calculate an optimistic reference that optimizes afresh on test groups. Give each root equal mass, with both private opponents. Report group coverage, estimated gain, finite support and sign. Treat this as model generalization on sampled worlds; true boards and actual terminal game outcomes are excluded. No fresh seeds or parameter sweep.",
+  "output": "results/local-king-escape-generalization-rc1.json",
+  "resources": "One local CPU under compute lock while the fresh full games run on Sketch5."
+}

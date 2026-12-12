@@ -1,0 +1,33 @@
+{
+  "id": "local-inventory-decoder-contracts-2026-11-13-v1",
+  "createdAt": "2026-11-13T03:41:13.270482+00:00",
+  "runner": "benchmarks/joint_belief/inventory_decoder_contracts.py",
+  "output": "results/local-inventory-decoder-contracts-2026-11-13-v1",
+  "seed": 101160001,
+  "wallSeconds": 300,
+  "hypothesis": "Private-inventory prefix masks exactly match feasible completion and preserve normalized proposal probabilities and deadline refusal.",
+  "resources": {
+    "host": "local",
+    "torchThreads": 1,
+    "device": "cpu",
+    "computeLock": "results/.compute-slot.lock"
+  },
+  "gate": "Every independent slot-matching oracle, exhaustive tiny-board prefix, sample/teacher likelihood, normalization and interruption assertion passes before real replay evaluation.",
+  "stoppingRule": "Stop and preserve failure on first disagreement. No model fitting or game tests.",
+  "hashes": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/joint_belief/fit.py": "d8755260b88878928078f23d0c6d3b6a55727bcaa4a2b39141624477517a905e",
+    "benchmarks/joint_belief/inventory_decoder_contracts.py": "64af0b4927712125ae253e4fafac728b7d4c541afd44f1b957478690af33475c",
+    "benchmarks/joint_belief/learning_data.py": "b6080dc2dc127dd22f0b008a49c0a955c31acde08965bde41e95755626dcc489",
+    "research/__init__.py": "f30da5859c00b688df975a8aa8558c08e762413cee62743df667ee06c3cb62c2",
+    "research/selfplay/__init__.py": "1b18956dcd32ce5c03b9ff25bc10a268b630829038104b889711b41e0897cb36",
+    "research/selfplay/belief_model.py": "7cf8b4b47b93ff20c05f9ad1ca03c6ce060f48fd3d37820e25bf4fc3519ab893",
+    "research/selfplay/inventory_decoder.py": "4d94b58b062b970525efb6b78e10aa90189663b53f163247fba8fda049b6a32b",
+    "research/selfplay/inventory_feasibility.py": "0fe2812f7241d6f1224fee34f49603f42757d5f230f3ebe0318ea6371b012dae",
+    "research/selfplay/joint_belief.py": "0ed56331fbc61ae0505793f18ad13876da28f990a8fbf95d619e91a907d5aaf8",
+    "research/selfplay/private.py": "72896c5219fc228ce8d7e9841f5ae1b05ec2ce5c1abe463002881f5ff46518fb",
+    "research/selfplay/sighting_belief.py": "a58017401b11386bcd4a5fa14ea40d1aecce3afeb8b082ce076e8b410274bf7c",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a"
+  }
+}

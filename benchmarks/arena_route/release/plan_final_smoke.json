@@ -1,0 +1,53 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-11",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-fv",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc10",
+ "id": "arena-route-final-combination-smoke-2026-12-11-v1",
+ "opponent": "release/v12-rc10, the live arena build (v13), as packaged",
+ "arms": {
+  "BOTH": {
+   "env": {
+    "FOW_FOG_VALUE": "1",
+    "FOW_FOG_FORM": "2",
+    "FOW_POSTERIOR_ROOTS": "cold",
+    "FOW_WEIGHT_ROOTS": "128",
+    "FOW_WEIGHT_TOP": "0",
+    "FOW_ROOTS_EVEN": "0.5",
+    "FOW_GADGET_KL": "0.15"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-fv"
+  },
+  "KLC": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "cold",
+    "FOW_WEIGHT_ROOTS": "128",
+    "FOW_WEIGHT_TOP": "0",
+    "FOW_ROOTS_EVEN": "0.5",
+    "FOW_GADGET_KL": "0.15"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-fv"
+  },
+  "FVP": {
+   "env": {
+    "FOW_FOG_VALUE": "1",
+    "FOW_FOG_FORM": "2"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-fv"
+  }
+ },
+ "pairsPerArm": 1,
+ "firstSeed": 2991999301,
+ "question": "Do the three arms run without a failure and with their parts at work?",
+ "rationale": "Registered 02:35 UTC on 2026-12-11 before any game, at the owner's request to combine the other agent's experiment with this line. Evidence so far: learned leaf values without fog terms (FVP) +7.0 [-1.0, +14.8] over rc15 (100 pairs, two opponents, best of three arms); the other agent's 128 fresh roots with KL on rc10 55.7% of 255 games against rc10, without KL 47.9% of 258 (their partial reading, relayed by the owner); rc15 itself 49.1% [44.2, 53.9] over 400 games against rc10 (their finished run), so rc15 is taken as level with the live build and needs no arm here. All arms run on worker fast92 with rc15's defaults; they differ only in settings. The run v12fv-fresh (FVP and RC15 against the twin) was stopped unread at about 30 of 400 games to make room for this one.",
+ "resources": "12 lanes on Sketch5 (cores 100-123 and siblings) while the other agent plays v13-kl-cold-20261210, 60 after it has ended; speed rule (src/queue-final.sh).",
+ "stopping": "All 600 games. The host script stops the runner under the speed rule (opponent under 1,100 expansions per search second for ten minutes over at least 20 games), recorded as an early stop.",
+ "reading": "First moves by arm and colour; the mechanism (posteriorMode cold and no reused subtree in BOTH and KLC, fogLeaves in BOTH and FVP, clocks, memory); then scores against the live build by arm and colour with paired 95% intervals, and the paired differences between the arms.",
+ "decision": "BOTH is packaged as rc17 if it scores 54% or more against the live build and is no more than 2 points below the better of the other two. Otherwise the better of the other two is packaged if it scores 54% or more. If no arm reaches 54%, nothing is packaged. Each is reported with its interval; 200 games an arm resolve about six points, and the best of three is flattered."
+}

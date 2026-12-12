@@ -1,0 +1,26 @@
+{
+  "id": "private-search-value-distillation-2026-11-16-v1",
+  "collection": "results/sketch5-private-teacher-2026-11-14-v2",
+  "output": "results/local-private-search-value-distillation-2026-11-16-v1",
+  "question": "Can a private-history student learn better comparisons between unseen moves when the search engine supplies a relative value for every legal alternative in addition to its committed action? This is supervised distillation of the teacher's estimated values, not a claim about actual counterfactual returns.",
+  "architecture": "Use the existing fully trainable spatial JointPlayer with six lags, last sightings, ages, own previous move and all legal move features. No referee inputs or live native values at inference. Deploy by choosing the highest scoring legal action. All model weights from scratch. Same model code, initialization, batch order, examples, update count and final epoch for each paired comparison.",
+  "data": "Use all 512 games in the original fixed training/validation/test split. Exclude training eight-ply openings present in validation or test and exclude validation opening prefixes present in test. Keep each full game and both seats together. Use every native target-eligible normal search decision at ply >=8 with a completed guard, at least two legal moves, and a finite root value for every legal move. Verify legal menu, wire observation, own move, position, source digest and labels. Retain counts of missing and incomplete targets. This is an archive previously examined for other policies.",
+  "arms": [
+    "committed",
+    "allValues"
+  ],
+  "seeds": [
+    184300111,
+    184300319
+  ],
+  "epochs": 6,
+  "batch": 128,
+  "lr": 0.001,
+  "temperature": 0.18,
+  "hardWeight": 0.5,
+  "objective": "Committed uses ordinary cross entropy on the final move. AllValues uses half the same cross entropy and half cross entropy on the softmax of native root action values divided by 0.18 within that decision. The two losses include the same observations and legal moves. No tuning or seed selection.",
+  "offlineGate": "Evaluate final networks for each seed on held-out games. Primary is the teacher's best available score minus its score for the student's top legal move, averaged within each game, including trades among moves the teacher did not choose. Require improvement for both seeds and a paired 95% game-cluster interval excluding zero for the mean improvement across seeds; bootstrap by eight-ply opening across games with 10,000 draws. Require the mean held-out actual immediate-king-exposure fraction not to increase by over one percentage point. Report teacher top-three, held-out sample and groups. Deciding off the teacher's score alone cannot qualify playing strength.",
+  "games": "Conditional on the offline gate use both paired fits in ordinary full games from the initial board against the frozen reward-trained four-turn policy and frozen survival/value actor, 48 games per model/defender/seed, reversed colors, common opponent random seeds, normal 180+2 wall clocks, stop on any censoring or fault. Preselected seed 184300111 is eligible for a fresh native screen only if it outscores the hard-only control against both and passes normal-clock safety. No automatic checkpoint promotion.",
+  "playingSeeds": 184311701,
+  "resources": "Local research compute slot while the separate Linux cohort owns Sketch5. Up to four extraction processes, four Torch training threads, matched CPU training budget for all arms and zero GPUs. Student-teacher queries use a different study and do not enter this dataset."
+}

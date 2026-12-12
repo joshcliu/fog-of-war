@@ -1,0 +1,991 @@
+{
+  "python": ".venv-attacker-v1/bin/python",
+  "payload": "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated",
+  "nativePython": ".build/misty-system-allocator-v1/venv/bin/python",
+  "resources": {
+    "maximumWorkers": 32
+  },
+  "rosterPlan": "benchmarks/plans/sketch5-catastrophe-goal-roster-2026-11-06-v1.json",
+  "branchWallSeconds": 950,
+  "wallSeconds": 14400,
+  "id": "sketch5-defender-policy-queries-2026-11-17-v1",
+  "output": "results/sketch5-defender-policy-queries-2026-11-17-v1",
+  "hashes": {
+    "benchmarks/branch_iteration/planner_returns.py": "296002578dd2110c398dbfce4a7ed2fc49d22af777c721a400a0bb88aaf05d9a",
+    "benchmarks/branch_iteration/register_planner_returns.py": "d0172a97a5bfbb730820a8d7e5f5a11a9f2f23bd945a2121d856f45e4452a50b",
+    "benchmarks/branch_iteration/register_population_returns.py": "71176ae7436dc4e3be4407cec5b658564070bb3dd2db04eec255678b73d1c1b7",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/continuation_value/actor_v3.py": "236eebc3f465c8505db9d60353f5310b7060fa0ec81656e13844026c2865c9a2",
+    "benchmarks/continuation_value/study_v3.py": "d265039dcf3edc0be1325fb77266920496fa392bef35dd802a44363c77b217df",
+    "benchmarks/continuation_value/worker_v3.py": "42318400086e2e6f3407645c5df5d019a9a467ed5ae0f377d9af27ecbce36b80",
+    "benchmarks/correction_returns/branch.py": "12c8789822f6e35688e02f638ef06803d90e9a9521406cf72a28840800ca09be",
+    "benchmarks/correction_returns/resolve_actor.py": "6fa793a4e89d47430af2af775303a869276be75ca563c6fa48d1e2847a4a999e",
+    "benchmarks/correction_returns/study.py": "19c4095e75b0d4b74dae993282885ec01764328a9090175ea6479847950ed80e",
+    "benchmarks/guard_monotonic_games/run.py": "14720a68ffff88f40b0f199d10307cedf2fc679713774e86e626b91e0ca1b798",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "a12f21af3cf37c078805480ecddc091e772288074c226f54f41b3b8a2375d747",
+    "benchmarks/misty_validation/contracts.py": "5d0412085076fd44de817fa47b4ac4ade96e10f22701d406b0a04e3d7bd21e4b",
+    "benchmarks/plans/local-population-advantage-2026-11-16-v1.json": "b3cc4e7ade22f110df7ff076f20827dad348942960323c9db57099c6f16acced",
+    "benchmarks/plans/sketch5-catastrophe-goal-roster-2026-11-06-v1.json": "45708487a9c411138735b27fa308799d2254e5eaf271baeae5abfed0e4dd0040",
+    "benchmarks/search_corrections/study.py": "c53e50ce4daf492518dd38660958540b6ed823e4f85800440ca988c81e87ef90",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "scripts/learning/planner_returns_worker.py": "a32c74d2fc8da5a4eea03a02e397567640a0c654d6e488d2a12f4bc73a65d654",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/remote_planner_returns.py": "d428298aebd18ea12535ec37d20a30ae7a9e4fc596a78b07fbf3972b9037e6d5",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "benchmarks/plan_returns/native_ensemble_returns.py": "16001ee39c67503e173a7fa5fdd41bf2c0da0c4e7d0f73618914e3e16cbbf80a",
+    "benchmarks/plans/native-ensemble-forced-origins-2026-11-16-v1.json": "ed36d611d0868fff86294c65d6600d46e640dfa2805bf1218d62416eddd89e5a",
+    "benchmarks/plan_returns/native_ensemble_origins.py": "4d26caf107df8d92ea0c26062155bcd8ebf9c473782a5cca46f10310fcfb1e39",
+    "benchmarks/plan_returns/register_native_ensemble.py": "125878916be14abe9517106fb095f929be3b0e5c88b9b416f7165f3ad51e132b",
+    "benchmarks/plan_returns/native_ensemble_replication.py": "7ef366e94ead9460b688ca43ae9f7931b6845381eda86bc8c24df4ec19d4ea26",
+    "benchmarks/branch_iteration/audit_planner_returns.py": "16d6c96e542f32efa086a71541ba93b779a43c87f2ef4629faa52318a15435ac",
+    "benchmarks/opponent_portfolio/review.py": "036f7052772f0a410911be66f62c9d814c25210b25c0c457d9f8e080d33b4eee",
+    "benchmarks/plans/native-ensemble-replication-2026-11-16-v1.json": "9af30703a0d9775787b059bc69d450558455e7d1f50d08bb1581f874418a8b23",
+    "benchmarks/full_menu_challenger/release-design.json": "dc3da36c28b5f9df39f58a386f5bd89b4d54c746f76bdc42f6ff2d2830b7b6bc",
+    "benchmarks/full_menu_challenger/release_register.py": "4295ee666451c02b00d8b2854a25cdab0e13c3993782c98d1221c8e6b94b7235",
+    "benchmarks/full_menu_challenger/register.py": "acad6e862991a0963f697114c138ad267a867bfe31f7ee6fa74f3cb5b3da15cc",
+    "benchmarks/full_menu_challenger/mechanics.py": "b752d851ccbdf321025ff27621503251a7650b5956fc0081f826a2ee739a14f0",
+    "benchmarks/full_menu_challenger/policy.py": "a913ab07f5daa2b3c87796c13f300a2dfd65c4a192a0be07b95f69c6f6fab48f",
+    "benchmarks/exchange_branches/proposal.py": "20fccd13a7d37f1bac2ccaaf8cddac2c87b006b606d89d56599dc7332e8e4ed5",
+    "benchmarks/king_support/proposal.py": "08e667cfb7194608b81fa08b1e33426c7f067233e6503ee64f084c5494ec036f",
+    "benchmarks/trajectory_value/register_middlegames.py": "4533aa753fcde8d85941e72f38daa7ee0354197ee8682cf70c86190a10386a15",
+    "benchmarks/conditional_king/policy.py": "c91df45642feb44fa5aaf9aceac9bfad35dbd54bfd974c39c5866abca9c6aaf5",
+    "benchmarks/private_danger/histogram.py": "5065075e32e06b693b55d0bec5c4ab40929177b1c827f551054765da18018d84",
+    "benchmarks/plans/sketch5-native-ensemble-returns-2026-11-16-v1.json": "fabee0df01b554808a9d9b0ddb0f5a2a25c1964b5b386d37d83a3d78f9889ede",
+    "benchmarks/strategic_options/parallel-reserve-design.json": "764252c2037c4c76d3da18be6b67cdfcd55273d5b393ace55638082a204952cf",
+    "benchmarks/strategic_options/register_reserve_linux.py": "64e63aed51e4dd8691e920e2e095e5cd3810c9f79cbc38a3570c4e43e9926b04",
+    "benchmarks/strategic_options/defender-policy-queries.json": "9122ccd3d99490ec8a25fa64be319bb97bc4134651c2238917c5f64cb7daef36",
+    "benchmarks/strategic_options/defender_queries.py": "61ed6e5b257d781566c25635aaa0d822565d0340508633bc0dfd3b43d0a60d6f",
+    "benchmarks/strategic_options/register_defender_queries.py": "858d469190bbcb3ad25e9d19d93c8aa0ce316e5ac9e035a870c1674c2677578a",
+    "benchmarks/strategic_options/register_follow_through.py": "a442972b83e89829988de7727bd04150e0bfe8b12df1bfc55f9f3c9f745ccd75",
+    "results/local-defender-policy-queries-2026-11-17-v1/supply.json": "761f57ea1c2e8bb93d165e4d447fd61737959342cec11dfa75355ec327e4c8f6",
+    "results/local-defender-policy-queries-2026-11-17-v1/queries.json": "3d1a81587d7d00074319cf1f3c1449d1c7e8bb26078f80a86d6a815104adfff7",
+    "results/local-defender-policy-queries-2026-11-17-v1/provenance.json": "22c6c3c3807ad9a4233e002391dce57c10eb744d7b52142ce2478835130588f1"
+  },
+  "remoteHashes": {
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated/package-manifest.json": "bd87858cf8fe679730386c4d90d2f8c2115d6d1bf76d483fd6a0190351709c8d",
+    "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json": "d9fab6758897448d4436acc430f48dc1781f948111c488da1cc7b81cc40aa93f",
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/fogitos-v5.zip": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0001/moves.jsonl": "7c52092ea64047299b43a86ab8ed76a3adfbee3c3b7d60d9ddd852eafdd2e005",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0001/white/private-rpc.jsonl": "df2e032070276d505ebaab06514ddb07f275423b555c6eea18540fbd5630bfba",
+    "results/local-parallel-reserve-2026-11-17-v1/origins/origin-000/prefix.json": "5f20861a3e1b511a647b5ca123b240f889acaaaab5a8a7f3fcaab531eb0f4acb",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0003/moves.jsonl": "fc60e3413289f0944990ae7f219383d4fe315f407877a35ee89624f51b9a999f",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0003/white/private-rpc.jsonl": "c101eea65148ae32d6923cab13643253715dd916c3e08f4d499138b5215b129d",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0004/moves.jsonl": "6c6a68b9ef34791312179375a4c9f8efab1470bf8afb97d64a673e6ddf862bdc",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0004/black/private-rpc.jsonl": "7a0b9b92018a6e4c60f731dccebcc0c749ed4787c553d1a3c7a1474c37f7d675",
+    "results/local-parallel-reserve-2026-11-17-v1/origins/origin-003/prefix.json": "b4832c86f78c0ee799c56fc21884079d9afce99cda87be61e9c949887a354346",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0006/moves.jsonl": "cff3837195175e503257dd4a7476c5eeeb79d60762212150ec0774e33a6b9113",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0006/black/private-rpc.jsonl": "df30e5c307c308edb8f2d5b50b532da40eb56eacd78e8de603a9d97c29ce4f91",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0013/moves.jsonl": "0127149f511b5e190549eabe8dfeb2931e92a45ae93eeeeb1389f167864ea3ba",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0013/black/private-rpc.jsonl": "3d67b337fd2c437722c7d0e9ac4d65af825ea1d6e80e8c07112b7a7245de33a8",
+    "results/local-parallel-reserve-2026-11-17-v1/origins/origin-015/prefix.json": "b9814bf16143e59199baef776dc879d6da6be1d4655f1fd7f01220f75652d77b",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0018/moves.jsonl": "a8c9c315c6077c621099fc47a9d46b12d39efadb31e15b387104c116361d396c",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0018/black/private-rpc.jsonl": "6e85cea03f7ff123bf902c6fe672dee0da987695df2c66c43eb2b7d7c01b6491",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0026/moves.jsonl": "fce909b590c45a74ea983a4b746febc586fbcd2623334f2422f29277ff100a3f",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0026/black/private-rpc.jsonl": "2340d3cdf3b418d0d1fa814c521f5db35f51bf74e538d4ccf7625938485e0783",
+    "results/local-parallel-reserve-2026-11-17-v1/origins/origin-005/prefix.json": "20983c781e7ca49f6d45d45c1d4d10677ecf68c467b7dfb9db3c3839888500f1",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0030/moves.jsonl": "6c289af92a0a5921051c952ba97fc6845a415550c232a3fdc0ce026cb7afba7d",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0030/black/private-rpc.jsonl": "ab3e7af00bb2be9866784ab57726167e8a6421e512d0437ce5ba6aaab7830a64",
+    "results/local-parallel-reserve-2026-11-17-v1/origins/origin-007/prefix.json": "74f57cd167f61b8382c897432723b36bdce002c6e41f1ac221b8e211e0318807",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0032/moves.jsonl": "1d8d2c21a001c6960968b2be65f7a55a46972e98a12929fed590bbf098642346",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0032/black/private-rpc.jsonl": "6e5ec7351ea9b98c007635ec1e690d34b12b36c2dc9e623a370fdfc170d4e26d",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0038/moves.jsonl": "2e748af6d37961878a01b19fa9060cdaa14287184d5d9123c9cd85ea881c3fb8",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0038/white/private-rpc.jsonl": "a87dd2ee5fb55dba9da5f55d46546bdd591987e4da83fd7b9feb495f37bc733a",
+    "results/local-parallel-reserve-2026-11-17-v1/origins/origin-004/prefix.json": "dc241d2c65386cb86509d55fff60e7a9ace96727b8fbf5627b9d6c28520d9fa5",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0040/moves.jsonl": "e4250ccfb1c52b2f5eca5261e3a45e31774b42b9182af80b46d4cbfea9e4d595",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0040/white/private-rpc.jsonl": "7e7aa89c95a0bc84872a736274e029df639d1c8ee110b8b18529fce20a5dd3a5",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0042/moves.jsonl": "aceb430e6f12ef6114c4330ed7f67df1921603ce801d1ef10e5b978f7008e72c",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0042/black/private-rpc.jsonl": "39b507a7ae36167cead146a6f0694ab8539e7d9b6560d91c70163ff92286b1f9",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0051/moves.jsonl": "d0925382486e6e48b1b776184b471dfea3cee393551e8d078627ca9689585c7b",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0051/black/private-rpc.jsonl": "d5e0dab42d11cc66a109fbad5a5a22e8cf70b8a211c8519d847152c9aa12c95e",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0053/moves.jsonl": "807b28a57a815f46da257e89bc4f8b34c54fef2d6df1e39caf470af6757f68e0",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0053/white/private-rpc.jsonl": "e485fb67ce9c11b893b6b810ac8de2904d7b08da5878bba90a8941dc8a800ce0",
+    "results/local-parallel-reserve-2026-11-17-v1/origins/origin-008/prefix.json": "ce42e05b9901aa226e12dd119e2605fc4a649e52d8c39116ca74365ab6845b28",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0057/moves.jsonl": "dd171c913c7d43ba893eed861fcee63bc55605f98df187260dd3d18ff1994933",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0057/black/private-rpc.jsonl": "e59a187684c0fc66f703f068122e92551379e0d5c6a4b722b786d9d4e0478cd0",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0059/moves.jsonl": "6dc502415bf01ae4f6b6852ac8ceef80537aa196e046da96e42263c8f37f4896",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0059/black/private-rpc.jsonl": "903e57f9c8ed8de7242330b67c1273f7845e1750ba5d5e4e57aacd864b7d47b9",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0062/moves.jsonl": "9d0c4d69bfe84b49e4536396a175e64ee3d18ea8eec963ab20596cc5b2a9604a",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0062/black/private-rpc.jsonl": "2ab00b206c8c382e24ed08862e346c25b2a8e53d4f93f6931eb0171d734ba095",
+    "results/local-parallel-reserve-2026-11-17-v1/origins/origin-001/prefix.json": "9b1189df279ac2b6d96e2fe37fa8f45cf992bdc70ad9354a4fe996abd42215be",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0063/moves.jsonl": "d901b6227e0245253af3fe4362096e42b2c9395e0331019c14f70599323aba10",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0063/black/private-rpc.jsonl": "4bcd206f2b4a6494214ac1edd837cdd95aaa70e4b46b4e586e5668d9d6cd8416",
+    "results/local-parallel-reserve-2026-11-17-v1/origins/origin-009/prefix.json": "2afd1734f36bd2b37a18b63ed6f30075eddc033a21db5aef4050e76ec1622f45",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0065/moves.jsonl": "6153aa34e9724140b86b3825a6543e17040f24807085f08267effaa66c67c726",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0065/white/private-rpc.jsonl": "7ea0631312bf390adee432136f4558bd3df9f673c5b1c2d959f3bb58db317d1e",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0077/moves.jsonl": "e9f60e64e42e44431490ca34849ea5f18ed5fb4ca04f923e3285e4a00e41576e",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0077/black/private-rpc.jsonl": "c79a8698910b13c268dcc5af7e5463e654240cc00672725acef4f1f63af5bab3",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0084/moves.jsonl": "90cd8fbddb9a4ecb63939616052da5aebb2d386064887ea076c16ae416670c71",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0084/black/private-rpc.jsonl": "463d80b5f0f579f1247c4c1adb6deb17a28968c3ea200db096cac4a1f9f2ad9e",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0085/moves.jsonl": "3d918225323082c63540b593fdf40889f86db55600d1cfe5bbb38422cfe10d52",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0085/black/private-rpc.jsonl": "12196bdafae1f046a2c85e04bc4343fc9be9759c201880f00521041ed0b3a3c7",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0092/moves.jsonl": "f1a32f6a3e8cbaf90a2738a91406594ac471488e76f782e63473f1b9daefb2cf",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0092/black/private-rpc.jsonl": "bae256203048d964e3220df3a61c5adb266b5c232daad4df8276c3290464e187",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0093/moves.jsonl": "9b34044eb6c8e36b222695b64c7b169a60950b431f037fa7e32112344551c4fb",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0093/white/private-rpc.jsonl": "2b930c4a2d10a5e6769740f3425efd151594fe68130b62cc3137b0cdbb89bbba",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0097/moves.jsonl": "4caa2bc3d04e0004ec60eb748ea29e05c89e1f26da5ee24cbfe9f92fb7013795",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0097/white/private-rpc.jsonl": "5df16a167ed0f1950ba01af5a33d3d15c1cf58fb8d4c8590e475b4de6435060c",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0102/moves.jsonl": "560a1a6f083eefd01a9e41c60b1efe1ace109b17d3c7840b0a42af807d2c72e2",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0102/black/private-rpc.jsonl": "d49f3cc10871908141aaebaa4bef962424392738179e4381d5fc706051fadcc0",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0105/moves.jsonl": "be3fb27434573ba83b5cec75c7f1c917f43385d6f62ef82e6683e9a1ca8d5d32",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0105/black/private-rpc.jsonl": "518255bd978b466d92f5d450ea6c161ec4e217d86a4f068160c4bb9237652afa",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0107/moves.jsonl": "9a90853b1898a21e90bc14e7b1ada5326925e5d5dfc9931bff2ba4d5ea8e0246",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0107/black/private-rpc.jsonl": "506d5bb5ce5964927b6d7aeb065f2c79a3667fd518a3b78747beb2c13d9b9bcd",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0110/moves.jsonl": "283f608622ea3ca4bbd0bf362cdf555177b4159487e9f3d31abf876fcb453353",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0110/black/private-rpc.jsonl": "3493ddf0218a97bd1c0a959a2b15cf24cef5803c979375f7d626ef55562ae635",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0111/moves.jsonl": "b3ccef78a7369ee673aaddf1f1f8b664e34f521c5adb8d168bff4521c48be333",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0111/white/private-rpc.jsonl": "949b55044f4984663d6117bd9913f0ad10eb1471e23f339edf4244f1226bcdc5",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0113/moves.jsonl": "fd3e75a72777143348f75ea5ea97714a90ac02652b787b7a010e58ab18a4e180",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0113/black/private-rpc.jsonl": "ea0de181a80b655a4db0c232a08003aab3249818ba165e40fbd29a62447f6067",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0116/moves.jsonl": "84e86be84349fa67b24a699950cd6ede046190ea597bc5f68be18e50ffcac79e",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0116/black/private-rpc.jsonl": "62d445fa6cf163f5179a963a865b0a23949f1d8dd7e47c83e62274b9922f6aaf",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0125/moves.jsonl": "d8d0c4aad95baa0bd7f5781d75b7cb7490413318aafeadbdf8a6823d159e0ea9",
+    "results/sketch5-history-plan-choices-2026-11-17-v1/branch-0125/white/private-rpc.jsonl": "8ab8666ead1f9c7d06af2af213860d11af873600a001c2d69b8c423a24c23ea1"
+  },
+  "runner": "benchmarks/strategic_options/defender_queries.py",
+  "queries": "results/local-defender-policy-queries-2026-11-17-v1/queries.json",
+  "design": "benchmarks/strategic_options/defender-policy-queries.json",
+  "jobs": [
+    {
+      "index": 0,
+      "case": 0,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177000
+    },
+    {
+      "index": 1,
+      "case": 0,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177004
+    },
+    {
+      "index": 2,
+      "case": 0,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177000
+    },
+    {
+      "index": 3,
+      "case": 0,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177004
+    },
+    {
+      "index": 4,
+      "case": 1,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177000
+    },
+    {
+      "index": 5,
+      "case": 1,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177004
+    },
+    {
+      "index": 6,
+      "case": 1,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177000
+    },
+    {
+      "index": 7,
+      "case": 1,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177004
+    },
+    {
+      "index": 8,
+      "case": 2,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177000
+    },
+    {
+      "index": 9,
+      "case": 2,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177004
+    },
+    {
+      "index": 10,
+      "case": 2,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177000
+    },
+    {
+      "index": 11,
+      "case": 2,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177004
+    },
+    {
+      "index": 12,
+      "case": 3,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177000
+    },
+    {
+      "index": 13,
+      "case": 3,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177004
+    },
+    {
+      "index": 14,
+      "case": 3,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177000
+    },
+    {
+      "index": 15,
+      "case": 3,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177004
+    },
+    {
+      "index": 16,
+      "case": 4,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177064
+    },
+    {
+      "index": 17,
+      "case": 4,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177068
+    },
+    {
+      "index": 18,
+      "case": 4,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177064
+    },
+    {
+      "index": 19,
+      "case": 4,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177068
+    },
+    {
+      "index": 20,
+      "case": 5,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177064
+    },
+    {
+      "index": 21,
+      "case": 5,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177068
+    },
+    {
+      "index": 22,
+      "case": 5,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177064
+    },
+    {
+      "index": 23,
+      "case": 5,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177068
+    },
+    {
+      "index": 24,
+      "case": 6,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177064
+    },
+    {
+      "index": 25,
+      "case": 6,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177068
+    },
+    {
+      "index": 26,
+      "case": 6,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177064
+    },
+    {
+      "index": 27,
+      "case": 6,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177068
+    },
+    {
+      "index": 28,
+      "case": 7,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177128
+    },
+    {
+      "index": 29,
+      "case": 7,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177132
+    },
+    {
+      "index": 30,
+      "case": 7,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177128
+    },
+    {
+      "index": 31,
+      "case": 7,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177132
+    },
+    {
+      "index": 32,
+      "case": 8,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177128
+    },
+    {
+      "index": 33,
+      "case": 8,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177132
+    },
+    {
+      "index": 34,
+      "case": 8,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177128
+    },
+    {
+      "index": 35,
+      "case": 8,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177132
+    },
+    {
+      "index": 36,
+      "case": 9,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177128
+    },
+    {
+      "index": 37,
+      "case": 9,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177132
+    },
+    {
+      "index": 38,
+      "case": 9,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177128
+    },
+    {
+      "index": 39,
+      "case": 9,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177132
+    },
+    {
+      "index": 40,
+      "case": 10,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177192
+    },
+    {
+      "index": 41,
+      "case": 10,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177196
+    },
+    {
+      "index": 42,
+      "case": 10,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177192
+    },
+    {
+      "index": 43,
+      "case": 10,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177196
+    },
+    {
+      "index": 44,
+      "case": 11,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177192
+    },
+    {
+      "index": 45,
+      "case": 11,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177196
+    },
+    {
+      "index": 46,
+      "case": 11,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177192
+    },
+    {
+      "index": 47,
+      "case": 11,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177196
+    },
+    {
+      "index": 48,
+      "case": 12,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177256
+    },
+    {
+      "index": 49,
+      "case": 12,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177260
+    },
+    {
+      "index": 50,
+      "case": 12,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177256
+    },
+    {
+      "index": 51,
+      "case": 12,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177260
+    },
+    {
+      "index": 52,
+      "case": 13,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177256
+    },
+    {
+      "index": 53,
+      "case": 13,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177260
+    },
+    {
+      "index": 54,
+      "case": 13,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177256
+    },
+    {
+      "index": 55,
+      "case": 13,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177260
+    },
+    {
+      "index": 56,
+      "case": 14,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177320
+    },
+    {
+      "index": 57,
+      "case": 14,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177324
+    },
+    {
+      "index": 58,
+      "case": 14,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177320
+    },
+    {
+      "index": 59,
+      "case": 14,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177324
+    },
+    {
+      "index": 60,
+      "case": 15,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177320
+    },
+    {
+      "index": 61,
+      "case": 15,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177324
+    },
+    {
+      "index": 62,
+      "case": 15,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177320
+    },
+    {
+      "index": 63,
+      "case": 15,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177324
+    },
+    {
+      "index": 64,
+      "case": 16,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177384
+    },
+    {
+      "index": 65,
+      "case": 16,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177388
+    },
+    {
+      "index": 66,
+      "case": 16,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177384
+    },
+    {
+      "index": 67,
+      "case": 16,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177388
+    },
+    {
+      "index": 68,
+      "case": 17,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177384
+    },
+    {
+      "index": 69,
+      "case": 17,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177388
+    },
+    {
+      "index": 70,
+      "case": 17,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177384
+    },
+    {
+      "index": 71,
+      "case": 17,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177388
+    },
+    {
+      "index": 72,
+      "case": 18,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177448
+    },
+    {
+      "index": 73,
+      "case": 18,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177452
+    },
+    {
+      "index": 74,
+      "case": 18,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177448
+    },
+    {
+      "index": 75,
+      "case": 18,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177452
+    },
+    {
+      "index": 76,
+      "case": 19,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177448
+    },
+    {
+      "index": 77,
+      "case": 19,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177452
+    },
+    {
+      "index": 78,
+      "case": 19,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177448
+    },
+    {
+      "index": 79,
+      "case": 19,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177452
+    },
+    {
+      "index": 80,
+      "case": 20,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177512
+    },
+    {
+      "index": 81,
+      "case": 20,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177516
+    },
+    {
+      "index": 82,
+      "case": 20,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177512
+    },
+    {
+      "index": 83,
+      "case": 20,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177516
+    },
+    {
+      "index": 84,
+      "case": 21,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177512
+    },
+    {
+      "index": 85,
+      "case": 21,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177516
+    },
+    {
+      "index": 86,
+      "case": 21,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177512
+    },
+    {
+      "index": 87,
+      "case": 21,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177516
+    },
+    {
+      "index": 88,
+      "case": 22,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177576
+    },
+    {
+      "index": 89,
+      "case": 22,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177580
+    },
+    {
+      "index": 90,
+      "case": 22,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177576
+    },
+    {
+      "index": 91,
+      "case": 22,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177580
+    },
+    {
+      "index": 92,
+      "case": 23,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177576
+    },
+    {
+      "index": 93,
+      "case": 23,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177580
+    },
+    {
+      "index": 94,
+      "case": 23,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177576
+    },
+    {
+      "index": 95,
+      "case": 23,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177580
+    },
+    {
+      "index": 96,
+      "case": 24,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177640
+    },
+    {
+      "index": 97,
+      "case": 24,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177644
+    },
+    {
+      "index": 98,
+      "case": 24,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177640
+    },
+    {
+      "index": 99,
+      "case": 24,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177644
+    },
+    {
+      "index": 100,
+      "case": 25,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177640
+    },
+    {
+      "index": 101,
+      "case": 25,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177644
+    },
+    {
+      "index": 102,
+      "case": 25,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177640
+    },
+    {
+      "index": 103,
+      "case": 25,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177644
+    },
+    {
+      "index": 104,
+      "case": 26,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177704
+    },
+    {
+      "index": 105,
+      "case": 26,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177708
+    },
+    {
+      "index": 106,
+      "case": 26,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177704
+    },
+    {
+      "index": 107,
+      "case": 26,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177708
+    },
+    {
+      "index": 108,
+      "case": 27,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177704
+    },
+    {
+      "index": 109,
+      "case": 27,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177708
+    },
+    {
+      "index": 110,
+      "case": 27,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177704
+    },
+    {
+      "index": 111,
+      "case": 27,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177708
+    },
+    {
+      "index": 112,
+      "case": 28,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177768
+    },
+    {
+      "index": 113,
+      "case": 28,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177772
+    },
+    {
+      "index": 114,
+      "case": 28,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177768
+    },
+    {
+      "index": 115,
+      "case": 28,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177772
+    },
+    {
+      "index": 116,
+      "case": 29,
+      "bot": "release",
+      "repeat": 0,
+      "seed": 851177768
+    },
+    {
+      "index": 117,
+      "case": 29,
+      "bot": "release",
+      "repeat": 1,
+      "seed": 851177772
+    },
+    {
+      "index": 118,
+      "case": 29,
+      "bot": "misty-resolve",
+      "repeat": 0,
+      "seed": 851177768
+    },
+    {
+      "index": 119,
+      "case": 29,
+      "bot": "misty-resolve",
+      "repeat": 1,
+      "seed": 851177772
+    }
+  ],
+  "registeredAt": "2026-11-17T14:48:59.768034+00:00"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "apprentice-world-search-2026-11-16-v1",
+  "hypothesis": "The learner's ranking and game-value forecast can guide a four-ply private continuation search inside Fogitos. Full-game choices may improve on native search and on the standalone learner. The previous learned player lost seven of eight; native samples flagged 132/133 exposed moves on separate native histories.",
+  "weights": "results/sketch5-private-search-apprentice-2026-11-16-v1/elite-transfer.pt",
+  "sha256": "129d32c09c38e46f8aa2fd6571b090e4f63764986e4ed8ae92ad21c00f944876",
+  "decision": "Same absolute native clock allowance. Reserve min(350 milliseconds,12% of total). Search a common set of up to four distinct compatible live native root FENs ordered by private digest and FEN hash. Include native, top two learned legal moves with sampled king risk no greater than native, and the highest native-valued permitted move. Simulate first move, opponent, own next move and opponent. Both simulated seats use the frozen neural policy with their respective observations. Opponent starts with current sampled private view and its own castling rights; full previous opponent history is unknown. Average terminal point or acting-seat learned probability across those worlds, equal-weight with native root utility converted to points; prefer native on ties. Sample-root repetition ledger starts at one. Retain native's existing book, protected guard changes or uncompleted results. Use private policy at clean emergency and retain native move if no completed answer by deadline. Preserve candidate-specific trajectories and verified fresh pre-commit search distributions when available for a subsequent fit.",
+  "seedBase": 201116301,
+  "arms": [
+    "world-search",
+    "release",
+    "learner"
+  ],
+  "opponents": [
+    "release",
+    "misty-resolve"
+  ],
+  "pairs": 12,
+  "clock": "180+2",
+  "safety": "Before dispatch, exercise real private training histories and reproducible batched inference, a private-policy emergency and no-root search. Pilot one world-search match per defender in opposite colors, included once. Audited clean starts, clocks, legal moves, private streams, model output parity on completed branches, positive use, and no integrity errors required before remaining games.",
+  "gate": "Complete 24 color-balanced games per arm per defender. Advance only at >=15/24 points for world-search and above each matched control independently against both, zero forfeits and clean implementation audits. Preserve all failures. Any confirmation uses a fresh protocol and seeds. Retain Auxiliary outside development. No promotion or submission.",
+  "resources": "Parallel independent games on available Sketch5 cores, up to 32 lanes, 2 concurrent initializations. Single-thread neural CPU inference per playing seat. Compare equal referee clocks. No exact arena CPU equivalence assumed. Separate native/learned control seeds matched by pair/color/opponent. Stop on pilot or provenance failure, never reroll."
+}

@@ -1,0 +1,29 @@
+{
+ "registeredAt": "2026-12-05",
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc5",
+ "id": "arena-route-v12-rc5-smoke-v11-2026-12-05-v1",
+ "question": "Plumbing only: does release/v12-rc5 (worker fast69, wrapper with the line veto) still play its lines against v11, with a lineRisk reading at every scripted move after the first, and finish games without failure?",
+ "rationale": "runs/v12rc4-against-rc3 was stopped for review at 45 games: line q lost ten games in ten in seven plies because the wrapper played 4.c4 with the king in a check it could not see. The repair is a new worker (fast69: the king check reports the risk of a proposed move) and a new wrapper (the scripted move is played only if that risk is within 0.005 of the safest move's).",
+ "intervention": "release/v12-rc5 as packaged. One arm.",
+ "arms": {
+  "RC": {
+   "env": {}
+  }
+ },
+ "opponent": "Submitted v11: release candidate v11-rc12c.",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc12c",
+ "pairsPerArm": 6,
+ "firstSeed": 2820000001,
+ "stoppingRule": "Play all 12 games.",
+ "reading": "Failures; per scripted move the lineRisk and lineRiskLeast in the candidate's log; moves vetoed (lineVetoed); the lines played and game lengths. Not scored.",
+ "selection": "None: a smoke.",
+ "limits": "Twelve games."
+}

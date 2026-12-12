@@ -1,0 +1,15 @@
+{
+  "id": "sketch5-v7-fitted-clock-reserve-2026-11-22-v1",
+  "question": "Does deliberately releasing clock for search when the expected cost of the remaining belief updates falls improve v7's points against diverse opponents?",
+  "calibrationResult": "results/local-v7-bank-reserve-replay-2026-11-22-v1/result.json",
+  "treatment": "Use only the nine qualifying reserves frozen by the earlier replay protocol. Compute the discretionary addition after the live belief update and tree construction. Allocate it to the ordinary solver, its two expanders and proportional settling. Hold sampling, tree carry, engine, legal standby, ordinary hard deadline and all other settings fixed. Off uses the same dormant rebuild.",
+  "opponents": ["v4", "v6", "v7"],
+  "clock": [180, 2],
+  "safetyClock": [90, 2],
+  "pairsPerOpponent": 24,
+  "probeSeed": 2472125000,
+  "safetySeed": 2472135000,
+  "firstSeed": 2472145000,
+  "procedure": "Require the replay gate and input hashes. Check dormant fixed-work parity as both colors. Check live allocation on one 180-second turn as each color against the independent Python expectation. Then 12 short-clock safety games covering both colors, both arms and all three opponents. Verify clock and action traces, at least one safety turn that preserves the ordinary loop and no forfeits. Then exactly 288 natural 180+2 games, 144 per arm. Share each opponent/seed/color assignment between arms and alternate RNG stream assignment by seed pair. Keep every failure. Do not stop on an interim score.",
+  "advancement": "Require 288 audited outcomes, zero forfeits, positive gains against submitted v7, nonnegative gains against each of v4 and v6, and at least +0.05 points per game pooled with a positive lower endpoint on a paired, per-opponent stratified 95% bootstrap over color pairs. Monitor deadline/standby use and the actual charged clocks. One positive study requires replication against additional styles before selection or publication. Any infrastructure or provenance error stops the batch for review."
+}

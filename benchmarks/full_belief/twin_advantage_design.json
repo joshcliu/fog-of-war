@@ -1,0 +1,14 @@
+{
+  "id": "sketch5-twin-action-advantages-2026-11-18-v1",
+  "origins": "results/local-twin-action-advantages-2026-11-18-v1",
+  "seedBase": 873211800,
+  "maximumFamilies": 32,
+  "minimumFamilies": 20,
+  "minimumPerColor": 8,
+  "resources": {"maximumWorkers": 32},
+  "source": "results/local-tactical-twin-inventory-2026-11-18-v1/families.json",
+  "template": "benchmarks/plans/sketch5-native-hidden-history-twins-2026-11-16-v1.json",
+  "selection": "Choose frozen, outcome-blind histories by hash of the complete private history key. Require two distinct actual hidden placements from the same source, parent and same first move, with identical entire focal private payload (including own clock), legal actions and different opposing histories. Exclude openings and seeds from the prior 13-family twin study. Use at most one opening and one parent seed per family and at most 16 families per side. Preferred competing move is the move the other variant's real private search played; when identical, use the first variant's highest-valued eligible alternative. No terminal score may be used to choose a position or move.",
+  "intervention": "For each family play two distinct genuine hidden histories, both forced moves, two common seeds, and both frozen v5 and Misty Resolve defenders to terminal (16 branches per family), keeping each player's actual private transcript and original game clock. Start with four legality/clock/restore pilots. Stop on infrastructure, public-state leak or integrity failure and preserve each failure. Check both actors' private wire and all terminal outcomes. These are intervention labels, not full-game scores of a challenger.",
+  "target": "Fit a shared comparison of two first moves on older solved positions with disjoint opening, origin seed and private history; evaluate the same chosen move in both hidden histories. Freeze the model and all held-out pair predictions before inspecting these branch results. Compare actual points to action zero, to the private search-value-only ordering, and to the older fitted reply selector wherever supported. Require positive lower bound for paired improvement over the better fixed preregistered reference (check both comparisons), and nonnegative mean against each defender, before any playing prototype. Report missing features, return disagreements and all failures. Treat hidden-history-specific choices as privileged diagnostics only."
+}

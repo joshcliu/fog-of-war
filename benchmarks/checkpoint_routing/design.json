@@ -1,0 +1,20 @@
+{
+  "id": "local-checkpoint-routing-2026-11-17-v1",
+  "hypothesis": "Three early turns of our private observations may identify the opponent sufficiently to route the rest of a game to a stronger complete historical search checkpoint.",
+  "development": {
+    "live": "sketch5-live-belief-checkpoint-2026-11-16-rc1-package2",
+    "release": "sketch5-live-belief-checkpoint-2026-11-16-rc1-package2"
+  },
+  "transfer": {
+    "live": "sketch5-tactical-frontier-matched-parent-2026-11-16-v1",
+    "release": "sketch5-tactical-frontier-2026-11-16-rc1"
+  },
+  "opponents": [
+    "auxiliary",
+    "misty-opening"
+  ],
+  "observation": "Fogitos v5 plays through its first three moves. At the fourth move request, the router sees its own color, own three moves, and every private board string received so far. Never pass opponent identity, opponent moves, seed, time, version or referee truth. A game that ended earlier uses v5.",
+  "model": "Fit balanced per-color opponent probabilities by five-nearest opening transcripts from development release seats, all ties at the fifth distance retained. Distance is total square-character mismatches across own observations plus one per mismatched own move. Smooth the class proportions with one example of each class. Estimate the empirical whole-episode Live-minus-v5 score by opponent and color in development using four synthetic draws of zero difference per cell. Switch to Live iff the posterior mean gain is strictly positive. Freeze model and private transfer predictions before joining transfer outcomes. Compare to both single checkpoints, the color-only rule and a labeled diagnostic with the actual opponent identity. Report balanced recognition accuracy, log loss versus 50/50, and expert selection by cell.",
+  "missing": "A modeled switch is trajectory-supported only if both archived policies reached the handoff with identical own action/observation history and exactly the same referee move prefix. An unmatched switch contributes [0,1] points. Even trajectory-supported estimates are diagnostic, since clocks, warm search state and stochastic execution can differ after a handoff. Report every transfer game. Lower endpoints cannot be used as actual strength results.",
+  "gate": "Requires transfer opponent log loss better than balanced prior, at least four trajectory-supported switches, both experts selected in at least four games, and a strictly positive paired 95% lower bound against both single experts using the pessimistic unmatched-switch values. A pass permits a prospectively played routing checkpoint with charged warmup; a failure closes this routing policy. Historical aggregate tournament scores have been viewed before this study; do not designate this as unseen strength evaluation."
+}

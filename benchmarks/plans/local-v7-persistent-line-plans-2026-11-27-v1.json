@@ -1,0 +1,274 @@
+{
+  "engine": "results/arena-openings-v1/reference/assets/stockfish14",
+  "brain": "results/local-v7-alias-attack-private-replay-2026-11-27-v1/parent/brain",
+  "model": "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model",
+  "id": "local-v7-persistent-line-plans-2026-11-27-v1",
+  "pins": {
+    "benchmarks/v7_line_plans/study.py": "593ec9095d89c5707a2b83fc5c3ae3a1f63f733f1b9c5eec1a98cebca24b4be3",
+    "benchmarks/v7_line_plans/line.hpp": "c60b9d76312efcc922b3cb478157a7d3f330ddef1946fd3feffb9b1f35313e7b",
+    "benchmarks/v7_line_plans/contract.cpp": "0baf5063a832972ba2d2f190b87a64ee8d231d9f74a174497310978e022bff97",
+    "benchmarks/plans/local-v7-king-offer-games-2026-11-27-v1.json": "d10811dddcf00515d36670899ad5b6c257ff46121b492d6d4e554e6dd5d32b05",
+    "dist/fogitos-v7-tactical32.zip": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258",
+    "benchmarks/v7_committed_defender/response.hpp": "1564889b67364df0ee4c42b8fbfe9831eb2fe316d47c733e15fe7d1e84674af7",
+    "benchmarks/v5_deadline_reserve/player.py": "75e573f90c495459b8f3d0c8bcaabb9b37b05aa8f2e89aaa6a8d1caa9b64fed0",
+    "benchmarks/v6_live_forks/controller.py": "94419385acce326c232f0f91b189348133836e4baefd50056930384c57026564",
+    "benchmarks/v6_live_forks/family.py": "fc6a2d95be5974985a0212e44b68cc2d87379651b6f8e094edbc91e16d5703cf",
+    "benchmarks/overflow_fork/family.py": "2190327f9c7d1cddc5b21522c0c2fe0addd2cc5c35dd1a511f772419f3075aa0",
+    "benchmarks/v6_tactical_sampler/verify_release.py": "bb5481a490cf5e832d8e9a603c895c6cb1bb9f4c1b9a8120a210eb2cb211f46a",
+    "benchmarks/v6_tactical_sampler/server.py": "a131095931bb6b83445f44420ed12d5d7349f0a6c057f350d8b070ccec6cd964",
+    "benchmarks/v6_tactical_sampler/cpu_model.py": "47c01642f59e391d33fe5aca66b0ba0da11cb3f248ff23c817d5b3567428828f",
+    "benchmarks/v6_simulated_belief/data.py": "946fc88b3c90b17ff109dbcf75b7b5ba8b39d75cec29f95ee0d117919bde47ed",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "results/local-v7-alias-attack-private-replay-2026-11-27-v1/parent/brain": "14b4db3dc4ff3a2b1d6ba3872724433476f9f7086de17b5b10d5e67424d8a8d8",
+    "results/arena-openings-v1/reference/assets/stockfish14": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model/0.npz": "430364bd44217dc6ec5fdbf24b6b7d2ce55b02c81c52b95ac90f0b66ff6d71a0",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model/1.npz": "d10d54f560b08b2fd8f2a4b109b1ec9e7d9cb112caa8a30858b6d22ac2c46002"
+  },
+  "selection": [
+    {
+      "seed": 3725200001,
+      "opening": []
+    },
+    {
+      "seed": 3725202049,
+      "opening": [
+        "b1c3",
+        "c7c5",
+        "c3d5",
+        "b7b5"
+      ]
+    },
+    {
+      "seed": 3725204097,
+      "opening": []
+    },
+    {
+      "seed": 3725206145,
+      "opening": [
+        "c2c3",
+        "g8h6",
+        "g1h3",
+        "h6f5"
+      ]
+    },
+    {
+      "seed": 3725208193,
+      "opening": []
+    },
+    {
+      "seed": 3725210241,
+      "opening": [
+        "c2c4",
+        "g8f6",
+        "g1f3",
+        "e7e6"
+      ]
+    },
+    {
+      "seed": 3725212289,
+      "opening": []
+    },
+    {
+      "seed": 3725214337,
+      "opening": [
+        "g2g3",
+        "b8a6",
+        "f1h3",
+        "a6b4"
+      ]
+    },
+    {
+      "seed": 3725216385,
+      "opening": []
+    },
+    {
+      "seed": 3725218433,
+      "opening": [
+        "d2d3",
+        "f7f5",
+        "e2e4",
+        "g8h6"
+      ]
+    },
+    {
+      "seed": 3725220481,
+      "opening": []
+    },
+    {
+      "seed": 3725222529,
+      "opening": [
+        "g1f3",
+        "c7c6",
+        "d2d3",
+        "g7g5"
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "seed": 3725400001,
+      "opening": []
+    },
+    {
+      "seed": 3725402049,
+      "opening": [
+        "f2f4",
+        "c7c6",
+        "b2b3",
+        "e7e6"
+      ]
+    },
+    {
+      "seed": 3725404097,
+      "opening": []
+    },
+    {
+      "seed": 3725406145,
+      "opening": [
+        "g1f3",
+        "b7b6",
+        "d2d3",
+        "d7d5"
+      ]
+    },
+    {
+      "seed": 3725408193,
+      "opening": []
+    },
+    {
+      "seed": 3725410241,
+      "opening": [
+        "f2f3",
+        "b8a6",
+        "g2g4",
+        "b7b6"
+      ]
+    },
+    {
+      "seed": 3725412289,
+      "opening": []
+    },
+    {
+      "seed": 3725414337,
+      "opening": [
+        "b2b3",
+        "b8c6",
+        "d2d3",
+        "g7g5"
+      ]
+    },
+    {
+      "seed": 3725416385,
+      "opening": []
+    },
+    {
+      "seed": 3725418433,
+      "opening": [
+        "c2c3",
+        "e7e5",
+        "b2b3",
+        "b7b6"
+      ]
+    },
+    {
+      "seed": 3725420481,
+      "opening": []
+    },
+    {
+      "seed": 3725422529,
+      "opening": [
+        "e2e3",
+        "d7d6",
+        "f2f3",
+        "c8f5"
+      ]
+    },
+    {
+      "seed": 3725424577,
+      "opening": []
+    },
+    {
+      "seed": 3725426625,
+      "opening": [
+        "e2e3",
+        "b8a6",
+        "c2c4",
+        "b7b6"
+      ]
+    },
+    {
+      "seed": 3725428673,
+      "opening": []
+    },
+    {
+      "seed": 3725430721,
+      "opening": [
+        "g2g3",
+        "g8f6",
+        "g3g4",
+        "d7d6"
+      ]
+    },
+    {
+      "seed": 3725432769,
+      "opening": []
+    },
+    {
+      "seed": 3725434817,
+      "opening": [
+        "f2f4",
+        "g8f6",
+        "e2e4",
+        "f6h5"
+      ]
+    },
+    {
+      "seed": 3725436865,
+      "opening": []
+    },
+    {
+      "seed": 3725438913,
+      "opening": [
+        "b2b3",
+        "d7d5",
+        "b1c3",
+        "b7b6"
+      ]
+    },
+    {
+      "seed": 3725440961,
+      "opening": []
+    },
+    {
+      "seed": 3725443009,
+      "opening": [
+        "b2b4",
+        "g7g5",
+        "b4b5",
+        "d7d5"
+      ]
+    },
+    {
+      "seed": 3725445057,
+      "opening": []
+    },
+    {
+      "seed": 3725447105,
+      "opening": [
+        "g1h3",
+        "d7d6",
+        "f2f4",
+        "c8e6"
+      ]
+    }
+  ],
+  "modelSeed": 177510001,
+  "orderSeed": 177520001,
+  "bootstrapSeed": 177530001,
+  "lanes": 2,
+  "design": "Consider three playable policies: ordinary; use a hidden slider with our own movable blocker on the enemy king line; use one with an enemy movable blocker. During the first 18 own decisions the latter two also value hidden-slider control of neighboring king squares. Pay the ordinary solver utility gap in full, never increase immediate represented king-loss mass or reduce terminal winning mass, and require a positive net premium. Source specifies the fixed geometry and 0.20 maximum utility premium. The plan can respond at every own turn; an unsupported or unfinished scoring pass retains the completed choice. All subsequent decisions are ordinary v7.",
+  "selectionDesign": "Each of 12 independent seed blocks plays all three plans in both colors from the same openings, once against the frozen release-source defender and once against a simulated opponent using the moving side\u2019s ordinary search reply probabilities. In both kernels both seats execute the release search with its real 180+2 adaptive clock throughout. The acting side reads only its own private search and observations. Until attacking turn 18, both kernels calculate both replies on every supported exchange. For the solver kernel only, the simulated defender draws from the projected law on modeled roots that produced its post-move sight and exact available menu, receiving no actual board. Unsupported histories and all later turns use ordinary v7. Both kernels retain the actual committed action in both workers across turns. Compare terminal score on all 144 games. Equal workers, clocks, readouts and limits; differing lines may consume different work. Conditional solver probabilities are an approximation, including uniform probabilities at unexpanded defender nodes. Log coverage and whether substituting the defender really changed the move.",
+  "freeze": "Select separately per seat and kernel from the same three plans. A nonordinary plan must beat that kernel\u2019s ordinary plan by at least two of 12 points and actually change at least one decision in four games. Rank eligible plans by total terminal points; break exact ties by prepare then pin. If the target selects ordinary for both seats, stop. Screen any nonordinary target against ordinary v7 even when the solver made the same selection. Interpret a target-model advantage only when the solver kernel changed at least one defending reply in at least six of twelve blocks for the selected target plan in each active seat.",
+  "assessmentDesign": "Freeze both configurations before playing fresh games. 24 seed blocks, half standard starts and half previously unused four-ply openings. Each plays both colors for both selected plans and ordinary against unrestricted submitted v7 release source. Identical per-seat policies reuse exactly one outcome per seed and color. All clocks 180+2, normal solver time. Compute points, W/D/L, forfeits, switches and intervals by resampling entire color-paired seed blocks. Strength screen requires >=60% and strictly positive paired lower 95% bound over ordinary. A target-specific claim additionally needs the lower bound over the solver-selected policy above zero and the selection coverage gate. A pass earns independent Linux verification. The 85% goal needs its own 400-game normal-clock confirmation and replication.",
+  "resources": "Two local timed lanes under the compute slot. One block at a time with randomized arm order, stop admissions on an error or forfeit and keep partial receipts. Fixed-work parity and synthetic geometry tests precede normal-clock simulations. Originals never overwritten."
+}

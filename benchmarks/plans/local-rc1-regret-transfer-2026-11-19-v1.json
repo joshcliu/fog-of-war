@@ -1,0 +1,13 @@
+{
+  "id": "local-rc1-regret-transfer-2026-11-19-v1",
+  "parent": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1",
+  "panels": {
+    "deadline": "results/sketch5-v5-deadline-only-2026-11-19-v1/match",
+    "paired": "results/sketch5-rc1-paired-hidden-replies-2026-11-19-v1/match"
+  },
+  "engine": "reference/assets/stockfish14",
+  "hypothesis": "Conditioning on a new private observation can invalidate earlier accumulated regrets at an information set. Preserve the harvested blueprint, tree, current policy and exploration statistics; start regret accumulation again immediately after registering surviving information sets and before fresh-root expansion.",
+  "selection": "Only the exact reserve RC1 seat; 10 distinct seeds in each panel, chosen by stable hashed priority on panel, game ID and decision index. Select at most one turn per seed. Eligible histories reach own decision 7 through 16 with 12 or more live carried roots and no previous overflow, fallback or belief larger than 8192. Do not use results or true boards to select.",
+  "comparison": "Two isolated identical worker copies receive the same native seed, own historical actions and exact private views. Each call runs 24 fixed refinement rounds plus ordinary settling on the local native SF14. Disable intervention in both copies before the selected turn; compare pre-intervention search summaries and policy, selected-turn root counts, positive rebased mass, total variation in final play distribution, and different selected moves. Verify disabled parity with an independently compiled pristine RC1. No true boards enter either worker. Scores are diagnostic only.",
+  "gate": "Require complete agreement of baseline parity, every prefix, and selected-turn root beliefs and inherited structure; require at least five selected turns with positive carried regret and at least one different played distribution (TV > 0.01). Below gate, no strength study. Above gate, register 50 fresh balanced games each against RC1 and submitted v5; proceed to replication only on the frozen protocol scores."
+}

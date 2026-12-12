@@ -1,0 +1,33 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-10",
+ "id": "arena-route-v12rc15-fresh-def-2026-12-10-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc15",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponent": "release/v12-def (rc9 with the lines off, the fog-bound twin)",
+ "arms": {
+  "R10": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc10"
+  },
+  "RC15": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc15"
+  }
+ },
+ "pairsPerArm": 100,
+ "firstSeed": 3000000001,
+ "question": "Does v12-rc15 as packaged score higher than v12-rc10 as packaged against the twin on fresh seeds, as it did in the 50 pairs of runs/v12fog-confirm-def?",
+ "rationale": "Written at 09:45 UTC on 2026-12-10 before any game of this run and before the board-told leg was read. In the twin leg RC15 read +14.0 [+1.5, +25.5] over R10. Two reasons not to take that at its face: (1) it is the largest of the four readings so far of two candidates (RC15 -1.5 and RC16 +0.5 against v9, RC16 +4.5 against the twin), and the same term on rc11's settings (BC25 of the fog screen, same opponent) read -1.0 [-14.0, +11.5]; (2) its reference drew low: R10 scored 42.5% where the same package scored 52.8% over 100 pairs (runs/v12rc10-confirm-def), and 46% as White where R10 and R11, whose White play is the same settings, score 50 to 63% in eighteen earlier readings but one. So one fresh sample is owed before anything is said about strength.",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5. Runner: src/runner.py, 62 lanes; the speed rule applies. Started by src/queue-rc15-fresh.sh when the confirmation queue has ended.",
+ "stopping": "All 400 games are played unless the host script stops the runner under the speed rule (opponent under 1,100 expansions per search second twice in a row over at least 20 games started in the last ten minutes), recorded as an early stop. It is not started if the board-told leg is incomplete, has a failure, or puts RC15 wholly below R10 (mean plus 1.96 standard errors under zero): by the confirmation plans that withdraws RC15.",
+ "reading": "First moves by arm and colour; attacks from the fog given and unanswered; then RC15 minus R10 as a paired difference with its interval, by colour; the fresh 100 pairs ALONE, and pooled with the twin leg's 50 pairs.",
+ "decision": "RC15 is called a gain against the twin only if the fresh 100 pairs alone read +4 or more and the 150 pairs pooled have an interval clear of zero. Otherwise the twin leg's +14 is recorded as a high draw and RC15 stands as level. Whether it is OFFERED stays with the confirmation plans' rule (no failure, no leg wholly below zero, pool of the three legs zero or above), except that a fresh reading of -4 or below withdraws the offer. Nothing is uploaded by me.",
+ "limits": "100 pairs resolve about eight points. R10 and RC15 also differ in worker build (fast72 against fast91, whose other terms are off), so this compares packages, not the term alone. The twin is our own family and answers attacks from the fog more often than arena teams do."
+}

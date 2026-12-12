@@ -1,0 +1,39 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-07",
+ "id": "arena-route-v12-rc10-confirm-def-2026-12-07-v2",
+ "question": "As they would be uploaded, are v12-rc10 (rc9 without the White opening line, with the no-repeat rule) and v12-rc11 (the same without the Black line as well) at least as good as v12-rc9 against an opponent of our own strength that defends the opening?",
+ "rationale": "rc9 in the arena after 89 games (05:48 UTC on 2026-12-07): performance 1895 [1830, 1965] against v11's 1941; its White line (1.d4 d5 2.Qd3) won none of 45 White games at once, and against ranks 13 to 25 it scores 47% of 18 as White against 61% as Black. Locally against the same build without lines (v12rc9-lines-vs-def, 200 games an arm): both lines 47.5%, White line only 47.8% (as White 49.5% against 57.0%), Black line only 52.8%, no lines 51.0%. The no-repeat rule (worker fast72, FOW_NO_REPEAT=2) scored +4.3 [-3.5, +12.0] against v9 with the draws cut from 45 to 18 and +1.5 [-7.0, +10.2] against v12-def. Each change was measured alone and on a build without the other; the package as a whole has only a zip check and a six-game smoke. Added for v2 (06:10 UTC): rc9's 28 saved arena games against top-20 teams and its record by colour and rank. As Black rc9 scored 0 of 5 against the top twelve, 61% of 18 against ranks 13 to 25 and 93% of 21 below; v11 without a line 28% of 32, 76% of 31 and 81% of 37. In the nine saved games in which a top-20 team opened 1.d4 the Black line (1...c5 2.d5 e6 ... Qa5) scored one win and eight losses, one with the queen taken on a5 at move 12; rc9 loses its queen at once 0.21 times a game in those 28 games, v11 0.10 over 152. So the Black line gains at the bottom of the table and may cost against the top twenty-five; locally it was 52.8% against 51.0% (no difference).",
+ "intervention": "Three packages on the same seeds, each as packaged (nothing set by the plan). Arm R9: release/v12-rc9 (live in the arena; White line qh, Black line eb, worker fast69). Arm R10: release/v12-rc10 (zip sha256 47627580...291f; worker fast72, rc9's settings plus FOW_NO_REPEAT=2 and FOW_LINE_WHITE=none). Arm R11: release/v12-rc11 (zip sha256 75bada3c...a022; rc10 with FOW_OPENING_LINES=0: no scripted line in either colour; opening defence and no-repeat rule as rc10).",
+ "arms": {
+  "R9": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc9"
+  },
+  "R10": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc10"
+  },
+  "R11": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc11"
+  }
+ },
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc10",
+ "opponent": "release/v12-def: v12-rc9's files with FOW_OPENING_LINES=0 by default (rc9's worker and opening defence, no scripted line). It stands for the arena's teams that do not fall for the lines.",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "pairsPerArm": 100,
+ "firstSeed": 2906000001,
+ "stoppingRule": "Play all 600 games; arms interleaved by pair. Stop for review on any worker failure or forfeit.",
+ "reading": "Per arm: points with a paired bootstrap interval, failures, lowest and median final clock, draws. R10 minus R9, R11 minus R9 and R11 minus R10 on shared seeds (study_pairs.py), and by colour (lines_report.py). The rule's own log in R10 and R11 (repeat_read.py). Hazards beside the score (study_sides.py). When the run ends, the arena record of rc9 by colour and opponent rank is read again (arena_record.py and the colour table; public data, one request every 2.5 s).",
+ "selection": "Each of R10 and R11 is fit to hand to the owner if it has no failure or forfeit, no final clock under 10 s, and its difference to R9 is zero or more; a difference below zero with an interval that includes zero gets a second sample of 100 pairs on fresh seeds, pooled; an interval wholly below zero withdraws that build. Which of the two is recommended is not decided by this run (the Black line's local effect is inside its noise) but by the arena, fixed now: take rc9's Black games against teams ranked 1 to 25 in the record at reading time and the score v11's rates by rank band (top five, 6-12, 13-25) would give on the same games. If rc9 is 10 points or more below that: rc11 (no line). If it is less than 5 points below: rc10 (Black line kept). Between 5 and 10: rc11 if R11 minus R10 here is zero or more, else rc10. Both zips go to dist/ either way and the owner chooses. This run does not test TOP5_GOAL.md's criterion 1 (65% with the lines off), which neither build claims, nor criterion 2 as written (against v11, v10, v9 and v8): those builds are the only opponents that fall for the White line (46 of 100 White games won at once against v11), so a build without it must score lower against them while the arena shows none of 45.",
+ "limits": "200 games an arm resolve about eight points either way. One opponent, our own build: it shows what the White line costs against a defender and what the no-repeat rule adds there, not how either does against the arena's top twelve. The arena decides whether the change carries; the lines carried at about 0.2 of their local Elo.",
+ "supersedes": "arena-route-v12-rc10-confirm-def-2026-12-07-v1 (sha256 7a52b700...5264), registered an hour earlier with arms R9 and R10 only; no game was played under it. v2 adds arm R11 on the same seeds and the rule for choosing between R10 and R11."
+}

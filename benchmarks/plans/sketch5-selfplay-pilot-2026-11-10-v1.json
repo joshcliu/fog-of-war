@@ -1,0 +1,251 @@
+{
+  "id": "sketch5-selfplay-pilot-2026-11-10-v1",
+  "status": "registered",
+  "output": "results/sketch5-selfplay-pilot-2026-11-10-v1",
+  "runner": "benchmarks/selfplay_foundation/run_pilot.py",
+  "hypothesis": "A private-history recurrent PPO policy learns useful Fog of War play directly through outcome-only self-play, without enumerated beliefs or a Stockfish teacher.",
+  "authorization": "User requested a new architecture including RL self-play, granted useful Sketch5 CPU/GPU compute, and authorized autonomous research. This bounded learning pilot precedes stronger-opponent and arena checks.",
+  "foundation": {
+    "gate": "results/sketch5-selfplay-foundation-2026-11-10-v3/gate.json",
+    "sha256": "6333d2138cf4ed73037584ae2f2f45591e27ef1bbc4ff4eb217c2cd7e6c1cd0d",
+    "plan": "benchmarks/plans/sketch5-selfplay-foundation-2026-11-10-v3.json",
+    "planSha256": "986eb6ac870bebbb085093b3a9e08bdeee8df41212a52187e961a02cf666305e",
+    "contractsPassed": 15,
+    "rolloutBatch64DecisionsPerSecond": 1266.8080141306787,
+    "rolloutIsNotOptimizerThroughput": true
+  },
+  "resources": {
+    "profile": "Existing remote_worker --gpu-pilot; new authorized study, no historical attacker runner",
+    "gpuUuid": "GPU-f0b57ac4-0f17-b0ce-950e-bbcc657db849",
+    "gpuAllocatorGiB": 8,
+    "aggregateRssWatchdogGiB": 32,
+    "cpuAffinity": [
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255
+    ],
+    "gpuAdmission": "Registered GPU must have no compute process, <=256 MiB used and <=5% utilization; no alternate device or process eviction.",
+    "locks": [
+      "source",
+      "compute",
+      "gpu"
+    ],
+    "nice": 10
+  },
+  "runtime": {
+    "python": ".venv-attacker-v1/bin/python",
+    "freezeFile": "results/sketch5-attacker-v2-2026-10-26/environment.txt",
+    "freezeSha256": "caa38ee57f806fdf793b1e72ce449b951786371757fc897cf8e920c7075cf24a",
+    "installOrModifyEnvironment": false
+  },
+  "wallSeconds": 7800,
+  "outerWallSeconds": 9000,
+  "workAllocation": "Sequential independent training seeds on one allocated GPU; 64 simultaneous simulation environments within a process. Held-out comparisons are unclocked diagnostics, not parallel timed strength games. No source upload while lock held.",
+  "contracts": {
+    "suite": "tests/test_selfplay_learning.py",
+    "preparedTests": 12,
+    "timeoutSeconds": 600,
+    "seedRange": [
+      74710001,
+      74710603
+    ],
+    "mustPassBeforeTraining": true
+  },
+  "model": {
+    "memory": 128,
+    "spatialChannels": 32,
+    "actionSquareEmbedding": 8,
+    "parameters": "Frozen implementation hashes below",
+    "inputs": "Own private observations, own moves and privately derived legal actions only",
+    "privilegedCritic": false
+  },
+  "training": {
+    "targetDecisions": 250000,
+    "wallSecondsPerSeed": 3300,
+    "gamesPerBatch": 64,
+    "batchPlayers": 4,
+    "epochs": 4,
+    "learningRate": 0.0003,
+    "lambda": 0.95,
+    "gamma": 1.0,
+    "clip": 0.2,
+    "entropyWeight": 0.01,
+    "maxKl": 0.03,
+    "gradientNormCap": 0.5,
+    "maxEpisodePlies": 1024,
+    "batchWallSeconds": 120,
+    "updateReserveSeconds": 180,
+    "checkpointDecisions": [
+      25000,
+      100000,
+      250000
+    ],
+    "policyOpponent": "Current unchanged behavior weights for both sides within each complete batch",
+    "reward": "Sparse terminal outcome only, player-specific +1/0/-1",
+    "partialBatchRule": "Any cutoff/integrity failure preserves partial evidence, aborts the study, and does not train or assign a draw",
+    "timeStopRule": "Stop before a new batch when the registered reserve is insufficient; retain and evaluate the last complete update for BOTH fixed seeds; report exact unequal step counts; no best-checkpoint selection"
+  },
+  "trainingSeeds": [
+    {
+      "modelSeed": 75010001,
+      "optimizerSeed": 75110001,
+      "gameSeedStart": 75200000,
+      "gameSeedEnd": 75399999
+    },
+    {
+      "modelSeed": 75010002,
+      "optimizerSeed": 75110002,
+      "gameSeedStart": 75400000,
+      "gameSeedEnd": 75499999
+    }
+  ],
+  "evaluation": {
+    "output": "results/sketch5-selfplay-pilot-2026-11-10-v1-evaluation",
+    "checkpoints": [
+      "initial",
+      "final"
+    ],
+    "opponents": [
+      {
+        "style": "uniform",
+        "seeds": [
+          75510001,
+          75510002,
+          75510003,
+          75510004,
+          75510005,
+          75510006,
+          75510007,
+          75510008,
+          75510009,
+          75510010,
+          75510011,
+          75510012,
+          75510013,
+          75510014,
+          75510015,
+          75510016,
+          75510017,
+          75510018,
+          75510019,
+          75510020,
+          75510021,
+          75510022,
+          75510023,
+          75510024,
+          75510025,
+          75510026,
+          75510027,
+          75510028,
+          75510029,
+          75510030,
+          75510031,
+          75510032
+        ]
+      },
+      {
+        "style": "capture",
+        "seeds": [
+          75510101,
+          75510102,
+          75510103,
+          75510104,
+          75510105,
+          75510106,
+          75510107,
+          75510108,
+          75510109,
+          75510110,
+          75510111,
+          75510112,
+          75510113,
+          75510114,
+          75510115,
+          75510116,
+          75510117,
+          75510118,
+          75510119,
+          75510120,
+          75510121,
+          75510122,
+          75510123,
+          75510124,
+          75510125,
+          75510126,
+          75510127,
+          75510128,
+          75510129,
+          75510130,
+          75510131,
+          75510132
+        ]
+      }
+    ],
+    "colors": "Both per seed for every model/opponent",
+    "expectedGames": 512,
+    "wallSeconds": 1200,
+    "batchWallSeconds": 120,
+    "maxEpisodePlies": 1024,
+    "bootstrapSeed": 75519901,
+    "learningGate": {
+      "minEachTrainingSeedGain": 0.05,
+      "minMeanGain": 0.1,
+      "maxOpponentRegression": 0.05
+    },
+    "rule": "Report all initial/final comparisons, every failure and matched pair interval. Same held-out seeds intentionally compare frozen checkpoints; never train/tune on them. Both independent training seeds must improve; no best-of-seeds selection. This is an exploratory learning gate, not statistical proof of arena strength.",
+    "postGate": "If the diagnostic learning gate passes, preselect first training seed final checkpoint for separately preregistered CPU wire safety and fresh historical-population screens; second seed is replication evidence. No automatic strength launch or submission."
+  },
+  "stoppingRule": "Stop on a test, privacy, illegal-action, nonfinite, seed-allocation, runtime, source, resource or infrastructure failure; preserve all partial work, no rerolls. A failed learning gate means document failure and design a new bounded hypothesis, not select an intermediate checkpoint by its outcomes.",
+  "defaultChanged": false,
+  "arenaUpload": false,
+  "newStrengthGames": 0,
+  "hashes": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/selfplay_foundation/evaluate_pilot.py": "7640fa5e11fe32bb10cb6b8286da345ff4d155cd061ffb121ff02fd0a32c5705",
+    "benchmarks/selfplay_foundation/preflight.py": "6e468dc059ec531419839752d2799042595166db354b25e3f8ba3a7f2cdcb583",
+    "benchmarks/selfplay_foundation/run_pilot.py": "629205ad9d97ac1f6d40b83e362d0796fb0d9c6a0801e9c21a531489e3110881",
+    "benchmarks/selfplay_foundation/sim_probe.py": "80af215022c27feda3b0e7d7cfd282251d2b1903fdebb816e43138dc0ee91087",
+    "benchmarks/selfplay_foundation/train_pilot.py": "55ac07f430894bc9300992cc014469737183325c265c0f84d2b652da40b83485",
+    "research/selfplay/__init__.py": "1b18956dcd32ce5c03b9ff25bc10a268b630829038104b889711b41e0897cb36",
+    "research/selfplay/bot.py": "1badafbe07af31eac9c2f3e511f2253988a44331c9541a6541344f5476da8bdf",
+    "research/selfplay/collect.py": "a3f5cc91a1ce7b62fbb98254fe0300ef05528e7b82dfd7bc5fbc1cd89ec22f4b",
+    "research/selfplay/environment.py": "39fb98268027e3ca5788a5f9641e7e671962c8722fccca9301395d9f9c3cd783",
+    "research/selfplay/episodes.py": "ab0a9d3babbe4394769cbb4c8d20884ecad5f93bd50879a7e18fe3bd3af55a46",
+    "research/selfplay/evaluation.py": "64779f40739e77865c42da43b910742de7b936360e52d39d07f2196caf455508",
+    "research/selfplay/learner.py": "b27157e5feeae0973bc5f31ec6445085bee073746e3574d12f43d646e3b5bb7c",
+    "research/selfplay/model.py": "dffeae7614d6c70e8defb20ce7cc1f3f132bea07742b4f6ec187811d7c0bc590",
+    "research/selfplay/optimization.py": "8cebe0be47c77e60e16f3595651c786487cccacb858b5278574133b907ce8016",
+    "research/selfplay/private.py": "72896c5219fc228ce8d7e9841f5ae1b05ec2ce5c1abe463002881f5ff46518fb",
+    "research/selfplay/returns.py": "348730fb4e3b70d97de4bdd35868790e8d7a18695c0f22c2c5dd3cebbf7468fd",
+    "scripts/remote_compute.py": "c9801993c8c40286cfde37a7c4f820953a2d80e8f28b44a4da76e9ad6f9f8e53",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "tests/test_selfplay_foundation.py": "dd236cdd6e3c680a8ac8410264df594ed740dc5d5661213b2ea955538ad60cbc",
+    "tests/test_selfplay_learning.py": "42a14968669ae04b411f6415bf50aa6c2d293529fa920e7a7e2879835a639864",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a"
+  },
+  "dispatchCommand": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=10s",
+    "9000s",
+    ".venv-attacker-v1/bin/python",
+    "-u",
+    "benchmarks/selfplay_foundation/run_pilot.py",
+    "--plan",
+    "benchmarks/plans/sketch5-selfplay-pilot-2026-11-10-v1.json"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-08",
+ "id": "arena-route-v12-undo-def2-2026-12-08-v3",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-mr2",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponent": "release/v12-def: v12-rc9's files with FOW_OPENING_LINES=0 by default, playing in the fog. The opponent of criterion 1 of TOP5_GOAL.md.",
+ "arms": {
+  "R11": {
+   "env": {}
+  },
+  "U": {
+   "env": {
+    "FOW_KING_CHECK": "0",
+    "FOW_KING_OPENING": "0",
+    "FOW_NO_REPEAT": "0"
+   }
+  },
+  "GGU": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_WEIGHT_TOP": "0",
+    "FOW_ROOTS_EVEN": "0.5",
+    "FOW_GADGET_KL": "0.15",
+    "FOW_KING_CHECK": "0",
+    "FOW_KING_OPENING": "0",
+    "FOW_NO_REPEAT": "0"
+   }
+  }
+ },
+ "pairsPerArm": 200,
+ "firstSeed": 2930000001,
+ "question": "Second sample of the undo screen (runs/v12-undo-def, plan arena-route-v12-undo-def-2026-12-07-v2). There arm GGU (Greek Gift's root recipe and priced choice with our king check, opening check and no-repeat rule switched off) scored 55.2% against release/v12-def, +10.2 [+1.8, +18.2] over R11 on shared seeds, which by that plan's rule earns it a second sample on fresh seeds. Does the gain hold on seeds that did not select it, and is it their recipe or only the removal of our layers (arm U, +6.8 [-0.8, +14.2] in the screen)?",
+ "rationale": "GGU was the best of five arms, and the screen's reference arm was low: R11 scored 45.0% there against 48.4% over the 1,400 games it has played against this opponent in six studies. A selected arm against an unlucky reference overstates itself; on 2026-12-07 king aversion showed +4.5 and +3.8 in two samples of 100 pairs and -4.6 in the third. So the second sample is 200 pairs, twice what the screen's rule asks, and is also read by itself. U is played beside GGU because the screen's two contrasts for the layers (U minus R11 +6.8, GGU minus GG +7.8) were alike while the recipe added little on top (GGU minus U +3.5 [-5.0, +11.8]): if a gain is real it may belong to the layers and not to the recipe, and then the smaller change is the candidate.",
+ "intervention": "Candidate release/v12-mr2 (worker fast83, rc11's settings; equal to rc11 in arm R11), the screen's package, unchanged. U: FOW_KING_CHECK=0, FOW_KING_OPENING=0, FOW_NO_REPEAT=0. GGU: FOW_POSTERIOR_ROOTS=warm, FOW_WEIGHT_TOP=0, FOW_ROOTS_EVEN=0.5, FOW_GADGET_KL=0.15 with U's three settings. Exactly the screen's arms of the same names.",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena. Runner: src/runner.py. 44 lanes (cores 0-79 and 84-91 with their sibling threads), which leaves 80 threads to the other users; 62 lanes if their load falls under 30 threads' worth.",
+ "stoppingRule": "Play all 1,200 games; arms interleaved by pair. Stop for review on any worker failure or forfeit. Speed rule (v3): the opponent bot's speed over the games started in the last ten minutes (expansions per search second in own moves 1 to 12; 2,344 on a quiet host) is read about every ten minutes; under 1,100 on two readings in a row the runner is stopped until the load falls. A stopped run resumes on the same plan and folder and plays only unplayed pairs. The whole run's speed is reported, with each arm's difference from R11 in the slower and the faster half of games.",
+ "reading": "Per arm: points with a paired bootstrap interval, failures, lowest and median final clock, draws. GGU minus R11 and U minus R11 on this sample's 200 pairs, and pooled with the screen's 100 pairs (pool_pairs.py). GGU minus U on the 300 pairs. Each arm also against R11's level over all its games against this opponent. From the games (study_sides.py): king steps onto mines, how lost games ended. Search speed of the run (speed_split.py).",
+ "selection": "GGU goes on if both hold: the pool of 300 pairs is +5 points or more over R11 with a paired interval clear of zero (the screen's rule), and this sample alone is +3 or more. If the pool passes and this sample alone is under +3, GGU is closed as the spread of a selected arm. U goes on if this sample alone is +5 or more over R11 with an interval clear of zero (it was not selected by the screen's rule, so the screen's pairs do not count for it). If both go on and GGU minus U over the 300 pairs has an interval that includes zero, U is the candidate (the smaller change) and GGU is kept as its variant; if only one goes on, that one. Going on means: read against the sparring opponent on fresh seeds, registered then, before anything is packaged; a clear loss there stops it. An arm at -5 or below with an interval clear of zero is closed. Anything else: closed as flat, and the screen's +10.2 is recorded as not repeated. No final clock under 10 s and no failure in any case.",
+ "limits": "One opponent of our own family. 200 fresh pairs resolve about six points; the pool about five. The three layers are switched off together: which of them matters is not separated here and is the next study only if an arm goes on. The screen's arms GG, GGUM and GGUT are not replayed (GG +2.5, flat as in 1,000 earlier games; mirror boards and their clock added nothing to GGU, -2.2 and -6.2, and GGUT had a 9 s final clock).",
+ "amendments": [
+  "v2, 2026-12-08 09:54 UTC, before any game: the start condition 'only on a quiet host (others under 60 threads' worth twice, five minutes apart)' is replaced by a direct speed rule on fewer lanes. Reason: the other user's batch has run for twelve hours and still takes 60 to 100 threads' worth (eight readings, 09:47 to 09:52 UTC); the condition existed to keep the bots at their usual search speed, and that is now measured and enforced directly (44 lanes, floor 1,900 expansions per search second). Arms, sizes, seeds and the selection rule are unchanged.",
+  "v3, 2026-12-08 10:30 UTC, at 183 of 1,200 rows, no score read: the speed floor is lowered from 1,900 to 1,100 expansions per search second (the first screen's floor), and 'restart on fewer lanes' becomes 'stop until the load falls'. Reason: at about 10:15 UTC the other user's batch went from 40-100 to about 230 running threads; with that many, every core is shared whatever our lane count, so fewer lanes cannot restore the bots' speed (readings 2,235 at 10:11, 2,002 at 10:20, 1,516 at 10:30), and a hold has no foreseeable end (the batch has run for thirteen hours). The three arms of a seed pair are played side by side, so the load is shared within a pair. Arms, sizes, seeds and the selection rule are unchanged; an arm that goes on is still read against the sparring opponent first."
+ ]
+}

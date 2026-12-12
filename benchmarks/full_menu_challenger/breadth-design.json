@@ -1,0 +1,10 @@
+{
+  "id": "local-budgeted-observation-breadth-2026-11-17-v1",
+  "origin": "benchmarks/full_menu_challenger/continuation-design.json",
+  "seed": 830117001,
+  "cases": "All ten registered first-move interventions. Every action and two fresh draw seeds. The 80 terminal results have been read, so this is an engineering comparison with retrospective decision scoring.",
+  "arms": "Use the same modeled opponent, current roots and two private observations. Baseline solves the seven largest next-view groups plus one probability-proportional tail draw, using a cold Stockfish per group. Challenger solves the 15 largest plus one tail, with isolated UCI resets. For small supports enumerate all groups. Each group gets at most 16 roots, 128 equilibrium passes, up to 64 expansions; root utilities retain terminal mass. The same history gets the same solver seed in both arms even if its rank changes. Counterbalance arm order. Timings include building the transition distribution independently for each arm, search, initialization and shutdown. No opponent or outcome features enter the selector.",
+  "engineeringGate": "At least 1.75 times as many total completed conditional solves, both arms complete on all actions, median ratio of complete selector wall times <=1 grouped by opening, and strictly more of the 76 realized next histories explicitly searched (average over the two draws). Count missing/terminal views explicitly. Report time distribution. The research implementation does not enforce an individual move hard deadline.",
+  "playingGate": "Pick the challenger move only when both draws prefer it. Report both new selectors against both terminal opponents, clustered by opening. To warrant a fresh clocked player study require the broader selector to beat both native and the eight-group control on each defender, with both pooled opening-bootstrap lower bounds >0; retrospective results alone cannot establish strength. Stop after this single width comparison. No rerolls, release changes or uploads.",
+  "compute": "One local worker and Stockfish thread under compute_slot, sequential paired wall timings."
+}

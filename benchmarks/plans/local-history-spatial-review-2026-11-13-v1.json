@@ -1,0 +1,18 @@
+{
+  "id": "local-history-spatial-review-2026-11-13-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-13T23:33:20.823266+00:00",
+  "output": "results/local-history-spatial-review-2026-11-13-v1",
+  "studyProtocol": "benchmarks/plans/sketch5-history-spatial-2026-11-13-v1.json",
+  "closedStatus": "results/history-spatial-status-third.json",
+  "inputPreflight": "results/local-history-spatial-preflight-2026-11-13-v1/selection.json",
+  "hypothesis": "Independent sealed artifact/split/score/cost/probability audit; no refit or inference rerun.",
+  "runner": "benchmarks/history_particles/spatial_artifact_review.py",
+  "stoppingRule": "Stop on discrepancy; retain original outputs; no adjustments to gates.",
+  "hashes": {
+    "benchmarks/history_particles/spatial_artifact_review.py": "bb46ec9fd1486b729d4d168856285ff6a93a24dfb8039c5bdfd09ad2f6f15772",
+    "benchmarks/plans/sketch5-history-spatial-2026-11-13-v1.json": "d325992ecf793e292bf4d73839e244ce045f3d97bc65c290e7c1f86e57500b65",
+    "results/history-spatial-status-third.json": "c8b25096598cbbd0369ee9ae124e3562538d9a73546d1ee7439b0f297653b5c8",
+    "results/local-history-spatial-preflight-2026-11-13-v1/selection.json": "8e63d1c89a098c16623cb7512d8f905653c70f69cf7606dcbd67f4f673ecbe9b"
+  }
+}

@@ -1,0 +1,34 @@
+{
+ "registeredAt": "2026-12-06",
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-lines15",
+ "id": "arena-route-v12-lines15-switch-2026-12-06-v1",
+ "question": "In play, does the wrapper name an opponent from its clock, how close is its estimate of the opponent's seconds to the opponent's own record, and does the switch end the line when the name is in its table?",
+ "rationale": "The owner agreed to a small trial of recognising opponents by their move times (2026-12-06: \"Yes, small trial\"). On 371 public replays the five signatures of player_lines15.py name their teams in 53 of 53 games a colour and give no other team a name after two moves, but those are the referee's clocks; a wrapper only has the gap between its own move and the next turn. Our own family has one of the five signatures (8.26 s and 7.91 s in the arena, 8.25-8.37 and 7.88-7.96 on Sketch5), so the defended build v12-def stands in for a recognisable team. This is a test of the mechanism; what goes into a switch table, if anything, is a separate decision (the lines-against-def study and the arena scan say which teams a line costs against).",
+ "intervention": "release/v12-lines15 (v12-lines14 with the recognition; settings as rc9) in two arms on the same seeds. RC: as packaged (names the opponent in the metrics, switches nothing). SW: FOW_LINES_OFF=fogitos:w,fogitos:b (the line of either colour ends once the opponent is named).",
+ "arms": {
+  "RC": {
+   "env": {}
+  },
+  "SW": {
+   "env": {
+    "FOW_LINES_OFF": "fogitos:w,fogitos:b"
+   }
+  }
+ },
+ "opponent": "release/v12-def: rc9's files with FOW_OPENING_LINES=0 (no line in either colour, defence on); first move 8.25-8.37 s, second 7.88-7.96 s on this host.",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "pairsPerArm": 40,
+ "firstSeed": 2894000001,
+ "stoppingRule": "Play all 160 games; arms interleaved by pair. Stop for review on any worker failure or forfeit by the candidate.",
+ "reading": "From the candidate's metrics, by colour and arm: the decision at which opponentTeam first reads fogitos and the share of games in which it does by our third move; any other name given; in SW the decision at which lineOff appears and whether a scripted move was played after it (none may be). The estimate's error: opponentSeconds against the opponent's own replySeconds for its first two moves (median, 95th percentile, largest; as Black the first move separately, since it also holds the start-up). Scores by arm and colour are reported with their intervals but 40 pairs resolve about 15 points.",
+ "selection": "Not an upload gate and not a strength test. The mechanism passes if the opponent is named fogitos by our third move in at least 95% of the games of each colour, no other name is given, no scripted move follows a switch, and the estimate is within 0.15 s of the opponent's record in at least 95% of the first-two-move samples that are not Black's first. If it passes, recognition can carry a table (lines off, or orders by team) whose content is the owner's call; if it fails, the estimate or the slack is changed and the trial repeated on fresh seeds before any use.",
+ "limits": "One opponent, with our own family's signature, on the test host: the arena's referee, pipes and start-up order are not reproduced, so the arena can only be read from our own moves in public replays after an upload. 160 games."
+}

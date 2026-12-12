@@ -1,0 +1,21 @@
+{
+  "id": "local-king-information-2026-11-14-v1",
+  "registeredAt": "2026-11-14T22:54:56.161361+00:00",
+  "output": "results/local-king-information-2026-11-14-v1",
+  "branch": "results/sketch5-public-shortlist-value-2026-11-14-v1",
+  "oldOrigins": "results/sketch5-public-shortlist-origins-2026-11-14-v1",
+  "supplyPlan": "benchmarks/plans/sketch5-submission-composition-2026-11-13-v1.json",
+  "hashes": {
+    "benchmarks/king_information/policy.py": "8ec3161e4b228d474da21af1dd23724674a1ebad20cd3322024a71048807b917",
+    "benchmarks/king_information/study.py": "d5a97500ba6c2940386c572c2beef13fe3db7f2b89332320903e78a875eccd38",
+    "benchmarks/plans/sketch5-submission-composition-2026-11-13-v1.json": "6745127a47c98e5d8f2d8311efeed49c1a473719ba2d5c761c00267b65cc6112",
+    "results/sketch5-public-shortlist-value-2026-11-14-v1/protocol.json": "05cfefba864045fb4b6d3e54dfb7cb81893b29e89e8185991d3dd7c6b468060f",
+    "results/sketch5-public-shortlist-value-2026-11-14-v1/rows.json": "139f3d0c26e2cb6e40b84127f9d3a1f3bd34ef0755772f796eeb93f985cc6b70",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/public_policy/private_stream.py": "7095cbb3627f91dbcc5ab57d6c30085cd85d4a4604115b8efd82baea659b1a8c",
+    "benchmarks/correction_returns/shortlist_value.py": "915c7ad16d0f2e2cbf4d7bc5e3caa8612c8b6b722838c580449b6caa29487690"
+  },
+  "design": "Estimate remaining entropy of the enemy king square within the groups of sampled boards giving the same next private observation after each move. Real decision uses only current private view, legal list and 4 to 32 distinct native worlds. Both moves must be legal in every represented world. A fixed alternative needs at least 0.25 extra bits. Reuse 1088 archived controlled continuations with sealed family splits and score zero for unsupported cases by keeping native. Independently fit the historical two-feature ridge with one extra feature (bits) on the original training set. Fix predictive switch threshold +0.025 before inspecting scores. Two switches and positive mean family-paired gain against each opponent on validation before scoring held-out test. A deployable learned selector requires positive paired 95% lower bounds vs baseline on the test and independent replication.",
+  "nativeExperiment": "Separate fresh intervention on the native second move, distinct from historical public-model proposals. From ply 24, both moves already have zero immediate king exposure on completed guard, competitor is highest native value within 0.10. Use first alternative acquiring at least 0.25 bits per game. Precondition for registration of fresh terminal branches: at least eight origin seed families, eight unique histories, at least three of each color in these 72 archival games. Lock moves before reading referee labels. Pick up to eight distinct parents, 4 of each side when possible, stable salted hash and no repeated family. Include factual world and one reachable alternative last-opponent reply matching acting observations and legal menu, selected independently of outcomes. Require six total parents and at least two per color with these siblings. Compare both moves with two fresh repeat seeds on each world against frozen release and Resolve through the real game ending. No live changes or promotions on offline evidence. Do not activate learned actor or reroll missing families to obtain a pass.",
+  "resource": "Local CPU for replay processing. Sketch5 for controlled continuation games if enough native opportunities. All outputs single use."
+}

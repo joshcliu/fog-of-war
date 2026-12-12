@@ -1,0 +1,13 @@
+{
+  "id": "paired-exposure-worlds-2026-11-16-v1",
+  "output": "results/local-paired-exposure-worlds-2026-11-16-v1",
+  "sources": [
+    "results/sketch5-compiled-reach-games-2026-11-14-rc1",
+    "results/sketch5-opponent-slip-games-2026-11-14-rc1"
+  ],
+  "sample": "Every candidate decision from all 96 completed normal games, two different native engines, against Auxiliary Recovery and opening-only Misty. Previously analyzed game results; fresh readout, retrospective only. Retain all emergency and missed-table turns.",
+  "question": "On the same privately sampled boards, are there near-native alternatives whose set of immediately losing worlds is strictly contained in the chosen move's losing worlds, including rare threats? This is an information/decision diagnostic of the native engine. An absolute risk veto on a weaker player with access to referee truth is not a native comparison.",
+  "lockedRule": "Require a completed native king guard; complete support for native and alternate; positive native risk; at least eight distinct logged search roots; alternate within 0.2 signed search value; at least .05 lower loss frequency than native in the separately logged full guard sample. Compute paired king outcomes on unique root states; require at least two distinct native-losing roots saved and zero newly losing roots. Keep highest search value among qualifying alternatives, then prefer larger number of rescued roots, then UCI. Original move otherwise. Selection never reads referee truth. Cap at 32 distinct search roots from the original ordered list. Log evaluated decisions, exact first move and reasons. Finite sampled dominance has no all-world or game-value guarantee.",
+  "criterion": "Consider a prospective timed native experiment only if at least three actual immediate losses are prevented across both engine cohorts, none introduced, and at least one prevention per engine. Verify legal menu agreement on all examined roots and replay clock/result receipts. Never call a changed earlier move a win. Count errors and halt on unexpected data/integrity failures. No threshold tuning or eligible-only accuracy claims.",
+  "resources": "Local under project compute lease; four processes. No new arena games or oracle inputs to candidate selection."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "sketch5-paired-reply-search-2026-11-17-v1",
+  "seed": 438917101,
+  "origins": "benchmarks/plans/sketch5-middlegame-exchange-transfer-2026-11-16-v1.json",
+  "parent": "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/live/package",
+  "referenceStudy": "benchmarks/plans/sketch5-checkpoints-by-position-2026-11-17-v3.json",
+  "iterations": 256,
+  "expansionCap": 160,
+  "roots": 32,
+  "workers": 32,
+  "branchWallSeconds": 360,
+  "qualify": "Replay all 32 authenticated private prefixes through Live Belief. Check legal menus and both actions on each sampled board. Empty or menu-incompatible support abstains to the archived native choice for all cells and counts. At the first nonempty local fixture verify repeated baseline at fixed inputs and complete native-policy parity with the disabled wrapper. Production qualification repeats the anchor on Linux. Any non-abstention failure stops for review.",
+  "hypothesis": "Ordinary native growing-tree search may fail to compare the opponent's replies to the two serious proposed moves in the same worlds. Force one opponent-node expansion per contender per sampled world, spread over the solver's own allotted selections. Keep private information sets shared. No extra node budget. Compare each move by the mean current strategy value of its child across the identical roots (ties to native). Always keep the full legal menu in the solver.",
+  "design": "32 distinct game seeds, 16 per side, each with two archived private proposals. Both boards and solver get two independent seeds in a crossed layout for both ordinary and paired search. Reconstruct the main pool once per case. Sort each sample by FEN so small/exhaustively drawn pools get identical input order. No opponent move or actual board is visible to the search. Use a cold single-threaded Stockfish per cell. 256 updates, 160 maximum expansions including roots, no wall-clock stopping or opening gadget. Primary choice for terminal evaluation is the (0,0) cell, the other cells diagnose noise. Archive outcomes are pre-existing, this is a development test. All decisions sealed before score lookup.",
+  "comparison": "For each of the two prospective first-move rules, compare paired points on the already-audited 512 continuations. Compare candidate to ordinary same-budget readout and historical native move. Need positive scores versus both controls on each opponent and pooled position-clustered 95% lower bound above zero for each control. Require at least 24 covered cases and an increase in both-contenders-fully-reviewed sample coverage. Pass warrants a provisional whole-game candidate; no retuning, no automatic release.",
+  "compute": "Sketch5, one process per allocated 4-logical-CPU lane, one Stockfish thread per cell. One local Linux-equivalent Mac diagnostic case for mechanics only. Report expansions, work, elapsed, source/binary hashes, missing or contradictory support, and report the separate across-seed components."
+}

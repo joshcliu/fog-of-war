@@ -1,0 +1,11 @@
+{
+  "id": "local-v6-history-likelihood-2026-11-21-v1",
+  "output": "results/local-v6-history-likelihood-2026-11-21-v1",
+  "inputs": "benchmarks/plans/local-v6-private-reply-risk-2026-11-21-v1.json",
+  "source": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources",
+  "reference": "results/local-v6-opening-posterior-2026-11-21-v1/table.tsv",
+  "train": "Use only submitted V6 moves from 200 fitting games. Assign a unit of weight per distinct seed family per opposing private history. Train two conditional move frequency tables, full history and last view only, minimum five families. No terminal labels, no visible referee truth in either policy.",
+  "inference": "Enumerate all legal trajectories through each focal private history in the first three own decisions. Multiply only opponent move likelihoods. Marginalize over paths ending at the same full state. On an unseen full opponent key back off to current opponent view, then uniform legal. On known keys retain 10% uniform legal mass. Final root posterior is half uniform and half model. Compare with a separate current-view-only rollout and the existing direct FEN table on identical truths.",
+  "gate": "Before any new strength games require correct native/referee support counts on all scored turns, positive mean true-board log likelihood gain versus the direct FEN lookup on both archived development and heldout panels, and positive mean gain on at least 20 heldout turns whose focal keys the direct lookup has never seen. Record full-history vs current-view delta even if zero, abstentions, compute cost and color breakdown. Stop or redesign if this gate fails. Passing qualifies a fresh 50-game challenge at 180+2. The heldout panel was previously used for selecting the direct table; this comparative replay is diagnostic only.",
+  "scope": "A simulated opponent action distribution receives only that player's hypothetical personal transcript and legal actions. This first version changes root reach weights only, without forcing moves or claiming it repairs all downstream opponent information sets. Every previous exact path remains possible."
+}

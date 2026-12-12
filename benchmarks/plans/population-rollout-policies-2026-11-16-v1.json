@@ -1,0 +1,23 @@
+{
+  "id": "local-population-rollout-policies-2026-11-16-v1",
+  "parent": "benchmarks/plans/apprentice-world-search-2026-11-16-v1.json",
+  "population": [
+    "release",
+    "misty-resolve",
+    "auxiliary"
+  ],
+  "training": [
+    "sketch5-private-policy-anchors-2026-11-15-v1",
+    "sketch5-terminal-plan-anchors-2026-11-16-v1"
+  ],
+  "test": "sketch5-elite-opening-games-2026-11-16-v1",
+  "comparisons": "sketch5-hybrid-interventions-2026-11-16-v1",
+  "seeds": 211116701,
+  "stepsPerStyle": 100,
+  "batch": 24,
+  "lr": 0.00012,
+  "selection": "Use games with 180+2, a closed clean audit, and >=8 plies. Remove development comparison seeds and opening prefixes from training. Exclude all training, parent native/public fit and comparison seed/opening overlap from the test. For tests count each game once and weight each opponent equally. No evidence from the ongoing 240-game study is training or selection data. Keep all eligible postopening defender decisions on every fourth own turn, with two or four views of short context alternating. Inputs use the modeled seat's private wire only, including its current legal actions and remembered castling rights. Absolute ply is not encoded. Source games and exact replay hashes recorded.",
+  "trainingDesign": "From the identical earlier network, refit a pooled opponent and one independent opponent per defender on the logged reply using legal-masked log loss. Use equal numbers of uniformly sampled games per style and identical training minibatches between pooled and specialized arms, cycling the three styles. All playable logits trained end-to-end, retain shared original hero and value for lookahead. At deployment the true opponent identity or its actual views are unavailable. Sample or average equally over all three types.",
+  "gate": "On at least 8 distinct held-out opening families per style, an identity-blind uniform mixture must beat original cold-start NLL on each style and improve equally weighted NLL over the matched pooled model. Report identity-aware and original full-history references only as diagnostics. If prediction passes, test a planner using each of three persistent opponents per board across both reply turns versus the identical stochastic planner using the pooled model. Use four unique native boards, both old first moves, same random quantiles for corresponding moves and models, three turns after the root and fixed hero network. Seal choices before joining existing paired outcomes. Require style mixture at least matches both pooled and native against each defender and beats both by at least two points on one; otherwise no prospective games. Treat the 48 origins as one connected development family; a pass requires independent unseen game families.",
+  "compute": "Local CPU with bounded Torch threads under compute_slot. Frozen 240-game Sketch5 control continues unchanged."
+}

@@ -1,0 +1,8 @@
+{
+  "question": "Can distinct moves share exact value arithmetic inside a frozen private search without dropping a legal move, root or hidden contingency?",
+  "observation": "Whole subtree sharing saved no internal edges on the median archived graph. A weaker equality may occur: two moves in one information set lead to leaves with the same value in each represented world even though other moves have different continuations.",
+  "cases": "Same eight archived fixed graphs as development throughput fixtures. No claims of held-out strength or live speed. Also test a positive fixture with different worlds, reversed action ordering, differing world reaches, asymmetric preexisting strategy and equal-valued leaf columns.",
+  "intervention": "For each information set, group actions only when all occurrences have terminal or frontier child leaves and the exact vectors of child payoffs match across occurrences. All other actions are singletons. Sum current policy over members, retain original actions and probabilities, calculate equal instantaneous regret and value moments once and expand them to individual actions. Expand a group on any topology or leaf-value change. Recompile for changed row menus.",
+  "gate": "Verify every root value and every original action's regret increment, visits and two value moments at absolute tolerance 1e-9 under uniform, pure and fixed-seed mixed policies. Pursue a native timing implementation only when median per-pass internal action-edge reduction >=20%, before broadcast overhead. Otherwise stop and preserve evidence.",
+  "resources": "One local CPU under compute_slot, no matches, no parameter selection; frozen graphs/hash list from the Compiled Reach RC2 protocol."
+}

@@ -1,0 +1,51 @@
+{
+  "registeredAt": "2026-11-29",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+  "id": "arena-route-engine-deep-screen-2026-11-29-v1",
+  "question": "Against submitted v10 (v10-rc19): what do engine values in the belief update and a deep check of the chosen move on the heaviest boards add, each alone and together?",
+  "rationale": "The owner's goal is a v11 candidate that scores 60% comfortably against v10 and beats v10's results against v9 and v8. E (engine values, worker fast46): on other teams' labelled histories the true board is among the search boards in 86.3% of searches instead of 83.7% (59.0% instead of 53.4% above 10,000 boards) and carries 14.7% of the prior instead of 13.8%. D (deep check, worker fast47): with a few hundred boards and about ten thousand expansions the search looks some two plies ahead on each board; D searches the chosen move and the five the search valued next on the 32 heaviest boards to depth 8 with the engine, as if both sides saw everything, and plays the best blend of the two values. It costs about a third of a second a move, replaced the move in about one decision in six on recorded arena decisions, and on the first 55 of them gave up 0.057 of value on the true board against 0.076 for v10 and 0.087 for E alone (depth-12 yardstick; depth 6 on 16 boards: 0.091). That yardstick favours any deep perfect-information search by construction and did not register the gain from longer searches, so games decide. This replaces arena-route-engine-belief-screen-2026-11-29-v1 (arms E, EW, EB), stopped after about 100 of 600 games so that the deep check could be tested beside E on the same lanes; its rows are kept as partial evidence.",
+  "intervention": "Same package in every arm: release/v11-rc4 (worker fast47; launcher defaults as v11-rc2, that is v10-rc19 plus belief repair). base: nothing more. E: FOW_ENGINE_TOP=2000. D: FOW_DEEP_DEPTH=8 with 6 moves, 32 boards, at most 1.5 s, blend 0.5, gap 0.03. ED: both.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc4",
+  "arms": {
+    "base": {
+      "env": {}
+    },
+    "E": {
+      "env": {
+        "FOW_ENGINE_TOP": "2000"
+      }
+    },
+    "D": {
+      "env": {
+        "FOW_DEEP_DEPTH": "8",
+        "FOW_DEEP_MOVES": "6",
+        "FOW_DEEP_BOARDS": "32",
+        "FOW_DEEP_SECONDS": "1.5"
+      }
+    },
+    "ED": {
+      "env": {
+        "FOW_ENGINE_TOP": "2000",
+        "FOW_DEEP_DEPTH": "8",
+        "FOW_DEEP_MOVES": "6",
+        "FOW_DEEP_BOARDS": "32",
+        "FOW_DEEP_SECONDS": "1.5"
+      }
+    }
+  },
+  "opponent": "Release candidate v10-rc19 as uploaded by the owner (arena v10).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v10-rc19",
+  "pairsPerArm": 75,
+  "firstSeed": 2724000001,
+  "stoppingRule": "Play all 600 games; arms interleaved by pair.",
+  "reading": "Main effects of E and D (300 against 300 games each) and their interaction, with paired bootstrap intervals; per arm: failures by side, lowest and final clocks, peak memory, engine and deep-check seconds, how often the deep check replaced the move. The base arm should repeat v11-rc2 (52.6% over 400 games).",
+  "selection": "Factors with a main effect of +4 or more go into the next candidate, which is packaged with those defaults and confirmed from the zip against v10 (400 games), v9-rc3 and v8 (200 each).",
+  "limits": "The opponent is our own bot, which shares the two-ply horizon the deep check addresses; a gain here may be smaller against other teams. Each main effect resolves about five to six points."
+}

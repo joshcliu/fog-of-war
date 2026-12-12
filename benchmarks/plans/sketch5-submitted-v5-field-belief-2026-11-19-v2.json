@@ -1,0 +1,53 @@
+{
+  "id": "sketch5-submitted-v5-field-belief-2026-11-19-v2",
+  "output": "results/sketch5-submitted-v5-field-belief-2026-11-19-v2",
+  "resources": {
+    "maximumWorkers": 32,
+    "reserveGiB": 32,
+    "rssGateGiB": 8,
+    "placementSampleSeconds": 1
+  },
+  "package": "dist/fogitos-obscuro-overflow.zip",
+  "packets": "benchmarks/plans/sketch5-submitted-v5-field-belief-2026-11-19-v1-private.json",
+  "grades": "benchmarks/plans/sketch5-submitted-v5-field-belief-2026-11-19-v1-grade.json",
+  "hashes": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/resources.py": "5170949181b74fc761a7790b0921b4359bdd6a5c826c7091d841c83bd5f7e334",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/guard_monotonic_games/run.py": "14720a68ffff88f40b0f199d10307cedf2fc679713774e86e626b91e0ca1b798",
+    "benchmarks/misty_capacity_early/terminal_review.py": "7e1fae68e1e20c64255e5d885b1e46208466703b7d368ce49f3f5f5b9869bb8e",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "8cf05519572bfa83ee92d0f5526991dabeddbead821e38961ff578911f86df6a",
+    "benchmarks/misty_rules_baselines/turn_isolation.py": "5b6493429af9657dd1d338585839aba6d187110a0b3f7fba1bf87709af4514c0",
+    "benchmarks/misty_thp/launch.py": "0b23eca5763ffe0f8e3f1cf2e25b925b3aa982a0a8e64998f00096789bb3e3b3",
+    "benchmarks/paper_clock/package.py": "e9c8dac387ba090ca4d666f441e30289188bcef4c34117e9d9823d6cdbd0162e",
+    "benchmarks/paper_clock/study.py": "7eebd9cb237d2254278d79dbbb0d5fc6c22c298b74d34de71729311d693a19ff",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "vendor/mit-starter/baseline.py": "b2b9bfcde789a7c8bd86badd2c0c34d7cc243a8df1a1d75276acabd569498c3d",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/misty_validation/contracts.py": "5d0412085076fd44de817fa47b4ac4ade96e10f22701d406b0a04e3d7bd21e4b",
+    "benchmarks/plans/local-submitted-v5-field-belief-2026-11-19-v1.json": "aabd0cbb296e23bd157318f25ec4d93bbeed76a9ba93847a663d17bafb4d2950",
+    "benchmarks/plans/sketch5-submitted-v5-field-belief-2026-11-19-v1-private.json": "255b599918f4302734e2016f0c98f81f8ad3693635564c078cefc1fac878cd32",
+    "benchmarks/plans/sketch5-submitted-v5-field-belief-2026-11-19-v1-grade.json": "cde38b74ee5610e49408f401a88589f6b8c37f56b4abc2fc825bbcae79c54526",
+    "benchmarks/rc1_field_belief/study.py": "662300b6247663a8588e5500c76bf24c1b3b49ac6273f9f312ddeb27e7c93393",
+    "benchmarks/rc1_field_belief/probe.cpp": "6230c7f03dd98880d6bd57cc573d8aa98762b1ff328c9f35d798288ea049d736",
+    "benchmarks/rc1_field_belief/prepare.py": "d399ae7d85b8055d2f2593fa6124af6c5fbc619b223416aa1dc6033605957e8d",
+    "benchmarks/rc1_field_belief/collect.py": "a545f6cd4e3a26f35a434cf38fa3ae6ba276b18859675c83f03529b235e95e7d",
+    "native/belief.cpp": "e86f193d5a10ea86e1bc485b932da3024df7881a9ee074ad6749c188959b21a4"
+  },
+  "remoteHashes": {},
+  "design": {
+    "question": "Against currently top-20 arena opponents, does submitted v5 lose because its retained states omit the actual board, because it assigns a dangerous action to a still-possible board, or because no move survives on the actual board?",
+    "snapshot": "results/arena-submitted-v5-field-2026-11-19-v2/standings.json",
+    "sample": "Every archived v5 game with both sides in the first 20 entries of the Nov 19 16:35 UTC snapshot and both played versions current. Include wins, draws, clock and process losses. Enrollment uses the official metadata only. Selection is descriptive and conditioned on the opposing team and checkpoint.",
+    "method": "Rebuild v5's released compatible-state enumerator from move one using only the focal private views and own moves. Retain exactly the released 4M cap and 262144 overflow rule. On the final decision calculate the exact one-reply danger of each legal move over the retained set; at the two preceding own decisions and the middle own decision calculate it for the played move alone. Store trace counts, overflow number and time. Freeze each final report before releasing the true FEN to a separate read-only membership step. Reconstruct the actual game's legal moves, side observations, clocks and ending independently with the MIT referee. A process failure or timeout with no move is a separate endpoint at the prospective next request. Equality includes promoted pieces, raw EP, castling, counters and turn. Verify on uncapped cases that the actual board is present. A representation or rules disagreement stops interpretation. Native live seeds are private; before overflow the enumerator is seed-independent. After overflow, also use two independently preselected deterministic seed salts and report their counts separately; zero under a replay salt is not proof that the server's original sample was empty.",
+    "cost": "Sketch5 parent compute lock. Up to 32 distinct four-CPU lanes and 8 GiB RSS per worker. One main pass per game, two conditional sensitivity passes after any overflow. At most 150 private transcripts, 900 seconds per job. No move search or play clock in this diagnostic. Preserve original scores; no game point or hardware strength claim.",
+    "hypothesisDecision": "If at least half the eligible on-board losses reach a demonstrably never-pruned nonempty belief containing the truth, prioritize improving decisions on represented worlds over larger caps. If at least half of eligible on-board losses instead lose truth or exhaust on at least two salts, prioritize recovery and retain uncertainty about original live seeds. Otherwise separate the two populations. Count forced losses, full-support zero-risk alternatives, actual-board-only alternatives, and how many risky moves could create their own threat. Never use oracle data to select a playing move. A follow-up fork study must cover favorable and adverse nonterminal positions before any promotion.",
+    "liveControl": "Use labeled prior local-archive RC1 head-to-head evidence as comparison. Cohorts have different opponents. Archived matches and live arena results are never pooled."
+  },
+  "archiveMemberSource": "native/belief.cpp",
+  "archiveSha256": "f4b47be66554ee414cca1bb542d6168ff47ad2b718fc6161e28ff178542ecef5",
+  "dispatchAmendment": "v1 stopped while checking the Linux archive location, before allocation, build, or any trial. v2 uses native/belief.cpp verified byte-for-byte against that exact submitted ZIP member; identical protocol, observations, salts and counters."
+}

@@ -1,0 +1,43 @@
+{
+  "registeredAt": "2026-11-29",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+  "id": "arena-route-stealth-fresh-screen-2026-11-29-v1",
+  "question": "Against submitted v10 (v10-rc19): what does a stealth opening score in which every man develops once, to the square the public model finds least likely, at a slack of 0.04 or 0.02?",
+  "rationale": "The first stealth rule (any unseen move within 0.04) made v10 drop our true position in 35 of 37 games and run out of boards in 21, where we scored 81%, but it shuffled rooks and walked the king and scored 56% over 60 games. The hidden set-up that replaced it (arena-route-stealth-setup-screen-2026-11-29-v1, stopped at 28 games against v10) was too ordinary: v10's kept boards stayed close to it, it ran out of boards in 2 of 28 games, and the score was level (50% and 46% over 14 games an arm; 64% of 21 against v9-rc3, 63% of 30 against v8, 43 of 43 against the rule bots). This rule keeps the first one's choice of the least likely unseen move but lets only a man still on its starting square move, the king only to castle: sixteen moves, each developing a different man, none wasted on shuffling.",
+  "intervention": "Same package in both arms: release/v11-rc11 (worker fast53; launcher defaults as v11-rc2). Both: engine values with doubled terms, FOW_STEALTH_MOVES=16, FOW_STEALTH_FRESH=1. F: slack 0.04. Ft: FOW_STEALTH_SLACK=0.02.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc11",
+  "arms": {
+    "F": {
+      "env": {
+        "FOW_ENGINE_TOP": "2000",
+        "FOW_ENGINE_TERMS": "2.816,-7.948,0.032,0.358",
+        "FOW_STEALTH_MOVES": "16",
+        "FOW_STEALTH_FRESH": "1"
+      }
+    },
+    "Ft": {
+      "env": {
+        "FOW_ENGINE_TOP": "2000",
+        "FOW_ENGINE_TERMS": "2.816,-7.948,0.032,0.358",
+        "FOW_STEALTH_MOVES": "16",
+        "FOW_STEALTH_FRESH": "1",
+        "FOW_STEALTH_SLACK": "0.02"
+      }
+    }
+  },
+  "opponent": "Release candidate v10-rc19 as uploaded by the owner (arena v10).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v10-rc19",
+  "pairsPerArm": 75,
+  "firstSeed": 2736000001,
+  "stoppingRule": "Play all 300 games; arms interleaved by pair. The belief replay is read at about 60 games.",
+  "reading": "Per arm: points with a paired bootstrap interval, failures, clocks; material at plies 24 and 40; v10's side replayed through its belief update (true board dropped, no board left) against the result.",
+  "selection": "An arm at 60% or more goes to a packaged candidate and its confirmation (v10 400 games; v9-rc3, v8, rule bots, v11-rc2).",
+  "limits": "As the earlier stealth studies: the opponent is our own bot, whose belief is known to break this way."
+}

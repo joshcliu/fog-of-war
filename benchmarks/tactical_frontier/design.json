@@ -1,0 +1,15 @@
+{
+  "id": "sketch5-tactical-frontier-2026-11-16-rc1",
+  "base": "fogitos-live-belief-rc1",
+  "rationale": "An immediate material improvement disappeared by six plies in paired returns. Test explicit search of replies to plausible captures using the native payoff and shared information-set strategy.",
+  "selection": "Use only sampled worlds. On new expansions remember a nonterminal capture or promotion worth at least three pawns, whose leaf estimate from the mover's perspective is within 0.125 of its best move. Keep its most highly valued such child per expansion and at most one pending child per world. Every fourth eligible native leaf selection can redirect that same world's existing expansion to its unexpanded pending child. All legal replies are expanded there. Preserve node accounting, equilibrium updates, payoff, clock and final move selection.",
+  "diagnostic": "Fixture must exercise the fourth-slot redirection, signed evaluation for both sides, legal en passant/promotion prices, expired and already-selected children, competing root separation and terminal exclusion. Verify archive hashes, original Linux game interface, offered-to-replaced accounting and actual normal-game activity.",
+  "resources": "Same on-clock 180+2 Linux rules, up to 32 independent four-logical-CPU lanes. Eight short-clock safety games before normal games.",
+  "seeds": {
+    "safety": 386710101,
+    "direct": 386711101,
+    "auxiliary": 386712101,
+    "opening": 386713101
+  },
+  "decisions": "8/8 clean safety games. Play 24 balanced games against v5 plus 24 each against Auxiliary Recovery and Misty Opening. Play frozen v5 on matched historical-opponent seeds. Require at least 15/24 vs v5, at least 12/24 vs each historical opponent, nonnegative combined historical difference vs v5, use in at least four normal games, and no forfeits or integrity failures. Freeze as a research opponent independently of whether it qualifies. No automatic promotion or upload."
+}

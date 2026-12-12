@@ -1,0 +1,230 @@
+{
+  "brain": "results/local-v7-alias-attack-private-replay-2026-11-27-v1/parent/brain",
+  "engine": "results/arena-openings-v1/reference/assets/stockfish14",
+  "model": "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model",
+  "particles": 48,
+  "panel": 6,
+  "id": "local-v7-private-shadow-forks-2026-11-27-v1",
+  "output": "results/local-v7-private-shadow-forks-2026-11-27-v1",
+  "reader": ".build/local-v7-target-policy-gradient-20261127/brain",
+  "test": [
+    {
+      "seat": "white",
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400039-v7-white/replay.json.gz",
+      "family": "c2c4 g7g6",
+      "prefixSeed": 3376100001,
+      "shadowSeed": 3376600001
+    },
+    {
+      "seat": "black",
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400039-v7-black/replay.json.gz",
+      "family": "c2c4 g7g6",
+      "prefixSeed": 3376102049,
+      "shadowSeed": 3376602049
+    },
+    {
+      "seat": "white",
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400041-v7-white/replay.json.gz",
+      "family": "b2b4 c7c5",
+      "prefixSeed": 3376104097,
+      "shadowSeed": 3376604097
+    },
+    {
+      "seat": "black",
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400041-v7-black/replay.json.gz",
+      "family": "b2b4 c7c5",
+      "prefixSeed": 3376106145,
+      "shadowSeed": 3376606145
+    },
+    {
+      "seat": "white",
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400042-v7-white/replay.json.gz",
+      "family": "f2f3 g8h6",
+      "prefixSeed": 3376108193,
+      "shadowSeed": 3376608193
+    },
+    {
+      "seat": "black",
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400042-v7-black/replay.json.gz",
+      "family": "f2f3 g8h6",
+      "prefixSeed": 3376110241,
+      "shadowSeed": 3376610241
+    },
+    {
+      "seat": "white",
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400043-v7-white/replay.json.gz",
+      "family": "g1f3 e7e5",
+      "prefixSeed": 3376112289,
+      "shadowSeed": 3376612289
+    },
+    {
+      "seat": "black",
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400043-v7-black/replay.json.gz",
+      "family": "g1f3 e7e5",
+      "prefixSeed": 3376114337,
+      "shadowSeed": 3376614337
+    },
+    {
+      "seat": "white",
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400044-v7-white/replay.json.gz",
+      "family": "d2d4 b8c6",
+      "prefixSeed": 3376116385,
+      "shadowSeed": 3376616385
+    },
+    {
+      "seat": "black",
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400044-v7-black/replay.json.gz",
+      "family": "d2d4 b8c6",
+      "prefixSeed": 3376118433,
+      "shadowSeed": 3376618433
+    },
+    {
+      "seat": "white",
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400046-v7-white/replay.json.gz",
+      "family": "e2e4 c7c5",
+      "prefixSeed": 3376120481,
+      "shadowSeed": 3376620481
+    },
+    {
+      "seat": "black",
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400046-v7-black/replay.json.gz",
+      "family": "e2e4 c7c5",
+      "prefixSeed": 3376122529,
+      "shadowSeed": 3376622529
+    },
+    {
+      "seat": "white",
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400047-v7-white/replay.json.gz",
+      "family": "d2d3 f7f5",
+      "prefixSeed": 3376124577,
+      "shadowSeed": 3376624577
+    },
+    {
+      "seat": "black",
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400047-v7-black/replay.json.gz",
+      "family": "d2d3 f7f5",
+      "prefixSeed": 3376126625,
+      "shadowSeed": 3376626625
+    },
+    {
+      "seat": "white",
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400048-v7-white/replay.json.gz",
+      "family": "f2f4 f7f5",
+      "prefixSeed": 3376128673,
+      "shadowSeed": 3376628673
+    },
+    {
+      "seat": "black",
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400048-v7-black/replay.json.gz",
+      "family": "f2f4 f7f5",
+      "prefixSeed": 3376130721,
+      "shadowSeed": 3376630721
+    },
+    {
+      "seat": "white",
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400049-v7-white/replay.json.gz",
+      "family": "g2g4 g7g6",
+      "prefixSeed": 3376132769,
+      "shadowSeed": 3376632769
+    },
+    {
+      "seat": "black",
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400049-v7-black/replay.json.gz",
+      "family": "g2g4 g7g6",
+      "prefixSeed": 3376134817,
+      "shadowSeed": 3376634817
+    },
+    {
+      "seat": "white",
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400050-v7-white/replay.json.gz",
+      "family": "e2e3 g8f6",
+      "prefixSeed": 3376136865,
+      "shadowSeed": 3376636865
+    },
+    {
+      "seat": "black",
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400050-v7-black/replay.json.gz",
+      "family": "e2e3 g8f6",
+      "prefixSeed": 3376138913,
+      "shadowSeed": 3376638913
+    },
+    {
+      "seat": "white",
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400051-v7-white/replay.json.gz",
+      "family": "e2e4 d7d6",
+      "prefixSeed": 3376140961,
+      "shadowSeed": 3376640961
+    },
+    {
+      "seat": "black",
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400051-v7-black/replay.json.gz",
+      "family": "e2e4 d7d6",
+      "prefixSeed": 3376143009,
+      "shadowSeed": 3376643009
+    },
+    {
+      "seat": "white",
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400052-v7-white/replay.json.gz",
+      "family": "g1h3 g8h6",
+      "prefixSeed": 3376145057,
+      "shadowSeed": 3376645057
+    },
+    {
+      "seat": "black",
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400052-v7-black/replay.json.gz",
+      "family": "g1h3 g8h6",
+      "prefixSeed": 3376147105,
+      "shadowSeed": 3376647105
+    }
+  ],
+  "ownTurns": [
+    4,
+    7
+  ],
+  "seed": 3377300001,
+  "design": "First 12 unused paired opening families from the v7-v7 archive. Four forced plies occurred before enrollment. For each original mover, replay its own private observations, bank, and archived own moves. On own turns 4 through 7 obtain ordinary v7 choice and read-only root menu from release-source at four fixed rounds. Compare all menu moves on up to six weighted complete compatible paths, maintained at a maximum of 48. Only if a legal alternative gives the modeled opponent the same view and menu as the original may it receive credit for converting that same v7 reply into a king loss. Query actual v7 on that defender path; abstain on refusals. Use a common shadow seed scheme and fixed 180s hypothetical bank. Multiply capture difference by the remaining utility upside from the native cached value and deduct the larger of native solver cost, native leaf cost and zero. Reject moves that increase root immediate loss mass or reduce native immediate win mass; also reject new immediate king exposure relative to a nonterminal native successor on any checked private path. Choose the maximum positive net gain with deterministic tie break. Forced starts and emergencies are ineligible. Seal the first changed move and query receipts for each game before reading future labels. No further intervention on that origin.",
+  "evaluation": "Independently replay both sides on the frozen-source Mac v7 worker to the sealed prefix under the same seeds. Require reproducible ordinary choice and full fixed-work prefix receipt including roots, strategy and iterations; charge archived post-decision bank equally. Play both branches to terminal at four fixed refinement rounds. Audit both replay files and forbid forfeits or incomplete trajectories. Unchanged origins contribute zero only to paired differences. Record conditional points, every win/draw/loss, improvements and regressions, paired 95% interval over color-paired opening families. These are off-clock mechanism tests. A time-charged Linux comparison is separate.",
+  "gate": "All 24 starts accounted for and no operational failures. At least 4 changed origins and all-start gain of at least 5 percentage points with lower paired 95% bound above zero qualifies for a separately frozen timed test. No reroll or performance claim from activation. Stop on source, legality, receipt, clock or worker errors.",
+  "resources": "Mac under local compute slot, sequential origins. No changes to release. No target-reply model training.",
+  "pins": {
+    "benchmarks/plans/local-v7-private-shadow-replies-2026-11-27-v1.json": "3d8b5c4e617d9e989c7b7f570996f85eae8380b92d5d1df281fa24010e757e5a",
+    "results/local-v7-private-shadow-replies-2026-11-27-v1/result.json": "8ee0f8a6d07602b7247f15289acbc5d5b0c88053c8ab58527faaf69f2b7a3a8f",
+    "benchmarks/v7_shadow_reply/register_forks.py": "22a62644218f6cf76084e4a575eff0a4b12a1de2c57532228f571714fcc1bf7b",
+    "benchmarks/v7_shadow_reply/fork_check.py": "5b2112e755e197d85bb4425b089525c9f4bddd227a5a6bc3eb9bf2e33c344225",
+    "benchmarks/v7_shadow_reply/selector.py": "36c1de9c0d20304a2639fdb2b64f46e744f10d2ab20613edc81e0cffe22b387e",
+    "benchmarks/v7_shadow_reply/forecast.py": "c31a55591afeff4e783ab16669ebc4dfde1d3ceca57eb6ed39971c84a30bd2c1",
+    "benchmarks/v7_shadow_reply/study.py": "983a21e9391a0bb1d51ae90a224d1d061b0d9f2a40a106453e5f9e7611551e42",
+    ".build/local-v7-target-policy-gradient-20261127/brain": "98328e5feb7b2fd9e2af8320894be429f5842d9e0f7054071ab6ebd571559877",
+    "results/local-v7-alias-attack-private-replay-2026-11-27-v1/parent/brain": "14b4db3dc4ff3a2b1d6ba3872724433476f9f7086de17b5b10d5e67424d8a8d8",
+    "results/arena-openings-v1/reference/assets/stockfish14": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7",
+    "benchmarks/greek_gift_model/expert_choice_study.py": "9d12e0c58ec735e5436c74d93060a2342c8687925b2c19322bfeac2e3faf485f",
+    "benchmarks/v7_alias_attack/local_check.py": "736ec31f90045eb503e7dc39c6b5c8fdd1ee6bbe8730c80e1299ea0efe895b7c",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model/1.npz": "d10d54f560b08b2fd8f2a4b109b1ec9e7d9cb112caa8a30858b6d22ac2c46002",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model/0.npz": "430364bd44217dc6ec5fdbf24b6b7d2ce55b02c81c52b95ac90f0b66ff6d71a0",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400039-v7-white/replay.json.gz": "faaf102d4ddb2dbe78c26d046f26124e9dde5e3f2a80f4d76c72ed3cea3e65cd",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400039-v7-black/replay.json.gz": "2a4955769c8431f4d4ca670340caa2e34510c43817f611caabfca8d62a00cff4",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400041-v7-white/replay.json.gz": "d9dff74e1f6874e57e9b54cb49249746311c5e75225441308b37caf11225b453",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400041-v7-black/replay.json.gz": "dffeed7d914833f508a795bf37b7e67a7e3c9a8e2e96c728eec57ad3194a1ac9",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400042-v7-white/replay.json.gz": "e0780554140b7848b21bf6d9915a2b7470b5556d147d7de7224116f5d8ccdb49",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400042-v7-black/replay.json.gz": "1e9cb6f85fa75636cc8e3530bca10f23e0dbfb7ce4cade017117543c464ff8b3",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400043-v7-white/replay.json.gz": "55532763fdb29acc5740748945422a1857f95f01f06a66d25d11765e74149c0a",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400043-v7-black/replay.json.gz": "aa8a00ed6253f8a977afc923bb676f9d4ea2326dca58d49e7f47d940a738cc10",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400044-v7-white/replay.json.gz": "9d7c5796dcd8b9a9badfacabea012cd6307da450c5103b0025a8c59ba19a7123",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400044-v7-black/replay.json.gz": "922d1cc4aae12d430dfb830566234a348ece9e51024e816e31079827ed4d66f4",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400046-v7-white/replay.json.gz": "594dfabf452be5e0164c7c7d0a33336f94f50d3068b045f26f91405a80291db7",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400046-v7-black/replay.json.gz": "c6e33ce5cebbf7338846a9f2840c824e9a142fa4526dcb71e2d578497b4cc028",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400047-v7-white/replay.json.gz": "e91b0022fd7093d11c96241f7b0bd79092ca1307e925692f88dd04f96da9b02a",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400047-v7-black/replay.json.gz": "ec18f04843a533bc9214927b0e914b8e61c087492c7a0b2a2ddec4de7e82b538",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400048-v7-white/replay.json.gz": "e812786b592841e79e5fb138410baf5599b8c5ae0127b2c31d2f2b96828157b1",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400048-v7-black/replay.json.gz": "d8a0b0b5841b7b28ed694c7f4d485d126433f2ac43496a7c19ad3225a676f532",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400049-v7-white/replay.json.gz": "6274472862c60c1cdd8af76cd24c7977896c053ce828db02d69385b03974716c",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400049-v7-black/replay.json.gz": "bf511527576f224bd5c4c75cb8f9cffdbd407e26ef2e81ba1620b9a257ff53ba",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400050-v7-white/replay.json.gz": "de4b5420ce8c8e713b2f218dbd58e23ea76054b765b96c0749477f4eeab1cc0b",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400050-v7-black/replay.json.gz": "84900ccacf969fd9d34fbd8c59f3c97227b3c28f52bf4c3061c7701a8c05ef55",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400051-v7-white/replay.json.gz": "a94a30305835e6f805ca3cd4c90c3bab7097f5cb0b5f86fa8404e9b1a5b251d5",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400051-v7-black/replay.json.gz": "8e3e7ac0451467c3c92c2b6649e778fc9727a937dcbf76a354bcd7eb77be7c84",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400052-v7-white/replay.json.gz": "72992ac65962be14180721d56e9a4ce78ca512d5004361c47890c9e6a427bbe4",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400052-v7-black/replay.json.gz": "17df48e00cd866cacb663565704568af844ea3a19c6e96d7bf9e734222ea6702"
+  }
+}

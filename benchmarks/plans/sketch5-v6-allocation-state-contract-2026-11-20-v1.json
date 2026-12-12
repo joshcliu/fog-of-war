@@ -1,0 +1,59 @@
+{
+  "id": "sketch5-v6-allocation-state-contract-2026-11-20-v1",
+  "output": "results/sketch5-v6-allocation-state-contract-2026-11-20-v1",
+  "base": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources",
+  "engine": "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14",
+  "firstSeed": 1811310000,
+  "cases": [
+    {
+      "id": "pilot-01",
+      "side": "w",
+      "phase": "opening",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-01/decision.json"
+    },
+    {
+      "id": "pilot-45",
+      "side": "b",
+      "phase": "middlegame",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-45/decision.json"
+    }
+  ],
+  "design": "Development qualification only. Two unused private histories (White opening, Black middlegame); fixed and actual concurrent timed prefixes. Park at 60%, join workers, copy heap and streams and continue each of four arms. Require native/native fixed-tail equivalence in both modes, ordinary fixed parent/clone equality, identical clock budget at fork, legal native output, at least one redirected completed expansion for each target across fixtures and positive remaining timed loops. Report all missing cases and failures; no strength claims or automatic submission.",
+  "hashes": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/v5_deadline_reserve/player.py": "75e573f90c495459b8f3d0c8bcaabb9b37b05aa8f2e89aaa6a8d1caa9b64fed0",
+    "benchmarks/v6_live_forks/controller.py": "94419385acce326c232f0f91b189348133836e4baefd50056930384c57026564",
+    "benchmarks/v6_search_allocation/boundary_probe.py": "b4532cbf073161089d54df64115e83e54f6f434cf5b231bde3711850d34a171c",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/adaptive.hpp": "96dc71588b8be6b459dbfa258e041b1a8cbff3c1b312938fb5bab72ad461ac7f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/belief.cpp": "87f9c4c4e4f82ec7fd057548e509f6cff49bf511e8003453df54595c0e2f7dfa",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/brain.cpp": "bfb31fc992d837a2e20b8478babc24434fd128c8d50fd4886f62f567e15d2b2f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/contracts.cpp": "600ebec640cdef372b237872144d72e8bc3f77cccba5db70d1c62dc200d956ef",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/deep.hpp": "b97aa5ac94de00dd92a1cee34d2ff1546cf7b7259db8c4b1850363cba44a934e",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/fog_evaluator.hpp": "7883fd18a9c7a5e96a77f6284529a8cf72fa47c7377f97c2070600ac9147eb7d",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/fog_evaluator_tests.cpp": "64b08334ca89d1757e027e5d028460e124a58e3f0499e9c2c8392581eb3a8e18",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/knowledge.hpp": "1fbd73bbb525307567632ff83761c6179f63493004cd95e763c503ced65abf98",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/obscuro.cpp": "85a9f855bf9aa0cf2b7f620b563df638aafe2b339e9314e425981f1a70a6800f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/reserve.hpp": "284b43fc024d4e0dfd0e587b85a71c37c73bc5f404e7c9b7c9a2c6d5c80c3f1f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/runtime.hpp": "ab1574882336c34f3b59a0e545779352367f2ac4b604deed4fbeeee7ce6ff30d",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/sampling.hpp": "632ff968bf4bcbc6aeaf8db2166b03e77795f7908d094b9b826758b27885c6e9",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/search.hpp": "f52c7bde012b5187ec2b22030ebeb7309c255fdf5a4447bd7fb548c42b4cb5a5",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/tests.cpp": "5915857f2f5bb1fd7642c7b765ba4d91e32979223625b35df5fa7a6238593ef8",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/threat_search.hpp": "e6c330c0eca092dec2837852d62487dbd9f014a8405587b08e9604ca4697064c",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/threat_search_tests.cpp": "fdab404fcd5092b6bb731052ace6ce42dbdc65075d0139806820f0b571d815ed",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/update.inc": "2291104de6925c149a3ccd3f8fd2cfedea371e5b69fa214c45ff7321c77982ab",
+    "benchmarks/v6_search_allocation/resume.inc": "ef2c111d500600d28c2a2ae5050e3a836af5f7e398d9918028c9fe892ab10b3a",
+    "benchmarks/v6_search_allocation/build_midturn.py": "d75ca7819f623f98746876ba2aa9715c07f35969f86e2781feb05f8c8131299b",
+    "benchmarks/v6_search_allocation/midturn.hpp": "9509ae30613cb44b8a083251bf59e55fa2fdd2f4c385da4d08eab8237cd05407",
+    "benchmarks/v6_search_allocation/tree_digest.inc": "7b76c2d886133b4a99b10aa00795997ee14e9cd8d58ba261c778052f1b4ac0b9",
+    "benchmarks/v6_search_allocation/midturn_contract.py": "cdc3c7146f575940b996e184b72a75243d438f67e6bdb7140c8aeae01cae3925",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14": "165241d4bd9ba53b28a24b2469e329cd3eed5fdbda7abbb16856ab136f60db37",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-01/decision.json": "291853a7367b55cd8a60eff39fe5357d9e233f2f2613830e39100d69ed14c739",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-01/spec.json": "e7c2edc199599f3defdb678cde2f3c2cde932e8687613804f0b5ae72c49406c7",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-45/decision.json": "1009d60cf32cd848939083c8485ffbb96c5ca8428150f5192421df68db42f7d0",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-45/spec.json": "2f6af9725205fad34501c8b88707b9a910461aa99588dadf8ee500952e7753a5"
+  },
+  "rounds": [
+    12,
+    0
+  ]
+}

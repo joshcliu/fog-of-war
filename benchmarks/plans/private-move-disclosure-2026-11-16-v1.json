@@ -1,0 +1,18 @@
+{
+  "id": "private-move-disclosure-2026-11-16-v1",
+  "output": "results/local-private-move-disclosure-2026-11-16-v1",
+  "hypothesis": "Solve one small signaling game at every private decision. Across native move proposals choose a mixed strategy that makes hidden intentions harder to defend. Test against an otherwise identical responder told the first move and against frozen Fogitos. The defender knows the entire sampled starting board and its old history in each world, then observes the official post-move private view and legal menu. It must play the same reply for two actions from that world if they produce the same signal. Separate groups across worlds prevent accidentally erasing the opponent's prior memory. All actions, worlds and player inputs originate from the acting seat's private data.",
+  "panels": {
+    "historical": "sketch5-observation-planner-returns-2026-11-15-v1",
+    "replication": "sketch5-population-planner-returns-2026-11-16-v1",
+    "prospective": "sketch5-native-ensemble-returns-2026-11-16-v1"
+  },
+  "prospectiveExclusions": [
+    0,
+    3
+  ],
+  "prospectiveSelection": "Register before retrieving any nonpilot outcomes. Exclude both pilot origins entirely including their unplayed repeats. Use at most the first 32 distinct compatible FENs ordered by SHA256 of study ID, private origin ID and FEN; for prospective union the two origin native samples. Historical panels include all 76 positions with sealed proposed moves; latest includes all 25 nonpilot openings with two presealed choices. Collapse duplicate actions; use native on equal pure scores. Empty or terminal-compatible sets default to native and count as such.",
+  "solver": "Uniform sampled-world prior, single action mixture shared across worlds. Score every legal opponent reply with frozen Stockfish 14 depth-one MultiPV and official Fog terminal adjudication. Exact 2-ply terminal scores override orthodox evaluation. Use ordinary per-root static repetition count of one and report this limitation. For each private signal, include all legal replies in one maximin LP. Compute announced optimum separately where each root action is revealed. On ties within 1e-7 of best disclosed pure value, return the native-first best pure choice. All other LP solutions must verify normalized strategy and exact best-response value, weakly exceeding the announced optimum. Compare mixed expected points as the probability-weighted average of actually played branches, never impute an unplayed move.",
+  "resources": "Local offline, four CPU workers, one Stockfish thread per worker, no GPU and no live bot compute. Fixed private root hash seed fow-private-move-disclosure-v1. No arena access, server jobs or changes to current submitted bot. No tuning on the three panels.",
+  "gates": "Analytical matching-pennies, action-revealed and unequal-probability checks; all private root menus and projections verified. Count substantive mixing as second-largest probability >=0.05 plus positive modeled gain >1e-5. To earn a fresh broader live candidate, require at least 8/25 mixed nonpilot origins and strictly higher paired expected terminal points than both announced and native against each defender on that panel, with equal-defender joint 95% lower bound >0 against native. Otherwise archive, and do not promote from branch games. Historical outcome maps already seen; label development. Stop on scoring/integrity errors and preserve evidence."
+}

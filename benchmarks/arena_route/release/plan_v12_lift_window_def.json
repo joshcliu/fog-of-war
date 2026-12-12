@@ -1,0 +1,50 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-10",
+ "id": "arena-route-v12-lift-window-what-if-2026-12-10-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-wl",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponent": "release/v12-def: rc9 with its opening lines off, playing in the fog.",
+ "arms": {
+  "L1": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0"
+   }
+  },
+  "LA": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_TRUTH_LIFT": "10"
+   }
+  },
+  "LE": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_TRUTH_LIFT": "10",
+    "FOW_TRUTH_LIFT_UNTIL": "25"
+   }
+  },
+  "LL": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_TRUTH_LIFT": "10",
+    "FOW_TRUTH_LIFT_AFTER": "25"
+   }
+  }
+ },
+ "pairsPerArm": 150,
+ "firstSeed": 2978000001,
+ "question": "A what-if, not a candidate (it reads the referee's board and can never ship). Of the points a sharper belief is worth, how many are earned after ply 50? That is the ceiling for any work on the late belief, which is what the owner asked about on 2026-12-09 (belief exhaustion in games over 80 plies; is it worth changing behaviour after ply 50).",
+ "rationale": "Written at 02:43 UTC on 2026-12-10 before any game. The what-if of 2026-12-05 (runs/v12-truth-lift-v11) is the one clear effect of the whole v12 effort: the true board's weight at the root draw times 3 and times 10 scored +9.5 [+0.0, +18.8] and +15.3 [+6.5, +23.8] against v11 over a whole game. It never said in which part of the game those points are earned. The late-game screen read today (runs/v12-late-def) closed two behaviours switched on at our move 26 (a see term at two doses, the root recipe), and its truth observer gave the first reading of our own belief by ply (decision_bench/root_share.py, prior_parts.py, R11, 300 games): the search runs on a median of 6,854 boards at plies 21 to 40, 1,274 at 51 to 60, 786 at 81 to 100 and 252 past ply 140 (the update peaks at the 100,000 cap, our own observation then removes most boards); the true board is among the search roots in 99% of searches at plies 1 to 20, 90% at 21 to 40 and 80 to 84% from ply 41 on; its mean weight in the belief is 31%, 16%, 13%, 11%, 11%, 10%, 8%, 8% over the eight bands, and the weights are calibrated (mean sum of squared weights 29%, 16%, 14%, 12%, 11%, 11%, 10%, 9%); its share of the root prior summed over its copies is 20%, 12%, 10%, 9%, 9%, 8%, 8%, 7%. So the belief is not misused late and it is not much blunter at ply 100 than at ply 45; what the earlier log entry called wearing out (weight against an even share falling from 97 to 3) is mostly the number of boards falling. Whether a sharper late belief would pay is therefore an open question that only a what-if answers. Worker fast86 (fast_eval/lift_gate_install.py, sha256 c1b04521...1190; brain 4cc1fff8...a02d): FOW_TRUTH_LIFT_AFTER=n and FOW_TRUTH_LIFT_UNTIL=n limit the lift to a window of our moves; outside it the worker only measures. Package release/v12-wl (rc11's settings; zip sha256 9041a84c...3a55). Arms: L1 no lift; LA lift 10 in every search; LE lift 10 in our moves 1 to 25 (plies 1 to 50); LL lift 10 from our move 26. All arms carry the truth observer. Under rc11's roots the lift multiplies the true board's weight where the 96 heaviest boards are taken and the other roots drawn, and in the weight part (35%) of the root prior.",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5. Runner: src/runner.py, 62 lanes, started by src/queue-lift.sh with the speed rule.",
+ "stopping": "All pairs are played. The host script stops the runner if the opponent's speed over games started in the last ten minutes (at least 20) is under 1,100 expansions per search second twice in a row; that is recorded as an early stop.",
+ "reading": "In this order. (1) First moves by colour per arm; LA and LE lift from move one, so their openings may differ from L1's: reported, not a filter. (2) Mechanism per arm by ply band (decision_bench/root_share.py): share of searches with the lift acting (L1 none, LA all, LE only to ply 50, LL only from ply 51), the true board among the roots, its share of the root prior. (3) Scores: each arm minus L1 with a paired interval; LL as a share of LA; LE plus LL against LA. (4) Long record by arm: material at plies 60 and 80, score from within 2 at ply 60, kings lost.",
+ "decision": "Selects nothing; nothing is packaged. If LA minus L1 is under +5 the lift is worth less against this opponent or under these roots than against v11 and the split is not read. Otherwise: LL minus L1 at +8 or more with a 95% paired interval clear of zero means a sharper belief after ply 50 is worth building for, and the next step (a threefold late lift as the realistic dose, then what could deliver it) is registered then. LL minus L1 at +4 or less while LE minus L1 is +8 or more and clear means the belief's points are earned before ply 50: work on the late belief is closed as a direction and the owner is told so. Anything else is reported as shared between the stages, with no further games on the split.",
+ "limits": "One opponent of our own family; 150 pairs resolve about seven points between two arms; a tenfold lift is far more than any model change measured so far delivers (hundredths of a nat); the king check still reads the unlifted belief."
+}

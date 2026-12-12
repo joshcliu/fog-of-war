@@ -1,0 +1,26 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Not scored: a plumbing smoke.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors. Throwaway seeds.",
+ "registeredAt": "2026-12-08",
+ "id": "arena-route-v12-rc12-smoke-2026-12-08-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc12",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponent": "release/v12-def",
+ "arms": {
+  "RC12": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc12"
+  }
+ },
+ "pairsPerArm": 3,
+ "firstSeed": 2899999151,
+ "question": "Plumbing only: does v12-rc12 as packaged, with nothing set by the plan, start, play whole games, and show the fresh roots and the priced choice in its own metrics?",
+ "stoppingRule": "Six games. Never scored.",
+ "reading": "Failures, final clocks, and per search the metrics posteriorSelected, gadgetKl, rootWorlds, freshWorlds.",
+ "selection": "None."
+}

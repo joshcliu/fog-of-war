@@ -1,0 +1,10 @@
+{
+  "id": "king-escape-checkpoint-rc1",
+  "parentSha256": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d",
+  "question": "Does comparing executable escapes one own turn beyond a risky decision turn avoidance into game points?",
+  "candidates": "Only compare the frozen choice with the existing highest-native-valued fully supported alternative among minimum immediate-risk moves. Require a strict reduction in the native danger count. Never substitute for an emergency decision, stale snapshot, insufficient time or unfinished sample.",
+  "search": "Up to eight distinct private search roots in reproducibly shuffled order. On each root, both actions face one capture-first private reply policy and one private king-pressure policy. Group own successors by both observations, including legal menu, across opponent policies and worlds. Optimize one follow-up action per distinguishable group. Score surviving a further immediate capture or winning, with half credit for terminal draws. Require at least two paired roots and a mean gain of at least 0.125. Use at most 220 ms of ordinary remaining time. Prior history repetition unknown to the simulation. Freeze before outcome audit.",
+  "diagnostic": "Use all previously collected 53 first-danger positions with matched terminal branches when selected alternative coincides with an evaluated branch. Record availability and abstentions. Report matched points and survival after 3/5/10 replies on both opponents. Four rescue losses are development illustrations only. Retrospective results do not select parameters.",
+  "screen": "Four short-clock games followed by 24 fresh balanced games each against Release and Auxiliary recovery. Require >=15/24 points in each, at least one changed move, all games audited and zero forfeits. No upload or automatic promotion. Disjoint safety, Release and Auxiliary paired seed starts 114200001, 114210001 and 114220001.",
+  "resources": "Parallel CPU games on Sketch5. Up to 24 four-thread lanes and 64 GiB aggregate RSS. No GPU workload in this search."
+}

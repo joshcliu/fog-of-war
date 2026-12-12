@@ -1,0 +1,7 @@
+{
+  "input": "benchmarks/plans/sketch5-private-correction-returns-2026-11-14-v1.json",
+  "output": "results/local-opponent-conditioned-returns-2026-11-14-v1",
+  "question": "As a deliberately optimistic feasibility test for Bayesian opponent modeling, would advance knowledge of the opponent identity plus two private-action probe repeats be useful on independent repeats of the same 42 families?",
+  "selectors": "For each parent, obtain the two competing moves' differences in terminal points from repeats 0 and 1 only. Known-style selector switches if the sum against that opponent is strictly positive. Pooled selector switches if the sum across both opponents is strictly positive. Both retain original on ties. Archive all choices before loading repeats 2 and 3. Compare gains vs original and vs pooled separately on each actual opponent. These oracle inputs (cheap repeated branches from a known parent and true opponent class) are unavailable online. No actor may consume them. This is development on existing labeled cases, not an independent playing-strength test.",
+  "gate": "Known-style must (i) improve on the original against BOTH opponents and (ii) improve on the pooled method in the aggregate, with the paired 95% game-family bootstrap lower bound for incremental gain >0. If it passes, preregister a new private-history style classifier and a family-disjoint continuation-policy trial; no real-identity feature may enter a checkpoint. If it fails, do not train that classifier on this evidence. 5000 paired bootstrap draws over parents, seed 11426172."
+}

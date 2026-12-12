@@ -1,0 +1,134 @@
+{
+  "id": "sketch5-sampled-solver-foundation-2026-11-12-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-12T01:50:33.384756+00:00",
+  "runner": "benchmarks/sampled_solver/study.py",
+  "output": "results/sketch5-sampled-solver-foundation-2026-11-12-v1",
+  "python": ".build/misty-system-allocator-v1/venv/bin/python",
+  "cases": [
+    {
+      "tree": "results/local-misty-partial-refinement-2026-11-11-v1/case-0/tree.json",
+      "seeds": [
+        88510001,
+        88510002,
+        88510003,
+        88510004
+      ]
+    },
+    {
+      "tree": "results/local-misty-partial-refinement-2026-11-11-v1/case-1/tree.json",
+      "seeds": [
+        88510011,
+        88510012,
+        88510013,
+        88510014
+      ]
+    },
+    {
+      "tree": "results/local-misty-partial-refinement-2026-11-11-v1/case-2/tree.json",
+      "seeds": [
+        88510021,
+        88510022,
+        88510023,
+        88510024
+      ]
+    },
+    {
+      "tree": "results/local-misty-partial-refinement-2026-11-11-v1/case-3/tree.json",
+      "seeds": [
+        88510031,
+        88510032,
+        88510033,
+        88510034
+      ]
+    },
+    {
+      "tree": "results/local-misty-partial-refinement-2026-11-11-v1/case-4/tree.json",
+      "seeds": [
+        88510041,
+        88510042,
+        88510043,
+        88510044
+      ]
+    },
+    {
+      "tree": "results/local-misty-partial-refinement-2026-11-11-v1/case-5/tree.json",
+      "seeds": [
+        88510051,
+        88510052,
+        88510053,
+        88510054
+      ]
+    },
+    {
+      "tree": "results/local-misty-partial-refinement-2026-11-11-v1/case-6/tree.json",
+      "seeds": [
+        88510061,
+        88510062,
+        88510063,
+        88510064
+      ]
+    },
+    {
+      "tree": "results/local-misty-partial-refinement-2026-11-11-v1/case-7/tree.json",
+      "seeds": [
+        88510071,
+        88510072,
+        88510073,
+        88510074
+      ]
+    }
+  ],
+  "passes": [
+    50,
+    200
+  ],
+  "contractSeed": 88500001,
+  "toySeeds": [
+    88500011,
+    88500012,
+    88500013,
+    88500014
+  ],
+  "kuhnPasses": 10000,
+  "maxKuhnGap": 0.04,
+  "maxKuhnValueError": 0.03,
+  "qualityTolerance": 0.01,
+  "minimumQualityCases": 6,
+  "maximumMedianTimeRatio": 0.8,
+  "childSeconds": 300,
+  "resources": {
+    "maxWorkers": 8,
+    "workerMemoryGiB": 1,
+    "reserveGiB": 16,
+    "threadsPerWorker": 1,
+    "physicalCoresPerWorker": 1,
+    "gpus": 0
+  },
+  "automaticGames": false,
+  "defaultChanged": false,
+  "design": "docs/sampled-solver-foundation-2026-11-12.md",
+  "hypothesis": "Root-sampled ordinary CFR preserves finite-game solving accuracy with lower runtime at equal node work",
+  "stoppingRule": "Any contract, integrity, timeout, source or graph-assumption failure stops for review; preserve and do not rerun or drop cases",
+  "limitations": [
+    "Static surrogate games with fixed leaves and uniform chance; no Resolve/Maxmargin qualification",
+    "Previously inspected private trees; no held-out chess strength",
+    "Python timing does not establish native or end-to-end speedup"
+  ],
+  "hashes": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "research/sampled_solver/finite.py": "5fe1eb209091aa4b9af4d7ceef8d1b0988b686261b953298573a730d767de4a0",
+    "research/sampled_solver/kuhn.py": "b3da54fb5715fc161591b0bee285d04ae5e9cd373527de9337eb61acbfe9ea3b",
+    "benchmarks/sampled_solver/probe.py": "8fb5534803f9383b60b52b2b658bca2f087420344713a60b8a985a92070e6299",
+    "benchmarks/sampled_solver/study.py": "ef19455649456186883a20582cb150743343989aee60d821f739903569ee563c",
+    "docs/sampled-solver-foundation-2026-11-12.md": "4cc4a60d0107b2d9fea8207c6b2a74eaaaeca4106f5976b6222551db13709c81",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-0/tree.json": "b0744be77c0d4a779108b9b65b7869f27b6744c035c7df333d13b7adb04b5503",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-1/tree.json": "12738bcd4e55ba6ec845fc23d6a05f910f7d32c8b54edc26ca10e437fb250053",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-2/tree.json": "c6c25f0171e1f55b8db7350f7ba82648b5247b4d5b1845fede8bc8701dc82198",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-3/tree.json": "df8f0a84ae36ca2facbd8cbf67c2594ee6180c6c2e472700ded84bc54fdc1365",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-4/tree.json": "619fa325c820d98a336cabf00e30367f44947acd3ec6c19956e3a2a9b0fb57b9",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-5/tree.json": "f1514dbeea449ed86cf3d5fae274d4b50548aa5eca3ed45d578b2ddb9962a7be",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-6/tree.json": "45aae69eed47fd317ff62b68d474af9c280d39c081088a733d875ee2bd79abc1",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-7/tree.json": "9022115caf28271ec828e4d764345d98af417bf5b327b8aa164a2670db3fd04f"
+  }
+}

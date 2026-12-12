@@ -6,9 +6,12 @@
 #include <cstdint>
 #include <cstring>
 #include <exception>
+#include <iterator>
+#include <set>
 #include <sstream>
 #include <stdexcept>
 #include <string>
+#include <tuple>
 #include <unordered_set>
 #include <vector>
 
@@ -217,9 +220,37 @@ std::string uci(Move m) {
     std::string out;out+=char('a'+m.from%8);out+=char('1'+m.from/8);out+=char('a'+m.to%8);out+=char('1'+m.to/8);
     if(m.promotion>=0)out+=symbols[m.promotion];return out;
 }
+// Bottom-k over distinct compatible positions. A transposition gets the same
+// priority every time it appears in this update, regardless of its move history.
+struct RankedBoard {
+    U priority;
+    State board;
+    bool operator<(const RankedBoard& other) const {
+        if(priority!=other.priority)return priority<other.priority;
+        const auto key=[](const State& s){
+            return std::tie(s.pieces,s.colors,s.promoted,s.rights,s.halfmove,s.fullmove,s.ep,s.turn);
+        };
+        return key(board)<key(other.board);
+    }
+};
+struct CompatibleSample {
+    size_t limit;
+    U salt;
+    std::set<RankedBoard> kept;
+    void offer(const State& board) {
+        U h=U(Hash{}(board))^salt;
+        h=(h^(h>>30))*0xbf58476d1ce4e5b9ULL;
+        h=(h^(h>>27))*0x94d049bb133111ebULL;
+        RankedBoard entry{h^(h>>31),board};
+        if(kept.size()==limit && !(entry<*kept.rbegin()))return;
+        if(kept.insert(entry).second && kept.size()>limit)kept.erase(std::prev(kept.end()));
+    }
+};
 struct Pool {
     bool side,started=false,pending=false;size_t capacity;std::vector<State> states;
     std::string error;uint64_t generated=0;
+    size_t overflow_sample=0;
+    U overflow_seed=0,overflow_updates=0;
     Pool(bool side,size_t capacity):side(side),capacity(capacity) {
         states.push_back(from_fen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"));
     }
@@ -237,6 +268,8 @@ void* fb_clone(void* p,const size_t* indices,size_t count) {
         auto next=new Pool(pool.side,pool.capacity);
         try {
             next->started=pool.started;next->pending=pool.pending;
+            next->overflow_sample=pool.overflow_sample;next->overflow_seed=pool.overflow_seed;
+            next->overflow_updates=pool.overflow_updates;
             next->states.clear();
             if(indices) {
                 next->states.reserve(count);
@@ -256,7 +289,7 @@ int fb_get(void* p,size_t index,char* out,size_t size) {
     catch(const std::exception& e){pool.error=e.what();return -1;}
 }
 int fb_reset(void* p,const char* fen) {
-    auto& pool=*static_cast<Pool*>(p);try {pool.states={from_fen(fen)};pool.started=false;pool.pending=false;return 0;}
+    auto& pool=*static_cast<Pool*>(p);try {pool.states={from_fen(fen)};pool.started=false;pool.pending=false;pool.overflow_updates=0;return 0;}
     catch(const std::exception& e){pool.error=e.what();return -1;}
 }
 int fb_observe(void* p,const char* view,double seconds) {
@@ -264,19 +297,35 @@ int fb_observe(void* p,const char* view,double seconds) {
     try {
         Evidence evidence(view,pool.side);bool enemy=pool.started&&!pool.pending;
         std::unordered_set<State,Hash> next;next.reserve(std::min(pool.capacity,pool.states.size()*2));
+        CompatibleSample sample{pool.overflow_sample,pool.overflow_seed+pool.overflow_updates*0x9e3779b97f4a7c15ULL,{}};
+        bool sampling=false;
         auto start=Clock::now();pool.generated=0;
         auto add=[&](const State& child,bool check,bool mover) {
             if((++pool.generated&4095)==0 && seconds>0 && std::chrono::duration<double>(Clock::now()-start).count()>seconds)
                 throw std::runtime_error("deadline");
             if(child.halfmove>=100 || (check&&!survived(child,mover)) || !evidence.matches(child))return;
-            next.insert(child);if(next.size()>pool.capacity)throw std::runtime_error("capacity");
+            if(sampling){sample.offer(child);return;}
+            next.insert(child);
+            if(next.size()>pool.capacity){
+                if(!pool.overflow_sample)throw std::runtime_error("capacity");
+                for(const auto& state:next)sample.offer(state);
+                decltype(next){}.swap(next);
+                sampling=true;
+            }
         };
         for(const auto& s:pool.states) {
             if(enemy)moves(s,s.turn,[&](Move m){add(apply(s,m),true,!pool.side);});
             else add(s,pool.pending,pool.side);
         }
-        if(next.empty())throw std::runtime_error("empty");
-        std::vector<State> committed;committed.reserve(next.size());for(const auto& s:next)committed.push_back(s);
+        std::vector<State> committed;
+        if(sampling){
+            committed.reserve(sample.kept.size());
+            for(const auto& entry:sample.kept)committed.push_back(entry.board);
+        }else{
+            if(next.empty())throw std::runtime_error("empty");
+            committed.reserve(next.size());for(const auto& s:next)committed.push_back(s);
+        }
+        if(sampling)++pool.overflow_updates;
         pool.states.swap(committed);pool.started=true;pool.pending=false;pool.error.clear();return 0;
     }catch(const std::exception& e){pool.error=e.what();return -1;}
 }

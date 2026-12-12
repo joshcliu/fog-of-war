@@ -1,0 +1,33 @@
+{
+  "registeredAt": "2026-11-29",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors. Natural starts. Fresh seeds, used in no earlier study.",
+  "id": "arena-route-stealth-setup-vs-rc2-2026-11-29-v1",
+  "question": "How does the stealth set-up (arm H of the set-up screen) fare against release candidate v11-rc2?",
+  "rationale": "Side checks beside arena-route-stealth-setup-screen-2026-11-29-v1, on lanes that screen is not using. The owner's goal asks for better than v10 against v9 and v8, whose beliefs break the same way (v9 samples 262,144 boards once more fit and lost the true board at ply 15 in the arena game that prompted this); the rule bots keep no belief, and v11-rc2 repairs its own, so against those the set-up can only cost. Here: the measure of what the set-up costs when the opponent cannot be blinded.",
+  "intervention": "release/v11-rc10 (worker fast52; launcher defaults as v11-rc2) with engine values (doubled terms), FOW_STEALTH_MOVES=16, FOW_STEALTH_SETUP=1, slack 0.04.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc10",
+  "arms": {
+    "H": {
+      "env": {
+        "FOW_ENGINE_TOP": "2000",
+        "FOW_ENGINE_TERMS": "2.816,-7.948,0.032,0.358",
+        "FOW_STEALTH_MOVES": "16",
+        "FOW_STEALTH_SETUP": "1"
+      }
+    }
+  },
+  "opponent": "Release candidate v11-rc2 (v10-rc19 plus belief repair: it refits its boards instead of going blind).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc2",
+  "pairsPerArm": 50,
+  "firstSeed": 2734400001,
+  "stoppingRule": "Play all 100 games.",
+  "reading": "Points with a paired bootstrap interval, failures by side, clocks, material at plies 24 and 40.",
+  "limits": "100 games: about ten points either way."
+}

@@ -1,0 +1,40 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-09",
+ "id": "arena-route-v12-tail-smoke-2026-12-09-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-hf",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponent": "release/v12-def: v12-rc9's files with FOW_OPENING_LINES=0 by default, playing in the fog.",
+ "arms": {
+  "R11": {
+   "env": {}
+  },
+  "T15": {
+   "env": {
+    "FOW_SOLVE_TAIL": "0.15"
+   }
+  },
+  "T30": {
+   "env": {
+    "FOW_SOLVE_TAIL": "0.3"
+   }
+  },
+  "T50": {
+   "env": {
+    "FOW_SOLVE_TAIL": "0.5"
+   }
+  }
+ },
+ "pairsPerArm": 3,
+ "firstSeed": 2899999301,
+ "question": "Smoke of FOW_SOLVE_TAIL under rc11's settings: whole games without failure, and what the tail does to solver passes, tree size and clocks.",
+ "rationale": "Plumbing only; never scored.",
+ "stoppingRule": "24 games.",
+ "selection": "None."
+}

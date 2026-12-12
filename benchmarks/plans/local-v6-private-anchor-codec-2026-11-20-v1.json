@@ -1,0 +1,23 @@
+{
+  "id": "local-v6-private-anchor-codec-2026-11-20-v1",
+  "registeredAt": "2026-11-21T04:03:23.477859+00:00",
+  "output": "results/local-v6-private-anchor-codec-2026-11-20-v1",
+  "prior": "results/local-v6-cold-reserve-2026-11-20-v1",
+  "pins": {
+    "results/local-v6-cold-reserve-2026-11-20-v1/closed.jsonl": "87ed1363ebbd602f76e2b154eb1bedaf223f11583d5d61b45a5e9313b6fa6ae3",
+    "results/local-v6-cold-reserve-2026-11-20-v1/protocol.json": "c86c9c468e7e9bafa6e5e9a9fe908a57c40f34e1e43e01bf7922ad264f6b6788",
+    "results/local-v6-cold-reserve-2026-11-20-v1/probe": "a6b577f5bf9a24adb3f1a81eb02762e5db11b52f307de2f98bbffac10379b2a1",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/belief.cpp": "87f9c4c4e4f82ec7fd057548e509f6cff49bf511e8003453df54595c0e2f7dfa",
+    "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511001/prefix.json.gz": "949b2f8b43a87d93eb47253fc6fe600f7ff2fff914b07842d0d912f937eb3719",
+    "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511008/prefix.json.gz": "274fce5846395747febea13216245225e14f383742e8918cd4bbdc2641bdee48",
+    "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511009/prefix.json.gz": "80bd5fee8c5a74da306f660c06f840c7e6f8339ab67f02f75c83e009a7d62052",
+    "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511020/prefix.json.gz": "829aca6ffe9488994981ada709d491cfc1bcf7254a27a431eb44903557496990",
+    "benchmarks/v6_compact_reserve/private_anchor.hpp": "86533b3c54d69393e3574478b4d89f0b5132b37f4ab5c0109ea13ac8f87e7091",
+    "benchmarks/v6_compact_reserve/packed.hpp": "60870fa789f8c538724be25e91ab3241e5d7fa5e92ead746aeb2865b10711ead",
+    "benchmarks/v6_compact_reserve/anchor_codec.cpp": "99371ba3471a25bf69a0d37ddaff13f3235b17067ab8e3d81897440701b52733",
+    "benchmarks/v6_compact_reserve/anchor_codec.py": "3005ba04d5ec66845055fb0c4e5012d05ec32f02015d17904e2ded42e0483827",
+    "benchmarks/v6_compact_reserve/study.py": "31f0a63e36c476ff2f4164d339c930062e9b347929ffd6b5341fa41bdc14ffd0"
+  },
+  "method": "Use common private own pieces, turn and fullmove number once per bank. Store opponent occupancy, types, both promoted masks, en passant, castling and halfmove counter per board. Test every one of the 491520 ranked spare boards at each of the four archived overflows. Use the earlier pinned producer and match its archived SHA including order before testing. Pair native round trips and identical pseudorandom decode plus hash checks. No chess move or belief change.",
+  "gate": "Every board exact for all four families and special moves, at least 50% fewer retained bytes including context, at most .150s pack and .100s random decode+hash for all 491520 boards per family. Passing licenses integrated measurements under the actual recovery clock; full-player peak RSS and match points remain open."
+}

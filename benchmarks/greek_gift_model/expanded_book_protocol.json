@@ -1,0 +1,12 @@
+{
+  "id": "local-v7-expanded-private-book-2026-11-22-v1",
+  "archive": "data/public-top30-greek-gift-month-2026-11-21-v1",
+  "manifestSha256": "0da5a38c78d281be72b7de9658223206563282df65bbf1c290e8a459c63b0d13",
+  "original": "results/local-v7-greek-connected-book-2026-11-22-v1",
+  "originalTableSha256": "0aad7afa4787b8fd379d924f2a2260bf7be242342bcf282f7a8d29ab8848a0f0",
+  "depth": 12,
+  "exhaustiveOwnTurns": 3,
+  "training": "Fit the first 12 own decisions from both players in all v25/v27/v28/v29 archive games. Greek Gift and its opponents have separate counts. Exact private history, current private view with castling/en-passant rights, own formation, side and own turn. Each game counts once per own turn; both minimum support and opponent/team diversity must be met. No outcome-based weighting. V30 only for transfer validation, v33 untouched.",
+  "policy": "Original book takes precedence on supported exact hits. Other levels in order are Greek exact, field exact, Greek view, field view, Greek formation, field formation, Greek turn and field turn. Minimum 5 observations, 3 examples for a move, 2 distinct opponent teams (Greek) or actor teams (field), and 10 percent of observations for that move. Group move counts never observe the opponent's hidden action. Normalize only over legal moves. If no group has a supported legal choice, report equal-weight legal proposals. For every exact shallow history eliminate moves that immediately lose the king on every compatible board if any other move can survive. Always preserve v7's own tactical/incomplete choice. After own move three generic turn frequencies remain advisory and v7 chooses there if no more specific level applies. Full private history advances even after a miss; next turns can re-enter.",
+  "qualification": "Materialize every live referee information set through each side's third decision after every legal own or opponent move. Check unique keys and counts for every layer against the previous Linux exhaustive census. Verify all keys, legal lists and immediately losing actions independently against the course referee through ply three and sample reproducible independent true trajectories beyond it. Validate on 508 v30 games by color, distinguishing exact history, generalized advice, tactical veto and abstention, with top-1 and top-3 on common denominators versus the original book. Unit-test off-book re-entry and a referee-to-subprocess playing smoke test of both seats. Local diagnostic only, sealed separately from the 200 games."
+}

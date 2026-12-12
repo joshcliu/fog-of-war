@@ -1,0 +1,1629 @@
+{
+  "bootstrapSeed": 429460010,
+  "clock": [
+    180,
+    2
+  ],
+  "design": "300 mixed-order full games at 180+2 on 50 fresh opening families, both colors, identical seat seeds. Three matchups: revised versus archived one-second sighting, revised versus submitted v7, archived sighting versus submitted v7. No two-second arm. Normal search backs up deeper values; only the sighting score uses the immutable estimate at first publication. Probe diagnostic only, no extra scoring pass in timed games.",
+  "filter": "Apply the necessary-square prefilter only on changed opponent diagrams, before constructing a child. Preserve unique full states, insertion order, generation counts, deadline checks and the original ranked active/reserve cap. No deferred boards.",
+  "firstSeed": 429120001,
+  "frozenExperiment": "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1",
+  "hashes": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/greek_gift_model/build_d4_allocation.py": "d04f793f578d77ab7ce4cc4069a71f825d9bf7e6f2fa3239311c607c69438d9d",
+    "benchmarks/greek_gift_model/collect_month.py": "a1e089e55795257cf69fbdc697ada4ebafe74768e7ce6a7421aabbe27bcec4c6",
+    "benchmarks/greek_gift_model/d4_allocation_study.py": "a01a6ce4fd0c161f66b1f32904230b852c31760edf20fc87fc546f502be35470",
+    "benchmarks/greek_gift_model/play_opening.py": "99a7eb4dce99a3d09818de314ab70efd1984a75f40986f9d3a9d0b56d377561b",
+    "benchmarks/greek_gift_model/prepare_defense.py": "ddab3e4f5c8d4cca10c11e50d42ec1a7718b68c36b1ea57a825792df2accc69a",
+    "benchmarks/greek_gift_model/qualify_opening.py": "0e6c3f05bb83ee7bb9fc6ed48609f7f3c72baff07d179a3d9269cb1d4053bdc4",
+    "benchmarks/greek_gift_model/register_response.py": "ca722c542d9cef4738ba14d252e286735d420a29c801cf6aa099df04fdfab8d2",
+    "benchmarks/greek_gift_model/repertoire_isolation.py": "4a86ae2a6e463a71f92fd8b19f2f7ecabee9dd1eb8337b93cc6427ab39d11474",
+    "benchmarks/misty_validation/contracts.py": "5d0412085076fd44de817fa47b4ac4ade96e10f22701d406b0a04e3d7bd21e4b",
+    "benchmarks/plans/sketch5-v6-belief-parallel-probe-2026-11-21-v1.json": "1eae68bf05ff6d31f69050d07c72b7adf5eb06ec18728f4ff34086a5fab636a0",
+    "benchmarks/plans/sketch5-v7-fresh-root-grid-2026-11-23-v1.json": "11e812fe7b1b1b9bd6c46ebc67bf66381489a5c6f0e30cb4b4a4d105cfcceaf4",
+    "benchmarks/v5_deadline_reserve/ablation.py": "4844493d966f332a7e320229c1080a64de72d9a8eacf9cba4e83685c1e0a3e23",
+    "benchmarks/v5_deadline_reserve/player.py": "75e573f90c495459b8f3d0c8bcaabb9b37b05aa8f2e89aaa6a8d1caa9b64fed0",
+    "benchmarks/v6_belief_parallel/probe.cpp": "a89d9c6a93f0babc102ee780a6413833624ec4cc760faca16471356e5d78a075",
+    "benchmarks/v7_belief_tail/engine-protocol.json": "156f6a0888669f3ac3edce99b194e8e88344d430ba1281ebfdd4b04e1b90a366",
+    "benchmarks/v7_belief_tail/engine.hpp": "168dad89629c7c9ddc36822f32adfd47efb3e29c6a3c64394962237608d9afae",
+    "benchmarks/v7_belief_tail/engine_contract.hpp": "76a4638fe9369d1a0987ef31120abf169d8f6c215e3414850bd0a91173c60af0",
+    "benchmarks/v7_belief_tail/engine_forks.py": "0c52c481eb9c4e0766f8d592ad8d0fde10012d33bee5f607751efe8ab1ab424c",
+    "benchmarks/v7_belief_tail/engine_study.py": "7103da7c50465229e105659f223a9b1dea0a030fd7bfc51929c750b605ab8b58",
+    "benchmarks/v7_belief_tail/head_to_head.py": "6f61da8006abedf588c878b49a18b2217ddc2a06d70dfd1aaddb5ba967fd6f00",
+    "benchmarks/v7_belief_tail/match-200-protocol.json": "e75c99000224a5280779e483be73552d887a729d6a1ed3a858386c3f39c72544",
+    "benchmarks/v7_belief_tail/register_engine.py": "0f49adaae5a8a107b5d8143d305ec1d000c62d99c990768a27fd9d08745e83d0",
+    "benchmarks/v7_belief_tail/register_match.py": "8eb80bafebf68521f4c2390c7a80d6940b28f8ec766f61c915c8b28509d9e581",
+    "benchmarks/v7_belief_tail/rematch.py": "f08cc3109c95bde1163ac7c87c718ee4b60215dacb97ee6b97e993c6ceb62f6c",
+    "benchmarks/v7_compiled_view/compiled_view.hpp": "6e6888408cee49f1eede74f26d3c2a38f0e2e4bc55c7297c9bef05b7f535a7c8",
+    "benchmarks/v7_compiled_view/contract.cpp": "fe1488cc9856c09d14c0bd649e854c88823097bdc98b62a1e040ee5bb4c093cc",
+    "benchmarks/v7_compiled_view/field.py": "5752ebc4cb6f8bbdadb30f9433871daa86ee27a512d610ad4d7f17bb421480c0",
+    "benchmarks/v7_compiled_view/field_design.json": "90f0d947844ce5e97fff90587d7db797e3df3cf92d7c3ce3438c45bc123e0e82",
+    "benchmarks/v7_compiled_view/protocol.json": "dbb77b3bf23e9613699b35cfa3e73f7ad7c6248527baecae7ebf25c3eb7d8bfd",
+    "benchmarks/v7_compiled_view/study.py": "993879a6f4253f525a9059c80dbb4f9923c4192d2102eb4937b069af1da88f3c",
+    "benchmarks/v7_deferred_reveal/family.hpp": "f4d20a9958354dd7747df3ff30b9cbd33ddf7cf8b24cfed5f57fa48551c3649c",
+    "benchmarks/v7_fresh_grid/refill.inc": "48c71986e79fdd1e6af6dbfd3d955f09032546f7d2945420b66be5f3b12347b3",
+    "benchmarks/v7_fresh_grid/register.py": "a8d4cad54d6212a879acd71f26a34d39417ecf7e8a5fe3c3425c8614d26112fc",
+    "benchmarks/v7_fresh_grid/study.py": "84601fc61ac7a50b9f2deb7e4458f1f6ce12d5abaef752405d76314a14967fac",
+    "benchmarks/v7_hidden_mobility/arena.py": "630409c048fe6288fe44402d47e19349212de2e7ab1122c378426eec739160a2",
+    "benchmarks/v7_hidden_mobility/build.py": "135d2962a87b535475c4f974bff31edcd391c7f20c714d57c385f8f40fb46710",
+    "benchmarks/v7_hidden_mobility/field.py": "5a4d3a1a713e71364e06be691271bc3ca31be0f7462f2d84a020727a8e4f3331",
+    "benchmarks/v7_hidden_mobility/mobility.inc": "b59782ded7ecbea36e7b33b1faea949acd729815458b76807ad4f194b9ab6c31",
+    "benchmarks/v7_hidden_mobility/register.py": "ab36ab1bf45ee3de71ac5a0fdfc1d86d14b54ae502088a36bef20d2a991ca121",
+    "benchmarks/v7_hidden_reply/build.py": "53fb1408053b500fa3b2d94e563ec8884f8d12ad54596330296bf57001290fb9",
+    "benchmarks/v7_hidden_reply/choice.inc": "142db638bbdd78f82bdceed3d737382c54ef50d99dd2f6e7921508a4470baa68",
+    "benchmarks/v7_hidden_reply/contract.inc": "95df2796e21cc35876cf94725a624fe47c3eb5dc7afd149bbf59e27ea0011bd9",
+    "benchmarks/v7_hidden_reply/field.py": "fae97c2b7f237feb0a082b67cc426123f0cb830c9d8df8ee97b20198f893f351",
+    "benchmarks/v7_hidden_reply/register.py": "b788640e1d7ec385f3fbcda78c5fce928d727b1a9d46780b13ef89299147413a",
+    "benchmarks/v7_hidden_reply/reply.hpp": "f86429a81417ea548950d8e0293fb5157d4c544df0da96a8e0914a8ff235d69a",
+    "benchmarks/v7_move_disclosure/score.py": "70189966724362a5a0c51e1f5396b0efe5b8be61db0ee277d113f706730aee35",
+    "benchmarks/v7_obscuro_response/build.py": "6f2e91d8a490922092134332b3ea2eef9e322b70b74f76b0d04580d57f4e150e",
+    "benchmarks/v7_obscuro_response/features.hpp": "d4ff3160394e6b900d251d10d61a47577d5069fa980654bc779b5bb5779925d0",
+    "benchmarks/v7_obscuro_response/field.py": "42fdbfcf4f1c4f2d4242439c7d4d8cb9f2c333d3329b494b4f248b164eac24aa",
+    "benchmarks/v7_obscuro_response/models.json": "6e79a213e0154586f6807435ce07994477582a3192ed66ce3aa5441c488cd02c",
+    "benchmarks/v7_obscuro_response/parity.json": "1d382267e3479d77e18962446ff6a6c275a0240bb6d65c224828f3c589b3a63b",
+    "benchmarks/v7_obscuro_response/predictor-protocol.json": "e5196c5e2315b4b7e9b716327313c3ca6beb51757755dc0043e2c50c7674bd85",
+    "benchmarks/v7_obscuro_response/probe.inc": "1213f235fd275af8723e4c4384e45928586cf22b62a33821981e34e1c58d3a9d",
+    "benchmarks/v7_obscuro_response/register.py": "9258ec2824f1f14d3aa06f21405a515646509c4552f41053467b3941e13e1587",
+    "benchmarks/v7_obscuro_response/study.py": "a752bc8b1c54c0da387079d861a12f68e35ed255d22f16c0e7c33b5838bb7217",
+    "benchmarks/v7_opening_clocks/bank_playing.py": "01cfdc4283e0bbc9317552321fda73613c7804726b0d6e9df1d57d62dea4b3f1",
+    "benchmarks/v7_opening_clocks/bank_reserve.py": "1ba09ac8ebab65c28399a48fd4451e39241ba2022a94dd1df7266714e9419f88",
+    "benchmarks/v7_opening_clocks/build_bank.py": "1b80c9ef77ba251b11fba3f3a82301c71f08748af3a6df7452318749d68daa51",
+    "benchmarks/v7_opening_clocks/field_replication.py": "07f457540e5b7b733d0cba21c9473fb4b08677d7200ab1586f0e76b0582fe406",
+    "benchmarks/v7_opening_clocks/isolated_bank_study.py": "f412640a3a6fcd5917f90e947a346e0606c0da3a76606ff846a856dbca99fe2f",
+    "benchmarks/v7_opening_clocks/patient_reserve.py": "7c7b0f354556a1edeb988a68d8f020f008bffdab31751f7c2f08c20fd4762083",
+    "benchmarks/v7_opening_clocks/phase_profile.py": "2168ed85e1b60086772eac66754cb3410b7d5cbf836bd8ba86615a1843f5f320",
+    "benchmarks/v7_opening_clocks/recount_bank.py": "513d04bfb901dac786521944bc4928d1c8fef3edadb8a6d76f410ee1f76a935b",
+    "benchmarks/v7_pressure_gate/build.py": "06156583150485a90bf52b3a66f5e5597f62a44b6d7a6da8423b4168368c7b7d",
+    "benchmarks/v7_pressure_gate/field.py": "66336b7884572e0701ccf8f9022537219b88e3016002ce4198a23bb819260b36",
+    "benchmarks/v7_pressure_gate/models.json": "5140f72e4f699545d49b2cb795b2c58de54fdfb131f1d769df5977f6c3eca832",
+    "benchmarks/v7_pressure_gate/parity.json": "e2a673d276a07959bb5f540db01c914fa6361e29e30cde30e777f1211f1b8c8c",
+    "benchmarks/v7_pressure_gate/pressure.hpp": "4ef17cee3836f856f013eb323b93b55e2f357ba89bc3f1f702adafeb0db2e014",
+    "benchmarks/v7_pressure_gate/probe.cpp": "24e3df05d075d5948207a4ddb82051c27fe1391094fed3598fbaaf841e1d6bb5",
+    "benchmarks/v7_pressure_gate/register.py": "5397897b4aad02c058e599f1c3ed1a8c6770d50cfd2596101512ed95b7e4f50a",
+    "benchmarks/v7_sighting_games/build.py": "d01749795fdeaf892eaaadcd8374ed6d1c24fad8e737eb5882629c835e7de47d",
+    "benchmarks/v7_sighting_games/contract.cpp": "7c2e967135b52838f73964fab7cd9a081d166678d471064fe27eac1edf88497a",
+    "benchmarks/v7_sighting_games/register.py": "68a7514a1318fa84b5115a718d08f5a699b58398f8b2065e422bd01d62fc745a",
+    "benchmarks/v7_sighting_games/score.hpp": "fb6d081c009553cd5002f6aaa99e9f0244fba50f91bdafddb912451c51e0b1ef",
+    "benchmarks/v7_sighting_games/search.inc": "219adfcc46087f057e2367339a956c463c7ec27f3d174c0ed949279e60510ecd",
+    "benchmarks/v7_sighting_games/study.py": "774eb3c6cbce8ec603fcd8642134a5f71f89d79cf5a58d4ee289d8817349cac2",
+    "scripts/remote_compute.py": "b7af0fe0bf81928e52f99bd23bd69b1d7b81d30270906f9b328534352b6d1191",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "vendor/mit-starter/baseline.py": "b2b9bfcde789a7c8bd86badd2c0c34d7cc243a8df1a1d75276acabd569498c3d",
+    "benchmarks/v7_sighting_depth/build.py": "dbb80e07b05385e92337a29cf5bdbdadbf63a52f50781382dbb1f9591782e524",
+    "benchmarks/v7_sighting_depth/register.py": "370589763154f39f7aca49a35cabfc45c69250ff86a2e28b043b9a87dd3e41d3",
+    "benchmarks/v7_sighting_depth/probe.py": "dad35892c78cd4be1575dabd4c03627e47c5fced7e33edcf77fc9689d708cfa1",
+    "benchmarks/v7_sighting_depth/study.py": "b0415b822f5c8595fe10da0208c523d70e46b93dadf1387993666ec8d5a303d7"
+  },
+  "id": "sketch5-v7-sighting-matched-depth-300-2026-11-24-v1",
+  "modelPython": ".venv-attacker-v1/bin/python",
+  "openingSeed": 429113001,
+  "openings": [
+    [
+      "g1h3",
+      "g8f6",
+      "e2e4",
+      "d7d5"
+    ],
+    [
+      "g1f3",
+      "b8c6",
+      "b2b4",
+      "c6a5"
+    ],
+    [
+      "b2b3",
+      "c7c6",
+      "e2e3",
+      "e7e6"
+    ],
+    [
+      "f2f3",
+      "g8h6",
+      "d2d3",
+      "g7g5"
+    ],
+    [
+      "c2c4",
+      "e7e5",
+      "f2f4",
+      "b7b5"
+    ],
+    [
+      "b2b3",
+      "f7f5",
+      "g1h3",
+      "f5f4"
+    ],
+    [
+      "c2c4",
+      "g7g5",
+      "d2d4",
+      "d7d6"
+    ],
+    [
+      "c2c3",
+      "e7e6",
+      "b1a3",
+      "g7g5"
+    ],
+    [
+      "b1a3",
+      "g7g6",
+      "a3c4",
+      "e7e6"
+    ],
+    [
+      "g2g4",
+      "e7e6",
+      "c2c4",
+      "b7b5"
+    ],
+    [
+      "c2c3",
+      "b8a6",
+      "d2d4",
+      "d7d6"
+    ],
+    [
+      "c2c4",
+      "f7f6",
+      "b1a3",
+      "b8a6"
+    ],
+    [
+      "c2c3",
+      "b8c6",
+      "f2f4",
+      "c6e5"
+    ],
+    [
+      "b1a3",
+      "g7g5",
+      "f2f3",
+      "f7f5"
+    ],
+    [
+      "d2d4",
+      "f7f5",
+      "c1h6",
+      "d7d6"
+    ],
+    [
+      "d2d4",
+      "e7e6",
+      "g1f3",
+      "f7f5"
+    ],
+    [
+      "f2f4",
+      "e7e6",
+      "c2c4",
+      "f8c5"
+    ],
+    [
+      "d2d4",
+      "g8f6",
+      "e2e3",
+      "b7b5"
+    ],
+    [
+      "e2e3",
+      "f7f6",
+      "g1e2",
+      "d7d6"
+    ],
+    [
+      "d2d4",
+      "d7d6",
+      "b2b4",
+      "f7f6"
+    ],
+    [
+      "b2b3",
+      "b8c6",
+      "e2e3",
+      "c6b8"
+    ],
+    [
+      "e2e3",
+      "b8a6",
+      "g1e2",
+      "e7e5"
+    ],
+    [
+      "b1a3",
+      "d7d5",
+      "g1h3",
+      "c8g4"
+    ],
+    [
+      "b2b4",
+      "f7f5",
+      "e2e4",
+      "g7g5"
+    ],
+    [
+      "g1f3",
+      "e7e6",
+      "e2e3",
+      "d7d6"
+    ],
+    [
+      "g2g4",
+      "g7g5",
+      "e2e4",
+      "f7f5"
+    ],
+    [
+      "b2b4",
+      "b7b5",
+      "g1f3",
+      "d7d6"
+    ],
+    [
+      "g2g4",
+      "g7g6",
+      "f2f3",
+      "f8h6"
+    ],
+    [
+      "g2g4",
+      "d7d5",
+      "f2f3",
+      "e7e5"
+    ],
+    [
+      "f2f4",
+      "d7d5",
+      "g1f3",
+      "b8a6"
+    ],
+    [
+      "g1h3",
+      "e7e5",
+      "e2e4",
+      "f7f6"
+    ],
+    [
+      "b1a3",
+      "g8f6",
+      "d2d4",
+      "b8a6"
+    ],
+    [
+      "d2d4",
+      "b8a6",
+      "c1g5",
+      "a6c5"
+    ],
+    [
+      "g1h3",
+      "f7f5",
+      "b1a3",
+      "g8f6"
+    ],
+    [
+      "b1a3",
+      "g8f6",
+      "g2g3",
+      "e7e5"
+    ],
+    [
+      "b1c3",
+      "e7e5",
+      "d2d3",
+      "b8c6"
+    ],
+    [
+      "g2g3",
+      "e7e6",
+      "d2d3",
+      "f7f6"
+    ],
+    [
+      "c2c3",
+      "b7b5",
+      "d2d3",
+      "g8h6"
+    ],
+    [
+      "d2d4",
+      "b7b5",
+      "b2b3",
+      "b8c6"
+    ],
+    [
+      "b1c3",
+      "g7g6",
+      "b2b4",
+      "b8c6"
+    ],
+    [
+      "e2e3",
+      "b7b5",
+      "g2g3",
+      "c7c5"
+    ],
+    [
+      "b2b3",
+      "c7c6",
+      "f2f4",
+      "c6c5"
+    ],
+    [
+      "g1h3",
+      "g8f6",
+      "g2g3",
+      "g7g5"
+    ],
+    [
+      "g1f3",
+      "g8f6",
+      "e2e3",
+      "d7d6"
+    ],
+    [
+      "d2d3",
+      "e7e5",
+      "g1h3",
+      "f8c5"
+    ],
+    [
+      "g1h3",
+      "b8c6",
+      "h3g5",
+      "b7b5"
+    ],
+    [
+      "b2b4",
+      "f7f5",
+      "d2d4",
+      "c7c5"
+    ],
+    [
+      "f2f4",
+      "g8h6",
+      "b1c3",
+      "b7b6"
+    ],
+    [
+      "d2d4",
+      "f7f5",
+      "g2g3",
+      "b8a6"
+    ],
+    [
+      "c2c4",
+      "c7c6",
+      "b2b4",
+      "g7g5"
+    ]
+  ],
+  "opponents": [
+    "v7"
+  ],
+  "output": "results/sketch5-v7-sighting-matched-depth-300-2026-11-24-v1",
+  "previousStudy": "results/sketch5-v7-exact-belief-200-2026-11-23-v1",
+  "probeSeed": 429460006,
+  "question": "Do equal-depth reply values improve the allocation of search based on defender sightings?",
+  "readinessAttempts": 8,
+  "release": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258",
+  "remoteHashes": {
+    "benchmarks/calibrate_parallel.py": "f07e137b219a6300d6d1626921531ee9b3a63f790deaf20a6c75b93658fd41ee",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/resources.py": "5170949181b74fc761a7790b0921b4359bdd6a5c826c7091d841c83bd5f7e334",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/guard_monotonic_games/run.py": "14720a68ffff88f40b0f199d10307cedf2fc679713774e86e626b91e0ca1b798",
+    "benchmarks/misty_bridge/install.py": "10580331435c9bacc5848f20a1ebdc0b0c698b7a055a7cad6ad182d72d044c78",
+    "benchmarks/misty_capacity_early/terminal_review.py": "7e1fae68e1e20c64255e5d885b1e46208466703b7d368ce49f3f5f5b9869bb8e",
+    "benchmarks/misty_coalesced_kluss/build.py": "015c2ab0bfdaabb20da98d10d523ae11a0304b867577e70eb77aa909b0a6ac4e",
+    "benchmarks/misty_descendant_search/macos_diagnostic.py": "69b2d61e50c09d3a556eb3a8852974c29694e9e6844259dfcd9f778e76a212e3",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "8cf05519572bfa83ee92d0f5526991dabeddbead821e38961ff578911f86df6a",
+    "benchmarks/misty_issue_combination/remainder.py": "5ea917f41bce35966feb1aee2b22ef450902f29edd363ffef3b4bd78be8775ae",
+    "benchmarks/misty_lazy_material/__init__.py": "22795ab42498b636c9af4672ebf8382a03ad4bbe787ac2174bb321ce8321cc4a",
+    "benchmarks/misty_lazy_material/local_screen.py": "20cdb2afc3ebe5a70c0d58b30a2b09cb2f823c060593e0f02fc6d6649e4facf1",
+    "benchmarks/misty_reachability/local.py": "89323368335bcf1273c0fe13c4d4cb6ad5764d7531ff2c4b84d068245634d58d",
+    "benchmarks/misty_rules_baselines/turn_isolation.py": "5b6493429af9657dd1d338585839aba6d187110a0b3f7fba1bf87709af4514c0",
+    "benchmarks/misty_system_allocator/build.py": "56d3a5f23aadcfea2821e46aead2a9a75477f8862d0bbc81cca2fd717e5c254e",
+    "benchmarks/misty_thp/launch.py": "0b23eca5763ffe0f8e3f1cf2e25b925b3aa982a0a8e64998f00096789bb3e3b3",
+    "benchmarks/misty_tree_capacity/safety.py": "1108ffa9185b23eed01a0683ed48355b923f9e8d65bb424cc4d5d9c9197236b9",
+    "benchmarks/misty_validation/contracts.py": "5d0412085076fd44de817fa47b4ac4ade96e10f22701d406b0a04e3d7bd21e4b",
+    "benchmarks/obscuro_factorial/study.py": "8633d4678b4bc2c71e484f5ed2265cf0518d5ea67f240a1087b1243b607d67df",
+    "benchmarks/obscuro_retention/study.py": "85f88d7cd93eee88ffbfc01b45264cf092e2687481b3de9da27ab0e024a47ffa",
+    "benchmarks/obscuro_transfer/study.py": "8a80bba987ef34c57c7994f7b9f8876e6667eed7099dc28903b2c4b773ddc196",
+    "benchmarks/overflow_fork/family.py": "2190327f9c7d1cddc5b21522c0c2fe0addd2cc5c35dd1a511f772419f3075aa0",
+    "benchmarks/paper_clock/package.py": "e9c8dac387ba090ca4d666f441e30289188bcef4c34117e9d9823d6cdbd0162e",
+    "benchmarks/paper_clock/study.py": "7eebd9cb237d2254278d79dbbb0d5fc6c22c298b74d34de71729311d693a19ff",
+    "benchmarks/plans/sketch5-misty-v1-opponents-2026-11-03-v1.json": "051847034090d768165d67a9071297fa0e002dfc927402ca781c4a019d60754e",
+    "benchmarks/plans/sketch5-v6-learned-root-prior-2026-11-21-v1.json": "bb9764dc12bd263098c3080f44e42dabed00e16d8a35dfb016d662c0b28472e4",
+    "benchmarks/plans/sketch5-v6-sim-belief-2026-11-21-v1.json": "d4de5fd22359fe9eb2e38bdafcf75a497ac64faeb56e052ad858f6e4377eb0f3",
+    "benchmarks/plans/sketch5-v6-tactical-sampler-32-2026-11-21-v1.json": "bc805a18be4fc790d31a81890a7bf3d08e0817b8adb042549f229a4712df0012",
+    "benchmarks/plans/sketch5-v6-tactical-sampler-games-2026-11-21-v1.json": "6b67d02504eda248be8ba13dca8fa89f3b22524af43150b3e0a1817d3e57dde9",
+    "benchmarks/rc1_population/study.py": "bcf174bcc198b11d2adc3985f03c4cbd539ef17c00ed2b8798f51fbccd62c7dc",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "benchmarks/v5_deadline_reserve/ablation.py": "4844493d966f332a7e320229c1080a64de72d9a8eacf9cba4e83685c1e0a3e23",
+    "benchmarks/v5_deadline_reserve/contracts.py": "0495aa0e0786c25fadb6f631c2b9f1743fec4e1127a3d4704c1489797f945470",
+    "benchmarks/v5_deadline_reserve/player.py": "75e573f90c495459b8f3d0c8bcaabb9b37b05aa8f2e89aaa6a8d1caa9b64fed0",
+    "benchmarks/v5_deadline_reserve/study.py": "f8f0405c26446e6b179c574d67219e468e46e1e991c6f8b2c983ddba7dafdda8",
+    "benchmarks/v6_belief_parallel/enumerate.inc": "6997af0cbca539e8c381565e6980776fe85aa31b44f14dfc3ed2f77942c1a804",
+    "benchmarks/v6_belief_parallel/playing.py": "1a4a344823350b17d89d62bee266ab4e9340f4ba0f3a0373ac04026c64e0d691",
+    "benchmarks/v6_belief_parallel/playing_build.py": "45e425be4503d5a2c6439bb7cea790bf1cddbd6dae5e708d0bc1b3625f4fa975",
+    "benchmarks/v6_belief_parallel/playing_checks.py": "ec22137353ac8ae5a62b93694653da5505089a16675f4245d4025b9eaed65e3e",
+    "benchmarks/v6_forced_pairs/build.py": "f5a3103df4557fa07da8dabb8446dfeea37f6b3d17907c482e85be605ce82c27",
+    "benchmarks/v6_forced_pairs/family.py": "ac83e83236da98dfe99535db0ae6953e8e497837ac15ed16fb82642b33f25e7f",
+    "benchmarks/v6_invisible_forks/panel.py": "d5b286127d435ad0163af43f88d37260d770e9f00d3a389502510d32948a3c99",
+    "benchmarks/v6_invisible_forks/pool.cpp": "85fcb998fec07ba1342f33af07d810f317c304b1ffc718a324a88fb7391de73c",
+    "benchmarks/v6_invisible_forks/register.py": "97f0b33788aee9352364c2ee6859ff0659d35041654daed6f6e3d11e114d60ce",
+    "benchmarks/v6_invisible_forks/simulate.py": "9b02b01db24c5b7b8b31338ddd28ce48eb9611f2e68d42446733679acedb9424",
+    "benchmarks/v6_invisible_forks/study.py": "a13bf7027418633928078f7f76d3f760127e7aaee45b5470bd96f2e178593711",
+    "benchmarks/v6_learned_root_prior/build.py": "3181837b447d05a122f785d9ada8dcc7ffb84d7bfd8dfa50d20ed8da2a99012b",
+    "benchmarks/v6_learned_root_prior/client.hpp": "235fb88feddd046d64232245cbe17a3851ec5a88d6bf5e7abd742c07fa6c9612",
+    "benchmarks/v6_learned_root_prior/contract.cpp": "90942e0cc3a7a30af463518c5eb83b7dc9a7833f85e1ef8e0c105567cf0518b3",
+    "benchmarks/v6_learned_root_prior/design.md": "ca638dcd80d4b3c5fd21f9a54d6a5216268841ef699425198ab469d1413e9f27",
+    "benchmarks/v6_learned_root_prior/qualification.py": "4d1979074ec104fc9d447d25bd54ef97b1d92b375739b8ce1ade4a05d6f927e8",
+    "benchmarks/v6_learned_root_prior/replay_inventory.py": "9eece533ebe166247f4cda6be9143d3b3ed44da5932a75a0147987da6b00e6ec",
+    "benchmarks/v6_learned_root_prior/scorer_contract.py": "ef71c5b77fb6f6a17346b3dd208c0b0b8fc1834911f5561ee0a3031aabeb96a5",
+    "benchmarks/v6_learned_root_prior/server.py": "4308bb2ae0c000cb3a27e32ccc3f817d91fdd433aa5c7363c300e2692eefb820",
+    "benchmarks/v6_learned_root_prior/study.py": "006f702c02b1a3231e9cb3ba40dc78e229589e46ab1d83deffecb85d85b8e897",
+    "benchmarks/v6_learned_root_prior/weighting.inc": "59d12d23a905b3db5a9b721e2db8131272bb9817908b4a3cbcde476d575599c5",
+    "benchmarks/v6_live_forks/build.py": "8f3153bb2be973bbd6ea0c9ba1a4cfc4286e70d9f60bd8995c2e1060b2e303d6",
+    "benchmarks/v6_live_forks/controller.py": "94419385acce326c232f0f91b189348133836e4baefd50056930384c57026564",
+    "benchmarks/v6_live_forks/family.py": "fc6a2d95be5974985a0212e44b68cc2d87379651b6f8e094edbc91e16d5703cf",
+    "benchmarks/v6_live_forks/snapshot.hpp": "f3504df4611e7ffc28fcc784fa5e6c0af39ea07aa503d0d3daa72404c355dd11",
+    "benchmarks/v6_live_forks/study.py": "fdde8632eca0fddcda6ef7346644b19f73fe6f0d67e40fb3d0ea3a9c53b1b234",
+    "benchmarks/v6_misty_transfers/isolation.py": "6bcebf459b0e8f44d12b337b62d0c3c29c365ed50f836e6ba26caed5b72c0846",
+    "benchmarks/v6_phase_clock/build.py": "29b1d3197b44c54a2168c4fd9c545e218d6555f33c1afa7653773305a2b49b0c",
+    "benchmarks/v6_phase_clock/contracts.py": "b3e49b22e9e0246ee11c9557d61d4b92e187925ec3b3edcfa892418c2120007c",
+    "benchmarks/v6_phase_clock/matrix.py": "b69e6f790f88fc6d2473788d259e83f9a0a633b8b3074aa5740535a59b20d7a4",
+    "benchmarks/v6_phase_clock/player.py": "ea1df11641d9aae712d06928d3c9c3f32cb8775fb5f4cdee6c5787f660879387",
+    "benchmarks/v6_phase_clock/replication.py": "2ec0041b7648d20bbb399a65a9dda9ef3b46913c6616ab9e3abad10fb728e54e",
+    "benchmarks/v6_simulated_belief/data.py": "946fc88b3c90b17ff109dbcf75b7b5ba8b39d75cec29f95ee0d117919bde47ed",
+    "benchmarks/v6_simulated_belief/model.py": "c427ba35d837eb52827cbb944b6595a790a102e5a02e10631ee4e009df195cd1",
+    "benchmarks/v6_simulated_belief/register.py": "d94f13212f29ad6e18d9563b30548e7d5b86625f07cf925ced05aa4d4fa841f1",
+    "benchmarks/v6_simulated_belief/study.py": "e05f77a815fb6093e05e64f7a80dce80ebd10ab481f9af9a0c908410d985b3c7",
+    "benchmarks/v6_streamed_search/build.py": "0f928f71df0e4314c368b163c72d976b8c3f47f677c34aa803224d20f6302953",
+    "benchmarks/v6_streamed_search/design.md": "6911be09c0b672381adbe35370087d4e6c6bbaff13d851f9e28be1fe725d102e",
+    "benchmarks/v6_streamed_search/matches.py": "f198540646b439fcdf5cb837f2222ddb99d7361c4186b2878e7d56b4ff1bb03f",
+    "benchmarks/v6_streamed_search/prefetch.hpp": "65c15a37f662e3d6c4332a9b01b350ce442412d1992b2c0f6f2f8c91b7440c00",
+    "benchmarks/v6_streamed_search/study.py": "b9cd183ff356a47ca7d3cf912d6484069d62ef9c28e76ce14bd80389395c8225",
+    "benchmarks/v6_tactical_sampler/bridge.cpp": "92a95ea2a0e620a2fcc751ddf55ba1da4b600064ad21d05503a6f0cbb2b5abf7",
+    "benchmarks/v6_tactical_sampler/build.py": "f8d58f9de3bc729137f3adedfbd33ef206d2a017abb66be869d197e95732abcd",
+    "benchmarks/v6_tactical_sampler/cpu_model.py": "47c01642f59e391d33fe5aca66b0ba0da11cb3f248ff23c817d5b3567428828f",
+    "benchmarks/v6_tactical_sampler/export.py": "e364148df3f5e4904c2e59438207244a890178f5ba5e68dbed575b8bb782f516",
+    "benchmarks/v6_tactical_sampler/games.py": "adca54a359058c129f6efcc7fbaa5a9cf27dab77e44cbeba8c29722aa0e74eb4",
+    "benchmarks/v6_tactical_sampler/games_register.py": "84c04b1aa061c7b0032232613fca46a9a7a9bb26a71ff9a552ab3ee6bb434778",
+    "benchmarks/v6_tactical_sampler/live.inc": "d57e6556d4a040dfc596a8169af7d4522521247558dd07e06958ccac3a01a028",
+    "benchmarks/v6_tactical_sampler/register.py": "ac6c1ab1a8161a7c14dcb8be46ef57279eecac21dfb31eeb7bdf924f08a13f0e",
+    "benchmarks/v6_tactical_sampler/sampler.hpp": "6937b60403f1622f4528a68d235f0ef1d995ec032234094bf995ee97144d03c9",
+    "benchmarks/v6_tactical_sampler/server.py": "a131095931bb6b83445f44420ed12d5d7349f0a6c057f350d8b070ccec6cd964",
+    "benchmarks/v6_tactical_sampler/study.py": "3191a80e0a239d4acf6507cf20fe666691b82358e1e4ad98ab532aad5f6e019c",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14": "165241d4bd9ba53b28a24b2469e329cd3eed5fdbda7abbb16856ab136f60db37",
+    "results/sketch5-fogitos-ep-repair-2026-11-05-v1/fogitos-v4.zip": "c6ea3f31d712626d825963eb51cd5192c038769ce0aaaca3ccd384f7f07ef340",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/brain": "d0742582b3f4021855864a2ec48d2d9a951aaed13e93f0d9f77f08db31de0843",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/brain": "f253d6e9378dfbeb793df64a7360a7a73a973561a93a057119758abdfe5b4623",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/build.json": "b9afbab19e2704946df1454a5b3e638618ec3f27eb78b85e99362d96607ea14c",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model/0.npz": "430364bd44217dc6ec5fdbf24b6b7d2ce55b02c81c52b95ac90f0b66ff6d71a0",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model/1.npz": "d10d54f560b08b2fd8f2a4b109b1ec9e7d9cb112caa8a30858b6d22ac2c46002",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/result.json": "a26b787e1d870fbd912e6b446f12059262a7822a7ced319a4ea14ba1d5753a38",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/sources/adaptive.hpp": "96dc71588b8be6b459dbfa258e041b1a8cbff3c1b312938fb5bab72ad461ac7f",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/sources/belief.cpp": "87f9c4c4e4f82ec7fd057548e509f6cff49bf511e8003453df54595c0e2f7dfa",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/sources/brain.cpp": "0471b18a6ad5e6c0c0e8543e88be8bf5aae7f024253b5bae012e866de0c3c21a",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/sources/client.hpp": "235fb88feddd046d64232245cbe17a3851ec5a88d6bf5e7abd742c07fa6c9612",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/sources/contracts.cpp": "600ebec640cdef372b237872144d72e8bc3f77cccba5db70d1c62dc200d956ef",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/sources/deep.hpp": "b97aa5ac94de00dd92a1cee34d2ff1546cf7b7259db8c4b1850363cba44a934e",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/sources/fog_evaluator.hpp": "7883fd18a9c7a5e96a77f6284529a8cf72fa47c7377f97c2070600ac9147eb7d",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/sources/fog_evaluator_tests.cpp": "64b08334ca89d1757e027e5d028460e124a58e3f0499e9c2c8392581eb3a8e18",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/sources/knowledge.hpp": "1fbd73bbb525307567632ff83761c6179f63493004cd95e763c503ced65abf98",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/sources/live.inc": "d57e6556d4a040dfc596a8169af7d4522521247558dd07e06958ccac3a01a028",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/sources/obscuro.cpp": "85a9f855bf9aa0cf2b7f620b563df638aafe2b339e9314e425981f1a70a6800f",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/sources/reserve.hpp": "284b43fc024d4e0dfd0e587b85a71c37c73bc5f404e7c9b7c9a2c6d5c80c3f1f",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/sources/runtime.hpp": "ab1574882336c34f3b59a0e545779352367f2ac4b604deed4fbeeee7ce6ff30d",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/sources/sampler.hpp": "6937b60403f1622f4528a68d235f0ef1d995ec032234094bf995ee97144d03c9",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/sources/sampling.hpp": "632ff968bf4bcbc6aeaf8db2166b03e77795f7908d094b9b826758b27885c6e9",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/sources/search.hpp": "0dce5b25f0f1fc759a0b2171d0a4ea22289c6fad9a6270b7413e89b21c948257",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/sources/tests.cpp": "5915857f2f5bb1fd7642c7b765ba4d91e32979223625b35df5fa7a6238593ef8",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/sources/threat_search.hpp": "e6c330c0eca092dec2837852d62487dbd9f014a8405587b08e9604ca4697064c",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/sources/threat_search_tests.cpp": "fdab404fcd5092b6bb731052ace6ce42dbdc65075d0139806820f0b571d815ed",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/sources/update.inc": "2291104de6925c149a3ccd3f8fd2cfedea371e5b69fa214c45ff7321c77982ab",
+    "results/sketch5-v7-exact-belief-200-2026-11-23-v1/brain": "58aac3ecdc183dfb8a8ccbe880738cddd76af2e77901f860041e885acbb91bf5",
+    "results/sketch5-v7-exact-belief-200-2026-11-23-v1/build.json": "a81aa8c1d8c1b3a79dfb101edcd43d2e35e9c2b6896e97c7bdf995148248d77b",
+    "results/sketch5-v7-exact-belief-200-2026-11-23-v1/result.json": "dc225427bbe6603cde7ace736231b3880ba7fa6b8127350699c774d6c2dd5f4e",
+    "results/sketch5-v7-exact-belief-200-2026-11-23-v1/sources/adaptive.hpp": "96dc71588b8be6b459dbfa258e041b1a8cbff3c1b312938fb5bab72ad461ac7f",
+    "results/sketch5-v7-exact-belief-200-2026-11-23-v1/sources/belief.cpp": "57e41afe7b2320bb282c72fff09d53b5f07b4a139942f1fef260928d06ccbb97",
+    "results/sketch5-v7-exact-belief-200-2026-11-23-v1/sources/brain.cpp": "88c8647c188e736705e43111f0604307d683ac782420aca166c64796a9238a6c",
+    "results/sketch5-v7-exact-belief-200-2026-11-23-v1/sources/client.hpp": "235fb88feddd046d64232245cbe17a3851ec5a88d6bf5e7abd742c07fa6c9612",
+    "results/sketch5-v7-exact-belief-200-2026-11-23-v1/sources/contracts.cpp": "600ebec640cdef372b237872144d72e8bc3f77cccba5db70d1c62dc200d956ef",
+    "results/sketch5-v7-exact-belief-200-2026-11-23-v1/sources/deep.hpp": "b97aa5ac94de00dd92a1cee34d2ff1546cf7b7259db8c4b1850363cba44a934e",
+    "results/sketch5-v7-exact-belief-200-2026-11-23-v1/sources/fog_evaluator.hpp": "7883fd18a9c7a5e96a77f6284529a8cf72fa47c7377f97c2070600ac9147eb7d",
+    "results/sketch5-v7-exact-belief-200-2026-11-23-v1/sources/fog_evaluator_tests.cpp": "64b08334ca89d1757e027e5d028460e124a58e3f0499e9c2c8392581eb3a8e18",
+    "results/sketch5-v7-exact-belief-200-2026-11-23-v1/sources/knowledge.hpp": "1fbd73bbb525307567632ff83761c6179f63493004cd95e763c503ced65abf98",
+    "results/sketch5-v7-exact-belief-200-2026-11-23-v1/sources/live.inc": "d57e6556d4a040dfc596a8169af7d4522521247558dd07e06958ccac3a01a028",
+    "results/sketch5-v7-exact-belief-200-2026-11-23-v1/sources/obscuro.cpp": "85a9f855bf9aa0cf2b7f620b563df638aafe2b339e9314e425981f1a70a6800f",
+    "results/sketch5-v7-exact-belief-200-2026-11-23-v1/sources/reserve.hpp": "284b43fc024d4e0dfd0e587b85a71c37c73bc5f404e7c9b7c9a2c6d5c80c3f1f",
+    "results/sketch5-v7-exact-belief-200-2026-11-23-v1/sources/runtime.hpp": "ab1574882336c34f3b59a0e545779352367f2ac4b604deed4fbeeee7ce6ff30d",
+    "results/sketch5-v7-exact-belief-200-2026-11-23-v1/sources/sampler.hpp": "6937b60403f1622f4528a68d235f0ef1d995ec032234094bf995ee97144d03c9",
+    "results/sketch5-v7-exact-belief-200-2026-11-23-v1/sources/sampling.hpp": "632ff968bf4bcbc6aeaf8db2166b03e77795f7908d094b9b826758b27885c6e9",
+    "results/sketch5-v7-exact-belief-200-2026-11-23-v1/sources/search.hpp": "0dce5b25f0f1fc759a0b2171d0a4ea22289c6fad9a6270b7413e89b21c948257",
+    "results/sketch5-v7-exact-belief-200-2026-11-23-v1/sources/tests.cpp": "5915857f2f5bb1fd7642c7b765ba4d91e32979223625b35df5fa7a6238593ef8",
+    "results/sketch5-v7-exact-belief-200-2026-11-23-v1/sources/threat_search.hpp": "e6c330c0eca092dec2837852d62487dbd9f014a8405587b08e9604ca4697064c",
+    "results/sketch5-v7-exact-belief-200-2026-11-23-v1/sources/threat_search_tests.cpp": "fdab404fcd5092b6bb731052ace6ce42dbdc65075d0139806820f0b571d815ed",
+    "results/sketch5-v7-exact-belief-200-2026-11-23-v1/sources/update.inc": "2291104de6925c149a3ccd3f8fd2cfedea371e5b69fa214c45ff7321c77982ab",
+    "results/sketch5-v7-exact-belief-engine-forks-2026-11-23-v1/result.json": "f3d33e4736fe29ad134dcb78bbf0254c033a149063ff06e024ed8ba27e797666",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/brain": "090e4bf6a91523c2f305142307fa7664d4670660ddf50b64317a40e90299cb4e",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/sources/adaptive.hpp": "96dc71588b8be6b459dbfa258e041b1a8cbff3c1b312938fb5bab72ad461ac7f",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/sources/belief.cpp": "87f9c4c4e4f82ec7fd057548e509f6cff49bf511e8003453df54595c0e2f7dfa",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/sources/brain.cpp": "fe8bb91e405d29dd2fd571df9de911ed79dccfd077199b23d09d076f8ea60241",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/sources/choice.inc": "142db638bbdd78f82bdceed3d737382c54ef50d99dd2f6e7921508a4470baa68",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/sources/client.hpp": "235fb88feddd046d64232245cbe17a3851ec5a88d6bf5e7abd742c07fa6c9612",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/sources/contracts.cpp": "600ebec640cdef372b237872144d72e8bc3f77cccba5db70d1c62dc200d956ef",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/sources/deep.hpp": "b97aa5ac94de00dd92a1cee34d2ff1546cf7b7259db8c4b1850363cba44a934e",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/sources/fog_evaluator.hpp": "7883fd18a9c7a5e96a77f6284529a8cf72fa47c7377f97c2070600ac9147eb7d",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/sources/fog_evaluator_tests.cpp": "64b08334ca89d1757e027e5d028460e124a58e3f0499e9c2c8392581eb3a8e18",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/sources/frozen_weights.hpp": "c974924bf446569a14d11e565259ad894f2e276bdccf2311c29c509801f27744",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/sources/knowledge.hpp": "1fbd73bbb525307567632ff83761c6179f63493004cd95e763c503ced65abf98",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/sources/live.inc": "d57e6556d4a040dfc596a8169af7d4522521247558dd07e06958ccac3a01a028",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/sources/mobility.inc": "b59782ded7ecbea36e7b33b1faea949acd729815458b76807ad4f194b9ab6c31",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/sources/obscuro.cpp": "85a9f855bf9aa0cf2b7f620b563df638aafe2b339e9314e425981f1a70a6800f",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/sources/pressure.hpp": "4ef17cee3836f856f013eb323b93b55e2f357ba89bc3f1f702adafeb0db2e014",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/sources/private_reply.hpp": "4c529fb14d4e4161cf416464cec761abcab8719e8f07bde51824c183beb80a64",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/sources/reply.hpp": "f86429a81417ea548950d8e0293fb5157d4c544df0da96a8e0914a8ff235d69a",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/sources/reserve.hpp": "284b43fc024d4e0dfd0e587b85a71c37c73bc5f404e7c9b7c9a2c6d5c80c3f1f",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/sources/runtime.hpp": "ab1574882336c34f3b59a0e545779352367f2ac4b604deed4fbeeee7ce6ff30d",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/sources/sampler.hpp": "6937b60403f1622f4528a68d235f0ef1d995ec032234094bf995ee97144d03c9",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/sources/sampling.hpp": "632ff968bf4bcbc6aeaf8db2166b03e77795f7908d094b9b826758b27885c6e9",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/sources/search.hpp": "bddae09bc0d87670fd12a7255d9a8930c76de1c59f3b6e43041ebe05aa2d7206",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/sources/tests.cpp": "5915857f2f5bb1fd7642c7b765ba4d91e32979223625b35df5fa7a6238593ef8",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/sources/threat_search.hpp": "e6c330c0eca092dec2837852d62487dbd9f014a8405587b08e9604ca4697064c",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/sources/threat_search_tests.cpp": "fdab404fcd5092b6bb731052ace6ce42dbdc65075d0139806820f0b571d815ed",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/sources/update.inc": "2291104de6925c149a3ccd3f8fd2cfedea371e5b69fa214c45ff7321c77982ab",
+    "results/sketch5-v7-pressure-gate-2026-11-22-v1/brain": "d8000b0b917c0fd827f9347e3ed817c8abbece8a30baf94e88cb2acbaa74ef0a",
+    "results/sketch5-v7-pressure-gate-2026-11-22-v1/sources/adaptive.hpp": "96dc71588b8be6b459dbfa258e041b1a8cbff3c1b312938fb5bab72ad461ac7f",
+    "results/sketch5-v7-pressure-gate-2026-11-22-v1/sources/belief.cpp": "87f9c4c4e4f82ec7fd057548e509f6cff49bf511e8003453df54595c0e2f7dfa",
+    "results/sketch5-v7-pressure-gate-2026-11-22-v1/sources/brain.cpp": "fe8bb91e405d29dd2fd571df9de911ed79dccfd077199b23d09d076f8ea60241",
+    "results/sketch5-v7-pressure-gate-2026-11-22-v1/sources/client.hpp": "235fb88feddd046d64232245cbe17a3851ec5a88d6bf5e7abd742c07fa6c9612",
+    "results/sketch5-v7-pressure-gate-2026-11-22-v1/sources/contracts.cpp": "600ebec640cdef372b237872144d72e8bc3f77cccba5db70d1c62dc200d956ef",
+    "results/sketch5-v7-pressure-gate-2026-11-22-v1/sources/deep.hpp": "b97aa5ac94de00dd92a1cee34d2ff1546cf7b7259db8c4b1850363cba44a934e",
+    "results/sketch5-v7-pressure-gate-2026-11-22-v1/sources/fog_evaluator.hpp": "7883fd18a9c7a5e96a77f6284529a8cf72fa47c7377f97c2070600ac9147eb7d",
+    "results/sketch5-v7-pressure-gate-2026-11-22-v1/sources/fog_evaluator_tests.cpp": "64b08334ca89d1757e027e5d028460e124a58e3f0499e9c2c8392581eb3a8e18",
+    "results/sketch5-v7-pressure-gate-2026-11-22-v1/sources/frozen_weights.hpp": "c974924bf446569a14d11e565259ad894f2e276bdccf2311c29c509801f27744",
+    "results/sketch5-v7-pressure-gate-2026-11-22-v1/sources/knowledge.hpp": "1fbd73bbb525307567632ff83761c6179f63493004cd95e763c503ced65abf98",
+    "results/sketch5-v7-pressure-gate-2026-11-22-v1/sources/live.inc": "d57e6556d4a040dfc596a8169af7d4522521247558dd07e06958ccac3a01a028",
+    "results/sketch5-v7-pressure-gate-2026-11-22-v1/sources/mobility.inc": "b59782ded7ecbea36e7b33b1faea949acd729815458b76807ad4f194b9ab6c31",
+    "results/sketch5-v7-pressure-gate-2026-11-22-v1/sources/obscuro.cpp": "85a9f855bf9aa0cf2b7f620b563df638aafe2b339e9314e425981f1a70a6800f",
+    "results/sketch5-v7-pressure-gate-2026-11-22-v1/sources/pressure.hpp": "4ef17cee3836f856f013eb323b93b55e2f357ba89bc3f1f702adafeb0db2e014",
+    "results/sketch5-v7-pressure-gate-2026-11-22-v1/sources/reserve.hpp": "284b43fc024d4e0dfd0e587b85a71c37c73bc5f404e7c9b7c9a2c6d5c80c3f1f",
+    "results/sketch5-v7-pressure-gate-2026-11-22-v1/sources/runtime.hpp": "ab1574882336c34f3b59a0e545779352367f2ac4b604deed4fbeeee7ce6ff30d",
+    "results/sketch5-v7-pressure-gate-2026-11-22-v1/sources/sampler.hpp": "6937b60403f1622f4528a68d235f0ef1d995ec032234094bf995ee97144d03c9",
+    "results/sketch5-v7-pressure-gate-2026-11-22-v1/sources/sampling.hpp": "632ff968bf4bcbc6aeaf8db2166b03e77795f7908d094b9b826758b27885c6e9",
+    "results/sketch5-v7-pressure-gate-2026-11-22-v1/sources/search.hpp": "ecf2832512b904051db4abafd5baf59ec39af9aede81cd22bbc1c28cb74f8e34",
+    "results/sketch5-v7-pressure-gate-2026-11-22-v1/sources/tests.cpp": "5915857f2f5bb1fd7642c7b765ba4d91e32979223625b35df5fa7a6238593ef8",
+    "results/sketch5-v7-pressure-gate-2026-11-22-v1/sources/threat_search.hpp": "e6c330c0eca092dec2837852d62487dbd9f014a8405587b08e9604ca4697064c",
+    "results/sketch5-v7-pressure-gate-2026-11-22-v1/sources/threat_search_tests.cpp": "fdab404fcd5092b6bb731052ace6ce42dbdc65075d0139806820f0b571d815ed",
+    "results/sketch5-v7-pressure-gate-2026-11-22-v1/sources/update.inc": "2291104de6925c149a3ccd3f8fd2cfedea371e5b69fa214c45ff7321c77982ab",
+    "results/sketch5-v7-private-reply-expansion-2026-11-22-v1/sources/private_reply.hpp": "4c529fb14d4e4161cf416464cec761abcab8719e8f07bde51824c183beb80a64",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a",
+    "results/sketch5-v7-reveal-and-sighting-300-2026-11-24-v1/brain": "f0039474408c5f118814e29e756dbd4071aa0e915dd109148e381b6ff07f754e",
+    "results/sketch5-v7-reveal-and-sighting-300-2026-11-24-v1/protocol.json": "a83bd446764ce6284ec34d8d0d52fd464d9ec391d91ef002d8044f82666ff642",
+    "results/sketch5-v7-reveal-and-sighting-300-2026-11-24-v1/build.json": "24b55bb82c828c9dac0498892482788de534d8c25101ab7c6fee5c035ba4807e",
+    "results/sketch5-v7-reveal-and-sighting-300-2026-11-24-v1/sources/fog_evaluator.hpp": "7883fd18a9c7a5e96a77f6284529a8cf72fa47c7377f97c2070600ac9147eb7d",
+    "results/sketch5-v7-reveal-and-sighting-300-2026-11-24-v1/sources/runtime.hpp": "ab1574882336c34f3b59a0e545779352367f2ac4b604deed4fbeeee7ce6ff30d",
+    "results/sketch5-v7-reveal-and-sighting-300-2026-11-24-v1/sources/fog_evaluator_tests.cpp": "64b08334ca89d1757e027e5d028460e124a58e3f0499e9c2c8392581eb3a8e18",
+    "results/sketch5-v7-reveal-and-sighting-300-2026-11-24-v1/sources/sampling.hpp": "632ff968bf4bcbc6aeaf8db2166b03e77795f7908d094b9b826758b27885c6e9",
+    "results/sketch5-v7-reveal-and-sighting-300-2026-11-24-v1/sources/deep.hpp": "b97aa5ac94de00dd92a1cee34d2ff1546cf7b7259db8c4b1850363cba44a934e",
+    "results/sketch5-v7-reveal-and-sighting-300-2026-11-24-v1/sources/knowledge.hpp": "1fbd73bbb525307567632ff83761c6179f63493004cd95e763c503ced65abf98",
+    "results/sketch5-v7-reveal-and-sighting-300-2026-11-24-v1/sources/adaptive.hpp": "96dc71588b8be6b459dbfa258e041b1a8cbff3c1b312938fb5bab72ad461ac7f",
+    "results/sketch5-v7-reveal-and-sighting-300-2026-11-24-v1/sources/contracts.cpp": "600ebec640cdef372b237872144d72e8bc3f77cccba5db70d1c62dc200d956ef",
+    "results/sketch5-v7-reveal-and-sighting-300-2026-11-24-v1/sources/threat_search.hpp": "e6c330c0eca092dec2837852d62487dbd9f014a8405587b08e9604ca4697064c",
+    "results/sketch5-v7-reveal-and-sighting-300-2026-11-24-v1/sources/search.hpp": "60c4f33e23e127586019d16bf0d5a1083eaf19474519abc9cf369a1d3ff383db",
+    "results/sketch5-v7-reveal-and-sighting-300-2026-11-24-v1/sources/update.inc": "2291104de6925c149a3ccd3f8fd2cfedea371e5b69fa214c45ff7321c77982ab",
+    "results/sketch5-v7-reveal-and-sighting-300-2026-11-24-v1/sources/belief.cpp": "8fce591634afaf9f13c19795a435a4f1a7537b354160aac03706dbc8b8ac5ee8",
+    "results/sketch5-v7-reveal-and-sighting-300-2026-11-24-v1/sources/brain.cpp": "eb7b4ac822adcb7847b50448c2f797f6f807a8c37109943db90e72fc8a285620",
+    "results/sketch5-v7-reveal-and-sighting-300-2026-11-24-v1/sources/live.inc": "d57e6556d4a040dfc596a8169af7d4522521247558dd07e06958ccac3a01a028",
+    "results/sketch5-v7-reveal-and-sighting-300-2026-11-24-v1/sources/tests.cpp": "5915857f2f5bb1fd7642c7b765ba4d91e32979223625b35df5fa7a6238593ef8",
+    "results/sketch5-v7-reveal-and-sighting-300-2026-11-24-v1/sources/sampler.hpp": "6937b60403f1622f4528a68d235f0ef1d995ec032234094bf995ee97144d03c9",
+    "results/sketch5-v7-reveal-and-sighting-300-2026-11-24-v1/sources/obscuro.cpp": "85a9f855bf9aa0cf2b7f620b563df638aafe2b339e9314e425981f1a70a6800f",
+    "results/sketch5-v7-reveal-and-sighting-300-2026-11-24-v1/sources/threat_search_tests.cpp": "fdab404fcd5092b6bb731052ace6ce42dbdc65075d0139806820f0b571d815ed",
+    "results/sketch5-v7-reveal-and-sighting-300-2026-11-24-v1/sources/reserve.hpp": "284b43fc024d4e0dfd0e587b85a71c37c73bc5f404e7c9b7c9a2c6d5c80c3f1f",
+    "results/sketch5-v7-reveal-and-sighting-300-2026-11-24-v1/sources/client.hpp": "235fb88feddd046d64232245cbe17a3851ec5a88d6bf5e7abd742c07fa6c9612"
+  },
+  "reserveBrain": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/brain",
+  "resources": {
+    "maximumWorkers": 24,
+    "placementSampleSeconds": 1,
+    "reserveGiB": 48,
+    "rssGateGiB": 12
+  },
+  "runner": "benchmarks/v7_sighting_depth/study.py",
+  "startupFailureHold": 2,
+  "stockfish": "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14",
+  "diagnosticCases": [
+    {
+      "game": "v7-4237240001-score-black",
+      "ply": 12,
+      "side": "black",
+      "seed": 4237340001,
+      "turns": [
+        {
+          "views": [
+            "????????????????????????????????----------------pppppppprnbqkbnr",
+            "????????????????????????????????----------------pppppppprnbqkbnr"
+          ],
+          "forced": "f7f6",
+          "bank": 180.0
+        },
+        {
+          "views": [
+            "????????????????????????????????-------------p--ppppp-pprnbqkbnr",
+            "????????????????????????????????-------------p--ppppp-pprnbqkbnr"
+          ],
+          "forced": "b8a6",
+          "bank": 181.98863022
+        },
+        {
+          "views": [
+            "?????????????????????????-???????-------n----p--ppppp-ppr-bqkbnr",
+            "?????????????????????????-???????-------n----p--ppppp-ppr-bqkbnr"
+          ],
+          "forced": "c7c6",
+          "bank": 183.950578826
+        },
+        {
+          "views": [
+            "?????????????????????????-??????--------n-p--p--pp-pp-ppr-bqkbnr",
+            "?????????????????????????-??????--------n-p--p--pp-pp-ppr-bqkbnr"
+          ],
+          "forced": "d7d5",
+          "bank": 184.837892085
+        },
+        {
+          "views": [
+            "???????????????????????-?-??P?-?---p----n-p--p--pp--p-ppr-bqkbnr",
+            "???????????????????????-?-????-?---pP---n-p--p--pp--p-ppr-bqkbnr"
+          ],
+          "forced": "d8b6",
+          "bank": 185.169445129
+        },
+        {
+          "views": [
+            "?????????P???????-?????-?-?P??-?---pP---nqp?-p--pp--p-ppr-b-kbnr",
+            "?????????P???????-?????-?-?P??-?---pP---nqp?-p--pp--p-ppr-b-kbnr"
+          ],
+          "forced": "-",
+          "bank": 185.931520408
+        }
+      ],
+      "legal": [
+        "a6b4",
+        "a6b8",
+        "a6c5",
+        "a6c7",
+        "a8b8",
+        "b6a5",
+        "b6b2",
+        "b6b3",
+        "b6b4",
+        "b6b5",
+        "b6c5",
+        "b6c7",
+        "b6d4",
+        "b6d8",
+        "c6c5",
+        "c8d7",
+        "c8e6",
+        "c8f5",
+        "c8g4",
+        "c8h3",
+        "e7e6",
+        "e8d7",
+        "e8d8",
+        "e8f7",
+        "f6e5",
+        "f6f5",
+        "g7g5",
+        "g7g6",
+        "g8h6",
+        "h7h5",
+        "h7h6"
+      ]
+    },
+    {
+      "game": "v7-4237240002-score-black",
+      "ply": 12,
+      "side": "black",
+      "seed": 4237240002,
+      "turns": [
+        {
+          "views": [
+            "????????????????????????????????----------------pppppppprnbqkbnr",
+            "????????????????????????????????----------------pppppppprnbqkbnr"
+          ],
+          "forced": "e7e6",
+          "bank": 180.0
+        },
+        {
+          "views": [
+            "????????????????-????????-?????-------------p---pppp-ppprnbqkbnr",
+            "????????????????-????????-?????-------------p---pppp-ppprnbqkbnr"
+          ],
+          "forced": "g8e7",
+          "bank": 181.981697612
+        },
+        {
+          "views": [
+            "????????????????????????????????------------p---ppppnppprnbqkb-r",
+            "????????????????????????????????------------p---ppppnppprnbqkb-r"
+          ],
+          "forced": "d7d5",
+          "bank": 183.92628183
+        },
+        {
+          "views": [
+            "???????????????????????????-P???---p--------p---ppp-nppprnbqkb-r",
+            "????????????????????????????????---P--------p---ppp-nppprnbqkb-r"
+          ],
+          "forced": "e6d5",
+          "bank": 184.810055502
+        },
+        {
+          "views": [
+            "???????????????????????????-??P?---p?-----------ppp-nppprnbqkb-r",
+            "???????????????????????????-??P?---p?-----------ppp-nppprnbqkb-r"
+          ],
+          "forced": "d5d4",
+          "bank": 185.655025816
+        },
+        {
+          "views": [
+            "???????????????????-???????p??P?----?-----------ppp-nppprnbqkb-r",
+            "???????????????????-???????p??P?----?-----------ppp-nppprnbqkb-r"
+          ],
+          "forced": "-",
+          "bank": 186.509433979
+        }
+      ],
+      "legal": [
+        "a7a5",
+        "a7a6",
+        "b7b5",
+        "b7b6",
+        "b8a6",
+        "b8c6",
+        "b8d7",
+        "c7c5",
+        "c7c6",
+        "c8d7",
+        "c8e6",
+        "c8f5",
+        "c8g4",
+        "d4d3",
+        "d8d5",
+        "d8d6",
+        "d8d7",
+        "e7c6",
+        "e7d5",
+        "e7f5",
+        "e7g6",
+        "e7g8",
+        "e8d7",
+        "f7f5",
+        "f7f6",
+        "g7g5",
+        "g7g6",
+        "h7h5",
+        "h7h6",
+        "h8g8"
+      ]
+    },
+    {
+      "game": "v7-4237240003-score-white",
+      "ply": 11,
+      "side": "white",
+      "seed": 4237240003,
+      "turns": [
+        {
+          "views": [
+            "RNBQKBNRPPPPPPPP----------------????????????????????????????????"
+          ],
+          "forced": "d2d3",
+          "bank": 180.0
+        },
+        {
+          "views": [
+            "RNBQKBNRPPP-PPPP---P------------??????-????????-????????????????",
+            "RNBQKBNRPPP-PPPP---P------------??????-????????-????????????????"
+          ],
+          "forced": "b2b4",
+          "bank": 181.987673912
+        },
+        {
+          "views": [
+            "RNBQKBNRP-P-PPPP-?-P-----P------?-????-????????-????????????????",
+            "RNBQKBNRP-P-PPPP-?-P-----P------?-????-????????-????????????????"
+          ],
+          "forced": "g1f3",
+          "bank": 183.973455733
+        },
+        {
+          "views": [
+            "RNBQKB-RP-P-PPPP-?-P-N---P------?-??-?-????????-????????????????",
+            "RNBQKB-RP-P-PPPP-?-P-N---P------?-??-?-????????-????????????????"
+          ],
+          "forced": "c2c3",
+          "bank": 184.8468298
+        },
+        {
+          "views": [
+            "RNBQKB-RP---PPPP--PP-N---P------?-??-?-????????-????????????????",
+            "RNBQKB-RP---PPPP--PP-N---P------?-??-?-????????-????????????????"
+          ],
+          "forced": "b1d2",
+          "bank": 185.128733806
+        },
+        {
+          "views": [
+            "R-BQKB-RP--NPPPP--PP-N---P---?--?-??-?-?????????????????????????",
+            "R-BQKB-RP--NPPPP--PP-N---P---?--?-??-?-?????????????????????????"
+          ],
+          "forced": "-",
+          "bank": 185.168331632
+        }
+      ],
+      "legal": [
+        "a1b1",
+        "a2a3",
+        "a2a4",
+        "b4b5",
+        "c1a3",
+        "c1b2",
+        "c3c4",
+        "d1a4",
+        "d1b3",
+        "d1c2",
+        "d2b1",
+        "d2b3",
+        "d2c4",
+        "d2e4",
+        "d3d4",
+        "e2e3",
+        "e2e4",
+        "f3d4",
+        "f3e5",
+        "f3g1",
+        "f3g5",
+        "f3h4",
+        "g2g3",
+        "g2g4",
+        "h1g1",
+        "h2h3",
+        "h2h4"
+      ]
+    },
+    {
+      "game": "v7-4237240006-score-black",
+      "ply": 16,
+      "side": "black",
+      "seed": 4237240006,
+      "turns": [
+        {
+          "views": [
+            "????????????????????????????????----------------pppppppprnbqkbnr",
+            "????????????????????????????????----------------pppppppprnbqkbnr"
+          ],
+          "forced": "b7b6",
+          "bank": 180.0
+        },
+        {
+          "views": [
+            "????????????????????????????????---------p------p-pppppprnbqkbnr",
+            "????????????????????????????????---------p------p-pppppprnbqkbnr"
+          ],
+          "forced": "d7d5",
+          "bank": 181.985870741
+        },
+        {
+          "views": [
+            "???????????????????????-??????-?---p-----p------p-p-pppprnbqkbnr",
+            "???????????????????????-??????-?---p-----p------p-p-pppprnbqkbnr"
+          ],
+          "forced": "b8d7",
+          "bank": 183.940925378
+        },
+        {
+          "views": [
+            "????????????????????????????????---p-----p-?----p-pnppppr-bqkbnr",
+            "????????????????????????????????---p-----p-?----p-pnppppr-bqkbnr"
+          ],
+          "forced": "e7e6",
+          "bank": 184.816731414
+        },
+        {
+          "views": [
+            "????????????????-????????-?????----p-----p--p---p-pn-pppr-bqkbnr",
+            "????????????????-????????-?????----p-----p--p---p-pn-pppr-bqkbnr"
+          ],
+          "forced": "g8f6",
+          "bank": 185.071588621
+        },
+        {
+          "views": [
+            "????????????????-????????-??-?-?---p-?---p--pn--p-pn-pppr-bqkb-r",
+            "????????????????-????????-P?-?-?---p-?---p--pn--p-pn-pppr-bqkb-r"
+          ],
+          "forced": "c8b7",
+          "bank": 184.120204076
+        },
+        {
+          "views": [
+            "????????????????-????????-P?-?-?---p-?---p--pn--pbpn-pppr--qkb-r",
+            "????????????????-????????-P?-?-?---p-?---p--pn--pbpn-pppr--qkb-r"
+          ],
+          "forced": "c7c5",
+          "bank": 184.743077602
+        },
+        {
+          "views": [
+            "??????????????????????????PP-?-?--pp-?---p--pn--pb-n-pppr--qkb-r",
+            "??????????????????????????-P-?-?--pP-?---p--pn--pb-n-pppr--qkb-r"
+          ],
+          "forced": "-",
+          "bank": 183.562933082
+        }
+      ],
+      "legal": [
+        "a7a5",
+        "a7a6",
+        "a8b8",
+        "a8c8",
+        "b6b5",
+        "b7a6",
+        "b7c6",
+        "b7c8",
+        "b7d5",
+        "c5c4",
+        "c5d4",
+        "d7b8",
+        "d7e5",
+        "d8b8",
+        "d8c7",
+        "d8c8",
+        "d8e7",
+        "e6d5",
+        "e6e5",
+        "e8e7",
+        "f6d5",
+        "f6e4",
+        "f6g4",
+        "f6g8",
+        "f6h5",
+        "f8d6",
+        "f8e7",
+        "g7g5",
+        "g7g6",
+        "h7h5",
+        "h7h6",
+        "h8g8"
+      ]
+    },
+    {
+      "game": "v7-4237240006-score-white",
+      "ply": 7,
+      "side": "white",
+      "seed": 4237340006,
+      "turns": [
+        {
+          "views": [
+            "RNBQKBNRPPPPPPPP----------------????????????????????????????????"
+          ],
+          "forced": "b2b3",
+          "bank": 180.0
+        },
+        {
+          "views": [
+            "RNBQKBNRP-PPPPPP-P--------------????????????????????????????????",
+            "RNBQKBNRP-PPPPPP-P--------------????????????????????????????????"
+          ],
+          "forced": "d2d4",
+          "bank": 181.988936448
+        },
+        {
+          "views": [
+            "RNBQKBNRP-P-PPPP-P---------P----???-??-????????-????????????????",
+            "RNBQKBNRP-P-PPPP-P---------P----??????-????????-????????????????"
+          ],
+          "forced": "e2e3",
+          "bank": 183.969544591
+        },
+        {
+          "views": [
+            "RNBQKBNRP-P--PPP-P--P------P----?-?????--???????????????????????",
+            "RNBQKBNRP-P--PPP-P--P------P----?-?????--???????????????????????"
+          ],
+          "forced": "-",
+          "bank": 184.852532262
+        }
+      ],
+      "legal": [
+        "a2a3",
+        "a2a4",
+        "b1a3",
+        "b1c3",
+        "b1d2",
+        "b3b4",
+        "c1a3",
+        "c1b2",
+        "c1d2",
+        "c2c3",
+        "c2c4",
+        "d1d2",
+        "d1d3",
+        "d1e2",
+        "d1f3",
+        "d1g4",
+        "d1h5",
+        "e1d2",
+        "e1e2",
+        "e3e4",
+        "f1a6",
+        "f1b5",
+        "f1c4",
+        "f1d3",
+        "f1e2",
+        "f2f3",
+        "f2f4",
+        "g1e2",
+        "g1f3",
+        "g1h3",
+        "g2g3",
+        "g2g4",
+        "h2h3",
+        "h2h4"
+      ]
+    },
+    {
+      "game": "v7-4237240008-score-white",
+      "ply": 7,
+      "side": "white",
+      "seed": 4237340008,
+      "turns": [
+        {
+          "views": [
+            "RNBQKBNRPPPPPPPP----------------????????????????????????????????"
+          ],
+          "forced": "f2f3",
+          "bank": 180.0
+        },
+        {
+          "views": [
+            "RNBQKBNRPPPPP-PP-----P----------????????????????????????????????",
+            "RNBQKBNRPPPPP-PP-----P----------????????????????????????????????"
+          ],
+          "forced": "c2c3",
+          "bank": 181.994059302
+        },
+        {
+          "views": [
+            "RNBQKBNRPP-PP-PP--P--P----------????????????????????????????????",
+            "RNBQKBNRPP-PP-PP--P--P----------????????????????????????????????"
+          ],
+          "forced": "e2e4",
+          "bank": 183.983241545
+        },
+        {
+          "views": [
+            "RNBQKBNRPP-P--PP--P-?P------P---?-??????-???????????????????????",
+            "RNBQKBNRPP-P--PP--P-?P------P---?-??????-???????????????????????"
+          ],
+          "forced": "-",
+          "bank": 184.868369253
+        }
+      ],
+      "legal": [
+        "a2a3",
+        "a2a4",
+        "b1a3",
+        "b2b3",
+        "b2b4",
+        "c3c4",
+        "d1a4",
+        "d1b3",
+        "d1c2",
+        "d1e2",
+        "d2d3",
+        "d2d4",
+        "e1e2",
+        "e1f2",
+        "f1a6",
+        "f1b5",
+        "f1c4",
+        "f1d3",
+        "f1e2",
+        "f3f4",
+        "g1e2",
+        "g1h3",
+        "g2g3",
+        "g2g4",
+        "h2h3",
+        "h2h4"
+      ]
+    },
+    {
+      "game": "v7-4237240009-score-black",
+      "ply": 8,
+      "side": "black",
+      "seed": 4237340009,
+      "turns": [
+        {
+          "views": [
+            "????????????????????????????????----------------pppppppprnbqkbnr",
+            "????????????????????????????????----------------pppppppprnbqkbnr"
+          ],
+          "forced": "b8c6",
+          "bank": 180.0
+        },
+        {
+          "views": [
+            "?????????????????????????-?-????--?-------n-----ppppppppr-bqkbnr",
+            "?????????????????????????-?-????--?-------n-----ppppppppr-bqkbnr"
+          ],
+          "forced": "c6b4",
+          "bank": 181.986109512
+        },
+        {
+          "views": [
+            "????????P?P????????-?????n??????----------------ppppppppr-bqkbnr",
+            "????????P?-????????-?????n??????----------------ppppppppr-bqkbnr"
+          ],
+          "forced": "b4c6",
+          "bank": 183.949452696
+        },
+        {
+          "views": [
+            "?????????????????????????-?-????--?-------n-----ppppppppr-bqkbnr",
+            "?????????????????????????-?P????--?-------n-----ppppppppr-bqkbnr"
+          ],
+          "forced": "-",
+          "bank": 184.83117459
+        }
+      ],
+      "legal": [
+        "a7a5",
+        "a7a6",
+        "a8b8",
+        "b7b5",
+        "b7b6",
+        "c6a5",
+        "c6b4",
+        "c6b8",
+        "c6d4",
+        "c6e5",
+        "d7d5",
+        "d7d6",
+        "e7e5",
+        "e7e6",
+        "f7f5",
+        "f7f6",
+        "g7g5",
+        "g7g6",
+        "g8f6",
+        "g8h6",
+        "h7h5",
+        "h7h6"
+      ]
+    },
+    {
+      "game": "v7-4237240010-score-black",
+      "ply": 14,
+      "side": "black",
+      "seed": 4237240010,
+      "turns": [
+        {
+          "views": [
+            "????????????????????????????????----------------pppppppprnbqkbnr",
+            "????????????????????????????????----------------pppppppprnbqkbnr"
+          ],
+          "forced": "d7d6",
+          "bank": 180.0
+        },
+        {
+          "views": [
+            "???????????????????????-??????-?-----------p----ppp-pppprnbqkbnr",
+            "???????????????????????-??????-?-----------p----ppp-pppprnbqkbnr"
+          ],
+          "forced": "g7g5",
+          "bank": 181.988803722
+        },
+        {
+          "views": [
+            "???????????????????????-??????-?------p----p--?-ppp-pp-prnbqkbnr",
+            "???????????????????????-??????-?------p----p--?-ppp-pp-prnbqkbnr"
+          ],
+          "forced": "g5g4",
+          "bank": 183.941635277
+        },
+        {
+          "views": [
+            "??????????????????????-???????p?------?----p--?-ppp-pp-prnbqkbnr",
+            "??????????????????????-???????p?------?----p--?-ppp-pp-prnbqkbnr"
+          ],
+          "forced": "g8f6",
+          "bank": 184.801013986
+        },
+        {
+          "views": [
+            "??????????????????????-?????-?p?------?----p-n?-ppp-pp-prnbqkb-r",
+            "??????????????????????-?????-?p?------?----p-n?-ppp-pp-prnbqkb-r"
+          ],
+          "forced": "c7c6",
+          "bank": 185.520765459
+        },
+        {
+          "views": [
+            "??????????????????????-?????-?p?------?---pp-n?-pp--pp-prnbqkb-r",
+            "??????????????????????-P????-?p?------?---pp-n?-pp--pp-prnbqkb-r"
+          ],
+          "forced": "h7h5",
+          "bank": 186.023371715
+        },
+        {
+          "views": [
+            "??????????????????????-P????-?p-------?p--pp-n?-pp--pp--rnbqkb-r",
+            "????????????????????????????-?P-------?p--pp-n?-pp--pp--rnbqkb-r"
+          ],
+          "forced": "-",
+          "bank": 186.811507318
+        }
+      ],
+      "legal": [
+        "a7a5",
+        "a7a6",
+        "b7b5",
+        "b7b6",
+        "b8a6",
+        "b8d7",
+        "c6c5",
+        "c8d7",
+        "c8e6",
+        "c8f5",
+        "c8g4",
+        "d6d5",
+        "d8a5",
+        "d8b6",
+        "d8c7",
+        "d8d7",
+        "e7e5",
+        "e7e6",
+        "e8d7",
+        "f6d5",
+        "f6d7",
+        "f6e4",
+        "f6g4",
+        "f6g8",
+        "f6h7",
+        "f8g7",
+        "f8h6",
+        "h5g4",
+        "h5h4",
+        "h8g8",
+        "h8h6",
+        "h8h7"
+      ]
+    },
+    {
+      "game": "v7-4237240014-score-black",
+      "ply": 6,
+      "side": "black",
+      "seed": 4237240014,
+      "turns": [
+        {
+          "views": [
+            "????????????????????????????????----------------pppppppprnbqkbnr",
+            "????????????????????????????????----------------pppppppprnbqkbnr"
+          ],
+          "forced": "g8h6",
+          "bank": 180.0
+        },
+        {
+          "views": [
+            "??????????????????????????????-?-------?-------npppppppprnbqkb-r",
+            "??????????????????????????????-?-------?-------npppppppprnbqkb-r"
+          ],
+          "forced": "g7g6",
+          "bank": 181.985619061
+        },
+        {
+          "views": [
+            "??????????????????????????????-?-------?------pnpppppp-prnbqkb-r",
+            "??????????????????????????????-?-------?------pnpppppp-prnbqkb-r"
+          ],
+          "forced": "-",
+          "bank": 183.951122073
+        }
+      ],
+      "legal": [
+        "a7a5",
+        "a7a6",
+        "b7b5",
+        "b7b6",
+        "b8a6",
+        "b8c6",
+        "c7c5",
+        "c7c6",
+        "d7d5",
+        "d7d6",
+        "e7e5",
+        "e7e6",
+        "f7f5",
+        "f7f6",
+        "f8g7",
+        "g6g5",
+        "h6f5",
+        "h6g4",
+        "h6g8",
+        "h8g8"
+      ]
+    },
+    {
+      "game": "v7-4237240014-score-white",
+      "ply": 7,
+      "side": "white",
+      "seed": 4237340014,
+      "turns": [
+        {
+          "views": [
+            "RNBQKBNRPPPPPPPP----------------????????????????????????????????"
+          ],
+          "forced": "f2f3",
+          "bank": 180.0
+        },
+        {
+          "views": [
+            "RNBQKBNRPPPPP-PP-----P----------????????????????????????????????",
+            "RNBQKBNRPPPPP-PP-----P----------????????????????????????????????"
+          ],
+          "forced": "e2e3",
+          "bank": 181.98949337
+        },
+        {
+          "views": [
+            "RNBQKBNRPPPP--PP----PP----------?-??????-???????????????????????",
+            "RNBQKBNRPPPP--PP----PP----------?-??????-???????????????????????"
+          ],
+          "forced": "d2d4",
+          "bank": 183.971396934
+        },
+        {
+          "views": [
+            "RNBQKBNRPPP---PP----PP-----P----?-?-????-???????????????????????",
+            "RNBQKBNRPPP---PP----PP-----P----?-?-????-???????????????????????"
+          ],
+          "forced": "-",
+          "bank": 184.845362974
+        }
+      ],
+      "legal": [
+        "a2a3",
+        "a2a4",
+        "b1a3",
+        "b1c3",
+        "b1d2",
+        "b2b3",
+        "b2b4",
+        "c1d2",
+        "c2c3",
+        "c2c4",
+        "d1d2",
+        "d1d3",
+        "d1e2",
+        "d4d5",
+        "e1d2",
+        "e1e2",
+        "e1f2",
+        "e3e4",
+        "f1a6",
+        "f1b5",
+        "f1c4",
+        "f1d3",
+        "f1e2",
+        "f3f4",
+        "g1e2",
+        "g1h3",
+        "g2g3",
+        "g2g4",
+        "h2h3",
+        "h2h4"
+      ]
+    },
+    {
+      "game": "v7-4237240016-score-white",
+      "ply": 9,
+      "side": "white",
+      "seed": 4237340016,
+      "turns": [
+        {
+          "views": [
+            "RNBQKBNRPPPPPPPP----------------????????????????????????????????"
+          ],
+          "forced": "b1c3",
+          "bank": 180.0
+        },
+        {
+          "views": [
+            "R-BQKBNRPPPPPPPP--N-------?-----?-?-????????????????????????????",
+            "R-BQKBNRPPPPPPPP--N-------?-----?-?-????????????????????????????"
+          ],
+          "forced": "c3e4",
+          "bank": 181.990064751
+        },
+        {
+          "views": [
+            "R-BQKBNRPPPPPPPP------------N---??-???-????-?-??????????????????",
+            "R-BQKBNRPPPPPPPP------------N---??-???-????-?-??????????????????"
+          ],
+          "forced": "e4c3",
+          "bank": 183.941152876
+        },
+        {
+          "views": [
+            "R-BQKBNRPPPPPPPP--N-------?-----?p?-????????????????????????????",
+            "R-BQKBNRPPPPPPPP--N-------?-----?p?-????????????????????????????"
+          ],
+          "forced": "g1f3",
+          "bank": 184.823214086
+        },
+        {
+          "views": [
+            "R-BQKB-RPPPPPPPP--N--N----?--?--?p?--?-?????????????????????????",
+            "R-BQKB-RPPPPPPPP--N--N----?--?--?p?--?-?????????????????????????"
+          ],
+          "forced": "-",
+          "bank": 185.595004976
+        }
+      ],
+      "legal": [
+        "a1b1",
+        "a2a3",
+        "a2a4",
+        "b2b3",
+        "b2b4",
+        "c3a4",
+        "c3b1",
+        "c3b5",
+        "c3d5",
+        "c3e4",
+        "d2d3",
+        "d2d4",
+        "e2e3",
+        "e2e4",
+        "f3d4",
+        "f3e5",
+        "f3g1",
+        "f3g5",
+        "f3h4",
+        "g2g3",
+        "g2g4",
+        "h1g1",
+        "h2h3",
+        "h2h4"
+      ]
+    },
+    {
+      "game": "v7-4237240018-score-white",
+      "ply": 15,
+      "side": "white",
+      "seed": 4237340018,
+      "turns": [
+        {
+          "views": [
+            "RNBQKBNRPPPPPPPP----------------????????????????????????????????"
+          ],
+          "forced": "f2f4",
+          "bank": 180.0
+        },
+        {
+          "views": [
+            "RNBQKBNRPPPPP-PP-------------P--?????-??????????????????????????",
+            "RNBQKBNRPPPPP-PP-------------P--????p-??????????????????????????"
+          ],
+          "forced": "g1f3",
+          "bank": 181.99401243
+        },
+        {
+          "views": [
+            "RNBQKB-RPPPPP-PP-----N-------P--????p--?????????????????????????",
+            "RNBQKB-RPPPPP-PP-----N------?P--????---?????????????????????????"
+          ],
+          "forced": "f3g1",
+          "bank": 183.987976255
+        },
+        {
+          "views": [
+            "RNBQKBNRPPPPP-PP------------?P--?????-??????????????????????????",
+            "RNBQKBNRPPPPP-PP------------?P--?????-??????????????????????????"
+          ],
+          "forced": "b1c3",
+          "bank": 184.880854545
+        },
+        {
+          "views": [
+            "R-BQKBNRPPPPP-PP--N-------?-pP--?-?p?-??????????????????????????",
+            "R-BQKBNRPPPPP-PP--N-------?-pP--?-?p?-??????????????????????????"
+          ],
+          "forced": "e2e3",
+          "bank": 185.757477865
+        },
+        {
+          "views": [
+            "R-BQKBNRPPPP--PP--N-P-------pP--?-?p?-?--???????????????????????",
+            "R-BQKBNRPPPP--PP--N-P-------pP--?-?p?-?--???????????????????????"
+          ],
+          "forced": "d2d3",
+          "bank": 186.481762592
+        },
+        {
+          "views": [
+            "R-BQKBNRPPP---PP--NPP-----?-pP--?-?p?-?-????????????????????????",
+            "R-BQKBNRPPP---PP--NPP-----?-pP--?-?p?-?-????????????????????????"
+          ],
+          "forced": "d3e4",
+          "bank": 187.201534117
+        },
+        {
+          "views": [
+            "R-BQKBNRPPP---PP--N-P-------PP--?-?p--?--???????????????????????",
+            "R-BQKBNRPPP---PP--N-P-------pP--?-?-?-?--??-???????-???????-????"
+          ],
+          "forced": "-",
+          "bank": 186.801787231
+        }
+      ],
+      "legal": [
+        "a1b1",
+        "a2a3",
+        "a2a4",
+        "b2b3",
+        "b2b4",
+        "c1d2",
+        "c3a4",
+        "c3b1",
+        "c3b5",
+        "c3d5",
+        "c3e2",
+        "c3e4",
+        "d1d2",
+        "d1d3",
+        "d1d4",
+        "d1d5",
+        "d1d6",
+        "d1d7",
+        "d1d8",
+        "d1e2",
+        "d1f3",
+        "d1g4",
+        "d1h5",
+        "e1d2",
+        "e1e2",
+        "e1f2",
+        "f1a6",
+        "f1b5",
+        "f1c4",
+        "f1d3",
+        "f1e2",
+        "f4f5",
+        "g1e2",
+        "g1f3",
+        "g1h3",
+        "g2g3",
+        "g2g4",
+        "h2h3",
+        "h2h4"
+      ]
+    }
+  ],
+  "qualification": "Before games verify all frozen files, native score/belief contract, both-color dormant parity, isolation and UCI readiness. In 12 development private transcripts require at least one corrected leaf use. Record changed defense and score disagreement on the same panel with a shadow scorer. First historical directed-search turn by turn eight from the first six eligible fixtures per color; no outcome selection or trace rerolls. Prefixes reconstructed at four rounds. Truth is used offline only to assert legality.",
+  "interpretation": "Opening-block paired percentile 95% intervals from 20000 draws. Field nomination needs lower bound above 50% directly versus legacy, lower bound above zero for paired gain against v7, positive score versus v7 and zero forfeits across the entire panel. Preserve every started game, stop on infrastructure/provenance failure. No automatic submission."
+}

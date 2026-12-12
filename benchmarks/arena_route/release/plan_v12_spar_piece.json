@@ -1,0 +1,54 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena. Runner: src/runner_spar.py (runner.py plus settings and the truth file for the opponent; sha256 1fbc1b24...0aa7).",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-07",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-pa4",
+ "opponent": "A sparring opponent that no real bot can be: release/v12-def (rc9 with the opening lines off) told the true board at every root draw (FOW_POSTERIOR_ROOTS=warm, FOW_TRUTH_SHARE=0, FOW_TRUTH_LIFT=1000000; the runner keeps its truth file). It stands in for the arena's top teams.",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponentEnv": {
+  "FOW_POSTERIOR_ROOTS": "warm",
+  "FOW_TRUTH_SHARE": "0",
+  "FOW_TRUTH_LIFT": "1000000"
+ },
+ "id": "arena-route-v12-spar-piece-2026-12-07-v4",
+ "question": "Against an opponent that takes what is left for it as the arena's top teams do, does a price on the material the reply can take at once (FOW_PIECE_AVERSION, worker fast73) keep more games than rc9's own settings?",
+ "rationale": "Saved arena replays scored by an engine that sees the board (57,396 moves of 650 games, 2026-12-07): the top three teams make a large unforced error (0.6 or more of a -1 to 1 score, nearly always from a level or better position) 1.05 to 1.25 times per 100 live moves, Fogitos v11 1.61 and v12-rc9 2.05; Foggy Fischer went from 2.22 to 1.25 in the version that gained 108 points. Of our 1.61, 0.24 is the man just moved taken by the reply, 0.23 another man taken (0.18 by a man we did not see), 0.13 the king lost outright; Foggy Fischer v19 0.30, 0.14 and 0; Greek Gift v36 0.06, 0.23 and 0. In v12-rc9's 15 saved losses the game turned on one move from a mean score of +0.2, seven times the man just moved being taken by an unseen man, four of them the queen (Qd1xd3 on a rook guarded from a6; Qh6xh4 on a pawn guarded along the rank). The piece check of fast64 (2026-12-03) showed the search is not short of boards in such cases: its own boards state the loss and it takes the chance. Its own number for a risk is too low against an opponent that knows where our men are: a stated chance of 1 to 15% of losing the king at once came true about twice as often against the truth-told opponent of the part what-if as stated. So the chance itself is priced, as FOW_KING_AVERSION does for the king. The registration is made before the sparring study of the king settings (runs/v12-spar-king) has been read.",
+ "intervention": "Candidate release/v12-pa4 (worker fast76 = fast73 plus fast_eval/piece_net_install.py, piece_floor_install.py and piece_promo_install.py; rc9's settings, opening lines off, no-repeat rule off). Arm OFF: nothing set (plays as v12-def). With FOW_PIECE_AVERSION=x, for each root move and each board of the belief, the loss is the most the reply can win at once (one exchange deep: a man attacked and unguarded, or attacked by a cheaper man) less the worth of the man the move itself takes on that board and of a promotion (the new man less a pawn), never below 0; it is averaged over the whole belief by weight every turn; each move's re-read value is lowered by x times 0.165 a pawn of it; the move standing after the king check is replaced when another move re-reads better by 0.02, saves FOW_PIECE_LESS pawns or more of that loss and is no riskier for the king. Arm PA1: x = 1, every loss counted, FOW_PIECE_LESS 1.0 (the defaults). Arms PA1F and PA2F: x = 1 and 2 with FOW_PIECE_FLOOR=2 (a board's loss below two pawns counts as none: pieces only) and FOW_PIECE_LESS=0.5.",
+ "arms": {
+  "OFF": {
+   "env": {}
+  },
+  "PA1": {
+   "env": {
+    "FOW_PIECE_AVERSION": "1"
+   }
+  },
+  "PA1F": {
+   "env": {
+    "FOW_PIECE_AVERSION": "1",
+    "FOW_PIECE_FLOOR": "2",
+    "FOW_PIECE_LESS": "0.5"
+   }
+  },
+  "PA2F": {
+   "env": {
+    "FOW_PIECE_AVERSION": "2",
+    "FOW_PIECE_FLOOR": "2",
+    "FOW_PIECE_LESS": "0.5"
+   }
+  }
+ },
+ "pairsPerArm": 100,
+ "firstSeed": 2908000001,
+ "stoppingRule": "Play all 800 games; arms interleaved by pair. Stop for review on any worker failure or forfeit.",
+ "reading": "Per arm: points with a paired bootstrap interval, failures, clocks, draws. Each arm against OFF on shared seeds (study_pairs.py). From the candidate's log: turns on which the price replaced the move (pieceOverride, pieceAverse), the loss it saved, seconds the measure took. From the games: moved men and other men lost at once (arena_capture_risk.py), accuracy by the engine that sees the board (arena_accuracy.py, accuracy_split.py), king hazards (study_sides.py). From the opponent's log: that the truth lift acted.",
+ "selection": "Not read unless OFF scores between 10% and 45%. An arm at +8 points or more over OFF on shared seeds with a paired interval clear of zero is a candidate setting: it goes on to a registered cost run against release/v12-def and submitted v9 (the arm and OFF on shared seeds; pooled it must not be below OFF by more than 3 points) and is read beside the turn bench. At +4 to +8: a second sample of 100 pairs on fresh seeds, pooled. Below +4: closed unless the turn bench shows it holding the turn, in which case one second sample. If two arms qualify the higher goes on; the narrower (PA1F before PA1 before PA2F) if within two points of it. Any arm with a final clock under 10 s in any game is read with that noted and does not go on without a clock check.",
+ "limits": "The opponent is told the board, which is more than any arena team knows, and it is our own search: a setting that beats it may not beat the top teams, and nothing here says what it costs against weaker teams (two thirds of our arena games), which the cost run must show. 200 games an arm resolve about eight points either way. The host is shared; both bots of a game share a lane.",
+ "amended": "2026-12-07 about 07:00 UTC, before any game of this study. v1 (sha256 22657845...6b46) named release/v12-pa (fast73), whose measure is the gross loss: its four-game smoke (runs/smoke-pa, no failure) showed the price replacing 2.cxd5 and 4.dxc6, pawn takes pawn with a pawn able to take back, and charging every even exchange. v2 (sha256 f58ae0e4...078a, fast74, net loss) was never played either: the first turns of its smoke (runs/smoke-pa2) showed 2.Nf3 after 1.c4 d5 replaced by 2.Qa4 to guard a pawn. A pawn that can be taken is the ordinary state of a game and the search sees it on every board; what the arena replays show us losing is pieces to men we did not see. v3 keeps one arm of the price on every loss (PA1) and gives two arms to the price on pieces only (PA1F, PA2F) in place of PA05 and PA2. Sizes, seeds, reading and the selection thresholds are v1's. v3 (sha256 581fb557...561a, fast75) was never played: fast74's finished smoke showed a promotion replaced because the new rook could be taken, read as a rook at stake where a pawn was; v4 names fast76, which counts the promotion in the move's gain, and is otherwise v3."
+}

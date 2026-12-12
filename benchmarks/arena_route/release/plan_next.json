@@ -1,0 +1,46 @@
+{
+  "id": "arena-route-next-2026-11-28-v1",
+  "registeredAt": "2026-11-28",
+  "question": "On top of the tree-growth fix, do a third expansion worker and longer early searches add points against submitted v7, separately and together?",
+  "rationale": "Final tree-growth results (800 games): lock fix plus one-pass evaluation 68.0% and 72.2% for two solver-pause settings against a 47.0% mirror. Packaged candidates on fresh seeds at about 99 games each: v8-rc1 70.2%, v8-rc2 72.2%. Since the fix, tree growth is limited by engine calls, so a third worker (the arena gives four threads on our turn) and more search time should both buy a larger tree. On the starved v7 search, six-second early searches scored about 57% against a 45% control; the effect on the fixed search is unmeasured. The earlier add-on and worker studies (arena-route-rc2-plus, arena-route-workers) were withdrawn for capacity before producing usable samples; this study replaces them and leaves the see-more/show-less terms for a later one.",
+  "intervention": "Same package in every arm (release/v8-rc4: compact history table, SSE2 engine, memory guard, solver pausing once its pass, configurable worker count). Arms set FOW_WORKERS and the early search limit (four seconds on own moves 1-20).",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc4",
+  "arms": {
+    "base": {
+      "env": {}
+    },
+    "w3": {
+      "env": {
+        "FOW_WORKERS": "3"
+      }
+    },
+    "early4": {
+      "env": {
+        "FOW_SEARCH_CAP_EARLY": "4",
+        "FOW_SEARCH_EARLY_TURNS": "20"
+      }
+    },
+    "w3early4": {
+      "env": {
+        "FOW_WORKERS": "3",
+        "FOW_SEARCH_CAP_EARLY": "4",
+        "FOW_SEARCH_EARLY_TURNS": "20"
+      }
+    }
+  },
+  "opponent": "The unmodified frozen v7 archive.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/v7-stock",
+  "pairsPerArm": 100,
+  "firstSeed": 2713000001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots, as in the arena, on Sketch5.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits and memory, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "stoppingRule": "Play all 800 games; arms interleaved by pair.",
+  "reading": "Compare each arm with base on the same seed pairs. Report positions expanded and solver passes per search, time per move and the clock at the end, deadline fallbacks, how often the memory guard stopped growth, and peak memory per bot.",
+  "limits": "Against a reference near 70% there is less room to show a gain; effects under about eight points will not be resolved in 200 games per arm. Sketch5 is shared and its cores are faster than the arena's."
+}

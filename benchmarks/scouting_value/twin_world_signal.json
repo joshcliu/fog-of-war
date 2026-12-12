@@ -1,0 +1,7 @@
+{
+  "id":"local-hidden-world-advantage-signal-2026-11-18-v1",
+  "source":"benchmarks/scouting_value/paired_ray_consequences.json",
+  "question":"When two chess positions look identical to the player, does identifying the physical variant convey a repeatable difference in the relative value of its two legal moves? Nine same-data sign flips alone cannot answer.",
+  "design":"Retrospective diagnostic. Use all 31 complete two-world families of the original 512-branch roster. Omit the one family containing an incomplete branch in its entirety. On each independent seed compute alternative-minus-native game points per world pooling the two frozen defenders. Estimate squared common preference and squared between-world half-difference from the product across distinct repeats. For each ordering of two repeats choose the move by its sign on the first and measure it on the second, either privileging the actual physical variant or pooling the two equally. Fair tie in expectation. Evaluate both in both variants with equal weights. Verify shared continuation seeds across worlds/actions and distinct repeats within defender. Bootstrap entire families 10000 times. A positive lower 95 percent bound on the interaction signal and the advantage of knowing the world over pooling is necessary to prioritize supervised world-specific action targets from this data. This retrospective cannot validate a player, nor prove all information gathering is useless.",
+  "seed":18116599
+}

@@ -1,0 +1,50 @@
+{
+  "recordedAt": "2026-11-13T11:16:39.001339+00:00",
+  "name": "Fogitos streaming recovery candidate",
+  "base": "frozen combined Fogitos v5 / arena v4",
+  "candidateSource": "benchmarks/suffix_witness/controller.py",
+  "nativeSha256": "5cf048153d949f4f647f5529164b83bdf89e174d4b6c84d4913349de7188e3d6",
+  "policyFiles": {
+    "benchmarks/suffix_witness/controller.py": "db608d82d422d24be4be88aee2b7ca9c7d941b8cb578df98beff9bd3f4f82f26",
+    "benchmarks/suffix_witness/controller_wire.py": "99884d91f40e3b76957f649d02948910ac60af94417b0a33d0a9835e189ff081",
+    "benchmarks/suffix_witness/controller_match.py": "55c852943212b8c3c0e659cb498bc7f60f8728da0a1847f5688ec0c86094a2bd",
+    "benchmarks/suffix_witness/controller_audit.py": "8a1e97b42f2129e3d3a596b9ec42ad07c6d3ebda995ab68e298c1079d59ca75d",
+    "benchmarks/misty_deadline_contract/adapter.py": "9e7f3b708e4d79962587faae7320a3a447f47f60e596b3ac21e772d97ab371d9",
+    "benchmarks/misty_idle_budget/policy.py": "cdc9a172245ea334788165497fd0b9f3655bb62b62665fd88ddb978506535484",
+    "benchmarks/misty_catastrophe_shortcircuit/policy.py": "36ee61493f9404115028dc1426306d427dc0ce2adf889cc7501810dddf76e52d"
+  },
+  "screen": {
+    "games": 24,
+    "points": 15.5,
+    "wins": 15,
+    "draws": 1,
+    "losses": 8,
+    "forfeits": 0,
+    "pairedBootstrap95": [
+      0.4375,
+      0.8333333333333334
+    ]
+  },
+  "screenReview": "results/local-recovery-controller-review-2026-11-13-v1/review.json",
+  "confirmation": "sketch5-recovery-confirmation-2026-11-13-v1",
+  "readyForArenaSubmission": false,
+  "reason": "Fresh confirmation48.5/100, paired95%39\u201357.5%; no established strength improvement. Preserve research checkpoint; no replication, package promotion or arena upload.",
+  "existingVerifiedArchive": "dist/fogitos-selected-2026-11-13.zip",
+  "arenaUpload": false,
+  "updatedAt": "2026-11-13T11:42:39.337079+00:00",
+  "confirmationStatus": "complete; strength gate failed",
+  "confirmationResults": {
+    "games": 100,
+    "points": 48.5,
+    "wins": 38,
+    "draws": 21,
+    "losses": 41,
+    "forfeits": 0,
+    "pairedBootstrap95": [
+      0.39,
+      0.575
+    ]
+  },
+  "confirmationReview": "results/local-recovery-confirmation-review-2026-11-13-v1/review.json",
+  "confirmationReport": "docs/recovery-confirmation-results-2026-11-13.md"
+}

@@ -1,0 +1,209 @@
+{
+  "id": "fogitos-selfplay-architecture-design-2026-11-10",
+  "status": "Recurrent PPO learning and CPU qualification passed; 24-game Adaptive screen dispatched",
+  "userPriority": "Develop a new core architecture, including RL self-play or Deep CFR; stop prioritizing additional old-bot postmortems.",
+  "rationale": "Test whether a private-history policy can learn directly through self-play without online explicit-belief enumeration or slow fixed-incumbent rollouts.",
+  "report": "docs/fogitos-new-architecture-2026-11-10.md",
+  "firstCandidate": {
+    "input": "Private observation events and own actions only, with exact privately derived legal masks",
+    "model": "Compact spatial encoder, recurrent memory, masked action head and private-history value head",
+    "training": "Synchronous on-policy two-player self-play; initial PPO baseline with both colors; outcome reward; no Stockfish, incumbent teacher or privileged actor/critic inputs",
+    "checkpointRule": "Fixed completed environment-step checkpoints, two training seeds; no best-of-test selection",
+    "deployment": "CPU-only inference within arena resource limits, even when training uses a GPU",
+    "faithfulness": "New empirical baseline; not a Deep CFR, R-NaD or Ataraxos reproduction"
+  },
+  "preflight": [
+    "Independent referee parity for legal moves, observations, terminal rule, repetition, castling, promotions and fog en passant, including adversarial fixtures",
+    "Private-interface tests: histories with identical observations/actions yield identical actor inputs, recurrent states and legal masks regardless of referee truth",
+    "No cross-game/color hidden-state leakage; recurrent rollout and training replay agree; frozen behavior-policy logprob parity on CPU/GPU",
+    "Correct alternating-player reward/value signs and terminal/truncation bootstrapping; synthetic-gradient checks before live learning",
+    "No invalid actions, nonfinite updates, silently omitted games or training/evaluation seed overlap",
+    "Freeze source/model/data hashes and resource allocation before execution; no source upload during a live source lock"
+  ],
+  "resourceDesign": {
+    "initialGpus": 1,
+    "observedAvailableType": "NVIDIA RTX 6000 Ada Generation, 48GB; availability must be rechecked",
+    "cpuWorkerCandidates": [
+      8,
+      16,
+      32
+    ],
+    "trainingThroughputIsNotTimedStrengthCalibration": true,
+    "startAfter": "sketch5-tactical-refresh-safety-2026-11-09-v3 terminal and audited",
+    "memoryAndTimeBudget": "Freeze after simulator/inference throughput measurement; no training launch from this design alone"
+  },
+  "evaluationDesign": {
+    "trainingMetric": "Learning curves, entropy, episode termination mix, legal-move and numerical integrity; self-play score against itself is not progress",
+    "initialOpponents": "Frozen random, capture-rule and prior self-play checkpoints using fresh seeds",
+    "strengthOpponents": "Preserved historical population plus active arena checkpoint, all frozen",
+    "screenAndConfirmation": "Follow repository preregistered balanced-color screening, independent confirmation and replication requirements; no automatic default or upload",
+    "reportPerOpponent": true
+  },
+  "laterSeparateHypotheses": [
+    "Damped/magnetic policy updates versus the PPO baseline at equal experience and compute",
+    "Recurrent memory versus explicit last-sighting features",
+    "Private-history-conditioned belief generator with grouped offline validity gates",
+    "Policy-guided decision-time rollouts with correctly reconstructed opponent private histories",
+    "Faithful retained-tree KLUSS/blueprint/gift architecture with verified information-set lineage",
+    "Deep CFR or DREAM after small-game verification and traversal-throughput feasibility"
+  ],
+  "hold": {
+    "newArenaPostmortems": true,
+    "newPatchOnlyStrengthCohort": true,
+    "currentSafetyMayFinishUnchanged": true,
+    "existingTimedParallelismRulesUnchanged": true,
+    "oldCheckpointsPreserved": true,
+    "automationsRemainPaused": true,
+    "arenaUpload": false
+  },
+  "foundationPreflight": {
+    "updatedAt": "2026-11-10T21:55:14.985958+00:00",
+    "status": "completed and audited: 15 contracts, strict CPU/GPU parity, identical simulation streams, throughput and CPU probe passed",
+    "jobId": "sketch5-selfplay-foundation-2026-11-10-v3",
+    "plan": "benchmarks/plans/sketch5-selfplay-foundation-2026-11-10-v3.json",
+    "planSha256": "986eb6ac870bebbb085093b3a9e08bdeee8df41212a52187e961a02cf666305e",
+    "output": "results/sketch5-selfplay-foundation-2026-11-10-v3",
+    "sourcePins": 15,
+    "testsPrepared": 15,
+    "localValidation": "AST parsing and source-pin checks only",
+    "dispatched": true,
+    "modelTrained": false,
+    "strengthEvidence": false,
+    "nextAction": "Fetch V3 correctness/throughput evidence; on pass register separate two-seed learner and held-out evaluation pilot; on failure preserve and review",
+    "latestWait": {
+      "checkedAt": "2026-11-10T21:39:12.621621+00:00",
+      "precedingJobPid": 1419725,
+      "processPresent": true,
+      "closedGames": 15,
+      "active": "ab-screen-73640202-white",
+      "sourcePinsUnchanged": true,
+      "dispatched": false
+    },
+    "supersedesUnrunV1": true,
+    "precedingReviewPassed": true,
+    "pid": 1953613,
+    "repair": "Only zero-return absolute tolerance and fresh diagnostic seeds; model/estimator unchanged",
+    "passed": true,
+    "gate": "results/sketch5-selfplay-foundation-2026-11-10-v3/gate.json",
+    "gateSha256": "6333d2138cf4ed73037584ae2f2f45591e27ef1bbc4ff4eb217c2cd7e6c1cd0d",
+    "elapsedSeconds": 33.21170783787966,
+    "rolloutMovesPerSecond": 1266.8080141306787,
+    "cpuInitialMedianSeconds": 0.0005335649475455284
+  },
+  "trainingPilot": {
+    "updatedAt": "2026-11-10T22:42:19.007406+00:00",
+    "jobId": "sketch5-selfplay-pilot-2026-11-10-v1",
+    "pid": 1966403,
+    "status": "completed; two training seeds and all 512 held-out games independently audited; learning gate passed",
+    "plan": "benchmarks/plans/sketch5-selfplay-pilot-2026-11-10-v1.json",
+    "planSha256": "a1370aba82ee854ab2646dbdd75e0f7d9dffd70d8c22567b9226514faa2c57a3",
+    "output": "results/sketch5-selfplay-pilot-2026-11-10-v1",
+    "evaluationOutput": "results/sketch5-selfplay-pilot-2026-11-10-v1-evaluation",
+    "sourcePins": 23,
+    "trainingSeeds": [
+      75010001,
+      75010002
+    ],
+    "targetDecisionsEach": 250000,
+    "outerWallSeconds": 9000,
+    "heldoutGames": 512,
+    "unclockedDiagnostics": true,
+    "strengthEvidence": false,
+    "defaultChanged": false,
+    "nextAction": "CPU safety passed; run unchanged 24-game historical Adaptive screen and inspect the learned policy's private-view failures.",
+    "runtimeValidated": true,
+    "contractsPassed": 12,
+    "firstUpdateAudit": "results/selfplay-pilot-first-updates-2026-11-10.json",
+    "heldoutResultsPending": false,
+    "privateAudit": "results/selfplay-pilot-terminal-training-audit-2026-11-10.json",
+    "latestLiveVerification": {
+      "checkedAt": "2026-11-10T22:40:48.452289+00:00",
+      "status": "completed",
+      "processPresent": false,
+      "exitCode": 0
+    },
+    "checkpointAudit": "results/selfplay-pilot-checkpoints-2026-11-10-first-seed-complete.json",
+    "learningSignalPassed": true,
+    "terminalReview": "results/selfplay-pilot-terminal-review-2026-11-10.json",
+    "evaluationAudit": "results/selfplay-pilot-evaluation-audit-2026-11-10.json",
+    "frozenArchive": "results/selfplay-pilot-v1-frozen-2026-11-10",
+    "completedTraining": [
+      {
+        "seed": 75010001,
+        "games": 7616,
+        "decisions": 250403,
+        "updates": 119,
+        "targetReached": true
+      },
+      {
+        "seed": 75010002,
+        "games": 8640,
+        "decisions": 252437,
+        "updates": 135,
+        "targetReached": true
+      }
+    ],
+    "scores": [
+      {
+        "seed": 75010001,
+        "uniformInitial": 33,
+        "uniformFinal": 64,
+        "captureInitial": 4,
+        "captureFinal": 42,
+        "gamesEach": 64
+      },
+      {
+        "seed": 75010002,
+        "uniformInitial": 34,
+        "uniformFinal": 63,
+        "captureInitial": 5,
+        "captureFinal": 47,
+        "gamesEach": 64
+      }
+    ]
+  },
+  "cpuWireStudy": {
+    "updatedAt": "2026-11-10T22:48:28.497712+00:00",
+    "jobId": "sketch5-selfplay-cpu-wire-2026-11-10-v1",
+    "pid": 2790864,
+    "plan": "benchmarks/plans/sketch5-selfplay-cpu-wire-2026-11-10-v1.json",
+    "planSha256": "f83e3eaf77a64661d6fd40a6c2d6e538a29e8a2d7d9d7c19cb0cff2546115c55",
+    "output": "results/sketch5-selfplay-cpu-wire-2026-11-10-v1",
+    "status": "completed and independently audited; eight games, zero failures, CPU/GPU parity passed",
+    "modelSha256": "1b292620b860b6d479b4f2581069ad4be544a4a9bd464f1eef996b3827afd4bf",
+    "sourcePins": 28,
+    "strengthEvidence": false,
+    "defaultChanged": false,
+    "nextAction": "Frozen first checkpoint proceeds to registered historical Adaptive screen; arena sandbox/version qualification remains separate.",
+    "passed": true,
+    "games": 8,
+    "points": 8,
+    "privateDecisions": 48,
+    "maxChargedSeconds": 0.0055220000000133496,
+    "maxCpuProbabilityError": 4.5359942668632414e-07,
+    "review": "results/selfplay-cpu-wire-terminal-review-2026-11-10.json"
+  },
+  "historicalScreen": {
+    "updatedAt": "2026-11-10T22:49:05.749799+00:00",
+    "jobId": "sketch5-selfplay-adaptive-screen-2026-11-10-v1",
+    "pid": 2929094,
+    "plan": "benchmarks/plans/sketch5-selfplay-adaptive-screen-2026-11-10-v1.json",
+    "planSha256": "3fde517d3ee24bc8d016dcafdfcc90a98e26b682ed9e8f16f824f336459f460c",
+    "output": "results/sketch5-selfplay-adaptive-screen-2026-11-10-v1",
+    "status": "verified live; all frozen artifact/runtime checks and six corruption contracts passed; first game host admission underway",
+    "sourcePins": 36,
+    "remoteArtifacts": 7,
+    "modelSha256": "1b292620b860b6d479b4f2581069ad4be544a4a9bd464f1eef996b3827afd4bf",
+    "gamesCompleted": 0,
+    "partial": true,
+    "defaultChanged": false,
+    "nextAction": "Fetch closed game records, independently audit them and complete the unchanged 24-game screen. Do not upload or duplicate the active worker.",
+    "latestLiveVerification": {
+      "checkedAt": "2026-11-10T22:48:42.668165+00:00",
+      "status": "running",
+      "processPresent": true,
+      "active": "screen-75810101-white"
+    },
+    "preflightPassed": true
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "sketch5-v7-opening-credit-field-2026-11-22-v1",
+  "question": "Can v7 turn some of its opening bank into points across opponents, and does avoiding expensive stretches of belief work improve the allocation?",
+  "localPilot": "results/local-v7-opening-credit-games-2026-11-22-v1",
+  "arms": ["ordinary", "scheduled", "pressure"],
+  "opponents": ["v7", "v4", "capture-baseline"],
+  "clock": [180, 2],
+  "safetyClock": [120, 2],
+  "probeSeed": 2473318000,
+  "safetySeed": 2473320000,
+  "firstSeed": 2473330000,
+  "pairsPerOpponent": 24,
+  "treatment": "Use the exact source, native model and supervisor of the successful twelve-game Mac qualification, compiled for Linux. Ordinary, scheduled and pressure share one new binary. Scheduled and pressure each release twelve two-second allowances on alternate own turns 5 through 27, redeemable up to once each turn through 30, while preserving at least 90 seconds after estimated cost. Pressure defers when the current or either of the previous two accepted belief updates was incomplete or took over two seconds. Play from the natural initial position and charge all real time.",
+  "resourcesAndIntegrity": "At most sixteen disjoint CPU lanes under the parent compute lock. Validate forty genuine freeze/thaw cycles per lane, then parity for both colors. Save command, source and binary hashes, every replay and both decision streams. Stop on infrastructure, integrity or provenance errors. Count all forfeits.",
+  "safety": "Eighteen 120+2 games: all arms against each opponent in both colors. Require all receipts and clocks valid, zero forfeits, at least one grant against each opponent in each active arm, and one otherwise affordable deferral in the pressure arm. Retain all failures and do not reroll the seeds.",
+  "evaluation": "432 normal games, 144 for each arm, with matched colors, opponents and seeds. Equal weight to opponents. Compute the pressure-minus-ordinary and pressure-minus-scheduled score gains. Resample complete two-color seed pairs within opponent 5000 times with fixed seed 2473318. Require +0.05 pooled over ordinary, a strictly positive lower 95% bound, a positive gain and more than half the available points against submitted v7, nonnegative gain for each other opponent, positive pooled gain over scheduled, and zero forfeits. Record nominal additions, observed search time, actual whole-turn charges, bank and deadline moves. An actual-spend difference limits attribution to scheduling. Require a separately registered new field replication before proposing a checkpoint. Local pilot games do not enter the scores."
+}

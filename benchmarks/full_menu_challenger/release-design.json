@@ -1,0 +1,24 @@
+{
+  "id": "sketch5-full-menu-release-2026-11-17-v1",
+  "discovery": "results/local-full-menu-release-2026-11-17-v1",
+  "template": "benchmarks/plans/sketch5-native-ensemble-returns-2026-11-16-v1.json",
+  "seedBase": 827117001,
+  "maximumFamilies": 12,
+  "minimumFamilies": 8,
+  "repeats": 2,
+  "why": "Earlier root selection and search ordering missed the matched outcome gate. In 17/27 genuine heavy-piece exposures with roots a full-menu alternative cleared the real threat after satisfying a pointwise test on sampled worlds. Saving a piece can also abandon an off-square counterattack. Test whether a full-menu challenger that survives both a taking and a quiet opponent response improves terminal rewards.",
+  "sourceSelection": "Independent frozen v5 cohort. Use all 240 population games of the unchanged release across the five listed audited archives. Remove all seeds and first-eight-ply openings from the previous 72-game screen as well as the prior width, exchange and private-material panels before private screening. Deterministic hash ordering; first private offer at plies 16-72 per game, up to six origins per seat, with distinct opening and seed. Require at least four per seat to dispatch. Do not pool with the prior Live Belief supply test. No changes to the frozen proposal, thresholds or castling treatment.",
+  "proposal": "Examine every legal move. Require no worsening on any logged root of the ordered classes: capture opposing king; clear; losing heavy exchange below five; losing heavy exchange of at least five; our king immediately capturable. Require at least one improvement and no increase in king danger on the independent broad guard. Choose the best native-valued qualifying action, then most improved roots, then UCI order. Native remains an option. This generates a different alternative than either top-five-only search or a material rule directly overriding native.",
+  "lookahead": "Evaluate only these two proposals, using actual multiplicities of current private roots. After each proposal choose one non-quiet response and one quiet response for each opponent private observation, independently of the true world. Rank candidate responses by mean capture/promotion and immediate king outcome, penalizing en-prise arrivals by the favorable part of the cheapest attacker exchange; on equal scores prefer a greater fraction of attacks on our king then lexical UCI. Each mode may use all replies if its category is unavailable; a king capture overrides either mode. Following each resulting observation, consider our entire real legal menu, sharing our follow-up across indistinguishable own histories, including captures elsewhere and quiet moves. If a move immediately wins or allows a winning response value it at +/-40; otherwise evaluate net material change less en-prise arrival loss. Nominate the challenger only if it strictly improves taking-mode expected utility and at least ties quiet-mode utility. The two modes are sensitivity tests, not opponent probability estimates. Diagnostic first-move clock charge equals native's recorded charge in both arms; measure selector time separately.",
+  "outcomes": "Same two-seed matched terminal experiment and gates, with the frozen v5 continuation as focal player for both choices. Defenders are frozen v5 and Misty Resolve. Full wire checks, equal actual native forced-turn charge, clean recorded clocks, at least eight distinct opening families, positive gains against both defenders and lower bound of pooled opening-paired 95% interval above zero. A pass qualifies fresh timed integration, not promotion. No new draws if this supply panel fails.",
+  "compute": "Locked local private selection, six workers at most. Sketch5 Linux, four matched pilot continuations before up to 32 four-logical-CPU lanes under the parent compute lock and existing memory controls. No GPU needed. Preserve failures, stop on infrastructure or integrity faults, no arena operation.",
+  "orderSalt": "sketch5-full-menu-release-2026-11-17-v1",
+  "sources": [
+    "sketch5-king-support-games-2026-11-17-rc1-package2",
+    "sketch5-threat-reply-2026-11-16-rc1",
+    "sketch5-tactical-frontier-2026-11-16-rc1",
+    "sketch5-search-value-checkpoint-2026-11-16-rc1",
+    "sketch5-live-belief-checkpoint-2026-11-16-rc1-package2"
+  ],
+  "previous": "results/local-full-menu-challenger-2026-11-17-v2/private-screen.json"
+}

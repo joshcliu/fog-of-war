@@ -1,0 +1,70 @@
+{
+  "id": "arena-route-move-plausibility-2026-11-28-v2",
+  "registeredAt": "2026-11-28",
+  "question": "Which part of the new board weighting helps: dropping the previous solution's reach, adding move plausibility, or both; and do a lower temperature or shorter memory change it?",
+  "rationale": "After 44 games of arena-route-move-plausibility-2026-11-28-v1 the three weighted arms together had 21 wins, 5 draws and 6 losses against 4 wins, 2 draws and 6 losses for the base, with 80% plausibility and memory 0.5 at 7 wins and 3 draws from 10. Every weighted arm also cut the reach share of the prior from 50% to 10 or 25%, and in report-only searches that reach share gives the true board under a tenth of an even share in 55 to 59% of searches, so the gain may come from removing it rather than from the plausibility weight. That study continues; this one separates the parts on fresh seeds.",
+  "intervention": "Same package in every arm (release/v8-rc19); every arm reports the true board's weights without using them. base: release default (50% reach, 50% even). even: no reach and no plausibility (an even prior). like80m05: 80% plausibility, 10% reach, 10% even, memory 0.5 (as in v1). like90r0: 90% plausibility, no reach, 10% even, memory 0.5. like80t005: like80m05 with temperature 0.05. like80m03: like80m05 with memory 0.3.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc19",
+  "arms": {
+    "base": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0"
+      }
+    },
+    "even": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_PRIOR_REACH": "0",
+        "FOW_PRIOR_LIKE": "0"
+      }
+    },
+    "like80m05": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_PRIOR_LIKE": "0.8",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_LIKE_MEMORY": "0.5"
+      }
+    },
+    "like90r0": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_PRIOR_LIKE": "0.9",
+        "FOW_PRIOR_REACH": "0",
+        "FOW_LIKE_MEMORY": "0.5"
+      }
+    },
+    "like80t005": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_PRIOR_LIKE": "0.8",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_LIKE_MEMORY": "0.5",
+        "FOW_LIKE_TEMP": "0.05"
+      }
+    },
+    "like80m03": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_PRIOR_LIKE": "0.8",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_LIKE_MEMORY": "0.3"
+      }
+    }
+  },
+  "opponent": "Release candidate v8-rc2 at its submitted settings.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+  "pairsPerArm": 100,
+  "firstSeed": 2715300001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play count as losses for the failing side.",
+  "stoppingRule": "Play all 1,200 games; arms interleaved by pair.",
+  "reading": "Each arm against base with a paired bootstrap interval; even against base (is the reach share harmful?); the four plausibility arms pooled against even (does plausibility add to an even prior?). Also the true board's weight relative to an even share, pawns lost to unseen capturers, king-losing moves, material lead at plies 40 and 60.",
+  "limits": "One opponent, itself Fogitos. 200 games an arm."
+}

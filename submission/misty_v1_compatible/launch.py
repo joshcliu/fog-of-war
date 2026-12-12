@@ -1,0 +1,64 @@
+"""Unvalidated deployment bootstrap for the unchanged selected Misty policy.
+
+Unlike the strict research bootstrap, this explicit deployment profile accepts
+an unsupported initial THP query and records that no THP guarantee was obtained.
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+import runpy
+import secrets
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parent
+FLAGS = ('--bounded', '--king-guard', '--deadline-contract',
+         '--coalesced-kluss', '--resolve-throughout')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--seed', type=int)
+    parser.add_argument('--metrics', type=Path)
+    args = parser.parse_args()
+    if sys.platform != 'linux' or sys.version_info[:2] != (3, 14):
+        raise RuntimeError('This frozen payload requires Linux CPython 3.14')
+    if not sys.flags.isolated or not sys.flags.no_site:
+        raise RuntimeError('Launch through run.sh or Python -I -S -B')
+    if args.seed is not None and not 0 <= args.seed < 2**64:
+        raise ValueError('Seed must fit unsigned 64 bits')
+    os.chdir(ROOT)
+    adapter = ROOT/'benchmarks/misty_resolve_throughout/adapter.py'
+    stockfish = ROOT/'runtime/stockfish'
+    site = ROOT/'runtime/site-packages'
+    for path in (ROOT/'thp_policy.py', adapter, stockfish,
+                 site/'fow_rust/__init__.py', site/'numpy/__init__.py',
+                 site/'chess/__init__.py', ROOT/'src/fow_bounded.py'):
+        if not path.is_file():
+            raise RuntimeError('Incomplete payload: '+str(path.relative_to(ROOT)))
+    policy = runpy.run_path(str(ROOT/'thp_policy.py'), run_name='_deployment_thp')
+    thp = policy['configure'](allow_unsupported=True)
+    if not thp['supported']:
+        print('Misty deployment: THP controls unsupported; disabled state unverified.',
+              file=sys.stderr, flush=True)
+    sys.path[:0] = [str(ROOT), str(ROOT/'src'), str(site)]
+    sys.dont_write_bytecode = True
+    seed = args.seed if args.seed is not None else secrets.randbits(64)
+    metrics = args.metrics.resolve() if args.metrics is not None else (
+        Path(tempfile.mkdtemp(prefix='misty-v1-'))/'decisions.jsonl')
+    metrics.parent.mkdir(parents=True, exist_ok=True)
+    if metrics.exists() or metrics.with_suffix('.startup.jsonl').exists():
+        raise FileExistsError('Telemetry path is not fresh')
+    with metrics.with_suffix('.launch.json').open('x') as handle:
+        json.dump(dict(seed=seed, flags=list(FLAGS), python=sys.version,
+                       isolated=True, globalSitePackages=False, thp=thp,
+                       deploymentProfile='disable-if-supported-v1'), handle)
+        handle.write('\n')
+    sys.argv = [str(adapter), *FLAGS, '--seed', str(seed),
+                '--stockfish', str(stockfish), '--metrics', str(metrics)]
+    runpy.run_path(str(adapter), run_name='__main__')
+
+
+if __name__ == '__main__':
+    main()

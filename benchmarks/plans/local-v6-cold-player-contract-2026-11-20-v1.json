@@ -1,0 +1,82 @@
+{
+  "id": "local-v6-cold-player-contract-2026-11-20-v1",
+  "output": "results/local-v6-cold-player-contract-2026-11-20-v1",
+  "base": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources",
+  "stockfish": "reference/assets/stockfish14",
+  "machine": "Mac",
+  "fixtures": [
+    {
+      "id": "case-02",
+      "wire": "results/local-v6-cold-enrollment-2026-11-20-v1/case-02.txt",
+      "side": "white",
+      "seed": 1811335000
+    },
+    {
+      "id": "case-01",
+      "wire": "results/local-v6-cold-enrollment-2026-11-20-v1/case-01.txt",
+      "side": "black",
+      "seed": 1811335001
+    }
+  ],
+  "hashes": {
+    "benchmarks/v6_compact_reserve/recovery_study.py": "65aed1b6cf9b00e9445bf2a233f6c558dd91cc8cc83770e23d615f582a375c7d",
+    "benchmarks/v6_compact_reserve/probe.cpp": "356019443196897e9e570d38e5720b88b1ba789221fc9ead35054502e53387f6",
+    "benchmarks/v6_compact_reserve/packed.hpp": "60870fa789f8c538724be25e91ab3241e5d7fa5e92ead746aeb2865b10711ead",
+    "benchmarks/v6_compact_reserve/enroll.py": "cdee4107a2ae54d75a9e6183424267ff17a5c6de036607133c5ba5a3eeac4f40",
+    "benchmarks/v6_compact_reserve/player.py": "9180ca0bc363547c45e44ecc93fed60d2a8e2c110175baaf18eee1e342344d0c",
+    "benchmarks/v6_compact_reserve/recover.cpp": "753e8d205911b5c9433853525bf1125ccff3df67f7dde90ff9b7dff40366a6f3",
+    "benchmarks/v6_compact_reserve/study.py": "31f0a63e36c476ff2f4164d339c930062e9b347929ffd6b5341fa41bdc14ffd0",
+    "results/local-v6-cold-enrollment-2026-11-20-v1/manifest.json": "672cd0cecb5964971ed793c34bd5780b65a63a7e82037be2f5b7d21460b0b5bb",
+    "benchmarks/v6_live_forks/controller.py": "94419385acce326c232f0f91b189348133836e4baefd50056930384c57026564",
+    "benchmarks/v5_deadline_reserve/player.py": "75e573f90c495459b8f3d0c8bcaabb9b37b05aa8f2e89aaa6a8d1caa9b64fed0",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/paper_clock/study.py": "7eebd9cb237d2254278d79dbbb0d5fc6c22c298b74d34de71729311d693a19ff",
+    "results/local-v6-cold-enrollment-2026-11-20-v1/case-01.txt": "8a0334dc421f477843ee9ebd8b660be7324a39b6450e286a01ab564d65385ccc",
+    "results/local-v6-cold-enrollment-2026-11-20-v1/case-02.txt": "b3f15502837c0336ea24a2919c76106c7b494334a06bcf7f0a0a6b63105bd37d",
+    "results/local-v6-cold-enrollment-2026-11-20-v1/case-03.txt": "07fe1a266341bfde1483636c0ad29ea9374e853d890da5d0bc799b49383315dc",
+    "results/local-v6-cold-enrollment-2026-11-20-v1/case-04.txt": "0b4aa24db57ddbeb92f7f08a96e2ff0d4aed17c8031ca0fcd6d6aafd21e3f5b1",
+    "results/local-v6-cold-enrollment-2026-11-20-v1/case-05.txt": "a4c309b7be9fae69f2e01348ac6e57ebb620e9e53e774ad861b58e4bb0764a56",
+    "results/local-v6-cold-enrollment-2026-11-20-v1/case-06.txt": "a1b0b98ad4e5a2c1181e39761e074121ba9fc86505030772a9e7f79dbb2bca57",
+    "results/local-v6-cold-enrollment-2026-11-20-v1/case-07.txt": "32528d1fe9895ceda5406d03b911a3bcb71152763bd5bbb9afc74bc08827bfb9",
+    "results/local-v6-cold-enrollment-2026-11-20-v1/case-08.txt": "92d639d231b9aafe3161cc48652bb1388cc03015e13f2870712266a3b729356b",
+    "results/local-v6-cold-enrollment-2026-11-20-v1/case-09.txt": "0fbd8a1b819b59a052075ba1f8f92a456077b8f342571bf2390068a8dec8ef12",
+    "results/local-v6-cold-enrollment-2026-11-20-v1/case-10.txt": "d0b8630465694fe8715ca2bd5f76fd63c80830c9b18f2bb17b44bd39790258cd",
+    "results/local-v6-cold-enrollment-2026-11-20-v1/case-11.txt": "caaed7b4a05cab8470edd4e1e86294258921439a29c910872efec5862ca47bd9",
+    "results/local-v6-cold-enrollment-2026-11-20-v1/case-12.txt": "f9cb918d5243287be62b9c4224af9ca8faffee445b2dd360f265600a9e83662f",
+    "reference/assets/stockfish14": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7"
+  },
+  "remoteHashes": {
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/fog_evaluator.hpp": "7883fd18a9c7a5e96a77f6284529a8cf72fa47c7377f97c2070600ac9147eb7d",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/runtime.hpp": "ab1574882336c34f3b59a0e545779352367f2ac4b604deed4fbeeee7ce6ff30d",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/fog_evaluator_tests.cpp": "64b08334ca89d1757e027e5d028460e124a58e3f0499e9c2c8392581eb3a8e18",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/sampling.hpp": "632ff968bf4bcbc6aeaf8db2166b03e77795f7908d094b9b826758b27885c6e9",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/deep.hpp": "b97aa5ac94de00dd92a1cee34d2ff1546cf7b7259db8c4b1850363cba44a934e",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/knowledge.hpp": "1fbd73bbb525307567632ff83761c6179f63493004cd95e763c503ced65abf98",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/adaptive.hpp": "96dc71588b8be6b459dbfa258e041b1a8cbff3c1b312938fb5bab72ad461ac7f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/contracts.cpp": "600ebec640cdef372b237872144d72e8bc3f77cccba5db70d1c62dc200d956ef",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/threat_search.hpp": "e6c330c0eca092dec2837852d62487dbd9f014a8405587b08e9604ca4697064c",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/search.hpp": "f52c7bde012b5187ec2b22030ebeb7309c255fdf5a4447bd7fb548c42b4cb5a5",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/update.inc": "2291104de6925c149a3ccd3f8fd2cfedea371e5b69fa214c45ff7321c77982ab",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/belief.cpp": "87f9c4c4e4f82ec7fd057548e509f6cff49bf511e8003453df54595c0e2f7dfa",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/brain.cpp": "bfb31fc992d837a2e20b8478babc24434fd128c8d50fd4886f62f567e15d2b2f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/tests.cpp": "5915857f2f5bb1fd7642c7b765ba4d91e32979223625b35df5fa7a6238593ef8",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/obscuro.cpp": "85a9f855bf9aa0cf2b7f620b563df638aafe2b339e9314e425981f1a70a6800f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/threat_search_tests.cpp": "fdab404fcd5092b6bb731052ace6ce42dbdc65075d0139806820f0b571d815ed",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/reserve.hpp": "284b43fc024d4e0dfd0e587b85a71c37c73bc5f404e7c9b7c9a2c6d5c80c3f1f"
+  },
+  "resources": {
+    "maximumWorkers": 12,
+    "reserveGiB": 40,
+    "rssGateGiB": 8,
+    "placementSampleSeconds": 1
+  },
+  "singleReplaySeconds": 600,
+  "familyWallSeconds": 1260,
+  "clock": [
+    180,
+    2
+  ],
+  "prerequisites": "Linux replay requires passing the registered Mac packed-storage gate and integrated worker contract. Each server job acquires source + compute locks; wait for preceding owners without altering their plans.",
+  "design": "The opt-in FOGITOS_PACKED_RESERVE=1 keeps 491520 next-ranked cold alternatives, the same 262144 active boards, and the identical native reserve cursor/deadlines. Twelve archived first-attempt private streams against 262144 flat. Prioritize parity of actual first depletion, retain every arm. Select arms in alternating order within independent pinned CPU lanes. Report recovered endpoints, spent time, parent visits, case-wise saved/lost and divergence from historical successes. Require two added recoveries, zero lost baseline recoveries, at most two baseline/historical outcome differences and complete parity/clock audits for a fresh game trial. These deliberately selected successes/failures cannot measure field prevalence. No automatic promotion or upload.",
+  "cases": []
+}

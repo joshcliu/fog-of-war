@@ -1,0 +1,53 @@
+{
+  "id": "rc13-overnight-attack-clock-20261130-v1",
+  "question": "Can we spend more on hidden attacks when behind and protect lead conversion when ahead, and does an extra half-second at the same bank improve those choices? Separate the two main effects and their interaction, then judge outright wins versus v10 and transfer to v9/v8.",
+  "basis": "The RC13 handoff reports that +3 to +4 material by ply 60 scored 80% in observed public play and that the flat 0.30 attack credit gained against v10 but had worse transfer. The adaptive credit prices only those same nonterminal hidden attacks in hypothetical search positions. It cannot observe the real hidden board. The all-turn clock has its own earlier field screen; this independent cohort uses new seeds so each interaction is directly paired.",
+  "checkpoint": "2752116c4b4a05bdd596a901d40079320cb4a211aa52091cdb989429a6b3e9de",
+  "opponents": {
+    "v10-rc19": "66d5a0bff1896b72e1ae133add16dc5d975c4fcb5f8194386beae478d0fdf9d9",
+    "v9-rc3": "2087562aedde03aea2b7232d6a5176d5c13faa213bc4f23e7c61a8873efa2a56",
+    "v8-rc2": "8fee449a4e142900e64a89a330d42280c55298253c64438e41ca2d2c7d7c5f61"
+  },
+  "arms": {
+    "stock": {
+      "FOW_SEARCH_CAP": "8",
+      "FOW_CLOCK_RESERVE": "30",
+      "FOW_CLOCK_SHARE": "20",
+      "FOW_MATERIAL_ATTACK": "0"
+    },
+    "clock": {
+      "FOW_SEARCH_CAP": "8.5",
+      "FOW_CLOCK_RESERVE": "20",
+      "FOW_CLOCK_SHARE": "20",
+      "FOW_MATERIAL_ATTACK": "0"
+    },
+    "adaptive": {
+      "FOW_SEARCH_CAP": "8",
+      "FOW_CLOCK_RESERVE": "30",
+      "FOW_CLOCK_SHARE": "20",
+      "FOW_MATERIAL_ATTACK": "1"
+    },
+    "both": {
+      "FOW_SEARCH_CAP": "8.5",
+      "FOW_CLOCK_RESERVE": "20",
+      "FOW_CLOCK_SHARE": "20",
+      "FOW_MATERIAL_ATTACK": "1"
+    }
+  },
+  "credit": "At a nonterminal child already eligible for RC13’s hidden king attack bonus, let m = our post-move material minus the enemy's, on that hypothetical board, 1/3/3/5/9. New multiplier = 0.30 − 0.15*clamp(m/5,-1,1). It equals 0.45 down a rook, 0.30 at equal material and 0.15 up a rook. Material is computed inside the existing evaluated branch only. Apply equally in both expansion paths; preserve the original terminal scoring, static evaluator, search roots, belief update and opening clock schedule. All arms are from the identical flag-controlled worker with the castling fix.",
+  "seeds": {
+    "safety": 3461113001,
+    "v10-rc19": 3463213001,
+    "v9-rc3": 3465313001,
+    "v8-rc2": 3467413001
+  },
+  "pairs": {
+    "v10-rc19": 24,
+    "v9-rc3": 12,
+    "v8-rc2": 12
+  },
+  "resources": "One Linux build then at most six idle leased two-core/four-thread lanes, restricted to assigned half via shared leases and reserved-lane checks, 8 GiB per process. No work on the other agent’s half. Roughly 7.3–7.6 min per full game in existing studies. 384 full games imply roughly 8 hours at six occupied lanes plus queue/build/safety; nine hours is a target, not a timer. Existing studies retain ownership. No mid-batch changes.",
+  "qualification": "Verify frozen release, opponents, native source and harness. Test clipping/material for both colors, preserved off behavior, two expansion sites, exact stock/default-off parity on six private decisions. Play two paired seeds per arm, 16 games 45+1 vs v10. Require native environment readback for every arm, zero forfeits/infra errors, and observable changes to credit both above and below 0.30 across safety games with the feature active. Zero changed leaves in both controls. Stop on a failed gate. New seeds, both colors, opponent seed +1000000.",
+  "screen": "From the normal starting board at 180+2, same seed and color across all four arms per opponent. The v10 opponent receives 48 games per arm; v9 and v8 24 per arm apiece. Interleave all opponents/arms, rotate arm order with opening seed and color, use each slot once. No stopping on interim scores. Count forfeit against failing side and stop dispatch for review, drain jobs. Save referee clocks, replays, legal choices and telemetry. Report W/D/L, points, colors, forfeits, paired 95% intervals on outright wins and points, paired differences from stock, and factorial main effects and interaction by opening pair.",
+  "selection": "Finish every clean cell. An arm is eligible for independent confirmation with >=32 outright wins and >=33 points of 48 vs v10, strictly more wins and points than stock there, >=14/24 points vs v9 and >=16/24 vs v8, at least stock points on each transfer opponent, zero failures, no sub-10s finishing candidate bank. Choose at most one arm by v10 outright wins, then lower of transfer scores, then fewer changed features with fixed tie order clock/adaptive/both. This is selection evidence. 70% outright wins against submitted v10 and strong transfer require subsequent frozen, fresh confirmation and replication. No automatic release or upload."
+}

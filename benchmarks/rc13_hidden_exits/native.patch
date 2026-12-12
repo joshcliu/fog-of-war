@@ -1,0 +1,85 @@
+--- a/native/search.hpp
++++ b/native/search.hpp
+@@ -4,6 +4,7 @@
+ #include "sampler.hpp"
+ #include "sampling.hpp"
+ #include "threat_search.hpp"
++#include "hidden_exits.hpp"
+ 
+ namespace obscuro {
+ struct Recall {
+@@ -279,7 +280,7 @@
+         budget_from_start=o.budget_from_start;hold_choice=o.hold_choice;roots_on_cap=o.roots_on_cap;roots_off_cap=o.roots_off_cap;
+         roots_off_ratio=o.roots_off_ratio;batch_limit=o.batch_limit;batch_factor=o.batch_factor;like_temp=o.like_temp;
+         like_memory=o.like_memory;prior_reach=o.prior_reach;prior_like=o.prior_like;selector_mix=o.selector_mix;
+-        frontier_seconds=o.frontier_seconds;king_watch=o.king_watch;king_extra=o.king_extra;leaf_silent=o.leaf_silent;
++        frontier_seconds=o.frontier_seconds;king_watch=o.king_watch;king_extra=o.king_extra;leaf_silent=o.leaf_silent;hidden_exit_credit=o.hidden_exit_credit;
+         final_rule=o.final_rule;final_floor=o.final_floor;board_weights=o.board_weights;
+         scan_seconds=o.scan_seconds;scan_limit=o.scan_limit;scan_keep=o.scan_keep;scan_top=o.scan_top;
+     }
+@@ -359,7 +360,19 @@
+                      (slides(k,occupied,false,true)&(s.pieces[3]|s.pieces[4])))&theirs;
+         return attackers&&!(attackers&::visible(s,victim));
+     }
+-    double leaf_silent=0.;
++    double leaf_silent=0., hidden_exit_credit=0.;
++    std::atomic<uint64_t> hidden_exit_hits{0};
++    double attack_value(const State& board, bool mover, double value) {
++        if (mover != me) return value;
++        if (leaf_silent > 0. && silent_attack_on(board, !me))
++            return std::min(.999, value + leaf_silent * (1. - value));
++        if (hidden_exit_credit <= 0.) return value;
++        ExitCoverage exits = hidden_exits(board, !me);
++        if (!exits.hidden) return value;
++        hidden_exit_hits.fetch_add(1, std::memory_order_relaxed);
++        double share = double(exits.hidden) / std::max(2, exits.plausible);
++        return std::min(.999, value + hidden_exit_credit * share * (1. - value));
++    }
+     std::string phase="idle";
+     Search(bool side,Recall& history,std::vector<std::unique_ptr<Evaluator>>& eval,RNG& random,size_t worlds=256):
+         me(side),recall(history),evaluators(eval),rng(random),min_worlds(worlds){}
+@@ -429,7 +442,7 @@
+                          -leaf_hide*__builtin_popcountll(theirs&boards[i].colors[me]);
+                     leaf=std::max(-.999,std::min(.999,leaf));
+                 }
+-                if(leaf_silent>0.&&node->board.turn==me&&silent_attack_on(boards[i],!me))leaf=std::min(.999,leaf+leaf_silent*(1.-leaf));
++                leaf=attack_value(boards[i],node->board.turn,leaf);
+                 children[i]->value=leaf;
+             }
+             Turn guard(*this);double t3=now();
+@@ -1078,7 +1091,7 @@
+                           -leaf_hide*__builtin_popcountll(theirs&item.boards[i].colors[me]);
+                     worth=std::max(-.999,std::min(.999,worth));
+                 }
+-                if(leaf_silent>0.&&node->board.turn==me&&silent_attack_on(item.boards[i],!me))worth=std::min(.999,worth+leaf_silent*(1.-worth));
++                worth=attack_value(item.boards[i],node->board.turn,worth);
+                 children[i]->value=worth;
+             }
+             Identity id{node->board.turn,node->histories[node->board.turn]};
+@@ -1166,6 +1179,7 @@
+     std::pair<Move,Metrics> solve(const Pool& belief,Hist history,double seconds=1.,int rounds=0,
+                                  bool parallel=true,double deadline=infinity) {
+         hard_deadline=deadline;double start=now();auto bi=iterations,be=expansions;
++        const auto exit_start=hidden_exit_hits.load();
+         auto bta=threat_attempts,btc=threat_choices,bte=threat_expansions,btt=threat_terminals;
+         auto btw=threat_wins,btl=threat_losses,btd=threat_draws;
+         threat_root_ply=ply(belief.states.at(0));threat_max_depth=0;
+@@ -1364,6 +1378,7 @@
+         m.set("positions",belief.states.size());m.set("rootWorlds",actual_count);m.set("carriedWorlds",carried);
+         m.set("offPathWorlds",outside_actual);m.set("freshWorlds",fresh_roots);m.set("infosets",infos.size());
+         m.set("iterations",iterations-bi);m.set("expansions",expansions-be);
++        if(hidden_exit_credit>0.)m.set("hiddenExitLeaves",hidden_exit_hits.load()-exit_start);
+         m.set("constructionSeconds",constructed-start);m.set("searchSeconds",now()-start);m.set("pmax",pmax);
+         m.set("recallEntries",recall.links.size());m.set("treeNodes",Node::live.load());
+         m.flag("growthStopped",full.load());m.set("residentMiB",resident_mib());m.flag("stoppedEarly",stopped_early);
+--- a/native/brain.cpp
++++ b/native/brain.cpp
+@@ -231,7 +231,7 @@
+                         bot->search->truth_file=truth_file;bot->search->truth_share=truth_share;bot->search->truth_mass=truth_mass;
+                         bot->search->roots_on_cap=roots_on_cap;bot->search->roots_off_cap=roots_off_cap;bot->search->roots_off_ratio=roots_off_ratio;
+                         bot->search->batch_limit=batch_limit;bot->search->batch_factor=batch_factor;bot->search->truth_boost=truth_boost;
+-                        bot->search->like_temp=like_temp;bot->search->like_memory=like_memory;bot->search->prior_reach=prior_reach;bot->search->prior_like=prior_like;bot->search->selector_mix=selector_mix;bot->search->frontier_seconds=frontier_seconds;bot->search->king_watch=king_watch;bot->search->king_extra=king_extra;bot->search->leaf_silent=leaf_silent;bot->search->final_rule=final_rule;bot->search->final_floor=final_floor;bot->search->root_log=root_log;bot->search->board_weights=board_weights;bot->search->weight_roots=weight_roots;bot->search->weight_top=weight_top;bot->search->weight_hybrid=weight_hybrid;bot->search->prior_weight=prior_weight;
++                        bot->search->like_temp=like_temp;bot->search->like_memory=like_memory;bot->search->prior_reach=prior_reach;bot->search->prior_like=prior_like;bot->search->selector_mix=selector_mix;bot->search->frontier_seconds=frontier_seconds;bot->search->king_watch=king_watch;bot->search->king_extra=king_extra;bot->search->leaf_silent=leaf_silent;bot->search->hidden_exit_credit=setting("FOW_HIDDEN_EXIT_CREDIT",0.);bot->search->final_rule=final_rule;bot->search->final_floor=final_floor;bot->search->root_log=root_log;bot->search->board_weights=board_weights;bot->search->weight_roots=weight_roots;bot->search->weight_top=weight_top;bot->search->weight_hybrid=weight_hybrid;bot->search->prior_weight=prior_weight;
+                         const double whole=std::min(guarded(seq<=early_turns?early_cap:seq<=mid_turns?mid_cap:search_cap,belief_rate>0.?bank-elapsed:bank),std::max(.01,(bank-elapsed-.5)/2));
+                         const double part=prefix?whole:whole/double(extras.size()+1);
+                         bot->search->scan_seconds=prefix?0.:scan_share*part;bot->search->scan_limit=scan_limit;bot->search->scan_keep=scan_keep;bot->search->scan_top=scan_top;

@@ -1,0 +1,16 @@
+{
+  "id": "local-spatial-development-review-2026-11-13-v1",
+  "registeredAt": "2026-11-13T14:44:31.372124+00:00",
+  "runner": "benchmarks/inventory_learning/spatial_archive_review.py",
+  "output": "results/local-spatial-development-review-2026-11-13-v1",
+  "studyProtocol": "benchmarks/plans/sketch5-spatial-development-2026-11-13-v1.json",
+  "closedStatus": "results/spatial-development-final-status-20261113-v1.json",
+  "wallSeconds": 600,
+  "requirements": "Run only after completed study, exit0 and verified exact supervisor absent, then one-way fetch. Independently verify data/worker/provenance/CPU-GPU allocation, fixed epoch/explicit modes, all scores, family bootstraps and gates. No fit or policy selection.",
+  "hashes": {
+    "benchmarks/inventory_learning/spatial_archive_review.py": "c0852a57fa3f4ae22cb79c8c1489ea87070b57f6700a3e824e2e4b23a5f05403",
+    "benchmarks/inventory_learning/archive_review.py": "e0c829fe54e170482fc879acc5bd536301caf9cff59910fc43ed2ba0b20f7ad4",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/plans/sketch5-spatial-development-2026-11-13-v1.json": "2a9aa7ab3684caf0e5c6dd8d64c932b9892f4f66f07c98d7995092b77d9bfcdb"
+  }
+}

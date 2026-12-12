@@ -1,0 +1,45 @@
+{
+  "id": "sketch5-misty-deadline-latency-v1",
+  "createdAt": "2026-11-02T03:00:56.412601+00:00",
+  "output": "results/sketch5-misty-deadline-latency-2026-11-02-v1",
+  "manifest": "results/sketch5-misty-deadline-contract-2026-11-02-v7/installation-manifest.json",
+  "seed": 1260101,
+  "cases": [
+    "benchmarks/misty_deadline_trace/private_cases/1251101-white.json",
+    "benchmarks/misty_deadline_trace/private_cases/1251101-black.json"
+  ],
+  "perCaseTimeout": 300,
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "physicalCPUs": 2,
+    "gpus": 0,
+    "addressSpaceLimitGiB": 8,
+    "measuredVASGateGiB": 6,
+    "concurrency": 1,
+    "locks": "remote source lock and parent compute_slot",
+    "nice": 10
+  },
+  "hypothesis": "V7 white ply92 overrun includes249ms native belief slice and280ms risk preparation. Attribute per-phase latency to CPU, scheduling waits or GC before another change.",
+  "procedure": "One instrumented frozen-V7 replay per complete private history, fresh diagnostic seeds1260101/2. Original observations, own moves and clocks only; diagnostic choices never replace history. Trace native belief slicing/sampling, independent risk scan, search calls, evaluator waits, wall/process/thread CPU, runqueue and faults, GC and late stacks. Instrumentation changes timed work; no claim of exact original work reproduction.",
+  "selection": "No candidate or strength selection. Compare phase CPU and elapsed, identify clock blocking operations if reproduced; non-reproduction does not pass V7 or prove reliability.",
+  "stopping": "No repeats. Stop on infrastructure/provenance/memory/illegal-action errors. Timing overruns and missing support are diagnostic outcomes; retain them. No games, budget changes or score pooling.",
+  "sourceReplaysSha256": {
+    "results/sketch5-misty-deadline-contract-2026-11-02-v7/matches/safety-1251101-white/game/1251101-white.json": "3c95c9ef1a01b40a6f9dd3083ae015d1fef5bbf9852f5677148e9e0c3a99a9f0",
+    "results/sketch5-misty-deadline-contract-2026-11-02-v7/matches/safety-1251101-white/game/1251101-white-metrics.jsonl": "4e97c11c36dd7e79c9e4ffb0a74f600e5dcb080b18f45d17bdad45a2f338832a",
+    "results/sketch5-misty-deadline-contract-2026-11-02-v7/matches/safety-1251101-black/game/1251101-black.json": "e2a6d80c742576290e69a8f2581e3e9aaa41e184ffbab3526e1b5dc403f8bc58",
+    "results/sketch5-misty-deadline-contract-2026-11-02-v7/matches/safety-1251101-black/game/1251101-black-metrics.jsonl": "3d7c6dd3e7ee95e957a889a7c27f45a030b66d2ad4d0167f8a91df8035e0cbbc"
+  },
+  "expectedFilesSha256": {
+    "benchmarks/run_misty_deadline_latency_diagnostic.py": "df6d1ff8c6166f423a496bc35f7dc5aa92ef1a1fb13946bb4ba326190fc7551b",
+    "benchmarks/misty_deadline_trace/trace.py": "ec86336e51ef082448929670d459e71b30be5330f5291eacdd7c4245de8aaae3",
+    "results/sketch5-misty-deadline-contract-2026-11-02-v7/installation-manifest.json": "798a0587c68631ff5437f400ff3d1d5a6d79e775a63bf0c5cdf7977577faaed0",
+    "benchmarks/misty_deadline_trace/private_cases/1251101-white.json": "7db0efb6683b9e1e97ccc06e35040393f00d1ec880d2995cb44cbb33bdf7c83b",
+    "benchmarks/misty_deadline_trace/private_cases/1251101-black.json": "ecdbe0b0dec36a64fc41d5a21e02e8ba4a2bf01d1b7be5ac7e260676960b980f"
+  }
+}

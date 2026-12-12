@@ -1,0 +1,49 @@
+{
+  "package": "dist/fogitos-deadline-reserve-rc1.zip",
+  "engine": "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14",
+  "resources": {
+    "maximumWorkers": 32,
+    "reserveGiB": 32,
+    "rssGateGiB": 8,
+    "placementSampleSeconds": 1
+  },
+  "id": "sketch5-rc1-reply-challenge-2026-11-19-v1",
+  "output": "results/sketch5-rc1-reply-challenge-2026-11-19-v1",
+  "packets": "benchmarks/plans/sketch5-rc1-reply-challenge-2026-11-19-v1-inputs.json",
+  "design": {
+    "question": "Can a separate imperfect-information continuation comparison tell when a verified king escape deserves to replace the move native RC1 chose?",
+    "enrollment": "All 54 archived first disagreements with balanced paired continuations, selected in the original experiment from private search differences before game scores. All 108 continuation outcomes are historical and aggregate results publicly known; this is retrospective qualification. Separate illustrative panel: the nine known submitted-v5 arena losses in the 50-game field study with unpruned truth and a guaranteed one-reply escape. In each arena example choose the safe move with the largest full-belief number of safe threats on the opposing king, breaking ties by UCI. No arena outcomes count toward qualification.",
+    "estimator": "Replay private observations and own moves in the frozen RC1 compatible-state enumerator. Within the current unpruned belief split by whether the played move immediately loses the king. From each stratum sample at most 16 distinct states without replacement, with stratum mass equal to its full diagram count. Use the same worlds for both moves. Two prechosen salts. For the opponent merge positions sharing the pre-move and resulting private observations and their available actions, including across the two candidate moves whenever indistinguishable. Screen every legal opponent reply by aggregate depth-one Stockfish value with exact Fog terminal overrides and retain the two replies best for that view under an equal mixture of our two initial moves. For each retained reply enumerate every legal next own move, sharing its policy across worlds with identical own private observation histories (including initial action) and menu. Solve this restricted zero-sum continuation game for 128 simultaneous regret-matching-plus iterations with linear average strategies. Opponent and own play are both constrained by their views; earlier unseen opponent history is approximated by the last two simulated observations. Scalar leaves use only hypothetical boards and the frozen depth-one Stockfish evaluator. Repetition prior to the truncated search outside the private board state is omitted. The root mixture is fixed at one half each for estimating a shared opponent response. This is not a full-game equilibrium.",
+    "decision": "Play the archived escape only when its estimated payoff advantage exceeds 0.03 plus the within-game best-response gap in both replicates. Otherwise play the archived nominal move. The static and one-opponent-reply estimators are diagnostic controls. Default denominator includes all 54 paired forks. Runtime, engine calls, actual menu sizes, action changes, pooled/unique information sets and root counts must be reported.",
+    "execution": "CPU only on Sketch5; 32 disjoint lanes, 8 GiB RSS per worker, existing parent compute lock, 600 seconds per private case. Test private policy tying, best-response bounds, terminal-only positions and frozen counts/signs. Stop interpreting on any count, provenance, privacy, or integrity error. Seal all scores and choices before joining to the existing paired game outcomes; never redo a salt on disagreement.",
+    "advance": "At least 3 more points than always native, changes in at least 10 original seed families, positive lower bound of the 95% paired seed-cluster bootstrap (10000 draws, seed 20871954) and zero invalid cases. A pass qualifies a practical within-clock playing implementation for new games versus both submitted v5 and RC1. On failure retain RC1. Improving a losing arena move or an offline forecast cannot qualify a checkpoint."
+  },
+  "hashes": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/resources.py": "5170949181b74fc761a7790b0921b4359bdd6a5c826c7091d841c83bd5f7e334",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/guard_monotonic_games/run.py": "14720a68ffff88f40b0f199d10307cedf2fc679713774e86e626b91e0ca1b798",
+    "benchmarks/misty_capacity_early/terminal_review.py": "7e1fae68e1e20c64255e5d885b1e46208466703b7d368ce49f3f5f5b9869bb8e",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "8cf05519572bfa83ee92d0f5526991dabeddbead821e38961ff578911f86df6a",
+    "benchmarks/misty_rules_baselines/turn_isolation.py": "5b6493429af9657dd1d338585839aba6d187110a0b3f7fba1bf87709af4514c0",
+    "benchmarks/misty_thp/launch.py": "0b23eca5763ffe0f8e3f1cf2e25b925b3aa982a0a8e64998f00096789bb3e3b3",
+    "benchmarks/paper_clock/package.py": "e9c8dac387ba090ca4d666f441e30289188bcef4c34117e9d9823d6cdbd0162e",
+    "benchmarks/paper_clock/study.py": "7eebd9cb237d2254278d79dbbb0d5fc6c22c298b74d34de71729311d693a19ff",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "vendor/mit-starter/baseline.py": "b2b9bfcde789a7c8bd86badd2c0c34d7cc243a8df1a1d75276acabd569498c3d",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/misty_validation/contracts.py": "5d0412085076fd44de817fa47b4ac4ade96e10f22701d406b0a04e3d7bd21e4b",
+    "benchmarks/plans/sketch5-rc1-reply-challenge-2026-11-19-v1-inputs.json": "da51198df485f875baf2483fca7ef74fab5e6c5d3d49d8ff6116d60471036516",
+    "benchmarks/plans/local-rc1-reply-challenge-2026-11-19-v1.json": "2ba749ed31649fdf9135310df62508ff2b76fe0b7683b765dffdd0b0cc71531a",
+    "benchmarks/rc1_reply_challenge/solve.py": "e66e1907070d3240963a53b2e42ec6182aff6ce40d19263cfa986eaed8aa941b",
+    "benchmarks/rc1_reply_challenge/study.py": "7a5c6612850f2ad918ca6ae954c59fec008a7d455adaf2268f2790b83d81468e",
+    "benchmarks/rc1_reply_challenge/probe.cpp": "ce87658afb4b50d1cec60fece3ccd17f468a4623507f83216b76d7eea7483ad0"
+  },
+  "remoteHashes": {
+    "dist/fogitos-deadline-reserve-rc1.zip": "a105fa03ba34c20e0fd9fa4b7e10ed48fdc1fcd636730af2133b5fa4f1267dd8",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14": "165241d4bd9ba53b28a24b2469e329cd3eed5fdbda7abbb16856ab136f60db37"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "arena-route-long-search-smoke",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc6",
+  "arms": {
+    "capfix": {"env": {"FOW_EXPAND_PAUSE_CAP": "0.25", "FOW_SEARCH_CAP_EARLY": "4", "FOW_SEARCH_EARLY_TURNS": "25"}},
+    "tail": {"env": {"FOW_EXPAND_PAUSE_CAP": "0.25", "FOW_SOLVE_TAIL": "0.25", "FOW_SEARCH_CAP_EARLY": "4", "FOW_SEARCH_EARLY_TURNS": "25"}},
+    "adaptive": {"env": {"FOW_EXPAND_PAUSE_CAP": "0.25", "FOW_SOLVE_TAIL": "0.2", "FOW_ADAPTIVE_BASE": "1.2", "FOW_ADAPTIVE_HOLD": "0.4", "FOW_SEARCH_CAP_EARLY": "6", "FOW_SEARCH_EARLY_TURNS": "25"}}
+  },
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+  "pairsPerArm": 2, "firstSeed": 2713900001, "clock": [180, 2],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python"
+}

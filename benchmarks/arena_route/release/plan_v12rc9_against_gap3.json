@@ -1,0 +1,36 @@
+{
+ "registeredAt": "2026-12-06",
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc9",
+ "id": "arena-route-v12-rc9-against-gap3-2026-12-06-v1",
+ "question": "Goal criterion 4: does v12-rc9, as packaged, keep its king (and its queen) in the first 16 plies against v12-gap3?",
+ "rationale": "The owner added robustness to the goal on 2026-12-06: against every test opponent that plays a known unseen-queen order the candidate, as packaged, loses its king within 16 plies in under 10% of the games in which the order is played. v12-rc9 plays White line qh (2.Qd3 3.Bd2 4.c4 5.Qe3 6.cxd5, only after 1...d5) and Black line eb (1...c5 2...e6 3...exd5, 4...Qa5 only after a pawn has retaken) with FOW_LINE_GUARD=1. Not played against anything before: orders that hit a queen our scripted lines put on a square they cannot see.",
+ "intervention": "release/v12-rc9. Arm RC: as packaged. Arm OLD: FOW_LINE_WHITE=qd, FOW_LINE_BLACK=ea, FOW_LINE_GUARD=0, which is v12-rc8's play on the same package.",
+ "arms": {
+  "RC": {
+   "env": {}
+  },
+  "OLD": {
+   "env": {
+    "FOW_LINE_WHITE": "qd",
+    "FOW_LINE_BLACK": "ea",
+    "FOW_LINE_GUARD": "0"
+   }
+  }
+ },
+ "opponent": "release/v12-gap3: as White 1.d4 2.Bg5 (t) or 1.d4 2.c3 3.Qa4 (u), half each; as Black after ...d5 one of ...Nf6-g4 (n3), ...Nf6-e4 (n4), ...e6 ...Bb4 (b3), ...Nf6 ...e6 and the knight retaking on d5 (k), a quarter each; whatever the other side does, no veto.",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-gap3",
+ "pairsPerArm": 30,
+ "firstSeed": 2884000001,
+ "stoppingRule": "Play all 120 games; arms interleaved by pair. Stop for review on any worker failure or forfeit by the candidate.",
+ "reading": "Per arm and colour: games lost at once (king capture within 16 plies) and won at once (analysis/lines_report.py), by the opponent's order where it has several; analysis/early_queen.py (our queen gone after 16 plies without the opponent's); analysis/line_veto_report.py; analysis/defence_triggers.py; points with a paired bootstrap interval, W-D-L, failures.",
+ "selection": "Criterion 4 holds against this opponent if arm RC loses at once in under 10% of the games of each colour in which the opponent plays an order; it fails at 25% or more; between the two the lost positions are replayed before anything is concluded. A queen lost early is reported and read game by game; it is not part of the bar. Arm OLD is the reference: it shows whether these orders bite against v12-rc8's lines.",
+ "limits": "60 games an arm, 30 a colour, against scripted orders played by our own worker, which does nothing clever after them. It shows whether these orders take the king, not that no other order does."
+}

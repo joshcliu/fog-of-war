@@ -1,0 +1,24 @@
+{
+  "defaults": {
+    "FOW_BELIEF_THREADS": "3",
+    "FOW_SEARCH_CAP": "8",
+    "FOW_CLOCK_RESERVE": "30",
+    "FOW_CLOCK_SHARE": "20",
+    "FOW_EXPAND_PAUSE_CAP": "0.25",
+    "FOW_BUDGET_FROM_START": "1",
+    "FOW_BELIEF_RATE": "14000",
+    "FOW_ROOTS_ON_CAP": "256",
+    "FOW_ROOTS_OFF_CAP": "256",
+    "FOW_PRIOR_LIKE": "0.5",
+    "FOW_PRIOR_REACH": "0.25",
+    "FOW_LIKE_MEMORY": "1"
+  },
+  "notes": "**Board weights.** Each search starts from a set of boards that fit what we have seen. v7 and v8 weigh\nthem by a prior that is half even and half the previous search's solution; in logged games that second\nhalf gave the true board under a tenth of an even share in more than half of the searches. Here each\nboard carried over from the previous search also remembers how plausible the opponent's last moves were\non that board, judged by the engine's own values for the positions those moves led to, and the prior is\n50% that plausibility, 25% the previous solution and 25% even.\n\n**Belief update.** After each opponent move the set of compatible boards is rebuilt. An exact pre-check\nnow skips moves the new observation rules out before the resulting board is built, and boards are\ngenerated on three threads while the main thread removes duplicates. The resulting set is the same;\nlarge updates take less than half the time.\n\n**Clock.** v7 and v8 search for at most one second a move and usually finish with most of the three\nminutes unused, while the leading arena bots spend four to seven seconds a move for their first thirty\nmoves. Here the search limit is (clock left after the belief update - 30) / 20 seconds, at most 8 and\nnever below 1, with set-up time counted against it. The number of compatible boards kept before sampling\nfalls with the clock (14,000 per second left, never below the sample size), so that a belief update\ncannot cost more than a fixed share of the time left.\n\n**Carried boards.** Each search keeps at most the 256 most plausible boards carried over from the\nprevious search that fit what we have seen, and the 256 likeliest of the others. v7 and v8 keep all of\nthem; one search in six then starts from more than 4,096 boards and spends its time setting up.\n\n**Move model (off unless `FOW_POLICY_FILE` is set).** `model/policy.bin` is a table of 31,588 weights fitted to the moves of the top 30 bots' saved arena games: the probability of each legal move from cheap facts about it (piece, squares, move number, captures, what attacks the squares involved, what the piece attacks next, whether it leaves the king capturable). `model/book.bin` (`FOW_BOOK_FILE`) adds, for the first 14 moves, how often each move was played from exactly what the mover could see. With the table loaded every compatible board carries the probability of the opponent moves that lead to it; `FOW_BELIEF_KEEP` keeps that many of the likeliest boards after each update; each search draws `FOW_WEIGHT_ROOTS` boards from the whole belief by weight (`FOW_WEIGHT_TOP` of them simply the heaviest) and weighs them by what they stand for; and `FOW_KING_CHECK=1` re-reads each move's value with its chance of losing the king at once measured over the whole weighted belief. The `-clean` files leave out the games that the replay test sets were cut from, and `-nofog` our own bot's games; they are for testing.",
+  "files": {
+    "model/policy.bin": "/mnt/md0/jcliu/fow-arena-route/runs/policy-v1/table-full.bin",
+    "model/policy-clean.bin": "/mnt/md0/jcliu/fow-arena-route/runs/policy-v1/table-clean.bin",
+    "model/policy-nofog.bin": "/mnt/md0/jcliu/fow-arena-route/runs/policy-v1/table-nofog.bin",
+    "model/book.bin": "/mnt/md0/jcliu/fow-arena-route/runs/policy-v1/book-all.book",
+    "model/book-clean.bin": "/mnt/md0/jcliu/fow-arena-route/runs/policy-v1/book-clean.book"
+  }
+}

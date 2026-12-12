@@ -1,0 +1,10 @@
+{
+ "defaults": {
+  "FOW_OPENING_LINES": "1",
+  "FOW_POSTERIOR_ROOTS": "warm",
+  "FOW_WEIGHT_TOP": "0",
+  "FOW_ROOTS_EVEN": "0.5",
+  "FOW_GADGET_KL": "0.15"
+ },
+ "notes": "**The live bot's opening lines with the root recipe (v12-rc14).** This is v12-rc12 with the scripted opening lines of v12-rc9 and v12-rc10 switched back on (FOW_OPENING_LINES=1; the wrapper player.py is the same file in all of them). After the lines end each search starts from boards drawn afresh from the whole belief, half by weight and half evenly, each standing for its weight over its chance of being drawn (FOW_POSTERIOR_ROOTS=warm, FOW_WEIGHT_TOP=0, FOW_ROOTS_EVEN=0.5), and the opponent's choice among its information sets at the root is priced at 0.15 per unit of divergence (FOW_GADGET_KL=0.15): the root recipe and the priced choice described by the arena's leading team. Everything else is rc10: the king check, the opening check, the line guard and veto, the no-repeat rule, the clock, the move model and its files. The worker binary is that of release/v12-mr2 (fast83); its mirror-board code is compiled in and off."
+}

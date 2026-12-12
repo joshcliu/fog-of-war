@@ -1,0 +1,11 @@
+{
+  "question": "Does rejecting visibly impossible ordinary enemy moves before constructing their children preserve the released updater and reduce its cost?",
+  "scope": "Exploratory local engineering comparison on previously studied histories. No game scores, model selection or release.",
+  "parent": "submitted Fogitos v6, Deadline + Reserve RC1",
+  "frozenBeliefSha256": "87f9c4c4e4f82ec7fd057548e509f6cff49bf511e8003453df54595c0e2f7dfa",
+  "population": "First four lexicographic reserve game IDs per opponent and seat in the independent historical replication. Three opponents and two seats. Inputs are own observations and own accepted moves.",
+  "bound": "Through ply 32, stop before the first update above 8192 parent boards or terminal frame. Do not use scores to select examples.",
+  "comparison": "Same process, same compiler, alternate baseline-first by observation and stream. Compare complete ordered states, spare boards, protocol phase, candidate enumeration counts, overflows and errors after every observation. Add referee fixtures for both colors' castling, promotions, and en passant plus a forced overflow.",
+  "measure": "Report work avoided, total time and median per-stream time ratio for opponent updates including all filtering and deduplication. Timings are descriptive single-pass local measurements.",
+  "decision": "Any parity difference stops the prototype. A positive observed speedup permits a separate larger Linux test, including small and large updates, genuine overflow, resource and deadline tests. No strength inference."
+}

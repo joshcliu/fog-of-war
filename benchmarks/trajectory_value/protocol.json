@@ -1,0 +1,18 @@
+{
+  "name": "Fogitos Counterfactual Search Value",
+  "output": "results/local-counterfactual-search-value-2026-11-16-v1",
+  "studies": [
+    "sketch5-observation-planner-returns-2026-11-15-v1",
+    "sketch5-population-planner-returns-2026-11-16-v1",
+    "sketch5-native-ensemble-returns-2026-11-16-v1",
+    "sketch5-paired-observation-forks-2026-11-16-v1",
+    "sketch5-native-hidden-history-twins-2026-11-16-v1"
+  ],
+  "parentModel": "results/local-learned-search-value-2026-11-16-v1/world_value.json",
+  "parentLibrary": "results/local-learned-search-value-2026-11-16-v1/world_value.so",
+  "engine": "reference/assets/stockfish14",
+  "partition": "Join origin seeds and first eight played plies into connected components across all five studies. Deterministically assign each connected component to test when SHA256('trajectory-value-v1/'+minimum component label) modulo 4 is zero, otherwise train. No split by position or by individual continuation. Prior panels were analyzed previously. Count exact duplicate training branches once and never replay a study.",
+  "samples": "From each terminal continuation collect each eighth played ordinary Stockfish child with a reproducible branch offset; retain true board strictly as offline training input. Limit a trajectory's total contribution so a long game cannot dominate. For the paired objective and its evaluation, marginalize over at most 8 deterministic evenly spaced entries from the originating native search's private root list. Require identical private observation and fog-legal menu and scored in every selected world for all offered moves. Keep excluded cases. Average outcomes by defender with exactly matched action/seed/repeat cells.",
+  "network": "White-relative 44 board features, one Stockfish score, 384 antisymmetric piece-square occupancies and six color-invariant material counts. Shared 32-wide tanh network applied to a position and its color reflection. Child forecast is half native Stockfish plus half the bounded antisymmetric neural value. Fixed seed 11625. Train 80 epochs of AdamW at 0.001 with 0.01 weight decay. Equal family weight for trajectory return error and one scalar weight of one on within-decision pairwise advantage error, measured after averaging over private boards. Compare to the identical outcome-only model and RC1 at fixed capacity. CPU single-thread; arrays small.",
+  "gate": "At least 12 held-out connected components with strictly private alternate-action forecasts; at least 12 held-out actionable decisions. Mean per-opening realized points on the pre-existing menu greater than both the identical outcome-only network and previous RC1; mean paired advantage squared error lower than RC1. Require lower game-balanced held-out trajectory Brier loss than raw Stockfish. Report uncertainty over connected components and by defender; gate is exploratory, a successor requires fresh whole games. No tuning or rerolls on these panels."
+}

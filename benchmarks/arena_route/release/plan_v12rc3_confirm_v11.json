@@ -1,0 +1,29 @@
+{
+ "registeredAt": "2026-12-05",
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc3",
+ "id": "arena-route-v12-rc3-confirm-v11-2026-12-05-v1",
+ "question": "Does v12-rc3 score 70% or more against submitted v11 (rc12c) over 400 games?",
+ "rationale": "The line screen against v11 (runs/v12-lines-screen-v11, 320 games): as Black line e (1...c5, 2...e6, 3...exd5, 4...Qa5) won 50 of 80 games within 16 plies and scored 73.8%; as White line a3 (2.c3, 3.Qa4) won 17 of 40 at once and scored 73.8%, line q (2.Qd2, 3.Qe3, 4.c4, 5.cxd5) 22 of 40 and 70.0%; lines b, a4 and d scored 62.5%, 56.2% and 44.3% and are left out by the screen's rule. release/v12-rc3 is submitted v11's worker, engine and model files with the wrapper playing a3 or q (half each) as White and e as Black; after the screen, line e stops after 1...c5 when no white pawn was seen on d4 (in the 23 screen games White opened otherwise, the two scripted moves were followed by 28%).",
+ "intervention": "release/v12-rc3 as packaged: submitted v11's settings plus FOW_OPENING_LINES=1. One arm, RC, with no setting from the environment.",
+ "arms": {
+  "RC": {
+   "env": {}
+  }
+ },
+ "opponent": "Submitted v11: release candidate v11-rc12c.",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc12c",
+ "pairsPerArm": 200,
+ "firstSeed": 2798000001,
+ "stoppingRule": "Play all 400 games.",
+ "reading": "Points with a paired bootstrap interval, W-D-L, failures and time forfeits, final clocks, peak memory; both sides with study_sides.py. analysis/lines_report.py: games won at once (king capture within 16 plies), the score of the other games, by colour and line.",
+ "selection": "The goal's bar: 70% or more of the points, no failure of the candidate. Whatever the score, it is reported as measured; the screen that chose this candidate is not pooled into it.",
+ "limits": "400 games resolve about five points either way. The opponent is our own previous build; the checks against v10, v9 and v8 say whether the gain is general. The lines were chosen against v11 itself, so this score says how well they work against our own family, not in the arena: there Farsight wins about a fifth of its games with such lines. With FOW_OPENING_LINES=0 the package plays as submitted v11."
+}

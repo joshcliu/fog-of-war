@@ -1,0 +1,41 @@
+{
+ "registeredAt": "2026-12-06",
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-lines4",
+ "id": "arena-route-v12-lines4-against-gap-2026-12-06-v1",
+ "question": "Against an opponent that plays ...d5, ...c6 and ...Qa5 in every game as Black: does v12-rc8's White line lose its king at once, and do the lines with a man on d2 keep it?",
+ "rationale": "release/v12-rc8 met the goal's criteria on 2026-12-06 with one hole known and open: its White line (1.d4 d5 2.Qd2, 3.Qe3, 4.c4, 5.cxd5) leaves the a5-e1 diagonal open from 3.Qe3 on, a black queen that reaches a5 after ...c6 is seen by nothing of ours, and the veto reads the scripted 4.c4 at about 1% and plays it. On 2026-12-06 the saved arena replays were read again for that order and it is played: Magnus RLsen as Black went ...d5, ...c6, ...Qa5 by move three in two games and ...Qa5 at move four in a third, of its five saved games that began 1.d4 d5 (my earlier statement that the order had been seen in no arena game was wrong). The belief at move four is the same whether or not the queen has gone to a5, so no reading of it can tell the two apart; the hole is shut only by a man on d2 or c3 before the c-pawn moves, which costs one move, or by another order of moves. Playing the c-pawn before the queen leaves d2 was set aside on rc8's own games: v11 has its pawn on e6 by move three in 94 of 196 games and by move four in 162, and the queen on d2 cannot see e6. release/v12-lines4 is v12-rc8 with a wrapper that adds two White lines: qb (2.Qd2, 3.Qe3, 4.Bd2, 5.c4, 6.cxd5 or 6.d5) and qn (the same with 4.Nd2). The bishop also sees a5, b4 and c3, and a black man seen there ends the line.",
+ "intervention": "release/v12-lines4. Arm QD: FOW_LINE_WHITE=qd (v12-rc8's play). Arm QB: FOW_LINE_WHITE=qb. Arm QN: FOW_LINE_WHITE=qn.",
+ "arms": {
+  "QD": {
+   "env": {
+    "FOW_LINE_WHITE": "qd"
+   }
+  },
+  "QB": {
+   "env": {
+    "FOW_LINE_WHITE": "qb"
+   }
+  },
+  "QN": {
+   "env": {
+    "FOW_LINE_WHITE": "qn"
+   }
+  }
+ },
+ "opponent": "release/v12-gap: v12-rc8's worker and settings with a wrapper that plays no line as White and, as Black, ...d5, ...c6 and the queen to a5 at move three (g3) or after ...e6 at move four (g4), half each, whatever White does, without the veto.",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-gap",
+ "pairsPerArm": 30,
+ "firstSeed": 2858000001,
+ "stoppingRule": "Play all 180 games; arms interleaved by pair. Stop for review on any worker failure or forfeit by the candidate.",
+ "reading": "Per arm, the 30 White games: lost at once (king capture within 16 plies), score, the first moves of every game; analysis/line_veto_report.py for the readings of the scripted moves; analysis/defence_triggers.py. The Black games (the opponent plays no line as White) are reported but are not the measure.",
+ "selection": "No bar from the goal. The test is valid if arm QD loses at once in at least half of its White games (expected: nearly all). The hole is shut for a blocking arm if it loses at once in under 10% of its White games (2 of 30 or fewer); it is not shut at 25% or more; between the two the lost positions are replayed before anything is concluded.",
+ "limits": "30 White games an arm against one scripted order of moves, played by our own worker. It shows whether this order still takes the king, not that no other order does."
+}

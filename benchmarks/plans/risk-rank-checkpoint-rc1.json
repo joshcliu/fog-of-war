@@ -1,0 +1,17 @@
+{
+  "parentSha256": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d",
+  "limits": "CPU-only. At most 24 independent four-hardware-thread lanes, 64 GiB aggregate RSS. Preserve progress on failure; no replays of failed seeds.",
+  "id": "risk-rank-checkpoint-rc1",
+  "registeredAt": "2026-11-14T10:27:59.281699+00:00",
+  "hypothesis": "Using the minimum observed immediate king-loss risk as the final tie-breaking objective when the native move has strictly positive risk can turn avoidable king captures into match points at unchanged search budget.",
+  "source": "Exact frozen release. Existing independent king-risk counts only. Same roots, search time, value evaluator, clock and fallback as release. Never override without complete equal support; native score breaks risk ties and UCI breaks equal scores. No rollout model.",
+  "evidence": [
+    "results/paired-rollouts-rc1-risk-rank-all-turns.json",
+    "results/paired-rollouts-rc2-risk-rank-all-turns.json"
+  ],
+  "screen": "Four short-clock safety games and 24 fresh 180+2 color-balanced games against the exact release. At least 15 points, no forfeits, clean audits and some verified switches for advancement. Prior to any promotion, independent fresh games vs the population and confirmation.",
+  "seeds": {
+    "safety": 114180001,
+    "population": 114190001
+  }
+}

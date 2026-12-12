@@ -1,0 +1,22 @@
+{
+  "registeredAt": "2026-11-04T03:55:07.405973+00:00",
+  "source": "results/sketch5-misty-v1-opponents-2026-11-03-v1",
+  "scope": "All 40 completed normal-clock games; 20 numerical groups with both colors. Fixed October 20 native opponent model, no fitting. Previously analyzed historical games, not fresh strength or untouched test games. No selection by outcome or predicted observation.",
+  "rule": "At each candidate own turn ply 10 through 120, require complete nonempty retained support at most 256 with all roots stored or exact reconstruction from the complete all-roots predecessor two plies earlier. Select up to four evenly spaced eligible current turns per game. Own-post observation is known conditioning evidence; if absent, record censoring without replacement. Future opponent response/observation never determines selection. All groups, including zero eligible queries, remain counted.",
+  "familySeedStarts": {
+    "auxiliary": 1642101,
+    "parent": 1643101
+  },
+  "seedCountPerFamily": 10,
+  "colors": [
+    "black",
+    "white"
+  ],
+  "maximumQueriesPerGame": 4,
+  "maximumPriorWorlds": 256,
+  "plyRange": [
+    10,
+    120
+  ],
+  "scopeBoundary": "One-step predictive model comparison on retained support; no cumulative filter, no root sampler, no games."
+}

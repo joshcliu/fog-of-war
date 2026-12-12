@@ -1,0 +1,8 @@
+{
+  "id": "local-v7-live-escape-playouts-2026-11-22-v1",
+  "source": "local-v7-live-terminal-roots-2026-11-22-v2",
+  "geometry": "local-v7-live-escape-replies-2026-11-22-v1",
+  "selection": "Select all pilot escapes which survive on every losing-seat board and have no actual-board forcing win in the short-horizon certificate. Only Kf1 in self-0 satisfies this. The original Kxd2 scored zero immediately. Test whether Fogitos as White can earn any points after Kf1.",
+  "method": "For four fresh seeds 2473561100 through 2473561103 (Black offset 1000000), reconstruct both v7 players with ordinary timed search from move one. Supply only each seat's private views and recorded own moves. Restore the original banks at every prefix move, use the original measured postdecision clocks at the intervention, commit Kf1, and continue both sides with normal timing at 180+2. Verify every prefix pool count, replay rules and final score. Two local CPU lanes, one trial per seed, include all failures. The original live tree cannot be cloned after the process exits. These are fresh continued trees at the historical private position and clock.",
+  "interpretation": "Report every outcome, final length and whether a point was saved. The source has one selected position. Even four wins would only motivate a prospective study of when a safe alternative is preferable. The two privately forced losses from the other position are documented separately."
+}

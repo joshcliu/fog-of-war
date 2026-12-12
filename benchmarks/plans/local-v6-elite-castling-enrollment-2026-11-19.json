@@ -1,0 +1,10 @@
+{
+  "id": "local-v6-elite-castling-enrollment-2026-11-19-v1",
+  "original": "benchmarks/plans/local-v6-elite-castling-2026-11-19.json",
+  "firstSample": "results/local-v6-elite-castling-2026-11-19-v1/selected.json",
+  "public": "data/public-top20-castling-2026-11-19-v1",
+  "reason": "Before examining any historical action or native prediction on the enrolled cases, the fixed historical source enrolled only fourteen of thirty target seats. The original comparison finishes and is reported on its own. Complete only missing team and color cells once, without changes to the direction, endpoint or threshold. Additional independent openings are for coverage of currently active team versions. No replacement for censored predictions. No further extensions.",
+  "collection": "Recheck official rankings at admission. Both played versions must be active and both teams among the top 20. Exclude all Fogitos games. For each previously unfilled cell among the original five teams, take at most 20 distinct eligible games from the first two pages, most recent first. Keep only the originally specified actor version if it is still active. Enforce the global request lock, at most one request per second and verified replay caching.",
+  "enrollment": "Preserve all fourteen cases and their original predictions. Search only newly gathered games for the remaining original team/color slots. Use round-robin, original game hash order, original first-private-opportunity test, and distinct games and eight-ply openings across both sources. No use of a forecast, action, outcome or grading file in selection. Stop after this bounded collection. Report original and additional counts separately and the same registered paired gate on the union.",
+  "perCellGameLimit": 20
+}

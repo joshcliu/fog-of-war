@@ -1,0 +1,84 @@
+{
+  "id": "rc13-clock-solver-share-20261130-v1",
+  "predecessor": "rc13-clock-validation-20261130-v1",
+  "question": "At a fixed search allowance, does giving the strategy solver more frequent access to the tree improve RC13 against v10, and does the effect transfer to v9?",
+  "basis": "The first 24-game v10 screen per arm recorded median game iterations of 277.5 stock and 275.0 plus, while median game expansions went from 5690.5 to 5857. In the stock v10 validation pair 0 White opening decision, the solver spent 3.82 s waiting between passes and 3.68 s in passes. Both are development observations. A shorter wait may improve strategy estimates or leave too few opponent replies expanded.",
+  "candidateSHA256": "2752116c4b4a05bdd596a901d40079320cb4a211aa52091cdb989429a6b3e9de",
+  "opponentHashes": {
+    "v10-rc19": "66d5a0bff1896b72e1ae133add16dc5d975c4fcb5f8194386beae478d0fdf9d9",
+    "v9-rc3": "2087562aedde03aea2b7232d6a5176d5c13faa213bc4f23e7c61a8873efa2a56"
+  },
+  "arms": {
+    "stock": {
+      "FOW_SEARCH_CAP": "8",
+      "FOW_CLOCK_RESERVE": "30",
+      "FOW_CLOCK_SHARE": "20",
+      "FOW_EXPAND_PAUSE": "1"
+    },
+    "stock_short": {
+      "FOW_SEARCH_CAP": "8",
+      "FOW_CLOCK_RESERVE": "30",
+      "FOW_CLOCK_SHARE": "20",
+      "FOW_EXPAND_PAUSE": "0.5"
+    },
+    "plus": {
+      "FOW_SEARCH_CAP": "8.5",
+      "FOW_CLOCK_RESERVE": "20",
+      "FOW_CLOCK_SHARE": "20",
+      "FOW_EXPAND_PAUSE": "1"
+    },
+    "plus_short": {
+      "FOW_SEARCH_CAP": "8.5",
+      "FOW_CLOCK_RESERVE": "20",
+      "FOW_CLOCK_SHARE": "20",
+      "FOW_EXPAND_PAUSE": "0.5"
+    }
+  },
+  "panels": {
+    "v10-rc19": {
+      "pairs": 100,
+      "firstSeed": 3781181001,
+      "arms": [
+        "stock",
+        "stock_short",
+        "plus",
+        "plus_short"
+      ]
+    },
+    "v9-rc3": {
+      "pairs": 50,
+      "firstSeed": 3783281001,
+      "arms": [
+        "stock",
+        "stock_short",
+        "plus",
+        "plus_short"
+      ]
+    }
+  },
+  "safety": {
+    "v10-rc19": {
+      "pairs": 2,
+      "firstSeed": 3785381001,
+      "arms": [
+        "stock",
+        "stock_short",
+        "plus",
+        "plus_short"
+      ]
+    }
+  },
+  "opponentSeedOffset": 1000000,
+  "lanes": 64,
+  "dependencies": {
+    "run.py": "79b14c532d189cac648b0be65ef24d35bf5bbe3c11992db286276888f63e2103",
+    "grade.py": "06c0e785578dbc06b103343224738ce0ff4303ffea6f9b1d5a5b51bedff320b2",
+    "clock_audit.py": "2e58da11dbadd2674a2fb6c75fd5c6f80feba48a13c8a9af1404b1ba1de819d6",
+    "capacity/capacity.py": "41dc05d77931113dcf0977fc4b45f5134dd8001df7e213c2c8b9d5b5b23a36c1"
+  },
+  "design": "Standard initial board, 180+2. Cross the stock and plus clocks with expansion wait multipliers of 1.0 and 0.5. Both retain the ordinary 250ms wait cap, wait for already queued workers, and keep the same search deadline at a given bank within each clock. Actual bank and positions can diverge. All four arms share seeds by board color, play both colors, rotate dispatch order, and start with fresh game processes. Keep ordinary opponent launchers and all other RC13 settings. No earlier result enters this estimate.",
+  "qualification": "Verify input hashes, release archives and extracted manifests, frozen runner and referee, native and launcher settings and no seed overlap. Verify the native worker reads the multiplier and uses it after completed passes. After the parent has graded all 2000 games cleanly, start sixteen separate 45+1 safety games vs v10. Require complete per-seat settings and seeds, zero forfeits/errors, ordinary search and positive solver time and expansions in all four arms before opening field games.",
+  "resources": "Up to 64 exclusive NUMA-local two-core/four-thread lanes from both nodes with dynamic idle checks, shared per-CPU locks and 8 GiB address-space limit per player process. Wait without reserving CPUs until parent succeeds operationally. Stop and preserve on any provenance, infrastructure or forfeit failure. No retries and no selection from partial samples.",
+  "analysis": "Cluster both colors and all four arms within a seed. Primary is the paired v10 point uplift from halving the wait, averaged equally across the two clock settings. Secondary: each clock-specific uplift, their difference (interaction), v9 transfer, points, outright wins, color and final clock. Percentile 95% paired bootstrap with 20000 draws and fixed random seed. Mechanism: in each game sum solver iterations, loop expansions, and solver wait seconds per second of main search loop over ordinary search decisions; average game rates equally. Report solver iteration gain, lost expansions, and wait fraction for each setting.",
+  "decision": "Advance only to fresh confirmation if the v10 primary is at least +3 percentage points and its paired lower 95% bound exceeds zero, the v9 average effect is nonnegative, and the higher-priority solver increases v10 average iterations/second by at least 5% within both clocks. Require zero forfeits/errors and every full-clock candidate final bank at least 10 seconds. If v10 upper bound is below zero, count as evidence of harm. Otherwise record inconclusive or failed mechanism/transfer. No package change based on this screen."
+}

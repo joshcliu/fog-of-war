@@ -1,0 +1,58 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-09",
+ "id": "arena-route-v12-late-smoke-2026-12-09-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-lg",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponent": "release/v12-def",
+ "arms": {
+  "R11": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0"
+   }
+  },
+  "GL25": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_WEIGHT_TOP": "0",
+    "FOW_ROOTS_EVEN": "0.5",
+    "FOW_GADGET_KL": "0.15",
+    "FOW_RECIPE_AFTER": "25"
+   }
+  },
+  "SE25": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_LEAF_SEE": "0.004",
+    "FOW_LEAF_SEE_AFTER": "25"
+   }
+  },
+  "SE25H": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_LEAF_SEE": "0.012",
+    "FOW_LEAF_SEE_AFTER": "25"
+   }
+  },
+  "SEX": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_LEAF_SEE": "0.05",
+    "FOW_LEAF_SEE_AFTER": "5"
+   }
+  }
+ },
+ "pairsPerArm": 2,
+ "firstSeed": 2899999601,
+ "question": "Smoke: whole games without failure on worker fast85 for the four arms of the late-game screen, plus SEX (the see term at 0.05 from our move 6) to show from the games that the late switch of the see term acts. Never scored.",
+ "stopping": "Twenty games.",
+ "reading": "Failures, clocks; GL25's root metrics before and after our move 25; the truth metrics on our side; the balance of sight of SEX against R11 after ply 10. No score is read.",
+ "decision": "None; a failure stops the screen for review."
+}

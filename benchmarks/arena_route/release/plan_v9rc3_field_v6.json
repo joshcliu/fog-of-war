@@ -1,0 +1,33 @@
+{
+  "registeredAt": "2026-11-28",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors. Natural starts. Fresh seeds, used in no earlier study.",
+  "id": "arena-route-v9-rc3-field-v6-2026-11-28-v1",
+  "question": "Does packaged v9-rc3 hold its ground against an older, differently built Fogitos (v6), next to v8 on the same seeds?",
+  "rationale": "A candidate selected against v8 and v7 must not lose ground against other bots. v8-rc1 scored 66.7% against v6 over 60 games; plain v7 57.5%.",
+  "intervention": "v9 is packaged v9-rc3 with its own defaults; v8 is packaged v8-rc2.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v9-rc3",
+  "arms": {
+    "v9": {
+      "env": {}
+    },
+    "v8": {
+      "package": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+      "env": {}
+    }
+  },
+  "opponent": "Submitted Fogitos v6 (Deadline + Reserve RC1).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/opponents/fogitos-deadline-reserve-rc1",
+  "opponentMetrics": true,
+  "pairsPerArm": 60,
+  "firstSeed": 2716300001,
+  "stoppingRule": "Play all 240 games; arms interleaved by pair.",
+  "reading": "Each arm's points and v9 against v8 on the same pairs.",
+  "limits": "120 games an arm."
+}

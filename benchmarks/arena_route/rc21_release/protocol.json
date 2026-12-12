@@ -1,0 +1,74 @@
+{
+  "base": "v11-rc12c",
+  "baseSHA256": "e52e9c333c926f580224cb5f3aeebc6c40a16fb3120261575af5eca85b5497ad",
+  "opponentHashes": {
+    "v10-rc19": "66d5a0bff1896b72e1ae133add16dc5d975c4fcb5f8194386beae478d0fdf9d9"
+  },
+  "opponentSeedOffset": 1000000,
+  "lanes": 40,
+  "dependencySHA256": {
+    "runs/rc13-clock-validation-20261130-v1/run.py": "79b14c532d189cac648b0be65ef24d35bf5bbe3c11992db286276888f63e2103",
+    "runs/rc13-clock-validation-20261130-v1/capacity/capacity.py": "41dc05d77931113dcf0977fc4b45f5134dd8001df7e213c2c8b9d5b5b23a36c1",
+    "runs/rc13-clock-validation-20261130-v1/grade.py": "06c0e785578dbc06b103343224738ce0ff4303ffea6f9b1d5a5b51bedff320b2",
+    "runs/rc13-clock-validation-20261130-v1/clock_audit.py": "2e58da11dbadd2674a2fb6c75fd5c6f80feba48a13c8a9af1404b1ba1de819d6",
+    "runs/rc13-castling-leaf-repair-20261130-v1/lane_tools/field.py": "80a41197a99ae47f9d392f669c3bcf8358ee298f9f240fac6b985bff207789e2",
+    "runs/rc13-castling-leaf-repair-20261130-v1/lane_tools/trap_study.py": "a1b4199a3d33ff805a92e1988ca2106fe28f5220c18fdf9b5e2e45556ffed9ab",
+    "runs/rc12c-overnight-belief-20261201-v1/overnight.py": "77e81665eb4ef6ee3fbb084161e51b6218f73081d22e80810a89708377b51379",
+    "runs/rc12c-overnight-belief-20261201-v1/diagnostics.py": "e5ded4ed15abf638359c04b046ba9999b9c22b45941df03c794f5141c107c9c0",
+    "runs/rc12c-overnight-belief-20261201-v1/archived_recaptures.py": "5d8b0678d07375868552e8142643f21ad87928d8bef1af023556722c1c31d90d",
+    "runs/rc12c-overnight-belief-20261201-v1/score.py": "872bac2c414543d2bfc3e0bfc3aaef66089588696da1bfdc47fbeb8296ebb862",
+    "src/zip_check.py": "d973b8ced23bf7ba453352de4a1713e5aa516a0ed877910bd25a020a2a5857fd",
+    "runs/rc13-castling-leaf-repair-20261130-v1/parity.py": "086b1e6a7b243825a38fd19b798fa6d56e8537086ffff8e3f8f9860d5ce4ec9b",
+    "runs/rc17-private-reply-20261201-v2/estimate.py": "ba4ce8883bda72aad65ac0c55cd4b4bcede3e0d156d72de473c9576dac9fbe61",
+    "runs/rc18-quiet-frontier-20261202-v1/build.py": "be4fba7d3c88d864f6f82d37948e9a3a73d2b98d4ed16cc69a1491ebdf3f3acd"
+  },
+  "id": "rc21-paired-expansion-field-20261202-v1",
+  "candidate": "v11-rc21",
+  "arms": {
+    "candidate": {},
+    "stock": {}
+  },
+  "flag": "FOW_RC21_MODE",
+  "stockAudit": "rc21-stock-paired-coverage-20261202-v1",
+  "matchedWork": "rc21-matched-work-20261202-v1",
+  "auditDecisionSHA256": "900c3a6399bbc5f6ad25c9435a27e5e74aab02b7dd28fdbf65ec72653c7f940a",
+  "auditLedgerSHA256": "eaff1462962664f2a94ac2b29fd593cc14f5405986e0cf681eb2146fb0e5f4e6",
+  "menus": 2,
+  "updates": 8,
+  "safety": {
+    "v10-rc19": {
+      "pairs": 4,
+      "firstSeed": 4220000001,
+      "arms": [
+        "candidate",
+        "stock"
+      ]
+    }
+  },
+  "screen": {
+    "v10-rc19": {
+      "pairs": 100,
+      "firstSeed": 4223000001,
+      "arms": [
+        "candidate",
+        "stock"
+      ]
+    }
+  },
+  "confirmation": {
+    "v10-rc19": {
+      "pairs": 200,
+      "firstSeed": 4226000001,
+      "arms": [
+        "candidate",
+        "stock"
+      ]
+    }
+  },
+  "question": "Does repeated full-game use of the paired-reply expansion improve the castling-fixed RC12c checkpoint against submitted v10?",
+  "change": "In eligible ordinary private searches RC21 spends up to two complete reply/continuation menus and eight solver updates to compare the same modeled opponent reply below its two top candidate moves. The full private-history witness, reply menu and complete target world must match. Publish a completed work unit using the stock selector; an incomplete attempt keeps the original move. Native flag off preserves stock behavior. The RC21 package launcher enables paired mode by default.",
+  "qualify": "Verify parent and v10 archives, native source, inherited model/launch settings, flag-off move/strategy/work parity on six fixed-work stock decisions, behavioral native work fixture, Linux ZIP manifest and both-color arena protocol smoke. No field arm can launch before the archived equal-work comparison passes its predeclared terminal-points and coverage gates and the pure native source map matches that comparison.",
+  "scheduling": "Use no more than 40 idle leased four-logical-CPU lanes. All games inherit the same 8 GiB process limit. Standard start, both colors of each role seed, independent per-role PRNG streams, matched games of both arms against identical v10. Qualification uses one disjoint lease. No rewind or replacement after failure.",
+  "gate": "Run 45+1 safety. Require clean clock/provenance/completions, both colors, production compared opportunities and completed work. Run 180+2 on a fresh 100 seed families per arm. Advance at >=110/200 candidate points AND >=6 points more than stock RC12c. Confirm only the same binary with 200 further seed families per arm. Require >240/400, an opening-family paired 95% lower confidence bound above .50 for RC21 against v10, positive paired gain over concurrent stock, and clean integrity and clocks. Give uncertainty for the gain separately.",
+  "report": "Record both checkpoint hashes, exact default settings, paired intervals, W/D/L, color, clocks, fallback, native work and activation, errors and all completed attempted slots. No promotion or arena submission."
+}

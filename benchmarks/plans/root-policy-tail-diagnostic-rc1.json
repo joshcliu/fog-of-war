@@ -1,0 +1,7 @@
+{
+  "name": "Final versus averaged root decision in a fixed private subgame",
+  "hypothesis": "If the equilibrium solver's most likely root move still oscillates near timeout, committing the most likely move over the second half of the iterations may give a more robust move over hidden worlds.",
+  "design": "Use all 8 saved November 12 readout graphs and 6 distinct private-checkpoint graphs on the local Mac as an offline diagnostic while Sketch5 plays games. Initialize frozen native PCFR+ from the captured per-action probabilities and fixed leaf utilities, continue 256 rounds from this reconstructed state. Record root distributions after rounds 129..256 and compare top one by average probability versus final top one, tie-breaking by action key. Use both pure commitments with the same final downstream native profile; score using exact information-set best responding opponents and frozen gadget chance in the finite graph. Timing and cold-start reconstructed regrets do not measure actual deployment or playing strength.",
+  "gate": "Out of 14 graphs, both archive families must have at least one different commitment. At least four total different moves. Mean gain in signed [-1,1] value against best response >=0.02 and positive in each family, no single graph worsens by >0.10. Stop otherwise. No retuning number of iterations/averaging window on these graphs. No training or matches from a failed gate.",
+  "seed": 115800001
+}

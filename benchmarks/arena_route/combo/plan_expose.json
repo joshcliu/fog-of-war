@@ -1,0 +1,25 @@
+{
+  "id": "arena-route-king-exposure-2026-11-28-v1",
+  "registeredAt": "2026-11-28",
+  "question": "On top of the own-king risk term, does charging moves for unwatched open lines to our own king score more points against submitted v7?",
+  "rationale": "In 808k decisions from saved top-30 arena games, the mover was under an unseen king attack on 0% of turns with no unwatched square on an open line to its king, 2.6% with 3-5 such squares and 5.0% with ten or more. In 45 logged losing final moves here, 47% had no move that was at least two points safer, so those games were lost before the last move. The exposure term acts earlier, on where the king and its guards stand.",
+  "intervention": "Same binary in both arms (v7-combo). The treatment adds FOW_LAYER_EXPOSE=1: score -= exposure_cost(mean unwatched squares on open lines and knight jumps to our king after the move), a table rising from 0 at zero squares to 0.09 at ten or more.",
+  "releaseSha256": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/v7-combo",
+  "arms": {
+    "king": {"env": {"FOW_LAYER": "1", "FOW_LAYER_KING": "1", "FOW_LAYER_ATTACK": "0"}},
+    "kingexpose": {"env": {"FOW_LAYER": "1", "FOW_LAYER_KING": "1", "FOW_LAYER_ATTACK": "0", "FOW_LAYER_EXPOSE": "1"}}
+  },
+  "opponent": "The unmodified frozen v7 archive, original binary, in every game.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/v7-stock",
+  "pairsPerArm": 100,
+  "firstSeed": 2711600001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in both arms. Natural starts. Fresh seeds.",
+  "clock": [180, 2],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores on Sketch5 CPUs 0-63,128-191.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "stoppingRule": "Play all 400 games; arms interleaved by pair.",
+  "reading": "Compare kingexpose with king on the same seed pairs; report unseen attacks faced per game and how often they were lost.",
+  "limits": "No rebuild control in this study; the king arm is the reference. The exposure table comes from other teams' arena games."
+}

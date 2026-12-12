@@ -1,0 +1,12 @@
+{
+  "id": "afterstate-archived-decisions-2026-11-16-v1",
+  "parent": "benchmarks/plans/private-afterstate-geometry-2026-11-16-v1.json",
+  "output": "results/local-afterstate-archived-decisions-2026-11-16-v1",
+  "cohorts": [
+    "sketch5-observation-planner-returns-2026-11-15-v1",
+    "sketch5-population-planner-returns-2026-11-16-v1",
+    "sketch5-elite-action-returns-2026-11-16-v1"
+  ],
+  "seed": 192450007,
+  "design": "Read first-fit frozen model for each arm. Restore only the deciding player's own moves and observations. Among previously evaluated actions choose its highest-ranked action after the shared visible-certain-loss mask if any alternative passes. Native wins exact ties. Freeze all selections across the three panels before looking up their archived terminal results. Compare every arm with native conditional on exactly the same archived legal menu, opponent and repeat. Exclude openings overlapping the afterstate model training families, disclose overlap and group intervals by source seed. These terminal rollouts had native follow-through. All scores descriptive following failed offline gate; no new games or promotion. Also inspect the full test split's first-fit differences in physical exposure, including attacker visibility and one instance in each direction. No outcome enters any actor choice or model update."
+}

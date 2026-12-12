@@ -32,6 +32,13 @@ void structural() {
     require(kept.size()==2,"Gift roots");close_to(kept[0].gift,0.);close_to(kept[1].gift,1.);
     close_to(*kept[0].alternate,-1.);close_to(*kept[1].alternate,0.);
     require(parent->info->rm.updates==0,"Harvest changed blueprint regrets");
+    auto unreachable=std::make_shared<Info>(Identity{false,77},std::vector<Move>(2));
+    search.infos.emplace(Identity{false,77},unreachable);
+    unreachable->cf_values={3.,-2.};
+    search.paper_v2=true;search.harvest(2,11);
+    require(unreachable->cf_values==Vec{0.,0.},"Unreachable opponent retained stale gift");
+    require(parent->info->cf_values!=Vec{0.,0.},"Reachable opponent lost current action values");
+    search.paper_v2=false;
 
     search.groups={group(node(board,{1,11},.8),.3,.5),group(node(board,{2,12},-.2),.3,.5)};
     kept=search.harvest(0,11);close_to(kept.at(0).gift,.5);close_to(*kept[0].alternate,.3);
@@ -118,7 +125,44 @@ void controllers() {
     catch(const std::runtime_error& e){failed=std::string(e.what())=="Native belief: capacity";}
     require(failed&&limited.states.size()==1&&limited.states[0]==start,"Strict capacity not transactional");
 }
+void overflow_sampling_checks() {
+    Pool exact(false,10000);
+    State start=exact.states.front();
+    auto first=observation(start,false);
+    auto view=observation(::apply(start,parse_move("e2e4")),false);
+    observe_pool(exact,first);observe_pool(exact,view);
+    require(exact.states.size()>4,"Overflow fixture needs multiple compatible successors");
+    // At the exact boundary, keep the strict enumerator's ordering as well as its set.
+    Pool boundary(false,exact.states.size());boundary.overflow_sample=3;
+    observe_pool(boundary,first);observe_pool(boundary,view);
+    require(boundary.states==exact.states && !boundary.overflow_updates,"Unexpected pre-cap sampling");
+    std::unordered_set<State,Hash> visited;
+    for(U seed=0;seed<64;++seed){
+        Pool small(false,exact.states.size()-1);small.overflow_sample=3;small.overflow_seed=seed;
+        observe_pool(small,first);
+        Pool duplicate=small;duplicate.states.push_back(start);
+        observe_pool(small,view);observe_pool(duplicate,view);
+        require(small.states.size()==3 && small.overflow_updates==1,"Overflow failed to commit bounded sample");
+        require(small.states==duplicate.states,"Duplicate paths changed sample");
+        CompatibleSample reversed{3,seed,{}};
+        for(auto it=exact.states.rbegin();it!=exact.states.rend();++it)reversed.offer(*it);
+        for(auto& state:small.states){
+            require(std::find(exact.states.begin(),exact.states.end(),state)!=exact.states.end(),"Incompatible sampled board");
+            require(std::any_of(reversed.kept.begin(),reversed.kept.end(),[&](auto& e){return e.board==state;}),
+                    "Sampling depended on input order");
+            visited.insert(state);
+        }
+        auto old=small.states;
+        require(fb_observe(&small,std::string(64,'-').c_str(),0)!=0 && small.error=="empty" &&
+                old==small.states && small.overflow_updates==1,"Failed observation corrupted sample");
+        auto m=actions(old.front()).front();move_pool(small,uci(m));
+        observe_pool(small,observation(::apply(old.front(),m),false));
+        require(!small.pending && small.overflow_updates==1 && !small.states.empty(),"Sample did not advance after own move");
+    }
+    require(visited.size()==exact.states.size(),"Samples omitted compatible positions across seeds");
+}
 void sampling_checks() {
+    overflow_sampling_checks();
     std::vector<State> threats{
         from_fen("k7/8/8/8/8/8/5K2/7r w - - 0 1"),
         from_fen("k6r/8/8/8/8/8/5K2/8 w - - 0 1")};

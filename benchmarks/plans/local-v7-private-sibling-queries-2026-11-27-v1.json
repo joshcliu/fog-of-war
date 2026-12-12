@@ -1,0 +1,241 @@
+{
+  "id": "local-v7-private-sibling-queries-2026-11-27-v1",
+  "pins": {
+    "benchmarks/v7_fixed_opponent/private_query_cost.py": "5ba084ebbf70bf97c8a6011b2c288cf2017b51b0ffe4213d6e0e6f2dbc0e5c76",
+    "benchmarks/v7_shadow_reply/forecast.py": "c31a55591afeff4e783ab16669ebc4dfde1d3ceca57eb6ed39971c84a30bd2c1",
+    "benchmarks/v7_shadow_reply/study.py": "983a21e9391a0bb1d51ae90a224d1d061b0d9f2a40a106453e5f9e7611551e42",
+    "benchmarks/v7_fixed_opponent/reply_groups.py": "8545ef1f1f15b992690dabf138d3187bb4669ce4315ebe9018e918cc6dd1b415",
+    "benchmarks/v7_fixed_opponent/rollout_audit.py": "4e3fffd60b28868db439d19e171b6a5e5dec8c632373ce0f450b855d6da2172b",
+    "benchmarks/plans/local-v7-private-shadow-replies-2026-11-27-v1.json": "3d8b5c4e617d9e989c7b7f570996f85eae8380b92d5d1df281fa24010e757e5a",
+    "results/local-v7-sibling-rollouts-2026-11-27-v1/result.json": "dca9e75ceede2662c4071d058fbc8a9388fd3425cda06f5b25246c29a942f5a6",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400019-v7-white/replay.json.gz": "c773c8be626301bc57914a61da6ded4e1798c4b3c1663bdad8fca19292573225",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400019-v7-black/replay.json.gz": "188b79ed07c0e912723868b76df42b6323047b5a5a8edcf45915c36e14a1dbf6",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400021-v7-white/replay.json.gz": "8b28acf4d54fc271b4d197ef4c56725ea83d5ca1e261353feabce9ebf6a31dc1",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400021-v7-black/replay.json.gz": "6e40f289d0ca1bf6c231a8c1eecf586a835d8b1b25d53e7325696c7ff0ab0a62",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400022-v7-white/replay.json.gz": "dbac35727df730e42dde825f0f2da256bda505c29001785b190a8f1f9c40717d",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400022-v7-black/replay.json.gz": "7aae4e5f19f72edd165243b0094fac527a7880040bd58a746a34bf52fab6b7fc",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400023-v7-white/replay.json.gz": "3851dfb435ce5ddce668b3c2ea87958639ef7f94585bbdaaa5ef59753265ca28",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400023-v7-black/replay.json.gz": "0faea5a68b9a8d972333ec43484db5aafec1563a10626da6a9d47a53e40661d4",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400024-v7-white/replay.json.gz": "aae95745d95efc16ffd3436a3270c235d9f7d6000a43397f8ad981b2a6ff904c",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400024-v7-black/replay.json.gz": "8488f00409a8202d10dad2a870bcaa997ea0d94c9ecfe004f601064fcf2a3073",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400026-v7-white/replay.json.gz": "5670d7f6660b0a8903914e5917875bfa0c363baecaeeb30bfd61a9e966ae5966",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400026-v7-black/replay.json.gz": "76aae163fdcaa6cdce916ee0a1f318f08a6004bdc843abd04f5295f9005ccc78",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400027-v7-white/replay.json.gz": "b00c72f71c79b0545ebaeaefb84b3faed4d4ba64b4fb0281cd744472507d0320",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400027-v7-black/replay.json.gz": "c71f759a5989368fd0de0c3ff99baea95783ed6539cee6bc99ffc5b73f496f8d",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400028-v7-white/replay.json.gz": "bdcbd89380ceba679afb36d768a96adbfd3eb08e067531806576ffa725b91e42",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400028-v7-black/replay.json.gz": "8f08ee82e8e92c7aecf2c4ec4917b8649dbdf3dcfee0c439efe31d83fd889822",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400029-v7-white/replay.json.gz": "530938014f015e83326e8bab16816a7fe48725b3059fbc5fa77cda4ab6f3d51e",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400029-v7-black/replay.json.gz": "d5864616e8764acb5a4476d9f27f4eedd1d1e784322fe85476d5d57164dddb97",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400030-v7-white/replay.json.gz": "65bd95222a2ef41d6e2ca8edbb938e2f516732f161c72dbb59b186130e06f57e",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400030-v7-black/replay.json.gz": "7980a63412c0794c475e9df3151f1d8daac045dbc29200c1f63e0233c47a356a",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400031-v7-white/replay.json.gz": "77a54a0b9d37bd290f6c5992b421b629960ea416784f9e504c72040998ce1ea4",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400031-v7-black/replay.json.gz": "e789398c85a151557777ad58d68e22f9945cff8b958c62862b98025e84d125dd",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400032-v7-white/replay.json.gz": "3a35759caa61ba2c4f79cde9292444fde769ca33a285b514fbae67d137d6f816",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400032-v7-black/replay.json.gz": "ff6e0232dc98f09df6c590a0d8c98af31039894747cba503dceb3331ee74fadd",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400033-v7-white/replay.json.gz": "98fd4c043c56606a6c216ea367465eb155b5cfa7640f097b79e1fbbec11770de",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400033-v7-black/replay.json.gz": "b72e5a165d0aeaf427c4eea75e384c29dd2d1a9135b755dbf00e06bc21c1ed0a",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400034-v7-white/replay.json.gz": "2422ea738bac4c25546f2e49706b9c94e3c7c1e160d9fc7633858a1dc579d788",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400034-v7-black/replay.json.gz": "ae9635d316e75298f7ceb3323f5fa978fbf9a05df34c74a2932a29b7fc1f6dc3",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400036-v7-white/replay.json.gz": "7d73fb2321dfb655b08e0abbfaaa7720291ea1bbda90e77db3fef076c7397cee",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400036-v7-black/replay.json.gz": "80c5c73925c1a6b929f1a50ef950138a10144c2baed7213ed102d0f6c6c89432",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400038-v7-white/replay.json.gz": "5dc2997eb18353e2874af66bdafd86269e5a3ffd2dd4def6cc6b9210be821f7f",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400038-v7-black/replay.json.gz": "7668ade3d9c77eb4bf03b33013b8ea11e25a91a97d0b0b3cfcf38704c3c67114"
+  },
+  "seed": 3374100001,
+  "test": [
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400019-v7-white/replay.json.gz",
+      "seat": "white",
+      "family": "e2e3 e7e6",
+      "ply": 6
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400019-v7-black/replay.json.gz",
+      "seat": "black",
+      "family": "e2e3 e7e6",
+      "ply": 7
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400021-v7-white/replay.json.gz",
+      "seat": "white",
+      "family": "g1f3 d7d5",
+      "ply": 8
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400021-v7-black/replay.json.gz",
+      "seat": "black",
+      "family": "g1f3 d7d5",
+      "ply": 9
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400022-v7-white/replay.json.gz",
+      "seat": "white",
+      "family": "b2b3 g8h6",
+      "ply": 10
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400022-v7-black/replay.json.gz",
+      "seat": "black",
+      "family": "b2b3 g8h6",
+      "ply": 11
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400023-v7-white/replay.json.gz",
+      "seat": "white",
+      "family": "f2f3 g7g6",
+      "ply": 6
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400023-v7-black/replay.json.gz",
+      "seat": "black",
+      "family": "f2f3 g7g6",
+      "ply": 7
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400024-v7-white/replay.json.gz",
+      "seat": "white",
+      "family": "e2e3 e7e5",
+      "ply": 8
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400024-v7-black/replay.json.gz",
+      "seat": "black",
+      "family": "e2e3 e7e5",
+      "ply": 9
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400026-v7-white/replay.json.gz",
+      "seat": "white",
+      "family": "g2g3 b7b5",
+      "ply": 10
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400026-v7-black/replay.json.gz",
+      "seat": "black",
+      "family": "g2g3 b7b5",
+      "ply": 11
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400027-v7-white/replay.json.gz",
+      "seat": "white",
+      "family": "e2e4 g8f6",
+      "ply": 6
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400027-v7-black/replay.json.gz",
+      "seat": "black",
+      "family": "e2e4 g8f6",
+      "ply": 7
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400028-v7-white/replay.json.gz",
+      "seat": "white",
+      "family": "g2g3 c7c6",
+      "ply": 8
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400028-v7-black/replay.json.gz",
+      "seat": "black",
+      "family": "g2g3 c7c6",
+      "ply": 9
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400029-v7-white/replay.json.gz",
+      "seat": "white",
+      "family": "g1f3 b7b5",
+      "ply": 10
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400029-v7-black/replay.json.gz",
+      "seat": "black",
+      "family": "g1f3 b7b5",
+      "ply": 11
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400030-v7-white/replay.json.gz",
+      "seat": "white",
+      "family": "f2f4 b8a6",
+      "ply": 6
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400030-v7-black/replay.json.gz",
+      "seat": "black",
+      "family": "f2f4 b8a6",
+      "ply": 7
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400031-v7-white/replay.json.gz",
+      "seat": "white",
+      "family": "c2c3 e7e6",
+      "ply": 8
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400031-v7-black/replay.json.gz",
+      "seat": "black",
+      "family": "c2c3 e7e6",
+      "ply": 9
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400032-v7-white/replay.json.gz",
+      "seat": "white",
+      "family": "b2b4 b7b6",
+      "ply": 10
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400032-v7-black/replay.json.gz",
+      "seat": "black",
+      "family": "b2b4 b7b6",
+      "ply": 11
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400033-v7-white/replay.json.gz",
+      "seat": "white",
+      "family": "g1f3 b8c6",
+      "ply": 6
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400033-v7-black/replay.json.gz",
+      "seat": "black",
+      "family": "g1f3 b8c6",
+      "ply": 7
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400034-v7-white/replay.json.gz",
+      "seat": "white",
+      "family": "c2c3 g7g6",
+      "ply": 8
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400034-v7-black/replay.json.gz",
+      "seat": "black",
+      "family": "c2c3 g7g6",
+      "ply": 9
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400036-v7-white/replay.json.gz",
+      "seat": "white",
+      "family": "b2b3 g7g6",
+      "ply": 10
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400036-v7-black/replay.json.gz",
+      "seat": "black",
+      "family": "b2b3 g7g6",
+      "ply": 11
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400038-v7-white/replay.json.gz",
+      "seat": "white",
+      "family": "d2d4 c7c6",
+      "ply": 6
+    },
+    {
+      "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400038-v7-black/replay.json.gz",
+      "seat": "black",
+      "family": "d2d4 c7c6",
+      "ply": 7
+    }
+  ],
+  "rule": "Rebuild the same 32 previously evaluated private histories, retaining at most 48 histories and drawing six weighted parent trajectories with the original independent sampler seeds. Enumerate all current legal candidates separately on every positive-mass drawn world. Report candidate-world pairs, different legal menus across compatible worlds, exact reply inputs per parent and exact complete defender transcripts across parents. Count terminal cases separately. An input includes every hypothetical defender sight, own move, final legal menu, and the same assumed bank and search configuration, with a separate cache per decision and per target seed. Only compare playable candidates common to the sampled action menus. Check that removing every referee board, actual hidden move, opponent sight and both clocks preserves all player inputs. No engine queries or strengthened-bot claim in this dry run.",
+  "gate": "At least 24 origins with compatible histories and at least 20% reduction in distinct required calls versus one call per live action and sampled parent. If achieved, compare one dedicated sample for each sibling versus using the same query budget for an empirical distribution shared within each exposed defender input. Measure the resulting forecast on independently seeded replies. Record per-origin coverage and the number of required calls even if it is too large to use on every turn."
+}

@@ -1,0 +1,9 @@
+{
+  "study": "Opportunity for a specialist to lure a pinned defender off its king line",
+  "rosterSha256": "c655348e7b68008e9ca67e6423b3417cfc8995939282d2dac521d6b42b6a5555",
+  "sourceSha256": "a274db881eafbbb41984f39311cef80ef18f3498d2178c98941309549ab76866",
+  "splits": ["train", "validation", "test"],
+  "question": "How often does frozen v7 take an offered piece with a pinned nonking piece, immediately uncovering an unseen slider attack on its king? Does this arise across different openings?",
+  "method": "Replay the existing hashed Linux v7 vs v7 180+2 archive once on one local archive-reading process, both seats, after the prescribed opening. Include actual non-checking moves of a nonking piece followed by a played response. Count each ply once even when several possible direct captures lose. Check each pinned capture on its actual successor and test if a surviving legal alternative existed. Use defender visibility immediately before its response. En passant captures landing off the offered square are outside the study. All hidden occupants and unplayed alternatives are postgame diagnostics only.",
+  "decision": "Consider a dedicated private proposal generator only if at least five games in the 300-game historical group and three games across the two separate opening-family groups show an avoidable actual king loss from a hidden pin. Every such game can supply only one terminal event. Otherwise retain this motif only as an example within broader adversarial search. Count every enrolled game. This is a descriptive frequency threshold, not a new gameplay score."
+}

@@ -1,0 +1,40 @@
+{
+  "id": "arena-route-sampled-boards-2026-11-28-v3",
+  "registeredAt": "2026-11-28",
+  "question": "Second sample, on fresh seeds and with a larger setting: does sampling 128 or 256 compatible boards per search, where v7 samples 32, score more points against submitted v7?",
+  "rationale": "Plain v7's defence against unseen king attacks degraded as its set of compatible boards grew (lost at once: 15% under 100 boards, 35% at 100-10k, 52% at 10k-1M), which points at how few boards the search samples. On the starved search more sampled boards could not help, because the tree barely grew (the first version of this study, on that search, showed nothing in about 30 games per arm and was stopped). The fixed search expands about 3,000 positions per move, so it can afford to spread over more boards. Confirmed baseline: v8-rc2 67.5% [63.2, 71.8] over 400 fresh-seed games. Interim from v2 at 52 games: 128 boards 88% (17 games), 64 boards 78% (16), 32 boards 63% (19); far too few games to read, which is why this second sample runs alongside it. The see-more/show-less study (arena-route-asymmetric-info-2026-11-28-v2) was stopped at 190 games to make room: its see term replaced 46% of moves and scored 29% and 25% in the two arms that used it, hide alone 64%, against a base arm that happened to score 91% in 48 games.",
+  "intervention": "Same package in every arm (release/v8-rc4). Arms set the search's target number of sampled boards for the whole game.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc4",
+  "arms": {
+    "roots32": {
+      "env": {}
+    },
+    "roots128": {
+      "env": {
+        "FOW_SEARCH_EARLY_TURNS": "999",
+        "FOW_ROOTS_EARLY": "128"
+      }
+    },
+    "roots256": {
+      "env": {
+        "FOW_SEARCH_EARLY_TURNS": "999",
+        "FOW_ROOTS_EARLY": "256"
+      }
+    }
+  },
+  "opponent": "The unmodified frozen v7 archive.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/v7-stock",
+  "pairsPerArm": 100,
+  "firstSeed": 2713300001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "stoppingRule": "Play all 600 games; arms interleaved by pair.",
+  "reading": "Compare roots128 and roots256 with roots32 on the same seed pairs, and pool roots32 and roots128 with v2 for a combined estimate. Report sampled boards actually reached, positions expanded, set-up time per search and time per move.",
+  "limits": "With FOW_SEARCH_EARLY_TURNS=999 and no early limit set, searches stay at one second. Effects under about eight points will not be resolved in 200 games per arm."
+}

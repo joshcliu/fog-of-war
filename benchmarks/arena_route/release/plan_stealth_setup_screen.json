@@ -1,0 +1,43 @@
+{
+  "registeredAt": "2026-11-29",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+  "id": "arena-route-stealth-setup-screen-2026-11-29-v1",
+  "question": "Against submitted v10 (v10-rc19): what does a hidden opening set-up score, with the search allowed to give up 0.04 or 0.08 of value for each of its moves?",
+  "rationale": "The stealth probe (80 games planned, 60 played) showed the mechanism: with our first moves chosen to be unseen and unlikely, v10's belief, replayed, had dropped our true position by ply 24 in 35 of 37 games (never before ply 30 against the control arm), and in the 21 games where it then ran out of boards we scored 81%. But that first rule played rook shuffles and king walks, fell behind in development and material, and scored only 39% in the games where v10 kept some boards: 58.3% and 53.3% over 30 games an arm. Mid-game unpredictability did not pay either (55.3% and 41.4% against a control at 53.9%, about 65 games each, screen stopped). Here the hidden moves are a sound set-up instead: both fianchettoes, e3 and d3, the knights to e2 and d2, a3, h3 and short castling (mirrored for Black), played in the order the public move model finds least likely, each only while the search values it within the slack of its own choice; otherwise the search's move is played. Nothing of ours passes the third rank, so the opponent sees none of it until it comes looking, and v10's 100,000 kept boards are the typical developments its model rates highest.",
+  "intervention": "Same package in both arms: release/v11-rc10 (worker fast52; launcher defaults as v11-rc2). Both arms: engine values with doubled terms, FOW_STEALTH_MOVES=16, FOW_STEALTH_SETUP=1. H: slack 0.04. Hs: FOW_STEALTH_SLACK=0.08.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc10",
+  "arms": {
+    "H": {
+      "env": {
+        "FOW_ENGINE_TOP": "2000",
+        "FOW_ENGINE_TERMS": "2.816,-7.948,0.032,0.358",
+        "FOW_STEALTH_MOVES": "16",
+        "FOW_STEALTH_SETUP": "1"
+      }
+    },
+    "Hs": {
+      "env": {
+        "FOW_ENGINE_TOP": "2000",
+        "FOW_ENGINE_TERMS": "2.816,-7.948,0.032,0.358",
+        "FOW_STEALTH_MOVES": "16",
+        "FOW_STEALTH_SETUP": "1",
+        "FOW_STEALTH_SLACK": "0.08"
+      }
+    }
+  },
+  "opponent": "Release candidate v10-rc19 as uploaded by the owner (arena v10).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v10-rc19",
+  "pairsPerArm": 100,
+  "firstSeed": 2732000001,
+  "stoppingRule": "Play all 400 games; arms interleaved by pair.",
+  "reading": "Per arm: points with a paired bootstrap interval, failures, clocks, memory; how many set-up moves were played; material at plies 24 and 40; v10's side replayed through its belief update (when the true board is dropped, when no board is left) against the result.",
+  "selection": "An arm at 60% or more is packaged with those defaults and confirmed from the zip against v10 (400 games), v9-rc3 and v8 (200 each), and checked against the rule-based standby bot and the course baseline, which have no belief to lose.",
+  "limits": "The opponent is our own bot, whose belief is known to break this way; bots that keep every compatible board, or none, lose nothing, and against them the set-up costs whatever a passive opening costs."
+}

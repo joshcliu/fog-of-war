@@ -1,0 +1,40 @@
+{
+  "id": "arena-route-search-scaling-2026-11-28-v1",
+  "registeredAt": "2026-11-28",
+  "question": "How does the fixed search's strength change with search time when the clock is not a constraint: a quarter second, one second or four seconds per move against v8-rc2 at its usual one second?",
+  "rationale": "The plan to win an early lead by thinking longer, a deep opening book, and any work to speed up the engine all rest on the fixed search getting clearly stronger with more search. That has not been measured cleanly. On the starved v7 search a 16-fold range moved the score from about 40% to 54% (35 games per arm). On the fixed search, four-second early searches scored 54.8% against a 49.4% base after about 85 games each in arena-route-early-lead-2026-11-28-v1, with no material gain at ply 40; that study was stopped to run this one, which removes the clock from the question by playing at 900+5 and applies the search time to every move.",
+  "intervention": "Same package in every arm (release/v8-rc8). c025, c1 and c4 set the search limit to 0.25, 1 and 4 seconds on every move; c4 also lifts the solver's stay-off cap to 0.25 s and counts set-up time against the limit. The opponent keeps its submitted one-second limit.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc8",
+  "arms": {
+    "c025": {
+      "env": {
+        "FOW_SEARCH_CAP": "0.25"
+      }
+    },
+    "c1": {
+      "env": {}
+    },
+    "c4": {
+      "env": {
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_SEARCH_CAP": "4"
+      }
+    }
+  },
+  "opponent": "Release candidate v8-rc2 at its submitted settings.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+  "pairsPerArm": 150,
+  "firstSeed": 2714300001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "clock": [
+    900,
+    5
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "stoppingRule": "Play all 900 games; arms interleaved by pair.",
+  "reading": "Report each arm's points with a paired bootstrap interval, positions expanded and solver passes per search, material lead at plies 20 and 40, and peak memory. A clear rise from c025 to c1 to c4 means more search is worth pursuing; a flat line means the limit is elsewhere.",
+  "limits": "The 900+5 clock is not the arena's; this measures the search, not a playable setting. Sixteen-fold is two doublings each way, so a gain of three to four points per doubling would show as roughly 43%, 50% and 57%."
+}

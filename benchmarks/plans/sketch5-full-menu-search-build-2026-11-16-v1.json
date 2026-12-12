@@ -1,0 +1,33 @@
+{
+  "id": "sketch5-full-menu-search-build-2026-11-16-v1",
+  "registeredAt": "2026-11-16T08:37:53.390965+00:00",
+  "status": "registered",
+  "runner": "benchmarks/full_menu_search/build.py",
+  "output": "results/sketch5-full-menu-search-build-2026-11-16-v1",
+  "preflightSeed": 155419001,
+  "rustBase": ".build/misty-5ba2c31-v1",
+  "python": ".build/misty-system-allocator-v1/venv/bin/python",
+  "parent": "results/sketch5-fogitos-v5-release-2026-11-07-v1/fogitos-v5.zip",
+  "parentSha256": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d",
+  "hashes": {
+    "benchmarks/opponent_slip/native.py": "da10290a23392c3f2d9d170ceb95f1375beb4cd814abfce12b9a79a51287116a",
+    "benchmarks/opponent_slip/qualify.py": "b481f9fbe22fcd302a4160ab03b7891ee9e7860d56bd720c8540f37b6ce24856",
+    "benchmarks/misty_counterfactual_repair/checks.py": "d42b52e1cfa4eee9eb1e042d6b2ab53b5d83e88483a5872de757420eb86db48f",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "scripts/remote_compute.py": "112bd791485553e156bcf5163007792442579292b33de94cf2461e6d7b9a113d",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "benchmarks/plans/full-menu-private-search-2026-11-16-v1.json": "cb015db4c22776c826263c7bad6f04e33d45aa885738c56b45de4c6384736320",
+    "benchmarks/branch_iteration/full_menu_fit.py": "5190a9ed06d4388d55b4d6017be26b77be80ba332f79ae5606dac30276299807",
+    "research/full_menu_player.py": "70713b2cc33565e81b0d408f34c6ce74a538715616e97147e048224b53c536f9",
+    "results/local-full-menu-search-fit-2026-11-16-v1/qualification.json": "3339c94605a8c25f0f193cf4469318edda36ae5afbc784a644d5861aab3c8e7e",
+    "results/local-full-menu-search-fit-2026-11-16-v1/player.json": "9106a04d564381e3e876ea75429783dc1a79f6e710529260f991814b4cfb5bf1",
+    "benchmarks/full_menu_search/build.py": "507c202d2ad87827dfab30f4831e8a1b3aba4806fb8c5714580dad32f347408a",
+    "benchmarks/full_menu_search/native.py": "0a0bcda19c7eec64ab1f6c270c8d606319bcc35bbb1f37ddd61be42e36ef2a01",
+    "benchmarks/full_menu_search/playing.py": "d2f1ae4d4d4747c090d50d57e85d5daf433908b1711f340bcd3f55d63dc40ef4",
+    "benchmarks/full_menu_search/qualify.py": "5f2f5a1f584777c112819e902cc19c0d1710160bd195574caafa82c4719d916b"
+  },
+  "plannedGameSeeds": "Frozen factorial protocol, safety 155420001 and population 155430001",
+  "weights": "results/local-full-menu-search-fit-2026-11-16-v1/player.json"
+}

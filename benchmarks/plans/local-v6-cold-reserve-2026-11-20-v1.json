@@ -1,0 +1,91 @@
+{
+  "id": "local-v6-cold-reserve-2026-11-20-v1",
+  "output": "results/local-v6-cold-reserve-2026-11-20-v1",
+  "base": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/belief.cpp",
+  "cap": 4000000,
+  "smaller": 262144,
+  "larger": 491520,
+  "cases": [
+    {
+      "id": "1798511001",
+      "side": "black",
+      "ply": 21,
+      "salt": 1799511001,
+      "prefix": "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511001/prefix.json.gz",
+      "order": [
+        "A1",
+        "B1",
+        "B2",
+        "A2",
+        "parents",
+        "wide-control"
+      ]
+    },
+    {
+      "id": "1798511008",
+      "side": "black",
+      "ply": 41,
+      "salt": 1799511008,
+      "prefix": "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511008/prefix.json.gz",
+      "order": [
+        "B1",
+        "A1",
+        "A2",
+        "B2",
+        "wide-control",
+        "parents"
+      ]
+    },
+    {
+      "id": "1798511009",
+      "side": "white",
+      "ply": 20,
+      "salt": 1798511009,
+      "prefix": "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511009/prefix.json.gz",
+      "order": [
+        "A1",
+        "B1",
+        "B2",
+        "A2",
+        "parents",
+        "wide-control"
+      ]
+    },
+    {
+      "id": "1798511020",
+      "side": "white",
+      "ply": 20,
+      "salt": 1798511020,
+      "prefix": "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511020/prefix.json.gz",
+      "order": [
+        "B1",
+        "A1",
+        "A2",
+        "B2",
+        "wide-control",
+        "parents"
+      ]
+    }
+  ],
+  "processWallSeconds": 540,
+  "compute": "macOS, serial locked native replay. No Linux strength scores. Each configuration runs in a new process. RSS measures process high water including private history, before writing canonical boards.",
+  "question": "Can cold recovery store more exact alternatives for the same anchor memory and with viable overflow latency? Compare first-generating-parent references to a direct 50-byte lossless board representation with bit planes and a packed ranked sampler.",
+  "design": "First two archived true first overflows per color in seed order; enrollment independent of game outcome. Replay only our private observations and own moves, using the native historical salt. A1/A2 are production 262144+262144. B1/B2 retain the same active ranks plus 491520 packed spares. Wide-control retains 491520 full spare boards as a truth reference for exact ordered identity. Parent audit reconstructs each native spare rank with the first compatible generating parent, encoded move and random-access parent index, measuring second-pass wall time, retained bytes, sibling degree and equality.",
+  "gates": "Require exact active + base reserve order in every pass, exact additional ranks vs equal-width native, preserved every control metadata field at the cap, and special-rule roundtrip and forced rank-collision tests. Packed: at least 1.75x reserve positions, anchor bytes <= native, max observed process RSS <=1.05x each fixture, pooled overflow time <=1.10x and none >1.30x. Parent: <=0.80x payload and reconstructing index <=10% of native update wall in every case. Failure closes that configuration for this design. Qualifying only permits fresh Linux recovery testing. Do not claim game strength or upload. Retain all failures including timeouts. No retries.",
+  "hashes": {
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/belief.cpp": "87f9c4c4e4f82ec7fd057548e509f6cff49bf511e8003453df54595c0e2f7dfa",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/v6_live_forks/controller.py": "94419385acce326c232f0f91b189348133836e4baefd50056930384c57026564",
+    "benchmarks/v6_compact_reserve/study.py": "31f0a63e36c476ff2f4164d339c930062e9b347929ffd6b5341fa41bdc14ffd0",
+    "benchmarks/v6_compact_reserve/probe.cpp": "356019443196897e9e570d38e5720b88b1ba789221fc9ead35054502e53387f6",
+    "benchmarks/v6_compact_reserve/packed.hpp": "60870fa789f8c538724be25e91ab3241e5d7fa5e92ead746aeb2865b10711ead",
+    "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511001/fork.json": "2841d7f7b74958604c7e9dd9879d5e282de6df9d9770cc25e158062a27bc3a8c",
+    "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511001/prefix.json.gz": "949b2f8b43a87d93eb47253fc6fe600f7ff2fff914b07842d0d912f937eb3719",
+    "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511008/fork.json": "ed84dd889d46da00c6d770632ac3a9170a0f859a00afb823b7a9b08138ef5567",
+    "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511008/prefix.json.gz": "274fce5846395747febea13216245225e14f383742e8918cd4bbdc2641bdee48",
+    "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511009/fork.json": "d4c04430ffb928f88e24ec20aa5d3fb61c7f777d993b1b7f8820af9a03dd36c6",
+    "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511009/prefix.json.gz": "80bd5fee8c5a74da306f660c06f840c7e6f8339ab67f02f75c83e009a7d62052",
+    "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511020/fork.json": "45a1f5334f9af6776590fc1619187f625353fc66d9bf947505ecc163ae4ec31f",
+    "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511020/prefix.json.gz": "829aca6ffe9488994981ada709d491cfc1bcf7254a27a431eb44903557496990"
+  }
+}

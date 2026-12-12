@@ -1,0 +1,49 @@
+{
+  "id": "sketch5-misty-knowledge-scope-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-02T22:04:24.545801+00:00",
+  "output": "results/sketch5-misty-knowledge-scope-2026-11-02-v1",
+  "parentManifest": "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json",
+  "parentManifestSha256": "d9fab6758897448d4436acc430f48dc1781f948111c488da1cc7b81cc40aa93f",
+  "hypothesis": "Misty adds a game-tree ply to knowledge distance; its hard k=2 filter can exclude forward descendants of retained roots. This differs from the order-2 information-set neighborhood followed by descendant closure in Obscuro B.2/C.6. Reproduce the mismatch before designing a policy change.",
+  "paper": "https://arxiv.org/html/2506.01242v2",
+  "scope": "Set construction only, not a complete reproduction of KLUSS gadgets, blueprints or safety guarantees. Synthetic graphs are semantic fixtures, not game evidence. All roots sharing our current infoset implies their forward descendants survive the order-2 set restriction; future hidden moves may still create uncertainty.",
+  "seed": 1620101,
+  "wallSeconds": 60,
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "physicalCPUs": 2,
+    "gpus": 0,
+    "addressSpaceLimitGiB": 8,
+    "concurrency": 1,
+    "nice": 10,
+    "locks": "source lock and parent compute_slot"
+  },
+  "fixtures": [
+    "seven-node unique-history chain",
+    "two disconnected five-node root chains",
+    "internal-source fork excludes ancestor and sibling under forward closure",
+    "four-root alternating information-set bridge plus isolated root",
+    "frozen native starting-board six-ply path with sibling expansions; incremental vs full mask; restricted/unrestricted deep leaf; same-mover root identity"
+  ],
+  "selectionRule": "Report all predefined fixtures. A match of the reference sets and observed Python/Rust depth exclusion supports the semantic hypothesis only. Any disagreement stops for review; no rerolls or alternative fixtures. No game or modified bot is authorized by passing this diagnostic.",
+  "stoppingRule": "One execution, 60 seconds under the lock, no builds, no Stockfish processes, no game outcomes. Preserve error and partial records on failure. Confirmation retains dispatch priority and remains unchanged.",
+  "dispatchDependency": "Do not upload or run while any other worker holds source/compute locks. Check authoritative current confirmation status first. No automatic dispatch or strength progression.",
+  "gamesAuthorized": false,
+  "candidateChanged": false,
+  "strengthEvidence": false,
+  "expectedFilesSha256": {
+    "benchmarks/misty_knowledge_scope/diagnostic.py": "66f930a1c31b44fa4dd5fccc658aad0150911e40ce54bd97cf985013058f5de1",
+    "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json": "d9fab6758897448d4436acc430f48dc1781f948111c488da1cc7b81cc40aa93f",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/misty_bridge/upstream-5ba2c31.tar.gz": "648761e3d8b7ca0186c1ce42545b53d16d6ec738b44ca40d8f2e09651dd4c0f7"
+  }
+}

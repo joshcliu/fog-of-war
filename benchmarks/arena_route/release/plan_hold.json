@@ -1,0 +1,33 @@
+{
+  "id": "arena-route-held-move-2026-11-28-v1",
+  "registeredAt": "2026-11-28",
+  "question": "Against the baseline v8-rc2, does playing the move that was preferred for the longest over the second half of the search, instead of the move preferred at the instant the search stops, score more points?",
+  "rationale": "v7 and v8 play the last solver iterate's top move. In 213 four-second searches the preferred move changed a median of 3 times and 26 or more times in one search in ten, so the move actually played can depend on the instant the clock runs out. Averaging over the second half of the search is the standard remedy for an oscillating last iterate.",
+  "intervention": "Same package in both arms (release/v8-rc8, solver pausing once, one-second searches). hold sets FOW_HOLD_CHOICE=1. Both arms log how often the two choices differ.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc8",
+  "arms": {
+    "t1": {
+      "env": {}
+    },
+    "hold": {
+      "env": {
+        "FOW_HOLD_CHOICE": "1"
+      }
+    }
+  },
+  "opponent": "Release candidate v8-rc2, the package submitted as the arena checkpoint and the owner's baseline.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+  "pairsPerArm": 200,
+  "firstSeed": 2714200001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in both arms. Natural starts. Fresh seeds.",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots, as in the arena, on Sketch5.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "stoppingRule": "Play all 800 games; arms interleaved by pair.",
+  "reading": "Compare hold with t1 on the same seed pairs. Report how often the held move differs from the last-iterate move (in t1, where it is only logged, and in hold, where it is played).",
+  "limits": "Effects under about six points will not be resolved at 400 games per arm."
+}

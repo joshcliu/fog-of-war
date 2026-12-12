@@ -1,0 +1,29 @@
+{
+  "id": "private-history-action-danger-v1",
+  "registeredBeforeFit": true,
+  "hypothesis": "Given the same native sampled risk, the last time each potential enemy attack square was seen, the piece seen there and recent private captures can distinguish which Fogitos moves expose its king. Estimate a separate probability for each native candidate.",
+  "training": [
+    "sketch5-submission-composition-2026-11-13-v1",
+    "sketch5-paired-rollouts-2026-11-14-rc1",
+    "sketch5-paired-rollouts-2026-11-14-rc2",
+    "sketch5-private-openings-2026-11-14-v1",
+    "sketch5-public-shortlist-origins-2026-11-14-v1"
+  ],
+  "diagnostic": [
+    "sketch5-king-escape-2026-11-14-rc1",
+    "sketch5-verified-escape-2026-11-14-rc2",
+    "sketch5-verified-escape-roster-2026-11-14-rc2",
+    "sketch5-before-fog-opening-2026-11-14-rc1"
+  ],
+  "prospective": [
+    "sketch5-private-danger-origins-2026-11-14-v1"
+  ],
+  "holdout": "52 fresh games with unmodified release, four safety excluded from model evaluation. Use every tournament game against both previously excluded opponent configurations. No score-based filtering. Fit once; do not refit or change parameters based on diagnostic or prospective labels.",
+  "decision": "On completed current search with matching guard digest/endpoint and full per-action exposure counts, select the played move plus up to three highest native-valued legal alternatives within 0.20 of its value, ties by UCI. Include quiet moves and all game phases. Training labels for each are the immediate capturability of our king after this legal action on the postgame referee board. At inference only candidate-side private views, legal native proposals, scores, move and board-count metadata are permitted. Never use opponent name or referee truth as features.",
+  "fit": "Learn two L2-regularized logistic residuals around the native risk, with offset logit((loss count+0.5)/(world count+1)). Include standardized native and current-view action geometry features in the first model. Add the ages and identities of last-seen possible attackers, visibility and recent capture history in the second. Equal weight per game, turn and proposed move, penalty 0.0005 per squared coefficient/2; unpenalized intercept. Train with deterministic damped Newton. Fixed mixtures or hyperparameter searches are excluded.",
+  "selector": "Keep the original unless a shortlisted move has predicted risk at least .04 lower and native risk no more than .15 higher than the original. Rank by predicted risk, descending native value, UCI. Also score the same rule using raw native risk and geometry-only predictions.",
+  "gate": "On the prospective 48 games require group-balanced Brier improvement over BOTH native risk and the current-view-only fitted model, with positive lower paired-family 95% bootstrap bounds for each. At least 12 distinct exposed turns in the evaluation set. The prospective full model must switch in at least four games, prevent more actual king exposures than it introduces, and have nonnegative net rescues separately for both opponents. These are one-ply labels only. If passed, package the exact predictor and stress test that package at 180+2 against the strongest release and two frozen styles before confirmation and replication. Any failure retains the model as an experimental component only.",
+  "resources": "Client computes the fixed offline feature extraction in up to 10 independent local CPU workers under one compute lock with BLAS threads limited to one. Concurrent Sketch5 full games use up to 24 four-logical-CPU lanes and a 64 GiB aggregate RSS watchdog. GPU is unnecessary for this small convex fit.",
+  "statistics": "Group colors by opponent and seed within cohort; resample paired families within cohort and opponent with replacement for 5000 draws, fixed seed 114350011. Report CIs for Brier and realized selector exposures vs the unchanged move. Previously inspected cohorts are transfer diagnostics only.",
+  "output": "results/private-history-action-danger-v1"
+}

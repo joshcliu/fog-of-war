@@ -1,0 +1,57 @@
+{
+  "package": "dist/fogitos-deadline-reserve-rc1.zip",
+  "engine": "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14",
+  "resources": {
+    "maximumWorkers": 32,
+    "reserveGiB": 32,
+    "rssGateGiB": 8,
+    "placementSampleSeconds": 1
+  },
+  "remoteHashes": {
+    "dist/fogitos-deadline-reserve-rc1.zip": "a105fa03ba34c20e0fd9fa4b7e10ed48fdc1fcd636730af2133b5fa4f1267dd8",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14": "165241d4bd9ba53b28a24b2469e329cd3eed5fdbda7abbb16856ab136f60db37"
+  },
+  "id": "sketch5-rc1-recapture-2026-11-19-v1",
+  "output": "results/sketch5-rc1-recapture-2026-11-19-v1",
+  "packets": "benchmarks/plans/sketch5-rc1-recapture-2026-11-19-v1-packets.json",
+  "design": {
+    "id": "local-rc1-recapture-2026-11-19-v1",
+    "question": "After our more expensive piece takes a cheaper target, does our search represent a defender who can recapture? Can an opponent-private recapture policy supply useful replies where the tree has no reply strategy?",
+    "rc1": "dist/fogitos-deadline-reserve-rc1.zip",
+    "publicRoster": "results/local-rc1-first-material-lead-2026-11-19-v1/roster.json",
+    "public": "Use the cached public roster only. Score a decision when a nonking piece worth at least 2 points more takes a visible cheaper piece without promotion or en passant, play continues and the opposing side can take it back on the landing square. Up to 8 hash-ordered turns per game. The model sees only the defender's private post-capture board and the known square of the lost piece. Split by entire eight-ply opening, 3/4 training and 1/4 held out, equal weight to each eligible game. Offline evaluation conditions on the reply actually being possible. Uniform always-impossible and immediate-terminal branches have zero probability of a recapture.",
+    "model": "Fit two fixed logistic regressions, regularization 0.01 except intercept, no sweep. Simple model uses value of the offered piece, value of cheapest possible recapturer, number of attackers. Full model adds value after a same-square exchange of up to four captures with optional stopping on the pieces visible to the defender (king liability 12), and best gross material of a visible other ordinary capture. Ray attacks and x-rays update between takes. This is a heuristic for the defender, not perfect-information exchange search. Fit using game-equal binary log loss. Seal before Linux labels.",
+    "linux": "Use archived original RC1 turns from the 50 fresh head-to-head games against submitted v5 and the two 72-game historical panels. Up to 24 games per opponent panel, at most 2 per original seed per panel, at most three private capture decisions per game from own turns 4 to 23. Game and turn ranking by fixed SHA256. Require the prefix through each queried turn to have ordinary search, positive exact private counts at most 65536 and no cap crossing. Eligibility uses the private action and visible piece prices only; no knowledge of any recapture, defender board or outcome. The Linux RC1 worker gets only its own observations, previous played moves, banks, hash seed and focal hypothetical action. Replay normal timed searches; record agreement with historical choice and verify all exact belief counts. No historical reply or truth enters search.",
+    "forecasts": "Normalize actual-information-set root weights from gadget reach times group chance, falling back to equal current-root weights only if total is zero (report). Read the opponent's current strategy wherever its complete private-history information set is known, even if that particular node has not been expanded. Remaining reachable nonterminal nodes use uniform legal replies for control and the frozen full private recapture model for candidate. Also report the all-root private model, uniform distinct compatible board recapture availability, weighted root availability, solved probability mass, available-but-uncovered mass, and losses of coverage on actual recaptures. Forecasts sealed before historical actual replies are read. Exclude a next-turn forfeit with no reply as unobservable, report it separately. Native terminal states return zero. Report game-averaged scores, observed recapture frequency and seed-cluster paired interval per panel. Upstream archive games were used in other studies; potential source selection bias is explicit.",
+    "gate": "Pass only if public held-out game-averaged Brier score improves over the simple model, and both Linux panels contain at least 12 distinct games with an actual reply and at least 5 observed recaptures, each panel improves over the native-plus-uniform control in mean Brier by at least 0.005 and its 95% seed-cluster bootstrap upper bound on the difference is below zero. Passing qualifies a separate fixed-candidate integration in fresh games. Otherwise close the proposed replacement; no threshold retuning or same-data rerolls.",
+    "resources": "Parallel CPU only, under compute locks. At most 32 disjoint four-thread lanes on Sketch5, RSS 8 GiB per worker, reserve 32 GiB. Private prefix timeout 240 seconds. Local fit and referee verification are separate from Linux native decision measurements. Frozen ZIP and defaults unchanged.",
+    "weights": {
+      "p": 1,
+      "n": 3,
+      "b": 3,
+      "r": 5,
+      "q": 9,
+      "k": 12
+    }
+  },
+  "hashes": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/resources.py": "5170949181b74fc761a7790b0921b4359bdd6a5c826c7091d841c83bd5f7e334",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/guard_monotonic_games/run.py": "14720a68ffff88f40b0f199d10307cedf2fc679713774e86e626b91e0ca1b798",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "8cf05519572bfa83ee92d0f5526991dabeddbead821e38961ff578911f86df6a",
+    "benchmarks/misty_thp/launch.py": "0b23eca5763ffe0f8e3f1cf2e25b925b3aa982a0a8e64998f00096789bb3e3b3",
+    "benchmarks/paper_clock/package.py": "e9c8dac387ba090ca4d666f441e30289188bcef4c34117e9d9823d6cdbd0162e",
+    "benchmarks/paper_clock/study.py": "7eebd9cb237d2254278d79dbbb0d5fc6c22c298b74d34de71729311d693a19ff",
+    "benchmarks/v5_deadline_reserve/player.py": "75e573f90c495459b8f3d0c8bcaabb9b37b05aa8f2e89aaa6a8d1caa9b64fed0",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "benchmarks/rc1_view_forecast/study.py": "0b4c9506ae777c0caecb84f1e8b1db969c5326a261374609ac5cfbed28348099",
+    "benchmarks/rc1_reply_posterior/integration.py": "75dd4a4517b7d2719e5101cda396e3288af5090ee73fbee24d5a7e1a0fa9f7f1",
+    "benchmarks/plans/sketch5-rc1-recapture-2026-11-19-v1-packets.json": "a05f22bed4728d88647d78dbb9f48989f99cdc7c5cd9b420547a8b7158ccf175",
+    "benchmarks/plans/local-rc1-recapture-2026-11-19-v1.json": "2ad525b8e8391b0574b52e9038801279508fd69c7d119b699c7e26b76b0b622c",
+    "benchmarks/rc1_recapture_policy/study.py": "96cabfe7a063c3319c67a38f157126d39862e9c54bd7d1b7e1e8f32312088594",
+    "benchmarks/rc1_recapture_policy/readout.hpp": "71b60ca5cc753827991dda53f290d92f3b6828e2b3e991d4f5fc6d8dc92da0e6",
+    "benchmarks/rc1_recapture_policy/enroll.py": "56fc7385f2035411294c5002240805f6abe66c41d94aa00d2c7b086f52408abe",
+    "benchmarks/rc1_exchange_value/first_lead.py": "b7f77de3f99ae1b2bb95bfa2c3c9fe24ff8b002ebde8777fbfc91b64820b5191"
+  }
+}

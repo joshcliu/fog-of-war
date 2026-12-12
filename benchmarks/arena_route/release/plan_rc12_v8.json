@@ -1,0 +1,29 @@
+{
+  "registeredAt": "2026-11-29",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors. Natural starts. Fresh seeds, used in no earlier study.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc12",
+  "id": "arena-route-rc12-v8-2026-11-29-v1",
+  "question": "How does packaged v11-rc12 score against v8-rc2? Marks: v10 73.2% (200), v11-rc2 79.0% (200), v11-rc13 70.5% (100).",
+  "rationale": "v11-rc12 (v11-rc2 with engine values in the belief at doubled terms, worker fast54) has only offline evidence. v11-rc13 adds attack credit 0.3 to it and scores 61.0% against v10, 53.5% against v9-rc3 and 70.5% against v8-rc2 where v11-rc2 scores 52.6%, 60.0% and 79.0%: against v9 and v8 it catches fewer attacked kings than rc2 did (0.20 and 0.28 a game against 0.275 and 0.375). Playing rc12 as packaged separates what the engine values do from what the attack credit does.",
+  "intervention": "release/v11-rc12 as packaged.",
+  "arms": {
+    "rc12": {
+      "env": {}
+    }
+  },
+  "opponent": "Release candidate v8-rc2 as uploaded by the owner (arena v8).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+  "pairsPerArm": 50,
+  "firstSeed": 2756000001,
+  "stoppingRule": "Play all 100 games.",
+  "reading": "Points with a paired bootstrap interval; both sides measured with analysis/study_sides.py beside the same measures for v11-rc2 and v11-rc13.",
+  "selection": "rc12 is a candidate for the owner if it is not below v11-rc2 against any of the three.",
+  "limits": "The opponents are our own bots."
+}

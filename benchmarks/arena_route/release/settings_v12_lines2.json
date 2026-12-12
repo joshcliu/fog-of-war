@@ -1,0 +1,9 @@
+{
+ "defaults": {
+  "FOW_OPENING_LINES": "1"
+ },
+ "notes": "**Opening lines, second set (screen package, not a candidate).** `player.py` as in v12-rc2 with four changes: `FOW_LINE_WHITE` and `FOW_LINE_BLACK` fix the line of a colour (a3, a4, b, q; e, d) for a study; after 1.d4 d5 2.c4 dxc4 the queen checks from a4; line a4 goes on with cxd5 when it sees a pawn on c6 (the pawn that retakes leaves the diagonal to e8); the new line q brings the queen to e3 by d2 before c4; line d plays the queen to a5 only when its own d5 pawn is blocked (a man on d4).",
+ "files": {
+  "player.py": "/mnt/md0/jcliu/fow-arena-route/src/release/v12_lines/player.py"
+ }
+}

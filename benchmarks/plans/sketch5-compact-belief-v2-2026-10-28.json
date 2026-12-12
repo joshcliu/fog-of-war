@@ -1,0 +1,110 @@
+{
+  "id": "sketch5-compact-belief-v2",
+  "output": "results/sketch5-compact-belief-2026-10-28-v2",
+  "authorization": "User requested implementation of compact partial-belief ideas and a 24-game test.",
+  "baseline": "results/sketch5-2026-10-25/incumbent",
+  "candidateFlag": "--compact-backup",
+  "hypothesis": "An always-updated conservative piece-location abstraction can provide useful board evaluations after sampled exact belief depletion, rather than permanently returning to the visible-only heuristic.",
+  "fidelity": "First bounded subset of docs/compact-belief-search-design-2026-10-28.md: persistent square/type possibility sets, current facts, conservative king escape guard, separately labelled approximate completions and atomic root-action evaluation. One-ply root search with native terminal checks and frozen depth1 Stockfish leaves. No three-ply continuation solver, calibrated posterior, recent-history witness, full-history reconstruction or guarantee of general robustness is claimed.",
+  "mechanism": {
+    "tracker": "Start from initial enemy locations; propagate may-stay/may-move unions on each opponent observation using only certain blockers; intersect exact current observations. Include pawn promotions, en passant capture effects and permissive castling. Track exact enemy total and type-count intervals accounting for possible promotions. A vanished non-pawn own piece requires enemy occupancy at its square for this observation. Never derive certainty from sampled particles.",
+    "completion": "Up to64 ordinary and16 threat-directed completions using randomized bounded backtracking. Required current occupancy, counts, own pieces, exact visibility mask and root legal actions must match. Metadata: own castling rights/observable EP exact; enemy rights zero, halfmove zero, true ply retained. These are approximation choices, not historical facts. No completion enters the exact pool.",
+    "search": "Evaluate every root action in a complete scenario as one atomic batch. Publish only after an ordinary batch. Score=0.8*ordinary mean+0.2*minimum over completed ordinary and stress scenarios, from our perspective. Equal proposal weights are an engineering convention, not posterior probabilities. Root choice is common to every world; no world-dependent future choices are made.",
+    "safety": "If any legal action has no possible immediate king attacker under the over-approximated piece map, restrict both knowledge-only and scored choices to those actions. Otherwise all actions remain eligible; uncertainty is not declared forced loss.",
+    "deadline": "Only on the existing fallback path. At most min(1 second, remaining total-turn time minus50ms), 20percent completion generation and80percent evaluation. All actions evaluated equally per committed scenario. Preserve last completed current-turn policy after interruption. No inherited old policy or extra total-turn allowance.",
+    "independence": "Frozen Linux Adaptive successful search/controller untouched, no other experimental flags. Compact tracking always active only under opt-in flag. Prior scores/fixtures not pooled."
+  },
+  "preflight": {
+    "maxSeconds": 2400,
+    "requirements": [
+      "native regressions",
+      "default-off fixed-work parity",
+      "small-position exhaustive transition containment, both colors and special moves",
+      "deadline atomic publication and legal action tests",
+      "fresh randomized private-history containment audit",
+      "authentic private-stream completion and legal-set audit",
+      "selection and clock audit tests"
+    ]
+  },
+  "diagnostic": {
+    "seeds": [
+      83301,
+      83302,
+      83303,
+      83304,
+      83305,
+      83306
+    ],
+    "plies": 60,
+    "solvePlies": [
+      16,
+      32,
+      48
+    ],
+    "sliceSeconds": 0.3,
+    "authentic": [
+      {
+        "source": "results/sketch5-belief-preservation-2026-10-27/matches/screen-exact-81805/game/81805-white.json",
+        "color": "white",
+        "sha256": "6f4dc0268cc8f00f1db2009ece91303fd70d1f32f4f941b88e21f05950d3636d"
+      },
+      {
+        "source": "results/sketch5-belief-preservation-2026-10-27/matches/screen-exact-81807/game/81807-black.json",
+        "color": "black",
+        "sha256": "cf92cfd16a6e2fd2badfe5d8044274fb1a18754a8aa02f3a44c8a263b137f793"
+      },
+      {
+        "source": "results/sketch5-belief-preservation-2026-10-27/matches/screen-backlog-82010/game/82010-white.json",
+        "color": "white",
+        "sha256": "c14fdcda590c3536aba1214b87d7cad803feff84abc350375549c030e2705055"
+      },
+      {
+        "source": "results/sketch5-belief-preservation-2026-10-27/matches/screen-backlog-82012/game/82012-black.json",
+        "color": "black",
+        "sha256": "3cdfbaf609b51d019a301fdf56d2c3684acfd8ce82e6f6b0ddb30c8216af9342"
+      }
+    ],
+    "gate": "Zero lost true piece domains, count-bound errors, exact visibility/action mismatches, missed certified escapes or policy/deadline inconsistencies. At least one complete evaluated ordinary scenario on at least half sampled decisions, including at least one authentic late-game endpoint. No replacement traces or seed rerolls. Truth used only by independent outer audit after private-input decisions."
+  },
+  "safety": {
+    "games": 8,
+    "seedStart": 83401,
+    "baseSeconds": 5,
+    "incrementSeconds": 0.05,
+    "gate": "All8 complete, zero forfeits either side, zero integrity/provenance/clock errors. Scores diagnostic only."
+  },
+  "screen": {
+    "games": 24,
+    "seedStart": 83501,
+    "baseSeconds": 180,
+    "incrementSeconds": 2,
+    "gate": "All24 balanced-color games, >=15 points, zero forfeits both sides and clean clock/provenance audits. No early outcome stopping."
+  },
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "addressSpaceGiB": 8,
+    "timedLanes": 1,
+    "hardWallSeconds": 14400,
+    "maxPairSeconds": 1800,
+    "maxGames": 32,
+    "worlds": 256,
+    "retained": 4096,
+    "capacity": 1000000,
+    "searchSeconds": 1,
+    "turnSlackSeconds": 0.35,
+    "backupSlackSeconds": 0.15
+  },
+  "stopping": "Unique output and claim; fail closed, retain failed diagnostics/partial games. Implementation repairs use a new version/output and fresh validation seeds. No automatic confirmation, default promotion, source upload while jobs run or arena upload.",
+  "repairOf": {
+    "version": "v1",
+    "result": "Native regressions and exhaustive tracker transitions passed; completion generation unit assertion failed before diagnostic/game stages. No strength games launched.",
+    "bug": "Fallback candidates used generator order while native actions() used sorted UCI order; equality check falsely rejected valid completions. Search value batches also needed the same canonical order.",
+    "repair": "Sort completion legal actions and root score/action batches by UCI; add per-index regression; archive support sources before builds."
+  }
+}

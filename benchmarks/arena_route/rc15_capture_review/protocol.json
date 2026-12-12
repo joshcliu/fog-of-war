@@ -1,0 +1,68 @@
+{
+  "id": "rc15-capture-review-20261201-v1",
+  "name": "Fogitos v11-RC15 · capture review",
+  "base": "v11-rc12c",
+  "opponentHashes": {
+    "v10-rc19": "66d5a0bff1896b72e1ae133add16dc5d975c4fcb5f8194386beae478d0fdf9d9",
+    "v9-rc3": "2087562aedde03aea2b7232d6a5176d5c13faa213bc4f23e7c61a8873efa2a56",
+    "v8-rc2": "8fee449a4e142900e64a89a330d42280c55298253c64438e41ca2d2c7d7c5f61"
+  },
+  "baseSHA256": "e52e9c333c926f580224cb5f3aeebc6c40a16fb3120261575af5eca85b5497ad",
+  "seed": 3931000001,
+  "pairs": 40,
+  "lanes": 24,
+  "opponentSeedOffset": 1000000,
+  "safety": {
+    "v10-rc19": {
+      "pairs": 2,
+      "firstSeed": 3934000001,
+      "arms": [
+        "base",
+        "review"
+      ]
+    }
+  },
+  "screen": {
+    "v10-rc19": {
+      "pairs": 12,
+      "firstSeed": 3937000001,
+      "arms": [
+        "base",
+        "review"
+      ]
+    }
+  },
+  "panels": {
+    "v10-rc19": {
+      "pairs": 100,
+      "firstSeed": 3940000001,
+      "arms": [
+        "base",
+        "review"
+      ]
+    },
+    "v9-rc3": {
+      "pairs": 50,
+      "firstSeed": 3943000001,
+      "arms": [
+        "base",
+        "review"
+      ]
+    },
+    "v8-rc2": {
+      "pairs": 50,
+      "firstSeed": 3946000001,
+      "arms": [
+        "base",
+        "review"
+      ]
+    }
+  },
+  "rationale": "In a separate 200-game RC12 ordinary-clock panel the first hidden recapture still costing at least two pawns after our reply appeared in 30 games, 19 as Black and 11 as White. Include both colors, all natural starts and all outcomes.",
+  "candidate": "Start from the hash-locked RC12c ordinary clock. When legal moves include a plausible costly piece capture and bank is at least 20s, reserve up to 80 ms from the search allowance. Once the ordinary decision and king check are available, compare the chosen capture and up to two best solver alternatives within 0.12 signed units. Only if the normal king check completed over the entire belief and left the default move intact. Eligibility uses a visible non-king victim and a higher-valued non-king capturer, excluding promotions and en passant. Charge both visible and hidden king exposure separately through the inherited king safeguard. Estimate lost material from hidden-source recaptures and our best immediate safe retake on that square, using the same rule on each alternative (including quiet destinations). Ignore lines in which either side has an immediate king capture, and exclude an alternative with increased whole-belief king risk. Credit only the excess over loss already represented among the search roots. Re-rank using search value minus 0.08 per missing expected pawn; a change requires at least 0.10 pawn underestimation and a corrected advantage above 0.01. Static exchange is a three-ply local minimax proxy, not a full-board engine verdict.",
+  "resources": "All compatible worlds up to 2048. Above that use 2048 systematic probability-proportional-to-weight draws with a separate deterministic offset. Measure searched worlds with their normalized realized reach. Check time throughout, accept only complete comparisons. Identical 180+2 clocks. Up to 24 available leased two-core/four-thread lanes, 8 GiB per process, smaller when busy. Reserve is charged whenever eligible even if no change.",
+  "controls": "FOW_CAPTURE_REVIEW 0 off; 1 records proposals without playing them (fork lab); 2 plays them (new ZIP). Verify parent package and manifest, native fixed-round flag-off parity, tactical fixtures, exact zip arena launches on each seat, integrity of both white and black equal-move fork fixtures. No publication.",
+  "fork": "80 fresh games (40 paired seeds) against v10 with stable role seeds and opposite colors. First changed choice, before seeing the reply, fork the identical private prefix and charged clocks. Compare ordinary and proposed move once, then continue with the same shadow RC12c policy. Includes unsupported triggers and no-change games as shared outcomes. Count gained/cost/tied and change in outright wins; report unconditional paired bootstrap interval. Advance if >=8 actual forks, >=4 net game points over 80, more outright wins, clean provenance and zero forfeits.",
+  "qualification": "Black and White get the identical rule. Exact ZIP passes arena-format preflight plus 8 safety games. A qualifying fork study unlocks a 24/game per arm screen on matched seeds vs v10. Advance with candidate >=15/24, positive matched point gain and zero failures. The fresh field study compares actual packaged RC15 against frozen RC12c on matched colors/seeds vs v10 (200 per arm), v9 and v8 (100 each). Require >=60% candidate points and paired 95% interval lower bound >50% against v10, positive weighted uplift with lower 95% bound >0 (50/25/25), no field point-score regression >5pp on either v9/v8, minimum bank >=10s and zero forfeits/errors. 65–70% against v10 is the stretch goal. Fresh replication before release. A validated playable ZIP is experimental until those gates pass. Stop on infrastructure/provenance error, retain every completed/failed slot, no rerolls.",
+  "secondHypothesis": "After this trial, test repetition only when a non-repeating move is credible and a material edge survives across private worlds. Separate RC12c ablation. Fork the first eligible repeat vs an alternative before observing the response, preserving clocks and both private histories. Reject if lost draws offset new wins; do not stack on RC15 before causal evidence."
+}

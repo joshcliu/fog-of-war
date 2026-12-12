@@ -1,0 +1,6 @@
+{
+  "scope": "Use every ordinary RC1 decision in its closed two-opponent 48-game screen, including wins and draws. Identify the originally chosen release move from live telemetry. Preserve weakly supported, mismatching and absent records. All final-position classifications are retrospective.",
+  "question": "How often does the native scan detect risk which the small emergency lookahead never samples? Which stage prevents a legal actual-board escape?",
+  "method": "For each parent with positive original risk on the full completed native scan re-create the exact first eight search roots under the archived seed and information. Compare original and (if available) the one lower-risk proposed move. Count first-move immediate king exposure across those roots and across the full distinct search root list after matching private observation and legal menu. Independently check the same moves on the actual board after all private signals are saved. Record exposure avoidable with any legal action, eligible alternative, legals mismatch, selected proposal. Report nonterminal cases for context. This is a diagnostic of support and screening. No recalibration, tuning or game selection from terminal results.",
+  "output": "results/king-escape-rc1-sampling-audit.json"
+}

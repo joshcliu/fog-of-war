@@ -1,0 +1,59 @@
+{
+  "id": "sketch5-rc13-hidden-exits-2026-11-29-v1",
+  "target": "70% game points against submitted v10-RC19. Control is the exact v11-RC13 package against the same v10.",
+  "hypothesis": "RC13 rewards a hidden check. A hidden attacker covering a seemingly safe king step can win a game before a direct check is ever made. In the existing A3 replay archive v10 stepped onto unseen attacks on 46 of 1732 king steps after move 15. This is a target-specific hypothesis.",
+  "flag": "FOW_HIDDEN_EXIT_CREDIT=0.15",
+  "treatment": "Quiet child of our move only, neither direct check nor terminal. From the hypothetical defender pre-move view, exclude adjacent ordinary king steps under any visible attack, then count the remaining destinations under an unseen attack, after vacating the king square. No castling or assumed opponent policy. Add 0.15 times hidden / max(2, plausible) times remaining distance to a win. This is a heuristic, not a probability. RC13 direct attack score unchanged. Same rule in both native expansion paths.",
+  "packages": {
+    "v11-rc13": "7eae093c107873334381d59cd0f8d1523ba81574a06f3925bc67e70525e8dade",
+    "v10-rc19": "66d5a0bff1896b72e1ae133add16dc5d975c4fcb5f8194386beae478d0fdf9d9"
+  },
+  "budget": "Same CPUs, adaptive 8s maximum search, clock, model and private move interface. Only currently available lanes on node 1, 2 physical cores and both SMT threads per game. Fixed one treatment, no parameter sweep.",
+  "diagnostic": "Verify package zip+contents, independent legal-king-step and reply oracle across >=5000 boards both seats, >=100 positive. Default-off decision, strategy and work parity on 3 private fixed-work decisions. Two short-clock safety games, nonzero treatment and zero forfeits. Diagnostic only.",
+  "stages": {
+    "safety": {
+      "pairs": 1,
+      "seed": 3217130001,
+      "clock": [
+        12,
+        0.25
+      ],
+      "arms": [
+        "exits"
+      ]
+    },
+    "screen": {
+      "pairs": 12,
+      "seed": 3217140001,
+      "clock": [
+        180,
+        2
+      ],
+      "arms": [
+        "parent",
+        "exits"
+      ]
+    },
+    "confirmation": {
+      "pairs": 100,
+      "seed": 3217150001,
+      "clock": [
+        180,
+        2
+      ],
+      "arms": [
+        "parent",
+        "exits"
+      ]
+    }
+  },
+  "design": "Natural start, fresh bot seed pair (+1000000 for opponent) shared across arms and both seat swaps, not forced distinct opening positions. Log root/reply telemetry, time, forfeits, points, W/D/L and pair-bootstrap intervals and paired uplift.",
+  "selection": "Complete every game in a stage once. To qualify for fresh replication, exits >=17/24, exceeds parent, no forfeits on either arm. Confirmation requires >=140/200, paired 95% lower limit for uplift over parent >0, zero forfeits. This is a point estimate criterion, not a 70% CI lower bound. No automatic release. Stop on infrastructure failures. No seed rerolls.",
+  "hashes": {
+    "benchmarks/rc13_hidden_exits/geometry.cpp": "0f7e2f4f030ce5316a9fe14579635671fc4e5e015f49190e4cc12c1845262b0b",
+    "benchmarks/rc13_hidden_exits/hidden_exits.hpp": "714fd48cbe2d557e38f588a9e8219aed1f92c0c2d30dae9376e9f50c32063a97",
+    "benchmarks/rc13_hidden_exits/study.py": "409937abc64a50c3570602900a8177d7ba6ccfef9fe7b64a655d639edc04f5a9",
+    "benchmarks/rc13_hidden_exits/native.patch": "83692f0c19a2a8846fd43aa9217b5dd00876ab52c1ff827457398cd315c35aaf",
+    "benchmarks/v10_tactical_extension/parity.py": "084fb2b8b7eecbed3caadcec0ac45cd19216277893f794f6c88e0e2c9f2ab4b3"
+  }
+}

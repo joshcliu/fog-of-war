@@ -1,0 +1,64 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponent": "release/v12-def: rc9 with its opening lines off, playing in the fog; an opponent of our own strength, closest of our yardsticks to the teams ranked 8 to 40 against which the live bot drops 66% of its points.",
+ "registeredAt": "2026-12-10",
+ "id": "arena-route-v12-run-def-2026-12-10-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rn",
+ "arms": {
+  "R11": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rn"
+  },
+  "RN10": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_LEAF_RUN": "0.10"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rn"
+  },
+  "RN10B": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_LEAF_RUN": "0.10",
+    "FOW_LEAF_RUN_THEIRS": "0.10"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rn"
+  },
+  "RN25B": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_LEAF_RUN": "0.25",
+    "FOW_LEAF_RUN_THEIRS": "0.25"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rn"
+  },
+  "ALL": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_LEAF_SHELTER": "0.12",
+    "FOW_LEAF_SHELTER_THEIRS": "0.12",
+    "FOW_LEAF_RUN": "0.10",
+    "FOW_LEAF_RUN_THEIRS": "0.10"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rn"
+  }
+ },
+ "pairsPerArm": 50,
+ "firstSeed": 2988000001,
+ "question": "Does a credit for our advanced pawns that the opponent does not see, with or without a price on theirs, win long games (more first promotions, fewer of theirs, fewer draws by repetition), and does it add to the fog shelter?",
+ "rationale": "Written at 05:25 UTC on 2026-12-10 before any game; the board-told shelter screen is playing and unread. What points to it (analysis/promotion_record.py, pawn_race_value.py, lead_origin.py, the arena record by rank band, all read today): the live build's last 200 arena games hold 45 losses, 29 past 100 plies, and 20 draws by repetition; of 35 saved long losses 24 were level in material at ply 100 and the opponent promoted in 14 against 2 for us; in games reaching ply 80 the first side to promote scores 82 to 100% for every team (Fogitos v11: first in 21% of them at 86%, the opponent in 18% at 11%, neither in 61% at 42%; our own R11 against release/v12-def: 20% at 89%, 17% at 21%, 63% at 46%), and 70 to 88% of those pawns were out of the other side's sight the move before; at exactly level material the side with more advanced passed pawns scores 55 to 63% in our studies. Cause proposed: the search's opponent replies knowing where our men are and every leaf is valued with the board in sight for both, so a pawn the real opponent cannot see is worth only what a watched one is; and with no target in view the bot repeats where a pawn move would be progress. Not shown: that the first promotion causes the win (a side that is winning also promotes). Worker fast90 (fast_eval/run_install.py, sha256 fb379b55...dce4; brain f28c0bf2...774f; package release/v12-rn with rc11's settings, zip 026fe1ce...0644): FOW_LEAF_RUN=r adds r * (1 - v) * units to a leaf, units over our pawns three or more steps on (0.2, 0.5, 1; x0.4 not passed; x0.3 blocked; x0.25 if the opponent sees it), scaled by the stage (silent while the opponent's pieces add up to 20 points or more, full at 8 or fewer); FOW_LEAF_RUN_THEIRS=t takes t * (1 + v) * units of their pawns, read from their side. Arms: R11; RN10 (ours, 0.10); RN10B (both, 0.10); RN25B (both, 0.25); ALL (RN10B with FOW_LEAF_SHELTER=0.12 and FOW_LEAF_SHELTER_THEIRS=0.12, the candidate mix, chosen before the board-told shelter screen is read). Every arm with the truth observer.",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5. Runner: src/runner.py, 62 lanes, started by src/queue-run.sh when the board-told shelter screen has ended and an eight-game smoke is clean; the speed rule applies.",
+ "stopping": "All pairs are played (500 games). The host script stops the runner if the opponent's speed over games started in the last ten minutes (at least 20) is under 1,100 expansions per search second twice in a row; that is recorded as an early stop.",
+ "reading": "In this order. (1) First moves by colour per arm (src/first_moves.py): the stage gate should leave them as R11's. (2) Mechanism: in games reaching ply 80, the share where we promote first, where the opponent does, where nobody does, and the score in each (src/analysis/promotion_record.py RUN/games); draws and their reasons; mean runUnits by ply band; open lines and blind king losses for ALL (arena_blind_exposure.py). (3) Scores as paired differences from R11 with intervals, failures, clocks, speed, by colour.",
+ "decision": "An arm at +8 or more gets 100 fresh pairs before it is called a gain. The next release candidate (rc10's base: Black's opening line and the no-repeat rule) takes ALL if ALL is +3 or more over R11 and not more than 5 below the best runner-only arm; otherwise the best runner-only arm at +3 or more with its mechanism shown (our first promotions up, or theirs down, by five points of the games reaching ply 80), joined to the shelter only if the shelter line's own rule (logged 04:57 UTC) carries it; no arm at +3: the runner term is closed at these doses and the candidate is decided by the shelter line alone. An arm at -8 or below is closed. Whatever is packaged is confirmed from its zip beside rc10 against release/v12-def and the board-told opponent before it is offered; nothing is uploaded by me.",
+ "limits": "50 pairs resolve about twelve points; four arms against one reference, so the best of four flatters. Our own family as opponent: it sees our men better than mid-table arena teams do, which may understate a term that lives on not being seen."
+}

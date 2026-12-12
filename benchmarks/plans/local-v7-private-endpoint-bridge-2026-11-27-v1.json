@@ -1,0 +1,37 @@
+{
+  "id": "local-v7-private-endpoint-bridge-2026-11-27-v1",
+  "pins": {
+    "benchmarks/v7_fixed_opponent/bridge_check.py": "c00b307de3c5a5c08a144caabb8b06f99334526e940e0bc4e5ed60a87712af74",
+    "benchmarks/v7_fixed_opponent/bridge.py": "d50f59d6218450b7c9cad2a7d8d5518ec4711c163d84767c82dc5c77547e1895",
+    "benchmarks/v7_fixed_opponent/linked_replies.py": "7d89ec9bc70f7030057c8327cde1d46fcad7d14380e5a8d1c479041ccf6c0a6a",
+    "benchmarks/v7_shadow_reply/forecast.py": "c31a55591afeff4e783ab16669ebc4dfde1d3ceca57eb6ed39971c84a30bd2c1",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/plans/local-v7-linked-private-replies-2026-11-27-v1.json": "a2b1f80dab04fe38088167314d051e02bcb6f79bcbd8612928df28039ea53e43"
+  },
+  "fixtures": [
+    {
+      "seat": "white",
+      "moves": [
+        "g1f3",
+        "g8f6",
+        "g2g3",
+        "b8c6"
+      ]
+    },
+    {
+      "seat": "black",
+      "moves": [
+        "b1c3",
+        "d7d5",
+        "g1f3"
+      ]
+    }
+  ],
+  "seed": 3653100012,
+  "expansions": 128,
+  "particles": 128,
+  "reference": 2000,
+  "extraEndpoints": 8,
+  "design": "Freeze two opening fixtures with two hidden enemy moves each. Exhaustively reconstruct each acting private history under the course rules. Test the specified position plus the first eight other exact endpoint FENs ordered by SHA-256. The ordinary proposal uses 128 weighted trajectories once per private input. The bridge spends at most 128 node expansions separately per requested endpoint. These are distinct budgets. Compare every returned defender transcript and its conditional weight to the exhaustive set. Include a zero-budget refusal and an endpoint of the right ply with incompatible piece layout. No native workers, games, or playing strength claim.",
+  "gate": "At least one extra recovered endpoint in each attacking color, identical complete supports and conditional weights on all completed enumerations, empty answers for incomplete work, and complete correct exclusion of the incompatible fixture. Never infer a negative witness from an exhausted computation."
+}

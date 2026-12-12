@@ -1,0 +1,11 @@
+{
+  "question": "Can previously unused turn time plausibly support an independent 32-board verification search on a nontrivial share of real midgame decisions?",
+  "sample": "All 48 normal-clock Compiled Reach RC1 evaluation games, all actor turns from ply 16 onward. Filter on a completed current belief larger than 32, source search with healthy UCI, legal current input and output, and a current guard with at least two distinct evaluated legal actions. The 16 private width cases came from different seed families. This follow-up is descriptive about runtime capacity. No assumption that an independent second search produces the same duration.",
+  "rule": "Count a turn if budgetSeconds minus decisionSeconds is at least decisionSeconds plus 0.25 seconds. This charges the entire previous decision (including its guard) as the estimate of a second decision and holds back 250ms slack. Use only the first decision's observed time in its post-hoc budget analysis. At implementation, the second solve must actually start only after first returns and only before the original absolute deadline minus a reserve, and never lose the first complete policy.",
+  "gate": "At least 10% of eligible midgame turns and at least eight games per opponent with one qualifying opportunity. Allows a separate fresh private two-sample diagnostic only; no strength or upload claim. Count emergencies and missing/failed checks in coverage.",
+  "inputs": [
+    "results/compiled-reach-match-review-rc1.json",
+    "results/sketch5-compiled-reach-games-2026-11-14-rc1/protocol.json"
+  ],
+  "output": "results/compiled-second-look-budget-rc1.json"
+}

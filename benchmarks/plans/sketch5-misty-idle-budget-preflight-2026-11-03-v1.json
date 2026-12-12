@@ -1,0 +1,57 @@
+{
+  "id": "sketch5-misty-idle-budget-preflight-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-03T08:20:06.414266+00:00",
+  "output": "results/sketch5-misty-idle-budget-preflight-2026-11-03-v1",
+  "afterJob": "sketch5-misty-idle-budget-probe-v1",
+  "probeSummary": "results/sketch5-misty-idle-budget-probe-2026-11-03-v1/summary.json",
+  "manifest": "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json",
+  "frozenIdentity": "results/sketch5-misty-resolve-throughout-games-2026-11-02-v1/frozen-candidate.json",
+  "runner": "benchmarks/misty_idle_budget/checks.py",
+  "hypothesis": "Implement the passed conditional continuation mechanism without changing the frozen native enumerator or overall turn budget. These controls validate branch behavior, cancellation and default delegation before full matched search parity and fresh games.",
+  "flags": [
+    "--idle-belief-budget",
+    "--resolve-throughout",
+    "--bounded",
+    "--king-guard",
+    "--deadline-contract",
+    "--coalesced-kluss"
+  ],
+  "policy": "After ordinary belief allowance, continue only if size0andunfinished. Stop on first current output, completion or same total allowance minus existing commit reserve and1second search reserve. No extra seeds, sampling, recovery, cap, evaluation or search policy.",
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "physicalCPUs": 2,
+    "addressSpaceLimitGiB": 8,
+    "nice": 10,
+    "gpus": 0,
+    "concurrency": 1,
+    "locks": "remote source and parent compute_slot",
+    "maximumRuntimeSeconds": 60
+  },
+  "checks": "12checks: healthy,finished-empty,noheadroom,firstoutput,deadline,becomesempty,errorpropagation,controllerreserves,exceptioncleanup,flagoffexec; two real native one-ply fixtures with fixed diagnostic seed1650001.",
+  "selection": "All12checks plus provenance must pass. Does not authorize strength claims or automatically launch games; full fixed-work solver parity and fresh8safety+24strength protocol remain required.",
+  "stopping": "Any failure preserved; no retry or seed reroll. No changes to frozen artifacts, default, old100run or arena.",
+  "expectedFilesSha256": {
+    "benchmarks/misty_idle_budget/policy.py": "cdc9a172245ea334788165497fd0b9f3655bb62b62665fd88ddb978506535484",
+    "benchmarks/misty_idle_budget/adapter.py": "5fbbb474910b391f7e9f391c51b3108cf5cd477f6a74198eca826041000a8d13",
+    "benchmarks/misty_idle_budget/checks.py": "0a2ddf9fd01a5be10400a79cd6fbedb7d3fac30af6992624fcd8724d75990909",
+    "benchmarks/misty_belief_rules_audit/locate.py": "f5b713552dd1e5c6d11d718b821811b110f444fa7786bb8b2ff9abcd6c76405d",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "benchmarks/misty_deadline_contract/adapter.py": "f3f624014e7e28fb3f676210ba93797a91346d7f1f62abe3fae9beb456702d60",
+    "benchmarks/misty_bridge/adapter.py": "20eae2f1fd85493b54b1730cdd320b99ed4b3531d3aae91aed779c1d34355fec",
+    "benchmarks/misty_resolve_throughout/adapter.py": "ca76e27191153645fe5402866ed5f30962955aa62a8dd6aa9412bf5ad9ad626b",
+    "benchmarks/misty_resolve_throughout/configuration.py": "26ce922329b5a082466e6f2612a8ecaa9a3d7b205f6950c91fd7f6dc11e6dc6b",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json": "d9fab6758897448d4436acc430f48dc1781f948111c488da1cc7b81cc40aa93f",
+    "results/sketch5-misty-resolve-throughout-games-2026-11-02-v1/frozen-candidate.json": "169e26b1aed26620754786989b3a119ccc98968c800df6a6a1512ca068b479b9",
+    "results/sketch5-misty-idle-budget-probe-2026-11-03-v1/summary.json": "83f86cb1366a923709a2b9f6a1bc3ebe0fe824c0ee2f9b115a739339fe317d1b"
+  }
+}

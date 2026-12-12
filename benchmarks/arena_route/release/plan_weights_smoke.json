@@ -1,0 +1,35 @@
+{
+  "registeredAt": "2026-11-28",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "id": "arena-route-move-model-smoke-2",
+  "question": "Against submitted v9 (v9-rc3): does weighting every compatible board by a fitted model of the opponent's moves, and drawing and weighing the search boards by those weights, beat v9's even draw and engine-plausibility weighting?",
+  "rationale": "The static board model (arena-route-board-model-2026-11-28-v2) was stopped at 537 of 900 games with no gain: base 50.3% (182), model weighting 48.0% (179), model plus sampled scan 46.9% (176); it raised the true board's weight among the search boards (1.99 against 1.45 times an even share) but not how often the true board is among them (69% against 67%), because it only re-weighs boards already sampled. The search's own value for a board identified the true board no better than the one-move value (1.72 against 1.96 times even on 439 held-out searches). A model of the moves themselves reaches the whole belief: a table of 31,588 weights over cheap move features, fitted to 717,000 moves of the top-30 bots' saved arena games, predicts the played move among those the other side could not tell apart 1.51 times better than even on every seventh game held out (78,066 positions): 3.6 times on the mover's moves 1-5, 3.0 on 6-10, 1.5 on 11-20, 1.2 after that; a fit without our own bot's games predicts our bot's moves 1.49 times better than even. Replaying 12 held-out games from both sides through the weighted belief update (841 turns): the true board's weight is 7.4 times an even share (12.8 at 101-10,000 boards, 21.6 above 10,000) against 0.62 when every move counts the same; it is among the 256 heaviest boards on 79% of turns (91% at 101-10,000, 29% above 10,000) against 55%, 47% and 0.5% for an even draw of 256; and it stays tracked on 97.5% of turns against 89%, because trimming by weight keeps it where trimming blindly loses it. The weighted update gave exactly the plain update's set of boards on all 1,387 updates checked. Earlier what-ifs: always including the true board scored 61% against 51% (v8 opponent), and ten times its weight 75% (14 games).",
+  "intervention": "Same package in every arm (release/v10-rc9: v9-rc3's settings on worker fast38, which adds the weighted belief update, off unless a table is named); every arm reports the true board's standing without using it. base: package defaults. weights: every compatible board carries the probability of the opponent moves leading to it under the fitted table (mixed 10% with an even spread); the 100,000 heaviest boards are kept after each update; each search takes 256 boards from the whole belief by priority sampling on weight (heavy boards for certain, the rest in proportion to weight), keeping the previous tree under any drawn board it already holds; and the prior over them is 75% the weight each stands for and 25% even. weights90: the same with a prior of 90% weight and 10% even. nofog: as weights, with the table fitted without our own bot's games (what an opponent the model has never seen would meet). A first build that kept v9's carried boards and added only 32 boards by weight was dropped after one smoke game: the true board ranked 183rd to 643rd by weight on four successive moves and was not among its 288 search boards.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v10-rc9",
+  "arms": {
+    "weights": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_POLICY_FILE": "model/policy.bin",
+        "FOW_BELIEF_KEEP": "100000",
+        "FOW_PRIOR_LIKE": "0.75",
+        "FOW_PRIOR_REACH": "0"
+      }
+    }
+  },
+  "opponent": "Release candidate v9-rc3 as submitted (arena v9).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v9-rc3",
+  "pairsPerArm": 3,
+  "firstSeed": 2717691001,
+  "stoppingRule": "Six games to check the build runs; not scored.",
+  "reading": "Each arm against base on the same pairs with paired bootstrap intervals; share of searches with the true board among the search boards and its weight relative to an even share, by belief size; the true board's weight and rank in the belief; boards kept; belief-update seconds per game; clocks, failures, peak memory; pawns lost to unseen capturers. nofog against weights shows how much of any gain depends on the model having seen this opponent.",
+  "limits": "The opponent is our own bot. The all-bots table was fitted on games that include our earlier versions (v3-v7), so the weights arms may flatter the method against v9-rc3; nofog is the conservative reading. Sketch5 cores differ from the arena's and are shared.",
+  "selection": "The best arm becomes the v10 candidate if it beats base with an interval above zero; it is then confirmed on fresh seeds against v9-rc3 (target 65%), v8 and v7, and on the arena king-attack replay set."
+}

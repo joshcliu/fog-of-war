@@ -1,0 +1,16 @@
+{
+  "id": "local-v7-preparation-forecast-audit-2026-11-22-v1",
+  "purpose": "Historical design diagnostic before specifying a prospective preparation candidate. Blind to all strength-panel outcomes. One CPU on archived private streams, no chess engines or new games.",
+  "training": [
+    ["sketch5-v6-tactical-sampler-200-2026-11-21-v1", "tactical", 200],
+    ["sketch5-v7-reserve-independent-2026-11-22-v1", "off", 144]
+  ],
+  "test": ["sketch5-v7-compiled-view-field-2026-11-22-v2", "off", 144],
+  "opponents": ["v7", "v4", "auxiliary"],
+  "turns": [2, 4, 6, 8],
+  "model": "Use only v7's own seat to learn what v7 will observe and do. Fit one-step and two-step joint empirical suffixes separately. Compare a color/turn/sealed-action baseline with the same distribution shrunk successively by current private view and full private history. Four pseudo-observations at each nonempty level, fixed from the previous forecaster. No opponent or outcome feature, no trial-specific tuning. Rank labels before inspecting the continuation. Return at most three nonterminal paths without renormalizing. Show top one and three separately. Do not interpret three branches as costing the same as one.",
+  "target": "One step consists of our view change after our sealed action and after their response. Two steps add our intervening accepted action and both subsequent view changes. Only the focal player's own actions and private views enter the training target. A natural ending before the target decision has its own label. If a technical stop prevents observing whether there would be a next decision, censor that endpoint. An unseen action bucket has zero coverage. Score only nonterminal predictions; keep natural early endings as misses.",
+  "split": "Keep all seats of a training seed out of test; verify disjoint IDs and exact full trajectories, excluding matching trajectories from primary analysis. Auxiliary is a held-out opponent style. Openings may repeat across games; report unseen private history/action keys separately. Cluster both colors and all decisions by seed within opponent for uncertainty. Evaluate every opportunity at the preselected turns. Count censored endpoints and missing telemetry.",
+  "outputs": "Report top-one and top-three exact path hits, incremental third-choice coverage (top three minus one), concentration, and all-opportunity rates by horizon, opponent and history novelty. For the top-one prediction show a conservative denominator for matches coinciding with at least 100ms of actual later construction. That retrospective measurement indicates potential work and cannot estimate time saved. Paired 95 percent seed bootstrap for context gain over baseline at top three, equally weighting styles. Reuse only the six completed qualification prefixes to count actual prepared nodes that entered positive-mass later roots. Do not consult the active 72-parent or 400-game outcomes.",
+  "interpretation": "Design diagnostic only. No checkpoint decision or automatic strength launch. A useful prospective study needs real compute returned, clean state isolation, and eventual terminal points against the same clock controls."
+}

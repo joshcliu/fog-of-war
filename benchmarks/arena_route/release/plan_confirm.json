@@ -1,0 +1,32 @@
+{
+  "id": "arena-route-rc-confirmation-2026-11-28-v2",
+  "registeredAt": "2026-11-28",
+  "question": "Do the packaged release candidates v8-rc1 and v8-rc2 score against submitted v7 on fresh seeds as their settings did in the tree-growth study, and is rc2 at least as strong as rc1?",
+  "rationale": "At 480 of 800 games in arena-route-tree-growth-2026-11-28-v1: lock fix plus one-pass evaluation 68.6% and 66.8% for two settings, lock fix alone 60.6%, plain mirror 43.0%. v8-rc1 packages that fix with the SSE2 engine build v7 ships and a memory guard. v8-rc2 adds a compact history table and builds child positions outside the tree lock; in a six-game smoke test its history table peaked near 0.3 million entries against up to 6 million, and typical memory per bot was about 700-800 MiB. This replaces the single-candidate confirmation registered as arena-route-rc1-confirmation-2026-11-28-v1, which had played no games.",
+  "intervention": "The candidate is launched from release/v8-rc1 exactly as the arena would launch it (launch.py with no extra environment).",
+  "arms": {
+    "rc1": {
+      "package": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc1",
+      "env": {}
+    },
+    "rc2": {
+      "package": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+      "env": {}
+    }
+  },
+  "opponent": "The unmodified frozen v7 archive.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/v7-stock",
+  "pairsPerArm": 200,
+  "firstSeed": 2712400001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors. Natural starts. Fresh seeds.",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots, as in the arena, on Sketch5.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "stoppingRule": "Play all 800 games; arms interleaved by pair.",
+  "reading": "Report points with a paired bootstrap interval, colour split, forfeits, deadline fallbacks, how often the memory guard stopped growth, and the distribution of peak memory per bot against the arena's 4 GiB. Compare rc2 with rc1 on the same seed pairs.",
+  "limits": "No mirror control in this study; the tree-growth study's plain arm is the reference. Sketch5 cores are faster than the arena's."
+}

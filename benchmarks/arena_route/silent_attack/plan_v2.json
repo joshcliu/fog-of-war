@@ -1,0 +1,27 @@
+{
+  "id": "arena-route-attack-value-2026-11-27-v2",
+  "registeredAt": "2026-11-27",
+  "question": "Does submitted Fogitos v7 score more points against itself when it takes unseen king attacks whose estimated value outweighs the risk of losing the moved piece?",
+  "rationale": "The first attacker study (arena-route-silent-attack-2026-11-27-v1) was stopped early at about 250 of 800 games to free CPUs; its stopping rule was not met and its numbers are interim only. Its audit showed why a fixed share threshold fails: at 20% the moved piece was captured on the next ply in 27% of replaced moves (score 24%); at 50% half the replaced moves were real unseen attacks and 10 of 31 won at once, but the rule fired on only about a quarter of the real opportunities after ply 40. Across 362 unseen attacks on plain v7 in those games the defender lost at once to 29% (12% before ply 20, 34-38% after ply 60; queen 32%, rook 38%, bishop 8%, knight 12%). On the true board a real unseen attack was available on about 5.6 turns per game and plain v7 took 10% of them.",
+  "intervention": "Frozen v7 worker rebuilt with native/silent_attack.hpp. After the ordinary search every legal move gets value = conversion-weighted share of compatible boards where it is an unseen king attack, times a phase factor and 0.5, minus the share of boards where the moved piece can be captured times its value times 0.04, minus 0.01. The best-valued move replaces the searched move when its value is at least FOW_ATTACK_VALUE and it leaves our own king capturable on no more boards than the searched move. Conversion weights and phase factors were set from the first study's games.",
+  "releaseSha256": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/v7-attack2",
+  "arms": {
+    "off": {"env": {}},
+    "value00": {"env": {"FOW_ATTACK_VALUE": "0"}},
+    "value02": {"env": {"FOW_ATTACK_VALUE": "0.02"}},
+    "value05": {"env": {"FOW_ATTACK_VALUE": "0.05"}}
+  },
+  "opponent": "The unmodified frozen v7 archive, original binary, in every game.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/v7-stock",
+  "pairsPerArm": 100,
+  "firstSeed": 2711300001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, disjoint from the first study.",
+  "clock": [180, 2],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores on Sketch5 CPUs 0-63,128-191. Runs outside the shared checkout and its locks.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play count as losses for the failing side. A bot that fails to start is an infrastructure failure: logged, not scored, replayed up to three attempts.",
+  "stoppingRule": "Play all 800 games; arms interleaved by pair.",
+  "reading": "off is the rebuild control. Report each arm's points with a paired bootstrap interval, real unseen attacks delivered per game and how many won at once, and how often the moved piece was captured. The owner's target is 80% against submitted v7; an arm near it needs 400 fresh-seed games before any claim.",
+  "limits": "The weights were fitted on games against this same opponent, so this measures an exploit of v7. Sketch5 cores differ from the arena's."
+}

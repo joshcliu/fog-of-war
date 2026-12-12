@@ -1,0 +1,35 @@
+{
+  "registeredAt": "2026-11-28",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "id": "arena-route-v10-rc1-smoke",
+  "question": "Against submitted v9 (v9-rc3): does splitting each move's search time between two or three independent searches on different board samples, and playing the move with the most combined weight, beat one search?",
+  "rationale": "With everything else equal a three-second search cap scores the same against v8 as the full schedule of up to eight seconds (69.2% and 73.5% over about 200 games each, one second 58.7%), so the early seconds beyond three buy nothing measurable. Two separate 20-second searches of the same arena position choose the same move only 65% of the time, and the averaged strategy's top move holds a median 0.45 to 0.53 of the weight: much of a decision is which boards happened to be sampled.",
+  "intervention": "Same package in every arm (release/v10-rc1: v9-rc3's settings on the newer worker). one: the package defaults (a single search). two and three: FOW_ENSEMBLE=2 or 3, separate trees with their own board samples, each given a half or a third of the move's search time; the move with the most weight in their summed averaged strategies is played.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v10-rc1",
+  "arms": {
+    "two": {
+      "env": {
+        "FOW_ENSEMBLE": "2"
+      }
+    },
+    "three": {
+      "env": {
+        "FOW_ENSEMBLE": "3"
+      }
+    }
+  },
+  "opponent": "Release candidate v9-rc3 as submitted (arena v9).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v9-rc3",
+  "pairsPerArm": 1,
+  "firstSeed": 2717290001,
+  "stoppingRule": "Play all 900 games; arms interleaved by pair.",
+  "reading": "two and three against one on the same pairs with paired bootstrap intervals; how often the searches agreed and how often the combined move differed from the first search's; clocks, failures, peak memory.",
+  "limits": "The opponent is our own bot."
+}

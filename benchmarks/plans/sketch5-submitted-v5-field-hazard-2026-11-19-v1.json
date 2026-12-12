@@ -1,0 +1,45 @@
+{
+  "packets": "benchmarks/plans/sketch5-submitted-v5-field-belief-2026-11-19-v1-private.json",
+  "resources": {
+    "maximumWorkers": 32,
+    "reserveGiB": 32,
+    "rssGateGiB": 8,
+    "placementSampleSeconds": 1
+  },
+  "archiveSha256": "f4b47be66554ee414cca1bb542d6168ff47ad2b718fc6161e28ff178542ecef5",
+  "package": "dist/fogitos-obscuro-overflow.zip",
+  "id": "sketch5-submitted-v5-field-hazard-2026-11-19-v1",
+  "output": "results/sketch5-submitted-v5-field-hazard-2026-11-19-v1",
+  "design": {
+    "question": "Across every move actually played by submitted v5 against its current top-20 opponents, does treating exact compatible positions as equally likely systematically understate the chance the move exposes the king? Is the bias in a newly exposed king or in an existing attack that survives our move?",
+    "enrollment": "Use the same 50 official games in the independently audited 16:35 UTC arena snapshot, both sides top 20 with current played versions. Include every actual Fogitos move from move one. Omit only an unanswered request, never a legal emergency reply. No selection by move quality. This reuses an archive with known win/loss totals and previously inspected endings; it is an observational diagnostic. Opponents, resignations/stop conditions and the bot's policy determine the reached positions.",
+    "inputs": "Replay each focal private observation and own action with the submitted v5 compatible-state source. Compute exact counts for pre-move danger, danger after the recorded legal move, newly created danger, and danger that persisted. If the chosen move risks the king, check whether any alternative survives immediately on ALL retained boards, publishing one witness and how many risky choices were actually played. Use a single stable prior primary salt per game. Results before first overflow are seed-independent. Report post-pruning samples and empty sets separately. Do not use referee truth for policy input or infer search roots from compatible-set size.",
+    "score": "Seal all 50 native records before joining to per-turn labels regenerated from the official coordinates by the MIT referee. For each state still unpruned report sum of predicted immediate losses vs actual; report created and persisting categories separately, and the same for all represented positions. Present fixed bins (zero; (0,.01]; (.01,.05]; (.05,.20]; (.20,1]) for forecast counts and observed events, including true zero-risk control. If an exact belief assigns zero to an observed event or certainty to its opposite then audit the native matching before interpretation. Sum residuals per game and bootstrap by opponent team, 10000 draws, seed 30991027, give 95% limits on realized minus expected losses per 1000 sampled decisions. Verify both perspectives and clocks and publish the paired raw IDs. Truth/diagrams are different concepts: even perfect aggregate calibration can conceal square-specific errors.",
+    "decision": "A positive lower 95% bound under the unpruned primary analysis motivates calibrating history weights against actual tactical hazards. A negative upper bound prioritizes the continuation value of actions that accept risk; a band crossing zero is inconclusive about a global correction. Case cohorts, risk bins, and safe alternatives are descriptive. Do not retune on this panel or infer counterfactual saved games. Advance no release based on this audit.",
+    "resources": "Sketch5 source and compute locks; up to 32 disjoint four-logical-CPU lanes, at most 8 GiB resident memory and 900 seconds per game. No retries, outcomes or shared clocks with matches."
+  },
+  "hashes": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/resources.py": "5170949181b74fc761a7790b0921b4359bdd6a5c826c7091d841c83bd5f7e334",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/guard_monotonic_games/run.py": "14720a68ffff88f40b0f199d10307cedf2fc679713774e86e626b91e0ca1b798",
+    "benchmarks/misty_capacity_early/terminal_review.py": "7e1fae68e1e20c64255e5d885b1e46208466703b7d368ce49f3f5f5b9869bb8e",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "8cf05519572bfa83ee92d0f5526991dabeddbead821e38961ff578911f86df6a",
+    "benchmarks/misty_rules_baselines/turn_isolation.py": "5b6493429af9657dd1d338585839aba6d187110a0b3f7fba1bf87709af4514c0",
+    "benchmarks/misty_thp/launch.py": "0b23eca5763ffe0f8e3f1cf2e25b925b3aa982a0a8e64998f00096789bb3e3b3",
+    "benchmarks/paper_clock/package.py": "e9c8dac387ba090ca4d666f441e30289188bcef4c34117e9d9823d6cdbd0162e",
+    "benchmarks/paper_clock/study.py": "7eebd9cb237d2254278d79dbbb0d5fc6c22c298b74d34de71729311d693a19ff",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "vendor/mit-starter/baseline.py": "b2b9bfcde789a7c8bd86badd2c0c34d7cc243a8df1a1d75276acabd569498c3d",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/misty_validation/contracts.py": "5d0412085076fd44de817fa47b4ac4ade96e10f22701d406b0a04e3d7bd21e4b",
+    "benchmarks/plans/sketch5-submitted-v5-field-belief-2026-11-19-v1-private.json": "255b599918f4302734e2016f0c98f81f8ad3693635564c078cefc1fac878cd32",
+    "native/belief.cpp": "e86f193d5a10ea86e1bc485b932da3024df7881a9ee074ad6749c188959b21a4",
+    "benchmarks/plans/local-submitted-v5-field-hazard-2026-11-19-v1.json": "dfc9b387bcc3d78b0e403ce3ae70e165b2045cd485a41f074f51cadba6d90cb3",
+    "benchmarks/rc1_field_hazard/probe.cpp": "fbf85b4bdb7ad386230cbcc67a300bc36c4c9f4d96a91aaf3dc74e8d47325a7d",
+    "benchmarks/rc1_field_hazard/study.py": "e60674e9cc0d09854934873a269f0892a8101d554a61b83a765957d3208e4fc8"
+  }
+}

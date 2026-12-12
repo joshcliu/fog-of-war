@@ -1,0 +1,15 @@
+{
+  "name": "Fogitos Learned Search Value RC1",
+  "frozen": "results/sketch5-fogitos-v5-release-2026-11-07-v1/fogitos-v5.zip",
+  "manifest": "results/local-contingent-return-policy-2026-11-16-v1/manifest.json",
+  "output": "results/local-learned-search-value-2026-11-16-v1",
+  "question": "Can a terminal-outcome model improve every ordinary leaf backed up by native imperfect-information search while preserving its private beliefs, tactical overrides, CFR, and clock?",
+  "fit": "Use the fixed 307/82 train/test archived game partition, verify disjoint openings and seeds, verify hashes and moves. Beginning at ply 12, every eighth ply with an observed ordinary child and a frozen Stockfish MultiPV score. One unit of weight per game. Train an antisymmetric ridge residual on game outcomes with fixed regularization 0.02. Use 50% of its learned correction, clipped to [-1,1]. Score an equally shrunk scalar recalibration as control. Keep exact terminals and native emergency choices.",
+  "qualification": "Held-out game-balanced squared error below both unmodified Stockfish and scalar calibration, separately report opening-family paired bootstrap intervals. Mirror/perspective and live evaluator integration, all finite, no changed action menu or overridden known terminal. Earlier studies used these held-out games for other questions; treat this as development qualification. Never retune on this split.",
+  "strength": "Only after offline gate: four short-clock safety games per arm, then 24 new balanced games per arm against each of auxiliary recovery and Misty opening, 96 normal-clock games total. Same paired seeds and opponent, arms frozen Fogitos and learned search. Require zero failures, at least 15/24 for learner against each opponent and greater points than release against both. Replicate separately. No rerolls or promotion here.",
+  "seeds": {
+    "safety": 248116001,
+    "population": 249116001
+  },
+  "engine": "reference/assets/stockfish14"
+}

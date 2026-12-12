@@ -1,0 +1,7 @@
+{
+  "input": "results/sketch5-rc1-historical-replication-2026-11-19-v1/match",
+  "output": "results/local-v6-sparring-visibility-2026-11-20-v1.json",
+  "population": "All 72 reserve games in the completed replication. Verify submitted v6 worker, flags and 180+2 in each receipt. Keep wins, draws and losses. No forced-pair pilot or scheduler data.",
+  "measures": "For every capturable-king terminal inspect the loser's view immediately before its final move. Was any already present enemy attacker on its eventual attacking square visible? Did the loser move its king? Was there any legal move which avoided immediate capture on the referee board? Separately inspect whether the winner saw the enemy king before the winner's preceding decision. Record terminal in both directions and by opponent. Origins and features for future challengers must contain only their own view.",
+  "limits": "Descriptive historical diagnosis only. Referee safe choices are hindsight upper bounds. Visibility of a piece does not imply visibility of threats. Historical outcomes cannot evaluate a new policy."
+}

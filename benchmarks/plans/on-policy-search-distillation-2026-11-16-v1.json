@@ -1,0 +1,19 @@
+{
+  "id": "local-on-policy-search-distillation-2026-11-16-v1",
+  "parent": "results/sketch5-private-search-apprentice-2026-11-16-v1/elite-transfer.pt",
+  "parentSha256": "129d32c09c38e46f8aa2fd6571b090e4f63764986e4ed8ae92ad21c00f944876",
+  "experience": "results/local-world-search-experience-2026-11-16-v1",
+  "experienceSha256": "90369bb2e5c054d2d366473e0c38aaec0b2ef6a394a62cd000b58227ca747a5d",
+  "anchors": "results/local-private-search-apprentice-data-2026-11-16-v1",
+  "matches": "results/sketch5-elite-opening-games-2026-11-16-v1",
+  "origins": "results/local-hybrid-intervention-origins-2026-11-16-v1",
+  "hypothesis": "Distilling a native search distribution from the positions a student actually reaches can give its private player better decisions on new opponents' openings than single-move imitation can. Test the transfer of search without requiring a native engine at inference. Collect outcome differences separately before any policy-improvement update.",
+  "training": "Start both arms from the identical pretrained policy. For 240 AdamW steps, use the same 16 native-anchor and 16 hybrid-origin decisions drawn uniformly by game. Learn all layers at lr=0.00008, weight decay 0.01, clip norm 1. Train native-anchor policy on the executed eligible native move. On fresh hybrid turns only when the complete normalized solver distribution is available, train the hard arm to imitate the native proposal (never the hybrid's final move); the mixed arm uses equal mass on that proposal and the solver distribution. Preserve sampled king exposure BCE and private value vs the result produced by the actual continuation in both arms, at weights 0.5 and 0.25. Play with the same legal-mask and learned immediate-risk factor; train that combined policy distribution for both. No use of running intervention outcomes.",
+  "seed": 206161802,
+  "steps": 240,
+  "batchPerSource": 16,
+  "lr": 0.00008,
+  "evaluation": "Before scoring any candidate, reserve all archived normal-clock native games from the separate elite-opening native control (both colors vs frozen Fogitos, Resolve and Auxiliary). Include only seeds absent from model fit and complete eight-ply openings absent from parent training/public and new 48 games, select on these identifiers only. Never condition on winner. Score from ply eight, native search or completed search checkpoint. Actual native move is the agreement label, postgame true board supplies a one-turn loss label for each legal move. Report game-balanced metrics per defender, connected seed/opening family uncertainty, and number of losses avoided/introduced. This evaluates imitation and immediate risk on archived native positions, rather than new game strength. Audit all full private wire menus. Original, hard and mixed networks have identical deployed observation interface.",
+  "gate": "Only the mixed arm is primary. Require at least 8 distinct games per defender, lower mean NLL against both controls across equally weighted defenders, higher mean top-1 vs original, no increase in total chosen immediate exposures vs original or hard arm. Failure archives this round. A pass qualifies a separately registered full-game comparison with a training-withheld opponent; no promotion. Final weights frozen before evaluating the comparison, no epoch or hyperparameter selection.",
+  "compute": "Local CPU development fit and replay scoring under compute_slot, bounded native threads. Sketch5 is independently occupied by the 192 on-policy terminal branches."
+}

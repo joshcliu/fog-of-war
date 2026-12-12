@@ -1,0 +1,10 @@
+{
+  "stage": "mechanism diagnostic on development data only",
+  "corpus": "results/sketch5-private-teacher-2026-11-14-v2",
+  "eligible": "Training self-play parents only. Shuffle by seed 2111441110. Take first 16 eligible White decisions, one per game, first normal searched even ply >=40 with at least 8 distinct roots, at least 2 legal actions, and different submitted versus capture-first action. Count each rejection.",
+  "worlds": "Uniform without replacement from distinct logged roots, 8 per decision. Equal weights benchmark a finite pool only. Use no referee boards or results. Use the very same worlds for both moves.",
+  "actions": "Submitted move and capture-first challenger. Capture-first takes the highest visible capture plus promotion gain; deterministic lexicographic tie-break. Each simulated opponent gets only its own visible observation and legal menu and follows this same rule.",
+  "objective": "A three-ply diagnostic. Terminal king capture is +1/-1, draw is 0. Otherwise score change of own-minus-opponent material from the root, in pawn units, clipped to [-15,15] and divided by 100. No inherited repetition history available for hypothetical roots; ignore historical repetition. No assumed self-play value or safety guarantee.",
+  "replyComparisons": "Perfect information may choose a different second move per world. Private contingent choice must share a move across identical private observation pairs and legal menus. Restricted control chooses one common UCI override when available, otherwise the visible capture policy. All include at least the restricted response. Report finite-pool optima, collisions, observation benefit and clairvoyance gap; these are in-sample upper bounds. Arithmetic and information partitions must pass for all rows.",
+  "next": "A playing experiment needs disjoint sampled worlds for choosing and evaluating replies, a validated opponent policy, repeatable action-value gains at the same clock, then a balanced game screen. This pilot cannot qualify a release."
+}

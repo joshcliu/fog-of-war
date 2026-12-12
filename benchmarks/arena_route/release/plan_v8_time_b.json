@@ -1,0 +1,39 @@
+{
+  "id": "arena-route-v8-baseline-time-2026-11-28-v1b",
+  "registeredAt": "2026-11-28",
+  "question": "Against the baseline v8-rc2, does the fixed search score more points with longer searches: four seconds on its first 25 moves, or two seconds on every move?",
+  "rationale": "Owner's hypothesis: Greek Gift spends far more clock early than we do (a median 82 s left at ply 40 against our 173 s), and time spent early should buy positions that need less time later. On the starved v7 search, early time scored about 57% against a 45% control (275 games). On the fixed search against v7, four-second early searches scored 69.1% against a 69.6% base (about 90 games each), which cannot distinguish no effect from a gain of several points: identical settings differed by 17 points between two 80-game samples tonight. This study uses 400 games per arm. This is a second block on disjoint seeds, run in parallel with v1 to double the sample; the two are to be pooled. The engine-settings study against v8 (arena-route-v8-baseline-engine-2026-11-28-v1) was stopped at about 105 games per arm to make room, with every arm within noise of the mirror: pause once 51.9%, 64 boards 50.0%, 128 boards 53.4%, third worker 49.0%, mirror 54.8%.",
+  "intervention": "Same package in every arm (release/v8-rc5, solver pausing once). early4x25 searches four seconds on own moves 1-25; cap2 searches two seconds on every move. The supervisor's deadline, the memory guard and the standby move are unchanged.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc5",
+  "arms": {
+    "t1": {
+      "env": {}
+    },
+    "early4x25": {
+      "env": {
+        "FOW_SEARCH_CAP_EARLY": "4",
+        "FOW_SEARCH_EARLY_TURNS": "25"
+      }
+    },
+    "cap2": {
+      "env": {
+        "FOW_SEARCH_CAP": "2"
+      }
+    }
+  },
+  "opponent": "Release candidate v8-rc2, the package submitted as the arena checkpoint and the owner's baseline.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+  "pairsPerArm": 200,
+  "firstSeed": 2713800001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots, as in the arena, on Sketch5.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits and memory, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "stoppingRule": "Play all 1,200 games; arms interleaved by pair.",
+  "reading": "Compare early4x25 and cap2 with t1 on the same seed pairs. t1 differs from the opponent only in the solver pause and should be near 50%. Report positions expanded per search, the clock at the end, deadline fallbacks, how often the memory guard stopped growth and peak memory.",
+  "limits": "Sketch5 cores are faster than the arena's, so the same seconds buy more search here and the clock is less tight than it will be in the arena. Effects under about six points will not be resolved even at 400 games per arm."
+}

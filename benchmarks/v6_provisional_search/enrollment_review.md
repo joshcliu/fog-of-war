@@ -1,0 +1,7 @@
+# How often would the two-core pilot get a chance to change a move?
+
+Apply the existing fork trigger unchanged to the archived submitted V6 seat in all 200 normal-clock phase-clock games and all 100 normal-clock parallel-belief games. Use the opposing seat's frozen binary receipt to identify it. Outcomes from these archives are public within the project. This is a design audit using known games. No new game seeds or prospective model labels enter it.
+
+At the start of a turn require a bank of at most 30 seconds, at least 262,144 boards on the focal seat's preceding completed search, and a zero backlog on both immediately preceding receipts. Once enrolled, stay enrolled. Count games admitted, games reaching deadline standby, those admitted by their first deadline, and those with any later standby. Include empty-belief and search-deadline standby separately. Report time-only and all-standby results, all enrolled wins/draws/losses, both colors, and distinct base seed families. Treat a missing receipt as unknown.
+
+For each seat with an eligible standby, subtract its terminal points from one. The sum is the most additional points obtainable on these recorded starts if all those seats subsequently win and every other result stays fixed. State the denominator and any missing terminal telemetry. This measures the scale of the opportunity under that assumption. Live forks must still measure both saved and newly lost games. Apply the previously chosen trigger with no tuning on these archives.

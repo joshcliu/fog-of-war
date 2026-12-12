@@ -1,0 +1,37 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-10",
+ "id": "arena-route-v12fog-confirm-def-2026-12-10-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc15",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponent": "release/v12-def (rc9 with the lines off, the fog-bound twin)",
+ "arms": {
+  "R10": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc10"
+  },
+  "RC15": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc15"
+  },
+  "RC16": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc16"
+  }
+ },
+ "pairsPerArm": 50,
+ "firstSeed": 2996000001,
+ "question": "Are the candidates as packaged at least as good as v12-rc10 as packaged, on fresh seeds, against this opponent, and which of them is better?",
+ "rationale": "Written at 08:01 UTC on 2026-12-10 before any game. One of three legs (submitted v9, fog-bound twin, board-told opponent), played in that order by src/queue-confirm.sh. How the candidates were chosen: the fog screen (runs/v12-fog-def2, 700 games against the twin, read at 08:00 UTC) put no arm at +3 (ALL +1.5 [-11.0, +14.5], ALLBC +1.0, RN25B +1.5, BC25 -1.0, BC15 -3.0, RN10B -6.0), so by that screen's rule nothing from these terms is taken on its evidence. These legs are a separate question that the twin cannot answer and that the screen's plan named as its limit before the games: the twin answers 80 to 88% of the attacks on its king from the fog, arena teams below the top ten 45 to 78% and submitted v9 70%. The mechanism is there (BC25 gives 1.01 such attacks a game against R11's 0.68 and wins 18 games per 100 by them against 7; the runner arms promote first in 18 to 24% of long games against 12%), the scores against the twin are level, and the place where the terms could pay is the first leg. The fog shelter is left out: its arms draw 28 to 33 games in 100 by repetition where the others draw 14 to 23 (first screen: 32 against 17), wins traded for draws, which costs against weaker teams. Candidates: RC15 = v12-rc10's settings plus {\"FOW_LEAF_SILENT\": \"0.25\", \"FOW_SLIP\": \"1\"} (The unanswered check alone, at the dose with the stronger mechanism.); RC16 = v12-rc10's settings plus {\"FOW_LEAF_SILENT\": \"0.25\", \"FOW_SLIP\": \"1\", \"FOW_LEAF_RUN\": \"0.25\", \"FOW_LEAF_RUN_THEIRS\": \"0.25\"} (The unanswered check with runners both ways at 0.25.). Every arm is a package as it would be uploaded; rc10 is the paired reference because it is the build already offered to the owner.",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5. Runner: src/runner.py, 62 lanes; the speed rule applies.",
+ "stopping": "All pairs are played (300 games a leg). The host script stops the runner if the opponent's speed over games started in the last ten minutes (at least 20) is under 1,100 expansions per search second twice in a row; that is recorded as an early stop. A leg that ends incomplete or with a failure stops the queue.",
+ "reading": "First moves and scripted-move share by arm; the terms at work (open lines, blind king losses, first promotions, attacks from the fog given and unanswered); then each candidate minus R10 as a paired difference with its interval, failures, lowest clocks, by colour. The three legs are also pooled per candidate.",
+ "decision": "A candidate is copied to dist/ and offered to the owner if: no failure and no final clock under 10 s in any leg; no leg's interval lies wholly below zero; its pool over the three legs (150 pairs) is zero or above. If more than one qualifies, the one with the higher pool is offered and the other named. A candidate is called stronger than rc10 only if its pooled interval is clear of zero, or its interval against submitted v9 is clear of zero while neither other leg is below -5; otherwise it is offered as level here with the arena evidence for each term stated, and the owner chooses. A candidate with a leg wholly below zero is withdrawn. Nothing is uploaded by me.",
+ "limits": "50 pairs a leg resolve about twelve points, a pool about seven. The candidates were chosen as the best-looking of a seven-arm screen, so their screen scores flatter them; these legs are the unbiased reading. Our own family answers attacks from the fog about twice as often as arena teams do, submitted v9 about as often as the arena mid-table. Three stand-ins are not the arena."
+}

@@ -1,0 +1,35 @@
+{
+  "id": "analysis-public-top20-coverage-2026-11-12-v1",
+  "registeredAt": "2026-11-12T08:21:41.448801+00:00",
+  "kind": "passive-outcome-blind-data-census",
+  "corpus": "data/public-top20-2026-11-12-v1",
+  "inputs": {
+    "data/public-top20-2026-11-12-v1/manifest.json": "16dae70f6a2512db6effc9b99c8dc6ac6724a84ab1ff18b562bde42ac9f42580",
+    "data/public-top20-2026-11-12-v1/plan.json": "1fe8b610626e812b80dc0f153f99eee660b91f119edbb2d963affe62c312794b",
+    "results/public-top20-rules-review-2026-11-12-v1-final.json": "b20d233319e6804883d89fe6ba3896f2aac6e8fb4240b7bb0e3ad52e4aa7feee"
+  },
+  "selection": "All 1910 already collected games; both teams and played versions match frozen top20. No outcome-based exclusion.",
+  "fields": [
+    "id",
+    "createdAt",
+    "whitePlayerId",
+    "blackPlayerId",
+    "whiteVersion",
+    "blackVersion",
+    "frames.ply",
+    "frames.move",
+    "frames.white",
+    "frames.black"
+  ],
+  "metrics": [
+    "games and decision counts by teacher, opponent, side and ply phase",
+    "date span",
+    "unique unordered team/version matchups",
+    "full-trajectory duplicates and transitive shared-first24-ply groups",
+    "exact private observation/own-action history duplicates through 200 plies"
+  ],
+  "exclusions": "Do not inspect result/reason for selection or labels; do not use true boards; no model export, split selection, fitting or game simulation.",
+  "privatePrefixKey": "Actor side + ordered own observations at every ply up to decision + own prior moves; no opponent physical moves or bot identity. Differing next actions are descriptive and do not establish deliberate mixing.",
+  "output": "results/public-top20-coverage-2026-11-12-v1.json",
+  "resource": "Local standard-library passive scan only; no bot, tests or timed compute; active remote source remains immutable."
+}

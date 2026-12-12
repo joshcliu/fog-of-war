@@ -1,0 +1,38 @@
+{
+  "id": "sketch5-selfplay-sequence-throughput-design-2026-11-10",
+  "status": "design only; not registered or dispatched",
+  "hypothesis": "Batching the independent spatial encoder across private-history time steps preserves recurrent outputs/gradients while reducing training wall time. The ordered GRUCell, policy weights, data, PPO loss and inference path remain identical.",
+  "evidence": {
+    "audit": "results/selfplay-training-private-audit-2026-11-10-first90.json",
+    "closedUpdates": 90,
+    "closedGames": 5760,
+    "closedDecisions": 173628,
+    "recentOptimizationFraction": 0.8065458224531401
+  },
+  "candidate": "research/selfplay/sequence_batched.py",
+  "preparedContracts": "tests/test_selfplay_sequence_batched.py",
+  "contractCount": 3,
+  "validationDesign": [
+    "CPU/GPU outputs, gradients, nonzero initial recurrent state and valid padded prefixes on private-history fixtures.",
+    "All stored behavior log probabilities and values reproduce with the candidate under the original frozen behavior weights.",
+    "Compare every parameter gradient and completed PPO update on a prespecified complete private batch; original and candidate must process the same episodes, minibatches and optimizer-step count.",
+    "Paired baseline/candidate and candidate/baseline timing orders, fresh identical model/optimizer state for each arm. Retain every comparison. No timed strength game or new training run."
+  ],
+  "proposedMechanismGate": {
+    "finiteAndPrivate": true,
+    "maxForwardError": 3e-05,
+    "maxGradientRelativeL2Error": 0.0001,
+    "maxPostUpdateLogprobError": 0.001,
+    "identicalOptimizerStepsAndKlStops": true,
+    "minimumSpeedupEachOrder": 1.5
+  },
+  "resources": "Only after live pilot terminates and is reviewed; register exact GPU/CPU allocation, runtime, fixed-data hashes, seeds and outer timeout before execution. Existing source/compute/GPU locks apply.",
+  "stoppingRule": "Any correctness, provenance, resource or comparison-work mismatch fails the diagnostic. Preserve negative result; no silent numerical tolerance changes or result-driven fixture selection.",
+  "futureUse": "A passing diagnostic permits proposing a fresh faster training protocol; it does not alter the live pilot or establish stronger play.",
+  "sources": {
+    "research/selfplay/sequence_batched.py": "6acb7e8ae037f42be2caf2310b130e2b682abe58d130d445194bd5fefa3bded5",
+    "tests/test_selfplay_sequence_batched.py": "041065d9b2c8b7dc832a50ea3624538b71d44cd688bc4a9fe40c2fb4791e0742"
+  },
+  "runtimeTestsExecuted": false,
+  "livePilotChanged": false
+}

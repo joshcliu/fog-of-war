@@ -1,0 +1,67 @@
+{
+  "id": "sketch5-missing-reply-replay-2026-11-18-v1",
+  "output": "results/sketch5-missing-reply-replay-2026-11-18-v1",
+  "archive": "results/sketch5-fogitos-v5-release-2026-11-07-v1/fogitos-v5.zip",
+  "runner": "benchmarks/full_belief/capture.py",
+  "cases": [
+    {
+      "id": "case-00",
+      "original": "exchange-2",
+      "private": "results/local-missing-reply-replay-inputs-2026-11-18-v1/case-00.json",
+      "seed": 133492408,
+      "anchors": [
+        22
+      ]
+    },
+    {
+      "id": "case-01",
+      "original": "exchange-20",
+      "private": "results/local-missing-reply-replay-inputs-2026-11-18-v1/case-01.json",
+      "seed": 133492403,
+      "anchors": [
+        22
+      ]
+    },
+    {
+      "id": "case-02",
+      "original": "middle-24",
+      "private": "results/local-missing-reply-replay-inputs-2026-11-18-v1/case-02.json",
+      "seed": 249116108,
+      "anchors": [
+        52
+      ]
+    }
+  ],
+  "hashes": {
+    "benchmarks/full_belief/capture.py": "9f3192b3c7e8b233b45e348866565b6b4387e5a8e6660449266bdfe8b16e4b76",
+    "benchmarks/continual_search/resources.py": "5170949181b74fc761a7790b0921b4359bdd6a5c826c7091d841c83bd5f7e334",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "benchmarks/full_belief/register_missing_reply_replay.py": "63b54916af7492de6b358aa822b08ed64026f2d2003568ad6bdfef2ce90de072",
+    "results/local-missing-reply-replay-inputs-2026-11-18-v1/case-00.json": "1d74d16cbe3ddb1a825a71879f8a201e42f0d0dbdc4dfaebbe70d91aed832b10",
+    "results/local-missing-reply-replay-inputs-2026-11-18-v1/case-01.json": "da564c7885946cfd83d984ada25a167bb93eced86e7921885050dceab9ac94cb",
+    "results/local-missing-reply-replay-inputs-2026-11-18-v1/case-02.json": "09cd3b1f6455388fa2b80c265c4397aa6756c70982aec71ae8147e8d8b97db4a"
+  },
+  "remoteHashes": {
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/fogitos-v5.zip": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-frozen-132492408-black/game/opponent.launch.json": "345771b65f468cc72fa96f836a3e28f6fa6b874cb0483d1fe3c4054a29b80ec6",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-frozen-132492408-black/game/opponent.jsonl": "3b42db4db914e80ca7d75386ada62e217edd42eb8e2e77f9c1f42b87e00e4c56",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-frozen-132492408-black/game/replay.json": "1bd874ad163d47184938629996ecc889731d4d00d5f0b3bf854323cfe3ead65e",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-frozen-132492403-black/game/opponent.launch.json": "5bb8d70d6f37c8088680b210c2589c8a9153f014e5803459d9ba0a9928ca325d",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-frozen-132492403-black/game/opponent.jsonl": "894e4ba87498d513596eba176a5f333096d3500667a80ba6f7cbeb3e7e8a6aa5",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-frozen-132492403-black/game/replay.json": "598b13c537788733070e8707a396d216196a89abd9aa2771c64f9d80837ea588",
+    "results/sketch5-learned-search-value-2026-11-16-v1/release/release-population-misty-opening-249116108-white/game/candidate.launch.json": "66485cc29f78d226d873ac2c1a6302bcf312919a656d73a9c100ba56f820c9a2",
+    "results/sketch5-learned-search-value-2026-11-16-v1/release/release-population-misty-opening-249116108-white/game/candidate.jsonl": "269e030869164cca83debe88179e5be9c617aaa8e637cd81589ab92a599245f8",
+    "results/sketch5-learned-search-value-2026-11-16-v1/release/release-population-misty-opening-249116108-white/game/replay.json": "ff3eb1412ef31a725066afee601f8b16c4c8692aa523472e7f974ca1acae1685"
+  },
+  "python": ".build/misty-system-allocator-v1/venv/bin/python",
+  "resources": {
+    "maximumWorkers": 3,
+    "logicalCpusPerLane": 4,
+    "reserveGiB": 32,
+    "rssGateGiB": 4,
+    "aggregateRssGiB": 128,
+    "placementSampleSeconds": 1
+  },
+  "design": "Rebuild exactly the three origins where a real reply was absent on all 32 roots, preserving replay mismatches and fit outcomes. Check actor seed, prefix digest, eight work counters and membership of every live root. Only after the full private endpoint is sealed, count boards supporting each previously missing action and compare to its 32-root probability. This is a selected explanatory census, never a strength test."
+}

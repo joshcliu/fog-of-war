@@ -1,0 +1,28 @@
+{
+  "registeredAt": "2026-11-28",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors. Natural starts. Fresh seeds, used in no earlier study.",
+  "id": "arena-route-v9-rc3-confirmation-vs-v7-2026-11-28-v1",
+  "question": "Fresh-seed confirmation: how does packaged v9-rc3 score against frozen v7 at the arena clock?",
+  "rationale": "The working milestone is 80% of game points against submitted v7; v8-rc2 scored 67.5% [63.2, 71.8] over 400 games. Against frozen v7 the K50 arm (this configuration) stood at 85.0% and K80 (v9-rc3's sibling v9-rc2) at 77.3% after about 164 games each in arena-route-combined-candidates-vs-v7-2026-11-28-v1.",
+  "intervention": "The packaged release candidate v9-rc3 exactly as it would be uploaded: its launcher's own defaults, no environment overrides (belief update on three threads, plausibility weights 50/25/25 with full memory, clock schedule with clock-aware belief size, at most 256 carried boards of each kind).",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v9-rc3",
+  "arms": {
+    "v9": {
+      "env": {}
+    }
+  },
+  "opponent": "Frozen v7 (fogitos-v7-tactical32) as submitted.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/v7-stock",
+  "pairsPerArm": 200,
+  "firstSeed": 2716200001,
+  "stoppingRule": "Play all 400 games.",
+  "reading": "Points with a paired bootstrap interval; wins, draws, losses; failures by side; lowest and final clocks; peak memory.",
+  "limits": "The opponent is our own older bot."
+}

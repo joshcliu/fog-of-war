@@ -1,0 +1,1814 @@
+{
+  "resources": {
+    "maximumWorkers": 32,
+    "logicalCpusPerLane": 4,
+    "reserveGiB": 32,
+    "rssGateGiB": 8,
+    "aggregateRssGiB": 100,
+    "placementSampleSeconds": 2,
+    "startupSlots": 4,
+    "mathLibraryThreadsPerProcess": 1
+  },
+  "clocks": {
+    "safety": {
+      "base": 30.0,
+      "increment": 0.5,
+      "maxPlies": 800
+    },
+    "population": {
+      "base": 180.0,
+      "increment": 2.0,
+      "maxPlies": 800
+    }
+  },
+  "maxGameSeconds": 2400,
+  "wallSeconds": 14400,
+  "python": ".build/misty-system-allocator-v1/venv/bin/python",
+  "id": "sketch5-threat-reply-2026-11-16-rc1",
+  "registeredAt": "2026-11-16T23:37:02.081256+00:00",
+  "output": "results/sketch5-threat-reply-2026-11-16-rc1",
+  "rosterPlan": "benchmarks/plans/sketch5-threat-reply-2026-11-16-rc1-roster.json",
+  "runner": "benchmarks/threat_reply/study.py",
+  "wireSeed": 389709901,
+  "archives": {
+    "release": "results/sketch5-fogitos-v5-release-2026-11-07-v1/fogitos-v5.zip",
+    "live": "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/fogitos-live-belief-rc1.zip",
+    "tactical": "results/sketch5-tactical-frontier-2026-11-16-rc1/fogitos-tactical-frontier-rc1.zip"
+  },
+  "labels": {
+    "threat": "Fogitos Threat Reply RC1",
+    "release": "Fogitos v5 \u2014 combined correctness repair",
+    "tactical": "Fogitos Tactical Frontier RC1",
+    "live": "Fogitos Live Belief RC1"
+  },
+  "design": {
+    "candidate": "Fogitos Threat Reply RC1",
+    "parent": "Fogitos Tactical Frontier RC1",
+    "basis": "In 13 of the 16 terminal losses with at least one compatible root reporting immediate exposure, the actual move already tied for minimum exposure. Test an earlier native expansion of a forcing line, before an irreversible private decision.",
+    "selection": "Inside each hypothetical board, after expanding an opponent node, consider up to three of its highest-valued nonterminal children within 0.125 of the best mover value, sorted by descending value and then ascending (from,to,promotion,node). If any gives check to our king in this hypothetical position, queue the first for this root. Keep the pending reply until serviced. Every fourth successful native leaf selection in this solve can expand that child, giving the solver all of our legal replies. Stale threats yield the same slot to the original Tactical Frontier. Preserve terminal values, native root decision and other slots.",
+    "information": "No cross-world access for a player move. Scheduling uses simulated boards only. Native solver shares strategies by private information. The rule explores checks regardless of whether the defender sees the attacker. This is not a calibrated opponent model.",
+    "gates": "Qualify turn ownership, signed node values, top-three and value band, quiet/discovered checks, promotion, en passant, castling, terminal exclusions, same-root queue, stale fallback and one-in-four budget. Verify disabled parity with the Tactical Frontier archive and the reproducible Linux package. Eight clean short-clock games before 24 balanced games vs each of v5, Tactical Frontier, Live Belief, Auxiliary Recovery, and Misty Opening. Matched v5 controls against Auxiliary and Misty Opening. Freeze one candidate; no tuning on these seeds. Require >=15/24 vs v5, >=12/24 vs all four other opponents, historical aggregate >= matched v5, attacks actually redirect search in at least 4 normal games, zero forfeits and passing clocks, labels, traces and provenance. Only a pass permits fresh confirmation. Keep all failures and stop on an infrastructure/integrity failure.",
+    "resources": "Sketch5, up to 32 four-logical-CPU game lanes, four startup slots, 8 GiB bot cap. Same 180+2 clocks and 800-ply maximum for all normal games; 30+0.5 safety. Keep frozen artifacts. No arena changes.",
+    "seeds": {
+      "safety": 389710101,
+      "frozen": 389711101,
+      "frontier": 389712101,
+      "live": 389713101,
+      "auxiliary": 389714101,
+      "misty-opening": 389715101
+    },
+    "registeredAt": "2026-11-16T23:33Z"
+  },
+  "expectedArchive": "fa0a9b401baf25bd7b4fc3bcd4259a9b595454f9d131773e8e75a65d54863341",
+  "hashes": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/resources.py": "5170949181b74fc761a7790b0921b4359bdd6a5c826c7091d841c83bd5f7e334",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/guard_monotonic_games/run.py": "14720a68ffff88f40b0f199d10307cedf2fc679713774e86e626b91e0ca1b798",
+    "benchmarks/host_admission.py": "99ad7e527206e86f7747d424453b030547a227c784afb0d7fe679d80e8213e75",
+    "benchmarks/misty_bridge/adapter.py": "48658ebcca06de6ca01cd1a07667ef599e74b61b37d6262556a6a18ef7032b74",
+    "benchmarks/misty_bridge/install.py": "10580331435c9bacc5848f20a1ebdc0b0c698b7a055a7cad6ad182d72d044c78",
+    "benchmarks/misty_capacity_early/terminal_review.py": "7e1fae68e1e20c64255e5d885b1e46208466703b7d368ce49f3f5f5b9869bb8e",
+    "benchmarks/misty_catastrophe_shortcircuit/patch.py": "60ad00438e724e591c7cf916f7eb956433af892d60d6f52166ccef561f0c6de8",
+    "benchmarks/misty_catastrophe_shortcircuit/policy.py": "36ee61493f9404115028dc1426306d427dc0ce2adf889cc7501810dddf76e52d",
+    "benchmarks/misty_coalesced_kluss/adapter.py": "fb6f43c133bc966f1c5d5eb67948a7f7418af7915ccbe8d98dcc427d42ec3471",
+    "benchmarks/misty_coalesced_kluss/build.py": "015c2ab0bfdaabb20da98d10d523ae11a0304b867577e70eb77aa909b0a6ac4e",
+    "benchmarks/misty_coalesced_kluss/patch.py": "89e98fb9cc6bf8714568108faa4e2e095ba2791481afb9d70030e8e3367c2409",
+    "benchmarks/misty_counterfactual_repair/checks.py": "d42b52e1cfa4eee9eb1e042d6b2ab53b5d83e88483a5872de757420eb86db48f",
+    "benchmarks/misty_deadline_contract/adapter.py": "9e7f3b708e4d79962587faae7320a3a447f47f60e596b3ac21e772d97ab371d9",
+    "benchmarks/misty_deadline_contract/build.py": "9785ef33b77fa767e49f3e4a6ace75c04adb78f2b7431dc48d037847fedce116",
+    "benchmarks/misty_deep_refinement/adapter.py": "19924c438e999b00e300e4473f261dfb07fbc2bb4f47fc6a7d0952e858d24e1d",
+    "benchmarks/misty_deep_refinement/configuration.py": "7b79e933919669c87cc28a2ea911165fc581f54a167658e6c159d16488504dee",
+    "benchmarks/misty_descendant_search/macos_diagnostic.py": "69b2d61e50c09d3a556eb3a8852974c29694e9e6844259dfcd9f778e76a212e3",
+    "benchmarks/misty_early_guard/strength_audit.py": "d3252374b5d80ac3cadf90104eb38e90a725d610aa76a0058f783250812177bd",
+    "benchmarks/misty_fallback_knowledge/audit.py": "c6ad9c2dbb524762bcd5b5b9344c6e1786b0e5a554ed135f3efa40792e610bea",
+    "benchmarks/misty_fog_rules/repair.py": "e03e662c2889fb1cb1698bf434939c6a4e0190539cce8f5e6ce8f41b441cf9ff",
+    "benchmarks/misty_goal_roster/match.py": "83faf6ed8d1b606d48aabfcb790c6c523271bcac60987d56f992a4041586ae32",
+    "benchmarks/misty_goal_roster/opponents.py": "90592ccf0b7b8bef0e228e78ddf16c2232819c6c16e0d5fb939f1385d3578cfc",
+    "benchmarks/misty_hidden_captor/policy.py": "5fc3830c3c1649b8707051866be13b234ca17389ab169cce84e63ae70b650f8e",
+    "benchmarks/misty_idle_budget/adapter.py": "5fbbb474910b391f7e9f391c51b3108cf5cd477f6a74198eca826041000a8d13",
+    "benchmarks/misty_idle_budget/match.py": "e05c2ecd2a35087f0274b3a7f402079d9e23cd3b65e0cea7ed0fd35d97898586",
+    "benchmarks/misty_idle_budget/policy.py": "cdc9a172245ea334788165497fd0b9f3655bb62b62665fd88ddb978506535484",
+    "benchmarks/misty_issue_combination/closed_review.py": "6701526106d7e4e8544855f2330fc67278c71db52de7b59b878bd307eec08f4d",
+    "benchmarks/misty_issue_combination/cohort_selection.py": "038ea74837fcd4454b2a977282875ed6d432c66d251195f5a57075a5d2295dd8",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "a12f21af3cf37c078805480ecddc091e772288074c226f54f41b3b8a2375d747",
+    "benchmarks/misty_issue_combination/remainder.py": "5ea917f41bce35966feb1aee2b22ef450902f29edd363ffef3b4bd78be8775ae",
+    "benchmarks/misty_king_guard/build.py": "5ab5755610efc63d6ca972109ce87623d9f2875d1fe86e544b4f9eadae88a7a3",
+    "benchmarks/misty_king_risk/build.py": "8e8da80d9d2e5875cb6db128fac91f9fadae06fbde66c8036a4f8fa491ce2c9e",
+    "benchmarks/misty_king_shield/policy.py": "270ba50702ba60ad6a4c4d1010901439f5870037240ef0fb4a41306922485c7d",
+    "benchmarks/misty_lazy_material/local_screen.py": "20cdb2afc3ebe5a70c0d58b30a2b09cb2f823c060593e0f02fc6d6649e4facf1",
+    "benchmarks/misty_reachability/local.py": "89323368335bcf1273c0fe13c4d4cb6ad5764d7531ff2c4b84d068245634d58d",
+    "benchmarks/misty_resilience/emergency.py": "b0307fe77ed07bf8e3f412b07e1d91b6bbf9b58bff836c3387799114c29b26b1",
+    "benchmarks/misty_resilience/match.py": "673c26debe9bf4826ab98a214ff805b5b2b63c8d46887ce1dbb12ef85bea1c66",
+    "benchmarks/misty_resolve_throughout/adapter.py": "ca76e27191153645fe5402866ed5f30962955aa62a8dd6aa9412bf5ad9ad626b",
+    "benchmarks/misty_resolve_throughout/configuration.py": "26ce922329b5a082466e6f2612a8ecaa9a3d7b205f6950c91fd7f6dc11e6dc6b",
+    "benchmarks/misty_rules_baselines/turn_isolation.py": "5b6493429af9657dd1d338585839aba6d187110a0b3f7fba1bf87709af4514c0",
+    "benchmarks/misty_soft_selection/guard_contract.py": "d01cfd33de9b33be5d3a1ecf2e483ae36525eef93d1723dd9e4b2bb6649d7eda",
+    "benchmarks/misty_soft_selection/startup_contract.py": "086b79d8c3b1d5881995d9de5f5f159e6c2cde61e891f156116547b1939d1425",
+    "benchmarks/misty_system_allocator/build.py": "56d3a5f23aadcfea2821e46aead2a9a75477f8862d0bbc81cca2fd717e5c254e",
+    "benchmarks/misty_tactical_refresh/decision_review.py": "4df7a772250837691b321d946199ded779f8d8213e4437f666934df06474ae31",
+    "benchmarks/misty_tactical_refresh/game_review.py": "f26111e53678c5b2124cd17e69c315fbada92cb18e73e819aae43cf7b612ed78",
+    "benchmarks/misty_tactical_refresh/private_safety_review.py": "da510e45e395194dccfaa1ccd1b19a10fa594db4fcf2cbf2bc861c7e182930fd",
+    "benchmarks/misty_tree_capacity/adapter.py": "27574caab097b4154acb6c542c1cb9eb80e4eff236551464e5d5cb7650ceda62",
+    "benchmarks/misty_tree_capacity/configuration.py": "83848c411b4781abeca20be5ca093862c2f6bda6de84da03da3f32f75369d8fa",
+    "benchmarks/misty_tree_capacity/safety.py": "1108ffa9185b23eed01a0683ed48355b923f9e8d65bb424cc4d5d9c9197236b9",
+    "benchmarks/misty_tree_refinement/configuration.py": "68413f5f295a864f691238095a4b0d92651f351c0f6c217dc61041bb7600266e",
+    "benchmarks/misty_uci/build.py": "e6c44a3358bb6556865028f26b012bbe4ccf738884247b3547903759d378c248",
+    "benchmarks/misty_v1_opponents/decision_contract.py": "c9fc04f19e6a78c7b6f5bb5e2c82102e0e45629e4961d0bd389637467931920c",
+    "benchmarks/misty_v1_opponents/match.py": "bc7f23cbf5838e3e9bdfc054b4d232232827424fb380d606def66dc8135dfef6",
+    "benchmarks/misty_v1_opponents/preflight.py": "2bb0c78dfae6ed8ecdce08f8d71155167f49f340216d5ff7866c62097380286b",
+    "benchmarks/misty_v1_opponents/study.py": "e4b7c42fc0197d3ac28bb61c8cf810301ebb3a7002eee65449d51c50781d60be",
+    "benchmarks/misty_validation/audit.py": "814341df2c096d49b2d40ce28e4b43f3b6e103ce5cf2e4a942112b4055619a28",
+    "benchmarks/misty_validation/contracts.py": "5d0412085076fd44de817fa47b4ac4ade96e10f22701d406b0a04e3d7bd21e4b",
+    "benchmarks/opponent_slip/native.py": "da10290a23392c3f2d9d170ceb95f1375beb4cd814abfce12b9a79a51287116a",
+    "benchmarks/plans/sketch5-catastrophe-goal-roster-2026-11-06-v1.json": "45708487a9c411138735b27fa308799d2254e5eaf271baeae5abfed0e4dd0040",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "benchmarks/run_misty_resolve_confirmation_thp.py": "7b85262df3c31c220e477ebf107e34efaccbb15e8a07098d318d647fbe388e34",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "benchmarks/three_bot_comparison/match.py": "7adaf33d78546f1d56cd988e7d14108dc7fb6986f17ef2cb76dd6351c35330f8",
+    "benchmarks/plans/sketch5-native-persistent-opponent-2026-11-16-v1.json": "ec329611cb3a680b33ff364d9a4feacc119c2f4eec2ced41bd5c4c462be00a4c",
+    "benchmarks/correction_returns/study.py": "19c4095e75b0d4b74dae993282885ec01764328a9090175ea6479847950ed80e",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/search_value_checkpoint/study.py": "f4a7aa620c0958d370bd222917db06c4be0d5b84eaf485c0602a1dd4037ebf1e",
+    "benchmarks/search_value_checkpoint/package.py": "ff1f0621ce3ac25d5231d1e1f8c9394ab6e84e20247f18c6165eeb312cc5832b",
+    "benchmarks/persistent_opponent/package_repair.py": "423815d8dcc1e8021544e7dca459153a407e00e32a12490f0783c332056e0ad1",
+    "benchmarks/persistent_opponent/build.py": "e96df49fa41e080b70ce055be55c3a94f0eb0a829db215d4029991234bdf1c32",
+    "benchmarks/persistent_opponent/study.py": "cbbbf6c903435df64833a078fbd821aca68cfe16b9eaf09f7f2f7019c0bb355c",
+    "benchmarks/persistent_opponent/native.py": "e4d87ea8a9210dfe0dc48a111046d5f7c95efd4067b659606728ec4dae007b1c",
+    "benchmarks/persistent_opponent/qualify.py": "ba071928215ba9d57c420e5af5b1753090784f323a6317b078cb5cd842f826e7",
+    "benchmarks/persistent_opponent/mac_oracle.py": "7c1beeb6cc7297a4ad9e237719f5657f85bb8ab6908208813fe1066d8cbb9811",
+    "benchmarks/persistent_opponent/playing.py": "180a029f2f8a2c45d851c56de90acbc6861b4506532aa1741ebbf7f59d20af84",
+    "benchmarks/persistent_opponent/fit.py": "938290735641afe3fd7d0076d4ad33ebf9650ecc879cb7f26f96a3820279f942",
+    "benchmarks/search_value_checkpoint/README-package.md": "4f9f39df93b0e0c505804a9ee52b19b804c8ee755ac191b6727ff730b0298094",
+    "benchmarks/contextual_search/response.py": "db2a8f36d3c05ed0d1862c59309e8de78ab60a3b4710c35a9290f2569ce26ce6",
+    "benchmarks/opponent_slip/qualify.py": "b481f9fbe22fcd302a4160ab03b7891ee9e7860d56bd720c8540f37b6ce24856",
+    "benchmarks/search_value_checkpoint/visible-reply-design.json": "dbc5f41deffcef4f3379eff4f848d45f66a9b5acef044dce5b6d71dff74b2316",
+    "results/local-search-value-checkpoint-2026-11-16-rc1/visible-replies.json": "466d1b067c5aab4b990cb406f027fc4679413d3def44b95f6c0c856c559ec633",
+    "research/visible_reply_prior.py": "e6d61b29857d74c7888f6ebacefb4474ad9df21949059607997386cb6b71a76b",
+    "research/afterstate_geometry.py": "94bf6c637f8fe640911a3987b9aa29fca725f5b8a48de823ce60c228d7da15ec",
+    "research/private_action_returns.py": "b1b2c628fac37dfdb198a89871b81a6dce4eca8c336d7cea73c375605bc53e39",
+    "research/private_attack_map.py": "20048d13487cd709e31d8b3a4f996398ac3a7835cdfed9980dfad33730273654",
+    "research/full_menu_player.py": "70713b2cc33565e81b0d408f34c6ce74a538715616e97147e048224b53c536f9",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a",
+    "benchmarks/live_belief/native.py": "0f39af83db1c00cf7b5c6573031d5c01722f46f470f0b248cdf38f32ea9fb0d5",
+    "benchmarks/live_belief/build_local.py": "3f78ea66c35f9c4b3e9f24e027d23c9f71b78a2f5597f3c0b99b2040661d1e49",
+    "benchmarks/live_belief/panel.py": "4830feb2f418129480ec7e3aaf35d1cfbfa9913a61d5efdf79193ea36da01e61",
+    "results/local-live-observation-2026-11-15-v1/audit.json": "b900d4bad99226defb1b9210c278b34ef0e4dc7999961a817515e60164fdb5a2",
+    "benchmarks/plans/local-live-belief-native-2026-11-16-rc1.json": "5ec52ab3999626a0f58ccc899abb596073d7a148cfb07e2f37e98a2b965a8401",
+    "results/local-live-belief-native-2026-11-16-rc1/replay.json": "0ff2b27ec5df0d13f2706ec803fa45e3cc06df3e558b9287cdad692b84730af9",
+    "benchmarks/live_belief/README-package.md": "aa8cbf46804a103279d944c9d711b9646d89e41e5e456820036095b60a856b6c",
+    "benchmarks/live_belief/build.py": "6bd267a81c05008b1e30f4829e678350d3400d5ec0c5f3d76567cd077c19bbf9",
+    "benchmarks/live_belief/matches.py": "1636748c0cfea09da737c184dc071c322d0a4cd3052a38c653c46d157ed4629c",
+    "benchmarks/live_belief/qualification.py": "0d7c6474bd489e437deca02308e6793465b925038166dd1a974a649f1d7d672a",
+    "benchmarks/live_belief/study.py": "327d0ace1bb153d722b1c15d65e64ca6592087242d64c6d02637cb1ed51284c8",
+    "benchmarks/tactical_frontier/build.py": "eac5b50ccc3a3d733c16b75be8a7e7ab9daea8bcdff9f798b52bd368a51dcecb",
+    "benchmarks/tactical_frontier/README-package.md": "8fb026e7ca1aa08e2d2c015337ef0c0f048dbfe875f4de5569d5b360a7bbb2c7",
+    "benchmarks/tactical_frontier/qualification.py": "69a226befa055204b70e6b652daa2f7a23643765800c046ceeffca697ab89368",
+    "benchmarks/tactical_frontier/design.json": "45b0630ad2322521abc1342df473a824fb5d4102164ca5b01455f2288895c8e1",
+    "benchmarks/tactical_frontier/study.py": "7cc9520d06df26a9b46868a609c6e58493c772beeb65791875597bf2bd2e5f45",
+    "benchmarks/tactical_frontier/frontier.py": "0bd8035649f166290d997d822c4879e4e6f27fc58a394e5250ce6d765fd2c013",
+    "benchmarks/plans/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2.json": "4a2ccfcdca0cc0c8058f0dca368a0a7c6d79aae971e0b246d9bd2f1686df2908",
+    "benchmarks/threat_reply/build.py": "01d6319ac6392a8f5681f83e81e56246f249af1b3a253babf176946f76fd4062",
+    "benchmarks/threat_reply/register.py": "8deae48de309b9e1c88e1095410f9701cb1ceff43e3ef7b06703e8f68667a747",
+    "benchmarks/threat_reply/qualification.py": "51412ec0674745c4672af3177d1081d2cf9ed3905499d3fd9a470bd216bcbd27",
+    "benchmarks/threat_reply/scheduler.py": "fed40b59c72446b377f5d7b7fcea99f8a2c2d37516285700c384f4cbe5adc3a0",
+    "benchmarks/threat_reply/study.py": "cd7a4671fe5e0c6077f999f96ae809708ea04527f87bd9eacd7a46d6d25440f8",
+    "benchmarks/threat_reply/design.json": "5b2ce418515470c90f33bc63b2bd0b463aaa973daf0e89f5cfbf75e6ba518dd0",
+    "benchmarks/threat_reply/README-package.md": "75b63b420b81c523fb86a61d9efc852462514e8ee556364aab232870bacab8d0",
+    "benchmarks/plans/sketch5-tactical-frontier-2026-11-16-rc1.json": "953f5b1ec0e369990171b90307a9393450579a6f19166a6efd786dd9fdf18cac",
+    "benchmarks/plans/sketch5-threat-reply-2026-11-16-rc1-roster.json": "accab39e4e659c17e61b42ed1bf8b01773d78346b173e51d1a06018bf6215169"
+  },
+  "remoteHashes": {
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/protocol.json": "ba7e3295aee6a51f15dc50e6133a9f61f631fe789403584debe96e73d5047510",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613011-black/game/replay.json": "e94eb5752dfdbc9fbdf038839239c2e6c8cc74932c39b273244d5f675352f53d",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613011-black/game/spec.json": "29a96bfc9558983d06ccf540dad36e83b0319b7de006aaafd9ba925ff1c97550",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613011-black/game/candidate.jsonl": "b736f787a7652689a07f192304351d9c0521be15a20ed1b9ecefb029e52b5422",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614008-white/game/replay.json": "d1d131f1e11f127f4915c81febf8903fdb37d840219244cd48bcbe9e461d8ac1",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614008-white/game/spec.json": "a3d6ddab58d88eb84a9fd8148756e94d5701bd00dc6dd85240ff17956bb87864",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614008-white/game/candidate.jsonl": "8f11e1f3ea3dea114947d18c9d0d64052c3fc343bdfdc8cdf2e01ae03493b670",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612009-black/game/replay.json": "2be06c24ede5904e583afaed376a2b16f423b1aa7b6a1338c727122011332066",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612009-black/game/spec.json": "03414af3e5abe342d6e0c517b9bec79a17959efe4c18e82bba9da62ce4abb01f",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612009-black/game/candidate.jsonl": "2265f56faf5f5a068e26c40376ed46a437d814b77f104ebe5ed7a563f3b94e39",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612006-white/game/replay.json": "a9035fc4e9c7ebb2d61189ae8f406b482baa7c55de0d44d239a16f0644a33229",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612006-white/game/spec.json": "1c29f78ba1e567d191f3dd2510f5a00b844bc53c1af2e42d61488862c34a4d72",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612006-white/game/candidate.jsonl": "5916a912dd648b2c58a494e39b002330625b7c99e4d4153c8c96a0e86728c17c",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614004-white/game/replay.json": "e92b830ecb8e97c2a3e149410d1315848c211fd0cb5654a817c84851b0d93dbf",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614004-white/game/spec.json": "f4afded5718c0ea055bcf6b2db292e6818c37d62a812d2d21b0739a872113eb4",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614004-white/game/candidate.jsonl": "e0e8eba69ac851515e994fcec44b17118453fcfba3d9361974ad712538d09f8b",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613001-white/game/replay.json": "547b243f57b3ffcddaeb31ba79c203b2c5feb576a0185129e1d4ac254cd2280d",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613001-white/game/spec.json": "2b0382714ef85f4d279528d3d81609af292cae849e1fa5aefdd7060509a1a3fa",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613001-white/game/candidate.jsonl": "5bca85396fcdc3c9f78df3e563b56e480167df2e7f8f18589b80f9c2d10472bf",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613003-black/game/replay.json": "0fe0a2494ad813081c79a83860b3a398493fa438185dfedced5f749dce8ec8a2",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613003-black/game/spec.json": "f7cebaba6322be55aaa8d3711c868926f08d707f4a4f246ba052e1eb2feba791",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613003-black/game/candidate.jsonl": "391deeb09e7f149dfc8e47957a2705ce98231331d6398f34a7778984f0f37e96",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612010-white/game/replay.json": "9a1696d5dd1b86b87b6929522a9ea72fe0e9e79b00c7181044433af892c9fdbb",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612010-white/game/spec.json": "8918c8772fd88c1e445e120cb9591f3c1dd5784ed0cc8ec53dddaf6df8fd0882",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612010-white/game/candidate.jsonl": "831546f19f7182fb0a1dd8fe32355ca6bfccb70938190055ab994c459b98e704",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614007-black/game/replay.json": "1a5b81166034aaf969513e96a05aba7642be2f28abc86dc3ee22361486f0f1c8",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614007-black/game/spec.json": "018dc9ebe9b19492ac05c4c8517feed360d4180b7201435b1e283d5c7b71fa85",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614007-black/game/candidate.jsonl": "2a7afe95531a4d317e0604c77a3647797705f75bd246e6d360e4591c973f8dd5",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612003-black/game/replay.json": "9d7197531e19ace090a22077f5e8277f938976c4d0d247d3cbbe92101dc923e0",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612003-black/game/spec.json": "54d1d2052160e8c0f355e3e537cc8362222060cd1798fa392b2a2d2a402ae50e",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612003-black/game/candidate.jsonl": "37aa42ab24a686235cbc985310db5f10656c640077a8c56aaae3c0ffea27d80c",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614003-white/game/replay.json": "b0991d54a28dde472a5058f13c758e334217173381c244ce719e01a6300bccb7",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614003-white/game/spec.json": "15f7c8b41b9769c90470d05600450b80f30ac8ce53399f17a44049468ff8b4b2",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614003-white/game/candidate.jsonl": "959ad15547266104148eb99344b8c7d44a2308f5a42512d6e1b34ec93207d0c9",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614006-black/game/replay.json": "d5443c8c571ebf73ba0dad6d9d28b188dbb1f4d92600cb19950c4dff7b82dfac",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614006-black/game/spec.json": "f5734f324f2ad7f7c66b3265515070a2575ac71b734b0687558db45b4ea30253",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614006-black/game/candidate.jsonl": "0e739956002ff112263ab962c91f4b9e4a1c6b05e7f1b325b9192c908a143978",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614002-black/game/replay.json": "aa684b1994bbd7e8342dd5e3554e45c2d31cd19bcaacf20f864539350f0850fa",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614002-black/game/spec.json": "7c9366be20773f4c66145b32bb22e2a929623a477ef184b8233062d74d54478c",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614002-black/game/candidate.jsonl": "7fcc65b37bb7d0814b1df72028a768c48adecd6301f56e45e479085e57222f36",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613005-black/game/replay.json": "ef58d8dc4a71b1b1a59973de5d10c8d01ce127a224e1c645da94e1dee9cc268b",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613005-black/game/spec.json": "da1d226c19b626d0fa36dba2753de3ac024786d7334dbf78525cabcd2174ffcb",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613005-black/game/candidate.jsonl": "8e4835ac6302f255de1858b68acb6b4dc4fcde9a3e1d6ded32c8492486d8de8e",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614010-black/game/replay.json": "f15f43bdca728c1a677f2d241a6fec7abe4b286932e09d4957559bf6fe77d6dc",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614010-black/game/spec.json": "370e576b2462a5740365dd72955deebc8b0a5f137062efbe661ed6bda404215e",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614010-black/game/candidate.jsonl": "7ccc349f67cf9cf7b4fabef8eb509159bfdc42357931c0af8bbf74b397fd09c0",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613009-white/game/replay.json": "a89ccd75b25661f07f90da1ddc75c478b33dfaac8eafe5d6a3ffee841e781b2a",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613009-white/game/spec.json": "249d30e2b33e36ab579f25d3d86d8622ed66acc09f97a9c736a9c65a2923dddc",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613009-white/game/candidate.jsonl": "19dc92284ea38bfb2d817870cca22dd644d91af0c2aa66ec5b2a51cc5d39c92d",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612001-white/game/replay.json": "3848464e5bec227dc5f4d2f0bff875c1534d714a2778b3dedc5c3d459c0f7304",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612001-white/game/spec.json": "9e3c9843e55bb1504e33af36dfc1d095dfd55fad9692d686e5826c57f7751c6e",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612001-white/game/candidate.jsonl": "f9cb605f2c11ebd074e0fa77fcf5972b645796c8f9042ebf7b94375d659dd94e",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614008-black/game/replay.json": "47ff737d1187ca37557ffd1260183ce3db38b069c209f2652db9429055a2b7a4",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614008-black/game/spec.json": "0f4788e9ab9f302f96331f54cb3631c867b43ab20a05e5a70c2153672143369b",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614008-black/game/candidate.jsonl": "25601c2dbd98e0169cd51efe35258390c05e51124a232d22ce805c6a14f78777",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614012-white/game/replay.json": "e61958e69913524b60303da5fadfebf088e938398fdad90e27aeff415dee3700",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614012-white/game/spec.json": "4329fe7a683e9352175cc1860b88bbecd9d694138af004dd72a09149e21ecb50",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614012-white/game/candidate.jsonl": "bc4d79a2deaebc3221c6141355e6ae602e7361ccad0cfc8dbfe5915bc81aade3",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612005-white/game/replay.json": "b3b88f7e229857d43968020d3d8a9bf95f4e37cea71f8be4b049b61e911f8c3e",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612005-white/game/spec.json": "3cf227ceb71d4b934fd8f08c2ad79b53c7a725d8ba94dd8c9f75c1305efcc129",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612005-white/game/candidate.jsonl": "65c1c9483bf3654d077dac16d69596cb613028ddfe16e8941a607e74847a2c29",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614001-black/game/replay.json": "828e0c1b40d658df33c7286e9747f4215a277a49c779da8f58ac2326f813914e",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614001-black/game/spec.json": "6ba71c58e6633019fa9459a04da0b612ed6c4c34ebb1541cefb36f8175dc5640",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614001-black/game/candidate.jsonl": "8bdb2345157fe18fae6d392510a7768e154aeba5b556bd2c21604deaa1d02198",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613008-black/game/replay.json": "ab0916d4ed7852d54338e82b78cb63f61907a7b7e8b2b9133397542e2f920167",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613008-black/game/spec.json": "962d9737f8abdc21b113cf7b74c675a3366d349679b17ebebe2e153911213d52",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613008-black/game/candidate.jsonl": "c4e93058b50f13f4eae2c1f50aa334b3d8dec84e7de9ff51790214395212515b",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614012-black/game/replay.json": "bd0ebcd8bd6744484f302b7f2a92cbee417fe39914b28edf53690890b43aceac",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614012-black/game/spec.json": "e348d83bfdf0c0e8f13ca052e1e1bc08555339352abcb65a75735e07858baa8c",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614012-black/game/candidate.jsonl": "4883b415c696d15cf5c26408fe59e3f98de12d03c188b51553e84c710f17ff94",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614009-white/game/replay.json": "76b0c2398413fff710e1c56a8e34d732c7df6ca18d37fa6b9729acb14366be50",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614009-white/game/spec.json": "89a338bdda2527540e4bfdee0b62b895767554fa28169ae2804bc3f0e0e5d1ce",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614009-white/game/candidate.jsonl": "ffa166db052370efc2cf958f0453d9493b2fda659ffb37f9bad6f180c3fb5a70",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613001-black/game/replay.json": "2ff1acf5c476a014894efa81ce07ac058e3b95e9e87e177c8c927a92082a8e5f",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613001-black/game/spec.json": "e162c611885c57d2aad35f857c008f1f63b2cc76927e4fc89a6dd8662064d30e",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613001-black/game/candidate.jsonl": "aa83de8278ba856d590c8228e33e50d468a8f401b55700fdba264c17c32a4450",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613006-white/game/replay.json": "de9a4a8778fe7c4787fcefa5bb24147d5bfb7a997c27d62573997ca991071aad",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613006-white/game/spec.json": "6a30fb0c4959d95f37549ee1c5b97b2e2db568a0e43d2c0d934ca267add4d457",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613006-white/game/candidate.jsonl": "481d0958ea6c0377758acdc3344d58902a4447850d8170da986b9489a8ac2333",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614009-black/game/replay.json": "fa1873a6ba666cbd934e8ccad7375d8f7267f4e008834a67fb07100fc66d987c",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614009-black/game/spec.json": "b1c69df0fd955f6cc77cf82b1e797d285384a583a544ab196b60c9db4b95b696",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614009-black/game/candidate.jsonl": "2833698e36de25e1c0a225dabc9cc81d143f3b1ce0566fd12700ed59a9a2d3d4",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612006-black/game/replay.json": "986d3bcb2c75b62181a6912714f487cf7328df1faa2799a6ef6355915a579d55",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612006-black/game/spec.json": "7e240a142d65133a31d05710dac8fd89abd1d03f24aec14dae69be7f586f28b4",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612006-black/game/candidate.jsonl": "f6e63a5eda51036a1d8f24d10a93d775ce693114e6ab9d29f7117f6f4be6f8e4",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614011-white/game/replay.json": "c308c68d762011598e77ba002635f11b18bffe0ba64e05ee5705862f33bce500",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614011-white/game/spec.json": "3c95a96e1669da9ae516d8c26e995c5faafc74063a0deb6195c08eeacf8440f0",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614011-white/game/candidate.jsonl": "b279751bfdb86439b22635ad7ea2afa533f19f7cd0e746cb862c5fec193eb365",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613003-white/game/replay.json": "d4c15fd95378b7c666b3dafea0e3e048f9c150076d2707c736e38a81a66bf2c7",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613003-white/game/spec.json": "461b0d4a4cca3d5bd8e99b5794391c68f46a8d034ba38f1e323efee74aecd1f6",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613003-white/game/candidate.jsonl": "9124ee9b80d86d48641228e05aa76a57a40a5d0633c736a1bf12b882607aff45",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614004-black/game/replay.json": "10032892588090cf3eefbfe5eb476abeb70bfd23e750a54f7848b1481cdebd70",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614004-black/game/spec.json": "4a667db5f75d6c241fe15d815df972aae3b03a144651e5bbf078951831f35a66",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614004-black/game/candidate.jsonl": "d35ae0f664995ea8ba819571564d24167ff68062e70ea6633be491e3cdd35129",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612004-white/game/replay.json": "1f4374043b886fe1a1f2b0a8ebb297fadfd76e9808047b4925bcc21c7441dba6",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612004-white/game/spec.json": "c6c2542648aa20938e05aa3b0d0c04e298a074e2f2d1a259fa1c7bbcc5f94202",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612004-white/game/candidate.jsonl": "9111e6a162a62ee745697d4297d097f73cb86985e5ac53b578cc6395f83e8a54",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613004-black/game/replay.json": "76047d7bd801645d8789f93d578b0a07fac405e8397cfeea0a6a57400c21ce11",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613004-black/game/spec.json": "cbdedb1663107684c69d7a1df366232df9daa5b3432017f845cb8d886159cfd1",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613004-black/game/candidate.jsonl": "d8ffeff13186c2fc62767a2e8c24230b6061a25d30f932857cec55ed13ecd13a",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613009-black/game/replay.json": "1e0f2db745aea4d42cc61fec05780348578d5cf21678151af7e191cac420f450",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613009-black/game/spec.json": "20b561d53d1d3da7e152762fe02f28c6c0973e978037b76a6fbe471554ec33fb",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613009-black/game/candidate.jsonl": "9640ec1c4c5d9589d302da227eaeb267d22726d7ac4e572ce4b78a74e6e430b0",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613007-white/game/replay.json": "24b4c89199bc6b25453fd8be8a443dd4703a78694969645fc59c123ccaea89f7",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613007-white/game/spec.json": "a06e140e4e3f2f346c8f0dabd9a24074892e1f30bc58943ce3527994b154be15",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613007-white/game/candidate.jsonl": "354247659f0bf3b399cf3c2fb864a299a916c4c3a58a722b17fad38246e5c7a6",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612004-black/game/replay.json": "ba8c177add5d9c5657c428190f9ed0f75d79100c371b0263dd7adea48a70e89b",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612004-black/game/spec.json": "59491a7394b18c80caa1b0662081b8e9dda9818c20b78f8d1057bbdd83d4a14f",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612004-black/game/candidate.jsonl": "1c0aef03b2b6a23f0eac970116b0bb9089e767c693e09ff4380569d05de74d4d",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612011-white/game/replay.json": "f46adfce9d9a70e6d562b2accbb5afc54ac2c82e0644d1de58ccdc207cfa37a7",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612011-white/game/spec.json": "b10b320ef3f740894721a83c419d2fd4ddc58224afd0fe4c3338ab7c77576559",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612011-white/game/candidate.jsonl": "1084e2af52c7ec0f63330b3f8b682bb8b8e2df42080b09651b6784a259ef4033",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614010-white/game/replay.json": "57f162d45f2e8adfb6409f22f8c380aeb6dbc9a2ebdc42d6eadb96b79e0c0d0e",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614010-white/game/spec.json": "c6193b91e06da4c548debdbb6665886cb42900f1a3f3031d8d391ace1081dcc5",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614010-white/game/candidate.jsonl": "3ee16f57d7578a5f102ff43c9e5aa0eff60f1eb195e888c1b1a96919850384f3",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613006-black/game/replay.json": "64aeae938fbe68cc88d711e75d43c635ddb42d4558a5cb507ba9cbda93f0f2a8",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613006-black/game/spec.json": "8d618dcee71a29aa6209efdccc7aca3f0706c88355acb2bdbf72dcf007d62576",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613006-black/game/candidate.jsonl": "348527541f625ac7a40887033f93d910c2e4c94b8646761de5fe42c88418241d",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613011-white/game/replay.json": "9f6cc073951973875b9be24ab0ac7faf865e51af7ae9412bf208643e46f72c1e",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613011-white/game/spec.json": "5ef4f4bc5745448d5eb3fa7f06de386ce762f894b9a9e172157b3119f16d71dc",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613011-white/game/candidate.jsonl": "4a74d38948940263917dd10b6c5b31222a387ae87004fcc6b06ff64f1cb9d9de",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612010-black/game/replay.json": "89214eebaf80d3a61663316651f79b0c5deb1b4c3663a0d8fc1ce05cd6aa065e",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612010-black/game/spec.json": "9dc9e367e16b0018c6c91ec60fe1dfb6122d260c92e06f9e53aa487d2a686572",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612010-black/game/candidate.jsonl": "dd615cb29199656b9407cca2ed17d137325edf8ce42989c25513d72f097d5f99",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614001-white/game/replay.json": "47bd614a0e86183143a51ff944e2b8b438670f187b2b2182b3fff6a9d9dcef9a",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614001-white/game/spec.json": "8fde02bd6f53697a0ef768ce233762b76693141d040afe75a3cd5db30d23ec4e",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614001-white/game/candidate.jsonl": "b508533d9cf6a7a839b08620d2a9cf2ea5770f920e50726c86ce5ec473a1fe0c",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612008-white/game/replay.json": "20ed115f268be8630ab235611aed72af2dee907fccb4edb91758abfced2462fd",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612008-white/game/spec.json": "f8ad97a3b39be1fa3550c1310328aca4c1ecca231cf36eea902676666aef369d",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612008-white/game/candidate.jsonl": "8d8f21b2327614d063f197e855d0fad291c23cefce497f8bf676c4bbe70f3d57",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614005-black/game/replay.json": "ac4a4690683e55e3261eef399370bfb75d8e25e6b96f1bc62c8ee9561ca85caf",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614005-black/game/spec.json": "e6dcabb2e383d5664b14a57dd8fb8a021118047317f76b90dd9ba3db8b5bdf22",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614005-black/game/candidate.jsonl": "20f6c58e94180b343a319fea66171f461005ce2760866d6fd88ac9d00c0c4d26",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612012-black/game/replay.json": "0237638597bb5bb0993081a346fc2b0ebcaadaeb14474f0bde85f2380df74f7c",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612012-black/game/spec.json": "b6fc65bfed86941b11f51c8b13378302457efa5a3ca3a95fa1a261a9ac300b74",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612012-black/game/candidate.jsonl": "b0414b59cfa4b37ded31be763c854059fbe3cfb34c521f44bc7c9b9ca76a5d6f",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612007-white/game/replay.json": "54598f76c66768664b0e866d4252fb348e47585c6fc19c894ae5fcedccc8ce6a",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612007-white/game/spec.json": "ae26bcb9ca81f68b3a8cc4e76caffa8427fd03a93a0ed9db4b336340e0491b1e",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612007-white/game/candidate.jsonl": "d6d78a441aac1ec31d7746a0483d84784dc216cbd27d417416c117152dadfbd3",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613007-black/game/replay.json": "f0781d6b0a731360e20fe6085689b2622e1f4200d8043f3a0f9ae37897b7c55f",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613007-black/game/spec.json": "7ed5b4f8257160cc0aff12c7b46491dca24a7cdb650d2564ca7376fe7c4bc6d4",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613007-black/game/candidate.jsonl": "f4eed1c5dc489d34f2d9642f41533b0cd24835d2f6e93105b7d215f6d28a4ccb",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612009-white/game/replay.json": "5ab44da4b9f3a791007e2c924e26c6c1c45aaf1756470eda56e0624e3e841bbb",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612009-white/game/spec.json": "5188564f36bcc6c0a4272bc621606509011491c6861ad61e66b16f89e8bf2d4a",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612009-white/game/candidate.jsonl": "252fd772dfbc830a89648d6bdfebc09a173652b0d1817e2540e3495a588b7268",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613004-white/game/replay.json": "414170a7f7d1936e3f83f010b7697b0a59b94f9d881f029b0d8e40e52a4b9f1d",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613004-white/game/spec.json": "831b201b80e31484cade9350c1facabc3078a2325373b7a629753d5fa18c5cb6",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613004-white/game/candidate.jsonl": "0eb5f6a68490051923397d1d3f8bab5975d2c93f033ee6e140e230b9d5c6c407",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613005-white/game/replay.json": "9950606ca172806f3fff345f9c5e1fcdbd50b9d61d9c3e9047dacc94bf3f5188",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613005-white/game/spec.json": "365aea4689d3c79c08d15300b9fc656dd2ceba824a5ab703011fbed4904825f8",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613005-white/game/candidate.jsonl": "d66417435f697769a18b79b78e8ff6b94cbf3ba94140baf3824c043f52f4f834",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613010-black/game/replay.json": "92ec9d1a798640b68a40430cba926230246bd52ef2373d90d99d40e99ce84b66",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613010-black/game/spec.json": "6f74fe75c34e818e0b2329891a044bbe6368cd2c15f1400999bbb31a2b0f2a4d",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613010-black/game/candidate.jsonl": "681c5b00b553b7eb69408e7ecb141cc0928fabca5338cb5ed1a14d2fe8b4c8fd",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614005-white/game/replay.json": "f43cd78e2cd55b1100c3de502b5caa1895d6d94b8d33415bb8d664899250ff6f",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614005-white/game/spec.json": "9dd8ccb53c6dd2c6f0fdb83a7be76afc31467ec4e53c068348219a3ad7e619aa",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614005-white/game/candidate.jsonl": "c543749def169b8ffd918a5ac0b309da109b82a3e885ddce3e82eec46b6c0bed",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612012-white/game/replay.json": "82ad1f8481c9ea04df97a8500d4542b09ba8be955626eed32eb2672f8c2ea09a",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612012-white/game/spec.json": "325cd0fa2e501d9963c23dcbaf885a61899c95dac43e0b0ad74c96c49c0946ca",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612012-white/game/candidate.jsonl": "6bb58beb22ea6135b1324026172c2a9d82f59ca734ca8f7888bcc8f1cdd88bd4",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614006-white/game/replay.json": "9b52d1e27f16901b701fca6893d136d904341397e05c5baa120a02c441875248",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614006-white/game/spec.json": "810e71525a099439fc44da3c0c3326be082ab708bbd9813f0975fbf03fcf0938",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614006-white/game/candidate.jsonl": "a831aa76f79899e806808a3f444719be16e3092e3685948bf7f4885181db8094",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612008-black/game/replay.json": "6cb80ea985496e43eeadad11a729b54d74bd9f6184558746e3e127a46e28cf21",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612008-black/game/spec.json": "530d50226d129c210f862d6ed598237ba53a52b8c8af1c121eec1bb941a96553",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612008-black/game/candidate.jsonl": "035835d8d50b25a69d978f3bef6d9f0a57f8854998ee5c9185c72696d0e54ede",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612007-black/game/replay.json": "84fdb8893de7bb6767affee7c905e1d5480c4fe0737ddfd4c898e68cca44f2f2",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612007-black/game/spec.json": "d1eaf909668dbab9c79f42c4f42f3c1f3407b99be6a77386b7397c86a956df11",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612007-black/game/candidate.jsonl": "36a951a63221558b27601f27cb1383a07e633b8d893cd2e585adc77d17aca8b6",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612005-black/game/replay.json": "562417c66e7b6b6ecf4836d284edace0558542eee9ca1e0563f736f39012af52",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612005-black/game/spec.json": "4166fdf24548d4aa690b317d3a3578960f1348fc8ec869b55126663e2a016377",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612005-black/game/candidate.jsonl": "f0801ac6938181c28e9d26f70a1ee34258b3beb33f4723a82643b98020f50b59",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612001-black/game/replay.json": "6f3e6e492004e388431c67f015db2f526764cddcf07c5bd292d52ec59f4b0514",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612001-black/game/spec.json": "01e32669f2506c7d81384fc2d0f5f5e553e4856d80dfdda01e07177c0570f479",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612001-black/game/candidate.jsonl": "36e004b92947d5a5e71d258b17b8151d2696227a21549b778ea6910464b434a8",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612002-white/game/replay.json": "3ee33f6c2f564dacb5d137b236d59e1eec7e91f999891d82f60d656bcf43c1bc",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612002-white/game/spec.json": "562c4c2e00e44a067500df65317297cbb29011d9fbd95d988276c972b12dfebf",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612002-white/game/candidate.jsonl": "e943bc763d614310775acbeb5851d2395c798601142930c79b48e7ccecfb14ed",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614011-black/game/replay.json": "6283418d78c4b88a8f2a837336c8bf1faa3ca226d4e99eee1041a100b853ca72",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614011-black/game/spec.json": "92f0215def6f02d373b76e7eabceb77cac5ad6f7d8e1603b37d7899c14adc5fd",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614011-black/game/candidate.jsonl": "8157ace0266890b59af904dcf43dc611d16eae81f51832e920112ff0480960c8",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613012-white/game/replay.json": "e5fe06972340c08b86a06c03fab0343ef675041c4e2323c781d1776403085278",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613012-white/game/spec.json": "2b61c6532169e8f9920ae03bcd8121df6cbdae2ee28c4a7984b0cb30d9505ef9",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613012-white/game/candidate.jsonl": "dfc82a50f685dd29f01721ef9f764b78c377dfd38a315fc765f56f9c854d4fe8",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612002-black/game/replay.json": "5585884c232de7743fda313970da35544703ad22525bdb8b3856efe2fd52e977",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612002-black/game/spec.json": "e8d375260a187ad76539b119cef7f7dfe8e47c429c68cc7f9fa69b0c73e40888",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612002-black/game/candidate.jsonl": "9bc108cd9d9aecec8d0b8992b2bf3422c89c02eb60f2c6c20bfe0d5fceadf66c",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613002-black/game/replay.json": "50b9f0762bf5004e77c05914299a1689866071b91075f0e0dba7b70936eee11d",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613002-black/game/spec.json": "cc9d5685aed6dd894a78ad1d86faa8699bfc18523d1dfd589fc7bd0b9ab65775",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613002-black/game/candidate.jsonl": "b273b67affce1aaf65f5b0e58893ea8cbb33de913bbfc0a084a9e0e4628d4f80",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613012-black/game/replay.json": "837ed66b1a2e87f8436b72896f24876913f2b1212a0af3fcc4b339286144f6a7",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613012-black/game/spec.json": "72250eeea398463bb6b675e04edc55fc6fd444c31fd2d5be42c55255a7256805",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613012-black/game/candidate.jsonl": "a15421cf3cf9aaec5c02dd8dba9f69ebd55344cd0019f55c2d1d167872baba42",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612011-black/game/replay.json": "21ede50b90bc576b9571dffc95cb923c44b586252b6359b57d367af1ce19a8ec",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612011-black/game/spec.json": "5c7d74c30e1d02665177e09b39298adef6edf4eb6360dc6a5643f3a53c3a3489",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612011-black/game/candidate.jsonl": "909d91e7ceb1629bc23be31feadfdcbf8e7f672e3b917d382bc344c04f82ae7b",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614003-black/game/replay.json": "808c6becf79dfb370a3032920a886ca81117374337d200bc0dbdfe6fa2bae573",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614003-black/game/spec.json": "455cc3fc482ba091f376018c35e67eb915d4fcd7bb558680a4a2664d647a7e50",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614003-black/game/candidate.jsonl": "9368196f4cdf5cc2b7eba0c5b9756f3086d5cf188d31e96710fe668b10f55a8c",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614002-white/game/replay.json": "a0bc74b963ae63a5b497260c401142adf4e93e72bc3d94a1eda9b644dcd66565",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614002-white/game/spec.json": "95f8973369b32ae7fa4d6c2bce4b38ea2fc8cf3b02b6c395a3577c1d07efd1fc",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614002-white/game/candidate.jsonl": "f6a3e3aa2fa58d8212e1582dec686efccbb56ea9013f3b3649ee48db1cc5cacf",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612003-white/game/replay.json": "a8bf28b1f235b4d24e57c5fd501c0a9a3447e360cfd49fa88eafb156fe27499a",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612003-white/game/spec.json": "6bb4bd089ebc6ad27a0145f896f8824b45128879d02a29b4906415cd8e4f8bd2",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-frozen-378612003-white/game/candidate.jsonl": "431a11467b8f6c14329a023f465739db5116c3d0115b9678d1341467c476baa5",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613002-white/game/replay.json": "f57c9abe1c65c46435df38f98ae271d393747931f8b58abe312300ab6551da6c",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613002-white/game/spec.json": "36770dee3205fbb5a18caaafc54ed201ac60126392e442826ec75287e3c26f61",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613002-white/game/candidate.jsonl": "916e395eb087bde5a4407c474188d3fb7631d080bd9dd2638398ebf9ad6783bd",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613010-white/game/replay.json": "d2970d6af6dfb17df77f3780dc3091f9ca73ae4e85a3a8e74f0943181d849991",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613010-white/game/spec.json": "e108ae1481e4addcf4ef7227d9de36efe079d19baf6283214ff7da6ab165fe78",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613010-white/game/candidate.jsonl": "59f0a5399dd19702c1acbaca3a8892f5cce6c1e3a0b121483b9f052e6295cc26",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613008-white/game/replay.json": "a94a100663b888692fd99553adc9ae055dfbd8d45261fc5c88559677552b154b",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613008-white/game/spec.json": "7da577a71d597b97e6058f6815ada23f85745c311eb64074f249a5ea74a43a9e",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-auxiliary-378613008-white/game/candidate.jsonl": "5a7ead38ac55ea947f0335c165a962a74d96db207cc0765baeeab4ef043a5d81",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614007-white/game/replay.json": "3731e402decb3b12581686194ac7c3f8342501a7a8cb8e48cb490ef48e14b1f0",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614007-white/game/spec.json": "03a727dee6bbcc41574d0e42e9dd7df79c26acb690c9b7db8ca8bbcbc9c0c792",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/combined/combined-population-misty-opening-378614007-white/game/candidate.jsonl": "40d3a40e45ec745030c3e41aadf10f5a239ddd87e43ee941597d8f04f755ef6b",
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/fogitos-v5.zip": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/fogitos-live-belief-rc1.zip": "5007d942a5a5abe6ac9257834164fd507e8cc89ee89ac63325b26d8acbdb3abf",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/fogitos-tactical-frontier-rc1.zip": "9a6f346f428bf5fe31b946773f0144055ddb1614151365ce22beb38244c6eef4"
+  },
+  "games": [
+    {
+      "id": "release-population-misty-opening-389715104-white",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715104,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-live-389713101-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "live",
+      "seed": 389713101,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-frontier-389712103-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frontier",
+      "seed": 389712103,
+      "color": "white"
+    },
+    {
+      "id": "release-population-auxiliary-389714105-white",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714105,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-live-389713110-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "live",
+      "seed": 389713110,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-frozen-389711110-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frozen",
+      "seed": 389711110,
+      "color": "black"
+    },
+    {
+      "id": "release-population-misty-opening-389715111-black",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715111,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-frozen-389711108-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frozen",
+      "seed": 389711108,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-misty-opening-389715101-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715101,
+      "color": "white"
+    },
+    {
+      "id": "release-population-auxiliary-389714109-black",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714109,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-misty-opening-389715106-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715106,
+      "color": "black"
+    },
+    {
+      "id": "release-population-auxiliary-389714102-black",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714102,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-frontier-389712111-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frontier",
+      "seed": 389712111,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-misty-opening-389715111-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715111,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-frontier-389712106-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frontier",
+      "seed": 389712106,
+      "color": "white"
+    },
+    {
+      "id": "release-population-auxiliary-389714103-black",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714103,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-frozen-389711106-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frozen",
+      "seed": 389711106,
+      "color": "black"
+    },
+    {
+      "id": "release-population-auxiliary-389714111-black",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714111,
+      "color": "black"
+    },
+    {
+      "id": "release-population-misty-opening-389715103-black",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715103,
+      "color": "black"
+    },
+    {
+      "id": "release-population-misty-opening-389715102-black",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715102,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-misty-opening-389715101-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715101,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-auxiliary-389714106-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714106,
+      "color": "black"
+    },
+    {
+      "id": "release-population-misty-opening-389715108-white",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715108,
+      "color": "white"
+    },
+    {
+      "id": "release-population-auxiliary-389714112-black",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714112,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-auxiliary-389714110-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714110,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-misty-opening-389715103-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715103,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-frontier-389712104-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frontier",
+      "seed": 389712104,
+      "color": "black"
+    },
+    {
+      "id": "release-population-auxiliary-389714106-white",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714106,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-auxiliary-389714109-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714109,
+      "color": "white"
+    },
+    {
+      "id": "threat-safety-frozen-389710103-black",
+      "arm": "threat",
+      "stage": "safety",
+      "opponent": "frozen",
+      "seed": 389710103,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-auxiliary-389714106-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714106,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-frontier-389712105-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frontier",
+      "seed": 389712105,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-frozen-389711103-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frozen",
+      "seed": 389711103,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-frontier-389712102-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frontier",
+      "seed": 389712102,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-frozen-389711112-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frozen",
+      "seed": 389711112,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-misty-opening-389715108-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715108,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-live-389713111-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "live",
+      "seed": 389713111,
+      "color": "white"
+    },
+    {
+      "id": "release-population-misty-opening-389715106-black",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715106,
+      "color": "black"
+    },
+    {
+      "id": "release-population-auxiliary-389714107-white",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714107,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-auxiliary-389714101-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714101,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-live-389713105-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "live",
+      "seed": 389713105,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-frozen-389711105-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frozen",
+      "seed": 389711105,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-auxiliary-389714112-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714112,
+      "color": "black"
+    },
+    {
+      "id": "release-population-misty-opening-389715102-white",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715102,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-live-389713109-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "live",
+      "seed": 389713109,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-frozen-389711107-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frozen",
+      "seed": 389711107,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-live-389713111-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "live",
+      "seed": 389713111,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-auxiliary-389714101-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714101,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-frontier-389712110-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frontier",
+      "seed": 389712110,
+      "color": "white"
+    },
+    {
+      "id": "release-population-auxiliary-389714104-white",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714104,
+      "color": "white"
+    },
+    {
+      "id": "release-population-misty-opening-389715101-white",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715101,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-frozen-389711104-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frozen",
+      "seed": 389711104,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-misty-opening-389715110-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715110,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-live-389713109-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "live",
+      "seed": 389713109,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-live-389713104-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "live",
+      "seed": 389713104,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-frontier-389712111-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frontier",
+      "seed": 389712111,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-frozen-389711111-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frozen",
+      "seed": 389711111,
+      "color": "white"
+    },
+    {
+      "id": "release-population-misty-opening-389715109-white",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715109,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-misty-opening-389715107-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715107,
+      "color": "white"
+    },
+    {
+      "id": "release-population-misty-opening-389715108-black",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715108,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-misty-opening-389715108-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715108,
+      "color": "white"
+    },
+    {
+      "id": "release-population-auxiliary-389714110-black",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714110,
+      "color": "black"
+    },
+    {
+      "id": "release-population-misty-opening-389715105-white",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715105,
+      "color": "white"
+    },
+    {
+      "id": "threat-safety-frozen-389710101-white",
+      "arm": "threat",
+      "stage": "safety",
+      "opponent": "frozen",
+      "seed": 389710101,
+      "color": "white"
+    },
+    {
+      "id": "threat-safety-frozen-389710104-black",
+      "arm": "threat",
+      "stage": "safety",
+      "opponent": "frozen",
+      "seed": 389710104,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-live-389713105-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "live",
+      "seed": 389713105,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-misty-opening-389715102-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715102,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-misty-opening-389715103-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715103,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-frontier-389712105-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frontier",
+      "seed": 389712105,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-live-389713106-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "live",
+      "seed": 389713106,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-misty-opening-389715109-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715109,
+      "color": "white"
+    },
+    {
+      "id": "threat-safety-frozen-389710101-black",
+      "arm": "threat",
+      "stage": "safety",
+      "opponent": "frozen",
+      "seed": 389710101,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-misty-opening-389715110-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715110,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-auxiliary-389714112-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714112,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-misty-opening-389715102-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715102,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-frontier-389712109-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frontier",
+      "seed": 389712109,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-live-389713107-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "live",
+      "seed": 389713107,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-live-389713112-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "live",
+      "seed": 389713112,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-frozen-389711107-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frozen",
+      "seed": 389711107,
+      "color": "white"
+    },
+    {
+      "id": "release-population-misty-opening-389715104-black",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715104,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-frontier-389712107-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frontier",
+      "seed": 389712107,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-live-389713106-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "live",
+      "seed": 389713106,
+      "color": "black"
+    },
+    {
+      "id": "release-population-misty-opening-389715103-white",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715103,
+      "color": "white"
+    },
+    {
+      "id": "release-population-misty-opening-389715111-white",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715111,
+      "color": "white"
+    },
+    {
+      "id": "release-population-misty-opening-389715109-black",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715109,
+      "color": "black"
+    },
+    {
+      "id": "release-population-misty-opening-389715107-white",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715107,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-frozen-389711111-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frozen",
+      "seed": 389711111,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-frontier-389712112-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frontier",
+      "seed": 389712112,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-live-389713104-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "live",
+      "seed": 389713104,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-frontier-389712110-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frontier",
+      "seed": 389712110,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-auxiliary-389714104-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714104,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-live-389713108-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "live",
+      "seed": 389713108,
+      "color": "white"
+    },
+    {
+      "id": "release-population-misty-opening-389715110-white",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715110,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-frontier-389712112-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frontier",
+      "seed": 389712112,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-live-389713108-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "live",
+      "seed": 389713108,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-live-389713110-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "live",
+      "seed": 389713110,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-live-389713107-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "live",
+      "seed": 389713107,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-frozen-389711102-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frozen",
+      "seed": 389711102,
+      "color": "black"
+    },
+    {
+      "id": "release-population-misty-opening-389715106-white",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715106,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-frozen-389711101-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frozen",
+      "seed": 389711101,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-misty-opening-389715104-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715104,
+      "color": "black"
+    },
+    {
+      "id": "threat-safety-frozen-389710104-white",
+      "arm": "threat",
+      "stage": "safety",
+      "opponent": "frozen",
+      "seed": 389710104,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-auxiliary-389714110-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714110,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-frontier-389712106-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frontier",
+      "seed": 389712106,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-frontier-389712104-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frontier",
+      "seed": 389712104,
+      "color": "white"
+    },
+    {
+      "id": "release-population-auxiliary-389714112-white",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714112,
+      "color": "white"
+    },
+    {
+      "id": "threat-safety-frozen-389710102-white",
+      "arm": "threat",
+      "stage": "safety",
+      "opponent": "frozen",
+      "seed": 389710102,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-frozen-389711101-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frozen",
+      "seed": 389711101,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-misty-opening-389715111-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715111,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-frontier-389712108-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frontier",
+      "seed": 389712108,
+      "color": "black"
+    },
+    {
+      "id": "release-population-auxiliary-389714110-white",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714110,
+      "color": "white"
+    },
+    {
+      "id": "threat-safety-frozen-389710102-black",
+      "arm": "threat",
+      "stage": "safety",
+      "opponent": "frozen",
+      "seed": 389710102,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-live-389713103-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "live",
+      "seed": 389713103,
+      "color": "white"
+    },
+    {
+      "id": "release-population-misty-opening-389715107-black",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715107,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-misty-opening-389715107-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715107,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-live-389713101-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "live",
+      "seed": 389713101,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-frozen-389711112-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frozen",
+      "seed": 389711112,
+      "color": "white"
+    },
+    {
+      "id": "release-population-misty-opening-389715110-black",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715110,
+      "color": "black"
+    },
+    {
+      "id": "release-population-auxiliary-389714102-white",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714102,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-misty-opening-389715112-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715112,
+      "color": "black"
+    },
+    {
+      "id": "release-population-auxiliary-389714101-black",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714101,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-frontier-389712103-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frontier",
+      "seed": 389712103,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-live-389713103-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "live",
+      "seed": 389713103,
+      "color": "black"
+    },
+    {
+      "id": "threat-safety-frozen-389710103-white",
+      "arm": "threat",
+      "stage": "safety",
+      "opponent": "frozen",
+      "seed": 389710103,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-frozen-389711102-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frozen",
+      "seed": 389711102,
+      "color": "white"
+    },
+    {
+      "id": "release-population-misty-opening-389715105-black",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715105,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-misty-opening-389715104-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715104,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-live-389713102-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "live",
+      "seed": 389713102,
+      "color": "black"
+    },
+    {
+      "id": "release-population-auxiliary-389714103-white",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714103,
+      "color": "white"
+    },
+    {
+      "id": "release-population-auxiliary-389714108-white",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714108,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-live-389713102-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "live",
+      "seed": 389713102,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-auxiliary-389714107-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714107,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-frozen-389711108-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frozen",
+      "seed": 389711108,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-misty-opening-389715112-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715112,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-auxiliary-389714102-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714102,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-auxiliary-389714103-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714103,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-misty-opening-389715105-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715105,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-frozen-389711110-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frozen",
+      "seed": 389711110,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-misty-opening-389715105-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715105,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-auxiliary-389714109-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714109,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-auxiliary-389714111-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714111,
+      "color": "white"
+    },
+    {
+      "id": "release-population-auxiliary-389714106-black",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714106,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-frozen-389711109-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frozen",
+      "seed": 389711109,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-frontier-389712101-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frontier",
+      "seed": 389712101,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-frontier-389712107-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frontier",
+      "seed": 389712107,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-auxiliary-389714108-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714108,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-auxiliary-389714104-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714104,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-frozen-389711104-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frozen",
+      "seed": 389711104,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-misty-opening-389715109-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715109,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-frontier-389712109-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frontier",
+      "seed": 389712109,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-frozen-389711106-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frozen",
+      "seed": 389711106,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-auxiliary-389714111-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714111,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-frozen-389711109-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frozen",
+      "seed": 389711109,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-frontier-389712101-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frontier",
+      "seed": 389712101,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-auxiliary-389714105-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714105,
+      "color": "black"
+    },
+    {
+      "id": "release-population-auxiliary-389714111-white",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714111,
+      "color": "white"
+    },
+    {
+      "id": "release-population-misty-opening-389715112-white",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715112,
+      "color": "white"
+    },
+    {
+      "id": "release-population-auxiliary-389714105-black",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714105,
+      "color": "black"
+    },
+    {
+      "id": "release-population-auxiliary-389714104-black",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714104,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-auxiliary-389714107-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714107,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-auxiliary-389714103-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714103,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-frozen-389711103-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frozen",
+      "seed": 389711103,
+      "color": "black"
+    },
+    {
+      "id": "release-population-misty-opening-389715101-black",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715101,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-live-389713112-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "live",
+      "seed": 389713112,
+      "color": "white"
+    },
+    {
+      "id": "release-population-misty-opening-389715112-black",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715112,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-frozen-389711105-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frozen",
+      "seed": 389711105,
+      "color": "black"
+    },
+    {
+      "id": "release-population-auxiliary-389714109-white",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714109,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-auxiliary-389714108-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714108,
+      "color": "white"
+    },
+    {
+      "id": "release-population-auxiliary-389714108-black",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714108,
+      "color": "black"
+    },
+    {
+      "id": "threat-population-misty-opening-389715106-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "misty-opening",
+      "seed": 389715106,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-frontier-389712108-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frontier",
+      "seed": 389712108,
+      "color": "white"
+    },
+    {
+      "id": "release-population-auxiliary-389714107-black",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714107,
+      "color": "black"
+    },
+    {
+      "id": "release-population-auxiliary-389714101-white",
+      "arm": "release",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714101,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-auxiliary-389714102-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714102,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-auxiliary-389714105-white",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "auxiliary",
+      "seed": 389714105,
+      "color": "white"
+    },
+    {
+      "id": "threat-population-frontier-389712102-black",
+      "arm": "threat",
+      "stage": "population",
+      "opponent": "frontier",
+      "seed": 389712102,
+      "color": "black"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "local-submission-composition-review-2026-11-13-v1",
+  "registeredAt": "2026-11-13T09:41:25.615905+00:00",
+  "scope": "Independent post-game accounting and legal/private replay audit, no bot execution or tuning",
+  "inputStudy": "benchmarks/plans/sketch5-submission-composition-2026-11-13-v1.json",
+  "reviewer": "submission/selected/review.py",
+  "reviewerSha256": "adcd1a132c7e3d9408a406d37b871dea4439ec51bd1857677ea72b36f6cb6a28",
+  "output": "results/submission-composition-2026-11-13/independent-review.json",
+  "python": "/private/tmp/fow-auxiliary-tests-20261111/bin/python",
+  "compute": "local explicit post-game analysis under compute_slot",
+  "failureRule": "Preserve any audit failure; no changes to games, policies or selection",
+  "interval": "20000 paired-color bootstrap draws, fixed diagnostic seed101230001, descriptive only"
+}

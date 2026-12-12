@@ -1,0 +1,27 @@
+{
+  "id": "local-rc1-opponent-information-value-2026-11-19-v1",
+  "output": "results/local-rc1-opponent-information-value-2026-11-19-v1",
+  "parent": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1",
+  "stockfish": "reference/assets/stockfish14",
+  "workers": 2,
+  "panels": {
+    "frozen": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1",
+    "deadline": "results/sketch5-v5-deadline-only-2026-11-19-v1"
+  },
+  "design": {
+    "question": "Can concealment create tactical value because otherwise identical opponent histories call for different replies on distinct possible boards? Evaluate the opposite player at its next reply under its real information, then reveal our king square or the full board. This measures value to a modeled one-reply best responder, not the realized outcome or a guarantee against a playing opponent.",
+    "separation": "Fresh private decision histories from two independent archived cohorts, disjoint source seeds from the 32 four-round diagnostics. Only the frozen RC1 side qualifies. One hashed choice per source game; six games/color/panel; unique source seeds. Original ordinary plies constrained to own turns 5..25, 8..8192 exact worlds, >0 off-path roots and uninterrupted prior ordinary play with bank>=15s. No outcomes selected. All timed failures counted. Inspect for non-reproduction of carried branches.",
+    "search": "Two local cases concurrently; native 256-root carry and full ordinary one-second multithreaded search on each historical turn; restore actual own action and private observations with original bank. Target decision fully chosen before readout. Record original and rebuilt off-path counts; equal observation and belief size do not prove identical tree. No Mac and Linux score pooling.",
+    "measurement": "Use pre-publication solver probabilities on every root and own action, kept after gadget conditioning; separately mark probability belonging to the published move in the actual player information set. Group exact full opponent private-recall IDs and sum duplicate diagrams. On each of the six heaviest ambiguous groups with <=32 distinct FENs, evaluate every legal reply on every state with identical frozen depth-one Stockfish/native terminal scores. Grade best single legal reply, best given actual king square, best with exact diagram. Exclude long-horizon repetition from the valuation. Verify common observation and legal menu independently. Report group mass and absolute weighted value difference divided by total entered mass. Omitted entire groups have nonnegative differences, giving a lower bound for this valuation; deterministic, Stockfish-backed proxy only.",
+    "decision": "Only propose a search-expansion prototype if all 24 qualify, at least 6/24 yield weighted lower bound >=0.01 in [-1,+1] value units, at least one in both panels, and >=4 endpoints have a strictly positive measured conflict in a group reachable under the move actually published. Otherwise archive the specific paired-reply expansion rationale; no retries. No strength or leaderboard claims."
+  },
+  "hashes": {
+    "benchmarks/rc1_concealment/study.py": "5dedbee7791791190b70f306c4b40b57257f234606947d5996c8ce933f20924d",
+    "benchmarks/rc1_concealment/snapshot.inc": "2c4b4a36d1c6de0218d56f3685b281c6367b82f02e5a2a4c1a134bb2d4859c15",
+    "benchmarks/v5_deadline_reserve/player.py": "75e573f90c495459b8f3d0c8bcaabb9b37b05aa8f2e89aaa6a8d1caa9b64fed0",
+    "benchmarks/rc1_reply_posterior/integration.py": "75dd4a4517b7d2719e5101cda396e3288af5090ee73fbee24d5a7e1a0fa9f7f1",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/build.json": "44eebda731d6e9dbcbf925d595c453e4038882e2ccb9cd6c249a972da052e413",
+    "reference/assets/stockfish14": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be"
+  }
+}

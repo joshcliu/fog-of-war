@@ -1,0 +1,59 @@
+{
+  "id": "sketch5-private-move-prior-design-2026-11-11-v1",
+  "status": "design-only-not-dispatchable",
+  "purpose": "A bounded learned component for Misty, not a restart of end-to-end RL",
+  "hypothesis": "A small model trained on authentic player-private decisions can predict quiet opponent moves better than the fixed visible-board heuristic, without giving up its capture prediction benefit. If that holds on grouped held-out games, a separately qualified transition-prior experiment may be worthwhile.",
+  "motivation": {
+    "endToEndRl": "The completed Mac historical-Misty screen was 0/24. Preserve its checkpoints, but do not infer that all learned components are ineffective.",
+    "fixedPrior": "The earlier native private prior improved aggregate observation log loss, but the capture/quiet review found that captures supplied the benefit while quiet replies regressed. Its original gate remains failed.",
+    "issue": "https://github.com/brianhliou/misty/issues/17",
+    "relatedResearch": "https://arxiv.org/html/2407.05864v1",
+    "distinction": "The cited RBC work learns weights for candidate boards from observation histories. This proposed pilot instead learns a current-private-view action distribution. It is an adaptation motivated by the evidence, not a reproduction or an exact posterior."
+  },
+  "candidate": {
+    "inputs": "Current player's visible piece map, explicit visibility mask, own castling rights, canonical color and privately legal actions. No true hidden pieces, opponent identity, future observation, opponent chosen move, referee value or game result enters inference.",
+    "historyApproximation": "Memoryless apart from the explicit privately known rights and legal-action set. Do not initialize an opponent recurrent state from a sampled board. Histories with the same allowed current inputs must receive the same distribution.",
+    "architecture": "Two 3x3 convolution layers with32channels;64-dimensional global summary;shared action head using origin/target spatial features, canonical square embeddings and promotion embedding. No value head, Stockfish input or search during fitting.",
+    "probabilityFloor": "Exactly20% uniform legal-action mass plus80% model softmax, matching the fixed heuristic's full-support mixture.",
+    "deploymentScope": "Offline only. No changed belief cap, pruning, search-root sampler, CFR objective, controller, default or arena package in this pilot."
+  },
+  "dataDesign": {
+    "candidateHistoricalSources": [
+      "results/sketch5-misty-time-allocation-2026-11-04-v2",
+      "results/sketch5-misty-early-guard-screens-2026-11-03-v1",
+      "results/sketch5-misty-v1-opponents-2026-11-03-v1"
+    ],
+    "selection": "Inventory every closed eligible game in these sources before fitting. Record every exclusion and its reason, source hashes, bot identities, host and failure status. Require normal-clock complete games with authentic player-private observations; outcomes must not select training examples.",
+    "groups": "Keep both colors, both roles, all variants sharing a seed, and duplicate full action transcripts in one split. A connected grouping handles shared seeds across sources. Never randomly split individual positions.",
+    "split": "Freeze an explicit per-game train/validation/test manifest before training. Reserve one complete experiment family as an out-of-family test; use grouped splits in remaining families. Do not fit, choose epochs or temperature on either test set.",
+    "privateExport": "Export features from each player's observation stream and own recorded actions only. The chosen action is the supervised label. Referee boards may be opened separately afterward to validate legal sets and classify captures; they are never model inputs.",
+    "minimums": "At least100complete source games,5000eligible decisions,20independent test groups and both capture and quiet test subsets. If unavailable, stop this design for review rather than silently shrinking the gate.",
+    "currentStudies": "The live issue cohort and sampler screen are excluded from training and model selection. They continue unchanged. Any future use as retrospective transfer evidence must be separately declared."
+  },
+  "fittingDesign": {
+    "optimizer": "Adam, learning rate0.001, batch128, ten complete training epochs, gradient norm cap1.0",
+    "loss": "Cross entropy of the actual private action under the full-support mixture; equal game weight, then equal eligible decision weight within game",
+    "seeds": [83910001, 83910002],
+    "checkpoints": "Save all epoch checkpoints; choose epoch only by grouped validation log loss. Both training seeds must be reported; no best-seed-only result.",
+    "baselines": ["uniform legal actions", "frozen native visible-board opponent prior"],
+    "budget": "At most1hour total CPU fitting under the parent compute/source locks,2physical cores plus SMT,8GiB address-space and6GiB aggregate RSS. No GPU, timed matches or concurrent training in this initial pilot. Confirm installed runtime before registration."
+  },
+  "proposedGates": {
+    "privacy": "Exact hidden-state invariance at fixed permitted inputs; future- and result-mutation invariance; no split overlap; exact private legal-action labels; complete artifact hashes.",
+    "prediction": "For both training seeds, at least5%relative held-out action log-loss improvement against both baselines overall, paired game-group95%gain lower bound above zero, and no log-loss regression in either quiet or capture subset or either test family. Report top1/top5, Brier score and calibration as secondary diagnostics.",
+    "latency": "A separately pinned CPU batch of256private candidate views must finish within50ms atp95 with no invalid probabilities. Passing prediction alone does not authorize inserting an expensive model into timed play.",
+    "integration": "Only after offline validity and independent review may a new protocol test complete one-step observation distributions on untouched histories. Actual match strength requires its own safety,24-game screen and fresh confirmation."
+  },
+  "failureHandling": "Preserve both seeds and all failed subsets. Do not repair missing support by weighting, reuse held-out scores for tuning, relax the quiet gate, or claim prediction improvement proves stronger play.",
+  "readyToRun": false,
+  "missingBeforeRegistration": [
+    "Frozen eligible data inventory and split manifest",
+    "Independent current-private-view encoder and exporter contracts",
+    "Model/trainer/scorer implementation and corruption/privacy checks",
+    "Exact runtime, source/data hashes and resource profile",
+    "Final preregistered executable plan after current worker releases ownership"
+  ],
+  "automaticGames": false,
+  "automaticPromotion": false,
+  "strengthEvidence": false
+}

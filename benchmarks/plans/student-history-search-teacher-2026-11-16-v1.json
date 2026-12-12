@@ -1,0 +1,23 @@
+{
+  "id": "student-history-search-teacher-2026-11-16-v1",
+  "source": "results/sketch5-terminal-plan-anchors-2026-11-16-v1",
+  "output": "results/local-student-history-search-teacher-2026-11-16-v1",
+  "purpose": "Prepare the first teaching round for a private player that learns from strong search on the states its own policy actually visits. This existing cohort is development data. No playing-strength inference from these selections.",
+  "player": "reward",
+  "collectionOpponents": [
+    "release",
+    "misty-resolve"
+  ],
+  "heldAside": "auxiliary",
+  "select": "Take every scheduled reward-player game against a collection opponent, sorted by ID. Choose the specified ply plus one for a black student. If the game has already ended, count it as unreached and do not replace it. No filters on outcome, safety, belief exhaustion or move agreement. The source seed identifies reversed-color siblings. Do not use the held-aside defender for teacher queries or targets.",
+  "pliesByPairModulo": [
+    12,
+    24,
+    40,
+    56
+  ],
+  "verify": "Reconstruct the entire prefix, both private observations, private legal menu and recorded live clock for each turn. Seal a restricted teacher input containing only the student's side, sightings, own prior moves and remaining clock. Store the student's chosen action and group separately. Never give the teacher the next action, board, opponent actions, outcome, ID or seed of the source game.",
+  "teacher": "Query frozen native Fogitos twice with independent query seeds and the same private history at the recorded player's 180+2 clock. Keep all recorded failures, incomplete restorations and disagreements. Measure two-seed agreement and source of choice, and judge recovery separately. For a usefulness pilot require at least 20 successfully restored positions, at least 12 with non-emergency two-seed agreement on an action distinct from the student's, and representation of both colors and collection opponents. No artifacts from the separate opening comparison enter the teacher.",
+  "continuations": "For agreeing teacher corrections, force each of the two moves on a copy of the same simulator, use the exact student state and common subsequent student sampling stream, and let this same student control its later turns. A frozen native defender acts on its own transcript with common random seeds. Four matched repeats per move and defender against release and Resolve. Charge both branches the same opening decision cost. Require positive average effect across both defenders with a paired 95% lower bound above zero on each before scaling training. Count unrecovered endpoints, forfeits and actual timeouts. Use fresh seed base 184111301 for teacher queries, 184201501 for continuations.",
+  "nextCycle": "Collect additional fresh student games and iterate teacher correction and policy fitting. Compare an identical architecture trained on teacher-visited histories, student-visited histories, and a mixture; keep label and compute budgets equal. A held-out third defender, both colors, untouched opening families and fresh whole games at 180+2 decide transfer. The student must beat native to qualify for confirmation, either alone or with bounded search; a teacher's short-run advantage does not qualify any checkpoint."
+}

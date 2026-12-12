@@ -1,0 +1,30 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-11",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-mm",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc17",
+ "id": "arena-route-night-confirm-MM30-2026-12-11-v1",
+ "opponent": "release/v12-rc17, the live arena build (v14), as packaged",
+ "arms": {
+  "MM30": {
+   "env": {
+    "FOW_MODEL_MIX": "0.3"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-mm"
+  }
+ },
+ "pairsPerArm": 300,
+ "firstSeed": 3020000001,
+ "question": "Does MM30 beat the live build rc17 on fresh games?",
+ "rationale": "Registered 05:01 UTC on 2026-12-11 before any game of the screen (release/plan_night.json); played only if MM30 is the screen's best arm at 52% or more. Fresh seeds, so the choice among four does not flatter it.",
+ "resources": "Up to 62 lanes on Sketch5; speed rule (src/queue-night.sh).",
+ "stopping": "All 600 games; same review and speed rules as the screen.",
+ "reading": "First moves by arm and colour; the mechanism (cold roots, fogLeaves, modelNodes in MM30 only, clocks, memory); then scores against the live build by arm and colour with paired 95% intervals.",
+ "decision": "Packaged as rc18 if these 600 games alone read 53% or more with no failure. Otherwise rc17 stays."
+}

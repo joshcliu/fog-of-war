@@ -1,0 +1,19 @@
+{
+  "id": "local-v6-elite-castling-2026-11-19-v1",
+  "ranking": "data/public-top20-prospective-fogitos-v6-2026-11-19/snapshots/20261119T174929146946Z/standings.json",
+  "manifests": [
+    "data/public-top20-2026-11-13-v3/manifest.json",
+    "data/public-top20-secured-captures-2026-11-19-v1/manifest.json",
+    "data/public-top20-greek-gift-black-2026-11-19-v1/manifest.json"
+  ],
+  "workerStudy": "results/local-rc1-elite-defense-2026-11-19-v1",
+  "package": "dist/fogitos-deadline-reserve-rc1.zip",
+  "packageSha256": "a105fa03ba34c20e0fd9fa4b7e10ed48fdc1fcd636730af2133b5fa4f1267dd8",
+  "lanes": 2,
+  "caseTimeoutSeconds": 110,
+  "workerMemoryMiB": 1536,
+  "purpose": "Does v6 use its first opportunity to relocate its king and activate a rook differently from the leading teams, when both see the same information? In Fog of War castling can even cross attacked squares. This tests a strategic opening decision after development, distinct from fixing the Black opening or changing private castling rights in the solver.",
+  "selection": "Use the five currently leading team IDs and only games in the three previous both-top-20 archives with the actor's played version matching its active version in the frozen ranking. Both colors at 180+2. Per team/color, sort games by a stable protocol-and-game hash, cycling one allocation at a time. Enroll at most three per cell, one seat per game, one exact eight-ply family overall. Before reading the chosen move or outcome, reconstruct the actor's legal menu and use its first legal castle through its sixteenth turn. Exclude cases before the first eight plies are played so the family key contains no outcome-dependent future action. Exclude an entire game if its first opportunity was earlier. Use no archived Fogitos v6 field games. Censor native resource failures with no replacements.",
+  "measure": "On identical private transcripts run a local Mac worker built from the submitted v6 source with its original per-turn budget and recorded own historical actions. Compare castle now versus another move, by side and team. Verify the complete private menu against the referee for every selected position. After sealing predictions, grade immediate king exposure for both actions using the true board, and report visible captures that the non-castling player chose. No game outcomes are inputs to enrollment or search.",
+  "gate": "A fresh paired continuation test is justified only if at least 20 complete positions from at least three teams, an absolute net difference of at least five in either direction, and at least three teams agree strictly with that direction. Stop otherwise. This gate selects whether to test a decision, never a release."
+}

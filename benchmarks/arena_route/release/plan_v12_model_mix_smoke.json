@@ -1,0 +1,34 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "opponent": "Submitted v11: release candidate v11-rc12c (castling-repaired v11-rc12 settings).",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc12c",
+ "id": "arena-route-v12-model-mix-smoke-2026-12-05",
+ "registeredAt": "2026-12-05",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-base7",
+ "question": "Smoke test only: does worker fast62 play whole games with the model mix on, and what do its measurements show?",
+ "arms": {
+  "M30": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_GADGET_KL": "0.3",
+    "FOW_MODEL_MIX": "0.3"
+   }
+  },
+  "M00": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_GADGET_KL": "0.3"
+   }
+  }
+ },
+ "pairsPerArm": 1,
+ "firstSeed": 2779000001,
+ "stoppingRule": "Two games an arm; no result is read from them."
+}

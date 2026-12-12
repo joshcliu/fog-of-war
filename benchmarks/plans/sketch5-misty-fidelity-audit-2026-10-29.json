@@ -1,0 +1,62 @@
+{
+  "id": "sketch5-misty-fidelity-audit-v1",
+  "createdAt": "2026-10-29T05:36:06.836048+00:00",
+  "output": "results/sketch5-misty-fidelity-audit-2026-10-29",
+  "installationManifest": "results/sketch5-misty-incumbent-2026-10-29/installation-manifest.json",
+  "rationale": "User requested a deep fidelity audit after the first game of the 72-game comparison crashed. Verify unchanged artifacts and compare the direct adapter strategy path with the upstream production factory and transcript feeder.",
+  "cases": [
+    "benchmarks/misty_variants/private_cases/97102-black-ply25.json",
+    "benchmarks/misty_variants/private_cases/97102-black-ply41.json",
+    "benchmarks/misty_variants/private_cases/97102-white-ply24.json",
+    "benchmarks/misty_variants/private_cases/97102-white-ply40.json"
+  ],
+  "seedRange": [
+    1030101,
+    1030104
+  ],
+  "resources": {
+    "host": "Sketch5",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "addressSpaceGiB": 8,
+    "concurrentProbes": 1,
+    "gpu": false,
+    "locks": "remote worker source and compute locks"
+  },
+  "hardWallSeconds": 720,
+  "settings": {
+    "profile": "v1.6",
+    "poolCap": 16000000,
+    "searchRoots": 32,
+    "fixedIterations": 128,
+    "clockTimeEnabledForProbe": false
+  },
+  "gates": [
+    "Verify all frozen source/library/Stockfish hashes before and after.",
+    "Compare effective constructor configuration and process flags before diagnostic overrides.",
+    "Compare every post-observation complete belief set and history fingerprint, then fixed-work move, policy, values and tree size.",
+    "Stop at first crash, timeout, provenance error or mismatch; retain all evidence, no automatic retry."
+  ],
+  "limitations": [
+    "Diagnostic replay of four already inspected private histories, not held-out strength evidence.",
+    "Equal seeds intentionally omit production game-id salting.",
+    "The production watchdog veto is disabled in this feeder parity test.",
+    "Same MIT-private metadata is supplied to both paths; this does not assert equality with all upstream server metadata.",
+    "Only fixed-work search is compared; no timed full-game equivalence claim.",
+    "No games, candidate changes, memory-limit changes, promotion or automation restart."
+  ],
+  "expectedFilesSha256": {
+    "benchmarks/misty_bridge/fidelity_audit.py": "8fcf95c771ba4da5345ecf2ab89b2e6bbc461673786a6eb2c7039c3310a89660",
+    "benchmarks/misty_bridge/adapter.py": "20eae2f1fd85493b54b1730cdd320b99ed4b3531d3aae91aed779c1d34355fec",
+    "benchmarks/misty_bridge/upstream-5ba2c31.tar.gz": "648761e3d8b7ca0186c1ce42545b53d16d6ec738b44ca40d8f2e09651dd4c0f7",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "benchmarks/misty_variants/private_cases/97102-black-ply25.json": "01d2238b134bd9f25fb7c755b391848d05d712c883bfe89abd40612888335416",
+    "benchmarks/misty_variants/private_cases/97102-black-ply41.json": "b4686905355e904a3dbd18a5724a2379d06596320bc74c0bee9565b870fcb63a",
+    "benchmarks/misty_variants/private_cases/97102-white-ply24.json": "5465886bc658c634ad8bc1676caf3c569ff7ad8abd4f4534cbbdc0ab5261553a",
+    "benchmarks/misty_variants/private_cases/97102-white-ply40.json": "8d98319cbf635889eb1651b056596eff1a44924e48d78aa3bf27705fa86892dc"
+  }
+}

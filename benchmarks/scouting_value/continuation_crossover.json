@@ -1,0 +1,17 @@
+{
+  "id": "sketch5-continuation-crossover-2026-11-18-v1",
+  "seedBase": 1917318400,
+  "maximumFamilies": 16,
+  "resources": {
+    "maximumWorkers": 24
+  },
+  "source": "results/local-ray-posterior-transfer-2026-11-18-v1/per-game.json",
+  "selection": "Use the 51 eligible games from the earlier risk transport, previously studied for immediate rays only. Sort by SHA256 of study ID plus original game path. Take at most one game per origin seed and eight-ply opening, quota eight per focal color. Choose the first frozen v5 decision from ply 24 through 56 with a completed independent king scan, current belief, ordinary search, played move in its Q table, and at least one other fully supported legal move within 0.20 of the played Q or higher. Alternative is highest Q among those rivals with UCI tie-break. Never use outcome, material, ray labels, candidate decisions or hidden board for selection. Restore and replay legality, both private prefixes and clocks after selection. Require all 16 families with balanced color. All new branch seeds.",
+  "focal": "Four cells per defender/repeat: force reference or alternative, then let either frozen v5 or frozen Threat Reply RC1 handle every remaining focal decision using only its private history. Same historical cost for the first action. Each opponent remains fixed (v5 or Misty Resolve) across all four. Two repeats per family/defender with all common seeds. Neither branch actor gets the family or other actor's truth as input.",
+  "qualification": "Eight pilots covering both first moves and both continuing actors in one family per defender, distinct colors. Require correct deployed payload manifests, identical private starting history across four cells and matching restore receipts across actions for each actor, clean exits, correct clocks and complete wire/referee audit. Count and preserve failures, no rerolls. Stop on failed pilot or process/integrity failure.",
+  "measure": "Primary target: interaction in game points between first move and continuing focal checkpoint. At each repeat estimate alternative-minus-reference separately for the two continuing actors, pooling defenders. Use the independent-repeat product of half the actor difference as mean squared repeatable interaction; bootstrap whole opening/seed families. For each held-out repeat and each continuing actor, compare choosing between the moves by the actor-specific versus the pooled first-repeat advantage (fair ties). Require positive lower 95% bounds on both metrics and nonnegative actor-specific-minus-pooled return for each defender before learning a plan-conditioned chooser. Report absolute points for every actor, move, and defender, primary common move effect and continuing-actor effect, plus all internal deadlines and forfeits. Fixed historical positions; no full-game strength claim. No output can directly change the release.",
+  "tacticalPayload": "results/sketch5-threat-reply-2026-11-16-rc1/threat/package",
+  "tacticalLabel": "Fogitos Threat Reply RC1",
+  "bootstrapSeed": 18119089,
+  "seedSpacing": "Two consecutive seeds belong to opposite seats of the same repeat. Separate repeats by two; no role seed occurs in another repeat."
+}

@@ -1,0 +1,28 @@
+{
+  "registeredAt": "2026-11-28",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors. Natural starts. Fresh seeds, used in no earlier study.",
+  "id": "arena-route-v10-rc15-confirmation-vs-v8-2026-11-28-v1",
+  "question": "Fresh-seed check: how does packaged v10-rc15 score against v8 (v8-rc2) at the arena clock?",
+  "rationale": "The same worker and settings, set through the environment, scored 55.2% (96 games) against v9-rc3 in arena-route-move-model-2026-11-28-v2, and 53.1% without the king check. On held-out arena games the move model puts the true board among the search boards on about 80% of turns against 52% for an even draw. v9-rc3 scored 68.2% [64.2, 72.4] over 400 games against v8. This checks that v10 has not lost ground against a second opponent.",
+  "intervention": "The packaged release candidate v10-rc15 exactly as it would be uploaded: its launcher's own defaults, no environment overrides. v9-rc3's settings plus the move model: every compatible board weighted by a table and an opening book fitted on saved arena games, the 100,000 heaviest boards kept, 256 search boards drawn by weight (the 192 heaviest for certain), a prior of 75% weight and 25% even, and the whole-belief king check.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v10-rc15",
+  "arms": {
+    "v10": {
+      "env": {}
+    }
+  },
+  "opponent": "Release candidate v8-rc2 as submitted (arena v8).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+  "pairsPerArm": 100,
+  "firstSeed": 2718000001,
+  "stoppingRule": "Play all 200 games.",
+  "reading": "Points with a paired bootstrap interval; wins, draws, losses; failures by side; lowest and final clocks; peak memory; belief-update seconds.",
+  "limits": "The opponent is our own older bot. 200 games resolve about seven points either way."
+}

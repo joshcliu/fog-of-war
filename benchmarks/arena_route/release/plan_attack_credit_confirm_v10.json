@@ -1,0 +1,42 @@
+{
+  "registeredAt": "2026-11-29",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+  "id": "arena-route-attack-credit-confirm-v10-2026-11-29-v1",
+  "question": "Against submitted v10: does arm FA3 of the stealth-attack screen hold its 61.8%, and is it the attack credit or the stealth opening that earns it?",
+  "rationale": "arena-route-stealth-attack-screen-2026-11-29-v1 finished at F 49.2% (120 games), FA 48.7% (119), FA3 61.8% [53.4, 69.6] (119): the only arm of this work to show 60% against v10, on a sample size at which earlier leads halved. The screen had no arm with attack credit 0.3 and no stealth. The review of our arena games against the top ten (results/arena-route/arena-2026-11-29/top10) points the same way from the other side: against those teams every decisive game ends with a king taken by a piece its owner had not seen, they take ours at an unattacked king step in 11 of 32 games and we take theirs in 3, so the missing skill is hunting a king with unseen pieces, which is what the attack credit pays for.",
+  "intervention": "Same package in every arm: release/v11-rc11 (worker fast53; launcher defaults as v11-rc2). Both arms: engine values with doubled terms and FOW_LEAF_SILENT=0.3. A3: nothing more. FA3: the develop-once stealth opening as well (16 moves, slack 0.04), i.e. arm FA3 of the screen.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc11",
+  "arms": {
+    "A3": {
+      "env": {
+        "FOW_ENGINE_TOP": "2000",
+        "FOW_ENGINE_TERMS": "2.816,-7.948,0.032,0.358",
+        "FOW_LEAF_SILENT": "0.3"
+      }
+    },
+    "FA3": {
+      "env": {
+        "FOW_ENGINE_TOP": "2000",
+        "FOW_ENGINE_TERMS": "2.816,-7.948,0.032,0.358",
+        "FOW_STEALTH_MOVES": "16",
+        "FOW_STEALTH_FRESH": "1",
+        "FOW_LEAF_SILENT": "0.3"
+      }
+    }
+  },
+  "opponent": "Release candidate v10-rc19 as uploaded by the owner (arena v10).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v10-rc19",
+  "pairsPerArm": 100,
+  "firstSeed": 2740000001,
+  "stoppingRule": "Play all 400 games; arms interleaved by pair. The FA3 games are read together with the 119 of the screen.",
+  "reading": "Per arm: points with a paired bootstrap interval, failures by side, clocks, games with a repaired or empty belief.",
+  "selection": "An arm at 60% or more over its games (FA3: over the pooled 319) is a candidate if it also beats v10's marks against v9-rc3 and v8-rc2 in the side studies. If A3 matches FA3, the stealth opening is dropped.",
+  "limits": "200 games an arm resolve about seven points either way; the opponent is our own bot."
+}

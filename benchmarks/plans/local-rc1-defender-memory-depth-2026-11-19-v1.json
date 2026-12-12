@@ -1,0 +1,6 @@
+{
+  "id":"local-rc1-defender-memory-depth-2026-11-19-v1",
+  "archive":"results/local-rc1-defender-belief-forecast-2026-11-19-v1",
+  "design":"Explain the failed one-hidden-move belief forecast. Keep every previously scored case with a genuinely uncertain teacher, plus the first exact endpoint per game at which teacher risk is 0 or 1 as a control. Give a separate diagnostic copy of the defender the actual predecessor board one, three or five plies before its decision. After that one disclosure the defender gets its ordinary private observations and only its own real actions. Validate every restored board is a member of the separately restored full teacher belief. Measure board coverage and absolute and squared error relative to the full-history teacher on genuinely uncertain cases, with equal weight per seed. This analysis uses hidden historical ground truth to isolate a mechanism, is diagnostic only, and cannot produce a playable policy or qualify games.",
+  "depths":[1,3,5]
+}

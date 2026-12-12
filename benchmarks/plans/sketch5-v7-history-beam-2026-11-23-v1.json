@@ -1,0 +1,37 @@
+{
+  "id": "sketch5-v7-history-beam-2026-11-23-v1",
+  "output": "results/sketch5-v7-history-beam-2026-11-23-v1",
+  "roster": "benchmarks/v7_capacity_search/training-roster.json",
+  "datasets": [
+    "data/quality-games-2026-11-23/local-v4plus.jsonl.gz",
+    "data/quality-games-2026-11-23/arena-top30-v4plus.jsonl.gz"
+  ],
+  "model": "results/sketch5-v7-history-proposal-2026-11-23-v1/proposal.pt",
+  "seed": 3470231132,
+  "width": 32,
+  "familiesPerPanel": 100,
+  "hashes": {
+    "benchmarks/v7_capacity_search/reconstruction.py": "45781d35224f2d3adc5432a1c57e62c72a19a9d15fa7245ec531715774522d33",
+    "benchmarks/v7_capacity_search/storage_probe.cpp": "98129a20aad7b6b7a9be0d22dca408f645ee8ae31f5069cff5be963c96cfe3a7",
+    "benchmarks/v7_capacity_search/supplement.py": "f86c418b65d83fb7d162fff201ede8795be12eb579d64a653b1e6a1ab8f1164d"
+  },
+  "remoteHashes": {
+    "results/sketch5-short-stretch-proposal-2026-11-17-v1/model.json": "96de16adf8bf047dee7cdbdc00d53fdcf70d7538ec2778867ccf589e006ae00e",
+    "results/sketch5-v7-history-proposal-2026-11-23-v1/proposal.pt": "cb07b7d5de098f9506129c33ad5d6f69ef844183701efeb9d5489fd176fa434a",
+    "results/sketch5-v7-exact-belief-200-2026-11-23-v1/sources/belief.cpp": "57e41afe7b2320bb282c72fff09d53b5f07b4a139942f1fef260928d06ccbb97",
+    "benchmarks/short_stretches/proposal.py": "a655dc2f82bc3e293223d78cf2d0e79fc311e2d89f83daf0b7a897cb53d0efc4",
+    "benchmarks/v7_capacity_search/history.py": "86e4f5443f335456887b8e187786085d84643a8ec8a47c262032169baf8cd1fe",
+    "benchmarks/v7_capacity_search/register_model.py": "9c56fb696ddb258f24649b5615357e8bced3e2ae6c688acd5ead0ea93166b3ac",
+    "benchmarks/v7_capacity_search/train.py": "98807644432fbd13c8598e5dfe5528fae3e0f06cebf881abcfed9efd29f31739",
+    "benchmarks/v7_capacity_search/training-roster.json": "1aab7c30773e95e33f128009a40270ab1080c024a8212f743ccbcb68a438e4e9",
+    "data/quality-games-2026-11-23/arena-top30-v4plus.jsonl.gz": "27660c504bbbfd6078849ed171f0ebdb13ba1af999405ae8042ce23caf7bf89e",
+    "data/quality-games-2026-11-23/local-v4plus.jsonl.gz": "d8690994ed69e061da8ef9415b2ca801a921e65a1cc71600aea715f7e367f610",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be"
+  },
+  "question": "Does the locked conditional ranker retain more true end boards after three hidden opponent moves, under an identical 32-board search?",
+  "design": "From the public starting position, consume six plies of private observations and own moves. Generate every rules-compatible continuation of held histories, merge identical full boards by summed probability and retain up to 32 per ply. Score retrospectively using up to five subsequent plies of the same private view. All three rankers use the same legal filter, normalized per-parent hidden moves, opening and tie-break. Referee truth is scored only after each estimate is frozen.",
+  "evaluation": "Opening-only supplemental test on 100 opening families per sealed panel, chosen by keyed hash without looking at outcomes or true boards. One game each; team panel tracks only duck or TUM hidden moves. Origin-group paired bootstrap 10000 resamples. Report exact end board recovery, empty beams, wins and losses relative to old. Require positive paired lower bound vs old on both panels for a claim that short reconstruction improved; no strength inference.",
+  "nativeState": "results/sketch5-v7-exact-belief-200-2026-11-23-v1/sources/belief.cpp",
+  "storageProbe": "benchmarks/v7_capacity_search/storage_probe.cpp",
+  "storageProtocol": "Independent footprint-only test. Build native v7 State layout and a dense uint32 open-addressed index, retain 16M synthetic input states and materialize 16M distinct output states simultaneously then swap, under a 4GiB address-space limit. Record native peak RSS, wall time and duplicate rejections. Excludes legal move generation, all search processes and gameplay."
+}

@@ -1,0 +1,11 @@
+{
+  "hashes": {
+    "benchmarks/v5_exact_escape/information.inc": "49a13d3ebb6ea63197807c4922210f2c80c58310b0847034fac003898b5ae812",
+    "benchmarks/v5_exact_escape/information.py": "8e50d15218293d9ffc83e6b7a640a0119e7213a31946dfa57027dd6009245677",
+    "results/local-deadline-reserve-terminal-beliefs-2026-11-19.json": "7927fcc71e9441ef4c7f873d009ebe0a522fd8331582c5aff18b1b30320e4206"
+  },
+  "question": "When every move has risk, is the king already trapped on some boards or do indistinguishable boards require incompatible replies? Is uncertainty localized enough for a single square to explain most of the gap?",
+  "sample": "All 26 previously audited logged terminal decisions of RC1 or frozen v5 in their 50 games with never-compressed private beliefs. Descriptive development losses only. Do not treat as on-policy frequency.",
+  "metrics": "Uniform exact worlds. Compare minimum number of lost worlds of any common choice, sum of per-world minima (all knowing), and sum of minima after grouping by piece or emptiness on one chosen unseen square. Compare all 64 eligible squares including ties and retain each count. The location is selected in hindsight; Fog of War has no free sensing action. Preregister showing number of nonzero gaps and per-case fractions; no play promotion.",
+  "audit": "Match every own decision count against original telemetry and every action marginal against previous exact native audit. Require forced <= singleSquare <= common <= played. No truth or unseen moves are inputs to the enumerator."
+}

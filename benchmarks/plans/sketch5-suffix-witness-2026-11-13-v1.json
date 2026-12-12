@@ -1,0 +1,103 @@
+{
+  "id": "sketch5-suffix-witness-2026-11-13-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-13T10:03:26.544012+00:00",
+  "runner": "benchmarks/suffix_witness/study.py",
+  "output": "results/sketch5-suffix-witness-2026-11-13-v1",
+  "build": ".build/suffix-witness-20261113-v1",
+  "source": "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated/sources/misty",
+  "python": ".build/misty-system-allocator-v1/venv/bin/python",
+  "resourceProfile": "learning-rss-v1",
+  "wallSeconds": 1800,
+  "resources": {
+    "maximumWorkers": 3,
+    "logicalCpusPerLane": 4,
+    "reserveGiB": 32,
+    "rssGateGiB": 8,
+    "aggregateRssGiB": 64,
+    "placementSampleSeconds": 2
+  },
+  "cases": [
+    {
+      "id": "population-misty-resolve-101220101-black",
+      "private": "benchmarks/suffix_witness/inputs/population-misty-resolve-101220101-black.json",
+      "checkpointPly": 15,
+      "targetPly": 29,
+      "sourceReplay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220101-black/game/replay.json",
+      "sourceMetrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220101-black/game/candidate.jsonl"
+    },
+    {
+      "id": "population-auxiliary-101220001-black",
+      "private": "benchmarks/suffix_witness/inputs/population-auxiliary-101220001-black.json",
+      "checkpointPly": 17,
+      "targetPly": 31,
+      "sourceReplay": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220001-black/game/replay.json",
+      "sourceMetrics": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220001-black/game/candidate.jsonl"
+    },
+    {
+      "id": "population-misty-idle-101220201-black",
+      "private": "benchmarks/suffix_witness/inputs/population-misty-idle-101220201-black.json",
+      "checkpointPly": 21,
+      "targetPly": 31,
+      "sourceReplay": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220201-black/game/replay.json",
+      "sourceMetrics": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220201-black/game/candidate.jsonl"
+    }
+  ],
+  "seeds": [
+    101230001,
+    101230002,
+    101230003
+  ],
+  "contractSeed": 101230099,
+  "hypothesis": "Full already-known private suffix can reject branches before intermediate capacity eviction, producing current witnesses absent from the matched bounded queue. Follow the earlier unexecuted suffix-witness design; no guessed placements or new hidden information.",
+  "budget": "Privately reconstruct full last exact untruncated checkpoints, <=262144 worlds and120seconds. Preparation is outside the feasibility timer and separately recorded. Each arm gets at most8resumable1second calls and2million scheduler work units, stops at32outputs or completion. Quanta <=32transitions; queues retain262144states. No Stockfish or games.",
+  "gate": "All16small exact referee support comparisons and1step/4096step interruption comparisons pass; every emitted full trajectory matches legal moves and private observations. At least one of3development cases yields32candidate endpoints while queue yields fewer32, including >=1endpoint absent from queue publication. Initializations, latency, and CPU work reported separately. Pass admits only further research, not controller integration or strength.",
+  "stoppingRule": "Stop for infrastructure/provenance/clock/oracle failure; preserve all partial evidence. Complete all3comparisons if contracts pass. No replacement cases, rerolls, automatic games or promotion.",
+  "selection": "First case is inspected nonempty wrong-support loss. Others are first-seed Black auxiliary and Idle games, selected by seed and side, not outcomes. All are reused development material, not a held-out or strength gate.",
+  "limitations": [
+    "DFS witness distribution is not posterior/uniform sampling.",
+    "Full ancestral checkpoints and supplied suffix are an optimistic preparation bound; no arena latency claim.",
+    "Fixed private actions do not measure alternative gameplay.",
+    "Old queue and witness count scheduler work differently; equal wall maxima and recorded work, not equal total cost.",
+    "Only one fixed target per case; later-current-support persistence is not tested."
+  ],
+  "defaultChanged": false,
+  "automaticGameLaunch": false,
+  "hashes": {
+    "benchmarks/belief_value/data.py": "29c91cc6d1fe788b2798f50a28368eb8ad40fb53f3b9dcfcd370a2f3d67df2f1",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/resources.py": "5170949181b74fc761a7790b0921b4359bdd6a5c826c7091d841c83bd5f7e334",
+    "benchmarks/guard_monotonic_games/run.py": "14720a68ffff88f40b0f199d10307cedf2fc679713774e86e626b91e0ca1b798",
+    "benchmarks/misty_cfr_workspace/build.py": "dccd4d8b4067f284e849d1cd55a05121208335935528262757033730c8cb4748",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "a12f21af3cf37c078805480ecddc091e772288074c226f54f41b3b8a2375d747",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/suffix_witness/build.py": "3d8f0b66fc62f0ab491060c718d0f1b11e2abeefdee34d6b01569863971dc09b",
+    "benchmarks/suffix_witness/inputs/population-auxiliary-101220001-black.json": "ab4118e35b6e98f45090df8810373ea9d81558947fa07ca1bf6e6d7217575147",
+    "benchmarks/suffix_witness/inputs/population-misty-idle-101220201-black.json": "dee6a1088a16fa3fdcd2aeea2fefe655a8d1ab25d60a56872c50fe370bc33d4c",
+    "benchmarks/suffix_witness/inputs/population-misty-resolve-101220101-black.json": "2a8f26720599c30ddb9e037f715c248928b613fe486643d0dadc2a5606d3cc74",
+    "benchmarks/suffix_witness/probe.py": "0ad0d53117b82e876e271896410b8cb0561dd7196aa220c380fc51d3e53dfe4e",
+    "benchmarks/suffix_witness/study.py": "a14e2c571be7865d0977e97dfcc304c46ff248b70acefb018d034a34dcb0af11",
+    "benchmarks/suffix_witness/witness.rs": "d48c9cf1a8a8653933979ce8dd7a86a6f6639021572172a3870295e76dc84788",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/learning/suffix_witness_worker.py": "fa898033351780f1962615fd1fa2f65c029fde45020b8eeeb66ce093c8499dd5",
+    "scripts/remote_compute.py": "b8cc9bdb946d38236556d68b98684c9ff6fe3a80b7b6a535b9a2789bf32aa636",
+    "scripts/remote_suffix_witness.py": "709016fe5b4e4781be930cc42f5903e58621c5bf3655d954fee9b5b05ad5d06e",
+    "scripts/remote_suffix_witness_status.py": "129894d79f531081c697772d32633c5de6b8c93ca703b6b06e45d3b2e78befd6",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be"
+  },
+  "remoteHashes": {
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated/sources/misty/fow_rust/Cargo.toml": "b6a6757775ad56c4bbd251a791e6c61117d1103a362dff287c088cb5c8310983",
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated/sources/misty/fow_rust/pyproject.toml": "1a59ec2445e860de7e682910a23baf1fa7034229359f520ac408de01d39f22a5",
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated/sources/misty/fow_rust/Cargo.lock": "abc4b1d1b861f08a84162ea0130e69df5f79bfe6d8ebaeed5bf6efac178fb044",
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated/sources/misty/fow_rust/src/king_risk.rs": "6e0b2a9e9f80f544aad8b9fd00cf490e814d50e6ee6c2dc662a8c7d770f25646",
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated/sources/misty/fow_rust/src/lib.rs": "e0c4d6e0a58e8f4ca093039a72344e63e952e0bceaf5f8fcbcf86d65548e0d69",
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated/sources/misty/fow_rust/src/bounded.rs": "b2c040e7a8fdab0dd5afba4b3b71a04fc29edf06ab8a15f79802f37f38e36401",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220101-black/game/replay.json": "3622ebe04d6476460997dcd7436ce9373bfdaf849dc2715f6540490a4b9a67d3",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220101-black/game/candidate.jsonl": "07e6e236994f3c44a93eb6e988caec3cf4715d068df0e6a769dd4545cc089cfa",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220001-black/game/replay.json": "be591ae9b8d92b8c2eca53d3c0761d435df57e4b1f13848ddbbe7e799838a03b",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220001-black/game/candidate.jsonl": "f20ffdf3b6f6c5084748a10abef9a5f4015ab2ac1028e97173dfe8abcfac7222",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220201-black/game/replay.json": "280d1e66578b7ac0839816a4ec07ccfec7dc1fd62355bba1f1360d985ecf3499",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220201-black/game/candidate.jsonl": "bc17396e47f38b6b5a857eb9ecdb0abe644effd81e2dbfd32c0acffe14cde590"
+  }
+}

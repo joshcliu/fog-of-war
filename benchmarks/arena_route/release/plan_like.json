@@ -1,0 +1,54 @@
+{
+  "id": "arena-route-move-plausibility-2026-11-28-v1",
+  "registeredAt": "2026-11-28",
+  "question": "Against v8-rc2 at the arena clock: does weighting the search boards by how plausible the opponent's moves were on each board help, and with how much memory and weight?",
+  "rationale": "Lost material is mostly lost on moves where the true board was among the search boards but counted no more than any other (68% of pawns lost; arena-route-true-board-what-if-2026-11-28-v1). The search's prior is half even and half the previous solution's reach; in report-only runs it gives the true board a median 0.5 of an even share, and the reach half gives it under 0.1 of an even share in over half of searches. In the first 47 games of arena-route-true-board-weight-what-if-2026-11-28-v1 multiplying the true board's weight by 10 or 100 scored 77% and 85% against 50% without. From the true board the engine's one-pass move values predict top arena bots' moves well: first choice 31%, top three 55% of about 32 legal moves, 0.85 nats (2.3 times) likelier than an even spread per move, 1.03 nats for the leader (3,929 positions from top-30 arena games). In report-only games the new plausibility weight gave the true board a median 1.07 of an even share with no memory, 1.43 with memory 0.5 and 5.3 with full memory (small samples), and never under 0.1.",
+  "intervention": "Same package in every arm (release/v8-rc17); every arm reports the true board's weights without using them. base is the release default. like50m1 sets the prior over search boards to 50% plausibility, 25% reach, 25% even, with full memory of earlier moves; like80m1 to 80% plausibility, 10% reach, 10% even with full memory; like80m05 the same with memory 0.5.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc17",
+  "arms": {
+    "base": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0"
+      }
+    },
+    "like50m1": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_PRIOR_LIKE": "0.5",
+        "FOW_PRIOR_REACH": "0.25",
+        "FOW_LIKE_MEMORY": "1"
+      }
+    },
+    "like80m1": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_PRIOR_LIKE": "0.8",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_LIKE_MEMORY": "1"
+      }
+    },
+    "like80m05": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_PRIOR_LIKE": "0.8",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_LIKE_MEMORY": "0.5"
+      }
+    }
+  },
+  "opponent": "Release candidate v8-rc2 at its submitted settings.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+  "pairsPerArm": 100,
+  "firstSeed": 2715200001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play count as losses for the failing side.",
+  "stoppingRule": "Play all 800 games; arms interleaved by pair.",
+  "reading": "Each arm against base with a paired bootstrap interval, and the three weighted arms pooled against base (600 against 200 games). Also the true board's weight relative to an even share, pawns lost to unseen capturers per game, king-losing moves, material lead at plies 40 and 60.",
+  "limits": "One opponent, itself Fogitos, whose moves the engine values may predict better than other bots' moves. 200 games an arm."
+}

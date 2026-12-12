@@ -1,0 +1,20 @@
+{
+  "id": "spatial-belief-player-2026-11-16-v1",
+  "output": "results/local-spatial-belief-player-2026-11-16-v1",
+  "source": "results/local-private-move-filter-2026-11-16-v1",
+  "filterSha256": "efb379023407d23fe8dd6678a72b2727b4fdb6ee17cd3e9e82a4cd5c86553eb4",
+  "base": "results/local-terminal-plan-selfplay-2026-11-16-v1/170075311/player.json",
+  "checkpointSha256": "e09d7cd47de80d37598c375ba84475256ee1001193f888ab94ca0cfda3adc16f",
+  "rationale": "The private marginal model predicted the hidden board markedly better but reordering by own king risk alone changed the modal move on 106/4090 turns and missed a 384-game gate. Train a spatial action policy to read the whole belief for every decision, including offense. Preserve frozen parent as a regularizing preference and match its entire probability spectrum in games.",
+  "training": "Use one seat per train game (alternating color in fixed order), first 512 of the frozen 768 training families, at most one own decision every 6 own moves between plies 12 and 108. Both training and extraction are private history only. Sealed physical boards label capture danger and opportunities to threaten the opposing king for the full legal menu, never feeding the network. Legal softmax on observed expert move plus 0.5 BCE for each physical auxiliary target. Two identically initialized and optimized convolutional models, one using sequential private opponent posterior and one using only current view and phase priors. Whole-board features include current view and own pieces and absolute oriented square coordinates. Network reads action endpoints, moving role and promotion plus mean/max board encoding; baseline action logits averaged across frozen plan options as log probabilities. Train residual rankings on these fixed priors. Fit once per arm with 12 fixed shuffled epochs; no tuning against validation.",
+  "features": "48-dimensional joint move vector, 24 convolutional channels and two 3x3 layers. Equal parameter counts. Expose each policy only to its own seat. In games use the sampled four-turn plan to supply the original probabilities; each model only reorders them. In offline comparisons use the frozen prior marginal over plans.",
+  "seed": 178210301,
+  "gameSeed": 178212201,
+  "bootstrapSeed": 178212771,
+  "epochs": 12,
+  "batch": 64,
+  "learningRate": 0.002,
+  "validation": "Select up to 48 remaining archived public validation opening families with hash order independent of outcome, excluding all 96 used to evaluate the recurrent filter. One game and one seat per group, same phase/decision spacing as training. Never touch the public test split. Persist selected IDs and common private menus. Use only eligible expert moves (private certainty mask used by all policies); report exclusions. Recheck sources, observed menus, hidden labels and both model checkpoint hashes.",
+  "gate": "Before any whole games require zero integrity failures, lower mean held-out expert-move NLL for the recurrent policy than the unmodified prior, higher held-out top-three agreement than the prior, and at least as much agreement as the trained current-view control. Store all metrics regardless. Conditional 32 fresh color-swapped pairs per arm vs imitation and survival/value (384 complete games) with no censoring or forfeits. For a future native test require recurrent beats starting and current by >=5 pp on both and overall paired 95% lower bound >0 against starting. Only one seed of network training; a pass is a reason for a later independent seed. Do not submit from this study.",
+  "resources": "Independent local training under project compute lock while native runs occupy Sketch5. Up to four workers to export or play and 2 CPU threads to fit. Same referee, 180+2. Three actor families, exact turnwise control of sampling concentration. No external data acquisition."
+}

@@ -1,0 +1,29 @@
+{
+ "registeredAt": "2026-12-05",
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc4",
+ "id": "arena-route-v12-rc4-smoke-2026-12-05-v1",
+ "question": "Plumbing only: does release/v12-rc4 (worker fast68 with the opening defence, and the wrapper of v12-rc3) play its lines, report the defence metrics in its own turns 1 to 12, and finish games without failure?",
+ "rationale": "The defence cost study (runs/v12-defence-cost-v11) met its rule, so the candidate is built with the lines and the defence. The wrapper feeds a scripted move back to a worker whose king check is now stricter in the opening; the two have not run together before.",
+ "intervention": "release/v12-rc4 as packaged. One arm.",
+ "arms": {
+  "RC": {
+   "env": {}
+  }
+ },
+ "opponent": "Submitted v11: release candidate v11-rc12c.",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc12c",
+ "pairsPerArm": 6,
+ "firstSeed": 2808000001,
+ "stoppingRule": "Play all 12 games.",
+ "reading": "Failures, the line and scripted moves in the candidate's log, kingOpening and king-check replacements in turns 1 to 12, game lengths. Not scored.",
+ "selection": "None: a smoke.",
+ "limits": "Twelve games."
+}

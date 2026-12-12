@@ -1,0 +1,123 @@
+{
+  "brain": "results/local-v7-alias-attack-private-replay-2026-11-27-v1/parent/brain",
+  "engine": "results/arena-openings-v1/reference/assets/stockfish14",
+  "model": "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model",
+  "id": "local-v7-certified-queen-prefix-2026-11-27-v3",
+  "output": "results/local-v7-certified-queen-prefix-2026-11-27-v3",
+  "pins": {
+    "benchmarks/v7_opening_best_response/certified_queen_prefix.py": "d3723c2c242d1f5d6234c9923a070d81bc249d1ba7aa662903e1505a92698696",
+    "dist/fogitos-v7-tactical32.zip": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258",
+    "benchmarks/plans/local-v7-timed-queen-prefix-2026-11-27-v1.json": "fe3fc784ff3ccb67ece9eb081c1e60b69663a38de283ae2c347533cf8098342c",
+    "results/local-v7-short-attack-best-response-2026-11-27-v1/result.json": "afc00aeb411bcdec59220f6d90546740b12377fd122e359b54d6a28ec09fc2d8",
+    "results/local-v7-short-attack-best-response-2026-11-27-v1/policy.json": "9406e7a3cfee653f503464494a6116dc6c6fe0b088a96ce986db7f7c3810ed84",
+    "results/local-v7-alias-attack-private-replay-2026-11-27-v1/parent/brain": "14b4db3dc4ff3a2b1d6ba3872724433476f9f7086de17b5b10d5e67424d8a8d8",
+    "results/arena-openings-v1/reference/assets/stockfish14": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7",
+    "benchmarks/v6_live_forks/family.py": "fc6a2d95be5974985a0212e44b68cc2d87379651b6f8e094edbc91e16d5703cf",
+    "benchmarks/v6_live_forks/controller.py": "94419385acce326c232f0f91b189348133836e4baefd50056930384c57026564",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model/1.npz": "d10d54f560b08b2fd8f2a4b109b1ec9e7d9cb112caa8a30858b6d22ac2c46002",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model/0.npz": "430364bd44217dc6ec5fdbf24b6b7d2ce55b02c81c52b95ac90f0b66ff6d71a0",
+    "results/local-v7-certified-queen-prefix-2026-11-27-v2/3431000001-candidate/prefix.json.gz": "61c77ed5ae339c87d377e5c8698b961c2e17f64d00c30afc705aa4b363b432b5",
+    "results/local-v7-certified-queen-prefix-2026-11-27-v2/3431002049-candidate/prefix.json.gz": "51ca8c03df0c203dd01ee3f15f34fe3a993a5653e0c916837557f519d6348ef9",
+    "results/local-v7-certified-queen-prefix-2026-11-27-v2/3431004097-native/prefix.json.gz": "5912d74a7ba5ad3587201ef567ccc1520b1de09882f3baf72794954c499e96ce",
+    "results/local-v7-certified-queen-prefix-2026-11-27-v2/3431006145-candidate/prefix.json.gz": "89a853fdc061706f58be56a02194417f5d09466b68f927bc41648560eab68e24",
+    "benchmarks/plans/local-v7-certified-queen-prefix-2026-11-27-v2.json": "404c94ac6df02320af1b1ad85e372ecb0fdabdfab09a7811b986b3ad5271a564",
+    "benchmarks/v7_opening_best_response/queen_prefix_frame_repair.py": "c297fd31ccab57c083cb08c715073036e0db679c1c956f2d98f0b70087be70a8"
+  },
+  "proof": {
+    "firstKey": "950d72206d591ba46abe80e0af5cf6cba339a7b35d7563fe3adbb13a3ac69327",
+    "secondKeysByBlackMove": {
+      "g8h6": "75e02a05e3534fc0a85f953d577ee776ac44ce6d62e94ddad6aa82839dc08bb7",
+      "g8f6": "75e02a05e3534fc0a85f953d577ee776ac44ce6d62e94ddad6aa82839dc08bb7",
+      "b8c6": "75e02a05e3534fc0a85f953d577ee776ac44ce6d62e94ddad6aa82839dc08bb7",
+      "b8a6": "75e02a05e3534fc0a85f953d577ee776ac44ce6d62e94ddad6aa82839dc08bb7",
+      "h7h6": "75e02a05e3534fc0a85f953d577ee776ac44ce6d62e94ddad6aa82839dc08bb7",
+      "g7g6": "75e02a05e3534fc0a85f953d577ee776ac44ce6d62e94ddad6aa82839dc08bb7",
+      "f7f6": "75e02a05e3534fc0a85f953d577ee776ac44ce6d62e94ddad6aa82839dc08bb7",
+      "e7e6": "75e02a05e3534fc0a85f953d577ee776ac44ce6d62e94ddad6aa82839dc08bb7",
+      "d7d6": "75e02a05e3534fc0a85f953d577ee776ac44ce6d62e94ddad6aa82839dc08bb7",
+      "c7c6": "75e02a05e3534fc0a85f953d577ee776ac44ce6d62e94ddad6aa82839dc08bb7",
+      "b7b6": "75e02a05e3534fc0a85f953d577ee776ac44ce6d62e94ddad6aa82839dc08bb7",
+      "a7a6": "75e02a05e3534fc0a85f953d577ee776ac44ce6d62e94ddad6aa82839dc08bb7",
+      "h7h5": "75e02a05e3534fc0a85f953d577ee776ac44ce6d62e94ddad6aa82839dc08bb7",
+      "g7g5": "75e02a05e3534fc0a85f953d577ee776ac44ce6d62e94ddad6aa82839dc08bb7",
+      "f7f5": "75e02a05e3534fc0a85f953d577ee776ac44ce6d62e94ddad6aa82839dc08bb7",
+      "e7e5": "75e02a05e3534fc0a85f953d577ee776ac44ce6d62e94ddad6aa82839dc08bb7",
+      "d7d5": "75e02a05e3534fc0a85f953d577ee776ac44ce6d62e94ddad6aa82839dc08bb7",
+      "c7c5": "75e02a05e3534fc0a85f953d577ee776ac44ce6d62e94ddad6aa82839dc08bb7",
+      "b7b5": "75e02a05e3534fc0a85f953d577ee776ac44ce6d62e94ddad6aa82839dc08bb7",
+      "a7a5": "75e02a05e3534fc0a85f953d577ee776ac44ce6d62e94ddad6aa82839dc08bb7"
+    }
+  },
+  "firstTimedStudy": [
+    {
+      "blackFirst": "c7c5",
+      "whiteSecond": "d1a4",
+      "menuUnsupported": false,
+      "linkedMass": 0.0019230769230769232,
+      "count": 1
+    },
+    {
+      "blackFirst": "d7d5",
+      "whiteSecond": "d2d4",
+      "menuUnsupported": true,
+      "linkedMass": 0,
+      "count": 15
+    },
+    {
+      "blackFirst": "d7d5",
+      "whiteSecond": "e2e4",
+      "menuUnsupported": true,
+      "linkedMass": 0,
+      "count": 3
+    },
+    {
+      "blackFirst": "d7d5",
+      "whiteSecond": "g1f3",
+      "menuUnsupported": true,
+      "linkedMass": 0,
+      "count": 3
+    },
+    {
+      "blackFirst": "g8f6",
+      "whiteSecond": "d2d4",
+      "menuUnsupported": true,
+      "linkedMass": 0,
+      "count": 2
+    }
+  ],
+  "playerHash": "4480ab01efa49787244e7332ca908bbaec21ebd1c48ba980cf1b7882d24086c3",
+  "seeds": [
+    3441000001,
+    3441002049,
+    3441004097,
+    3441006145,
+    3441008193,
+    3441010241,
+    3441012289,
+    3441014337,
+    3441016385,
+    3441018433,
+    3441020481,
+    3441022529,
+    3441024577,
+    3441026625,
+    3441028673,
+    3441030721,
+    3441032769,
+    3441034817,
+    3441036865,
+    3441038913,
+    3441040961,
+    3441043009,
+    3441045057,
+    3441047105
+  ],
+  "fixtureSeed": 3440800001,
+  "orderSeed": 3443809121,
+  "bootstrapSeed": 3443907463,
+  "comparison": "24 fresh matched natural starts with unchanged submitted-source Mac v7 Black. White uses the uninstrumented v7 solver in both arms. The experimental release supervisor commits the two certified white private-history actions directly. Original supervisor in control. Two lanes, 180+2, rounds=0. Record clocks, native decisions, exact private keys and actual moves through four plies. No full-game points assigned to surviving positions.",
+  "integrity": "Before enrollment verify both opening actions on every compatible private history and execute the generated stdin/stdout player on White and Black. Require both White interventions on every eligible candidate start, exact shared private key on turn two, unmodified control, legal moves, clean clocks, only native search sources, and no forfeits. Stop on failure and retain all traces. No rerolls.",
+  "gate": "Require an early White king win in >=12/24 candidate games, a strictly positive lower bound on its gain in early-win rate over ordinary play in a 95% paired seed bootstrap, no backstop moves or operational errors, and >4 reported refinement iterations on at least 90% of Black second moves across both arms. Report both move sequences, banks, observed search work and early wins. Qualifies the table for independent full-length timed Linux games. This short mechanism test cannot establish a strength score.",
+  "repair": "Previous study stopped on a replay frame assertion. Its geometry helper copied boards without preserving their move stacks, making regenerated ply numbers read one. All four old traces agree exactly with an independent stack-preserving referee replay. Preserve them separately. This fresh comparison uses the same certified player and gates."
+}

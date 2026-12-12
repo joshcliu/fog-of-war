@@ -1,0 +1,20 @@
+{
+  "id": "contingent-return-policy-2026-11-16-v1",
+  "output": "results/local-contingent-return-policy-2026-11-16-v1",
+  "hypothesis": "Choose the first move by planning a second decision contingent on our next private observations. Learn a value for the actual follow-up action and its conditional board distribution from played game points.",
+  "training": [
+    "sketch5-submission-composition-2026-11-13-v1",
+    "sketch5-compiled-reach-games-2026-11-14-rc1",
+    "sketch5-king-balanced-roots-2026-11-14-rc2",
+    "sketch5-opponent-slip-games-2026-11-14-rc1",
+    "sketch5-verified-escape-roster-2026-11-14-rc2",
+    "sketch5-full-menu-search-games-2026-11-16-v1",
+    "sketch5-native-persistent-opponent-2026-11-16-v2"
+  ],
+  "forecastHoldout": "sketch5-contextual-replies-2026-11-16-v1",
+  "splits": "Use population 180+2 with complete outcomes. Exclude training games with a held-out opening (first eight plies) or origin seed from either archived intervention panel or the forecast holdout. Exclude intervention overlaps from forecast holdout. Use searched decisions from ply 8 on. Equal total fit weight per game. Preserve draws, log eligibility and all exclusions.",
+  "forecaster": "Single fixed 100-tree ExtraTreesRegressor min_samples_leaf 30, max_features 1.0, random_state 224116001. Target final game points of actor. Train matched views-only control and view plus posterior means and standard deviations of action-specific tactical and material features. No sweep. Encode only actor view, move, and privately sampled compatible live worlds. No official board or future events enter features. On-policy outcome regressions are observational.",
+  "planner": "For all actions in each origin's already executed intervention menu compare direct Q and observation-contingent Q with the native choice. Expand all modeled enemy replies under frozen contextual opponent, group by the pair of private views, score the 7 highest-mass bins and one unbiased-by-mass tail representative. At most 32 systematic posterior samples per live bin. Each bin chooses the highest fitted Q among common legal actions with minimum estimated immediate king exposure within the bin. Use exact terminal points for resolved paths. Uses simulated observations only; actual opponent style unavailable to actor. FEN does not represent prior repetitions.",
+  "primary": "Freeze all choices before scoring archived 376 and 752 continuations. Gate to prospective play: populated distinct fit and heldout openings; game-balanced posterior model Brier beats private-only on forecast holdout; contingent policy beats native on each opponent in the fresh panel and beats direct Q in aggregate there. Previous interventions are retrospective development evidence. Do not promote on these scores. No tuning or rerolls if failed.",
+  "comparisons": "Report historical and fresh denominators, changes vs native, both controls, and family-clustered paired 95% bootstrap for contingent minus native. Audit at least one changed root, clock/runtime and branch accounting. This measures first move with native follow-through. Use a prospective whole-policy matchup for any advancement."
+}

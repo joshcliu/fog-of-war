@@ -1,0 +1,27 @@
+{
+  "id": "sketch5-host-latency-snapshot-v1",
+  "output": "results/sketch5-host-latency-snapshot-2026-11-02-v1",
+  "createdAt": "2026-11-02T05:59:44.842520+00:00",
+  "intervalSeconds": 10,
+  "hypothesis": "CPU-bound native stalls and an unsampled Stockfish startup timeout may involve local NUMA allocation pressure even when global MemAvailable passes. Inspect current host counters before deciding whether to investigate memory allocation. No causal conclusion from snapshots alone.",
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "addressSpaceLimitGiB": 8,
+    "gpus": 0,
+    "concurrency": 1,
+    "locks": "source and compute_slot"
+  },
+  "procedure": "Two read-only snapshots ten seconds apart of allowlisted system memory, NUMA and pressure counters. No other-user process inspection or settings changes, builds, tests or games. No retry or extension.",
+  "expectedFilesSha256": {
+    "benchmarks/run_host_latency_snapshot.py": "4572daf68c896852d8e27cf99abcf42582e27f14cea7b7ad18132fddc06f5107",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674"
+  }
+}

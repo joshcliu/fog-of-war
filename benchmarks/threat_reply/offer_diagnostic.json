@@ -1,0 +1,9 @@
+{
+  "purpose": "Find where the exact observed checking reply falls out between its representation in a private root and the scheduler offering a defense. Score every saved loss and reference position from Tactical Frontier RC1 and Threat Reply RC1. This is retrospective and does not estimate changes in win rate.",
+  "cases": [
+    "sketch5-tactical-frontier-2026-11-16-rc1/frontier",
+    "sketch5-threat-reply-2026-11-16-rc1/threat"
+  ],
+  "inference": "Condition on the recorded own move and original private draws. Expand the resulting opponent node in the Mac native solver, using the packaged Python leaf-ranking code and the separate Mac Stockfish binary. Give the unchanged scheduler an empty queue at every world, then count the offered moves in the original draw multiplicities. Include every case, even with empty or incompatible roots. Do not use the true board or the actual incoming reply until scoring.",
+  "comparison": "For actual checks count exact checking reply represented, offered in at least one surviving root, and most frequent offered reply, with deterministic lexical tie breaks. For reference turns report how often an offer is made and how often an attack actually occurred. This measures the proposal with a guaranteed visit and free queue, rather than actual Linux node visits or defenses selected. No match or promotion gate."
+}

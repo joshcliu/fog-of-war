@@ -1,0 +1,104 @@
+{
+  "selectedAt": "2026-11-13T09:26:12.663329+00:00",
+  "archive": "dist/fogitos-selected-2026-11-13.zip",
+  "sha256": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d",
+  "parentArchive": "dist/fogitos-v5.zip",
+  "decisionPolicyChanged": false,
+  "sameAsActiveArenaVersion": 4,
+  "populationProtocol": "benchmarks/plans/sketch5-submission-composition-2026-11-13-v1.json",
+  "included": [
+    "Misty bounded native search",
+    "all-game resolving",
+    "Idle Budget",
+    "seed-once and counterfactual-reach corrections",
+    "private castling correction",
+    "fog en-passant serialization repair",
+    "catastrophe short-circuit",
+    "deadline and completed-policy protection",
+    "bounded private diagnostics"
+  ],
+  "excluded": [
+    "monotonic guard:12.5/24,no advancement",
+    "learned models:offline or match gates failed",
+    "continual tree reuse:5.5/24 against release",
+    "larger roots and dynamic-time changes:failed screens",
+    "streaming recovery:48.5/100 confirmation,paired95%39\u201357.5%,no advancement",
+    "other unqualified recovery and mixing"
+  ],
+  "releaseIntegrity": "static, Linux runtime, complete population and independent replay/provenance audits passed",
+  "arenaUpload": false,
+  "defaultChanged": false,
+  "validationCompletedAt": "2026-11-13T09:49:34.645592+00:00",
+  "results": {
+    "auxiliary": {
+      "games": 24,
+      "points": 11.0,
+      "wins": 8,
+      "draws": 6,
+      "losses": 10,
+      "forfeits": 0,
+      "pairedBootstrap95": [
+        0.3125,
+        0.6041666666666666
+      ]
+    },
+    "misty-resolve": {
+      "games": 24,
+      "points": 14.0,
+      "wins": 12,
+      "draws": 4,
+      "losses": 8,
+      "forfeits": 0,
+      "pairedBootstrap95": [
+        0.4166666666666667,
+        0.75
+      ]
+    },
+    "misty-idle": {
+      "games": 24,
+      "points": 11.0,
+      "wins": 9,
+      "draws": 4,
+      "losses": 11,
+      "forfeits": 0,
+      "pairedBootstrap95": [
+        0.25,
+        0.6666666666666666
+      ]
+    }
+  },
+  "populationStrengthThresholdPassed": false,
+  "independentReview": "results/submission-composition-2026-11-13/independent-review.json",
+  "recommendNewUpload": false,
+  "reason": "Same bytes and policy as active arena v4; no new strength gain established.",
+  "lastEvidenceReviewAt": "2026-11-13T20:21:51.083081+00:00",
+  "recoveryConfirmation": {
+    "games": 100,
+    "points": 48.5,
+    "wins": 38,
+    "draws": 21,
+    "losses": 41,
+    "forfeits": 0,
+    "pairedBootstrap95": [
+      0.39,
+      0.575
+    ]
+  },
+  "recoveryReview": "results/local-recovery-confirmation-review-2026-11-13-v1/review.json",
+  "finalHandoffIntegrity": "results/submission-composition-2026-11-13/final-handoff-integrity.json",
+  "spatialModelReview": "results/local-spatial-development-review-2026-11-13-v1/review.json",
+  "spatialModelDevelopmentGatePassed": false,
+  "optimizationModelReview": "results/local-optimization-development-review-2026-11-13-v1/review.json",
+  "optimizationModelDevelopmentGatePassed": false,
+  "latestHandoffIdentity": "results/submission-composition-2026-11-13/selection-handoff-20261113T202151.json",
+  "rootWeightingDiagnostic": "docs/root-likelihood-diagnostic-2026-11-13.md",
+  "rootWeightingIncluded": false,
+  "orderedModelIncluded": false,
+  "rootWeightingQualification": "docs/root-weighting-results-2026-11-13.md",
+  "rootWeightingQualificationPassed": false,
+  "rootMarginalFoundationQualified": true,
+  "rootMarginalFoundationFailure": "results/local-root-marginal-foundation-2026-11-13-v1/failure.json",
+  "rootMarginalDevelopment": "docs/root-marginal-development-results-2026-11-13.md",
+  "rootMarginalDevelopmentGatePassed": false,
+  "rootMarginalIncluded": false
+}

@@ -1,0 +1,126 @@
+{
+  "id": "sketch5-aux-recovery-100-v2",
+  "createdAt": "2026-10-28",
+  "authorization": "User renewed explicit instruction to run the previously prepared100-game recovery evaluation on October28. Original screen remains failed; no pooling or automatic promotion.",
+  "interpretation": "Separately user-requested prospective100-game evaluation, not an automatic confirmation qualified by the failed screen. Do not pool the previous24games, other configurations, or Mac results. No changes based on partial results.",
+  "hypothesis": "The frozen4096-particle, clock-scaled up-to4096-root candidate with checked auxiliary recovery has greater expected head-to-head points than frozen Linux Adaptive.",
+  "priorStudy": "results/sketch5-aux-recovery-2026-10-27",
+  "output": "results/sketch5-aux-recovery-100-2026-10-28",
+  "candidateRoot": "results/sketch5-aux-recovery-2026-10-27/candidate",
+  "opponentRoot": "results/sketch5-2026-10-25/incumbent",
+  "candidate": {
+    "modelParticles": 4096,
+    "modelCapSeconds": 0.25,
+    "modelMaxTurnShare": 0.1,
+    "sharedBeliefTurnShare": 0.35,
+    "maxWorlds": 4096,
+    "searchSeconds": 1,
+    "stockfishDepth": 1,
+    "capacity": 1000000,
+    "mainRetainedCeiling": 4096,
+    "flags": [
+      "--mode",
+      "research",
+      "--seconds",
+      "1",
+      "--worlds",
+      "4096",
+      "--capacity",
+      "1000000",
+      "--retained-worlds",
+      "4096",
+      "--recovery-checkpoints",
+      "0",
+      "--budget-model",
+      "--model-particles",
+      "4096",
+      "--model-cap",
+      "0.25",
+      "--aux-recovery"
+    ],
+    "breadthRule": "Existing controller unchanged: target=min(4096,floor(max(1,0.4*A/c))). A is time left inside existing turn deadline after belief work; c is previous construction cost estimate, initially0.003seconds/world and updated0.5old+0.5measured with0.0001floor. Search skipped if depleted or A<0.05. Main feasible state count and carried trees affect actual roots.",
+    "clockRule": "Existing turn allowance B=min(R-reserve,I+R/35), reserve=min(.35,max(.015,.15R)). Tracker allowance=min(.25,.1B), inside35%beliefphase. Same per-turn hard deadline; no added clock allocation. Search-loop setting1second, clipped to0.5A and global deadline; construction precedes loop.",
+    "sampling": "Same frozen half-uniform distinct / remaining weighted-without-replacement sampler, unit masses. Auxiliary tracker may restore only through the newly audited path. No new opponent predictor.",
+    "qualification": "Not guaranteed4096distinctmodelstates or4096actualrootsonanyturn. Same budget policy is equal opportunity, not equal realized CPU or equal clock consumption. Telemetry counts attempted targets separately from completed roots.",
+    "defaultsChanged": false,
+    "sourceChange": "Add completed private-update serial guard, atomic validated state transfer, reset search blueprint and recovery telemetry. Main enumeration and50msretry unchanged.",
+    "auxRecovery": true,
+    "recoveryRule": "Only after main is marked depleted, require model valid/nonempty, complete latest update serial, started and not pending, current observation matches every board, correct side to move, identical nonempty legal action sets and normalized finite positive mass. Copy at most4096states; commit only after all validation. Set approximate main pool and reset old search tree. No invented boards or referee truth.",
+    "recoveryBudget": "Additional transfer/validation time within unchanged total turn deadline: min100ms,5%of existing turn budget, time remaining minus50mssearch reserve. Deadline checks before commit; include replaced pool/search cleanup in measured recovery cost. Invalid/stale/incomplete model never restores. No extra total turn time.",
+    "binarySha256": "d8145559334a01c942b0bfe1d49e7b3b40608e0ba1be16c3adc893206f60140f",
+    "rebuild": false,
+    "unchangedFromScreen": true
+  },
+  "engineeringReuse": {
+    "preflightPassed": true,
+    "safetyGames": 8,
+    "zeroForfeits": true,
+    "reason": "Same binary, model, flags, engine, clock policy and host; no repeated game seeds or rebuild. Reverify locked artifacts and run statistical gate regressions remotely."
+  },
+  "evaluation": {
+    "games": 100,
+    "seedPairs": [
+      81001,
+      81050
+    ],
+    "colors": "both",
+    "order": "Ascending seed, black then white for each pair. Sequential timed games.",
+    "baseSeconds": 180,
+    "incrementSeconds": 2,
+    "maxPlies": 1000,
+    "maxGameSeconds": 3000,
+    "bootstrapDraws": 10000,
+    "bootstrapSeed": 81090001,
+    "primaryMeasure": "Candidate points/100; draw0.5. ReportW/D/Land paired95percent interval over50color-pairedseedmeans.",
+    "criterion": "At least60/100points, paired95percent lower bound strictly above0.5, zero forfeits either side, clean clocks/provenance/integrity. Degenerate interval is not sufficient evidence.",
+    "afterPass": "Independent replication and checks against other opponents required before proposing any default change. No automatic promotion."
+  },
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "physicalCores": 2,
+    "addressSpaceLimitGiB": 8,
+    "nice": 10,
+    "gpu": false,
+    "hardWallSeconds": 43200,
+    "maximumGames": 100,
+    "parallelism": "Sequential only",
+    "locks": "remote_worker source lock; runnercompute_slot via--managed-lock",
+    "planningEtaSeconds": 13169,
+    "planningBasis": {
+      "priorScreenGames": 24,
+      "meanGameSeconds": 131.68651654873975
+    }
+  },
+  "stopping": "Run all100unless infrastructure/provenance,clock,integrity,forfeit or12hwallerror. Preserve every completed and partial game; no rerolls, no replacement, no outcome stopping. Any adjustment requires new protocol and fresh seeds.",
+  "mechanismAnalysis": "Track actualroots,construction/searchwork,auxrecoveries,subsequentdepletion,fallbacks and king losses from private histories. Referee truth for posthoc labeling only, never bot input. Selection uses game points only after100.",
+  "pausedState": "Both automations stay paused; root128confirmation stays stopped.",
+  "expectedFilesSha256": {
+    "results/sketch5-aux-recovery-2026-10-27/locked-artifacts.json": "36615fe0b95c42c90bf5489366f1a501b2d7a1b3be4f4b6676f3b5232fe87163",
+    "results/sketch5-aux-recovery-2026-10-27/progress.json": "a0d328d87318e53309867e1f5bc18ef6215ebf58e3f15a99df9ec49aca68e736",
+    "results/sketch5-aux-recovery-2026-10-27/preflight/summary.json": "e62720a075b2909c2f6848b1315ac7786a0f814a39dad1b387dbafbbb22fadb3",
+    "results/sketch5-aux-recovery-2026-10-27/safety-summary.json": "b90e3e5208546dcab072c7cc00ef7e752b1514218d13d18c5eb79da10be87320",
+    "results/sketch5-aux-recovery-2026-10-27/screen-summary.json": "4d5ac12d30c11bc6ae4add1c382998f508fc21946261a46118cb25381c1c317d",
+    "results/sketch5-2026-10-25/locked-plan.json": "64beddf9296233716ccb9b2eae987b059c7956114cd3e263c2eddaeccfbd8fe2",
+    "benchmarks/run_aux_recovery_extended.py": "107c06964639e3c2c9a8c4b863bbde97388d03da309cf2a732814e286765f1c5",
+    "tests/test_aux_recovery_revalidation.py": "63e79f124b0cc13d708dadd769a062f97101e3158383214ed2ed36790e3b0da1",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c"
+  },
+  "supersedes": {
+    "protocol": "benchmarks/plans/sketch5-aux-recovery-100-2026-10-27.json",
+    "sha256": "d1ab25e6a6a7887617ce22f3710d55a6633e2768a82c2e208ebde92991542a0f",
+    "state": "Prepared only; no output/job/seed consumption. All81001\u201381050pairs remain unused."
+  },
+  "infrastructureUpdates": {
+    "scripts/remote_worker.py": {
+      "previousSha256": "7975ad2f82a2e7d52db845d1ed71d46dbc6bd134863a99a25764a84764710193",
+      "currentSha256": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+      "review": "Current launcher was reviewed: sequential managed runner retains source lock, compute slot, CPU126/127/254/255,8GiB address-space limit and nice10. Status handling/GPU-specific paths are outside this CPU study. Exact historical worker source unavailable locally; this is explicitly a new launcher provenance version, not a claim of byte-equivalence. Every other prior locked file, including candidate/engine/model/referee/evaluator, must match unchanged. Original lock is never edited."
+    }
+  }
+}

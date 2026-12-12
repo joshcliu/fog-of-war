@@ -1,0 +1,276 @@
+{
+  "id": "local-inventory-decoder-proposals-2026-11-13-v1",
+  "createdAt": "2026-11-13T03:44:15.474685+00:00",
+  "runner": "benchmarks/joint_belief/inventory_decoder_study.py",
+  "output": "results/local-inventory-decoder-proposals-2026-11-13-v1",
+  "qualification": "results/local-inventory-decoder-contracts-2026-11-13-v1/review.json",
+  "wallSeconds": 900,
+  "hypothesis": "Lookahead inventory constraints produce64valid proposals per context within250ms CPU p95, where bounded rejection can fail to fill a batch.",
+  "selection": "First16 remaining training families by SHA256(101160100:group), member by same hash. Exclude every family used in prior joint-foundation/evaluation/inventory diagnostics. No outcome selection. These are trained-on data, not prediction holdouts.",
+  "games": [
+    {
+      "id": "002y3ce5",
+      "group": "002y3ce5",
+      "split": "train",
+      "path": "data/public-top20-2026-11-12-v1/replays/002y3ce5.json",
+      "sha256": "066ca2dc0c3d710b4d8a9d81f4ed79d4675a32b53f58bc9c1fc155c828b193fc"
+    },
+    {
+      "id": "m3pzacoc",
+      "group": "m3pzacoc",
+      "split": "train",
+      "path": "data/public-top20-2026-11-12-v1/replays/m3pzacoc.json",
+      "sha256": "bd478d8d9f537edf15cc515dd9a53dd3a867f57fee85481fbc63f44a02dee85e"
+    },
+    {
+      "id": "0lmn1de5",
+      "group": "0lmn1de5",
+      "split": "train",
+      "path": "data/public-top20-2026-11-12-v1/replays/0lmn1de5.json",
+      "sha256": "bf754ea1d5050c571d93a721e0d342be633b79262690b75b2af3a3d902a6bcbf"
+    },
+    {
+      "id": "tfkmwgqj",
+      "group": "tfkmwgqj",
+      "split": "train",
+      "path": "data/public-top20-2026-11-12-v1/replays/tfkmwgqj.json",
+      "sha256": "7d2692c479bcbba7ce511b54e5bdf1bf67e15a428490b229aeed74c7c7d37239"
+    },
+    {
+      "id": "0i3o82ia",
+      "group": "0i3o82ia",
+      "split": "train",
+      "path": "data/public-top20-2026-11-12-v1/replays/0i3o82ia.json",
+      "sha256": "7e63e90e7b4e1ace6877df0fb1d1d7c0ab638655dd1b57eae9f542f40e52466b"
+    },
+    {
+      "id": "9g30iyb8",
+      "group": "9g30iyb8",
+      "split": "train",
+      "path": "data/public-top20-2026-11-12-v1/replays/9g30iyb8.json",
+      "sha256": "8baadb4be6b1f12219801935c60fed0f12db4ecf9ae87e2113b2f00a73b90c70"
+    },
+    {
+      "id": "dojknlqs",
+      "group": "dojknlqs",
+      "split": "train",
+      "path": "data/public-top20-2026-11-12-v1/replays/dojknlqs.json",
+      "sha256": "70102d6075c7aa777155eaf99cc47847307e62c11ddab84d5abbc1a168fd288e"
+    },
+    {
+      "id": "7vat9fed",
+      "group": "7vat9fed",
+      "split": "train",
+      "path": "data/public-top20-2026-11-12-v1/replays/7vat9fed.json",
+      "sha256": "414c7a589a5c540e70b720a63c0700a664e275e5ab53dc757f8643b88c3407d9"
+    },
+    {
+      "id": "2gexfom9",
+      "group": "2gexfom9",
+      "split": "train",
+      "path": "data/public-top20-2026-11-12-v1/replays/2gexfom9.json",
+      "sha256": "adfbbf9f87858fe46728670cf56c6d92906dee634662b038f99bab441b59225e"
+    },
+    {
+      "id": "jhd16hin",
+      "group": "jhd16hin",
+      "split": "train",
+      "path": "data/public-top20-2026-11-12-v1/replays/jhd16hin.json",
+      "sha256": "13c783caf06c159870ee108014eaa0ebe734c933bfa01ff38aebcb2b473622e1"
+    },
+    {
+      "id": "732v2ngu",
+      "group": "732v2ngu",
+      "split": "train",
+      "path": "data/public-top20-2026-11-12-v1/replays/732v2ngu.json",
+      "sha256": "d950b135b98815ea3f968f2ed2c6f8e3c020ea0d6e322dba8d60ff1a67e39d49"
+    },
+    {
+      "id": "g6tnbtf4",
+      "group": "g6tnbtf4",
+      "split": "train",
+      "path": "data/public-top20-2026-11-12-v1/replays/g6tnbtf4.json",
+      "sha256": "078856e1049737af92ddc654c42f7cd1f8683c768ab0f2722f4a87b1e1e2b2b2"
+    },
+    {
+      "id": "12uc0tkw",
+      "group": "12uc0tkw",
+      "split": "train",
+      "path": "data/public-top20-2026-11-12-v1/replays/12uc0tkw.json",
+      "sha256": "779dfbba50e368409f1abd9dab398249da45fff6f9e89204e2bbb9805b5f2504"
+    },
+    {
+      "id": "hv5a9hy5",
+      "group": "hv5a9hy5",
+      "split": "train",
+      "path": "data/public-top20-2026-11-12-v1/replays/hv5a9hy5.json",
+      "sha256": "c0af3ee1b3cec3eb5739e73d81888b2d7ab1c55463c094be572c08be74df4eaa"
+    },
+    {
+      "id": "2pwlfvv3",
+      "group": "2pwlfvv3",
+      "split": "train",
+      "path": "data/public-top20-2026-11-12-v1/replays/2pwlfvv3.json",
+      "sha256": "0b4bbfe659008fe87b08bb3f4318e59a3e75b70899030f3df93f88e26c1bd89a"
+    },
+    {
+      "id": "a18vu5g3",
+      "group": "a18vu5g3",
+      "split": "train",
+      "path": "data/public-top20-2026-11-12-v1/replays/a18vu5g3.json",
+      "sha256": "4d7fb14a2a348507788059007c8cb1f733884cade35f519f62da831048375682"
+    }
+  ],
+  "excludedGroups": [
+    "06wtqqq5",
+    "06xpqksm",
+    "0d9ivzpf",
+    "0er8tdxs",
+    "0fpotw5q",
+    "1hcxuxwc",
+    "1kyj6vsj",
+    "2uumcn0y",
+    "2x34trtm",
+    "3j0r6iy8",
+    "3qdm5vbm",
+    "3ql0flf9",
+    "3up6oika",
+    "3xbs39tt",
+    "44tw8qgy",
+    "4ik5p1md",
+    "4viwr06i",
+    "52c56ehw",
+    "5lt2oc1m",
+    "6d2lz9ss",
+    "7npkg542",
+    "7qmvyk1x",
+    "8h7g6vqf",
+    "8wnpn4d0",
+    "9aod3gcs",
+    "ay00y0r2",
+    "bktktmpq",
+    "bz460bt5",
+    "cdnqiug2",
+    "cwbm4ppr",
+    "d6kedamm",
+    "dcvhq3hw",
+    "e36q9ym4",
+    "eip3d75n",
+    "f0enp7eu",
+    "f9wvepj5",
+    "g9ubadah",
+    "gtdazael",
+    "j7jrruo0",
+    "k4o16mf6",
+    "lhesp5hr",
+    "mpvxegx7",
+    "o3yfjz8y",
+    "p0gy02w9",
+    "u1x3ldbn",
+    "ume5lpfu",
+    "vs41jv8y",
+    "wcrz357c"
+  ],
+  "models": {
+    "joint-101140001": {
+      "epoch": 8,
+      "checkpoint": "results/sketch5-joint-belief-learning-2026-11-13-v1/joint-101140001/epoch-08.pt",
+      "sha256": "b5b44dd5d6b45925579531b11f118249c59ab5a39e1651d5c9be84eafebec0cf",
+      "validationPath": "results/sketch5-joint-belief-learning-2026-11-13-v1/joint-101140001/validation-08.json",
+      "validationSha256": "bd4eb9162cf31c4b5591018a8af11a09ad798e74cfa0a5b9ab0267258eb2f23e",
+      "validationPostNll": 0.5005508407318624,
+      "meanTrainingBatchLoss": 0.4478149977435305,
+      "seconds": 1048.0248028859496
+    },
+    "joint-101140002": {
+      "epoch": 8,
+      "checkpoint": "results/sketch5-joint-belief-learning-2026-11-13-v1/joint-101140002/epoch-08.pt",
+      "sha256": "0c1410f741b0950c972cd29142f7e3d3c8e0e437868714990bf5867856b7d667",
+      "validationPath": "results/sketch5-joint-belief-learning-2026-11-13-v1/joint-101140002/validation-08.json",
+      "validationSha256": "f1aa7ee1f61ce40833359fca103422d58e7cb409a2500e3a69e6c0dc1b3e0bfb",
+      "validationPostNll": 0.4961695346450773,
+      "meanTrainingBatchLoss": 0.45141385688734215,
+      "seconds": 1058.3963503036648
+    }
+  },
+  "samplingSeed": 101160200,
+  "minimumContexts": 64,
+  "maximumCpuP95Seconds": 0.25,
+  "arms": {
+    "original": "Original fixed joint model64draws",
+    "rejection": "Same model,64draw batches,at most256rawdraws; retain first64valid,report all shortages",
+    "constrained": "Same weights; feasibility-masked autoregressive prefix,64draws; changed proposal distribution"
+  },
+  "resources": {
+    "host": "deliberately local macOS",
+    "threads": 1,
+    "device": "cpu",
+    "computeLock": "results/.compute-slot.lock",
+    "perProposalDeadlineSeconds": 2,
+    "maximumContexts": 128
+  },
+  "gates": [
+    "All qualification tests passed",
+    "All true private endpoints admit completions; independently reconstructed capture facts match",
+    "All sampled current observations valid; all constrained inventories pass both formulations; sample/teacher likelihoods agree",
+    "Bothseeds:64validconstrainedproposals at every chosen context and CPU p95<=.25s"
+  ],
+  "timing": "Full private-prefix encoding, constraint construction,64proposals and inventory/current-observation checks.32longestcontexts,3identical-seed repeats afterinitialpass; no fastest-of selection. Offline teacher likelihood audit excluded.",
+  "metrics": "All failures/shortages/counts/diversity/timing. Training-only Brier descriptive,never an advancement or held-out strength result.",
+  "stoppingRule": "First integrity,provenance or2second deadline error stops/preserves. Scientific/latency gate failure is reported without reroll. No model training,bot integration or games automatically.",
+  "limitations": [
+    "Necessary inventory completion,not full private-history compatibility",
+    "Prefix renormalization differs from global rejection-conditioned distribution",
+    "Frozen learned models failed prior prediction gate; engineering success does not reverse that"
+  ],
+  "hashes": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/joint_belief/data.py": "e1d377d36bae23a6e516cd3b2fc904354fa5ab1138dfdcba30b16684c73c33ad",
+    "benchmarks/joint_belief/evaluate.py": "0b4e327bf6317876a7cecb400a38ff67c5524a043c0ed6367a5b37b1c188942b",
+    "benchmarks/joint_belief/fit.py": "d8755260b88878928078f23d0c6d3b6a55727bcaa4a2b39141624477517a905e",
+    "benchmarks/joint_belief/inventory_decoder_study.py": "164e9ff0b1b8d87578ab7420c203b638ac110bf47330ea0e86f8d60fb9282e0a",
+    "benchmarks/joint_belief/inventory_diagnostic.py": "5c05e963910151d2b57e5b1223234220821ea25be19faf95bcd9c379145461e4",
+    "benchmarks/joint_belief/inventory_review.py": "0ccfa5bf9c0cbb41e871b88ba74a9b4ab7486f30b014dd9af9944ead6dbb80bb",
+    "benchmarks/joint_belief/learning_data.py": "b6080dc2dc127dd22f0b008a49c0a955c31acde08965bde41e95755626dcc489",
+    "benchmarks/plans/local-inventory-decoder-contracts-2026-11-13-v1.json": "5b545aee64e67d418005fdc57d6137a65b3587b5a32f872f2f2d323509e9d62f",
+    "benchmarks/plans/local-joint-belief-evaluation-contracts-2026-11-13-v1.json": "a24181832a11797d9b1b2aa79c18307ab59adca9d6f172dd9bf1f6ae4c44ca0a",
+    "benchmarks/plans/local-joint-belief-export-2026-11-13-v1.json": "6b5334764b4313e2df02f663d6da64a40cca05ddec2cfbda6311580f57d56b2f",
+    "benchmarks/plans/local-joint-belief-foundation-2026-11-13-v1.json": "7938b559dbe8f8d89f8902c19ebd8df24da945738dd99bbd93b08f690361f231",
+    "benchmarks/plans/local-joint-belief-grouping-2026-11-13-v1.json": "7566917d959c591c3e35dda8fe7326136b07bdeff38ccfb8ca10d1b7ae46c04a",
+    "benchmarks/plans/local-joint-belief-inventory-diagnostic-2026-11-13-v1.json": "02fa9ec6110679c4d1642b11172e88e72afef79327c9f539ad42f066f39ed9f1",
+    "benchmarks/plans/local-joint-belief-inventory-review-2026-11-13-v1.json": "080bcf9712173cadd0af58c321c8d2220ffcdc2b68f25fdb94b67ec47ede4692",
+    "benchmarks/plans/local-joint-belief-learning-contracts-2026-11-13-v1.json": "a69f855c23540643629168b3c80c92e704682d1f67810aad781ce06281b8b5e8",
+    "benchmarks/public_policy/review.py": "874bef28aefa69baa352c30e43343b14a6e575ffd11762e23f4746e9e528ae79",
+    "data/public-top20-2026-11-12-v1/replays/002y3ce5.json": "066ca2dc0c3d710b4d8a9d81f4ed79d4675a32b53f58bc9c1fc155c828b193fc",
+    "data/public-top20-2026-11-12-v1/replays/0i3o82ia.json": "7e63e90e7b4e1ace6877df0fb1d1d7c0ab638655dd1b57eae9f542f40e52466b",
+    "data/public-top20-2026-11-12-v1/replays/0lmn1de5.json": "bf754ea1d5050c571d93a721e0d342be633b79262690b75b2af3a3d902a6bcbf",
+    "data/public-top20-2026-11-12-v1/replays/12uc0tkw.json": "779dfbba50e368409f1abd9dab398249da45fff6f9e89204e2bbb9805b5f2504",
+    "data/public-top20-2026-11-12-v1/replays/2gexfom9.json": "adfbbf9f87858fe46728670cf56c6d92906dee634662b038f99bab441b59225e",
+    "data/public-top20-2026-11-12-v1/replays/2pwlfvv3.json": "0b4bbfe659008fe87b08bb3f4318e59a3e75b70899030f3df93f88e26c1bd89a",
+    "data/public-top20-2026-11-12-v1/replays/732v2ngu.json": "d950b135b98815ea3f968f2ed2c6f8e3c020ea0d6e322dba8d60ff1a67e39d49",
+    "data/public-top20-2026-11-12-v1/replays/7vat9fed.json": "414c7a589a5c540e70b720a63c0700a664e275e5ab53dc757f8643b88c3407d9",
+    "data/public-top20-2026-11-12-v1/replays/9g30iyb8.json": "8baadb4be6b1f12219801935c60fed0f12db4ecf9ae87e2113b2f00a73b90c70",
+    "data/public-top20-2026-11-12-v1/replays/a18vu5g3.json": "4d7fb14a2a348507788059007c8cb1f733884cade35f519f62da831048375682",
+    "data/public-top20-2026-11-12-v1/replays/dojknlqs.json": "70102d6075c7aa777155eaf99cc47847307e62c11ddab84d5abbc1a168fd288e",
+    "data/public-top20-2026-11-12-v1/replays/g6tnbtf4.json": "078856e1049737af92ddc654c42f7cd1f8683c768ab0f2722f4a87b1e1e2b2b2",
+    "data/public-top20-2026-11-12-v1/replays/hv5a9hy5.json": "c0af3ee1b3cec3eb5739e73d81888b2d7ab1c55463c094be572c08be74df4eaa",
+    "data/public-top20-2026-11-12-v1/replays/jhd16hin.json": "13c783caf06c159870ee108014eaa0ebe734c933bfa01ff38aebcb2b473622e1",
+    "data/public-top20-2026-11-12-v1/replays/m3pzacoc.json": "bd478d8d9f537edf15cc515dd9a53dd3a867f57fee85481fbc63f44a02dee85e",
+    "data/public-top20-2026-11-12-v1/replays/tfkmwgqj.json": "7d2692c479bcbba7ce511b54e5bdf1bf67e15a428490b229aeed74c7c7d37239",
+    "research/__init__.py": "f30da5859c00b688df975a8aa8558c08e762413cee62743df667ee06c3cb62c2",
+    "research/selfplay/__init__.py": "1b18956dcd32ce5c03b9ff25bc10a268b630829038104b889711b41e0897cb36",
+    "research/selfplay/belief_model.py": "7cf8b4b47b93ff20c05f9ad1ca03c6ce060f48fd3d37820e25bf4fc3519ab893",
+    "research/selfplay/inventory_decoder.py": "4d94b58b062b970525efb6b78e10aa90189663b53f163247fba8fda049b6a32b",
+    "research/selfplay/inventory_feasibility.py": "0fe2812f7241d6f1224fee34f49603f42757d5f230f3ebe0318ea6371b012dae",
+    "research/selfplay/joint_belief.py": "0ed56331fbc61ae0505793f18ad13876da28f990a8fbf95d619e91a907d5aaf8",
+    "research/selfplay/private.py": "72896c5219fc228ce8d7e9841f5ae1b05ec2ce5c1abe463002881f5ff46518fb",
+    "research/selfplay/sighting_belief.py": "a58017401b11386bcd4a5fa14ea40d1aecce3afeb8b082ce076e8b410274bf7c",
+    "results/joint-belief-data-inventory-2026-11-13-v1.json": "0cbcf97a81c89faf078fbd62359a9521d9faa67dd63d7d8f600e5490cc79ef69",
+    "results/local-inventory-decoder-contracts-2026-11-13-v1/review.json": "c07a1fae73c31f3dc80c7462f611100d1220ffc943533777639f47d2e775c9b1",
+    "results/sketch5-joint-belief-learning-2026-11-13-v1/joint-101140001/epoch-08.pt": "b5b44dd5d6b45925579531b11f118249c59ab5a39e1651d5c9be84eafebec0cf",
+    "results/sketch5-joint-belief-learning-2026-11-13-v1/joint-101140002/epoch-08.pt": "0c1410f741b0950c972cd29142f7e3d3c8e0e437868714990bf5867856b7d667",
+    "results/sketch5-joint-belief-learning-2026-11-13-v1/selected-before-test.json": "96d36444e52272f839144812a8c81664aafefbbf65b511d837bf3d8b282b6edf",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a"
+  }
+}

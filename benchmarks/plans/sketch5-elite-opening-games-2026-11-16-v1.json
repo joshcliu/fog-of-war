@@ -1,0 +1,1475 @@
+{
+  "python": ".venv-attacker-v1/bin/python",
+  "nativePython": ".build/misty-system-allocator-v1/venv/bin/python",
+  "payload": "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated",
+  "rosterPlan": "benchmarks/plans/sketch5-catastrophe-goal-roster-2026-11-06-v1.json",
+  "resources": {
+    "maximumWorkers": 32
+  },
+  "remoteHashes": {
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated/package-manifest.json": "bd87858cf8fe679730386c4d90d2f8c2115d6d1bf76d483fd6a0190351709c8d",
+    "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json": "d9fab6758897448d4436acc430f48dc1781f948111c488da1cc7b81cc40aa93f",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/snapshot.json": "8624b1f92947b558ffcab36131b2e4c760a1292090b59bff5c9f13b3596e3777",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/linux-build.json": "a849565e71925f5fff51fbc91c7a0b730d22941692aa6781a29de657477b2686",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/native/belief.cpp": "d789935cbb2547f8891666b8b1a7577d0209d31287ae6c4ae13e1ffb66f5ede0",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/native/adaptive.hpp": "b5405448adad2787d95817c0077f422e482310ee462083bd77a59fe5285b86ad",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/native/runtime.hpp": "ec61e3343771d90293c5ed5436a5ebf8620b0e0d5fdf9b3edbe7577606828769",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/native/unique_sampler.hpp": "9b56d47c84cf0936b1ed7925d85c3d4c16f627745aa981aa48782aaa71250797",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/native/obscuro.cpp": "b7cd3026544c7111740ff6dc7dca1bc4bde2f11c6f1b3567af8b20c42ba65b71",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/native/knowledge.hpp": "1fbd73bbb525307567632ff83761c6179f63493004cd95e763c503ced65abf98",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/native/aux_rescue.hpp": "09e1b3d8a7f16f0df00aeeeb9dcc91fe45229f91d0de1d35f7dbd6026d34199f",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/native/search.hpp": "f6292ee2e4afdc07d01329d20a3ca9a47d75473fc9da2384b61682a9967c7a5c",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/native/tests.cpp": "f797965b304976186c8da1ac91a601bc3dac9397388f77e37f6302ae0fd3f4aa",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/native/sampling.hpp": "632ff968bf4bcbc6aeaf8db2166b03e77795f7908d094b9b826758b27885c6e9",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/native/budget_model.hpp": "ab69effce0f0da10fe3aaaca604905a3d02bd3389fe87bb411610871a9b4c74f",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/research/recovery.py": "df9f32fb6d1f915de6e092ec690412cfda28a1eb50650b8aefa8db6b0aa98abe",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/research/bot.py": "a4f9f32806392959b59bf1248bdd0c592cf219920f92ad836cc4cddc83a763e1",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/research/__init__.py": "f30da5859c00b688df975a8aa8558c08e762413cee62743df667ee06c3cb62c2",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/agent/belief.py": "92e6181845bfd3a88d591317944e8b3ad3132bad0d8a0d3f6b909da4f3c4df75",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/agent/policy.py": "dce33b475bae9ba737ac8bb67af619d8c5da6a2e864d92a4364c8c85a0f09365",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/agent/bot.py": "e97a5b36dff8e8052eda5f41aed85fcbda3e7278a50e4298a62ea1677d6fe7a0",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/belief.py": "51912e2f0eb85b0b762923b5a4bf0fa74be379bdf1b7b0caf8a5cc297fc16b91",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/native.py": "572346c70c104c367a1e63311d3d548fd56cc0b08e233c26a158cda18751c684",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/evaluator.py": "a72235e390bdfeda2cc576d2fb0b69648256baed7b85a44a8a6c45a1a3096e2b",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/bot.py": "096e32b3532a57aa5f51f75a3742ad13d322018dc62380cf2658f3af1c22ed49",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/search.py": "c9a0777175282bc1d57eff2f18b61868792c0bb82ec3a9a4e97951e10ba51e16",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/__init__.py": "23407664eb76262826df99f6ea974d82f302d7b360456aca953dfc683d575d9e",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/benchmarks/reference_match.py": "a0a6f00f1cbe93d26a5fbfac3e87ba3d1ae10f5c7c3bfc1b13d857cde4411ee9",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/benchmarks/analyze_games.py": "af90ad533a24a70d7168a2df487c94f600008f56125104093ad823131bf5f1aa",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/benchmarks/audit_retention.py": "2537e9853fcdd2528a56922ceeda36cd83a7a1e59bd15a845281370ecfdb9f1a",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/benchmarks/summarize_match_plan.py": "e26d61c310aba2bda56432d77d068e7575bafeadd45e607be26db833e817d3ec",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/benchmarks/run_match_plan.py": "125c8af96a9e29bbd9badd768ad1a58451bc62abb3c89f0ec98bb13d1b2389e6",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/benchmarks/replay_reduction.py": "f6ea0647c070e0f027872838870662d0207ca8d489ce04336b845661ace691fb",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/benchmarks/scenarios.py": "32c8e16ec49a351986b6cdb5dc4df0cb5fe17bdfe8d4a846cf5c4a640dc5248e",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/benchmarks/select_match_candidate.py": "bfb67782d70d6d27d71f9d2d0d7972596c6bca071d2e70122ef59acd99646b87",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/benchmarks/analyze_arena.py": "efa8cad5f2375aa76e9f9e5d7ec6cb5155f46d42316eb86bd09e1ae3b6069119",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/benchmarks/policy_prediction.py": "32f8ef675fe1ddf6a10006cdd8b1d01bf266d7f23dae1e747600a067da130b0b",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/benchmarks/profile_reference.py": "809043c9962b3cbe14b29d675eae288cea1ad251f2a82ad0952af4cf4e17f7fc",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/benchmarks/package_belief_study.py": "0b3b5361675a88221c708eaaa46c008b2664f2bc0e58288514c820c32e0e39f6",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/benchmarks/audit_beliefs.py": "88a4fd1052416a538c13de11d9cd54383f4a843a14b1e04160105e1710271a81",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/benchmarks/simulate.py": "f4c68025222ae27db4152f8e4a9763b6147a632624a6edf1d1484a8525c9f115",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/benchmarks/compare_cpp.py": "45719a6af5322072ebe52604f2dfced33d0a207ce7c16c8b61eafb3572895429",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/benchmarks/replay_recovery.py": "cb4dab2374e5d3b2ce4d2546b5a113dadb857b3f538b7ffa241704b40adf5ba6",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/benchmarks/arena_scout.py": "3309c769c469a849267eba7dd906b261276deec45a23ccfe7a1a96c92d2d2d30",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/benchmarks/freeze.py": "84d4be1bb5dcd20760af015f09acc33d9820300a425e0cafbc63a17fba890669",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/benchmarks/audit_knowledge_games.py": "c708fa3a4fb662ad3f761d30e39523e6459175c9ba0fefb612e97bacda314555",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/benchmarks/replay_belief.py": "7b3459cf1d894dc76b57a4a3b8d0939bf97e7e3ee72f341be3252bbc10ea2c33",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/benchmarks/run_study.py": "d5b421381e8e1c3aa82c0f72eabac31a437a95f1b0c3a4e492f052286d8a3b6e",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/benchmarks/package_knowledge_study.py": "2bfdee6fa7fcfcf2c78ca54dd8a98c6cbba62342c06b5c87c5cf269f8f7d758e",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/assets/native-manifest.json": "af88f39e8b44dbd20d464352a0d1f7b499b7f53efe87027cce02d0664d8f0d24",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/assets/obscuro-manifest.json": "c982fa25418d460c5548830386f2b70a9ad2cb8defd0b40d926e2eed6f8e8c8a",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/assets/libfogbelief.so": "b3895e7e1d397b1ddf165b9ba1cd3a612aeadd31071d5d68e2c3034e7d5e60f7",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/assets/manifest.json": "bc368431dda65ef49e618ec57bb7e8189666c44469a00736d8275a01b5b667e0",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/assets/Stockfish-COPYING.txt": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/assets/obscuro": "d8145559334a01c942b0bfe1d49e7b3b40608e0ba1be16c3adc893206f60140f",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/assets/stockfish14": "165241d4bd9ba53b28a24b2469e329cd3eed5fdbda7abbb16856ab136f60db37"
+  },
+  "id": "sketch5-elite-opening-games-2026-11-16-v1",
+  "output": "results/sketch5-elite-opening-games-2026-11-16-v1",
+  "runner": "benchmarks/plan_returns/opening_games.py",
+  "status": "registered",
+  "registeredAt": "2026-11-16T11:19:27.898222+00:00",
+  "seed": 183110451,
+  "parentProtocol": "benchmarks/plans/elite-opening-policies-2026-11-16-v1.json",
+  "table": "results/local-elite-opening-policies-2026-11-16-v1/player.json",
+  "games": [
+    {
+      "id": "screen-opening-auxiliary-183112215-black",
+      "pair": 4,
+      "model": "opening",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 183112215,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-auxiliary-183112230-white",
+      "pair": 9,
+      "model": "native",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 183112230,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-release-183112204-black",
+      "pair": 1,
+      "model": "native",
+      "opponent": "release",
+      "white": false,
+      "seed": 183112204,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-release-183112210-white",
+      "pair": 3,
+      "model": "opening",
+      "opponent": "release",
+      "white": true,
+      "seed": 183112210,
+      "stage": "screen"
+    },
+    {
+      "id": "safety-opening-misty-resolve-183111102-black",
+      "pair": 0,
+      "model": "opening",
+      "opponent": "misty-resolve",
+      "white": false,
+      "seed": 183111102,
+      "stage": "safety"
+    },
+    {
+      "id": "screen-native-auxiliary-183112206-black",
+      "pair": 1,
+      "model": "native",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 183112206,
+      "stage": "screen"
+    },
+    {
+      "id": "safety-native-auxiliary-183111103-white",
+      "pair": 0,
+      "model": "native",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 183111103,
+      "stage": "safety"
+    },
+    {
+      "id": "screen-opening-misty-resolve-183112223-white",
+      "pair": 7,
+      "model": "opening",
+      "opponent": "misty-resolve",
+      "white": true,
+      "seed": 183112223,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-misty-resolve-183112235-black",
+      "pair": 11,
+      "model": "native",
+      "opponent": "misty-resolve",
+      "white": false,
+      "seed": 183112235,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-auxiliary-183112224-white",
+      "pair": 7,
+      "model": "native",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 183112224,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-misty-resolve-183112205-white",
+      "pair": 1,
+      "model": "native",
+      "opponent": "misty-resolve",
+      "white": true,
+      "seed": 183112205,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-misty-resolve-183112229-black",
+      "pair": 9,
+      "model": "native",
+      "opponent": "misty-resolve",
+      "white": false,
+      "seed": 183112229,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-release-183112222-black",
+      "pair": 7,
+      "model": "opening",
+      "opponent": "release",
+      "white": false,
+      "seed": 183112222,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-release-183112219-black",
+      "pair": 6,
+      "model": "native",
+      "opponent": "release",
+      "white": false,
+      "seed": 183112219,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-release-183112210-black",
+      "pair": 3,
+      "model": "opening",
+      "opponent": "release",
+      "white": false,
+      "seed": 183112210,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-release-183112228-white",
+      "pair": 9,
+      "model": "native",
+      "opponent": "release",
+      "white": true,
+      "seed": 183112228,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-misty-resolve-183112202-black",
+      "pair": 0,
+      "model": "native",
+      "opponent": "misty-resolve",
+      "white": false,
+      "seed": 183112202,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-release-183112234-black",
+      "pair": 11,
+      "model": "opening",
+      "opponent": "release",
+      "white": false,
+      "seed": 183112234,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-auxiliary-183112224-black",
+      "pair": 7,
+      "model": "opening",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 183112224,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-release-183112201-white",
+      "pair": 0,
+      "model": "native",
+      "opponent": "release",
+      "white": true,
+      "seed": 183112201,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-auxiliary-183112227-white",
+      "pair": 8,
+      "model": "opening",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 183112227,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-misty-resolve-183112214-black",
+      "pair": 4,
+      "model": "native",
+      "opponent": "misty-resolve",
+      "white": false,
+      "seed": 183112214,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-misty-resolve-183112211-white",
+      "pair": 3,
+      "model": "opening",
+      "opponent": "misty-resolve",
+      "white": true,
+      "seed": 183112211,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-auxiliary-183112215-white",
+      "pair": 4,
+      "model": "opening",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 183112215,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-auxiliary-183112221-black",
+      "pair": 6,
+      "model": "native",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 183112221,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-misty-resolve-183112232-white",
+      "pair": 10,
+      "model": "native",
+      "opponent": "misty-resolve",
+      "white": true,
+      "seed": 183112232,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-misty-resolve-183112217-white",
+      "pair": 5,
+      "model": "opening",
+      "opponent": "misty-resolve",
+      "white": true,
+      "seed": 183112217,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-release-183112225-white",
+      "pair": 8,
+      "model": "opening",
+      "opponent": "release",
+      "white": true,
+      "seed": 183112225,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-misty-resolve-183112229-white",
+      "pair": 9,
+      "model": "native",
+      "opponent": "misty-resolve",
+      "white": true,
+      "seed": 183112229,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-release-183112201-black",
+      "pair": 0,
+      "model": "opening",
+      "opponent": "release",
+      "white": false,
+      "seed": 183112201,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-release-183112207-white",
+      "pair": 2,
+      "model": "opening",
+      "opponent": "release",
+      "white": true,
+      "seed": 183112207,
+      "stage": "screen"
+    },
+    {
+      "id": "safety-native-release-183111101-white",
+      "pair": 0,
+      "model": "native",
+      "opponent": "release",
+      "white": true,
+      "seed": 183111101,
+      "stage": "safety"
+    },
+    {
+      "id": "screen-opening-misty-resolve-183112232-white",
+      "pair": 10,
+      "model": "opening",
+      "opponent": "misty-resolve",
+      "white": true,
+      "seed": 183112232,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-release-183112216-black",
+      "pair": 5,
+      "model": "opening",
+      "opponent": "release",
+      "white": false,
+      "seed": 183112216,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-misty-resolve-183112214-black",
+      "pair": 4,
+      "model": "opening",
+      "opponent": "misty-resolve",
+      "white": false,
+      "seed": 183112214,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-release-183112234-black",
+      "pair": 11,
+      "model": "native",
+      "opponent": "release",
+      "white": false,
+      "seed": 183112234,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-release-183112210-black",
+      "pair": 3,
+      "model": "native",
+      "opponent": "release",
+      "white": false,
+      "seed": 183112210,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-misty-resolve-183112208-black",
+      "pair": 2,
+      "model": "opening",
+      "opponent": "misty-resolve",
+      "white": false,
+      "seed": 183112208,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-release-183112222-white",
+      "pair": 7,
+      "model": "native",
+      "opponent": "release",
+      "white": true,
+      "seed": 183112222,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-release-183112201-black",
+      "pair": 0,
+      "model": "native",
+      "opponent": "release",
+      "white": false,
+      "seed": 183112201,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-release-183112231-black",
+      "pair": 10,
+      "model": "opening",
+      "opponent": "release",
+      "white": false,
+      "seed": 183112231,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-auxiliary-183112227-black",
+      "pair": 8,
+      "model": "opening",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 183112227,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-auxiliary-183112236-black",
+      "pair": 11,
+      "model": "opening",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 183112236,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-auxiliary-183112218-black",
+      "pair": 5,
+      "model": "native",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 183112218,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-release-183112210-white",
+      "pair": 3,
+      "model": "native",
+      "opponent": "release",
+      "white": true,
+      "seed": 183112210,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-misty-resolve-183112220-white",
+      "pair": 6,
+      "model": "native",
+      "opponent": "misty-resolve",
+      "white": true,
+      "seed": 183112220,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-misty-resolve-183112226-black",
+      "pair": 8,
+      "model": "native",
+      "opponent": "misty-resolve",
+      "white": false,
+      "seed": 183112226,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-misty-resolve-183112220-white",
+      "pair": 6,
+      "model": "opening",
+      "opponent": "misty-resolve",
+      "white": true,
+      "seed": 183112220,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-release-183112207-black",
+      "pair": 2,
+      "model": "native",
+      "opponent": "release",
+      "white": false,
+      "seed": 183112207,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-misty-resolve-183112229-white",
+      "pair": 9,
+      "model": "opening",
+      "opponent": "misty-resolve",
+      "white": true,
+      "seed": 183112229,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-misty-resolve-183112205-black",
+      "pair": 1,
+      "model": "native",
+      "opponent": "misty-resolve",
+      "white": false,
+      "seed": 183112205,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-auxiliary-183112218-white",
+      "pair": 5,
+      "model": "opening",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 183112218,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-misty-resolve-183112208-white",
+      "pair": 2,
+      "model": "native",
+      "opponent": "misty-resolve",
+      "white": true,
+      "seed": 183112208,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-release-183112234-white",
+      "pair": 11,
+      "model": "opening",
+      "opponent": "release",
+      "white": true,
+      "seed": 183112234,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-auxiliary-183112224-white",
+      "pair": 7,
+      "model": "opening",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 183112224,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-release-183112204-white",
+      "pair": 1,
+      "model": "native",
+      "opponent": "release",
+      "white": true,
+      "seed": 183112204,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-auxiliary-183112233-black",
+      "pair": 10,
+      "model": "native",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 183112233,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-auxiliary-183112233-black",
+      "pair": 10,
+      "model": "opening",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 183112233,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-auxiliary-183112236-white",
+      "pair": 11,
+      "model": "opening",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 183112236,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-auxiliary-183112209-black",
+      "pair": 2,
+      "model": "native",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 183112209,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-release-183112225-white",
+      "pair": 8,
+      "model": "native",
+      "opponent": "release",
+      "white": true,
+      "seed": 183112225,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-auxiliary-183112221-white",
+      "pair": 6,
+      "model": "native",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 183112221,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-auxiliary-183112206-white",
+      "pair": 1,
+      "model": "opening",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 183112206,
+      "stage": "screen"
+    },
+    {
+      "id": "safety-native-misty-resolve-183111102-black",
+      "pair": 0,
+      "model": "native",
+      "opponent": "misty-resolve",
+      "white": false,
+      "seed": 183111102,
+      "stage": "safety"
+    },
+    {
+      "id": "screen-opening-misty-resolve-183112232-black",
+      "pair": 10,
+      "model": "opening",
+      "opponent": "misty-resolve",
+      "white": false,
+      "seed": 183112232,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-auxiliary-183112236-black",
+      "pair": 11,
+      "model": "native",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 183112236,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-misty-resolve-183112223-black",
+      "pair": 7,
+      "model": "opening",
+      "opponent": "misty-resolve",
+      "white": false,
+      "seed": 183112223,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-auxiliary-183112203-black",
+      "pair": 0,
+      "model": "native",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 183112203,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-misty-resolve-183112217-black",
+      "pair": 5,
+      "model": "opening",
+      "opponent": "misty-resolve",
+      "white": false,
+      "seed": 183112217,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-auxiliary-183112218-white",
+      "pair": 5,
+      "model": "native",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 183112218,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-misty-resolve-183112226-white",
+      "pair": 8,
+      "model": "opening",
+      "opponent": "misty-resolve",
+      "white": true,
+      "seed": 183112226,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-release-183112207-white",
+      "pair": 2,
+      "model": "native",
+      "opponent": "release",
+      "white": true,
+      "seed": 183112207,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-auxiliary-183112233-white",
+      "pair": 10,
+      "model": "opening",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 183112233,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-misty-resolve-183112235-white",
+      "pair": 11,
+      "model": "native",
+      "opponent": "misty-resolve",
+      "white": true,
+      "seed": 183112235,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-release-183112216-white",
+      "pair": 5,
+      "model": "opening",
+      "opponent": "release",
+      "white": true,
+      "seed": 183112216,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-release-183112222-white",
+      "pair": 7,
+      "model": "opening",
+      "opponent": "release",
+      "white": true,
+      "seed": 183112222,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-release-183112225-black",
+      "pair": 8,
+      "model": "native",
+      "opponent": "release",
+      "white": false,
+      "seed": 183112225,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-misty-resolve-183112217-white",
+      "pair": 5,
+      "model": "native",
+      "opponent": "misty-resolve",
+      "white": true,
+      "seed": 183112217,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-auxiliary-183112236-white",
+      "pair": 11,
+      "model": "native",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 183112236,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-misty-resolve-183112205-white",
+      "pair": 1,
+      "model": "opening",
+      "opponent": "misty-resolve",
+      "white": true,
+      "seed": 183112205,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-misty-resolve-183112211-white",
+      "pair": 3,
+      "model": "native",
+      "opponent": "misty-resolve",
+      "white": true,
+      "seed": 183112211,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-auxiliary-183112209-white",
+      "pair": 2,
+      "model": "native",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 183112209,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-release-183112204-black",
+      "pair": 1,
+      "model": "opening",
+      "opponent": "release",
+      "white": false,
+      "seed": 183112204,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-misty-resolve-183112208-white",
+      "pair": 2,
+      "model": "opening",
+      "opponent": "misty-resolve",
+      "white": true,
+      "seed": 183112208,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-release-183112201-white",
+      "pair": 0,
+      "model": "opening",
+      "opponent": "release",
+      "white": true,
+      "seed": 183112201,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-auxiliary-183112212-black",
+      "pair": 3,
+      "model": "opening",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 183112212,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-release-183112222-black",
+      "pair": 7,
+      "model": "native",
+      "opponent": "release",
+      "white": false,
+      "seed": 183112222,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-release-183112216-black",
+      "pair": 5,
+      "model": "native",
+      "opponent": "release",
+      "white": false,
+      "seed": 183112216,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-release-183112231-white",
+      "pair": 10,
+      "model": "native",
+      "opponent": "release",
+      "white": true,
+      "seed": 183112231,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-release-183112234-white",
+      "pair": 11,
+      "model": "native",
+      "opponent": "release",
+      "white": true,
+      "seed": 183112234,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-release-183112228-black",
+      "pair": 9,
+      "model": "native",
+      "opponent": "release",
+      "white": false,
+      "seed": 183112228,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-misty-resolve-183112211-black",
+      "pair": 3,
+      "model": "native",
+      "opponent": "misty-resolve",
+      "white": false,
+      "seed": 183112211,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-release-183112231-black",
+      "pair": 10,
+      "model": "native",
+      "opponent": "release",
+      "white": false,
+      "seed": 183112231,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-auxiliary-183112209-black",
+      "pair": 2,
+      "model": "opening",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 183112209,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-auxiliary-183112230-black",
+      "pair": 9,
+      "model": "native",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 183112230,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-misty-resolve-183112229-black",
+      "pair": 9,
+      "model": "opening",
+      "opponent": "misty-resolve",
+      "white": false,
+      "seed": 183112229,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-auxiliary-183112215-white",
+      "pair": 4,
+      "model": "native",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 183112215,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-auxiliary-183112203-white",
+      "pair": 0,
+      "model": "opening",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 183112203,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-auxiliary-183112227-white",
+      "pair": 8,
+      "model": "native",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 183112227,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-auxiliary-183112203-white",
+      "pair": 0,
+      "model": "native",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 183112203,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-auxiliary-183112221-black",
+      "pair": 6,
+      "model": "opening",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 183112221,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-misty-resolve-183112226-black",
+      "pair": 8,
+      "model": "opening",
+      "opponent": "misty-resolve",
+      "white": false,
+      "seed": 183112226,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-misty-resolve-183112217-black",
+      "pair": 5,
+      "model": "native",
+      "opponent": "misty-resolve",
+      "white": false,
+      "seed": 183112217,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-release-183112231-white",
+      "pair": 10,
+      "model": "opening",
+      "opponent": "release",
+      "white": true,
+      "seed": 183112231,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-auxiliary-183112230-black",
+      "pair": 9,
+      "model": "opening",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 183112230,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-misty-resolve-183112205-black",
+      "pair": 1,
+      "model": "opening",
+      "opponent": "misty-resolve",
+      "white": false,
+      "seed": 183112205,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-auxiliary-183112209-white",
+      "pair": 2,
+      "model": "opening",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 183112209,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-release-183112219-white",
+      "pair": 6,
+      "model": "native",
+      "opponent": "release",
+      "white": true,
+      "seed": 183112219,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-misty-resolve-183112214-white",
+      "pair": 4,
+      "model": "native",
+      "opponent": "misty-resolve",
+      "white": true,
+      "seed": 183112214,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-release-183112219-black",
+      "pair": 6,
+      "model": "opening",
+      "opponent": "release",
+      "white": false,
+      "seed": 183112219,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-misty-resolve-183112214-white",
+      "pair": 4,
+      "model": "opening",
+      "opponent": "misty-resolve",
+      "white": true,
+      "seed": 183112214,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-misty-resolve-183112202-black",
+      "pair": 0,
+      "model": "opening",
+      "opponent": "misty-resolve",
+      "white": false,
+      "seed": 183112202,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-auxiliary-183112224-black",
+      "pair": 7,
+      "model": "native",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 183112224,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-auxiliary-183112230-white",
+      "pair": 9,
+      "model": "opening",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 183112230,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-release-183112213-black",
+      "pair": 4,
+      "model": "native",
+      "opponent": "release",
+      "white": false,
+      "seed": 183112213,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-release-183112219-white",
+      "pair": 6,
+      "model": "opening",
+      "opponent": "release",
+      "white": true,
+      "seed": 183112219,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-auxiliary-183112233-white",
+      "pair": 10,
+      "model": "native",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 183112233,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-release-183112204-white",
+      "pair": 1,
+      "model": "opening",
+      "opponent": "release",
+      "white": true,
+      "seed": 183112204,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-release-183112228-white",
+      "pair": 9,
+      "model": "opening",
+      "opponent": "release",
+      "white": true,
+      "seed": 183112228,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-auxiliary-183112212-white",
+      "pair": 3,
+      "model": "native",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 183112212,
+      "stage": "screen"
+    },
+    {
+      "id": "safety-opening-auxiliary-183111103-white",
+      "pair": 0,
+      "model": "opening",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 183111103,
+      "stage": "safety"
+    },
+    {
+      "id": "screen-opening-release-183112207-black",
+      "pair": 2,
+      "model": "opening",
+      "opponent": "release",
+      "white": false,
+      "seed": 183112207,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-misty-resolve-183112202-white",
+      "pair": 0,
+      "model": "native",
+      "opponent": "misty-resolve",
+      "white": true,
+      "seed": 183112202,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-misty-resolve-183112235-white",
+      "pair": 11,
+      "model": "opening",
+      "opponent": "misty-resolve",
+      "white": true,
+      "seed": 183112235,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-auxiliary-183112227-black",
+      "pair": 8,
+      "model": "native",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 183112227,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-misty-resolve-183112211-black",
+      "pair": 3,
+      "model": "opening",
+      "opponent": "misty-resolve",
+      "white": false,
+      "seed": 183112211,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-auxiliary-183112221-white",
+      "pair": 6,
+      "model": "opening",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 183112221,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-auxiliary-183112215-black",
+      "pair": 4,
+      "model": "native",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 183112215,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-misty-resolve-183112232-black",
+      "pair": 10,
+      "model": "native",
+      "opponent": "misty-resolve",
+      "white": false,
+      "seed": 183112232,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-auxiliary-183112218-black",
+      "pair": 5,
+      "model": "opening",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 183112218,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-release-183112213-black",
+      "pair": 4,
+      "model": "opening",
+      "opponent": "release",
+      "white": false,
+      "seed": 183112213,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-release-183112228-black",
+      "pair": 9,
+      "model": "opening",
+      "opponent": "release",
+      "white": false,
+      "seed": 183112228,
+      "stage": "screen"
+    },
+    {
+      "id": "safety-opening-release-183111101-white",
+      "pair": 0,
+      "model": "opening",
+      "opponent": "release",
+      "white": true,
+      "seed": 183111101,
+      "stage": "safety"
+    },
+    {
+      "id": "screen-native-release-183112213-white",
+      "pair": 4,
+      "model": "native",
+      "opponent": "release",
+      "white": true,
+      "seed": 183112213,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-misty-resolve-183112202-white",
+      "pair": 0,
+      "model": "opening",
+      "opponent": "misty-resolve",
+      "white": true,
+      "seed": 183112202,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-auxiliary-183112212-white",
+      "pair": 3,
+      "model": "opening",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 183112212,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-auxiliary-183112212-black",
+      "pair": 3,
+      "model": "native",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 183112212,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-auxiliary-183112203-black",
+      "pair": 0,
+      "model": "opening",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 183112203,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-auxiliary-183112206-black",
+      "pair": 1,
+      "model": "opening",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 183112206,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-misty-resolve-183112235-black",
+      "pair": 11,
+      "model": "opening",
+      "opponent": "misty-resolve",
+      "white": false,
+      "seed": 183112235,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-misty-resolve-183112226-white",
+      "pair": 8,
+      "model": "native",
+      "opponent": "misty-resolve",
+      "white": true,
+      "seed": 183112226,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-misty-resolve-183112220-black",
+      "pair": 6,
+      "model": "native",
+      "opponent": "misty-resolve",
+      "white": false,
+      "seed": 183112220,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-auxiliary-183112206-white",
+      "pair": 1,
+      "model": "native",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 183112206,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-release-183112216-white",
+      "pair": 5,
+      "model": "native",
+      "opponent": "release",
+      "white": true,
+      "seed": 183112216,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-misty-resolve-183112208-black",
+      "pair": 2,
+      "model": "native",
+      "opponent": "misty-resolve",
+      "white": false,
+      "seed": 183112208,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-misty-resolve-183112223-white",
+      "pair": 7,
+      "model": "native",
+      "opponent": "misty-resolve",
+      "white": true,
+      "seed": 183112223,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-native-misty-resolve-183112223-black",
+      "pair": 7,
+      "model": "native",
+      "opponent": "misty-resolve",
+      "white": false,
+      "seed": 183112223,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-release-183112213-white",
+      "pair": 4,
+      "model": "opening",
+      "opponent": "release",
+      "white": true,
+      "seed": 183112213,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-release-183112225-black",
+      "pair": 8,
+      "model": "opening",
+      "opponent": "release",
+      "white": false,
+      "seed": 183112225,
+      "stage": "screen"
+    },
+    {
+      "id": "screen-opening-misty-resolve-183112220-black",
+      "pair": 6,
+      "model": "opening",
+      "opponent": "misty-resolve",
+      "white": false,
+      "seed": 183112220,
+      "stage": "screen"
+    }
+  ],
+  "method": "Use the frozen native release on every turn. Within a supported private history the experimental full-game controller may replace its committed move with the learned book move. Require complete, current native decision, legal offered move, time reserve and no explicit royal capture or changed native king guard. Else keep native. Log protected turns, actual changed moves, clocks, full native guard and policy key. Verify against independently rebuilt private keys after each game. Compare this candidate to unchanged native across 24 fresh balanced-color games per arm against each of Fogitos, opening-only Misty (or locked Resolve as specified in native roster) and Auxiliary. Use Misty Resolve explicitly for the Misty arm. Three short-clock pilot games per arm, one per opponent; then full 144 normal games. First gate requires all safety games clean and at least one applied book move. Full gate >=15/24 and at least as many points as native against every defender, strictly better against at least two; all receipts and clock checks clean. Intention-to-treat, repeat no failures. Confirmation and independent replication separate.",
+  "clocks": {
+    "safety": {
+      "base": 30,
+      "increment": 1,
+      "maxPlies": 1536
+    },
+    "screen": {
+      "base": 180,
+      "increment": 2,
+      "maxPlies": 1536
+    }
+  },
+  "hashes": {
+    "benchmarks/belief_value/data.py": "29c91cc6d1fe788b2798f50a28368eb8ad40fb53f3b9dcfcd370a2f3d67df2f1",
+    "benchmarks/branch_iteration/elite_reference.py": "17218eb61634b0bd8edd3d42a2be03c575d784761d410c049c5817eeb3d79971",
+    "benchmarks/branch_iteration/planner_returns.py": "296002578dd2110c398dbfce4a7ed2fc49d22af777c721a400a0bb88aaf05d9a",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/continuation_value/actor_v3.py": "236eebc3f465c8505db9d60353f5310b7060fa0ec81656e13844026c2865c9a2",
+    "benchmarks/continuation_value/study_v3.py": "d265039dcf3edc0be1325fb77266920496fa392bef35dd802a44363c77b217df",
+    "benchmarks/continuation_value/worker_v3.py": "42318400086e2e6f3407645c5df5d019a9a467ed5ae0f377d9af27ecbce36b80",
+    "benchmarks/correction_returns/branch.py": "12c8789822f6e35688e02f638ef06803d90e9a9521406cf72a28840800ca09be",
+    "benchmarks/correction_returns/resolve_actor.py": "6fa793a4e89d47430af2af775303a869276be75ca563c6fa48d1e2847a4a999e",
+    "benchmarks/correction_returns/study.py": "19c4095e75b0d4b74dae993282885ec01764328a9090175ea6479847950ed80e",
+    "benchmarks/full_menu_search/rollout_player.py": "0fb8c054891d16ffa3a23e45569afd9bb36b94de92bfe340e8ca97fdd9df2bab",
+    "benchmarks/guard_monotonic_games/run.py": "14720a68ffff88f40b0f199d10307cedf2fc679713774e86e626b91e0ca1b798",
+    "benchmarks/misty_capacity_early/terminal_review.py": "7e1fae68e1e20c64255e5d885b1e46208466703b7d368ce49f3f5f5b9869bb8e",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "a12f21af3cf37c078805480ecddc091e772288074c226f54f41b3b8a2375d747",
+    "benchmarks/misty_rules_baselines/turn_isolation.py": "5b6493429af9657dd1d338585839aba6d187110a0b3f7fba1bf87709af4514c0",
+    "benchmarks/misty_soft_selection/startup_contract.py": "086b79d8c3b1d5881995d9de5f5f159e6c2cde61e891f156116547b1939d1425",
+    "benchmarks/misty_validation/contracts.py": "5d0412085076fd44de817fa47b4ac4ade96e10f22701d406b0a04e3d7bd21e4b",
+    "benchmarks/opponent_portfolio/review.py": "036f7052772f0a410911be66f62c9d814c25210b25c0c457d9f8e080d33b4eee",
+    "benchmarks/plan_returns/opening_actor.py": "85059a865bb72427941ec8dab23307f8cdf18942508c59224259caf075610d66",
+    "benchmarks/plan_returns/opening_games.py": "3beea7909485d3fd5b447483d8730201f37dce1cc9f9cb31dabe03b3b64e9141",
+    "benchmarks/plans/elite-opening-policies-2026-11-16-v1.json": "603672de5ab096723c8fe4251d95c778be01048fd65b8b5d048966f6f9316df6",
+    "benchmarks/plans/sketch5-catastrophe-goal-roster-2026-11-06-v1.json": "45708487a9c411138735b27fa308799d2254e5eaf271baeae5abfed0e4dd0040",
+    "benchmarks/plans/terminal-plan-selfplay-2026-11-16-v1.json": "ba48ce91717ca895d94cc23092bb96908efd323050362fbd3e60dd41fc3102e3",
+    "benchmarks/search_corrections/study.py": "c53e50ce4daf492518dd38660958540b6ed823e4f85800440ca988c81e87ef90",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "research/private_opening.py": "c4fb5fe7a23324695836ea5f8aebe98661fa9cf27cd7f74ad2d19924ff947e50",
+    "results/local-elite-opening-policies-2026-11-16-v1/player.json": "504d6ef308bc3e575294b5c71d8b6db3eced2bbdd711406de7805407da08c745",
+    "results/local-elite-opening-policies-2026-11-16-v1/review.json": "0db8d8f1d49e22feaef3c1e061c68ecb4ba1a9b999dec1e6eb50726db64eb4f1",
+    "scripts/remote_compute.py": "112bd791485553e156bcf5163007792442579292b33de94cf2461e6d7b9a113d",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a"
+  }
+}

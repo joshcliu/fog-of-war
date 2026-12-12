@@ -1,0 +1,5893 @@
+{
+  "python": ".venv-attacker-v1/bin/python",
+  "nativePython": ".build/misty-system-allocator-v1/venv/bin/python",
+  "payload": "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated",
+  "rosterPlan": "benchmarks/plans/sketch5-catastrophe-goal-roster-2026-11-06-v1.json",
+  "resourceProfile": "learning-rss-v1",
+  "wallSeconds": 14400,
+  "branchWallSeconds": 950,
+  "gpus": [],
+  "opponents": [
+    "release",
+    "misty-resolve"
+  ],
+  "maxSuffixPlies": 800,
+  "remoteHashes": {
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated/package-manifest.json": "bd87858cf8fe679730386c4d90d2f8c2115d6d1bf76d483fd6a0190351709c8d",
+    "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json": "d9fab6758897448d4436acc430f48dc1781f948111c488da1cc7b81cc40aa93f",
+    "results/sketch5-risk-rank-2026-11-14-rc1/population-release-114190001-black/game/replay.json": "b422c93fb9b57bc7c9c1a7ee4d4d5a1706b0aad02c10dd7468088dffc3263d34",
+    "results/sketch5-risk-rank-2026-11-14-rc1/population-release-114190001-white/game/replay.json": "2b6effda8b2dd5f03d12ca2304b0d4e84bb69bfd27ea1eae72c620da47365a0c",
+    "results/sketch5-risk-rank-2026-11-14-rc1/population-release-114190002-black/game/replay.json": "50d3f662558236330421e63602c30cee2bee660e584ace2e2e75d83b781aa8b7",
+    "results/sketch5-risk-rank-2026-11-14-rc1/population-release-114190002-white/game/replay.json": "f39538f0b09415bdc5f7ff7ed816470e6d28c348571262962e311e2bfe39ecda",
+    "results/sketch5-risk-rank-2026-11-14-rc1/population-release-114190003-black/game/replay.json": "a23b83e13d584da4f9a94c25c96276d3a8ec2ec7ff750bb9dc21ce48fff9ee2b",
+    "results/sketch5-risk-rank-2026-11-14-rc1/population-release-114190003-white/game/replay.json": "fe991ff83f4227b51367d7a4a9e6b976580a790c89c19caf829e93bda4e3aa42",
+    "results/sketch5-risk-rank-2026-11-14-rc1/population-release-114190004-black/game/replay.json": "693933c12ba2abec43950a930f0f35bf1dc181333376372669445844b6810a1a",
+    "results/sketch5-risk-rank-2026-11-14-rc1/population-release-114190004-white/game/replay.json": "9e4b4e471a6af57f2dfd517293ce030c93dda09d8256e6da0fdf1ce59fda2869",
+    "results/sketch5-risk-rank-2026-11-14-rc1/population-release-114190005-black/game/replay.json": "8976eaeb23980d8c33b1244642f45c29b21c6e4a4f2fea4e4402b2cee166430d",
+    "results/sketch5-risk-rank-2026-11-14-rc1/population-release-114190005-white/game/replay.json": "3a1759fa5507f14b55f3e46486f4004555dae4264b09752f897c4d690d29c357",
+    "results/sketch5-risk-rank-2026-11-14-rc1/population-release-114190006-white/game/replay.json": "5536c296384bf55d8fd6983f5320a8ba98b960a77bc8951e8fe172f97ca7ed01",
+    "results/sketch5-risk-rank-2026-11-14-rc1/population-release-114190007-black/game/replay.json": "1e57bb487bcb5adf66d5a723dd08d5bbdcc5aa900afd3bb770bd743b219f84d2",
+    "results/sketch5-risk-rank-2026-11-14-rc1/population-release-114190008-white/game/replay.json": "9984a039afea04badd7c5760671e5dc20d35a3fb405fad2877a6c3600644743f",
+    "results/sketch5-risk-rank-2026-11-14-rc1/population-release-114190009-white/game/replay.json": "674f96f179be929a2a11559d7b3ea799b8dc463f85a54c67760c355a76234302",
+    "results/sketch5-risk-rank-2026-11-14-rc1/population-release-114190010-black/game/replay.json": "50b7ef996af6b86101baa91764fa743e6c295f55048a21d358321f7188d96d5e",
+    "results/sketch5-risk-rank-2026-11-14-rc1/population-release-114190010-white/game/replay.json": "8b3a20ae8782448c17b589c7b15be72b64af9e961e9128f2edb81245306395c8",
+    "results/sketch5-risk-rank-2026-11-14-rc1/population-release-114190011-black/game/replay.json": "de751729819e368fdfa3a0f099f5cee7f3ee8652b06dd8056b98f4d7227b40e5",
+    "results/sketch5-risk-rank-2026-11-14-rc1/population-release-114190011-white/game/replay.json": "e60c0bc2c917c2221c6e98fffdc266364c6f3a47df4a689f628f34de4522fc3a",
+    "results/sketch5-risk-rank-2026-11-14-rc1/population-release-114190012-black/game/replay.json": "9db2e402824f66029cb32c1cf130c25a6729a4836c772de02c1eebdba3d2f828",
+    "results/sketch5-risk-rank-2026-11-14-rc1/population-release-114190012-white/game/replay.json": "f88d0bf69b38008baf9f8d1e93772304cc6ba97904fb151f2b512711d887a237",
+    "results/sketch5-verified-escape-2026-11-14-rc2/population-release-114250001-black/game/replay.json": "c7af25a9898f934bbdb91885faa677596f43fea0bf0d68a737599a711e021552",
+    "results/sketch5-verified-escape-2026-11-14-rc2/population-release-114250001-white/game/replay.json": "ec9b9cae4deb120b35049f45b6e242f8fa3731b0765a1e939416012fc5da729f",
+    "results/sketch5-verified-escape-2026-11-14-rc2/population-release-114250002-white/game/replay.json": "fd97b02d9e25a1edc72f044e3ac8cf1e2684b77c0c8ff82d579eb03c6d6683e5",
+    "results/sketch5-verified-escape-2026-11-14-rc2/population-release-114250003-black/game/replay.json": "f0eaebb9c2f14aa4f9432b3179b39e717b4d2435e8af7973fbc43f1376297e99",
+    "results/sketch5-verified-escape-2026-11-14-rc2/population-release-114250004-white/game/replay.json": "64165169d101fae109fd8baf4118e766533f82e261a9338b191d4d46e3f6a25e",
+    "results/sketch5-verified-escape-2026-11-14-rc2/population-release-114250005-black/game/replay.json": "c0c5c02d0c6926b01b59f98f940c440b539a5d9716b14590a6fe2b3c5bf6402a",
+    "results/sketch5-verified-escape-2026-11-14-rc2/population-release-114250005-white/game/replay.json": "866b8986477a1a6d6f210d56fa27d6ab68bdff5db6b5b9908d3669cdd80b35b3",
+    "results/sketch5-verified-escape-2026-11-14-rc2/population-release-114250006-black/game/replay.json": "b7b268414e573185e5a5186012655e37084b11059e34bd54db1349c01c3ad5db",
+    "results/sketch5-verified-escape-2026-11-14-rc2/population-release-114250006-white/game/replay.json": "b1c95952059066580935956016b4e5eeb196e177c7b1016466c7ff076e8a8020",
+    "results/sketch5-verified-escape-2026-11-14-rc2/population-release-114250007-black/game/replay.json": "f762a232ab09ee663441c5cf3a32bf8e5edc7c957f67320c3b095c51a739e98b",
+    "results/sketch5-verified-escape-2026-11-14-rc2/population-release-114250007-white/game/replay.json": "1a9f43cc4317e3c7b7e735485e8cb9160a5b341de5f161dd8acf8f5a7675e145",
+    "results/sketch5-verified-escape-2026-11-14-rc2/population-release-114250008-white/game/replay.json": "f4b277a61fa922cb61c25539e4090241fbbaf1d869300470149b767ada8f7294",
+    "results/sketch5-verified-escape-2026-11-14-rc2/population-release-114250009-black/game/replay.json": "aa4257f85eb4111cadfc38489499a69e7a39ad91c07519b213de8dab902706ae",
+    "results/sketch5-verified-escape-2026-11-14-rc2/population-release-114250009-white/game/replay.json": "2d859d9aec96e1a2d4b449a1e6948ef42485669e93b33ccf5a54584fc0bba092",
+    "results/sketch5-verified-escape-2026-11-14-rc2/population-release-114250010-black/game/replay.json": "d4d35d34711b8cb3005ba1b9645ea1b0d11d52cfb785b4d58a11f0d780c177f6",
+    "results/sketch5-verified-escape-2026-11-14-rc2/population-release-114250010-white/game/replay.json": "93baf4b6f83fd71e0d402feb77139929f9ada0609bd455b12950dccc8f633b26",
+    "results/sketch5-verified-escape-2026-11-14-rc2/population-release-114250011-white/game/replay.json": "b722183f113f4c809c01ac612e687f431aacea42b8e53c8e1b5278ce2564c017",
+    "results/sketch5-verified-escape-2026-11-14-rc2/population-release-114250012-black/game/replay.json": "d8811ea651174689a2908fe044def12d0ce90c4274f8d9bcaaa0823a5fe1a69c",
+    "results/sketch5-verified-escape-2026-11-14-rc2/population-release-114250012-white/game/replay.json": "e16ade03e654ddb8f8c77000d7d8a83bf280294335cff69fa16e53dd8c30a780"
+  },
+  "runner": "benchmarks/full_belief/twin_remainder.py",
+  "id": "sketch5-twin-unstarted-2026-11-18-v1",
+  "output": "results/sketch5-twin-unstarted-2026-11-18-v1",
+  "discovery": "results/local-twin-action-advantages-2026-11-18-v1",
+  "cases": {
+    "0": {
+      "index": 0,
+      "id": "decision-000",
+      "family": 0,
+      "variant": 0,
+      "opening": "fb53a61504f1dfb0357d4abbf56ee846f6031af68e02a047133411d79c11a36b",
+      "originSeed": 221700007,
+      "side": "white",
+      "ply": 66,
+      "actions": [
+        "c2b3",
+        "c2d2"
+      ],
+      "native": "c2b3",
+      "rootSeconds": 1.140546403825283
+    },
+    "1": {
+      "index": 1,
+      "id": "decision-001",
+      "family": 0,
+      "variant": 1,
+      "opening": "fb53a61504f1dfb0357d4abbf56ee846f6031af68e02a047133411d79c11a36b",
+      "originSeed": 221700007,
+      "side": "white",
+      "ply": 66,
+      "actions": [
+        "c2b3",
+        "c2d2"
+      ],
+      "native": "c2b3",
+      "rootSeconds": 1.140546403825283
+    },
+    "2": {
+      "index": 2,
+      "id": "decision-002",
+      "family": 1,
+      "variant": 0,
+      "opening": "09d98b518c6096f182c09f8dbec3a97e96e321d871e82ebf8b9bb35c3faa0f0b",
+      "originSeed": 2199132206,
+      "side": "white",
+      "ply": 36,
+      "actions": [
+        "a1d1",
+        "c2c4"
+      ],
+      "native": "a1d1",
+      "rootSeconds": 0.556757403537631
+    },
+    "3": {
+      "index": 3,
+      "id": "decision-003",
+      "family": 1,
+      "variant": 1,
+      "opening": "09d98b518c6096f182c09f8dbec3a97e96e321d871e82ebf8b9bb35c3faa0f0b",
+      "originSeed": 2199132206,
+      "side": "white",
+      "ply": 36,
+      "actions": [
+        "a1d1",
+        "c2c4"
+      ],
+      "native": "a1d1",
+      "rootSeconds": 0.556757403537631
+    },
+    "4": {
+      "index": 4,
+      "id": "decision-004",
+      "family": 2,
+      "variant": 0,
+      "opening": "8acabb5a6df607ec4546d45eac0ff1264a4f948ab4ee0928da2032041bbf9312",
+      "originSeed": 118081001,
+      "side": "white",
+      "ply": 8,
+      "actions": [
+        "d2e3",
+        "g1e2"
+      ],
+      "native": "d2e3",
+      "rootSeconds": 0.4339371230453253
+    },
+    "5": {
+      "index": 5,
+      "id": "decision-005",
+      "family": 2,
+      "variant": 1,
+      "opening": "8acabb5a6df607ec4546d45eac0ff1264a4f948ab4ee0928da2032041bbf9312",
+      "originSeed": 118081001,
+      "side": "white",
+      "ply": 8,
+      "actions": [
+        "d2e3",
+        "g1e2"
+      ],
+      "native": "d2e3",
+      "rootSeconds": 0.4339371230453253
+    },
+    "6": {
+      "index": 6,
+      "id": "decision-006",
+      "family": 3,
+      "variant": 0,
+      "opening": "8fa19e2c628c5a918abc9e515dba1a62381afb8dd483c1be149ea7ab4d966dcd",
+      "originSeed": 114170007,
+      "side": "white",
+      "ply": 30,
+      "actions": [
+        "b4f8",
+        "e2b5"
+      ],
+      "native": "b4f8",
+      "rootSeconds": 0.6586502529680729
+    },
+    "7": {
+      "index": 7,
+      "id": "decision-007",
+      "family": 3,
+      "variant": 1,
+      "opening": "8fa19e2c628c5a918abc9e515dba1a62381afb8dd483c1be149ea7ab4d966dcd",
+      "originSeed": 114170007,
+      "side": "white",
+      "ply": 30,
+      "actions": [
+        "b4f8",
+        "e2b5"
+      ],
+      "native": "b4f8",
+      "rootSeconds": 0.6586502529680729
+    },
+    "8": {
+      "index": 8,
+      "id": "decision-008",
+      "family": 4,
+      "variant": 0,
+      "opening": "b623906f8cb50b1f4167f19480a2a29ea7f1b228c0710503fde249f1fad34de2",
+      "originSeed": 114190010,
+      "side": "white",
+      "ply": 28,
+      "actions": [
+        "f3d4",
+        "f1d3"
+      ],
+      "native": "f3d4",
+      "rootSeconds": 4.647631263360381
+    },
+    "9": {
+      "index": 9,
+      "id": "decision-009",
+      "family": 4,
+      "variant": 1,
+      "opening": "b623906f8cb50b1f4167f19480a2a29ea7f1b228c0710503fde249f1fad34de2",
+      "originSeed": 114190010,
+      "side": "white",
+      "ply": 28,
+      "actions": [
+        "f3d4",
+        "f1d3"
+      ],
+      "native": "f3d4",
+      "rootSeconds": 4.647631263360381
+    },
+    "10": {
+      "index": 10,
+      "id": "decision-010",
+      "family": 5,
+      "variant": 0,
+      "opening": "e1369593a2f2806c58f76dd61ae953de7ede29d910bf7058f5d1a839018e9609",
+      "originSeed": 114150005,
+      "side": "white",
+      "ply": 16,
+      "actions": [
+        "d4e6",
+        "d4c6"
+      ],
+      "native": "d4e6",
+      "rootSeconds": 4.8402221743017435
+    },
+    "11": {
+      "index": 11,
+      "id": "decision-011",
+      "family": 5,
+      "variant": 1,
+      "opening": "e1369593a2f2806c58f76dd61ae953de7ede29d910bf7058f5d1a839018e9609",
+      "originSeed": 114150005,
+      "side": "white",
+      "ply": 16,
+      "actions": [
+        "d4e6",
+        "d4c6"
+      ],
+      "native": "d4e6",
+      "rootSeconds": 4.8402221743017435
+    },
+    "12": {
+      "index": 12,
+      "id": "decision-012",
+      "family": 6,
+      "variant": 0,
+      "opening": "52b0ac188685c6e89b7ff9fa6b82ba24d2f5ee9a112c36c0b1dd4c93ce5cb595",
+      "originSeed": 729117308,
+      "side": "black",
+      "ply": 93,
+      "actions": [
+        "g6g5",
+        "g6h5"
+      ],
+      "native": "g6g5",
+      "rootSeconds": 0.5131733566522598
+    },
+    "13": {
+      "index": 13,
+      "id": "decision-013",
+      "family": 6,
+      "variant": 1,
+      "opening": "52b0ac188685c6e89b7ff9fa6b82ba24d2f5ee9a112c36c0b1dd4c93ce5cb595",
+      "originSeed": 729117308,
+      "side": "black",
+      "ply": 93,
+      "actions": [
+        "g6g5",
+        "g6h5"
+      ],
+      "native": "g6g5",
+      "rootSeconds": 0.5131733566522598
+    },
+    "14": {
+      "index": 14,
+      "id": "decision-014",
+      "family": 7,
+      "variant": 0,
+      "opening": "64b5186283af4a439ffdf175b5b3a87500d43f3877f2a06824232c4f4e1f7755",
+      "originSeed": 114190006,
+      "side": "black",
+      "ply": 31,
+      "actions": [
+        "a6a5",
+        "e7g6"
+      ],
+      "native": "a6a5",
+      "rootSeconds": 3.4479631204158068
+    },
+    "15": {
+      "index": 15,
+      "id": "decision-015",
+      "family": 7,
+      "variant": 1,
+      "opening": "64b5186283af4a439ffdf175b5b3a87500d43f3877f2a06824232c4f4e1f7755",
+      "originSeed": 114190006,
+      "side": "black",
+      "ply": 31,
+      "actions": [
+        "a6a5",
+        "e7g6"
+      ],
+      "native": "e7g6",
+      "rootSeconds": 3.4479631204158068
+    },
+    "16": {
+      "index": 16,
+      "id": "decision-016",
+      "family": 8,
+      "variant": 0,
+      "opening": "5610c78695757c688eb8df7c73fc8223521e4cce0c3e5b91e2999429790613a7",
+      "originSeed": "ae3433593448c4c9816c3ec7d96b535f0ff02eae74e0e66b180c0efc4668137f",
+      "side": "white",
+      "ply": 26,
+      "actions": [
+        "e2g3",
+        "h2h4"
+      ],
+      "native": "e2g3",
+      "rootSeconds": 2.2325505018234253
+    },
+    "17": {
+      "index": 17,
+      "id": "decision-017",
+      "family": 8,
+      "variant": 1,
+      "opening": "5610c78695757c688eb8df7c73fc8223521e4cce0c3e5b91e2999429790613a7",
+      "originSeed": "ae3433593448c4c9816c3ec7d96b535f0ff02eae74e0e66b180c0efc4668137f",
+      "side": "white",
+      "ply": 26,
+      "actions": [
+        "e2g3",
+        "h2h4"
+      ],
+      "native": "h2h4",
+      "rootSeconds": 2.2325505018234253
+    },
+    "18": {
+      "index": 18,
+      "id": "decision-018",
+      "family": 9,
+      "variant": 0,
+      "opening": "070901afa2e66aa9d1b9ad91d07ca0af2d2db367605aa2909a8d3b10969c2f3e",
+      "originSeed": 2199132007,
+      "side": "black",
+      "ply": 27,
+      "actions": [
+        "e6e5",
+        "f8d8"
+      ],
+      "native": "e6e5",
+      "rootSeconds": 1.6651680432260036
+    },
+    "19": {
+      "index": 19,
+      "id": "decision-019",
+      "family": 9,
+      "variant": 1,
+      "opening": "070901afa2e66aa9d1b9ad91d07ca0af2d2db367605aa2909a8d3b10969c2f3e",
+      "originSeed": 2199132007,
+      "side": "black",
+      "ply": 27,
+      "actions": [
+        "e6e5",
+        "f8d8"
+      ],
+      "native": "e6e5",
+      "rootSeconds": 1.6651680432260036
+    },
+    "20": {
+      "index": 20,
+      "id": "decision-020",
+      "family": 10,
+      "variant": 0,
+      "opening": "e33ba4ec9faff124095573bf21fa79659b90dee51e5b999dfe13e1d0318ddb76",
+      "originSeed": 221700008,
+      "side": "black",
+      "ply": 77,
+      "actions": [
+        "b4b3",
+        "a4a3"
+      ],
+      "native": "b4b3",
+      "rootSeconds": 4.525153502821922
+    },
+    "21": {
+      "index": 21,
+      "id": "decision-021",
+      "family": 10,
+      "variant": 1,
+      "opening": "e33ba4ec9faff124095573bf21fa79659b90dee51e5b999dfe13e1d0318ddb76",
+      "originSeed": 221700008,
+      "side": "black",
+      "ply": 77,
+      "actions": [
+        "b4b3",
+        "a4a3"
+      ],
+      "native": "b4b3",
+      "rootSeconds": 4.525153502821922
+    },
+    "22": {
+      "index": 22,
+      "id": "decision-022",
+      "family": 11,
+      "variant": 0,
+      "opening": "6213bb30b7fc3c6f7e97c5ea17c2e6d911d1c72271d7de6ab0b634336dec9fd9",
+      "originSeed": 114190005,
+      "side": "black",
+      "ply": 19,
+      "actions": [
+        "e7e5",
+        "c6d4"
+      ],
+      "native": "e7e5",
+      "rootSeconds": 2.8440785128623247
+    },
+    "23": {
+      "index": 23,
+      "id": "decision-023",
+      "family": 11,
+      "variant": 1,
+      "opening": "6213bb30b7fc3c6f7e97c5ea17c2e6d911d1c72271d7de6ab0b634336dec9fd9",
+      "originSeed": 114190005,
+      "side": "black",
+      "ply": 19,
+      "actions": [
+        "e7e5",
+        "c6d4"
+      ],
+      "native": "c6d4",
+      "rootSeconds": 2.8440785128623247
+    },
+    "24": {
+      "index": 24,
+      "id": "decision-024",
+      "family": 12,
+      "variant": 0,
+      "opening": "d8008eae31acfb235d9fb335a46b7a50641c1219bc72061cd45b78b560f14e7c",
+      "originSeed": 2199132109,
+      "side": "black",
+      "ply": 69,
+      "actions": [
+        "c8c4",
+        "g8f8"
+      ],
+      "native": "c8c4",
+      "rootSeconds": 4.750731382519007
+    },
+    "25": {
+      "index": 25,
+      "id": "decision-025",
+      "family": 12,
+      "variant": 1,
+      "opening": "d8008eae31acfb235d9fb335a46b7a50641c1219bc72061cd45b78b560f14e7c",
+      "originSeed": 2199132109,
+      "side": "black",
+      "ply": 69,
+      "actions": [
+        "c8c4",
+        "g8f8"
+      ],
+      "native": "c8c4",
+      "rootSeconds": 4.750731382519007
+    },
+    "26": {
+      "index": 26,
+      "id": "decision-026",
+      "family": 13,
+      "variant": 0,
+      "opening": "a6dbc4732f6227c4410139a8eb0230b5e394d4085c52295f2af8696e4baf8f90",
+      "originSeed": 101220003,
+      "side": "black",
+      "ply": 131,
+      "actions": [
+        "c8b8",
+        "e5c3"
+      ],
+      "native": "c8b8",
+      "rootSeconds": 4.425048600882292
+    },
+    "27": {
+      "index": 27,
+      "id": "decision-027",
+      "family": 13,
+      "variant": 1,
+      "opening": "a6dbc4732f6227c4410139a8eb0230b5e394d4085c52295f2af8696e4baf8f90",
+      "originSeed": 101220003,
+      "side": "black",
+      "ply": 131,
+      "actions": [
+        "c8b8",
+        "e5c3"
+      ],
+      "native": "e5c3",
+      "rootSeconds": 4.425048600882292
+    },
+    "28": {
+      "index": 28,
+      "id": "decision-028",
+      "family": 14,
+      "variant": 0,
+      "opening": "8e1d2acee5855ac08c3be6ce3405a412994cf11833f29a9d23f40f69f96d342b",
+      "originSeed": 2199132105,
+      "side": "black",
+      "ply": 29,
+      "actions": [
+        "f8d8",
+        "b7b6"
+      ],
+      "native": "f8d8",
+      "rootSeconds": 1.9792671240866184
+    },
+    "29": {
+      "index": 29,
+      "id": "decision-029",
+      "family": 14,
+      "variant": 1,
+      "opening": "8e1d2acee5855ac08c3be6ce3405a412994cf11833f29a9d23f40f69f96d342b",
+      "originSeed": 2199132105,
+      "side": "black",
+      "ply": 29,
+      "actions": [
+        "f8d8",
+        "b7b6"
+      ],
+      "native": "f8d8",
+      "rootSeconds": 1.9792671240866184
+    },
+    "30": {
+      "index": 30,
+      "id": "decision-030",
+      "family": 15,
+      "variant": 0,
+      "opening": "3f2424d7ddea6e4b26efce77b484a6d737693b988605e6bb79ca09b52ec23379",
+      "originSeed": 114250009,
+      "side": "black",
+      "ply": 21,
+      "actions": [
+        "d7e6",
+        "c6e5"
+      ],
+      "native": "d7e6",
+      "rootSeconds": 4.911169413477182
+    },
+    "31": {
+      "index": 31,
+      "id": "decision-031",
+      "family": 15,
+      "variant": 1,
+      "opening": "3f2424d7ddea6e4b26efce77b484a6d737693b988605e6bb79ca09b52ec23379",
+      "originSeed": 114250009,
+      "side": "black",
+      "ply": 21,
+      "actions": [
+        "d7e6",
+        "c6e5"
+      ],
+      "native": "c6e5",
+      "rootSeconds": 4.911169413477182
+    },
+    "32": {
+      "index": 32,
+      "id": "decision-032",
+      "family": 16,
+      "variant": 0,
+      "opening": "223541fb36a3b9173b90b2957ed0c78bc9e10c7ba3f5cc784de36c8962ecc74b",
+      "originSeed": 221700012,
+      "side": "white",
+      "ply": 92,
+      "actions": [
+        "f3g2",
+        "b3b4"
+      ],
+      "native": "f3g2",
+      "rootSeconds": 2.2223504427820444
+    },
+    "33": {
+      "index": 33,
+      "id": "decision-033",
+      "family": 16,
+      "variant": 1,
+      "opening": "223541fb36a3b9173b90b2957ed0c78bc9e10c7ba3f5cc784de36c8962ecc74b",
+      "originSeed": 221700012,
+      "side": "white",
+      "ply": 92,
+      "actions": [
+        "f3g2",
+        "b3b4"
+      ],
+      "native": "f3g2",
+      "rootSeconds": 2.2223504427820444
+    },
+    "34": {
+      "index": 34,
+      "id": "decision-034",
+      "family": 17,
+      "variant": 0,
+      "opening": "1cfe19e75010a182502b951f251f6503beb6e4e62c4357c1e3456551e9f1c56e",
+      "originSeed": 2199132111,
+      "side": "white",
+      "ply": 26,
+      "actions": [
+        "c4d5",
+        "c4c5"
+      ],
+      "native": "c4d5",
+      "rootSeconds": 3.3981504868716
+    },
+    "35": {
+      "index": 35,
+      "id": "decision-035",
+      "family": 17,
+      "variant": 1,
+      "opening": "1cfe19e75010a182502b951f251f6503beb6e4e62c4357c1e3456551e9f1c56e",
+      "originSeed": 2199132111,
+      "side": "white",
+      "ply": 26,
+      "actions": [
+        "c4d5",
+        "c4c5"
+      ],
+      "native": "c4d5",
+      "rootSeconds": 3.3981504868716
+    },
+    "36": {
+      "index": 36,
+      "id": "decision-036",
+      "family": 18,
+      "variant": 0,
+      "opening": "cf8d984847ca27569e01ea68e29ca1917f391bd36d09facb8f2e942d40f5eac9",
+      "originSeed": 1876922105,
+      "side": "black",
+      "ply": 63,
+      "actions": [
+        "f8g7",
+        "f8e8"
+      ],
+      "native": "f8g7",
+      "rootSeconds": 3.5329526867717505
+    },
+    "37": {
+      "index": 37,
+      "id": "decision-037",
+      "family": 18,
+      "variant": 1,
+      "opening": "cf8d984847ca27569e01ea68e29ca1917f391bd36d09facb8f2e942d40f5eac9",
+      "originSeed": 1876922105,
+      "side": "black",
+      "ply": 63,
+      "actions": [
+        "f8g7",
+        "f8e8"
+      ],
+      "native": "f8g7",
+      "rootSeconds": 3.5329526867717505
+    },
+    "38": {
+      "index": 38,
+      "id": "decision-038",
+      "family": 19,
+      "variant": 0,
+      "opening": "35619eea803fd12918f0a8a1d0bab359f6abb81fc4bf479020186b607f93b194",
+      "originSeed": "d94e23a53704a8b2230d78a5b7c2d468a8a32682f5e3e7b5f8bc388b75812cc3",
+      "side": "black",
+      "ply": 27,
+      "actions": [
+        "e7e5",
+        "d8d6"
+      ],
+      "native": "e7e5",
+      "rootSeconds": 1.0048712603747845
+    },
+    "39": {
+      "index": 39,
+      "id": "decision-039",
+      "family": 19,
+      "variant": 1,
+      "opening": "35619eea803fd12918f0a8a1d0bab359f6abb81fc4bf479020186b607f93b194",
+      "originSeed": "d94e23a53704a8b2230d78a5b7c2d468a8a32682f5e3e7b5f8bc388b75812cc3",
+      "side": "black",
+      "ply": 27,
+      "actions": [
+        "e7e5",
+        "d8d6"
+      ],
+      "native": "e7e5",
+      "rootSeconds": 1.0048712603747845
+    },
+    "40": {
+      "index": 40,
+      "id": "decision-040",
+      "family": 20,
+      "variant": 0,
+      "opening": "c488032fc3d582affdffd5add98e94cbd077d8255cb730f7e18039223d6d6f07",
+      "originSeed": 249116008,
+      "side": "white",
+      "ply": 22,
+      "actions": [
+        "e1e2",
+        "b1c3"
+      ],
+      "native": "e1e2",
+      "rootSeconds": 3.0554384142160416
+    },
+    "41": {
+      "index": 41,
+      "id": "decision-041",
+      "family": 20,
+      "variant": 1,
+      "opening": "c488032fc3d582affdffd5add98e94cbd077d8255cb730f7e18039223d6d6f07",
+      "originSeed": 249116008,
+      "side": "white",
+      "ply": 22,
+      "actions": [
+        "e1e2",
+        "b1c3"
+      ],
+      "native": "e1e2",
+      "rootSeconds": 3.0554384142160416
+    },
+    "42": {
+      "index": 42,
+      "id": "decision-042",
+      "family": 21,
+      "variant": 0,
+      "opening": "baddcd6742d42de5d81926c84549880b9648e35bcb4efe257b96fe98369d06b9",
+      "originSeed": 114250005,
+      "side": "black",
+      "ply": 21,
+      "actions": [
+        "e7e5",
+        "e7e6"
+      ],
+      "native": "e7e5",
+      "rootSeconds": 2.8715043738484383
+    },
+    "43": {
+      "index": 43,
+      "id": "decision-043",
+      "family": 21,
+      "variant": 1,
+      "opening": "baddcd6742d42de5d81926c84549880b9648e35bcb4efe257b96fe98369d06b9",
+      "originSeed": 114250005,
+      "side": "black",
+      "ply": 21,
+      "actions": [
+        "e7e5",
+        "e7e6"
+      ],
+      "native": "e7e6",
+      "rootSeconds": 2.8715043738484383
+    },
+    "44": {
+      "index": 44,
+      "id": "decision-044",
+      "family": 22,
+      "variant": 0,
+      "opening": "fa05700f3f23bf1226e3dc5fe028a89b3f18ae0511c19bd546a0238b4665ad55",
+      "originSeed": 221700047,
+      "side": "black",
+      "ply": 105,
+      "actions": [
+        "g8g7",
+        "g8h8"
+      ],
+      "native": "g8g7",
+      "rootSeconds": 3.5832402519881725
+    },
+    "45": {
+      "index": 45,
+      "id": "decision-045",
+      "family": 22,
+      "variant": 1,
+      "opening": "fa05700f3f23bf1226e3dc5fe028a89b3f18ae0511c19bd546a0238b4665ad55",
+      "originSeed": 221700047,
+      "side": "black",
+      "ply": 105,
+      "actions": [
+        "g8g7",
+        "g8h8"
+      ],
+      "native": "g8g7",
+      "rootSeconds": 3.5832402519881725
+    },
+    "46": {
+      "index": 46,
+      "id": "decision-046",
+      "family": 23,
+      "variant": 0,
+      "opening": "9befd5593aa42e10c855868fd267d890c9011b36e40981d330d6c61f63d07c4a",
+      "originSeed": 114340101,
+      "side": "white",
+      "ply": 50,
+      "actions": [
+        "a2a3",
+        "c3e2"
+      ],
+      "native": "a2a3",
+      "rootSeconds": 2.947279030457139
+    },
+    "47": {
+      "index": 47,
+      "id": "decision-047",
+      "family": 23,
+      "variant": 1,
+      "opening": "9befd5593aa42e10c855868fd267d890c9011b36e40981d330d6c61f63d07c4a",
+      "originSeed": 114340101,
+      "side": "white",
+      "ply": 50,
+      "actions": [
+        "a2a3",
+        "c3e2"
+      ],
+      "native": "c3e2",
+      "rootSeconds": 2.947279030457139
+    },
+    "48": {
+      "index": 48,
+      "id": "decision-048",
+      "family": 24,
+      "variant": 0,
+      "opening": "acc9933060e270031340f653f369e3966811a1b582c0a80dac6a9bb7b7dd69a2",
+      "originSeed": 2199132201,
+      "side": "white",
+      "ply": 26,
+      "actions": [
+        "a1d1",
+        "a4a5"
+      ],
+      "native": "a1d1",
+      "rootSeconds": 4.026778474450111
+    },
+    "49": {
+      "index": 49,
+      "id": "decision-049",
+      "family": 24,
+      "variant": 1,
+      "opening": "acc9933060e270031340f653f369e3966811a1b582c0a80dac6a9bb7b7dd69a2",
+      "originSeed": 2199132201,
+      "side": "white",
+      "ply": 26,
+      "actions": [
+        "a1d1",
+        "a4a5"
+      ],
+      "native": "a1d1",
+      "rootSeconds": 4.026778474450111
+    },
+    "50": {
+      "index": 50,
+      "id": "decision-050",
+      "family": 25,
+      "variant": 0,
+      "opening": "94cb4d8eb7d58af56a1f4301c102ef10a432282dab4b578496809706bdb3faba",
+      "originSeed": 114170005,
+      "side": "white",
+      "ply": 14,
+      "actions": [
+        "f1e1",
+        "d4d5"
+      ],
+      "native": "f1e1",
+      "rootSeconds": 2.4197584688663483
+    },
+    "51": {
+      "index": 51,
+      "id": "decision-051",
+      "family": 25,
+      "variant": 1,
+      "opening": "94cb4d8eb7d58af56a1f4301c102ef10a432282dab4b578496809706bdb3faba",
+      "originSeed": 114170005,
+      "side": "white",
+      "ply": 14,
+      "actions": [
+        "f1e1",
+        "d4d5"
+      ],
+      "native": "d4d5",
+      "rootSeconds": 2.4197584688663483
+    },
+    "52": {
+      "index": 52,
+      "id": "decision-052",
+      "family": 26,
+      "variant": 0,
+      "opening": "4b687995b8433bf433f6daaba74aad6e06c0a4cbd60cd6a17aa59faafd0e01d7",
+      "originSeed": 2199132108,
+      "side": "black",
+      "ply": 27,
+      "actions": [
+        "h7h6",
+        "e5e4"
+      ],
+      "native": "h7h6",
+      "rootSeconds": 1.9081288482993841
+    },
+    "53": {
+      "index": 53,
+      "id": "decision-053",
+      "family": 26,
+      "variant": 1,
+      "opening": "4b687995b8433bf433f6daaba74aad6e06c0a4cbd60cd6a17aa59faafd0e01d7",
+      "originSeed": 2199132108,
+      "side": "black",
+      "ply": 27,
+      "actions": [
+        "h7h6",
+        "e5e4"
+      ],
+      "native": "h7h6",
+      "rootSeconds": 1.9081288482993841
+    },
+    "54": {
+      "index": 54,
+      "id": "decision-054",
+      "family": 27,
+      "variant": 0,
+      "opening": "0606a033423facd1850b8d51b6c2b87b0893aeb6877d4cc4c8f553e5d05d2340",
+      "originSeed": 389714101,
+      "side": "black",
+      "ply": 37,
+      "actions": [
+        "f8f6",
+        "d7e5"
+      ],
+      "native": "f8f6",
+      "rootSeconds": 0.8347098436206579
+    },
+    "55": {
+      "index": 55,
+      "id": "decision-055",
+      "family": 27,
+      "variant": 1,
+      "opening": "0606a033423facd1850b8d51b6c2b87b0893aeb6877d4cc4c8f553e5d05d2340",
+      "originSeed": 389714101,
+      "side": "black",
+      "ply": 37,
+      "actions": [
+        "f8f6",
+        "d7e5"
+      ],
+      "native": "f8f6",
+      "rootSeconds": 0.8347098436206579
+    },
+    "56": {
+      "index": 56,
+      "id": "decision-056",
+      "family": 28,
+      "variant": 0,
+      "opening": "d4f87d895c27ae93b56bf66e5d49af85f2f595faa218177b1f6df6bbc7fa095a",
+      "originSeed": 2199132107,
+      "side": "black",
+      "ply": 29,
+      "actions": [
+        "b8d7",
+        "b8c6"
+      ],
+      "native": "b8d7",
+      "rootSeconds": 1.8033320605754852
+    },
+    "57": {
+      "index": 57,
+      "id": "decision-057",
+      "family": 28,
+      "variant": 1,
+      "opening": "d4f87d895c27ae93b56bf66e5d49af85f2f595faa218177b1f6df6bbc7fa095a",
+      "originSeed": 2199132107,
+      "side": "black",
+      "ply": 29,
+      "actions": [
+        "b8d7",
+        "b8c6"
+      ],
+      "native": "b8d7",
+      "rootSeconds": 1.8033320605754852
+    },
+    "58": {
+      "index": 58,
+      "id": "decision-058",
+      "family": 29,
+      "variant": 0,
+      "opening": "8887c6e0787a3bd4cf9340af9a83e07219b71a086caf653ef3204fb65af32804",
+      "originSeed": 201116306,
+      "side": "white",
+      "ply": 42,
+      "actions": [
+        "h3h4",
+        "c7d6"
+      ],
+      "native": "h3h4",
+      "rootSeconds": 4.183002196252346
+    },
+    "59": {
+      "index": 59,
+      "id": "decision-059",
+      "family": 29,
+      "variant": 1,
+      "opening": "8887c6e0787a3bd4cf9340af9a83e07219b71a086caf653ef3204fb65af32804",
+      "originSeed": 201116306,
+      "side": "white",
+      "ply": 42,
+      "actions": [
+        "h3h4",
+        "c7d6"
+      ],
+      "native": "c7d6",
+      "rootSeconds": 4.183002196252346
+    },
+    "60": {
+      "index": 60,
+      "id": "decision-060",
+      "family": 30,
+      "variant": 0,
+      "opening": "c06b45a6cafb0b2bf1fb351e932df4ea30eae731b6ed9b4963b622815da8c7f5",
+      "originSeed": 171810101,
+      "side": "white",
+      "ply": 18,
+      "actions": [
+        "f6e4",
+        "f6h5"
+      ],
+      "native": "f6e4",
+      "rootSeconds": 4.823406163603067
+    },
+    "61": {
+      "index": 61,
+      "id": "decision-061",
+      "family": 30,
+      "variant": 1,
+      "opening": "c06b45a6cafb0b2bf1fb351e932df4ea30eae731b6ed9b4963b622815da8c7f5",
+      "originSeed": 171810101,
+      "side": "white",
+      "ply": 18,
+      "actions": [
+        "f6e4",
+        "f6h5"
+      ],
+      "native": "f6h5",
+      "rootSeconds": 4.823406163603067
+    },
+    "62": {
+      "index": 62,
+      "id": "decision-062",
+      "family": 31,
+      "variant": 0,
+      "opening": "f68f079f00f8eb07a93ae58eafae97668bfd7f0f2d4517a3de45495195ffa542",
+      "originSeed": 2199132211,
+      "side": "white",
+      "ply": 32,
+      "actions": [
+        "h2h3",
+        "f1e1"
+      ],
+      "native": "h2h3",
+      "rootSeconds": 4.643445484340191
+    },
+    "63": {
+      "index": 63,
+      "id": "decision-063",
+      "family": 31,
+      "variant": 1,
+      "opening": "f68f079f00f8eb07a93ae58eafae97668bfd7f0f2d4517a3de45495195ffa542",
+      "originSeed": 2199132211,
+      "side": "white",
+      "ply": 32,
+      "actions": [
+        "h2h3",
+        "f1e1"
+      ],
+      "native": "h2h3",
+      "rootSeconds": 4.643445484340191
+    }
+  },
+  "design": "benchmarks/full_belief/twin_advantage_design.json",
+  "seedBase": 873211800,
+  "resources": {
+    "maximumWorkers": 24
+  },
+  "repeats": 2,
+  "jobs": [
+    {
+      "index": 0,
+      "parent": 0,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211800
+    },
+    {
+      "index": 1,
+      "parent": 0,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211800
+    },
+    {
+      "index": 2,
+      "parent": 12,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212000
+    },
+    {
+      "index": 3,
+      "parent": 12,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212000
+    },
+    {
+      "index": 4,
+      "parent": 18,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212088
+    },
+    {
+      "index": 5,
+      "parent": 58,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212728
+    },
+    {
+      "index": 6,
+      "parent": 25,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212194
+    },
+    {
+      "index": 7,
+      "parent": 29,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212248
+    },
+    {
+      "index": 8,
+      "parent": 16,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212064
+    },
+    {
+      "index": 9,
+      "parent": 19,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212090
+    },
+    {
+      "index": 10,
+      "parent": 63,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212802
+    },
+    {
+      "index": 11,
+      "parent": 39,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212418
+    },
+    {
+      "index": 12,
+      "parent": 55,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212666
+    },
+    {
+      "index": 13,
+      "parent": 52,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212640
+    },
+    {
+      "index": 14,
+      "parent": 22,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212160
+    },
+    {
+      "index": 15,
+      "parent": 27,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212224
+    },
+    {
+      "index": 16,
+      "parent": 26,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212216
+    },
+    {
+      "index": 17,
+      "parent": 17,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212066
+    },
+    {
+      "index": 18,
+      "parent": 47,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212536
+    },
+    {
+      "index": 19,
+      "parent": 10,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211960
+    },
+    {
+      "index": 20,
+      "parent": 60,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212770
+    },
+    {
+      "index": 21,
+      "parent": 50,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212602
+    },
+    {
+      "index": 22,
+      "parent": 15,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212034
+    },
+    {
+      "index": 23,
+      "parent": 38,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212418
+    },
+    {
+      "index": 24,
+      "parent": 22,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212162
+    },
+    {
+      "index": 25,
+      "parent": 52,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212634
+    },
+    {
+      "index": 26,
+      "parent": 25,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212186
+    },
+    {
+      "index": 27,
+      "parent": 17,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212066
+    },
+    {
+      "index": 28,
+      "parent": 56,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212696
+    },
+    {
+      "index": 29,
+      "parent": 27,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212218
+    },
+    {
+      "index": 30,
+      "parent": 19,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212088
+    },
+    {
+      "index": 31,
+      "parent": 43,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212472
+    },
+    {
+      "index": 32,
+      "parent": 59,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212730
+    },
+    {
+      "index": 33,
+      "parent": 48,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212578
+    },
+    {
+      "index": 34,
+      "parent": 43,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212482
+    },
+    {
+      "index": 35,
+      "parent": 14,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212034
+    },
+    {
+      "index": 36,
+      "parent": 5,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211866
+    },
+    {
+      "index": 37,
+      "parent": 44,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212504
+    },
+    {
+      "index": 38,
+      "parent": 54,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212672
+    },
+    {
+      "index": 39,
+      "parent": 25,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212184
+    },
+    {
+      "index": 40,
+      "parent": 38,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212410
+    },
+    {
+      "index": 41,
+      "parent": 61,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212760
+    },
+    {
+      "index": 42,
+      "parent": 54,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212664
+    },
+    {
+      "index": 43,
+      "parent": 58,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212736
+    },
+    {
+      "index": 44,
+      "parent": 3,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211832
+    },
+    {
+      "index": 45,
+      "parent": 14,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212024
+    },
+    {
+      "index": 46,
+      "parent": 49,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212576
+    },
+    {
+      "index": 47,
+      "parent": 16,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212058
+    },
+    {
+      "index": 48,
+      "parent": 14,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212026
+    },
+    {
+      "index": 49,
+      "parent": 27,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212226
+    },
+    {
+      "index": 50,
+      "parent": 48,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212568
+    },
+    {
+      "index": 51,
+      "parent": 14,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212032
+    },
+    {
+      "index": 52,
+      "parent": 63,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212792
+    },
+    {
+      "index": 53,
+      "parent": 53,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212642
+    },
+    {
+      "index": 54,
+      "parent": 6,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873211904
+    },
+    {
+      "index": 55,
+      "parent": 11,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211962
+    },
+    {
+      "index": 56,
+      "parent": 43,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212474
+    },
+    {
+      "index": 57,
+      "parent": 0,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873211810
+    },
+    {
+      "index": 58,
+      "parent": 5,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873211874
+    },
+    {
+      "index": 59,
+      "parent": 9,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211928
+    },
+    {
+      "index": 60,
+      "parent": 63,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212800
+    },
+    {
+      "index": 61,
+      "parent": 2,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873211840
+    },
+    {
+      "index": 62,
+      "parent": 39,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212410
+    },
+    {
+      "index": 63,
+      "parent": 30,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212280
+    },
+    {
+      "index": 64,
+      "parent": 9,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873211938
+    },
+    {
+      "index": 65,
+      "parent": 6,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873211906
+    },
+    {
+      "index": 66,
+      "parent": 6,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873211906
+    },
+    {
+      "index": 67,
+      "parent": 50,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212602
+    },
+    {
+      "index": 68,
+      "parent": 1,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211800
+    },
+    {
+      "index": 69,
+      "parent": 57,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212696
+    },
+    {
+      "index": 70,
+      "parent": 5,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873211874
+    },
+    {
+      "index": 71,
+      "parent": 38,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212408
+    },
+    {
+      "index": 72,
+      "parent": 20,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212122
+    },
+    {
+      "index": 73,
+      "parent": 2,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211834
+    },
+    {
+      "index": 74,
+      "parent": 26,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212218
+    },
+    {
+      "index": 75,
+      "parent": 44,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212504
+    },
+    {
+      "index": 76,
+      "parent": 61,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212762
+    },
+    {
+      "index": 77,
+      "parent": 16,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212066
+    },
+    {
+      "index": 78,
+      "parent": 4,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211866
+    },
+    {
+      "index": 79,
+      "parent": 58,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212738
+    },
+    {
+      "index": 80,
+      "parent": 49,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212576
+    },
+    {
+      "index": 81,
+      "parent": 34,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212346
+    },
+    {
+      "index": 82,
+      "parent": 40,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212448
+    },
+    {
+      "index": 83,
+      "parent": 27,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212216
+    },
+    {
+      "index": 84,
+      "parent": 16,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212064
+    },
+    {
+      "index": 85,
+      "parent": 35,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212344
+    },
+    {
+      "index": 86,
+      "parent": 34,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212344
+    },
+    {
+      "index": 87,
+      "parent": 60,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212760
+    },
+    {
+      "index": 88,
+      "parent": 62,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212802
+    },
+    {
+      "index": 89,
+      "parent": 11,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211960
+    },
+    {
+      "index": 90,
+      "parent": 24,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212186
+    },
+    {
+      "index": 91,
+      "parent": 28,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212258
+    },
+    {
+      "index": 92,
+      "parent": 11,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873211968
+    },
+    {
+      "index": 93,
+      "parent": 46,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212546
+    },
+    {
+      "index": 94,
+      "parent": 26,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212226
+    },
+    {
+      "index": 95,
+      "parent": 5,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211864
+    },
+    {
+      "index": 96,
+      "parent": 15,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212034
+    },
+    {
+      "index": 97,
+      "parent": 29,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212258
+    },
+    {
+      "index": 98,
+      "parent": 21,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212122
+    },
+    {
+      "index": 99,
+      "parent": 31,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212282
+    },
+    {
+      "index": 100,
+      "parent": 48,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212576
+    },
+    {
+      "index": 101,
+      "parent": 49,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212568
+    },
+    {
+      "index": 102,
+      "parent": 23,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212152
+    },
+    {
+      "index": 103,
+      "parent": 63,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212794
+    },
+    {
+      "index": 104,
+      "parent": 24,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212194
+    },
+    {
+      "index": 105,
+      "parent": 25,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212186
+    },
+    {
+      "index": 106,
+      "parent": 44,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212506
+    },
+    {
+      "index": 107,
+      "parent": 59,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212738
+    },
+    {
+      "index": 108,
+      "parent": 50,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212608
+    },
+    {
+      "index": 109,
+      "parent": 4,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211864
+    },
+    {
+      "index": 110,
+      "parent": 12,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212002
+    },
+    {
+      "index": 111,
+      "parent": 9,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211930
+    },
+    {
+      "index": 112,
+      "parent": 30,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212280
+    },
+    {
+      "index": 113,
+      "parent": 8,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873211936
+    },
+    {
+      "index": 114,
+      "parent": 52,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212632
+    },
+    {
+      "index": 115,
+      "parent": 37,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212386
+    },
+    {
+      "index": 116,
+      "parent": 7,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211898
+    },
+    {
+      "index": 117,
+      "parent": 17,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212064
+    },
+    {
+      "index": 118,
+      "parent": 50,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212610
+    },
+    {
+      "index": 119,
+      "parent": 13,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212000
+    },
+    {
+      "index": 120,
+      "parent": 59,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212728
+    },
+    {
+      "index": 121,
+      "parent": 39,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212408
+    },
+    {
+      "index": 122,
+      "parent": 49,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212578
+    },
+    {
+      "index": 123,
+      "parent": 48,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212568
+    },
+    {
+      "index": 124,
+      "parent": 33,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212314
+    },
+    {
+      "index": 125,
+      "parent": 52,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212642
+    },
+    {
+      "index": 126,
+      "parent": 47,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212546
+    },
+    {
+      "index": 127,
+      "parent": 10,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873211970
+    },
+    {
+      "index": 128,
+      "parent": 0,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211802
+    },
+    {
+      "index": 129,
+      "parent": 43,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212482
+    },
+    {
+      "index": 130,
+      "parent": 27,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212224
+    },
+    {
+      "index": 131,
+      "parent": 13,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211994
+    },
+    {
+      "index": 132,
+      "parent": 41,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212440
+    },
+    {
+      "index": 133,
+      "parent": 7,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211898
+    },
+    {
+      "index": 134,
+      "parent": 21,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212130
+    },
+    {
+      "index": 135,
+      "parent": 47,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212544
+    },
+    {
+      "index": 136,
+      "parent": 4,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873211872
+    },
+    {
+      "index": 137,
+      "parent": 56,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212704
+    },
+    {
+      "index": 138,
+      "parent": 31,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212290
+    },
+    {
+      "index": 139,
+      "parent": 51,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212608
+    },
+    {
+      "index": 140,
+      "parent": 49,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212570
+    },
+    {
+      "index": 141,
+      "parent": 27,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212226
+    },
+    {
+      "index": 142,
+      "parent": 48,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212570
+    },
+    {
+      "index": 143,
+      "parent": 24,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212184
+    },
+    {
+      "index": 144,
+      "parent": 37,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212384
+    },
+    {
+      "index": 145,
+      "parent": 32,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212322
+    },
+    {
+      "index": 146,
+      "parent": 43,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212472
+    },
+    {
+      "index": 147,
+      "parent": 43,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212480
+    },
+    {
+      "index": 148,
+      "parent": 42,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212482
+    },
+    {
+      "index": 149,
+      "parent": 29,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212258
+    },
+    {
+      "index": 150,
+      "parent": 35,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212354
+    },
+    {
+      "index": 151,
+      "parent": 42,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212472
+    },
+    {
+      "index": 152,
+      "parent": 15,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212032
+    },
+    {
+      "index": 153,
+      "parent": 52,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212640
+    },
+    {
+      "index": 154,
+      "parent": 38,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212416
+    },
+    {
+      "index": 155,
+      "parent": 10,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873211968
+    },
+    {
+      "index": 156,
+      "parent": 36,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212384
+    },
+    {
+      "index": 157,
+      "parent": 33,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212312
+    },
+    {
+      "index": 158,
+      "parent": 42,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212472
+    },
+    {
+      "index": 159,
+      "parent": 4,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873211872
+    },
+    {
+      "index": 160,
+      "parent": 2,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211832
+    },
+    {
+      "index": 161,
+      "parent": 32,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212322
+    },
+    {
+      "index": 162,
+      "parent": 13,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211992
+    },
+    {
+      "index": 163,
+      "parent": 4,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211864
+    },
+    {
+      "index": 164,
+      "parent": 46,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212536
+    },
+    {
+      "index": 165,
+      "parent": 47,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212538
+    },
+    {
+      "index": 166,
+      "parent": 35,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212352
+    },
+    {
+      "index": 167,
+      "parent": 62,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212792
+    },
+    {
+      "index": 168,
+      "parent": 41,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212448
+    },
+    {
+      "index": 169,
+      "parent": 61,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212770
+    },
+    {
+      "index": 170,
+      "parent": 21,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212128
+    },
+    {
+      "index": 171,
+      "parent": 18,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212090
+    },
+    {
+      "index": 172,
+      "parent": 11,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873211970
+    },
+    {
+      "index": 173,
+      "parent": 53,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212634
+    },
+    {
+      "index": 174,
+      "parent": 55,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212674
+    },
+    {
+      "index": 175,
+      "parent": 23,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212160
+    },
+    {
+      "index": 176,
+      "parent": 57,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212706
+    },
+    {
+      "index": 177,
+      "parent": 1,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211800
+    },
+    {
+      "index": 178,
+      "parent": 18,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212096
+    },
+    {
+      "index": 179,
+      "parent": 28,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212250
+    },
+    {
+      "index": 180,
+      "parent": 58,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212730
+    },
+    {
+      "index": 181,
+      "parent": 33,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212314
+    },
+    {
+      "index": 182,
+      "parent": 18,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212096
+    },
+    {
+      "index": 183,
+      "parent": 41,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212442
+    },
+    {
+      "index": 184,
+      "parent": 20,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212120
+    },
+    {
+      "index": 185,
+      "parent": 61,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212770
+    },
+    {
+      "index": 186,
+      "parent": 20,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212122
+    },
+    {
+      "index": 187,
+      "parent": 46,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212546
+    },
+    {
+      "index": 188,
+      "parent": 7,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873211904
+    },
+    {
+      "index": 189,
+      "parent": 31,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212288
+    },
+    {
+      "index": 190,
+      "parent": 10,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211962
+    },
+    {
+      "index": 191,
+      "parent": 9,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211930
+    },
+    {
+      "index": 192,
+      "parent": 6,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211896
+    },
+    {
+      "index": 193,
+      "parent": 53,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212632
+    },
+    {
+      "index": 194,
+      "parent": 53,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212634
+    },
+    {
+      "index": 195,
+      "parent": 27,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212218
+    },
+    {
+      "index": 196,
+      "parent": 63,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212800
+    },
+    {
+      "index": 197,
+      "parent": 28,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212256
+    },
+    {
+      "index": 198,
+      "parent": 24,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212192
+    },
+    {
+      "index": 199,
+      "parent": 37,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212386
+    },
+    {
+      "index": 200,
+      "parent": 50,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212608
+    },
+    {
+      "index": 201,
+      "parent": 31,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212282
+    },
+    {
+      "index": 202,
+      "parent": 9,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873211936
+    },
+    {
+      "index": 203,
+      "parent": 48,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212570
+    },
+    {
+      "index": 204,
+      "parent": 62,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212800
+    },
+    {
+      "index": 205,
+      "parent": 38,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212410
+    },
+    {
+      "index": 206,
+      "parent": 55,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212672
+    },
+    {
+      "index": 207,
+      "parent": 3,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873211842
+    },
+    {
+      "index": 208,
+      "parent": 26,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212224
+    },
+    {
+      "index": 209,
+      "parent": 38,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212408
+    },
+    {
+      "index": 210,
+      "parent": 2,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873211840
+    },
+    {
+      "index": 211,
+      "parent": 59,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212736
+    },
+    {
+      "index": 212,
+      "parent": 19,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212098
+    },
+    {
+      "index": 213,
+      "parent": 3,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211832
+    },
+    {
+      "index": 214,
+      "parent": 33,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212320
+    },
+    {
+      "index": 215,
+      "parent": 2,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873211842
+    },
+    {
+      "index": 216,
+      "parent": 40,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212442
+    },
+    {
+      "index": 217,
+      "parent": 40,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212450
+    },
+    {
+      "index": 218,
+      "parent": 8,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211928
+    },
+    {
+      "index": 219,
+      "parent": 62,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212794
+    },
+    {
+      "index": 220,
+      "parent": 49,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212570
+    },
+    {
+      "index": 221,
+      "parent": 34,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212354
+    },
+    {
+      "index": 222,
+      "parent": 56,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212698
+    },
+    {
+      "index": 223,
+      "parent": 24,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212186
+    },
+    {
+      "index": 224,
+      "parent": 4,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873211874
+    },
+    {
+      "index": 225,
+      "parent": 29,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212250
+    },
+    {
+      "index": 226,
+      "parent": 51,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212600
+    },
+    {
+      "index": 227,
+      "parent": 13,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212002
+    },
+    {
+      "index": 228,
+      "parent": 3,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211834
+    },
+    {
+      "index": 229,
+      "parent": 54,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212666
+    },
+    {
+      "index": 230,
+      "parent": 57,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212696
+    },
+    {
+      "index": 231,
+      "parent": 31,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212280
+    },
+    {
+      "index": 232,
+      "parent": 41,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212442
+    },
+    {
+      "index": 233,
+      "parent": 60,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212762
+    },
+    {
+      "index": 234,
+      "parent": 28,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212258
+    },
+    {
+      "index": 235,
+      "parent": 56,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212706
+    },
+    {
+      "index": 236,
+      "parent": 12,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211994
+    },
+    {
+      "index": 237,
+      "parent": 12,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211992
+    },
+    {
+      "index": 238,
+      "parent": 59,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212738
+    },
+    {
+      "index": 239,
+      "parent": 29,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212250
+    },
+    {
+      "index": 240,
+      "parent": 50,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212600
+    },
+    {
+      "index": 241,
+      "parent": 40,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212442
+    },
+    {
+      "index": 242,
+      "parent": 47,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212546
+    },
+    {
+      "index": 243,
+      "parent": 56,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212696
+    },
+    {
+      "index": 244,
+      "parent": 29,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212256
+    },
+    {
+      "index": 245,
+      "parent": 54,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212672
+    },
+    {
+      "index": 246,
+      "parent": 15,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212024
+    },
+    {
+      "index": 247,
+      "parent": 56,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212698
+    },
+    {
+      "index": 248,
+      "parent": 2,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211832
+    },
+    {
+      "index": 249,
+      "parent": 55,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212664
+    },
+    {
+      "index": 250,
+      "parent": 50,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212600
+    },
+    {
+      "index": 251,
+      "parent": 39,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212410
+    },
+    {
+      "index": 252,
+      "parent": 18,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212090
+    },
+    {
+      "index": 253,
+      "parent": 36,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212376
+    },
+    {
+      "index": 254,
+      "parent": 51,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212602
+    },
+    {
+      "index": 255,
+      "parent": 31,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212288
+    },
+    {
+      "index": 256,
+      "parent": 62,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212800
+    },
+    {
+      "index": 257,
+      "parent": 40,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212450
+    },
+    {
+      "index": 258,
+      "parent": 46,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212536
+    },
+    {
+      "index": 259,
+      "parent": 41,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212440
+    },
+    {
+      "index": 260,
+      "parent": 57,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212704
+    },
+    {
+      "index": 261,
+      "parent": 54,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212666
+    },
+    {
+      "index": 262,
+      "parent": 11,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873211970
+    },
+    {
+      "index": 263,
+      "parent": 39,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212416
+    },
+    {
+      "index": 264,
+      "parent": 10,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873211968
+    },
+    {
+      "index": 265,
+      "parent": 37,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212378
+    },
+    {
+      "index": 266,
+      "parent": 16,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212066
+    },
+    {
+      "index": 267,
+      "parent": 54,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212674
+    },
+    {
+      "index": 268,
+      "parent": 5,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211866
+    },
+    {
+      "index": 269,
+      "parent": 32,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212320
+    },
+    {
+      "index": 270,
+      "parent": 37,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212376
+    },
+    {
+      "index": 271,
+      "parent": 59,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212736
+    },
+    {
+      "index": 272,
+      "parent": 45,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212504
+    },
+    {
+      "index": 273,
+      "parent": 47,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212536
+    },
+    {
+      "index": 274,
+      "parent": 1,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873211810
+    },
+    {
+      "index": 275,
+      "parent": 45,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212506
+    },
+    {
+      "index": 276,
+      "parent": 30,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212290
+    },
+    {
+      "index": 277,
+      "parent": 30,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212290
+    },
+    {
+      "index": 278,
+      "parent": 32,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212320
+    },
+    {
+      "index": 279,
+      "parent": 61,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212760
+    },
+    {
+      "index": 280,
+      "parent": 40,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212440
+    },
+    {
+      "index": 281,
+      "parent": 26,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212224
+    },
+    {
+      "index": 282,
+      "parent": 21,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212122
+    },
+    {
+      "index": 283,
+      "parent": 3,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873211842
+    },
+    {
+      "index": 284,
+      "parent": 24,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212192
+    },
+    {
+      "index": 285,
+      "parent": 42,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212474
+    },
+    {
+      "index": 286,
+      "parent": 36,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212386
+    },
+    {
+      "index": 287,
+      "parent": 61,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212762
+    },
+    {
+      "index": 288,
+      "parent": 35,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212346
+    },
+    {
+      "index": 289,
+      "parent": 34,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212346
+    },
+    {
+      "index": 290,
+      "parent": 10,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873211970
+    },
+    {
+      "index": 291,
+      "parent": 23,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212162
+    },
+    {
+      "index": 292,
+      "parent": 58,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212728
+    },
+    {
+      "index": 293,
+      "parent": 13,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211992
+    },
+    {
+      "index": 294,
+      "parent": 12,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211994
+    },
+    {
+      "index": 295,
+      "parent": 45,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212504
+    },
+    {
+      "index": 296,
+      "parent": 3,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211834
+    },
+    {
+      "index": 297,
+      "parent": 36,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212378
+    },
+    {
+      "index": 298,
+      "parent": 63,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212792
+    },
+    {
+      "index": 299,
+      "parent": 19,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212098
+    },
+    {
+      "index": 300,
+      "parent": 19,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212088
+    },
+    {
+      "index": 301,
+      "parent": 51,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212610
+    },
+    {
+      "index": 302,
+      "parent": 43,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212480
+    },
+    {
+      "index": 303,
+      "parent": 58,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212738
+    },
+    {
+      "index": 304,
+      "parent": 21,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212120
+    },
+    {
+      "index": 305,
+      "parent": 7,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873211906
+    },
+    {
+      "index": 306,
+      "parent": 34,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212352
+    },
+    {
+      "index": 307,
+      "parent": 7,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873211904
+    },
+    {
+      "index": 308,
+      "parent": 12,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212002
+    },
+    {
+      "index": 309,
+      "parent": 10,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211962
+    },
+    {
+      "index": 310,
+      "parent": 53,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212640
+    },
+    {
+      "index": 311,
+      "parent": 18,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212098
+    },
+    {
+      "index": 312,
+      "parent": 31,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212290
+    },
+    {
+      "index": 313,
+      "parent": 45,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212506
+    },
+    {
+      "index": 314,
+      "parent": 22,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212152
+    },
+    {
+      "index": 315,
+      "parent": 15,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212026
+    },
+    {
+      "index": 316,
+      "parent": 37,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212378
+    },
+    {
+      "index": 317,
+      "parent": 8,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873211938
+    },
+    {
+      "index": 318,
+      "parent": 22,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212162
+    },
+    {
+      "index": 319,
+      "parent": 62,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212802
+    },
+    {
+      "index": 320,
+      "parent": 48,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212578
+    },
+    {
+      "index": 321,
+      "parent": 24,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212194
+    },
+    {
+      "index": 322,
+      "parent": 23,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212160
+    },
+    {
+      "index": 323,
+      "parent": 60,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212760
+    },
+    {
+      "index": 324,
+      "parent": 36,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212378
+    },
+    {
+      "index": 325,
+      "parent": 55,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212674
+    },
+    {
+      "index": 326,
+      "parent": 0,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211802
+    },
+    {
+      "index": 327,
+      "parent": 16,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212056
+    },
+    {
+      "index": 328,
+      "parent": 3,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873211840
+    },
+    {
+      "index": 329,
+      "parent": 1,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873211808
+    },
+    {
+      "index": 330,
+      "parent": 10,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211960
+    },
+    {
+      "index": 331,
+      "parent": 15,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212026
+    },
+    {
+      "index": 332,
+      "parent": 57,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212698
+    },
+    {
+      "index": 333,
+      "parent": 17,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212056
+    },
+    {
+      "index": 334,
+      "parent": 14,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212024
+    },
+    {
+      "index": 335,
+      "parent": 0,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873211808
+    },
+    {
+      "index": 336,
+      "parent": 18,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212088
+    },
+    {
+      "index": 337,
+      "parent": 35,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212344
+    },
+    {
+      "index": 338,
+      "parent": 29,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212256
+    },
+    {
+      "index": 339,
+      "parent": 26,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212216
+    },
+    {
+      "index": 340,
+      "parent": 52,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212634
+    },
+    {
+      "index": 341,
+      "parent": 61,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212768
+    },
+    {
+      "index": 342,
+      "parent": 57,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212704
+    },
+    {
+      "index": 343,
+      "parent": 49,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212578
+    },
+    {
+      "index": 344,
+      "parent": 7,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211896
+    },
+    {
+      "index": 345,
+      "parent": 40,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212448
+    },
+    {
+      "index": 346,
+      "parent": 20,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212130
+    },
+    {
+      "index": 347,
+      "parent": 19,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212096
+    },
+    {
+      "index": 348,
+      "parent": 63,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212802
+    },
+    {
+      "index": 349,
+      "parent": 41,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212450
+    },
+    {
+      "index": 350,
+      "parent": 2,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211834
+    },
+    {
+      "index": 351,
+      "parent": 39,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212416
+    },
+    {
+      "index": 352,
+      "parent": 6,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211898
+    },
+    {
+      "index": 353,
+      "parent": 53,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212642
+    },
+    {
+      "index": 354,
+      "parent": 57,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212698
+    },
+    {
+      "index": 355,
+      "parent": 54,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212674
+    },
+    {
+      "index": 356,
+      "parent": 22,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212160
+    },
+    {
+      "index": 357,
+      "parent": 52,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212632
+    },
+    {
+      "index": 358,
+      "parent": 35,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212354
+    },
+    {
+      "index": 359,
+      "parent": 35,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212352
+    },
+    {
+      "index": 360,
+      "parent": 17,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212058
+    },
+    {
+      "index": 361,
+      "parent": 44,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212512
+    },
+    {
+      "index": 362,
+      "parent": 23,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212162
+    },
+    {
+      "index": 363,
+      "parent": 11,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873211968
+    },
+    {
+      "index": 364,
+      "parent": 8,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211928
+    },
+    {
+      "index": 365,
+      "parent": 15,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212024
+    },
+    {
+      "index": 366,
+      "parent": 8,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873211938
+    },
+    {
+      "index": 367,
+      "parent": 16,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212056
+    },
+    {
+      "index": 368,
+      "parent": 33,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212322
+    },
+    {
+      "index": 369,
+      "parent": 60,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212768
+    },
+    {
+      "index": 370,
+      "parent": 42,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212480
+    },
+    {
+      "index": 371,
+      "parent": 6,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211896
+    },
+    {
+      "index": 372,
+      "parent": 51,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212602
+    },
+    {
+      "index": 373,
+      "parent": 44,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212514
+    },
+    {
+      "index": 374,
+      "parent": 28,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212248
+    },
+    {
+      "index": 375,
+      "parent": 45,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212512
+    },
+    {
+      "index": 376,
+      "parent": 42,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212482
+    },
+    {
+      "index": 377,
+      "parent": 57,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212706
+    },
+    {
+      "index": 378,
+      "parent": 23,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212152
+    },
+    {
+      "index": 379,
+      "parent": 46,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212538
+    },
+    {
+      "index": 380,
+      "parent": 26,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212226
+    },
+    {
+      "index": 381,
+      "parent": 29,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212248
+    },
+    {
+      "index": 382,
+      "parent": 1,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211802
+    },
+    {
+      "index": 383,
+      "parent": 30,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212288
+    },
+    {
+      "index": 384,
+      "parent": 31,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212280
+    },
+    {
+      "index": 385,
+      "parent": 20,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212128
+    },
+    {
+      "index": 386,
+      "parent": 11,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211960
+    },
+    {
+      "index": 387,
+      "parent": 53,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212632
+    },
+    {
+      "index": 388,
+      "parent": 30,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212282
+    },
+    {
+      "index": 389,
+      "parent": 9,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873211938
+    },
+    {
+      "index": 390,
+      "parent": 1,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211802
+    },
+    {
+      "index": 391,
+      "parent": 47,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212544
+    },
+    {
+      "index": 392,
+      "parent": 4,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211866
+    },
+    {
+      "index": 393,
+      "parent": 4,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873211874
+    },
+    {
+      "index": 394,
+      "parent": 28,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212248
+    },
+    {
+      "index": 395,
+      "parent": 27,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212216
+    },
+    {
+      "index": 396,
+      "parent": 2,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873211842
+    },
+    {
+      "index": 397,
+      "parent": 55,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212672
+    },
+    {
+      "index": 398,
+      "parent": 5,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873211872
+    },
+    {
+      "index": 399,
+      "parent": 24,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212184
+    },
+    {
+      "index": 400,
+      "parent": 37,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212384
+    },
+    {
+      "index": 401,
+      "parent": 46,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212538
+    },
+    {
+      "index": 402,
+      "parent": 20,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212120
+    },
+    {
+      "index": 403,
+      "parent": 56,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212704
+    },
+    {
+      "index": 404,
+      "parent": 22,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212154
+    },
+    {
+      "index": 405,
+      "parent": 16,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212058
+    },
+    {
+      "index": 406,
+      "parent": 22,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212154
+    },
+    {
+      "index": 407,
+      "parent": 20,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212128
+    },
+    {
+      "index": 408,
+      "parent": 53,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212640
+    },
+    {
+      "index": 409,
+      "parent": 39,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212408
+    },
+    {
+      "index": 410,
+      "parent": 60,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212768
+    },
+    {
+      "index": 411,
+      "parent": 51,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212608
+    },
+    {
+      "index": 412,
+      "parent": 13,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212002
+    },
+    {
+      "index": 413,
+      "parent": 19,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212096
+    },
+    {
+      "index": 414,
+      "parent": 54,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212664
+    },
+    {
+      "index": 415,
+      "parent": 0,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873211810
+    },
+    {
+      "index": 416,
+      "parent": 25,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212192
+    },
+    {
+      "index": 417,
+      "parent": 52,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212642
+    },
+    {
+      "index": 418,
+      "parent": 51,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212600
+    },
+    {
+      "index": 419,
+      "parent": 28,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212256
+    },
+    {
+      "index": 420,
+      "parent": 39,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212418
+    },
+    {
+      "index": 421,
+      "parent": 32,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212312
+    },
+    {
+      "index": 422,
+      "parent": 18,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212098
+    },
+    {
+      "index": 423,
+      "parent": 25,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212194
+    },
+    {
+      "index": 424,
+      "parent": 17,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212058
+    },
+    {
+      "index": 425,
+      "parent": 58,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212730
+    },
+    {
+      "index": 426,
+      "parent": 19,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212090
+    },
+    {
+      "index": 427,
+      "parent": 50,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212610
+    },
+    {
+      "index": 428,
+      "parent": 14,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212032
+    },
+    {
+      "index": 429,
+      "parent": 36,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212384
+    },
+    {
+      "index": 430,
+      "parent": 44,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212512
+    },
+    {
+      "index": 431,
+      "parent": 32,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212314
+    },
+    {
+      "index": 432,
+      "parent": 23,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212154
+    },
+    {
+      "index": 433,
+      "parent": 36,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212386
+    },
+    {
+      "index": 434,
+      "parent": 43,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212474
+    },
+    {
+      "index": 435,
+      "parent": 12,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211992
+    },
+    {
+      "index": 436,
+      "parent": 21,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212130
+    },
+    {
+      "index": 437,
+      "parent": 1,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873211808
+    },
+    {
+      "index": 438,
+      "parent": 22,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212152
+    },
+    {
+      "index": 439,
+      "parent": 60,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212770
+    },
+    {
+      "index": 440,
+      "parent": 9,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211928
+    },
+    {
+      "index": 441,
+      "parent": 48,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212576
+    },
+    {
+      "index": 442,
+      "parent": 44,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212506
+    },
+    {
+      "index": 443,
+      "parent": 38,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212416
+    },
+    {
+      "index": 444,
+      "parent": 7,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873211906
+    },
+    {
+      "index": 445,
+      "parent": 34,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212344
+    },
+    {
+      "index": 446,
+      "parent": 32,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212312
+    },
+    {
+      "index": 447,
+      "parent": 9,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873211936
+    },
+    {
+      "index": 448,
+      "parent": 33,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212312
+    },
+    {
+      "index": 449,
+      "parent": 8,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873211936
+    },
+    {
+      "index": 450,
+      "parent": 33,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212322
+    },
+    {
+      "index": 451,
+      "parent": 38,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212418
+    },
+    {
+      "index": 452,
+      "parent": 40,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212440
+    },
+    {
+      "index": 453,
+      "parent": 13,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212000
+    },
+    {
+      "index": 454,
+      "parent": 59,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212728
+    },
+    {
+      "index": 455,
+      "parent": 55,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212664
+    },
+    {
+      "index": 456,
+      "parent": 46,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212544
+    },
+    {
+      "index": 457,
+      "parent": 8,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873211930
+    },
+    {
+      "index": 458,
+      "parent": 23,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212154
+    },
+    {
+      "index": 459,
+      "parent": 41,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212450
+    },
+    {
+      "index": 460,
+      "parent": 62,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212792
+    },
+    {
+      "index": 461,
+      "parent": 20,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212130
+    },
+    {
+      "index": 462,
+      "parent": 15,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212032
+    },
+    {
+      "index": 463,
+      "parent": 42,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212480
+    },
+    {
+      "index": 464,
+      "parent": 60,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212762
+    },
+    {
+      "index": 465,
+      "parent": 56,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212706
+    },
+    {
+      "index": 466,
+      "parent": 8,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211930
+    },
+    {
+      "index": 467,
+      "parent": 5,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211864
+    },
+    {
+      "index": 468,
+      "parent": 61,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212768
+    },
+    {
+      "index": 469,
+      "parent": 41,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212448
+    },
+    {
+      "index": 470,
+      "parent": 14,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212026
+    },
+    {
+      "index": 471,
+      "parent": 30,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212282
+    },
+    {
+      "index": 472,
+      "parent": 47,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212538
+    },
+    {
+      "index": 473,
+      "parent": 11,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211962
+    },
+    {
+      "index": 474,
+      "parent": 13,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211994
+    },
+    {
+      "index": 475,
+      "parent": 58,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212736
+    },
+    {
+      "index": 476,
+      "parent": 34,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212354
+    },
+    {
+      "index": 477,
+      "parent": 62,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212794
+    },
+    {
+      "index": 478,
+      "parent": 28,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212250
+    },
+    {
+      "index": 479,
+      "parent": 34,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212352
+    },
+    {
+      "index": 480,
+      "parent": 17,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212056
+    },
+    {
+      "index": 481,
+      "parent": 25,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212184
+    },
+    {
+      "index": 482,
+      "parent": 36,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212376
+    },
+    {
+      "index": 483,
+      "parent": 46,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212544
+    },
+    {
+      "index": 484,
+      "parent": 44,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212514
+    },
+    {
+      "index": 485,
+      "parent": 35,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212346
+    },
+    {
+      "index": 486,
+      "parent": 49,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212568
+    },
+    {
+      "index": 487,
+      "parent": 21,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212120
+    },
+    {
+      "index": 488,
+      "parent": 6,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211898
+    },
+    {
+      "index": 489,
+      "parent": 1,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873211810
+    },
+    {
+      "index": 490,
+      "parent": 33,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212320
+    },
+    {
+      "index": 491,
+      "parent": 25,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212192
+    },
+    {
+      "index": 492,
+      "parent": 45,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212512
+    },
+    {
+      "index": 493,
+      "parent": 21,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212128
+    },
+    {
+      "index": 494,
+      "parent": 7,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873211896
+    },
+    {
+      "index": 495,
+      "parent": 59,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212730
+    },
+    {
+      "index": 496,
+      "parent": 6,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873211904
+    },
+    {
+      "index": 497,
+      "parent": 0,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873211808
+    },
+    {
+      "index": 498,
+      "parent": 14,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212034
+    },
+    {
+      "index": 499,
+      "parent": 30,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212288
+    },
+    {
+      "index": 500,
+      "parent": 45,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212514
+    },
+    {
+      "index": 501,
+      "parent": 32,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212314
+    },
+    {
+      "index": 502,
+      "parent": 3,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873211840
+    },
+    {
+      "index": 503,
+      "parent": 63,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 1,
+      "seed": 873212794
+    },
+    {
+      "index": 504,
+      "parent": 5,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873211872
+    },
+    {
+      "index": 505,
+      "parent": 17,
+      "repeat": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212064
+    },
+    {
+      "index": 506,
+      "parent": 45,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "seed": 873212514
+    },
+    {
+      "index": 507,
+      "parent": 42,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212474
+    },
+    {
+      "index": 508,
+      "parent": 37,
+      "repeat": 0,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212376
+    },
+    {
+      "index": 509,
+      "parent": 55,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212666
+    },
+    {
+      "index": 510,
+      "parent": 51,
+      "repeat": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "seed": 873212610
+    },
+    {
+      "index": 511,
+      "parent": 26,
+      "repeat": 1,
+      "opponent": "release",
+      "action": 0,
+      "seed": 873212218
+    }
+  ],
+  "hashes": {
+    "benchmarks/branch_iteration/planner_returns.py": "296002578dd2110c398dbfce4a7ed2fc49d22af777c721a400a0bb88aaf05d9a",
+    "benchmarks/branch_iteration/register_planner_returns.py": "d0172a97a5bfbb730820a8d7e5f5a11a9f2f23bd945a2121d856f45e4452a50b",
+    "benchmarks/branch_iteration/register_population_returns.py": "71176ae7436dc4e3be4407cec5b658564070bb3dd2db04eec255678b73d1c1b7",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/continuation_value/actor_v3.py": "236eebc3f465c8505db9d60353f5310b7060fa0ec81656e13844026c2865c9a2",
+    "benchmarks/continuation_value/study_v3.py": "d265039dcf3edc0be1325fb77266920496fa392bef35dd802a44363c77b217df",
+    "benchmarks/continuation_value/worker_v3.py": "42318400086e2e6f3407645c5df5d019a9a467ed5ae0f377d9af27ecbce36b80",
+    "benchmarks/correction_returns/branch.py": "12c8789822f6e35688e02f638ef06803d90e9a9521406cf72a28840800ca09be",
+    "benchmarks/correction_returns/resolve_actor.py": "6fa793a4e89d47430af2af775303a869276be75ca563c6fa48d1e2847a4a999e",
+    "benchmarks/correction_returns/study.py": "19c4095e75b0d4b74dae993282885ec01764328a9090175ea6479847950ed80e",
+    "benchmarks/guard_monotonic_games/run.py": "14720a68ffff88f40b0f199d10307cedf2fc679713774e86e626b91e0ca1b798",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "8cf05519572bfa83ee92d0f5526991dabeddbead821e38961ff578911f86df6a",
+    "benchmarks/misty_validation/contracts.py": "5d0412085076fd44de817fa47b4ac4ade96e10f22701d406b0a04e3d7bd21e4b",
+    "benchmarks/plans/local-population-advantage-2026-11-16-v1.json": "b3cc4e7ade22f110df7ff076f20827dad348942960323c9db57099c6f16acced",
+    "benchmarks/plans/sketch5-catastrophe-goal-roster-2026-11-06-v1.json": "45708487a9c411138735b27fa308799d2254e5eaf271baeae5abfed0e4dd0040",
+    "benchmarks/search_corrections/study.py": "c53e50ce4daf492518dd38660958540b6ed823e4f85800440ca988c81e87ef90",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "scripts/learning/planner_returns_worker.py": "a32c74d2fc8da5a4eea03a02e397567640a0c654d6e488d2a12f4bc73a65d654",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/remote_planner_returns.py": "d428298aebd18ea12535ec37d20a30ae7a9e4fc596a78b07fbf3972b9037e6d5",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "benchmarks/plan_returns/native_ensemble_returns.py": "16001ee39c67503e173a7fa5fdd41bf2c0da0c4e7d0f73618914e3e16cbbf80a",
+    "benchmarks/plans/native-ensemble-forced-origins-2026-11-16-v1.json": "ed36d611d0868fff86294c65d6600d46e640dfa2805bf1218d62416eddd89e5a",
+    "benchmarks/plan_returns/native_ensemble_origins.py": "4d26caf107df8d92ea0c26062155bcd8ebf9c473782a5cca46f10310fcfb1e39",
+    "benchmarks/plan_returns/register_native_ensemble.py": "125878916be14abe9517106fb095f929be3b0e5c88b9b416f7165f3ad51e132b",
+    "benchmarks/plan_returns/native_ensemble_replication.py": "7ef366e94ead9460b688ca43ae9f7931b6845381eda86bc8c24df4ec19d4ea26",
+    "benchmarks/branch_iteration/audit_planner_returns.py": "16d6c96e542f32efa086a71541ba93b779a43c87f2ef4629faa52318a15435ac",
+    "benchmarks/opponent_portfolio/review.py": "036f7052772f0a410911be66f62c9d814c25210b25c0c457d9f8e080d33b4eee",
+    "benchmarks/plans/native-ensemble-replication-2026-11-16-v1.json": "9af30703a0d9775787b059bc69d450558455e7d1f50d08bb1581f874418a8b23",
+    "benchmarks/plans/paired-observation-forks-2026-11-16-v1.json": "389f7f1050bc51d3ecc437cdb96709176a339ea7a0ec2167571ab81ce595f6c1",
+    "benchmarks/contextual_search/fork_origins.py": "0f49b9ee890da9e1a075267621ff9fb2167e2d843b80083a380e08346946fef2",
+    "benchmarks/contextual_search/fork_returns.py": "0efd2ca704bf154f50729b0d2168ab907d823ff1a5626887b7c6df0d489a3d90",
+    "benchmarks/plans/native-hidden-history-twins-2026-11-16-v1.json": "2e5dee163871e7c3d0b7859c772bf6027df83f9b01fc75828c48d3e836b81931",
+    "benchmarks/contextual_search/hidden_twins.py": "3ff23943467b853676411d3d9edbfca41d5a774159469ab04663b7a9da24cb84",
+    "benchmarks/contextual_search/hidden_twin_returns.py": "ce6f53bea2f8b8f793f437b7d7cc7faddc0da947b40326a0e6a0844b0ecb2cd9",
+    "benchmarks/full_belief/twin_advantage_design.json": "091bae15daeefd81665b5f3e86010124cc622a10ae1331a6474182dc1de1410e",
+    "benchmarks/full_belief/register_twin_advantages.py": "200667f606363fc9c0919a2c5af5ffc3cf96b685f398320b35ab75374d62aee0",
+    "results/local-tactical-twin-inventory-2026-11-18-v1/families.json": "e8ad986857bcba0c7b5c71de7ab38123a40cf9449322fcb6423772b41335fd25",
+    "benchmarks/plans/sketch5-native-hidden-history-twins-2026-11-16-v1.json": "7c0db5c0995c336baf8ce0c8ba89f5121a1f89468b031c468a86a53197201f75",
+    "benchmarks/full_belief/inventory_twins.py": "724131d0fd5d97cf4b5b4abdf68dd9fb037fa98b458569890fb5cfce50a26452",
+    "results/local-twin-action-advantages-2026-11-18-v1/cases.json": "618e12b9dc6b70e55843c4b5b7d37049019e18c82104e25cb280e102152b2f6f",
+    "results/local-twin-action-advantages-2026-11-18-v1/selection.json": "ea832f25b527ab754b89960404dd4aebb855af4d9b21686a37d13fcf9ee6b0f2",
+    "results/local-twin-action-advantages-2026-11-18-v1/admission.json": "b19cbe79b04b58684ea27bd0d5ddc3e1a099952a73acdb3293f49676f5e6e960",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-044/black-private.json": "968acf2638adbb82c60c7a5a15243fc11ae0063a75db8edb5e231722c228dc12",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-044/white-private.json": "afe98c829da54a0481b6dfc8b20d43425913c9aa4079ef7d5ba477db59999786",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-044/prefix.json": "f2a3d2837517e57023c2773b9d0de9cc57f87ba78f28c5ac365600bdd5384aca",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-043/black-private.json": "cf20123068cf65b6e44dcb6c2533cf4dd48070e8ef83b3312c45e47c464b0460",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-043/white-private.json": "d4979e0031ad305af98ff8f107d2e53feda676f8bcccccc1e27b7edd32dd6fd8",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-043/prefix.json": "e8421ece11b6c957a90807fe03ceab0360d01a124468592c6bd1ecbfcbcd3b76",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-028/black-private.json": "8eda3a5d6b2b52fdb7d1b8bbd078e1c5ec58f4ca5a43c373f1308ec47a539ea0",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-028/white-private.json": "81ce7c6e139193b4f9e2a8535c88918eaf809aa5f1d015b89964121d92912d94",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-028/prefix.json": "b0d5bad918292b04fd6778bf4aab1e6a6cf47ddcdb8587b59dc8011f178eea35",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-017/black-private.json": "6f4541b464515f8be62b3b8fe748dab91db9d45af694c60f48485be420b49f06",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-017/white-private.json": "b114120ec8a6785fe6ef53b23ba5e2689a0e164f70f4da87a0ee184275407c76",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-017/prefix.json": "9ef3813648d79c0334036c4302501cbe8230469ee741035109be436ff2601a04",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-010/black-private.json": "076f0de4b2f611ea498d8889620282ae5726cb8fe2dffc2e06a0651f6c5c7f86",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-010/white-private.json": "4139771b8e2b285142e40bc64e27e1167ac83e941e476414da87e8943e274300",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-010/prefix.json": "dfbdf73006cfd94714d980e943dbf7f4b89c36c5327a5b6b70204da3f680185d",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-019/black-private.json": "acf1e3285f3348e748133317a4b935938deaab5285af5e8da106932d6af5b19b",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-019/white-private.json": "143362be341f3b6971160258bd0a2de02cfbd8a39fff9f2906526ddd30c44674",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-019/prefix.json": "f3e9580098a78cc58acc098fe841e58afdf912b8b2f86951f5e0f48fcbfb287f",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-026/black-private.json": "71d22cefadc5f9f0fe341e04612d89eebb989c1d99f4c6df384a13609948b931",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-026/white-private.json": "060fba38095801eeda3be10f1f38014d54d0a63f1ccbf9b8e87f66fcac38c27e",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-026/prefix.json": "591b6c597f604d3d148c16eb8ed474083c5e26dd36e1abb6e60b15db132509ab",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-021/black-private.json": "d9c288bf501dd9d1156d9d6b35ccc15392f9b951aca364d52ddf7d17b33497b0",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-021/white-private.json": "dfdd287ea757b546dd4ad2ee11522d73258c60ae75e7433e01dbec8051020f5e",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-021/prefix.json": "6a011243461c78a716f98c80ca2791aca1fc89e6a98c7622d4bb12defd4fad25",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-042/black-private.json": "cf20123068cf65b6e44dcb6c2533cf4dd48070e8ef83b3312c45e47c464b0460",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-042/white-private.json": "8d1799c1bd1d66e752da44b5afb4b0a0ba1591ce34b0d919e31766d6234d3356",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-042/prefix.json": "4c049505c0520b5b8ff8be883ab800c0274848633b0558c428e520dbcf0691d2",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-045/black-private.json": "968acf2638adbb82c60c7a5a15243fc11ae0063a75db8edb5e231722c228dc12",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-045/white-private.json": "54a40cb3f989370272fd8db1daf11fe6c68c3ea0b7d66e2b0089e657925480fd",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-045/prefix.json": "a565db00db624fc5231a86a89a6883cff63c9a2468dd6bc7fc490f762946bb21",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-020/black-private.json": "d9c288bf501dd9d1156d9d6b35ccc15392f9b951aca364d52ddf7d17b33497b0",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-020/white-private.json": "57f89064d94bc576a76a6859d06abea755fda13fac70dd2c7cea851ecabb37e6",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-020/prefix.json": "8fd4cab24a4b8788d87f53070516d7d1ba713d413f2e189194907f74060ab1d3",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-018/black-private.json": "acf1e3285f3348e748133317a4b935938deaab5285af5e8da106932d6af5b19b",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-018/white-private.json": "c451bfc768e4ad7b8efec7676420d86f86e32f4fa5d9647ba43a1c663c2868f5",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-018/prefix.json": "2733e5d40f8f2633a2c21235492a827456fd73ba32842fbf44912859440f93e3",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-027/black-private.json": "71d22cefadc5f9f0fe341e04612d89eebb989c1d99f4c6df384a13609948b931",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-027/white-private.json": "351140d8f5fab7dc6db066682aa1302daf00c352615063323cf1b2f60267810e",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-027/prefix.json": "f993b98f91a127a7f6df14724a70b8bf6badba887ca3a779463b663a94734da1",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-011/black-private.json": "54ac10445a60000466333e840470b98550824478e5545421d183d3ec8dc0c80b",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-011/white-private.json": "4139771b8e2b285142e40bc64e27e1167ac83e941e476414da87e8943e274300",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-011/prefix.json": "34d23620b7677ec07f9e1121bc035e0b8ef518455f03b210ce510bc5d5c3bdc1",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-029/black-private.json": "8eda3a5d6b2b52fdb7d1b8bbd078e1c5ec58f4ca5a43c373f1308ec47a539ea0",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-029/white-private.json": "c71a2848d102b8e9eaad0fa1b795067ff540e68258b124b4a934744dcc8db5de",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-029/prefix.json": "dbf23aae713ae14f2cdc31a8f3403848e891595e3b2062cc08300a48d0f5244b",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-016/black-private.json": "37277ab1b739ea2a4f6ed9c3f6345554cefdb7e32d1dcfc0f48f566ff4ce4878",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-016/white-private.json": "b114120ec8a6785fe6ef53b23ba5e2689a0e164f70f4da87a0ee184275407c76",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-016/prefix.json": "e27e5a528c5d1703bf769776f5f33552f998b9460849ab28eb3cdd9c6dd144b4",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-034/black-private.json": "7fd6cba7b192d4c2c9cf4c39d577a1b494681ae0be4eee01fe287fc8df312deb",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-034/white-private.json": "9387da50b44ee44e1f3f91f1e8e2c574e7b4206e574cde1d7a420268c4f0f4f0",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-034/prefix.json": "3ec5bde8b42c6aa4c7f922449308808e68bb351d42db9f3b59591ba8a15e3abd",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-033/black-private.json": "36348d8186c4caeb678d648406d4a83f8fc3c1d71327ccf3f22108da2efcab10",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-033/white-private.json": "8f6396bdfd8489850fe1d86acd53a51f4690703028cf7177e9b9648737838e55",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-033/prefix.json": "fb7e075ac5b96019aed6fb9c1b81f7a39194d043e23b13104fc38d5e99813602",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-005/black-private.json": "1aae60452be01e3b8b632eabdf9c52a6ab966b7ff7a3a15801afb58f0ff616f9",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-005/white-private.json": "23f6684bda706d106fd00d169489596b3402040d1931496683d3e78bb6ee52f1",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-005/prefix.json": "aca5f798d7dfafb70d67302ea7818d2f77380563544c5bf7898d41139d30f457",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-002/black-private.json": "b291d781fd8d916f117bf576bf9f680c1306aedbb2812902c98100c30b81374a",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-002/white-private.json": "9a8cbdafbadf29cf6082174832b21eee3cc74c98d89437fd7580ea02f447b3f3",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-002/prefix.json": "17280915c3492ab174ff252cebf30c0f60eac15dc02e8028c9801aba666b3717",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-056/black-private.json": "49af307f326facee51720b0486294ce08d5d33b11fd005fac91e56f79881817e",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-056/white-private.json": "add17ee788c12159d4139f777d4fa2d93ffaa1df5ea7bd84fd1b95c361810249",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-056/prefix.json": "c0f1ed2cf6d0e0f83ba748bc84bc7d3e3258307d12355211d6bb1c463918f680",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-051/black-private.json": "3e9eefa74e7e67af6d74ada677cac267f4d03f249b31029bfc242f066cebc70f",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-051/white-private.json": "1bc0bff031077816b68b2387d0a335ec0a61f896585b291252be4e6036b111bc",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-051/prefix.json": "db9e88491cb03f01b0e0030a16e6eff23f8349e7a3824543b73ea478befd8df3",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-058/black-private.json": "79bfe5fcca20847491ddb6457ba500ba664ab48d60b181f2b936278666ccb977",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-058/white-private.json": "8741cb4e28a7d8321c553da7a6ba96d1593c9a9481a055ae28b3388da5e612f8",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-058/prefix.json": "bb0220099ce281f3ccf8a264dcbba8093773c8694380cc3e1e8cbf45c2d6daf9",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-060/black-private.json": "855cecaee4ad7817b5985659516dcb814da7ce24579015080aba7fcec40a9e62",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-060/white-private.json": "09b06fb2c6d100ce095411c02f277c39df3d30b86d73e8c366264738d822991e",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-060/prefix.json": "71782352020c32fed200e98d145c6e5e4f52f28cecb467f8408bc1a1aa864759",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-003/black-private.json": "9e9619dfda4c8f308bd5a27b1ef0f6ef542456958b38bdb48507f54f3c7da2be",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-003/white-private.json": "9a8cbdafbadf29cf6082174832b21eee3cc74c98d89437fd7580ea02f447b3f3",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-003/prefix.json": "11d659316df77908a74474afe077db2e7044a8daf433c74ee1c590791c564e82",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-004/black-private.json": "d1aa3c5f11c6e4c149e7d7f2c5a82d67f993221441483b98f15319e07a3bbe6d",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-004/white-private.json": "23f6684bda706d106fd00d169489596b3402040d1931496683d3e78bb6ee52f1",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-004/prefix.json": "ce5f01e788b48bc9f702d0208ea173ad62facc2c17f1ab843a74755e5dd45aa1",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-032/black-private.json": "57d6c96d68d86b8aceb3e7dbcc4ecba242d04b2aee078d40fd12342a5a165eaf",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-032/white-private.json": "8f6396bdfd8489850fe1d86acd53a51f4690703028cf7177e9b9648737838e55",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-032/prefix.json": "5cecffc2250d47b10d2eefceceeece30ea6a4a10f40971cb495201c28c02ed7c",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-035/black-private.json": "d49c23652462233e0ac5c2153fb6b562eb6af1b307992b3295f1dced1a5e72b7",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-035/white-private.json": "9387da50b44ee44e1f3f91f1e8e2c574e7b4206e574cde1d7a420268c4f0f4f0",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-035/prefix.json": "64e1943b80f627a807a91250204fdcdd136aeac30d524ce7df4f82a8513a70a0",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-061/black-private.json": "205cafaf0af61e45a911d5cbd97e9932181b5e01a88818348e036322815845fd",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-061/white-private.json": "09b06fb2c6d100ce095411c02f277c39df3d30b86d73e8c366264738d822991e",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-061/prefix.json": "d6255f0f8d666998cf098bb8208f8ba7755f115517e12d116333b59bcb3f4e68",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-059/black-private.json": "7c1b9d33fe5a81b9b7f5ba315b610d2b82e32f3bef1a43fe6455d80935851e5f",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-059/white-private.json": "8741cb4e28a7d8321c553da7a6ba96d1593c9a9481a055ae28b3388da5e612f8",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-059/prefix.json": "b65784b815ddbac0368cf74a91741a76e5cc8a33a1aad0968896514d74f16aee",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-050/black-private.json": "1bc2eeea28d1c1125c212c28be323aeaf61c28100a67fffc35b63c280bbfb1b4",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-050/white-private.json": "1bc0bff031077816b68b2387d0a335ec0a61f896585b291252be4e6036b111bc",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-050/prefix.json": "54e592a2166870933ac06528edfdbf39bce2b511ce4d86732761104d8908db37",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-057/black-private.json": "49af307f326facee51720b0486294ce08d5d33b11fd005fac91e56f79881817e",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-057/white-private.json": "962b766d8ef3c6cd14511d3acc5701fef64f66ec922639df2f41363d1768dca7",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-057/prefix.json": "ff2dac33503ccf3cc6558765bfb770379629fa3c68beab4776a9e665fd4ab785",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-013/black-private.json": "8883cda7d7ac08a70902513043312b839e6e21328ad42a0734755180c90258d8",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-013/white-private.json": "95df5357d8e400807cf11c1946724e3856327c8c6f3ee4473bb68f4a985d15c3",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-013/prefix.json": "cbbed16864b652267638fa57cf83c64dfd8b58806a2b621b2b225dd39c25e8f7",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-014/black-private.json": "dcc97bdc29737e288bfb856da0bf29ac43d2cfa88ededed63d7360d7887dae70",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-014/white-private.json": "4bca076a41c492b43b0d25fd1ee792fd7952fd1f54fab90485790dfac0a8018c",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-014/prefix.json": "33cc8a6bb9c50360de2491b99182bfe3136385866b2fdaaa6291c5a46d95d714",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-022/black-private.json": "05c4d3268920c71df1d91842874fd68e9088ec855db7f49fee079169588a535a",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-022/white-private.json": "bc075de0c7e5ac10278b4d15229278fc6b5e588556c93502489152674b80925c",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-022/prefix.json": "d81eb039c686833b5906e7184386eea6274c805d41fb061a697b1ec7f1f0d281",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-025/black-private.json": "53e4ea20294cc2c227fd639e231a10cf293c95905aa77ae254a221408a7a7de3",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-025/white-private.json": "4f231ac0c101aca1179614b7b84b481fc3d0a3abfc2cac51d5c841a8208f1a7b",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-025/prefix.json": "bd4ec1d7c36b73361f40f478b1444a36d4a0c6501fa53d6f5b5618fb30ef22cd",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-049/black-private.json": "53b59fc1c01a6d9c4560136b3196d5d5d70207e049ecd0926638b2f054baf04f",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-049/white-private.json": "7fa61c97a3dc3c3c7148819294845355405abb30b6a2eb6fc50578aa548e801d",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-049/prefix.json": "0ebba2a7cabf3e5bcf50f30e79b3a84455fc8db9e4ef00bb5f491ea698ad7613",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-040/black-private.json": "b5d522cb083ed46a78570d029914078578288dfdb0e75c2952ed2feb3da7b3c0",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-040/white-private.json": "6e8a2571bd1c49602c4b36fc3cfeef668b95fc93ec39b702f380bc2c2991b3fc",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-040/prefix.json": "bd1ac07a06b4b8facb45f94213149ac8ab917a3e1ae1e3bc0dba6239cb64035b",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-047/black-private.json": "d418e86157c7cc5229d0c98183aac513b6abeb1f54c6c94d004634b02f87bc7d",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-047/white-private.json": "05ee1bd3cdda8e915589842f4c382ee5b32ed336cab89afa457c8be30ec98760",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-047/prefix.json": "2c5f709189f9af5f3120c093887229e833ef8025feffe1ad59bc1581a17f879c",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-024/black-private.json": "53e4ea20294cc2c227fd639e231a10cf293c95905aa77ae254a221408a7a7de3",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-024/white-private.json": "ed3fb7bac413e3cc11d991e69ef9b75cdef84ba03d4058c07a60191ba15836ee",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-024/prefix.json": "2407de8a7c21f1a72dc531547c26438f1c06885f11d5db55192d67ce342a8ea3",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-023/black-private.json": "05c4d3268920c71df1d91842874fd68e9088ec855db7f49fee079169588a535a",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-023/white-private.json": "07747d4c3cec9a6458f4b628e4044fa3d85512e85896eb478756bff9eead6ac6",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-023/prefix.json": "ce2dc98724801d25852aee55a4e62c2bf67cf026e295c8cc267712be108337d2",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-015/black-private.json": "dcc97bdc29737e288bfb856da0bf29ac43d2cfa88ededed63d7360d7887dae70",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-015/white-private.json": "595f160ae731747bba1b4c544a277af4b0f30edd78fa6134c9c9d40ef65661a1",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-015/prefix.json": "20dd9453d3e426d1f9bbb6c47fa92840313322b0d357c163f87ebf9a519b52b1",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-012/black-private.json": "8883cda7d7ac08a70902513043312b839e6e21328ad42a0734755180c90258d8",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-012/white-private.json": "23b2c709ca1ec9eaa1fa89702bfa9527aa03873c12092003867ab42470f374ec",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-012/prefix.json": "eba7cb438cc54b276226120b5c98fa5f5394ba6475de1791271c55a5c1b465ee",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-046/black-private.json": "7572fc7a3c327d6fee4c04bd397271871f8b5be0780f1a92e40bd84b0ccff481",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-046/white-private.json": "05ee1bd3cdda8e915589842f4c382ee5b32ed336cab89afa457c8be30ec98760",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-046/prefix.json": "07aa3a5e95f01324020a4e923c1c690c319dd6d8d005c4c53ee3d3ca36c69f13",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-041/black-private.json": "775fa84081bd04b0c2816d99c036d669ec86709a2e9f85b1aeac97acff65b64b",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-041/white-private.json": "6e8a2571bd1c49602c4b36fc3cfeef668b95fc93ec39b702f380bc2c2991b3fc",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-041/prefix.json": "fcf94dd12425546a7c353d05f174a3552f85b2a0edbd0b0a542d92c3e457cd52",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-048/black-private.json": "361529a101a86fbe866b498a68a7f8feac932f72b4c32681fa52fe6d617aa32c",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-048/white-private.json": "7fa61c97a3dc3c3c7148819294845355405abb30b6a2eb6fc50578aa548e801d",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-048/prefix.json": "5d6f20d5e45fb098156fd1c04e78c38a8fbddc0289a08def180ca9953f6494bd",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-052/black-private.json": "262bd29e025c750f06c209c755dbe1f19ec5aebab00af36a040bbd61ec98fa39",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-052/white-private.json": "f8ef27e8023318212b403e9737676139a90d739abe6d843ef8b0bd04841e8e04",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-052/prefix.json": "59e1bdef128310b798b43dbf4f7414bb2003afab21cdf2242c80b6717e097780",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-055/black-private.json": "8dbde3f61a1a94d98ad6e994e29b330c2f5fb230d928c83324ad49d810f96e00",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-055/white-private.json": "fb893f170b3d9513a93ffb01939db95d1d582cd659202c7fa4b60b2324dc9c06",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-055/prefix.json": "d32239c3bba09f636990eb7605227d4bb88e187903a0154c07e3d8a08a9d3311",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-063/black-private.json": "c4d21da1178d32fecf650340d3d29ca61fea4c43a55efe94d16d9aa178870c98",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-063/white-private.json": "e213b31e559069be9d83c4a0ee5526276c215bef656b7e54706a6b5b0f121fed",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-063/prefix.json": "1fe48186cb1561f356b95d4d6fc0fa32883d5fcc864576d1b850753e61386ee2",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-030/black-private.json": "f2a0c77a9b71e9aa34362c7564c5a056aaea9357e3c11c9d1798cae0aae851f1",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-030/white-private.json": "b2fddf932722ed0f13cb6bc4a4753152b0128a75da2e82e432b2e44012cb810c",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-030/prefix.json": "21598c026cba1c214fa6c34308a8fda7fb91e3fbc57fae7e95e23d09f26ad66f",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-037/black-private.json": "c2b9254fc2c3ba83d57d60f7b4e5bfe84ae3f0eda9f1cf0d6ba43bd6e8ae52f1",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-037/white-private.json": "4b6d8793dc29f786fa8419dc8698cf26363141659fad84765d624b573fe1b6e5",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-037/prefix.json": "458079349ff2b0ce7d682f69c1a64bb0363a8b7bc19d19a6882db7c3f494543f",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-008/black-private.json": "01e2bc6a2fed565e0b2985a7cd74675ba4f88eea774021f9a6a8381dcc64ccea",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-008/white-private.json": "f9b407a3b97489602d6c839f0f71a04a385de675d78cec0078edcebd49d6b730",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-008/prefix.json": "cb183ae5a9f16f85bd128fe3ffcd23e1979b413559c29e2618549e3b9438ac5a",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-001/black-private.json": "6c7feaaa7975a5c90e8ac288af6a6c349a0da0e73ded6ab0466a5c4b0f989e72",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-001/white-private.json": "8add852ea71e6ee2d772551d24b728dadc56eb9cfb3170032ff606f108e3bbee",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-001/prefix.json": "f2bdadf1c25a3fe8c9d4c5f65a09fb1ba05e603af04dd44ec48a8064060f7e06",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-006/black-private.json": "440d199b33a8223609f320c5a79c92cd45f70f39615e87de756740df0037f7b0",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-006/white-private.json": "c810a292f93d672854aff4b1c672288bf546f7f8e5409aaa674ed3baaceaa8cd",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-006/prefix.json": "df1cb00d810cd5cb2c2e51f26a02d93d14fbf39fc5de8215790bd08267b9e951",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-039/black-private.json": "142fc840ae34d3694e6d87219a5a66890fdd9fbbc10f2284e7e65fee611f288d",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-039/white-private.json": "d2e9cb882909f19206cdec7fcbf4195db08f40b5e95510dbff04e2ffcf930095",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-039/prefix.json": "e7957c67cc2da58cf0732b3bf77cc676cce3b23242664f943e932e010adf80a6",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-062/black-private.json": "9b0cfb06b3fb125ae553b0e4b639eb711e0bf3b2b69089e8abcbb9a4a74a5465",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-062/white-private.json": "e213b31e559069be9d83c4a0ee5526276c215bef656b7e54706a6b5b0f121fed",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-062/prefix.json": "5763795871b08be382c9c47312985412f6b1337dcf211ab4b8c416c2c2865446",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-054/black-private.json": "8dbde3f61a1a94d98ad6e994e29b330c2f5fb230d928c83324ad49d810f96e00",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-054/white-private.json": "1039d5d78482c62f30aa6b84ff3bf75ce3116b2b51e4d27d67756e8bcd556ef4",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-054/prefix.json": "32ef2edc35b7d79a8d6d6288c3da5668d2f536992eadf884b328ea53cc335fd2",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-053/black-private.json": "262bd29e025c750f06c209c755dbe1f19ec5aebab00af36a040bbd61ec98fa39",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-053/white-private.json": "a2b850a1a46862a3e8f7db497b160d89ea424f09669de235357463c21924f527",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-053/prefix.json": "be7436464407a8e4cbc4798202a3789eefb05ac5b90ee048a0b9ee5e3f3a7794",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-007/black-private.json": "399df28a1f1e6639ede4a6ef38e58d6c1c00229db6e9210717df3b4d8c3a56ff",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-007/white-private.json": "c810a292f93d672854aff4b1c672288bf546f7f8e5409aaa674ed3baaceaa8cd",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-007/prefix.json": "b39af11828efc6e8ede0c9bf2f868abaaf5098dfb00a61b3815f67d89a859402",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-038/black-private.json": "142fc840ae34d3694e6d87219a5a66890fdd9fbbc10f2284e7e65fee611f288d",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-038/white-private.json": "9a89b37abc681381f9b065ca7ac5926000cfaad39f7e05ed7d9a071a16398fca",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-038/prefix.json": "8b13b7054fe8fe3e5e8650d9329c0084556fc9910ebb6eb123f1d44272761a2e",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-000/black-private.json": "51b311f33a18abdaedb43266e180cf548fff5c6315d972fd72f4f8ed55967801",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-000/white-private.json": "8add852ea71e6ee2d772551d24b728dadc56eb9cfb3170032ff606f108e3bbee",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-000/prefix.json": "927bc0a626e0c52db191a90601bb2067f89fd9329b343af7a6aa5509942a9fa6",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-036/black-private.json": "c2b9254fc2c3ba83d57d60f7b4e5bfe84ae3f0eda9f1cf0d6ba43bd6e8ae52f1",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-036/white-private.json": "62ab1bc475f716aaff8fec6ffa2a39424fc986f1379562ce308616aaeae3b094",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-036/prefix.json": "ae37beebe99e4bb8838bae14cb929242a00d259aca72cc80d5941bf5e7f41a95",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-009/black-private.json": "63b9486297ef54163ec77a9ae1d5b84c7e9784147468cce55fc62ea733d8d773",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-009/white-private.json": "f9b407a3b97489602d6c839f0f71a04a385de675d78cec0078edcebd49d6b730",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-009/prefix.json": "0f91764daeb93f69d4ca17e980ebb3961352cec34ec9065b5bd6d539cbc6f5b6",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-031/black-private.json": "f2a0c77a9b71e9aa34362c7564c5a056aaea9357e3c11c9d1798cae0aae851f1",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-031/white-private.json": "5f126f65e224d3cb7ae5cfd8fb7087c1444f9bdc5f368b8310bb17f796a7db31",
+    "results/local-twin-action-advantages-2026-11-18-v1/decision-031/prefix.json": "62b89a0851aa23d6b7a67ec772a82d415f185c65981335797904595d2869028a",
+    "benchmarks/plans/sketch5-twin-action-advantages-2026-11-18-v1.json": "1b23b125d5352e2d99924284475084c0fc703953a7db1256c10e8748c1a08c97",
+    "benchmarks/full_belief/twin_remainder.py": "dfb491e40cdbe78c0231e9e799e6b6e00d4fa2e2f0f1a78fb5756a60fae8f89a",
+    "results/local-twin-action-ranker-2026-11-18-v1/stopped-v1.json": "148834ad65f8e3cdb712733f3442117f35738a5b6ba69e6db67d66277ee9dc4e",
+    "benchmarks/full_belief/twin_ranker_design.json": "f01621a62674405092332871179e41eedbd5cb4e3f0229e01f3a70668730961a",
+    "results/local-twin-action-ranker-2026-11-18-v1/sealed-choices.json": "0a809da8d88c5c6718b3e51670a69c4afdf81d063ce03c422777a0ab2b114e36",
+    "results/local-twin-action-ranker-2026-11-18-v1/seal.json": "7348c00b6721cbf13026f28d67a8e0c06d3d591e8460745d5378e01f1fee87b9",
+    "results/sketch5-twin-action-advantages-2026-11-18-v1/progress.jsonl": "13c86aa1bfeb1afecbf3f2d16d00364e06537397c1245a6b6c5b4299c52c36ba",
+    "results/sketch5-twin-action-advantages-2026-11-18-v1/failure.json": "48ec20b49b8721337d082d518721265410c5412f01931c4cfcf0e85e16a4f1bf",
+    "results/sketch5-twin-action-advantages-2026-11-18-v1/branch-0066/black/stderr.txt": "024aee9b0ad425c29537c13a80e76a10144c3320f25f011f1e8b9e53ac0a9097"
+  },
+  "parentProtocol": "benchmarks/plans/sketch5-twin-action-advantages-2026-11-18-v1.json",
+  "stopAudit": "results/local-twin-action-ranker-2026-11-18-v1/stopped-v1.json",
+  "unstarted": [
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269,
+    270,
+    271,
+    272,
+    273,
+    274,
+    275,
+    276,
+    277,
+    278,
+    279,
+    280,
+    281,
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    288,
+    289,
+    290,
+    291,
+    292,
+    293,
+    294,
+    295,
+    296,
+    297,
+    298,
+    299,
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330,
+    331,
+    332,
+    333,
+    334,
+    335,
+    336,
+    337,
+    338,
+    339,
+    340,
+    341,
+    342,
+    343,
+    344,
+    345,
+    346,
+    347,
+    348,
+    349,
+    350,
+    351,
+    352,
+    353,
+    354,
+    355,
+    356,
+    357,
+    358,
+    359,
+    360,
+    361,
+    362,
+    363,
+    364,
+    365,
+    366,
+    367,
+    368,
+    369,
+    370,
+    371,
+    372,
+    373,
+    374,
+    375,
+    376,
+    377,
+    378,
+    379,
+    380,
+    381,
+    382,
+    383,
+    384,
+    385,
+    386,
+    387,
+    388,
+    389,
+    390,
+    391,
+    392,
+    393,
+    394,
+    395,
+    396,
+    397,
+    398,
+    399,
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409,
+    410,
+    411,
+    412,
+    413,
+    414,
+    415,
+    416,
+    417,
+    418,
+    419,
+    420,
+    421,
+    422,
+    423,
+    424,
+    425,
+    426,
+    427,
+    428,
+    429,
+    430,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438,
+    439,
+    440,
+    441,
+    442,
+    443,
+    444,
+    445,
+    446,
+    447,
+    448,
+    449,
+    450,
+    451,
+    452,
+    453,
+    454,
+    455,
+    456,
+    457,
+    458,
+    459,
+    460,
+    461,
+    462,
+    463,
+    464,
+    465,
+    466,
+    467,
+    468,
+    469,
+    470,
+    471,
+    472,
+    473,
+    474,
+    475,
+    476,
+    477,
+    478,
+    479,
+    480,
+    481,
+    482,
+    483,
+    484,
+    485,
+    486,
+    487,
+    488,
+    489,
+    490,
+    491,
+    492,
+    493,
+    494,
+    495,
+    496,
+    497,
+    498,
+    499,
+    500,
+    501,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508,
+    509,
+    510,
+    511
+  ],
+  "pilots": [
+    73,
+    71,
+    70,
+    91
+  ],
+  "diagnostic": "Finish only the original 442 untouched interventions after the failed V1 stopped, preserving all 70 prior attempts. Count branch 66 as missing and report worst/best counterfactual points (paired choices of the same action share the same potential outcome). All choices/thresholds and stochastic seeds remain sealed. Report segment-wise work and consider combined results descriptive only. No eligibility for a playing checkpoint. Stop new admissions at the first infrastructure, forfeit or wire failure in this supplement; drain participants, count and preserve errors. A fresh validation must independently qualify a player.",
+  "resourceChange": "Serialize startup with one shared permit before either process is created, leave all startup/turn/game deadlines intact. Cap at 24 independently pinned four-logical-CPU lanes to reduce contention. Four previously unattempted private branches across both colors and defenders must pass replay before the remaining registered branches."
+}

@@ -1,0 +1,138 @@
+{
+  "id": "sketch5-selfplay-foundation-2026-11-10-v2",
+  "output": "results/sketch5-selfplay-foundation-2026-11-10-v2",
+  "status": "registered foundation correctness/throughput diagnostic; not dispatched",
+  "hypothesis": "A standalone private-history recurrent policy can be simulated and replayed faithfully at useful batched throughput, without explicit belief enumeration.",
+  "authorization": "User requested a new architecture including RL self-play and authorized useful Sketch5 CPU/GPU compute. This is a bounded implementation preflight under that scope.",
+  "runner": "benchmarks/selfplay_foundation/preflight.py",
+  "flags": [
+    "--plan",
+    "benchmarks/plans/sketch5-selfplay-foundation-2026-11-10-v1.json"
+  ],
+  "precedingStudy": {
+    "jobId": "sketch5-tactical-refresh-safety-2026-11-09-v3",
+    "output": "results/sketch5-tactical-refresh-safety-2026-11-09-v3",
+    "reviewBeforeDispatch": true,
+    "noAutomaticFollowOnStrength": true
+  },
+  "resources": {
+    "profile": "Existing remote_worker --gpu-pilot; new authorized study, no historical attacker runner",
+    "gpuUuid": "GPU-f0b57ac4-0f17-b0ce-950e-bbcc657db849",
+    "gpuAllocatorGiB": 8,
+    "aggregateRssWatchdogGiB": 32,
+    "cpuAffinity": [
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255
+    ],
+    "gpuAdmission": "Registered GPU must have no compute process, <=256 MiB used and <=5% utilization; no alternate device or process eviction.",
+    "locks": [
+      "source",
+      "compute",
+      "gpu"
+    ],
+    "nice": 10
+  },
+  "wallSeconds": 1800,
+  "runtime": {
+    "python": ".venv-attacker-v1/bin/python",
+    "freezeFile": "results/sketch5-attacker-v2-2026-10-26/environment.txt",
+    "freezeSha256": "caa38ee57f806fdf793b1e72ce449b951786371757fc897cf8e920c7075cf24a",
+    "installOrModifyEnvironment": false
+  },
+  "modelSeed": 74810301,
+  "paritySeed": 74810401,
+  "parityDecisions": 128,
+  "parityTolerance": 0.0003,
+  "unitDiagnosticSeeds": [
+    74810001,
+    74810101,
+    74810201
+  ],
+  "simulationSeedStart": 74810501,
+  "stepsPerStream": 512,
+  "workerOrders": [
+    [
+      1,
+      2,
+      4,
+      8
+    ],
+    [
+      8,
+      4,
+      2,
+      1
+    ]
+  ],
+  "fixedWorkRule": "Exactly eight identical seed streams under every worker count; intentional fixed-work reproducibility/scaling test, not rerolled strength games. Same trace hash required across configurations.",
+  "rolloutSeedStart": 74810600,
+  "policyBatches": [
+    1,
+    16,
+    64
+  ],
+  "policyPliesPerEnvironment": 128,
+  "diagnosticGate": [
+    "All private stream, legality, recurrence, return/gradient contracts pass",
+    "Strict CPU/GPU max logprob/value/hidden error <=3e-4",
+    "Fixed-work stream hashes match across all allocations",
+    "Every sampled move legal; all policy outputs finite; rollout cuts never assigned game draws",
+    "All source/environment hashes unchanged; resource and wall budget respected"
+  ],
+  "selectionRule": "No strength selection. Report all throughput configurations and use measured throughput to preregister the two-seed training pilot. Untrained policy scores are not evidence of learning.",
+  "stoppingRule": "Stop on any correctness, resource, privacy, dependency or provenance failure. Preserve all partial evidence; no automatic rerun, seed replacement or training launch.",
+  "futureTrainingSeedsReserved": false,
+  "strengthGames": 0,
+  "trainingUpdates": 0,
+  "defaultChanged": false,
+  "arenaUpload": false,
+  "hashes": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/selfplay_foundation/preflight.py": "6e468dc059ec531419839752d2799042595166db354b25e3f8ba3a7f2cdcb583",
+    "benchmarks/selfplay_foundation/sim_probe.py": "80af215022c27feda3b0e7d7cfd282251d2b1903fdebb816e43138dc0ee91087",
+    "research/selfplay/__init__.py": "1b18956dcd32ce5c03b9ff25bc10a268b630829038104b889711b41e0897cb36",
+    "research/selfplay/collect.py": "a3f5cc91a1ce7b62fbb98254fe0300ef05528e7b82dfd7bc5fbc1cd89ec22f4b",
+    "research/selfplay/environment.py": "39fb98268027e3ca5788a5f9641e7e671962c8722fccca9301395d9f9c3cd783",
+    "research/selfplay/model.py": "dffeae7614d6c70e8defb20ce7cc1f3f132bea07742b4f6ec187811d7c0bc590",
+    "research/selfplay/optimization.py": "8cebe0be47c77e60e16f3595651c786487cccacb858b5278574133b907ce8016",
+    "research/selfplay/private.py": "72896c5219fc228ce8d7e9841f5ae1b05ec2ce5c1abe463002881f5ff46518fb",
+    "research/selfplay/returns.py": "348730fb4e3b70d97de4bdd35868790e8d7a18695c0f22c2c5dd3cebbf7468fd",
+    "scripts/remote_compute.py": "c9801993c8c40286cfde37a7c4f820953a2d80e8f28b44a4da76e9ad6f9f8e53",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "tests/test_selfplay_foundation.py": "b20c70977c1e1c1d1db56dfcf30735ddad1f9183dd40c8a8ac63c4c45e4e75d9",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a"
+  },
+  "dispatchCommand": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=10s",
+    "1800s",
+    ".venv-attacker-v1/bin/python",
+    "-u",
+    "benchmarks/selfplay_foundation/preflight.py",
+    "--plan",
+    "benchmarks/plans/sketch5-selfplay-foundation-2026-11-10-v2.json"
+  ],
+  "outerTimeoutRule": "GNU timeout enforces the registered 1800 second wall cap; retain timeout/partial evidence, no restart.",
+  "supersedes": {
+    "plan": "benchmarks/plans/sketch5-selfplay-foundation-2026-11-10-v1.json",
+    "sha256": "cba51686ff1b0eb7221d960f5422ae5ac7a8c2e31b8c558c90074e5e0d82be29",
+    "priorDispatched": false,
+    "reason": "Pre-execution source audit found missing action coordinates; explicit canonical square embeddings avoid aliasing visually identical destinations under different remembered threats. No model was trained and no prior diagnostic ran."
+  }
+}

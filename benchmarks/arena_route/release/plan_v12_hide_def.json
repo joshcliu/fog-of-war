@@ -1,0 +1,50 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-08",
+ "id": "arena-route-v12-hide-def-2026-12-08-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-mr2",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponent": "release/v12-def: v12-rc9's files with FOW_OPENING_LINES=0 by default, playing in the fog.",
+ "arms": {
+  "R11": {
+   "env": {}
+  },
+  "H6": {
+   "env": {
+    "FOW_LEAF_HIDE": "0.06"
+   }
+  },
+  "GG": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_WEIGHT_TOP": "0",
+    "FOW_ROOTS_EVEN": "0.5",
+    "FOW_GADGET_KL": "0.15"
+   }
+  },
+  "GH6": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_WEIGHT_TOP": "0",
+    "FOW_ROOTS_EVEN": "0.5",
+    "FOW_GADGET_KL": "0.15",
+    "FOW_LEAF_HIDE": "0.06"
+   }
+  }
+ },
+ "pairsPerArm": 150,
+ "firstSeed": 2950000001,
+ "question": "Does a charge at the leaves for each own man the opponent sees (FOW_LEAF_HIDE=0.06, a third of a pawn a man) gain points in whole games, under rc11's settings (H6 against R11) and under rc12's (GH6 against GG)?",
+ "rationale": "Written at 23:35 UTC on 2026-12-08 before any game. In Greek Gift's own 296 positions their move lowers the number of their men in the opponent's view by 0.078 on average and ours by 0.02 with the same information (the one clear difference in thirteen features). On that bench the worker's dormant hide term moves our choice toward theirs with the dose: 0.01 -0.034, 0.03 -0.047, 0.06 -0.054, with the cost by the full-sight engine unchanged (0.108 against the reference's 0.113 at 0.06). By the rule registered at 16:25 UTC a dose reaching -0.05 without raising the cost by more than 0.03 goes to a game screen. The term was played before only at 0.006 and 0.01 (v7 to v9 days), with nothing. Across whole arena games Greek Gift does not hide more than other teams, so the prior is low.",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5. Runner: src/runner.py. Starts when the earlier-builds queue ends (src/after-field.sh), 44 lanes.",
+ "stoppingRule": "Play all 1,200 games; arms interleaved by pair. Stop for review on any worker failure or forfeit. Speed rule: the opponent's speed over games started in the last ten minutes under 1,100 expansions per search second on two readings in a row stops the runner until the load falls.",
+ "reading": "Per arm: points with an interval, failures, clocks. H6 minus R11 and GH6 minus GG on shared pairs with paired intervals. Mechanism, read whatever the scores (src/study_sight.py --level): the share of the candidate's men the opponent sees, plies 20-79, per arm; the term is doing in games what it did on the bench only if that share is lower than its reference's by a point or more.",
+ "selection": "An arm at +5 or more over its reference with an interval clear of zero, and with the mechanism shown, earns 200 fresh pairs against both yardsticks before anything is packaged. An arm at -5 or less with a clear interval is a loss. Otherwise the hide term is closed at this dose and no further dose is played. Nothing is packaged from this screen.",
+ "limits": "One opponent of our own family. 150 pairs resolve about seven points. The bench positions are Greek Gift's, reached by their play, not ours."
+}

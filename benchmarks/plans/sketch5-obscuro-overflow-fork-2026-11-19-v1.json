@@ -1,0 +1,62 @@
+{
+  "original": "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1/obscuro",
+  "stockfish": "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14",
+  "resources": {
+    "maximumWorkers": 32,
+    "reserveGiB": 32,
+    "rssGateGiB": 8,
+    "placementSampleSeconds": 1
+  },
+  "python": ".build/misty-system-allocator-v1/venv/bin/python",
+  "id": "sketch5-obscuro-overflow-fork-2026-11-19-v1",
+  "output": "results/sketch5-obscuro-overflow-fork-2026-11-19-v1",
+  "origins": 96,
+  "firstSeed": 1798511000,
+  "safetySeed": 1798510000,
+  "remoteHashes": {
+    "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1/obscuro": "1b1460439a4e2476bd664f1093a311f306e132551fccb2d43caa87d2b8dee965",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14": "165241d4bd9ba53b28a24b2469e329cd3eed5fdbda7abbb16856ab136f60db37"
+  },
+  "hashes": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/resources.py": "5170949181b74fc761a7790b0921b4359bdd6a5c826c7091d841c83bd5f7e334",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/guard_monotonic_games/run.py": "14720a68ffff88f40b0f199d10307cedf2fc679713774e86e626b91e0ca1b798",
+    "benchmarks/misty_capacity_early/terminal_review.py": "7e1fae68e1e20c64255e5d885b1e46208466703b7d368ce49f3f5f5b9869bb8e",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "8cf05519572bfa83ee92d0f5526991dabeddbead821e38961ff578911f86df6a",
+    "benchmarks/misty_rules_baselines/turn_isolation.py": "5b6493429af9657dd1d338585839aba6d187110a0b3f7fba1bf87709af4514c0",
+    "benchmarks/paper_clock/package.py": "e9c8dac387ba090ca4d666f441e30289188bcef4c34117e9d9823d6cdbd0162e",
+    "benchmarks/paper_clock/study.py": "7eebd9cb237d2254278d79dbbb0d5fc6c22c298b74d34de71729311d693a19ff",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/misty_thp/launch.py": "0b23eca5763ffe0f8e3f1cf2e25b925b3aa982a0a8e64998f00096789bb3e3b3",
+    "vendor/mit-starter/baseline.py": "b2b9bfcde789a7c8bd86badd2c0c34d7cc243a8df1a1d75276acabd569498c3d",
+    "benchmarks/overflow_fork/family.py": "2190327f9c7d1cddc5b21522c0c2fe0addd2cc5c35dd1a511f772419f3075aa0",
+    "benchmarks/overflow_fork/host.cpp": "48ae9238b43157330b313cb45028dbda1148e11ac26afce3b1e29ac0019c0c91",
+    "benchmarks/overflow_fork/study.py": "95b6e1713d1e4f980376bc43f6a22f09fb205ce9f618594fffb3fb323189272b",
+    "native/adaptive.hpp": "0db5070d9c6c3946a6a0744ae3009c2af8aea438c3c5976d113993f56faa51bb",
+    "native/belief.cpp": "e86f193d5a10ea86e1bc485b932da3024df7881a9ee074ad6749c188959b21a4",
+    "native/fog_evaluator.hpp": "7883fd18a9c7a5e96a77f6284529a8cf72fa47c7377f97c2070600ac9147eb7d",
+    "native/fog_evaluator_tests.cpp": "64b08334ca89d1757e027e5d028460e124a58e3f0499e9c2c8392581eb3a8e18",
+    "native/knowledge.hpp": "1fbd73bbb525307567632ff83761c6179f63493004cd95e763c503ced65abf98",
+    "native/obscuro.cpp": "16132cdf4bcc27641f9adc1ddabb837626e9372f85280c31711a9f0d0d53d90a",
+    "native/runtime.hpp": "ab1574882336c34f3b59a0e545779352367f2ac4b604deed4fbeeee7ce6ff30d",
+    "native/sampling.hpp": "632ff968bf4bcbc6aeaf8db2166b03e77795f7908d094b9b826758b27885c6e9",
+    "native/search.hpp": "f52c7bde012b5187ec2b22030ebeb7309c255fdf5a4447bd7fb548c42b4cb5a5",
+    "native/tests.cpp": "5915857f2f5bb1fd7642c7b765ba4d91e32979223625b35df5fa7a6238593ef8",
+    "native/threat_search.hpp": "e6c330c0eca092dec2837852d62487dbd9f014a8405587b08e9604ca4697064c",
+    "native/threat_search_tests.cpp": "fdab404fcd5092b6bb731052ace6ce42dbdc65075d0139806820f0b571d815ed"
+  },
+  "design": {
+    "benchmark": "Arena Fogitos v5. Reference mode, paper-v2, carried tree, 256 target roots, one-second search, exact until 4M compatible positions, SF14, native source and frozen binary pinned.",
+    "unit": "96 distinct prespecified natural v5 mirror games, White seed s, Black s+1000000. At the first private update of either seat with 4,000,001 distinct compatible boards, clone both native agents and in-flight enumerator before sampling. Score the first overflowing seat. Log every nontrigger and failure. No historical forcing, new seeds, or replenishment.",
+    "treatment": "Only focal overflow retention changes, 262144 vs 524288 at first and subsequent overflows. Both forked copies get identical priority salt. Full smaller-sample digest checked against prefix of larger first sample when both return. Opponent cap/retention fixed. Clock 180+2. Clone board, full histories, repetition counts, both clocks, pending observations, tree, evaluator caches, random streams. Stop and relaunch all external Stockfish subprocesses in both arms at the fork, clearing their internal TT symmetrically. Clocks pause for lab cloning, engine restart and the other continuation only. A single charged prefix and fully charged continuation (including larger enumeration and recording the move).",
+    "resources": "Up to 32 independent origins on disjoint two physical cores/four hardware threads, arms sequential on same lane, deterministically randomized assignment of width to first continuation. No pondering. Per-family 8 GiB process-tree RSS watchdog. Same-family outcomes correlated; timed search may diverge after fork.",
+    "preflight": "Frozen binary fixed-work move parity for both seats over eight plies. Low-cap positive controls with equal widths and different widths, compare fork signatures and nested board digests. Equal-width fixed-work continuations must match all moves/reasons. These controls contribute zero strength games.",
+    "analysis": "Report conditional paired points, rescue/slip outcome transitions, paired 10000-resample interval by origin, each-side forfeits with focal belief-empty/clock attribution, activation denominator. Score real forfeits. A next independent full-game confirmation is supported only with at least 20 forks, positive lower 95% bound and no increase in focal forfeits. No checkpoint promotion here.",
+    "stop": "No outcome-dependent stopping. Halt new admissions on infrastructure, fork mismatch, digest mismatch or administrative 800-ply horizon. Preserve workers and all failed records. Do not reroll. Conditional sample may be small."
+  }
+}

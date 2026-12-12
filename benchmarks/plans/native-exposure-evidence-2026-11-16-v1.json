@@ -1,0 +1,11 @@
+{
+  "id": "native-exposure-evidence-2026-11-16-v1",
+  "output": "results/local-native-exposure-evidence-2026-11-16-v1",
+  "source": "results/sketch5-full-menu-search-games-2026-11-16-v1",
+  "filter": "results/local-private-move-filter-2026-11-16-v1/model.npz",
+  "filterSha256": "efb379023407d23fe8dd6678a72b2727b4fdb6ee17cd3e9e82a4cd5c86553eb4",
+  "scope": "All 48 native-arm normal games (24 each against release and Resolve), candidate's seat only. Use delivered observations, previous own moves and the existing candidate's private score and risk table. Enumerate original legal choices independently. Produce private per-move proposals before evaluating the true board. Count missing or incomplete native logs; retain original move when missing. Prior cohorts have been inspected; this is retrospective diagnostics, not strength or independent validation.",
+  "question": "Does the large gain of an exact simulator shield in the non-search player transfer to opportunities that release search actually misses? Among native losses distinguish unavoidable on the actual board, capture alternatives close in search value, high estimated private danger, and private-rule errors on earlier surviving decisions. Measure calibration and availability of both native and learned estimates.",
+  "rule": "Predeclared private test uses complete signed native move scores and all-world guard counts. Require the original move to have risk >=0.25 in both the private recurrent estimate and the native sample. Among alternatives that have retained score at least the original minus .2 and are supported on every audited guard world, require both estimated risks <=0.05. Choose the highest scored eligible alternative, with UCI tie-break. The oracle reads true labels only after sealing private recommendations, reporting best surviving alternatives inside and outside the original score band. Report actual immediate king losses avoided and introduced on the archived positions; subsequent game score is unknown. No new strength matches unless >=3 averted, zero introduced, changes against both defenders and no integrity errors.",
+  "resources": "Local, read-only historical audit under CPU compute slot, up to four workers. No replays downloaded, no games rerun, no flag or release changes."
+}

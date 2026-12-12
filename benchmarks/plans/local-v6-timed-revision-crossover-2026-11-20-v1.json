@@ -1,0 +1,14 @@
+{
+  "id": "local-v6-timed-revision-crossover-2026-11-20-v1",
+  "study": "results/local-v6-timed-revision-2026-11-20-v1",
+  "output": "results/local-v6-timed-revision-2026-11-20-v1/independent-repeats.json",
+  "parentSha256": "5cbe5ad116bb592c428ce3ae57608b6a48bc76ced1ae1e9420c7bf226e5f9aab",
+  "time": "2026-11-21T02:29:47.605651+00:00",
+  "registeredAfterFilesPerRepeat": [
+    17,
+    0
+  ],
+  "design": "Supplemental comparison registered after the first replay started and before seeing any result or running the second replay. Within one replay a measured boundary is shared between early movement and later revision. Rank openings by movement or cross-board spread in one threaded replay, score their later revision in the other, then reverse. Same private histories and seed. Report how often the exact candidate pair agrees. Require >=18 usable openings and on each fold positive movement Spearman and >=.02 advantage over both high-spread and overall mean later revision. This is a position-level transfer diagnostic. No chess-point inference.",
+  "script": "benchmarks/v6_search_allocation/paired_timed_revision.py",
+  "scriptSha256": "945839b3ed7932c3d25780bdd637b90f99e3c32af52b0ef93ebe67fa26edf4db"
+}

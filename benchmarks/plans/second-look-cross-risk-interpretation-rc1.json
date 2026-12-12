@@ -1,0 +1,6 @@
+{
+  "study": "sketch5-compiled-second-look-synced-2026-11-14-rc3",
+  "timing": "Rule frozen before inspecting the renewed run’s scores or actions. RC1 disagreements and earlier guard failures were available to design the rule.",
+  "selector": "Use the move chosen by the second completed search only when it differs from the first and its immediate king exposure is strictly lower than the original move on both 32-root samples. Otherwise keep the first. Judge both moves on the same worlds in each independent sample. Verify legality and private view with the referee. Save the complete private choices before reading true board labels.",
+  "interpretation": "Report all usable comparisons, switches and actual immediate king exposures on switched turns. This is a small exploratory use of the same feasibility cases. No affirmative live promotion from these numbers. Require fresh validation with independent paired continuations or games before recommending a new playing default."
+}

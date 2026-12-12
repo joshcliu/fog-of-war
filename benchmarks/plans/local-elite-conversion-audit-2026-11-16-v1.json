@@ -1,0 +1,14 @@
+{
+  "id": "local-elite-conversion-audit-2026-11-16-v1",
+  "output": "results/local-elite-conversion-audit-2026-11-16-v1",
+  "origins": "results/local-elite-precedents-2026-11-16-v1/selection.json",
+  "collection": "data/public-top20-2026-11-13-v3/manifest.json",
+  "model": "results/sketch5-public-prior-foundation-2026-11-12-v2/current-95110001.json",
+  "oracle": "results/local-private-forcing-attacks-2026-11-15-v1/forcing.so",
+  "scope": "Every post-opening decision, ply >=12, in the same held-out 60 public games of the named top-five player. Given only observations and its past actions, make the frozen neural prediction. Then audit actual played and neural moves, against a uniform-legal expectation, on the physical board. Preserve automatic Fog of War terminal and repetition rules. Count immediate king losses and available one-move plans forcing a victory by the end of the opponent reply. Verify every proposed win with the Python referee. Identify whether any immediately winning enemy attacker was already visible in the actor's pre-move observation.",
+  "interpretation": "Paired physical audit of single moves on expert trajectories. Neither the real board nor the adversary's action is available at decision time. A top-five move can be strong for reasons unrelated to the measured tactical outcomes. Same 60 positions supply the distinct terminal reference study. No tuning, rerolling or promotion from this diagnostic.",
+  "resources": {
+    "host": "local",
+    "workers": 3
+  }
+}

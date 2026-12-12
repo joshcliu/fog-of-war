@@ -1,0 +1,36 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-11",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-mm",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc17",
+ "id": "arena-route-modelled-opponent-rc17-2026-12-11-v1",
+ "opponent": "release/v12-rc17, the live arena build (v14), as packaged",
+ "arms": {
+  "MM15": {
+   "env": {
+    "FOW_MODEL_MIX": "0.15"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-mm"
+  },
+  "MM30": {
+   "env": {
+    "FOW_MODEL_MIX": "0.3"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-mm"
+  }
+ },
+ "pairsPerArm": 100,
+ "firstSeed": 3016000001,
+ "question": "Does letting the tree's opponent play part of its moves as real fog players do (Farsight's search idea) add to the live build?",
+ "rationale": "Registered 03:55 UTC on 2026-12-11 before any game. The twin leg of v12mix-def (100 games an arm on rc15, read 03:51 UTC) gave MM15 +11.0 [-1.5, +24.0] and MM30 +9.0 [-4.0, +22.0] over rc15, whose 38.0% there is low for it (44.5% in v12fv-def), so about half of that is the likely size; MM30 without the slip term read -2.5. Worker fast93 is fast92 with one repair the learned values need: the move model reads the engine's own leaf values, on which it was fitted. The package is v12-rc17's settings on fast93; with FOW_MODEL_MIX unset it plays as rc17.",
+ "resources": "Up to 62 lanes on Sketch5 after runs/final has ended; speed rule (src/queue-mm.sh).",
+ "stopping": "All 400 games. In place of a separate smoke, after the first 12 rows the host script stops for review if any game failed, or if a saved search shows no modelled nodes, warm roots or no learned leaves. It also stops under the speed rule (opponent under 1,100 expansions per search second over at least 20 games, six readings in a row), recorded as an early stop.",
+ "reading": "First moves by arm and colour; the mechanism (modelMix and modelNodes, cold roots, fogLeaves, iterations, clocks, memory); then scores against the live build by arm and colour with paired 95% intervals, and the difference between the arms.",
+ "decision": "The better arm is packaged as rc18 if it scores 54% or more against rc17; on a tie within one point the smaller share (MM15) is taken. If neither reaches 54%, nothing is packaged. Reported with its interval: 200 games an arm resolve about six points, and the better of two is flattered."
+}

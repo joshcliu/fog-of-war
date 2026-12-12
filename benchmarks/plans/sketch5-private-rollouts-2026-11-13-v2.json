@@ -1,0 +1,329 @@
+{
+  "id": "sketch5-private-rollouts-2026-11-13-v2",
+  "status": "registered",
+  "registeredAt": "2026-11-14T00:47:44.779573+00:00",
+  "python": ".venv-attacker-v1/bin/python",
+  "resourceProfile": "learning-rss-v1",
+  "runner": "benchmarks/private_rollouts/study_v2.py",
+  "output": "results/sketch5-private-rollouts-2026-11-13-v2",
+  "wallSeconds": 1800,
+  "workers": 16,
+  "cpus": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "gpus": [],
+  "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so",
+  "contractSeed": 2111235001,
+  "rationale": "Qualify a reusable private-policy rollout and anytime action-value interface after failed imitation models. Explicit analytic continuation policies isolate simulator, information, averaging and interruption semantics before any learned-value or playing claims.",
+  "objective": "Exact finite-horizon expected terminal reward under the declared two-action private policy; live cutoff reward is exactly zero. No claims about the eventual whole-game value or a Nash equilibrium.",
+  "cases": "24 synthetic declared distributions,12 each color,8 positive-weight worlds each,4 templates crossed with3 enemy-piece types. Selection only checks same deciding private context, live legality and uniqueness; never conditional outcome or value. Horizon4/6,up to4 candidates including analytic baseline support. No public replay downloads or archived holdout reuse.",
+  "continuation": "Private current/previous observation,known own rights,last own move and ply. Explicit capture/promotion/anti-reversal score selects top2,probabilities.75/.25. No hidden state/opponent memory/clock in policy. Physical rules/repetition are exact and separately owned by simulator.",
+  "comparison": "Exact native-backed recursion vs independent Python course-referee recursion, then common-world/common-random-tape sampling at32/128/512 balanced rounds with3 fresh seeds. Nested prefixes are coupled diagnostics, not independent game outcomes. Deliberately clairvoyant physical max/min control also changes continuation policy; it is not a pure information-only ablation.",
+  "mechanicsGate": "Zero illegal/private-legal mismatches; exact native/Python moves,views,keys,outcomes,castling through attack,EP,promotion,threefold/fifty-move and160 random transitions. Hidden-world policy invariance and hidden-field rejection.64 uninterrupted rounds equal resumable seven-unit slices exactly; no partial-round publishing. Sampled-history adapter replay matches both private streams. Any exception stops.",
+  "diagnosticGate": "24 complete cases; all exact native/reference values differ<1e-12. At least8 nonflat cases(range>=.1) and one clairvoyant-control difference>.01.512-round RMSE<=.08 and<=.8*32-roundRMSE; mean exact action regret<=.04,worst<=.25. Cold-start cumulative CPU p95 128rounds<=1s and512<=4s. All gates before separately registered authentic-history rollout diagnostic. No automatic games.",
+  "resources": "16 pinnedCPU workers32-47 under parent compute/source locks, no GPUs. Existing immutable Linux native rules library. Bounded1024physical-statecache percase; policy private context is never cached by physical board.64GiB aggregateRSSwatchdog1800seconds.120second fixed-work ceiling percheckpoint; preserves failure artifacts.",
+  "stoppingRule": "No rerolls,outputoverwrites,posthocseedselection or gate changes. Stop on infrastructure/provenance/semantic failures. Failed diagnostic prevents further automatic phases. No training,arena upload,default change,publishing or release changes.",
+  "releaseSha256": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d",
+  "jobs": [
+    {
+      "index": 0,
+      "caseSeed": 2111234001,
+      "sampleSeeds": [
+        2111236001,
+        2111236002,
+        2111236003
+      ],
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so",
+      "output": "results/sketch5-private-rollouts-2026-11-13-v2/cases/case-00"
+    },
+    {
+      "index": 1,
+      "caseSeed": 2111234002,
+      "sampleSeeds": [
+        2111236011,
+        2111236012,
+        2111236013
+      ],
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so",
+      "output": "results/sketch5-private-rollouts-2026-11-13-v2/cases/case-01"
+    },
+    {
+      "index": 2,
+      "caseSeed": 2111234003,
+      "sampleSeeds": [
+        2111236021,
+        2111236022,
+        2111236023
+      ],
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so",
+      "output": "results/sketch5-private-rollouts-2026-11-13-v2/cases/case-02"
+    },
+    {
+      "index": 3,
+      "caseSeed": 2111234004,
+      "sampleSeeds": [
+        2111236031,
+        2111236032,
+        2111236033
+      ],
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so",
+      "output": "results/sketch5-private-rollouts-2026-11-13-v2/cases/case-03"
+    },
+    {
+      "index": 4,
+      "caseSeed": 2111234005,
+      "sampleSeeds": [
+        2111236041,
+        2111236042,
+        2111236043
+      ],
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so",
+      "output": "results/sketch5-private-rollouts-2026-11-13-v2/cases/case-04"
+    },
+    {
+      "index": 5,
+      "caseSeed": 2111234006,
+      "sampleSeeds": [
+        2111236051,
+        2111236052,
+        2111236053
+      ],
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so",
+      "output": "results/sketch5-private-rollouts-2026-11-13-v2/cases/case-05"
+    },
+    {
+      "index": 6,
+      "caseSeed": 2111234007,
+      "sampleSeeds": [
+        2111236061,
+        2111236062,
+        2111236063
+      ],
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so",
+      "output": "results/sketch5-private-rollouts-2026-11-13-v2/cases/case-06"
+    },
+    {
+      "index": 7,
+      "caseSeed": 2111234008,
+      "sampleSeeds": [
+        2111236071,
+        2111236072,
+        2111236073
+      ],
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so",
+      "output": "results/sketch5-private-rollouts-2026-11-13-v2/cases/case-07"
+    },
+    {
+      "index": 8,
+      "caseSeed": 2111234009,
+      "sampleSeeds": [
+        2111236081,
+        2111236082,
+        2111236083
+      ],
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so",
+      "output": "results/sketch5-private-rollouts-2026-11-13-v2/cases/case-08"
+    },
+    {
+      "index": 9,
+      "caseSeed": 2111234010,
+      "sampleSeeds": [
+        2111236091,
+        2111236092,
+        2111236093
+      ],
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so",
+      "output": "results/sketch5-private-rollouts-2026-11-13-v2/cases/case-09"
+    },
+    {
+      "index": 10,
+      "caseSeed": 2111234011,
+      "sampleSeeds": [
+        2111236101,
+        2111236102,
+        2111236103
+      ],
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so",
+      "output": "results/sketch5-private-rollouts-2026-11-13-v2/cases/case-10"
+    },
+    {
+      "index": 11,
+      "caseSeed": 2111234012,
+      "sampleSeeds": [
+        2111236111,
+        2111236112,
+        2111236113
+      ],
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so",
+      "output": "results/sketch5-private-rollouts-2026-11-13-v2/cases/case-11"
+    },
+    {
+      "index": 12,
+      "caseSeed": 2111234013,
+      "sampleSeeds": [
+        2111236121,
+        2111236122,
+        2111236123
+      ],
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so",
+      "output": "results/sketch5-private-rollouts-2026-11-13-v2/cases/case-12"
+    },
+    {
+      "index": 13,
+      "caseSeed": 2111234014,
+      "sampleSeeds": [
+        2111236131,
+        2111236132,
+        2111236133
+      ],
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so",
+      "output": "results/sketch5-private-rollouts-2026-11-13-v2/cases/case-13"
+    },
+    {
+      "index": 14,
+      "caseSeed": 2111234015,
+      "sampleSeeds": [
+        2111236141,
+        2111236142,
+        2111236143
+      ],
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so",
+      "output": "results/sketch5-private-rollouts-2026-11-13-v2/cases/case-14"
+    },
+    {
+      "index": 15,
+      "caseSeed": 2111234016,
+      "sampleSeeds": [
+        2111236151,
+        2111236152,
+        2111236153
+      ],
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so",
+      "output": "results/sketch5-private-rollouts-2026-11-13-v2/cases/case-15"
+    },
+    {
+      "index": 16,
+      "caseSeed": 2111234017,
+      "sampleSeeds": [
+        2111236161,
+        2111236162,
+        2111236163
+      ],
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so",
+      "output": "results/sketch5-private-rollouts-2026-11-13-v2/cases/case-16"
+    },
+    {
+      "index": 17,
+      "caseSeed": 2111234018,
+      "sampleSeeds": [
+        2111236171,
+        2111236172,
+        2111236173
+      ],
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so",
+      "output": "results/sketch5-private-rollouts-2026-11-13-v2/cases/case-17"
+    },
+    {
+      "index": 18,
+      "caseSeed": 2111234019,
+      "sampleSeeds": [
+        2111236181,
+        2111236182,
+        2111236183
+      ],
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so",
+      "output": "results/sketch5-private-rollouts-2026-11-13-v2/cases/case-18"
+    },
+    {
+      "index": 19,
+      "caseSeed": 2111234020,
+      "sampleSeeds": [
+        2111236191,
+        2111236192,
+        2111236193
+      ],
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so",
+      "output": "results/sketch5-private-rollouts-2026-11-13-v2/cases/case-19"
+    },
+    {
+      "index": 20,
+      "caseSeed": 2111234021,
+      "sampleSeeds": [
+        2111236201,
+        2111236202,
+        2111236203
+      ],
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so",
+      "output": "results/sketch5-private-rollouts-2026-11-13-v2/cases/case-20"
+    },
+    {
+      "index": 21,
+      "caseSeed": 2111234022,
+      "sampleSeeds": [
+        2111236211,
+        2111236212,
+        2111236213
+      ],
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so",
+      "output": "results/sketch5-private-rollouts-2026-11-13-v2/cases/case-21"
+    },
+    {
+      "index": 22,
+      "caseSeed": 2111234023,
+      "sampleSeeds": [
+        2111236221,
+        2111236222,
+        2111236223
+      ],
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so",
+      "output": "results/sketch5-private-rollouts-2026-11-13-v2/cases/case-22"
+    },
+    {
+      "index": 23,
+      "caseSeed": 2111234024,
+      "sampleSeeds": [
+        2111236231,
+        2111236232,
+        2111236233
+      ],
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so",
+      "output": "results/sketch5-private-rollouts-2026-11-13-v2/cases/case-23"
+    }
+  ],
+  "hashes": {
+    "research/private_rollouts.py": "ac43de4db94386157fcd19ae343e354241610fc54744e1693a5c655fa97b2886",
+    "research/history_particles.py": "6770d58cde43bb2dfc3a9ac7ff8e29d0e067abb654ff15f80ab0f0227a515b72",
+    "research/history_particles_native.py": "83c53493482d7677a2448a9abfe0be28e172a908ad7612803ebe5159b0058b5f",
+    "benchmarks/private_rollouts/study_v2.py": "649e366bfd6f608d22e9d91c3f9d9cd35359be96acefbe3e7b278f449742fa35",
+    "benchmarks/belief_value/data.py": "29c91cc6d1fe788b2798f50a28368eb8ad40fb53f3b9dcfcd370a2f3d67df2f1",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a",
+    "native/belief.cpp": "d789935cbb2547f8891666b8b1a7577d0209d31287ae6c4ae13e1ffb66f5ede0",
+    "benchmarks/history_particles/native_kernel_v2.cpp": "84c8d343117c72e878f00117766500976c2303241601bf0e815c7718a47ce61e",
+    "scripts/remote_compute.py": "112bd791485553e156bcf5163007792442579292b33de94cf2461e6d7b9a113d",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "scripts/remote_private_rollouts_v2.py": "32f560ffc3f0c071f914545701c2b5186b81a4807b5af30cb4ce4662017f25f0",
+    "scripts/remote_private_rollouts_status_v2.py": "b5b0263cd12a653846ff3848b32cb30f8be2315f66eb0ef8e21affa3e277c35f",
+    "scripts/learning/private_rollouts_worker_v2.py": "ee1412a0dd6e02abab4c263e22f802fa09afb76f4801301815da11592ee927d2",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "results/sketch5-history-native-2026-11-13-v2/history_rules.so": "e240dad251c401e89118cb342a7af26e78f19e816ab795e08261677cf67111c0",
+    "results/sketch5-history-native-2026-11-13-v2/build.json": "abf61f8f89ae9a4008c74b6cf769ede3a6acab95c45f88d73b752d343b9e8a4c"
+  },
+  "repair": "V1 stopped on private-context equality in synthetic fixture construction. Placement on an empty pawn diagonal changes visibility. V2 rejects any placement whose recomputed root observation differs, before storing it. A direct pawn-diagonal visibility regression is added. Core rollout engine, metrics and gates unchanged; all cases and random tapes use fresh seeds. V1 artifacts and source remain immutable."
+}

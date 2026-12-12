@@ -1,0 +1,26 @@
+{
+  "id": "sketch5-opponent-slip-build-2026-11-14-rc1",
+  "registeredAt": "2026-11-14T20:14:02.352253+00:00",
+  "status": "registered",
+  "runner": "benchmarks/opponent_slip/build.py",
+  "output": "results/sketch5-opponent-slip-build-2026-11-14-rc1",
+  "preflightSeed": 115300001,
+  "rustBase": ".build/misty-5ba2c31-v1",
+  "python": ".build/misty-system-allocator-v1/venv/bin/python",
+  "parent": "results/sketch5-fogitos-v5-release-2026-11-07-v1/fogitos-v5.zip",
+  "parentSha256": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d",
+  "hashes": {
+    "benchmarks/plans/opponent-slip-search-rc1.json": "8c9acd4d556113f560ad14db84bf8fd60e3045fb1145294923d31eb490ed59f8",
+    "benchmarks/opponent_slip/native.py": "da10290a23392c3f2d9d170ceb95f1375beb4cd814abfce12b9a79a51287116a",
+    "benchmarks/opponent_slip/playing.py": "d64732bdea02e7c1ecd08f42fdfcdf7ce74c0db29faa1b3ae7021c836f62447b",
+    "benchmarks/opponent_slip/build.py": "f3adfbe48257fe7feb043550e1003680280a3a80ac625891234114c1ec9171d8",
+    "benchmarks/opponent_slip/qualify.py": "b481f9fbe22fcd302a4160ab03b7891ee9e7860d56bd720c8540f37b6ce24856",
+    "benchmarks/misty_counterfactual_repair/checks.py": "d42b52e1cfa4eee9eb1e042d6b2ab53b5d83e88483a5872de757420eb86db48f",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "scripts/remote_compute.py": "112bd791485553e156bcf5163007792442579292b33de94cf2461e6d7b9a113d",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c"
+  },
+  "plannedGameSeeds": "See opponent-slip-search-rc1. Advance only from complete Linux qualification."
+}

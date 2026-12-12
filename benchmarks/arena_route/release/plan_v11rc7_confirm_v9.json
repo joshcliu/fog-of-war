@@ -1,0 +1,28 @@
+{
+  "registeredAt": "2026-11-29",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors. Natural starts. Fresh seeds, used in no earlier study.",
+  "id": "arena-route-v11-rc7-confirmation-vs-v9-2026-11-29-v1",
+  "question": "Fresh-seed check: how does packaged v11-rc7 score against release candidate v9-rc3 at the arena clock?",
+  "rationale": "The owner's v11 milestone: a packaged build that scores at least 60% against submitted v10 with the interval above 50%, and does no worse than v10 against v9-rc3, v8 and v7. v10-rc19 with belief repair (as v11-rc2) and engine values in the belief update. Screens against v10-rc19 on the same worker through the environment: 64.1% over 32 games and 59.4% over 53 games for these settings (two screens stopped early), against 48.4% over 31 games and 52.6% over 400 games (v11-rc2) without the engine values. A deep check of the chosen move on the heaviest boards cut the value given up on recorded arena decisions by a third but cost about nine points in the same screen, and is left out. Here: no worse than v10-rc19, which scored 64.2% [58.5, 69.8] over 200 games with the same settings through the environment.",
+  "intervention": "The packaged release candidate v11-rc7 exactly as it would be uploaded: its launcher's own defaults, no environment overrides. v10-rc19's worker, tables and settings plus: belief repair when no tracked board fits (FOW_BELIEF_REPAIR=1), engine values for the 2,000 heaviest boards in the belief update (FOW_ENGINE_TOP=2000, worker fast46).",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc7",
+  "arms": {
+    "v11": {
+      "env": {}
+    }
+  },
+  "opponent": "Release candidate v9-rc3 as uploaded by the owner (arena v9).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v9-rc3",
+  "pairsPerArm": 100,
+  "firstSeed": 2726100001,
+  "stoppingRule": "Play all 200 games.",
+  "reading": "Points with a paired bootstrap interval; wins, draws, losses; failures by side; lowest and final clocks; peak memory; belief-update seconds.",
+  "limits": "The opponent is our own older bot. 200 games resolve about seven points either way."
+}

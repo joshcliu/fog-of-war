@@ -1,0 +1,43 @@
+{
+  "registeredAt": "2026-11-29",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in both arms. Natural starts. Fresh seeds, used in no earlier study.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc13",
+  "id": "arena-route-clock-phase-h2h-2026-11-29-v2",
+  "question": "Does moving clock from the first ten moves to moves 11 to 40 gain against the same build with today's clock (arm T2), and does also running the clock down further gain more (arm T3)?",
+  "rationale": "Seconds a move by the mover's move number in the top-20 teams' 1,128 games against each other: Fogitos 6.9 (moves 1-10), 4.9 (11-20), 3.6 (21-30), 2.7 (31-45), 2.3 (46-60), with a median 72 s unused at the end; Greek Gift 5.7, 7.3, 5.9, 4.1, 2.4 with 15 s unused; Team 319 3.8, 6.9, 6.6, 5.5, 2.8 with 12 s. We think longest in the opening, when little is unknown, and shortest in the stretch that decides games: from level material at ply 60 Greek Gift scores 80%, Knight Vision 69%, Farsight 67% and we 52%, while every team converts a three-point lead about 90% of the time. An earlier arm that only spent the clock faster (reserve 20, share 14, same front-loaded shape) showed +4.1 [-2.1, +10.5] in the v11 screen. Added before any game was played (v2), at the owner's question whether we could run the clock down to about 10 s: in 118 arena games against top-20 teams v10 ended with a mean 77 s (median 72, 5th percentile 60) and never forfeited on time in 200 listed arena games, while Greek Gift ends with a median 15 s and never went below 12 s in 138 games. But our time use has spikes that Greek Gift's does not: the longest single move of a game is 8 s at the median, 16 s at the 95th percentile and once 53.5 s (a belief update), and one game dipped to 4 s even from today's reserve. So T3 lowers the level the clock settles at to about 36 s, not 10.",
+  "intervention": "release/v11-rc13 with FOW_SEARCH_EARLY_TURNS=10, FOW_SEARCH_CAP_EARLY=3.5, FOW_SEARCH_CAP=6, FOW_CLOCK_SHARE=12 (reserve stays 30): 3.5 s a move for ten moves, then 6 s until about move 26, then (clock - 30) / 12, which settles near 54 s left instead of 70. Arm T3: the same with FOW_SEARCH_CAP=6.5 and FOW_CLOCK_RESERVE=12, which settles near 36 s left.",
+  "arms": {
+    "T2": {
+      "env": {
+        "FOW_SEARCH_EARLY_TURNS": "10",
+        "FOW_SEARCH_CAP_EARLY": "3.5",
+        "FOW_SEARCH_CAP": "6",
+        "FOW_CLOCK_SHARE": "12"
+      }
+    },
+    "T3": {
+      "env": {
+        "FOW_SEARCH_EARLY_TURNS": "10",
+        "FOW_SEARCH_CAP_EARLY": "3.5",
+        "FOW_SEARCH_CAP": "6.5",
+        "FOW_CLOCK_SHARE": "12",
+        "FOW_CLOCK_RESERVE": "12"
+      }
+    }
+  },
+  "opponent": "Release candidate v11-rc13 as packaged (engine values with doubled terms, attack credit 0.3).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc13",
+  "pairsPerArm": 100,
+  "firstSeed": 2758000001,
+  "stoppingRule": "Play all 400 games; arms interleaved by pair.",
+  "reading": "Points with a paired bootstrap interval (50% is no effect), failures and time forfeits, lowest and median final clock, seconds a move by stage.",
+  "selection": "An arm at 55% or more with no time forfeits and a lowest final clock above 10 s goes into the next candidate; between two such arms the one with the higher lowest clock unless the other is clearly ahead.",
+  "limits": "200 games: about seven points either way; both sides are our own bot."
+}

@@ -1,0 +1,248 @@
+{
+  "brain": "results/local-v7-alias-attack-private-replay-2026-11-27-v1/parent/brain",
+  "engine": "results/arena-openings-v1/reference/assets/stockfish14",
+  "model": "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model",
+  "particles": 48,
+  "panel": 6,
+  "id": "local-v7-private-shadow-forks-2026-11-27-v2",
+  "output": "results/local-v7-private-shadow-forks-2026-11-27-v2",
+  "reader": ".build/local-v7-shadow-reader-20261127-v2/brain",
+  "test": [
+    {
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100051-v7-white/replay.json.gz",
+      "family": "e2e4 g8h6",
+      "seat": "white",
+      "prefixSeed": 3378100001,
+      "shadowSeed": 3378600001
+    },
+    {
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100051-v7-black/replay.json.gz",
+      "family": "e2e4 g8h6",
+      "seat": "black",
+      "prefixSeed": 3378102049,
+      "shadowSeed": 3378602049
+    },
+    {
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100053-v7-white/replay.json.gz",
+      "family": "d2d4 g8f6",
+      "seat": "white",
+      "prefixSeed": 3378104097,
+      "shadowSeed": 3378604097
+    },
+    {
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100053-v7-black/replay.json.gz",
+      "family": "d2d4 g8f6",
+      "seat": "black",
+      "prefixSeed": 3378106145,
+      "shadowSeed": 3378606145
+    },
+    {
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100054-v7-white/replay.json.gz",
+      "family": "c2c4 f7f6",
+      "seat": "white",
+      "prefixSeed": 3378108193,
+      "shadowSeed": 3378608193
+    },
+    {
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100054-v7-black/replay.json.gz",
+      "family": "c2c4 f7f6",
+      "seat": "black",
+      "prefixSeed": 3378110241,
+      "shadowSeed": 3378610241
+    },
+    {
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100055-v7-white/replay.json.gz",
+      "family": "e2e3 c7c5",
+      "seat": "white",
+      "prefixSeed": 3378112289,
+      "shadowSeed": 3378612289
+    },
+    {
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100055-v7-black/replay.json.gz",
+      "family": "e2e3 c7c5",
+      "seat": "black",
+      "prefixSeed": 3378114337,
+      "shadowSeed": 3378614337
+    },
+    {
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100057-v7-white/replay.json.gz",
+      "family": "c2c3 f7f6",
+      "seat": "white",
+      "prefixSeed": 3378116385,
+      "shadowSeed": 3378616385
+    },
+    {
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100057-v7-black/replay.json.gz",
+      "family": "c2c3 f7f6",
+      "seat": "black",
+      "prefixSeed": 3378118433,
+      "shadowSeed": 3378618433
+    },
+    {
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100058-v7-white/replay.json.gz",
+      "family": "f2f3 c7c5",
+      "seat": "white",
+      "prefixSeed": 3378120481,
+      "shadowSeed": 3378620481
+    },
+    {
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100058-v7-black/replay.json.gz",
+      "family": "f2f3 c7c5",
+      "seat": "black",
+      "prefixSeed": 3378122529,
+      "shadowSeed": 3378622529
+    },
+    {
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100060-v7-white/replay.json.gz",
+      "family": "e2e4 b7b5",
+      "seat": "white",
+      "prefixSeed": 3378124577,
+      "shadowSeed": 3378624577
+    },
+    {
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100060-v7-black/replay.json.gz",
+      "family": "e2e4 b7b5",
+      "seat": "black",
+      "prefixSeed": 3378126625,
+      "shadowSeed": 3378626625
+    },
+    {
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100061-v7-white/replay.json.gz",
+      "family": "e2e4 d7d5",
+      "seat": "white",
+      "prefixSeed": 3378128673,
+      "shadowSeed": 3378628673
+    },
+    {
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100061-v7-black/replay.json.gz",
+      "family": "e2e4 d7d5",
+      "seat": "black",
+      "prefixSeed": 3378130721,
+      "shadowSeed": 3378630721
+    },
+    {
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100062-v7-white/replay.json.gz",
+      "family": "f2f3 c7c6",
+      "seat": "white",
+      "prefixSeed": 3378132769,
+      "shadowSeed": 3378632769
+    },
+    {
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100062-v7-black/replay.json.gz",
+      "family": "f2f3 c7c6",
+      "seat": "black",
+      "prefixSeed": 3378134817,
+      "shadowSeed": 3378634817
+    },
+    {
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100063-v7-white/replay.json.gz",
+      "family": "e2e4 b8c6",
+      "seat": "white",
+      "prefixSeed": 3378136865,
+      "shadowSeed": 3378636865
+    },
+    {
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100063-v7-black/replay.json.gz",
+      "family": "e2e4 b8c6",
+      "seat": "black",
+      "prefixSeed": 3378138913,
+      "shadowSeed": 3378638913
+    },
+    {
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100064-v7-white/replay.json.gz",
+      "family": "b1c3 e7e6",
+      "seat": "white",
+      "prefixSeed": 3378140961,
+      "shadowSeed": 3378640961
+    },
+    {
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100064-v7-black/replay.json.gz",
+      "family": "b1c3 e7e6",
+      "seat": "black",
+      "prefixSeed": 3378143009,
+      "shadowSeed": 3378643009
+    },
+    {
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100065-v7-white/replay.json.gz",
+      "family": "g2g4 d7d6",
+      "seat": "white",
+      "prefixSeed": 3378145057,
+      "shadowSeed": 3378645057
+    },
+    {
+      "source": "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100065-v7-black/replay.json.gz",
+      "family": "g2g4 d7d6",
+      "seat": "black",
+      "prefixSeed": 3378147105,
+      "shadowSeed": 3378647105
+    }
+  ],
+  "ownTurns": [
+    4,
+    7
+  ],
+  "seed": 3379200011,
+  "design": "First 12 unused paired opening families from the v7-v7 archive. Four forced plies occurred before enrollment. For each original mover, replay its own private observations, bank, and archived own moves. On own turns 4 through 7 obtain ordinary v7 choice and read-only root menu from release-source at four fixed rounds. Compare all menu moves on up to six weighted complete compatible paths, maintained at a maximum of 48. Only if a legal alternative gives the modeled opponent the same view and menu as the original may it receive credit for converting that same v7 reply into a king loss. Query actual v7 on that defender path; abstain on refusals. Use a common shadow seed scheme and fixed 180s hypothetical bank. Multiply capture difference by the remaining utility upside from the native cached value and deduct the larger of native solver cost, native leaf cost and zero. Reject moves that increase root immediate loss mass or reduce native immediate win mass; also reject new immediate king exposure relative to a nonterminal native successor on any checked private path. Choose the maximum positive net gain with deterministic tie break. Forced starts and emergencies are ineligible. Seal the first changed move and query receipts for each game before reading future labels. No further intervention on that origin.",
+  "evaluation": "Independently replay both sides on the frozen-source Mac v7 worker to the sealed prefix under the same seeds. Require reproducible ordinary choice and full fixed-work prefix receipt including roots, strategy and iterations; charge archived post-decision bank equally. Play both branches to terminal at four fixed refinement rounds. Audit both replay files and forbid forfeits or incomplete trajectories. Unchanged origins contribute zero only to paired differences. Record conditional points, every win/draw/loss, improvements and regressions, paired 95% interval over color-paired opening families. These are off-clock mechanism tests. A time-charged Linux comparison is separate.",
+  "gate": "All 24 starts accounted for and no operational failures. At least 4 changed origins and all-start gain of at least 5 percentage points with lower paired 95% bound above zero qualifies for a separately frozen timed test. No reroll or performance claim from activation. Stop on source, legality, receipt, clock or worker errors.",
+  "resources": "Mac under local compute slot, sequential origins. No changes to release. No target-reply model training.",
+  "pins": {
+    "benchmarks/plans/local-v7-private-shadow-forks-2026-11-27-v1.json": "123e0909f3fb024397e7984aaf770ae4d31e61bc1a6c16b8d049fe0b47bee600",
+    "results/local-v7-private-shadow-forks-2026-11-27-v1/failure-review.json": "cd44195e9b2ecabc8e30c2d031c7553792acc17d0dc48bb9f6f318cb8222bf0c",
+    "benchmarks/v7_shadow_reply/repair.py": "2c03e7345654a4c620613027bd527252bb53be9ef84f92aa271593c722311546",
+    "benchmarks/v7_shadow_reply/verify_reader.py": "430c8d01c55f74edcffadd1674f495992f8b27839784a08ffedd1ea0055c39c3",
+    "benchmarks/v7_shadow_reply/build_reader.py": "afe4087ce9efc27bacc16cf531ed7790166b71029be1ce88b912cf27be8e0a26",
+    "benchmarks/v7_shadow_reply/menu_support.hpp": "a5204c8b352564f40329019b18d66d69e9583f8e073d6ec786f53e17a95a7676",
+    "benchmarks/v7_shadow_reply/fork_check.py": "5b2112e755e197d85bb4425b089525c9f4bddd227a5a6bc3eb9bf2e33c344225",
+    "benchmarks/v7_shadow_reply/selector.py": "36c1de9c0d20304a2639fdb2b64f46e744f10d2ab20613edc81e0cffe22b387e",
+    "benchmarks/v7_shadow_reply/forecast.py": "c31a55591afeff4e783ab16669ebc4dfde1d3ceca57eb6ed39971c84a30bd2c1",
+    "benchmarks/v7_shadow_reply/study.py": "983a21e9391a0bb1d51ae90a224d1d061b0d9f2a40a106453e5f9e7611551e42",
+    ".build/local-v7-shadow-reader-20261127-v2/brain": "6a6de5740b5ca54f062b6c1b2bc48141aa3fc39bdb305b6a8921e5dcd2160c17",
+    "results/local-v7-alias-attack-private-replay-2026-11-27-v1/parent/brain": "14b4db3dc4ff3a2b1d6ba3872724433476f9f7086de17b5b10d5e67424d8a8d8",
+    "results/arena-openings-v1/reference/assets/stockfish14": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7",
+    "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400048-v7-white/replay.json.gz": "e812786b592841e79e5fb138410baf5599b8c5ae0127b2c31d2f2b96828157b1",
+    "benchmarks/v7_target_response/menu.hpp": "a8557326a79d22b4126dae526421275ec99ab0fa860a9924dbe0ac2e8d2e5b11",
+    "benchmarks/greek_gift_model/expert_choice_study.py": "9d12e0c58ec735e5436c74d93060a2342c8687925b2c19322bfeac2e3faf485f",
+    "benchmarks/v7_alias_attack/local_check.py": "736ec31f90045eb503e7dc39c6b5c8fdd1ee6bbe8730c80e1299ea0efe895b7c",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model/1.npz": "d10d54f560b08b2fd8f2a4b109b1ec9e7d9cb112caa8a30858b6d22ac2c46002",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model/0.npz": "430364bd44217dc6ec5fdbf24b6b7d2ce55b02c81c52b95ac90f0b66ff6d71a0",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100051-v7-white/replay.json.gz": "b5da8c6999370b1c9fed785eafafaf4eeba958ca3e47fc0c5308e41a66c09b4a",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100051-v7-black/replay.json.gz": "bef6044ffa0d78bf03767e1788bb794de56551d32f80eab710374e79d59af9ff",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100053-v7-white/replay.json.gz": "5e20bae49278a19e03cb12091cf9b3174190d74746529aff1a0bfbc7473d96a7",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100053-v7-black/replay.json.gz": "6660741753dc73aef9941572269816fe2d7a25c4391262cc4d0a6d169102a035",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100054-v7-white/replay.json.gz": "7006d8cd63928fd54f8eee6f222b69f8fcce3f82934f667678d82c07fe5f72f5",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100054-v7-black/replay.json.gz": "af756a4ab934efc4b422fc9ce5d4b49aa8a0c74a696a6ebdba4b1c244ae34a46",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100055-v7-white/replay.json.gz": "0cbd9ea0227140766102e29366400a477ed8678ebea5b708a9b2bc30d2098dc8",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100055-v7-black/replay.json.gz": "fa1e90c6a6b08ade367c83d8dcd5c6f1d072ca565abb3965ae04b76f408e8da1",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100057-v7-white/replay.json.gz": "16231a12255f61efbb6f977b63c49ece1d09e5a7f9ec34cd30a507a384e585f7",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100057-v7-black/replay.json.gz": "435df0d2d4d6772e7d530ab55954af4fe40122bf75e88d0d31abd171db0713e5",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100058-v7-white/replay.json.gz": "058f42fca24da1fde4de459c6b6c0db3e05b2a5aaf259fcdc04e25f22886bb77",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100058-v7-black/replay.json.gz": "a46b6a3bfe957f77d1057194f0bc27ceefc6c89593255f53ad2d4469b22057d6",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100060-v7-white/replay.json.gz": "d32834f6ab4f0473aaee1f70c2e16bf1d273d2dbf4a5d49de3f5bbb5b1be7602",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100060-v7-black/replay.json.gz": "1516782428a7be753f40e858c1faddf9114aa7c8ab5b895eea25790c5333bb3f",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100061-v7-white/replay.json.gz": "d786bc7f4838b5775ac440ac812cc3bd7851875f461773164fe74d1331599dbf",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100061-v7-black/replay.json.gz": "c51cdb9bde49dcaf7583322532403d54b97006c8d829eb76665338720868dc20",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100062-v7-white/replay.json.gz": "2f2563fcb8db11ff2d07fc67e99711e355179a077e0ce4d26e0f1a0772dc006d",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100062-v7-black/replay.json.gz": "7f1070d3ab7ec9c1b15cd0ed7517cf33ddbcb8c6ea310572375d39e4e070929c",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100063-v7-white/replay.json.gz": "8857aa218e61b1e679d85fc9f70e828388dd639626d9c55ecfef68db0562f9e8",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100063-v7-black/replay.json.gz": "8059028a08c7517dc7a828ae4d80fd48879a086d06cc69af081decff925d041c",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100064-v7-white/replay.json.gz": "2463d8d1ee9de75bde1846a77088295b9b76a620d75e7a68fe0a2bb6b96c14c4",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100064-v7-black/replay.json.gz": "3a8413c17c1e0d685ed680ddc33088fd1e1f3f67548ada85668736e43bcbbc80",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100065-v7-white/replay.json.gz": "510acc490f409592ac1eeb8d0ee84790d2c4a2cd90aa3729621c1a8ec6d4e41a",
+    "results/sketch5-v8-sighting-refinement-rc3-2026-11-25-v1/direct/direct-v7-477100065-v7-black/replay.json.gz": "1b6f3cc7bf2f7b7e24264a11e29368825fc059494a9c549b83a8f296a785d620"
+  },
+  "engineeringFixture": {
+    "source": "results/sketch5-v7-overnight-field-2026-11-24-v3/replicate/v7-4261400048-v7-white/replay.json.gz",
+    "seat": "white"
+  },
+  "fixtureOwnMoves": 12,
+  "verificationSeeds": [
+    3379000001,
+    3379000003,
+    3379000005,
+    3379000007
+  ],
+  "fixtureOutput": "results/local-v7-shadow-reader-qualification-2026-11-27-v2",
+  "amendment": "The original stopped on origin 15 before selection. Preserve all 14 closed receipts and the failure. This is an independent replacement with entirely new seeds and 12 disjoint four-ply opening families vs frozen v7. Only change to measurement is making the read-only feature menu optional when no positive native root mass is linked to the active solver object; on those turns keep v7\u2019s ordinary choice. Never silently assign proxy mass. First check native choice, strategy, roots, expansions and iterations against uninstrumented release-source v7 under four unused engineering seeds on the failure history. Record all unsupported events. If a check fails stop. Same private scorer, selection window, clocks, tails and gates. No pooling."
+}

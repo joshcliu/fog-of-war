@@ -1,0 +1,13 @@
+{
+  "id": "local-v7-line-plan-piece-exposure-2026-11-27-v1",
+  "pins": {
+    "benchmarks/v7_line_plans/exposure.py": "1963f06be46269df4a7542d819cc32c87242cce3c6eccb1e55681cd4749fb8e2",
+    "benchmarks/plans/local-v7-persistent-line-plans-2026-11-27-v1.json": "f40ad942f4e2fc23b5654a5c713815da78603c1ebfba4cd0fd9a10ff5cb7d6f6",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/v7_target_structure/concealed_material.py": "b480ef7904f2b3a17885eafabec735af3a44f0e9d2eb1505f716f591a05ee524",
+    "results/local-v7-persistent-line-plans-2026-11-27-v1/selection/00-white-pin-target/game.json.gz": "dc9f6eb1df4f5ed60ad3fe7490af3915e44093666bea1f78e9f7a3bdcee26de7"
+  },
+  "motivation": "Exploratory seed block zero: after 1.e4 d5 2.Bb5 c6, the White pin plan chose 8.Qxd3 rather than the native Nf4. The enemy bishop on g6 was first seen after committing the queen, then took it. Exclude the entire first seed block from the prospective totals. Study uses the already frozen game cohort without influencing plan selection.",
+  "analysis": "On both sides of the preparation and pin policies, inspect every actual switch and grade both proposed moves on the same referee board. Enumerate legal replies capturing the piece just moved. Deduct material gained on the setup, and the best immediate material gain available to the attacking seat after the capture. Treat an immediate king win for the actor as a full refutation and ignore captures on terminal setup branches. Track net exposure of at least three to an enemy whose source was hidden to us before setup and visible immediately afterward. Save switches both introducing and avoiding such an exposure and whether the freely responding defender actually took. Report the model kernel separately from v7. These oracle labels diagnose risks; no alternative game outcome is inferred.",
+  "decision": "If three fresh selection seed blocks under the unrestricted target contain more introduced than avoided exposures and at least two separate blocks have a realized capture of the newly exposed piece, measure whether the actor could anticipate them from its private roots in an independently registered test. Do not reroll or change the current plans."
+}

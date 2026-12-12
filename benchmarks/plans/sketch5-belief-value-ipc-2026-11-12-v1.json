@@ -1,0 +1,429 @@
+{
+  "id": "sketch5-belief-value-ipc-2026-11-12-v1",
+  "status": "registered",
+  "runner": "benchmarks/belief_value/ipc_study.py",
+  "output": "results/sketch5-belief-value-ipc-2026-11-12-v1",
+  "python": ".build/misty-system-allocator-v1/venv/bin/python",
+  "payload": "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated",
+  "protocol": "docs/belief-value-ipc-qualification-2026-11-12-v1.md",
+  "resources": {
+    "maximumWorkers": 32,
+    "physicalCoresPerLane": 2,
+    "logicalCpusPerLane": 4,
+    "gpus": 0,
+    "reserveGiB": 32,
+    "gameMemoryAdmissionGiB": 12,
+    "processAddressSpaceGiB": 6,
+    "startupSlots": 2
+  },
+  "qualificationSeconds": 900,
+  "gameSeconds": 2400,
+  "maximumAbsolutePly": 256,
+  "smokeMaxPlies": 32,
+  "baseSeconds": 180.0,
+  "incrementSeconds": 2.0,
+  "bots": {
+    "incumbent": {
+      "label": "Frozen Linux Adaptive",
+      "root": "results/sketch5-2026-10-25/incumbent",
+      "flags": [
+        "--mode",
+        "research",
+        "--seconds",
+        "1",
+        "--worlds",
+        "256",
+        "--capacity",
+        "1000000",
+        "--retained-worlds",
+        "4096",
+        "--recovery-checkpoints",
+        "0"
+      ],
+      "unchanged": true
+    },
+    "auxiliary": {
+      "label": "Frozen auxiliary recovery (58/100)",
+      "root": "results/sketch5-aux-recovery-2026-10-27/candidate",
+      "flags": [
+        "--mode",
+        "research",
+        "--seconds",
+        "1",
+        "--worlds",
+        "4096",
+        "--capacity",
+        "1000000",
+        "--retained-worlds",
+        "4096",
+        "--recovery-checkpoints",
+        "0",
+        "--budget-model",
+        "--model-particles",
+        "4096",
+        "--model-cap",
+        "0.25",
+        "--aux-recovery"
+      ],
+      "binarySha256": "d8145559334a01c942b0bfe1d49e7b3b40608e0ba1be16c3adc893206f60140f",
+      "unchanged": true,
+      "note": "4096 modeled particles and clock-scaled up-to4096 roots, original one-second search-loop ceiling. Not the upward adaptive-time or later anytime variant."
+    }
+  },
+  "qualification": [
+    {
+      "id": "pair01-white",
+      "side": "white",
+      "replay": "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-01-white/game/replay.json",
+      "ply": 24,
+      "seed": 93800001
+    },
+    {
+      "id": "pair01-black",
+      "side": "black",
+      "replay": "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-01-black/game/replay.json",
+      "ply": 25,
+      "seed": 93800002
+    },
+    {
+      "id": "pair02-white",
+      "side": "white",
+      "replay": "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-02-white/game/replay.json",
+      "ply": 24,
+      "seed": 93800003
+    },
+    {
+      "id": "pair02-black",
+      "side": "black",
+      "replay": "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-02-black/game/replay.json",
+      "ply": 25,
+      "seed": 93800004
+    },
+    {
+      "id": "pair03-white",
+      "side": "white",
+      "replay": "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-03-white/game/replay.json",
+      "ply": 24,
+      "seed": 93800005
+    },
+    {
+      "id": "pair03-black",
+      "side": "black",
+      "replay": "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-03-black/game/replay.json",
+      "ply": 25,
+      "seed": 93800006
+    },
+    {
+      "id": "pair04-white",
+      "side": "white",
+      "replay": "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-04-white/game/replay.json",
+      "ply": 24,
+      "seed": 93800007
+    },
+    {
+      "id": "pair04-black",
+      "side": "black",
+      "replay": "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-04-black/game/replay.json",
+      "ply": 25,
+      "seed": 93800008
+    }
+  ],
+  "smoke": [
+    {
+      "id": "v5-01-white",
+      "family": "smoke",
+      "opponent": "v5",
+      "white": true,
+      "seed": 93810001,
+      "split": "excluded"
+    },
+    {
+      "id": "v5-01-black",
+      "family": "smoke",
+      "opponent": "v5",
+      "white": false,
+      "seed": 93810001,
+      "split": "excluded"
+    },
+    {
+      "id": "v5-02-white",
+      "family": "smoke",
+      "opponent": "v5",
+      "white": true,
+      "seed": 93810002,
+      "split": "excluded"
+    },
+    {
+      "id": "v5-02-black",
+      "family": "smoke",
+      "opponent": "v5",
+      "white": false,
+      "seed": 93810002,
+      "split": "excluded"
+    },
+    {
+      "id": "v5-03-white",
+      "family": "smoke",
+      "opponent": "v5",
+      "white": true,
+      "seed": 93810003,
+      "split": "excluded"
+    },
+    {
+      "id": "v5-03-black",
+      "family": "smoke",
+      "opponent": "v5",
+      "white": false,
+      "seed": 93810003,
+      "split": "excluded"
+    },
+    {
+      "id": "v5-04-white",
+      "family": "smoke",
+      "opponent": "v5",
+      "white": true,
+      "seed": 93810004,
+      "split": "excluded"
+    },
+    {
+      "id": "v5-04-black",
+      "family": "smoke",
+      "opponent": "v5",
+      "white": false,
+      "seed": 93810004,
+      "split": "excluded"
+    },
+    {
+      "id": "incumbent-01-white",
+      "family": "smoke",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 93810005,
+      "split": "excluded"
+    },
+    {
+      "id": "incumbent-01-black",
+      "family": "smoke",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 93810005,
+      "split": "excluded"
+    },
+    {
+      "id": "incumbent-02-white",
+      "family": "smoke",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 93810006,
+      "split": "excluded"
+    },
+    {
+      "id": "incumbent-02-black",
+      "family": "smoke",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 93810006,
+      "split": "excluded"
+    },
+    {
+      "id": "incumbent-03-white",
+      "family": "smoke",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 93810007,
+      "split": "excluded"
+    },
+    {
+      "id": "incumbent-03-black",
+      "family": "smoke",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 93810007,
+      "split": "excluded"
+    },
+    {
+      "id": "incumbent-04-white",
+      "family": "smoke",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 93810008,
+      "split": "excluded"
+    },
+    {
+      "id": "incumbent-04-black",
+      "family": "smoke",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 93810008,
+      "split": "excluded"
+    },
+    {
+      "id": "auxiliary-01-white",
+      "family": "smoke",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 93810009,
+      "split": "excluded"
+    },
+    {
+      "id": "auxiliary-01-black",
+      "family": "smoke",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 93810009,
+      "split": "excluded"
+    },
+    {
+      "id": "auxiliary-02-white",
+      "family": "smoke",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 93810010,
+      "split": "excluded"
+    },
+    {
+      "id": "auxiliary-02-black",
+      "family": "smoke",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 93810010,
+      "split": "excluded"
+    },
+    {
+      "id": "auxiliary-03-white",
+      "family": "smoke",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 93810011,
+      "split": "excluded"
+    },
+    {
+      "id": "auxiliary-03-black",
+      "family": "smoke",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 93810011,
+      "split": "excluded"
+    },
+    {
+      "id": "auxiliary-04-white",
+      "family": "smoke",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 93810012,
+      "split": "excluded"
+    },
+    {
+      "id": "auxiliary-04-black",
+      "family": "smoke",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 93810012,
+      "split": "excluded"
+    }
+  ],
+  "parents": [],
+  "hashes": {
+    "benchmarks/belief_value/audit.py": "ca0541f2d3ccda78961d7c768578893683f017ff324d958c690393c9bbf73c13",
+    "benchmarks/belief_value/launch.py": "b42c63da8e707b38013e3d8f408095c1a033e94af209edca60e73f58cd87ffc9",
+    "benchmarks/belief_value/match.py": "5361810ea528532dcbfda4d1f0296b56ab57da78ce47bfeefcdb770544120319",
+    "benchmarks/belief_value/qualification.py": "154b76cedfeacc4caff423daef08637346a751aed607aff22b0d38bbbb23b49f",
+    "benchmarks/belief_value/study.py": "9b84bc2f08618641e26cdea27b6103e912981340125c5f6115c6031bff625332",
+    "benchmarks/belief_value/telemetry.py": "338769f2457ca50b000b1bad1b0760084ea16b163adc7a43b051b5d86efdf5b9",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/continuation_value/actor.py": "f089b4d0eb653e64dd89cf7f869d6a33bde91d7b78972732cfc754dd1e555fd9",
+    "benchmarks/continuation_value/actor_v3.py": "236eebc3f465c8505db9d60353f5310b7060fa0ec81656e13844026c2865c9a2",
+    "benchmarks/continuation_value/study.py": "c2486204919a9ab1267bd703da98424bebf13a98995841224a57995b2b05a75c",
+    "benchmarks/continuation_value/study_v2.py": "3824e77ed30edb23d7d7e3a2697da7e1a1a24aea82e3f7d8cd1ee4200728ec86",
+    "benchmarks/continuation_value/study_v3.py": "d265039dcf3edc0be1325fb77266920496fa392bef35dd802a44363c77b217df",
+    "benchmarks/continuation_value/worker.py": "f870c2758f6cf9fe1aad5c7cf975a008fe2f6e1c01c970e45b2c8ae070c33b0d",
+    "benchmarks/continuation_value/worker_v2.py": "1973cc32e004a6ddd357a73063ca3be9795ffe5809725f2d2518b43ab243a8c0",
+    "benchmarks/continuation_value/worker_v3.py": "42318400086e2e6f3407645c5df5d019a9a467ed5ae0f377d9af27ecbce36b80",
+    "benchmarks/misty_rules_baselines/turn_isolation.py": "5b6493429af9657dd1d338585839aba6d187110a0b3f7fba1bf87709af4514c0",
+    "benchmarks/misty_soft_selection/startup_contract.py": "086b79d8c3b1d5881995d9de5f5f159e6c2cde61e891f156116547b1939d1425",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "benchmarks/three_bot_comparison/match.py": "7adaf33d78546f1d56cd988e7d14108dc7fb6986f17ef2cb76dd6351c35330f8",
+    "docs/belief-value-corpus-protocol-2026-11-12-v1.md": "980858b193357448b9c459125618b9ae9551c6a7b7bbae566b33f69891a7d3e9",
+    "docs/continuation-value-protocol-2026-11-12-v1.md": "1f038336e22a10b0ffcffc19eedb4974763c66c437110a621b8e6664f440eecf",
+    "results/sketch5-2026-10-25/incumbent/linux-build.json": "2d2bdeb9f4d4c6a1ed14c596e0d785d30495d53b845e0acd032cfbf6ef89e50d",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/linux-build.json": "a849565e71925f5fff51fbc91c7a0b730d22941692aa6781a29de657477b2686",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-01-black/game/candidate-metrics.jsonl": "16ee2de0d003933ef6abab621a3ab3b85ee6d08033d46645ac55ba63c2bedaf3",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-01-black/game/replay.json": "5682f7e7b3fc77d47bdf755f88f3d6c277a11fabd66230527a61c87c191fe977",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-01-white/game/candidate-metrics.jsonl": "8c69e67b315a6a0c1e70c854225482bc463a43ce0e87a3883d9f260c7bf85767",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-01-white/game/replay.json": "c022e28d14410b3e8f28edca382e935b0583415454c4b96ac949599971ed03b0",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-02-black/game/candidate-metrics.jsonl": "7e0ba2857fe07b852ad57f946a46d2f3ef4dad4a86f805853b36d4cbe5949d2b",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-02-black/game/replay.json": "35c63101f35f62f6d7fb7b0d713204fd75dfdc88146495fb90917f85dd03128f",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-02-white/game/candidate-metrics.jsonl": "698aef24a134602a6310ecd6f9040f8d942125581c391025d28e7644a3c9efc6",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-02-white/game/replay.json": "fe63b33174db43c9a47757f99b54ad20a01d51b4c22f1561f30ede30d16f9349",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-03-black/game/candidate-metrics.jsonl": "b81815983d239aaf0117671843690e2af940c55eefd16a4aaea03473f93c17e9",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-03-black/game/replay.json": "bc645bd2d22e6dbae6135bfa7b0265295fdeca8e57b32c26af1b291bf215acb3",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-03-white/game/candidate-metrics.jsonl": "4f643de8ea4fbe60bf8c1d413bb0ddd0fcb654069a6cafc8b9dec6279fa17575",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-03-white/game/replay.json": "c39c96210fa94134d9f80eb2a6d7f8ce7a27242ec226a8fcf4ff9975d99415c4",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-04-black/game/candidate-metrics.jsonl": "4126dabaf4a4203ba814f8d38ea8436bfac5999f3589af4b952d8adcc10762b3",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-04-black/game/replay.json": "d89604af43096ec0569e6e33e1d731d40d1e6cbd764affa6a361e3a2dfb9cc40",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-04-white/game/candidate-metrics.jsonl": "5e15fc8a60a7149740f1dfa536de0e48b43936ba141f7388332a244d1c448fbc",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-04-white/game/replay.json": "c6ad205cdf6b48764c1e2f01a9275e70fbd20636f4a10c210cf60536e6b87c84",
+    "scripts/remote_compute.py": "8e739743bff5b2c97ada34e91315e6f3559ddff4ccf8bf96e993f8ccbfd5e20b",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "docs/belief-value-corpus-protocol-2026-11-12-v2.md": "87a458aa58d4f2aadb5f0b809ec17350685ad5415c0160154db5c98d748db55a",
+    "benchmarks/belief_value/study_v2.py": "46e641a4dfebcc60cf414fbb38c4004d1f64fb7c53aee734eb68aa7e053b730b",
+    "benchmarks/belief_value/match_v2.py": "180658bad3c953b1e28a6c3c91eb4378283eef5a0e3d0ce2f3af913060c2e2e2",
+    "benchmarks/belief_value/qualification_v2.py": "cd4b98dafbf492f6e871e3aaf8c751f806e58e3104837a7a74fee62c8a2610c0",
+    "benchmarks/belief_value/review.py": "126076399ca1bac73d75aba9662dedddba82ba33ce32e74bc3426d8b137aeed5",
+    "benchmarks/misty_thp/launch.py": "0b23eca5763ffe0f8e3f1cf2e25b925b3aa982a0a8e64998f00096789bb3e3b3",
+    "docs/incumbent-startup-repair-2026-11-02.md": "c05b352ecb0c4479b6e261d2205324549618578305d86c59045e8d6f7e254fe6",
+    "benchmarks/belief_value/telemetry_buffered.py": "12859cd146ff5404ee50e27c0d7b8b9c1fa117175889af7610e66e7453e5ad5b",
+    "benchmarks/belief_value/buffer_contracts.py": "1d3a43f64f6159dac1234bb37042c186f1b55db14b9dcfa39fa2c62a31243cdd",
+    "benchmarks/belief_value/launch_buffered.py": "33b4e08ecfc5fb47876518a0b51320abf29ca3c976f9636473f007c704aac90d",
+    "benchmarks/belief_value/qualification_buffered.py": "06900da078e0cd807a28e4fdbc54f6a0a8b1ea7f401a73c1797450c67c69aad3",
+    "benchmarks/belief_value/match_buffered.py": "1e4ad36360bc9c275041597acc63589ff3f1d374a129abd8d3c5f8a5dd27998e",
+    "benchmarks/belief_value/buffer_study.py": "197a6e6826648125f83154763cc7f0467a9947f48dcfdf774dd97b2c02421adf",
+    "docs/belief-value-buffer-protocol-2026-11-12-v1.md": "0bfb2a7f9865bba5b6cb8dd521e3752043ef2667045055ceb809baa7a63aeb6f",
+    "results/belief-value-corpus-review-2026-11-12-v2-failed-final.json": "ae58f78b0f5c99037fd504f1e3c882a8c02bc0fc98675a1ea428e6a2f9c3170d",
+    "benchmarks/belief_value/launch_buffered_v2.py": "1695064480835dc7e419a8901350df7bf11ab72376ed08a5012f1d2daa41725a",
+    "benchmarks/belief_value/match_buffered_v2.py": "0201203eac190268635d2345c5700788eaaee86cc500533a815bec9b713fd476",
+    "benchmarks/belief_value/qualification_buffered_v2.py": "ff8bbbe1fba6b2de60388690064ab2a894cee5888614d315eff59a3a3b1be8fd",
+    "benchmarks/belief_value/buffer_study_v2.py": "d9dff04a03eaf3c0e25b94bef94d6d24287ac646495ff68a6ee81dc6042f2bc1",
+    "benchmarks/belief_value/graceful_shutdown.py": "aa3014e7bd46ccc69b14731533aa4bf0748a583000c1f67f88468be004036810",
+    "benchmarks/belief_value/shutdown_contract.py": "62e82b1aedc91be2c8f61f6ac832a1d4ba98b39f37d68f3429aa1cdbf56ac638",
+    "docs/belief-value-buffer-protocol-2026-11-12-v2.md": "351e9200d86a8cda55895cc4b30bf1a157efd4c9c20be77bb41fdf3ab85a6fd5",
+    "results/belief-value-buffer-review-2026-11-12-v1-failed.json": "3635de2ef619f4480476e84d43a373276c09e58b65d631a3223d1b63a0618b96",
+    "benchmarks/belief_value/ipc.py": "867226c9d6ab65abe4905768c83adbfdcae90b4b705c93d7f95ab6a277b3d16f",
+    "benchmarks/belief_value/ipc_contracts.py": "db07478b1d9e7750e5e8f29e064f5d7d89dd35e446ad593789efa67bdf83cf2a",
+    "benchmarks/belief_value/telemetry_ipc.py": "bb1b779a36cdb297bfbde47bd1aa0ed510974d36e06f9b998eb9cd529b3e8483",
+    "benchmarks/belief_value/launch_ipc.py": "6b67e14271841ba4263c0f16c382982bd0bb24a385d4de52721e3ea68096459b",
+    "benchmarks/belief_value/qualification_ipc.py": "0d9a4472b343cd98a20b9799d19a7798033eccf95b686f24115fe6196937d982",
+    "benchmarks/belief_value/match_ipc.py": "916d2163c9d29d0bf6cc39f9581f327fd1cff3cfd69952c7a97c6adf0c537acf",
+    "benchmarks/belief_value/ipc_study.py": "a595d04a38bb055ddfa799738b679295a9c7a351d9c9bae32e7c4f688e38136e",
+    "benchmarks/belief_value/ipc_review.py": "6aa354a8cb818d9a01a52a6445f2723f7e373a376c2b10262e0ae760e44b0a14",
+    "docs/belief-value-ipc-transport-protocol-2026-11-12-v1.md": "906baef37284e55cb36bdbd9dd6363949a4e0479650b1f97b9b8bb77ac6e8746",
+    "docs/belief-value-ipc-qualification-2026-11-12-v1.md": "a69d9d113ddf9b6a0c2c1d95af4220f47f4c04d55f8a55dd0c1026c9fa2c3a9f",
+    "results/belief-value-ipc-contracts-2026-11-12-v1-host.json": "58f557cf8eb21cc7b1ba9f722aa469f835c75a2ecac2db58b912d11e170e71a2",
+    "results/belief-value-holdout-review-2026-11-12-v1-failed.json": "f7671842fd95bdbd6bfc9c84dd23361d1d1effd12cb1f9416da57ed6c4f622f1"
+  },
+  "remoteHashes": {
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated/package-manifest.json": "bd87858cf8fe679730386c4d90d2f8c2115d6d1bf76d483fd6a0190351709c8d",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/libfogbelief.so": "b3895e7e1d397b1ddf165b9ba1cd3a612aeadd31071d5d68e2c3034e7d5e60f7",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14": "165241d4bd9ba53b28a24b2469e329cd3eed5fdbda7abbb16856ab136f60db37",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/manifest.json": "bc368431dda65ef49e618ec57bb7e8189666c44469a00736d8275a01b5b667e0",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/Stockfish-COPYING.txt": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/native-manifest.json": "af88f39e8b44dbd20d464352a0d1f7b499b7f53efe87027cce02d0664d8f0d24",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/obscuro-manifest.json": "c982fa25418d460c5548830386f2b70a9ad2cb8defd0b40d926e2eed6f8e8c8a",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/obscuro": "e074df967e2a45e01b5ae4ee5f2be96053aa36e1a6140a9191ecc900747f7e6f",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/assets/native-manifest.json": "af88f39e8b44dbd20d464352a0d1f7b499b7f53efe87027cce02d0664d8f0d24",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/assets/obscuro-manifest.json": "c982fa25418d460c5548830386f2b70a9ad2cb8defd0b40d926e2eed6f8e8c8a",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/assets/libfogbelief.so": "b3895e7e1d397b1ddf165b9ba1cd3a612aeadd31071d5d68e2c3034e7d5e60f7",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/assets/manifest.json": "bc368431dda65ef49e618ec57bb7e8189666c44469a00736d8275a01b5b667e0",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/assets/Stockfish-COPYING.txt": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/assets/obscuro": "d8145559334a01c942b0bfe1d49e7b3b40608e0ba1be16c3adc893206f60140f",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/assets/stockfish14": "165241d4bd9ba53b28a24b2469e329cd3eed5fdbda7abbb16856ab136f60db37"
+  },
+  "workerThpOff": true,
+  "priorStudy": "sketch5-belief-value-holdout-2026-11-12-v1",
+  "registeredAt": "2026-11-12T07:13:50.246966+00:00",
+  "wallSeconds": 7200,
+  "automaticCorpus": false,
+  "automaticTraining": false
+}

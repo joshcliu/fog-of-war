@@ -1,0 +1,23 @@
+{
+  "id": "private-contingency-tree-2026-11-16-v1",
+  "output": "results/local-private-contingency-tree-2026-11-16-v1",
+  "cases": "results/local-private-set-ranker-2026-11-16-v1-proposals/cases.json",
+  "archive": "benchmarks/plans/sketch5-population-planner-returns-2026-11-16-v1.json",
+  "encoder": "results/local-full-menu-search-fit-2026-11-16-v1/player.json",
+  "privateRoots": "The 39 previously studied development positions, as a paired retrospective benchmark. The root action menu is the union of the sealed native, one-board and diverse planner choices produced without referee information. For each position restore the mover's private transcript and read the native belief sample. Keep only distinct live, view- and legal-menu-compatible positions. Require at least eight. Shuffle by a fixed case seed, use at most 32. Split alternating indices into construction and held-out worlds. Decision-making never receives the actual starting board, defender private transcript, or archived outcomes.",
+  "seed": 186309911,
+  "trainingRollouts": 48,
+  "evaluationRollouts": 24,
+  "horizon": 8,
+  "replyCandidates": 3,
+  "exploration": 0.7,
+  "methods": [
+    "flat",
+    "menu",
+    "observation"
+  ],
+  "architecture": "Build a new depth-limited policy tree at each decision by root sampling. At our future turns consider the top three actions of the frozen private move policy after privately certain king exposure is removed if alternatives exist. At each visited node, explore untried candidates in prior order then maximize mean game-point value plus 0.7 sqrt(log(1+visits)/(action visits)). Back up the same leaf score to every visited decision. Use terminal points, otherwise the actor's private learned state value. Actor/defender both react to their own view plus own simulated history. Defender starts with own castling rights, a cold private memory, and a fixed 80/14/6 move rank distribution. Repetition counts start at the sampled root. The simulator is shared between controls.",
+  "contrast": "Menu groups return statistics by our simulated action history and successive legal menus. Observation additionally keys each own move and both subsequently delivered private views, so it can learn different continuations following two distinguishable enemy replies. Both dynamically obtain identical-policy shortlist proposals from current private information. Flat uses the top private prior throughout. Equal sample seeds and number of trajectories per move and method, no claim of equal elapsed time. At evaluation freeze both trees and choose the best visited action by mean points with private-prior tie break, fallback to prior on unknown/unvisited nodes. Re-evaluate each root action on the held-out worlds with common defender randomness before making a selection. No updates at evaluation.",
+  "evaluation": "Seal choices and coverage for all 39 origins before joining to the existing 752 native terminal outcomes (four repeats per defender). Compare native, flat, menu and observation. Report changed moves, use of learned nodes on held-out worlds, actual plies and paired family bootstrap intervals by defender. To qualify a prospective whole-policy experiment require observation to change at least four native moves, use at least one learned continuation on held-out boards, and strictly beat native, flat and menu on both defenders. Otherwise stop. A pass only warrants collecting fresh positions. No arena or default change.",
+  "runtime": "Local four-worker compute slot for this research diagnostic. The live Sketch5 worker is independent."
+}

@@ -1,0 +1,114 @@
+{
+  "id": "sketch5-misty-incumbent-v1",
+  "createdAt": "2026-10-29T01:41:18.156173+00:00",
+  "authorization": "User requested cloning brianhliou/misty locally and testing it against the current incumbent.",
+  "hypothesis": "Unmodified upstream Misty v1.6 may outperform frozen native Adaptive under the MIT private-observation protocol and the same 180+2 game clock.",
+  "output": "results/sketch5-misty-incumbent-2026-10-29",
+  "incumbentRoot": "results/sketch5-2026-10-25/incumbent",
+  "upstream": {
+    "url": "https://github.com/brianhliou/misty",
+    "commit": "5ba2c31e52868ba79e34e3eb2e042e14847ab4a9",
+    "profile": "v1.6",
+    "profileName": "v1.6-net-prune",
+    "pMaxSize": 16000000,
+    "staticBudgetSeconds": 5,
+    "iterationsCap": 10000000,
+    "clockManagement": "Upstream TimeManager enabled by profile; subtract already charged belief updates from remaining clock passed into pick_move.",
+    "stockfish": "Official Stockfish 18 AVX2 sf_18 release; hash and UCI identity locked before games.",
+    "rust": "Required release backend; Rust 1.87.0, maturin 1.15.0, locally generated Cargo.lock archived with unmodified upstream tracked files.",
+    "python": "Separate venv; upstream requirements.lock exact chess/numpy versions.",
+    "flags": "No inherited FOW_* or PYTHON_ENGINE_* overrides; live Stockfish time cap and slack 0.05 seconds each; Rayon four threads."
+  },
+  "incumbentFlags": [
+    "--mode",
+    "research",
+    "--seconds",
+    "1",
+    "--worlds",
+    "256",
+    "--capacity",
+    "1000000",
+    "--retained-worlds",
+    "4096",
+    "--recovery-checkpoints",
+    "0"
+  ],
+  "comparison": "Whole-engine comparison: equal clocks, CPU affinity and memory ceiling; native timing/search, board caps and Stockfish versions differ. Not an isolated algorithm ablation. Frozen Adaptive is the incumbent; experimental auxiliary recovery has not been promoted.",
+  "privateInformation": "Adapter receives only MIT 64-character private observations, own recorded actions and own clock. Queues belief updates until the clock prompt. Reconstructs own legal actions and en passant from private history. Hidden captured-square occupants are not disclosed; optional landing-square constraint is supplied only when visible. No referee truth in either decision process.",
+  "preflight": [
+    "Verify frozen incumbent source build manifest and binaries without rebuilding",
+    "Install pinned upstream source/dependencies in isolated study folder under source/compute locks",
+    "Differential visibility/legal-action tests: 100 deterministic random histories plus castling-through-check, both EP captures, promotion; compare only in test driver",
+    "Two-color eight-ply remote protocol smoke at normal 180+2; full observation updates must be charged; no failures or clock/metric misalignment"
+  ],
+  "localDevelopment": {
+    "output": "results/misty-local-development-2026-10-29",
+    "purpose": "Interface testing only; Mac SF14 substituted for smoke mechanics, not strength results.",
+    "compatibilityPrivateObservations": 6016,
+    "firstAttempt": "Failed before startup due to resolving the virtualenv symlink to a bare interpreter. Retained separately, corrected without touching engine code.",
+    "smokeSeeds": [
+      96002,
+      96003
+    ]
+  },
+  "smoke": {
+    "games": 2,
+    "seedPairs": [
+      97001,
+      97001
+    ],
+    "maxPlies": 8,
+    "maxGameSeconds": 180,
+    "baseSeconds": 180,
+    "incrementSeconds": 2,
+    "gate": "Both colors complete without failures and with complete aligned metrics and clean clock audit. Scores are diagnostic only; intentional move-limit draws."
+  },
+  "screen": {
+    "games": 24,
+    "seedPairs": [
+      97101,
+      97112
+    ],
+    "maxPlies": 1000,
+    "maxGameSeconds": 3600,
+    "baseSeconds": 180,
+    "incrementSeconds": 2,
+    "gate": "At least 15/24 Misty points with zero forfeits either side and clean clocks/provenance. All eligible games finish regardless of partial score. No automatic confirmation or default promotion."
+  },
+  "order": "Ascending seeds, black then white, sequential. Misty seed=s, Adaptive seed=s+1000000. Standard initial position; upstream opening policy retained.",
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "physicalCores": 2,
+    "addressSpaceLimitGiB": 8,
+    "nice": 10,
+    "gpu": false,
+    "hardWallSeconds": 21600,
+    "maximumGames": 26,
+    "locks": "remote source lock plus parent compute_slot; no uploads while any existing job is active.",
+    "memoryCaveat": "Upstream documents occasional >8 GB configurations. This study tests the unchanged 16M cap under our shared 8 GiB address-space ceiling; any memory failure is counted and stops the screen, not silently downsized."
+  },
+  "stopping": "Stop and preserve every outcome on infrastructure/provenance/forfeit/clock mismatch or wall budget. No in-place resume, repairs, seed replacement, parameter fishing, or external publishing. A corrected version requires a separate protocol/output.",
+  "audits": "Pin source archive, Cargo lock, native extension, evaluator and frozen incumbent artifacts. Verify before and after games. Store all replays, upstream belief/search telemetry, wall times, clocks, memory peaks and launch commands. Bootstrap paired colors; do not mix smoke/Mac scores with Linux strength.",
+  "expectedFilesSha256": {
+    "benchmarks/run_misty_study.py": "8d2b1222b6cb88b0d17d9ca11d57cca68d9ce2569e72073a85321b9e3cb02de6",
+    "benchmarks/misty_bridge/adapter.py": "20eae2f1fd85493b54b1730cdd320b99ed4b3531d3aae91aed779c1d34355fec",
+    "benchmarks/misty_bridge/validate.py": "45c1d538a1bfe4d2ec7974d8f63c33ac48b263f7e680a44e78d490aa521d38b8",
+    "benchmarks/misty_bridge/match.py": "0fdf9af8815045800ea23ea7b201132859de70f92e73dbf02f35e257702a49a9",
+    "benchmarks/misty_bridge/install.py": "10580331435c9bacc5848f20a1ebdc0b0c698b7a055a7cad6ad182d72d044c78",
+    "benchmarks/misty_bridge/upstream-5ba2c31.tar.gz": "648761e3d8b7ca0186c1ce42545b53d16d6ec738b44ca40d8f2e09651dd4c0f7",
+    "scripts/dispatch_misty_when_idle.py": "8c400ad11af3e96952ed6856d9156bfd091b881bee1b8a67ced774a06c13c7f3",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/calibrate_parallel.py": "f07e137b219a6300d6d1626921531ee9b3a63f790deaf20a6c75b93658fd41ee",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "benchmarks/simulate.py": "f4c68025222ae27db4152f8e4a9763b6147a632624a6edf1d1484a8525c9f115",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "results/sketch5-2026-10-25/incumbent/linux-build.json": "2d2bdeb9f4d4c6a1ed14c596e0d785d30495d53b845e0acd032cfbf6ef89e50d"
+  }
+}

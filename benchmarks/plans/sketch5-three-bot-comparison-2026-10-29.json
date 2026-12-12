@@ -1,0 +1,167 @@
+{
+  "id": "sketch5-three-bot-comparison-v1",
+  "createdAt": "2026-10-29",
+  "authorization": "User requested comparing Misty, the frozen incumbent, and the 58/100 auxiliary-recovery bot, then designing a coherent hybrid from their strengths.",
+  "purpose": "Fresh descriptive whole-bot round robin before architecture selection. Frozen profiles; no component-level causal claim, automatic hybrid, confirmation, or default promotion.",
+  "output": "results/sketch5-three-bot-comparison-2026-10-29",
+  "mistyInstallationManifest": "results/sketch5-misty-incumbent-2026-10-29/installation-manifest.json",
+  "auxiliaryArtifactLock": "results/sketch5-aux-recovery-2026-10-27/locked-artifacts.json",
+  "bots": {
+    "misty": {
+      "label": "Misty v1.6 (frozen MIT adapter)",
+      "upstreamCommit": "5ba2c31e52868ba79e34e3eb2e042e14847ab4a9",
+      "profile": "v1.6",
+      "adapter": "benchmarks/misty_bridge/adapter.py",
+      "unchanged": true,
+      "mainCap": 16000000,
+      "searchRoots": 32,
+      "stockfish": "18 AVX2",
+      "note": "Core strategy via existing MIT adapter, not upstream production wrapper. Known unbounded belief-update risk remains. No new recovery or 256-root feature."
+    },
+    "incumbent": {
+      "label": "Frozen Linux Adaptive",
+      "root": "results/sketch5-2026-10-25/incumbent",
+      "flags": [
+        "--mode",
+        "research",
+        "--seconds",
+        "1",
+        "--worlds",
+        "256",
+        "--capacity",
+        "1000000",
+        "--retained-worlds",
+        "4096",
+        "--recovery-checkpoints",
+        "0"
+      ],
+      "unchanged": true
+    },
+    "auxiliary": {
+      "label": "Frozen auxiliary recovery (58/100)",
+      "root": "results/sketch5-aux-recovery-2026-10-27/candidate",
+      "flags": [
+        "--mode",
+        "research",
+        "--seconds",
+        "1",
+        "--worlds",
+        "4096",
+        "--capacity",
+        "1000000",
+        "--retained-worlds",
+        "4096",
+        "--recovery-checkpoints",
+        "0",
+        "--budget-model",
+        "--model-particles",
+        "4096",
+        "--model-cap",
+        "0.25",
+        "--aux-recovery"
+      ],
+      "binarySha256": "d8145559334a01c942b0bfe1d49e7b3b40608e0ba1be16c3adc893206f60140f",
+      "unchanged": true,
+      "note": "4096 modeled particles and clock-scaled up-to4096 roots, original one-second search-loop ceiling. Not the upward adaptive-time or later anytime variant."
+    }
+  },
+  "pairings": [
+    {
+      "id": "misty-auxiliary",
+      "candidate": "misty",
+      "opponent": "auxiliary",
+      "smokeSeedStart": 1021001,
+      "screenSeedStart": 1021101
+    },
+    {
+      "id": "misty-incumbent",
+      "candidate": "misty",
+      "opponent": "incumbent",
+      "smokeSeedStart": 1021002,
+      "screenSeedStart": 1021201
+    },
+    {
+      "id": "auxiliary-incumbent",
+      "candidate": "auxiliary",
+      "opponent": "incumbent",
+      "smokeSeedStart": 1021003,
+      "screenSeedStart": 1021301
+    }
+  ],
+  "preflight": [
+    "Verify historical frozen native source/binary/engine hashes and installed Misty source, Rust extension, SF18 and profile identity without rebuilding.",
+    "Run harness regression tests remotely under compute lock.",
+    "Six eight-ply normal-clock games: each matchup in both colors. Zero forfeits, accepted-move telemetry complete and clean clock checks required. Previously passed engine mechanics tests inherited with immutable binaries."
+  ],
+  "smoke": {
+    "games": 6,
+    "pairsPerMatchup": 1,
+    "baseSeconds": 180,
+    "incrementSeconds": 2,
+    "maxPlies": 8,
+    "maxGameSeconds": 240,
+    "strengthEvidence": false
+  },
+  "screen": {
+    "games": 72,
+    "pairsPerMatchup": 12,
+    "baseSeconds": 180,
+    "incrementSeconds": 2,
+    "maxPlies": 1000,
+    "maxGameSeconds": 3600,
+    "strengthEvidence": true
+  },
+  "order": "Round-robin by seed-pair index; rotate matchup order by round. Candidate black then white per pair. Candidate seed=s, opponent seed=s+1000000. Standard start. No shared/referee information in bot processes.",
+  "measures": [
+    "W/D/L, points, both-side forfeits and complete-pair 95% bootstrap interval per matchup; no pooling with old scores.",
+    "Decision time, belief work, actual roots/search progress, fallback and validated recoveries where fields exist. Missing telemetry fields are unknown, not zero. Report accepted decisions and unfinished-timeout work separately.",
+    "Review each side's shortest non-forfeit loss, median-length non-forfeit win, every forfeit, and each observed recovery followed by another depletion. Use private histories for decision diagnosis and truth only for posthoc audit."
+  ],
+  "outcomePolicy": "In this NEW descriptive cohort only, a referee-confirmed move-phase time_limit is scored as a loss and retained while the schedule continues. This explicitly measures the known frozen Misty clock failure; it never qualifies as clean strength evidence. All unexpected crashes, illegal actions, startup failures, infrastructure errors, missing accepted-move telemetry, clock-accounting discrepancies, artifact changes or wall limits stop for review. No seed rerolls or replacement games. Original stopped cohorts remain stopped.",
+  "budgetAudit": "Preserve each original bot's time manager and internal phase allowances; measure phase overruns as diagnostics rather than silently changing native flags. Actual referee clock discrepancies or invalid current-endpoint transfers stop. This is equal clocks/resources, not equal realized compute, roots, SF versions, or a recovery ablation.",
+  "selection": "Only after all eligible screens finish: at least15/24 points and zero forfeits on either side with clean clock/provenance to qualify in a matchup. A bot must meet this against both other bots to be called a clear screen winner; otherwise retain matchup-specific results with uncertainty. No automatic confirmation/promotion. A hybrid is a new candidate requiring its own protocol, fresh diagnostics/safety/screen, then100fresh games (>=60% and paired95%lower>50%), independent replication and opponent checks.",
+  "hybridDecision": "Prefer one unified belief/search/time contract. Choose a single foundational change only after private-game diagnosis. Do not revive the abandoned process-supervised recovery hybrid or assume combining individually attractive features improves strength.",
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "physicalCores": 2,
+    "addressSpaceLimitGiB": 8,
+    "nice": 10,
+    "gpu": false,
+    "hardWallSeconds": 43200,
+    "maximumGames": 78,
+    "parallelism": "Sequential timed games only",
+    "locks": "Remote source lock plus parent compute_slot, no upload while active",
+    "planningEtaHours": [
+      4,
+      6
+    ],
+    "planningBasis": "Original Misty comparison averaged219seconds/game; auxiliary100 took232minutes. New mixed schedule may differ, especially timeouts."
+  },
+  "pausedState": "Both automations remain paused, old stopped cohorts stay stopped. This one detached finite job is explicitly requested.",
+  "expectedFilesSha256": {
+    "benchmarks/run_three_bot_comparison.py": "27a73f5388fa174b87b4a899a2c0a178a991e300cbe6688ac8ea4991a2ab2503",
+    "benchmarks/three_bot_comparison/match.py": "7adaf33d78546f1d56cd988e7d14108dc7fb6986f17ef2cb76dd6351c35330f8",
+    "benchmarks/three_bot_comparison/report.py": "2a32fd78b32ffb3d45febc41c0251d4040c7f42708f6da5d1f1bcab3a3098fc7",
+    "tests/test_three_bot_comparison.py": "d761121cf3554843d4ae578a4d58748657cd96ed496dba72d0444131ec8f2b77",
+    "benchmarks/misty_bridge/adapter.py": "20eae2f1fd85493b54b1730cdd320b99ed4b3531d3aae91aed779c1d34355fec",
+    "benchmarks/misty_bridge/upstream-5ba2c31.tar.gz": "648761e3d8b7ca0186c1ce42545b53d16d6ec738b44ca40d8f2e09651dd4c0f7",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/calibrate_parallel.py": "f07e137b219a6300d6d1626921531ee9b3a63f790deaf20a6c75b93658fd41ee",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "benchmarks/simulate.py": "f4c68025222ae27db4152f8e4a9763b6147a632624a6edf1d1484a8525c9f115",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "results/sketch5-misty-incumbent-2026-10-29/installation-manifest.json": "2f9ad2dec23b228b8a8161dfd1e6b37f334e5094452ed3da08b021aeddb05c0c",
+    "results/sketch5-aux-recovery-2026-10-27/locked-artifacts.json": "36615fe0b95c42c90bf5489366f1a501b2d7a1b3be4f4b6676f3b5232fe87163",
+    "results/sketch5-2026-10-25/incumbent/linux-build.json": "2d2bdeb9f4d4c6a1ed14c596e0d785d30495d53b845e0acd032cfbf6ef89e50d",
+    "benchmarks/plans/sketch5-misty-incumbent-2026-10-29.json": "a2cb19d6d8f1f8c3cd869a956bda6ab8030426ec14dde7cba571ceb38c707a6e",
+    "benchmarks/plans/sketch5-aux-recovery-100-v2-2026-10-28.json": "c3c0b5725e7c64f15f8456aa630ddd3ba66a249d25a053dfc605acf21e254c81"
+  }
+}

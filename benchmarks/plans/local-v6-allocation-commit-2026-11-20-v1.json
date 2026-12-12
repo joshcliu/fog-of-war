@@ -1,0 +1,156 @@
+{
+  "id": "local-v6-allocation-commit-2026-11-20-v1",
+  "registeredAt": "2026-11-21T03:58:48.245788+00:00",
+  "output": "results/local-v6-allocation-commit-2026-11-20-v1",
+  "base": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources",
+  "engine": "reference/assets/stockfish14",
+  "cases": [
+    {
+      "id": "terminal-00",
+      "seed": 1811316000,
+      "side": "w",
+      "boundary": "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-00/boundary.json"
+    },
+    {
+      "id": "terminal-01",
+      "seed": 1811316001,
+      "side": "b",
+      "boundary": "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-01/boundary.json"
+    },
+    {
+      "id": "terminal-02",
+      "seed": 1811316002,
+      "side": "w",
+      "boundary": "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-02/boundary.json"
+    },
+    {
+      "id": "terminal-03",
+      "seed": 1811316003,
+      "side": "b",
+      "boundary": "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-03/boundary.json"
+    },
+    {
+      "id": "terminal-04",
+      "seed": 1811316004,
+      "side": "w",
+      "boundary": "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-04/boundary.json"
+    },
+    {
+      "id": "terminal-05",
+      "seed": 1811316005,
+      "side": "b",
+      "boundary": "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-05/boundary.json"
+    },
+    {
+      "id": "terminal-06",
+      "seed": 1811316006,
+      "side": "w",
+      "boundary": "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-06/boundary.json"
+    },
+    {
+      "id": "terminal-07",
+      "seed": 1811316007,
+      "side": "b",
+      "boundary": "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-07/boundary.json"
+    },
+    {
+      "id": "terminal-08",
+      "seed": 1811316008,
+      "side": "w",
+      "boundary": "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-08/boundary.json"
+    },
+    {
+      "id": "terminal-09",
+      "seed": 1811316009,
+      "side": "b",
+      "boundary": "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-09/boundary.json"
+    },
+    {
+      "id": "terminal-10",
+      "seed": 1811316010,
+      "side": "w",
+      "boundary": "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-10/boundary.json"
+    },
+    {
+      "id": "terminal-11",
+      "seed": 1811316011,
+      "side": "b",
+      "boundary": "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-11/boundary.json"
+    },
+    {
+      "id": "terminal-12",
+      "seed": 1811316012,
+      "side": "w",
+      "boundary": "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-12/boundary.json"
+    },
+    {
+      "id": "terminal-13",
+      "seed": 1811316013,
+      "side": "b",
+      "boundary": "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-13/boundary.json"
+    },
+    {
+      "id": "terminal-14",
+      "seed": 1811316014,
+      "side": "w",
+      "boundary": "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-14/boundary.json"
+    },
+    {
+      "id": "terminal-15",
+      "seed": 1811316015,
+      "side": "b",
+      "boundary": "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-15/boundary.json"
+    }
+  ],
+  "pins": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/v5_deadline_reserve/player.py": "75e573f90c495459b8f3d0c8bcaabb9b37b05aa8f2e89aaa6a8d1caa9b64fed0",
+    "benchmarks/v6_live_forks/controller.py": "94419385acce326c232f0f91b189348133836e4baefd50056930384c57026564",
+    "benchmarks/v6_search_allocation/boundary_probe.py": "b4532cbf073161089d54df64115e83e54f6f434cf5b231bde3711850d34a171c",
+    "reference/assets/stockfish14": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/adaptive.hpp": "96dc71588b8be6b459dbfa258e041b1a8cbff3c1b312938fb5bab72ad461ac7f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/belief.cpp": "87f9c4c4e4f82ec7fd057548e509f6cff49bf511e8003453df54595c0e2f7dfa",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/brain.cpp": "bfb31fc992d837a2e20b8478babc24434fd128c8d50fd4886f62f567e15d2b2f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/contracts.cpp": "600ebec640cdef372b237872144d72e8bc3f77cccba5db70d1c62dc200d956ef",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/deep.hpp": "b97aa5ac94de00dd92a1cee34d2ff1546cf7b7259db8c4b1850363cba44a934e",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/fog_evaluator.hpp": "7883fd18a9c7a5e96a77f6284529a8cf72fa47c7377f97c2070600ac9147eb7d",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/fog_evaluator_tests.cpp": "64b08334ca89d1757e027e5d028460e124a58e3f0499e9c2c8392581eb3a8e18",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/knowledge.hpp": "1fbd73bbb525307567632ff83761c6179f63493004cd95e763c503ced65abf98",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/obscuro.cpp": "85a9f855bf9aa0cf2b7f620b563df638aafe2b339e9314e425981f1a70a6800f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/reserve.hpp": "284b43fc024d4e0dfd0e587b85a71c37c73bc5f404e7c9b7c9a2c6d5c80c3f1f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/runtime.hpp": "ab1574882336c34f3b59a0e545779352367f2ac4b604deed4fbeeee7ce6ff30d",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/sampling.hpp": "632ff968bf4bcbc6aeaf8db2166b03e77795f7908d094b9b826758b27885c6e9",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/search.hpp": "f52c7bde012b5187ec2b22030ebeb7309c255fdf5a4447bd7fb548c42b4cb5a5",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/tests.cpp": "5915857f2f5bb1fd7642c7b765ba4d91e32979223625b35df5fa7a6238593ef8",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/threat_search.hpp": "e6c330c0eca092dec2837852d62487dbd9f014a8405587b08e9604ca4697064c",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/threat_search_tests.cpp": "fdab404fcd5092b6bb731052ace6ce42dbdc65075d0139806820f0b571d815ed",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/update.inc": "2291104de6925c149a3ccd3f8fd2cfedea371e5b69fa214c45ff7321c77982ab",
+    "benchmarks/v6_search_allocation/resume.inc": "ef2c111d500600d28c2a2ae5050e3a836af5f7e398d9918028c9fe892ab10b3a",
+    "benchmarks/v6_search_allocation/build_midturn.py": "d75ca7819f623f98746876ba2aa9715c07f35969f86e2781feb05f8c8131299b",
+    "benchmarks/v6_search_allocation/midturn.hpp": "9509ae30613cb44b8a083251bf59e55fa2fdd2f4c385da4d08eab8237cd05407",
+    "benchmarks/v6_search_allocation/tree_digest.inc": "7b76c2d886133b4a99b10aa00795997ee14e9cd8d58ba261c778052f1b4ac0b9",
+    "benchmarks/v6_search_allocation/midturn_contract.py": "cdc3c7146f575940b996e184b72a75243d438f67e6bdb7140c8aeae01cae3925",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-06/spec.json": "f84cca597435f2a523e8be9107b6c92b4c8ac90c1bc6e8e57a98d38c390924e6",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-06/decision.json": "50cded3ad52ed8ad85b3126a5f8ceafbea8c3befa4d1a951a5f75ecb42866941",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-51/spec.json": "f94fca05a41c960f54dfa35ac7d8b1eed1ec310d8a3abe42c6ac8433b5cb0fdf",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-51/decision.json": "f5361f3b1914e76c27a6ea9afc6e1abd39cda574be9e0e22c40cd0cf6d615e2b",
+    "benchmarks/v6_search_allocation/commit_audit.py": "1357b325fbda424f336d4f12f49f9e589cdb579ea30e3ac7f156e8a5f9b1e2b3",
+    "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-00/boundary.json": "8672975700c10243f81795dfff92e37d49bd727c0861b2c00fddf0e305ed6553",
+    "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-01/boundary.json": "5251d4132b005fe725209bbe0695efcb7c6a0dcbf5b0f2ad039a7c3bddc4d7d2",
+    "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-02/boundary.json": "c06caf574ab487c81f88e576068373b53f77ea12402c205f061d88cf25de08f6",
+    "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-03/boundary.json": "f1344d9ccb0518afd96a1569e33b417cbaed92176cf97306d9fcbfc477bd6604",
+    "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-04/boundary.json": "d13fde1bb09f4a396fdf8a028f7c17fe1d2f74fc35f963fec4b19506a440987a",
+    "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-05/boundary.json": "69dd41aa9a9a65a3d12529005550e73a79e909b1baf8eb48c4da3a4309cc4e79",
+    "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-06/boundary.json": "a5b0011a711b6ca02fe4bcf811ff058af2001e7f7bed483e83f59be782cbd767",
+    "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-07/boundary.json": "460018ca31b1ec3a1c0f95fd80a78eb8149685020088ce720b93ece4d2745abb",
+    "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-08/boundary.json": "8aa9a4d8bcc7614c33107864dbf6b8a03933a04a909137e2216a971547b1ca38",
+    "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-09/boundary.json": "495d77368712ab123cc2c87d3a4bb8243fca6b2c140d1cc31dd1e84bc4b6b791",
+    "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-10/boundary.json": "06889ed3ea16ae1b18367dc546c04ddcc7935f7947b2b2f3ca2a4f74daf6a293",
+    "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-11/boundary.json": "80f87eabd92fa521febb7bde58aab2b220b18dfc69c18784dc2e00122a4bf0ff",
+    "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-12/boundary.json": "765e5331567bd96a8330a8b928f23c4096ae5e67590736d6ee7c4a1acd53c7a9",
+    "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-13/boundary.json": "cf6254774d39901cf156425b34263647dc54b759a5cd719f7206c9a20550a53b",
+    "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-14/boundary.json": "20546a912e0321066c6546533ccc64a18dd987713dcb4ed227f81c180ca62fb1",
+    "results/sketch5-v6-allocation-game-forks-2026-11-20-v1/terminal-15/boundary.json": "2d164523f6777f97e730751f3792fc090aa6d13a3d2fd176ae4a237fab48495c"
+  },
+  "scope": "Descriptive Mac mechanism audit on all 16 completed Linux pilot histories. Historical private packets and own moves, rebuild prefixes at four fixed rounds, timed focal decision. Do not equate reconstructed or platform-specific policies with archived Linux decisions. Clones share one native current decision boundary. Measure policy before and after final commit for each directed branch and ordinary search; no feature selected on scores. Two deterministic fixture comparisons with the uninstrumented build and A/A on all trees. No change to model-fitting gate or eligibility for live matches."
+}

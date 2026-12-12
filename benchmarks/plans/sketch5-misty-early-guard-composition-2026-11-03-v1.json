@@ -1,0 +1,275 @@
+{
+  "normalCase": "benchmarks/misty_uci/private_cases/1151101-black-development.json",
+  "rolloutMaxPlies": 12,
+  "status": "registered",
+  "registeredAt": "2026-11-04T00:30:38.485141+00:00",
+  "wallSeconds": 600,
+  "rolloutCases": [
+    {
+      "id": "1652107-black",
+      "color": "black",
+      "replay": "results/sketch5-misty-idle-budget-games-2026-11-03-v1/matches/screen-parent-1652107-black/game/1652107-black.json",
+      "ply": 61
+    }
+  ],
+  "flags": {
+    "shield": [
+      "--bounded",
+      "--king-guard",
+      "--deadline-contract",
+      "--coalesced-kluss",
+      "--resolve-throughout",
+      "--idle-belief-budget",
+      "--private-emergency",
+      "--king-shield"
+    ],
+    "captor": [
+      "--bounded",
+      "--king-guard",
+      "--deadline-contract",
+      "--coalesced-kluss",
+      "--resolve-throughout",
+      "--idle-belief-budget",
+      "--private-emergency",
+      "--king-shield",
+      "--hidden-captor"
+    ]
+  },
+  "strengthEvidence": false,
+  "linuxValidated": false,
+  "hypothesis": "The independently tested early scan can wrap either fallback controller without changing its healthy fixed-work policy or private emergency decisions. Reuse only complete risk tables from the same current snapshot.",
+  "selectionRule": "All15 subprocesses pass both adapter delegation checks, each family parent/off/on exact healthy fingerprints, search and commit deadline retention with complete early scans, and matched 12-ply injected-empty private continuations. The two empty continuations in each family must choose identical moves and produce identical frames. This is composition engineering only, not a strength claim or permission for automatic games.",
+  "stoppingRule": "Stop on first failure and preserve all evidence. No rerolls, seed substitution or weakened gates. Any repair needs a new version and fresh generated seeds.",
+  "limitations": [
+    "The healthy fixture and depletion anchor are previously inspected development cases.",
+    "Local Apple runtime only; Linux preflight and fresh safety/strength evidence remain necessary.",
+    "Both legacy emergency choices can remain bad; parity is not improved playing strength."
+  ],
+  "attempts": [
+    {
+      "id": "structural",
+      "args": [
+        "--mode",
+        "structural"
+      ],
+      "timeoutSeconds": 30
+    },
+    {
+      "id": "shield-parent",
+      "args": [
+        "--mode",
+        "normal",
+        "--family",
+        "shield",
+        "--variant",
+        "parent",
+        "--seed",
+        "1861001"
+      ],
+      "timeoutSeconds": 40
+    },
+    {
+      "id": "shield-off",
+      "args": [
+        "--mode",
+        "normal",
+        "--family",
+        "shield",
+        "--variant",
+        "off",
+        "--seed",
+        "1861001"
+      ],
+      "timeoutSeconds": 40
+    },
+    {
+      "id": "shield-on",
+      "args": [
+        "--mode",
+        "normal",
+        "--family",
+        "shield",
+        "--variant",
+        "on",
+        "--seed",
+        "1861001"
+      ],
+      "timeoutSeconds": 40
+    },
+    {
+      "id": "shield-deadline",
+      "args": [
+        "--mode",
+        "deadline",
+        "--family",
+        "shield",
+        "--variant",
+        "on",
+        "--seed",
+        "1861011"
+      ],
+      "timeoutSeconds": 40
+    },
+    {
+      "id": "shield-commit-deadline",
+      "args": [
+        "--mode",
+        "commit-deadline",
+        "--family",
+        "shield",
+        "--variant",
+        "on",
+        "--seed",
+        "1861012"
+      ],
+      "timeoutSeconds": 40
+    },
+    {
+      "id": "shield-depletion-parent",
+      "args": [
+        "--mode",
+        "depletion",
+        "--family",
+        "shield",
+        "--variant",
+        "parent",
+        "--seed",
+        "1861101"
+      ],
+      "timeoutSeconds": 60
+    },
+    {
+      "id": "shield-depletion-on",
+      "args": [
+        "--mode",
+        "depletion",
+        "--family",
+        "shield",
+        "--variant",
+        "on",
+        "--seed",
+        "1861101"
+      ],
+      "timeoutSeconds": 60
+    },
+    {
+      "id": "captor-parent",
+      "args": [
+        "--mode",
+        "normal",
+        "--family",
+        "captor",
+        "--variant",
+        "parent",
+        "--seed",
+        "1861002"
+      ],
+      "timeoutSeconds": 40
+    },
+    {
+      "id": "captor-off",
+      "args": [
+        "--mode",
+        "normal",
+        "--family",
+        "captor",
+        "--variant",
+        "off",
+        "--seed",
+        "1861002"
+      ],
+      "timeoutSeconds": 40
+    },
+    {
+      "id": "captor-on",
+      "args": [
+        "--mode",
+        "normal",
+        "--family",
+        "captor",
+        "--variant",
+        "on",
+        "--seed",
+        "1861002"
+      ],
+      "timeoutSeconds": 40
+    },
+    {
+      "id": "captor-deadline",
+      "args": [
+        "--mode",
+        "deadline",
+        "--family",
+        "captor",
+        "--variant",
+        "on",
+        "--seed",
+        "1861021"
+      ],
+      "timeoutSeconds": 40
+    },
+    {
+      "id": "captor-commit-deadline",
+      "args": [
+        "--mode",
+        "commit-deadline",
+        "--family",
+        "captor",
+        "--variant",
+        "on",
+        "--seed",
+        "1861022"
+      ],
+      "timeoutSeconds": 40
+    },
+    {
+      "id": "captor-depletion-parent",
+      "args": [
+        "--mode",
+        "depletion",
+        "--family",
+        "captor",
+        "--variant",
+        "parent",
+        "--seed",
+        "1861102"
+      ],
+      "timeoutSeconds": 60
+    },
+    {
+      "id": "captor-depletion-on",
+      "args": [
+        "--mode",
+        "depletion",
+        "--family",
+        "captor",
+        "--variant",
+        "on",
+        "--seed",
+        "1861102"
+      ],
+      "timeoutSeconds": 60
+    }
+  ],
+  "id": "sketch5-misty-early-guard-composition-v1",
+  "manifest": "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json",
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "physicalCPUs": 2,
+    "gpus": 0,
+    "addressSpaceLimitGiB": 8,
+    "measuredVASGateGiB": 6,
+    "concurrency": 1,
+    "locks": "remote source lock and parent compute_slot",
+    "nice": 10,
+    "aggregateRssGateGiB": 6
+  },
+  "output": "results/sketch5-misty-early-guard-screens-2026-11-03-v1/composition-preflight",
+  "executionMode": "Individual --mode subprocesses under the registered cohort source/compute locks; not a standalone --stage run. One admitted sequential fixed-work group."
+}

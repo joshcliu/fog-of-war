@@ -1,0 +1,17 @@
+{
+  "id": "local-v7-target-response-points-2026-11-27-v1",
+  "at": "2026-11-27T09:00:01.568697+00:00",
+  "source": "results/sketch5-v7-target-response-forks-2026-11-27-v1",
+  "output": "results/local-v7-target-response-points-2026-11-27-v1",
+  "sourceProtocolSha256": "0348d4fd96d4361164e640e17ddf1f5fcd61ace5eb78d93602e909c183e214a0",
+  "hashes": {
+    "benchmarks/v7_target_points/analyze.py": "4e048cb358835f63dc449e103405f54e736f3990f5ddbd95b1278fafe22c7a3f",
+    "benchmarks/v7_target_response/policy.py": "23b2c871ba4be71f0f89ad1b248de7daaea4755eb3bb432d46f9173093ceda6a"
+  },
+  "motivation": "User changed the overall objective during collection from outright wins to 85 percent of game points. Result is a separately sealed secondary fork analysis; earlier partial continuations existed and one branch outcome was read in a progress check.",
+  "score": "Terminal win 1, draw 0.5, loss 0 from challenger perspective. Full-game claim requires fresh whole matches; one-decision forks cannot qualify the goal.",
+  "design": "Same 128 assignments, 48 development and 16 held-out opening families, same proposals, two independent paired streams. No new runs or seed changes. Same features, ridge and switch threshold as original fit; only terminal reward is changed. No selection between win-based and point-based rules on the held-out set.",
+  "gate": "At least 64 development and 24 held-out enrolled decisions, no worker errors or forfeits. At least 8 held-out switches, >=5 percentage points gain per scheduled origin and positive lower bound in opening-paired bootstrap to try whole games. Report all WDL and draw conversions, including costs.",
+  "penalty": 4.0,
+  "bootstrapSeed": 3330700067
+}

@@ -1,0 +1,64 @@
+{
+  "id": "native-observation-search-impact-design-2026-11-11-v1",
+  "status": "design only; not registered or dispatched",
+  "createdAt": "2026-11-11T17:28:17.231407+00:00",
+  "purpose": "Determine whether improved conditional board weights materially change real frozen-Misty search, before paying the forecasting cost in a game.",
+  "basis": {
+    "study": {
+      "path": "benchmarks/plans/local-native-observation-mixture-2026-11-11-v1.json",
+      "sha256": "365922d307fc4305939debc3f3e6cc1d06258f313bd2c574b5885f3642f3d13e"
+    },
+    "review": {
+      "path": "results/native-observation-mixture-review-2026-11-11-v1.json",
+      "sha256": "09ccf8900eb48ccebdff019bdaffc656736c26eda52efb34c6bbffe012587eea"
+    },
+    "descriptive": {
+      "path": "results/native-observation-advisory-description-2026-11-11-v1.json",
+      "sha256": "e341c7e459fe40889863715e8fcbd0daf16a32a227b715dc24dfc4a7dd2e0b46"
+    }
+  },
+  "dataRule": "All197sealed queries remain accounted for. All189delivered targets are already developer data, not untouched validation. Exactly91have more than32conditional successor states; use all91, never only the26withTV>=.1. The98smaller supports cannot change a32root sample taken without replacement and stay descriptive controls.",
+  "proposedArms": [
+    "Uniform draws from common conditional successor support",
+    "Same16uniform roots plus16weighted proposals from the three-expert half-uniform advisory"
+  ],
+  "matching": "Same conditional support, first16uniform roots,32totaldistinct roots, frozen parent native/evaluator/flags/legal mask, two independently seeded root-sampling replicates, and matched search RNG. Fresh tree/regret state per arm. No prediction/model changes, no optimization on true boards.",
+  "proposedSearch": {
+    "iterations": 32,
+    "roots": 32,
+    "searchDeadlineSeconds": 5,
+    "stockfishDepth": 1,
+    "source": ".build/misty-macos-information-cost-native-v1/source",
+    "native": ".build/misty-macos-information-cost-native-v1/native",
+    "manifest": "results/macos-misty-descendant-diagnostic-2026-11-03-v1/runtime-manifest.json",
+    "flags": {
+      "FOW_EQ_SEED_ONCE": "1",
+      "FOW_EQ_CF_REACH": "1",
+      "FOW_INFORMATION_COST": "0"
+    }
+  },
+  "resources": {
+    "host": "deliberate Mac-only fixed-work diagnostic",
+    "computeSlot": true,
+    "sequential": true,
+    "gpu": 0,
+    "rssGiB": 6,
+    "proposedWallSeconds": 1800
+  },
+  "informationBoundary": "Each search receives only the corresponding private endpoint/legal actions and hypothetical compatible boards. No later observation/opponent action/referee state. Post-choice truth audit may describe immediate king exposure but cannot choose roots, tune the candidate or select cases.",
+  "prerequisites": [
+    "Implement an isolated prepared-root adapter with honest metadata: these are one-step forecast roots, not a reconstructed complete main belief.",
+    "Check root/action/private-rights compatibility, frozen runtime, default-off parity, RNG isolation and completed-policy cancellation before registering the probe.",
+    "Freeze executable source, all cases, exact seeds and complete gate before any search. The design is not permission to reroll an existing batch."
+  ],
+  "outcomes": [
+    "Root-policy L1, committed-action changes, root coverage and completed iterations for both arms and both seeds",
+    "Cost of search separately from the already measured forecast/update cost",
+    "Private-history examples of changed moves and descriptive post-choice royal-danger audits"
+  ],
+  "proposedGate": "All cases/seeds accounted for, no illegal decisions or integrity/provenance errors, and at least10percent of large-support cases change the committed action in both sampling replicates. This is a mechanism gate only, not evidence that the changed action is better. Freeze final gate before execution.",
+  "stopping": "No automatic strength games or default changes. If action changes are rare, decline costly live integration. If substantive, design fresh clocked safety and matched-cost control before a24game screen.",
+  "neuralWeightsUsed": false,
+  "linuxLatencyGateUnchanged": true,
+  "priorFailuresPreserved": true
+}

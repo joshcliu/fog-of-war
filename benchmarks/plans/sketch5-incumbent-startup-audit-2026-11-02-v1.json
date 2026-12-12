@@ -1,0 +1,49 @@
+{
+  "id": "sketch5-incumbent-startup-audit-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-02T10:13:11.004507+00:00",
+  "output": "results/sketch5-incumbent-startup-audit-2026-11-02-v1",
+  "binary": "results/sketch5-2026-10-25/incumbent/reference/assets/obscuro",
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "physicalCPUs": 2,
+    "gpus": 0,
+    "addressSpaceLimitGiB": 8,
+    "measuredVASGateGiB": 6,
+    "concurrency": 1,
+    "locks": "remote source lock and parent compute_slot",
+    "nice": 10
+  },
+  "trials": 12,
+  "seed": 1440101,
+  "wallSeconds": 600,
+  "hypothesis": "Measure whether unchanged incumbent startup remains reliable after an observed Stockfish initialization deadline. No proposed algorithmic repair and no strength inference.",
+  "design": "12 sequential fresh startup-only launches, alternating colors with30+0.5header, exact research flags. Official referee initialization15seconds and native internal10second deadline unchanged. No observations or move requests. Record each failure and host counters before/after.",
+  "gates": "No strength games authorized by this diagnostic, even if all launches succeed. Review phase/error evidence before preregistering an infrastructure change or separate cohort.",
+  "stopping": "Count all12predeclared startup outcomes; stop immediately for provenance or unexpected infrastructure exceptions. Preserve every trial; no retries, changed seeds or deadline relaxation.",
+  "strengthEvidence": false,
+  "gamesAuthorized": false,
+  "failureEvidence": "results/misty-tree-refinement-review-2026-11-02/safety-failure-v1.json",
+  "expectedFilesSha256": {
+    "results/sketch5-2026-10-25/incumbent/reference/assets/libfogbelief.so": "b3895e7e1d397b1ddf165b9ba1cd3a612aeadd31071d5d68e2c3034e7d5e60f7",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14": "165241d4bd9ba53b28a24b2469e329cd3eed5fdbda7abbb16856ab136f60db37",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/manifest.json": "bc368431dda65ef49e618ec57bb7e8189666c44469a00736d8275a01b5b667e0",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/Stockfish-COPYING.txt": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/native-manifest.json": "af88f39e8b44dbd20d464352a0d1f7b499b7f53efe87027cce02d0664d8f0d24",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/obscuro-manifest.json": "c982fa25418d460c5548830386f2b70a9ad2cb8defd0b40d926e2eed6f8e8c8a",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/obscuro": "e074df967e2a45e01b5ae4ee5f2be96053aa36e1a6140a9191ecc900747f7e6f",
+    "benchmarks/run_incumbent_startup_audit.py": "ac77a985d88f4ad9ee9f3de553985f37516f5e483a4df87a6454854190a96b88",
+    "benchmarks/run_host_latency_snapshot.py": "4572daf68c896852d8e27cf99abcf42582e27f14cea7b7ad18132fddc06f5107",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "results/misty-tree-refinement-review-2026-11-02/safety-failure-v1.json": "076065b1164827e651f2cd5fd93ccd8938d37d0a8f1042d9e48eab0a4f2116be"
+  }
+}

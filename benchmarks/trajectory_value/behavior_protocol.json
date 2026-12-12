@@ -1,0 +1,11 @@
+{
+  "name": "Does a search-trained private policy simulate stronger opponents?",
+  "sources": ["sketch5-contextual-replies-2026-11-16-v1", "sketch5-learned-search-value-2026-11-16-v1"],
+  "oldModel": "benchmarks/plans/contextual-history-and-replies-2026-11-16-v1.json",
+  "newModel": "results/local-on-policy-search-distillation-2026-11-16-v1/mixed.pt",
+  "output": "results/local-private-simulator-behavior-2026-11-16-v1",
+  "scope": "Measure the behavior model that drives forward simulations. Evaluate both frozen models in all 96 normal-clock games in the release arms of the two registered cohorts. Source outcomes and coarse current-policy calibration in 32 decision windows were already examined. Keep this development analysis separate from the 512 fresh paired outcomes.",
+  "method": "For every move starting at ply 16, replay both real player-specific sighting histories and their own moves. Predict the recorded action using either the fixed 3x3 response head with its original 5% uniform mixture or the frozen mixed native-search apprentice's softmax over its policy-plus-log-survival logits. No label fitting or temperature adjustment. After probabilities have been set, identify which legal alternatives expose the actor's king to an immediate capture on the physical board. Record mass on those alternatives, actual exposures, played-action negative log likelihood, top-1 and Brier error for the exposure event. Report by player, game phase and seed/opening group.",
+  "decision": "Use the history model as the next behavior teacher only if its grouped 95% interval for played-action log loss relative to the contextual model is entirely below zero, it improves exposure Brier in the pooled sample and it is closer to the observed exposure rate in each of the three player styles. This tests a trajectory model, not a standalone submission or tournament result.",
+  "seed": 251116901
+}

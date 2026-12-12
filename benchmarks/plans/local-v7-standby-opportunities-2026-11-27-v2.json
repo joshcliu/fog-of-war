@@ -1,0 +1,17 @@
+{
+  "id": "local-v7-standby-opportunities-2026-11-27-v2",
+  "original": "6c212ccc6b564d0030b9fb94644630870cf4f2f203df105c0ddb7af499b85691",
+  "amendment": "Reader correction only. The previous development scan stopped before a table was frozen. A missing metric has to be the last turn of its seat. The opposing player may subsequently make the final move. Keep all original games, group assignments, estimators and thresholds for this static archive.",
+  "pins": {
+    "benchmarks/v7_target_structure/standby_opportunity.py": "8eb159f7e6bd6dae282fdcb6935b7481ca887246c333483327075dadba95cdfa",
+    "benchmarks/v7_target_structure/standby_forecast.py": "8fd6e57066bfe45ee0bb3406f64098d2e095f22b53f039752ed41c8e0f75136b",
+    "results/local-v7-same-seed-private-history-reproducibility-2026-11-27.json": "4b6ddf3e2077b9d502bf2b9c1501a399f2e71bc0ac3137ea1cbdef3f6a87436a",
+    "benchmarks/v7_target_structure/twin_histories.py": "52dadf3a99498d437516178000af26fe5459e10de73486d060bd867a45ef1b29",
+    "dist/fogitos-v7-tactical32.zip": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258"
+  },
+  "sample": "Use both seats of all 600 previously sealed normal-clock Linux v7-v7 games. Include every seat in the attainable-points denominator. For classification, require a free challenger action followed by a logged free reply. Classify empty, deadline and searchDeadline as standby. Deliver only the challenger\u2019s own observations already available before its move to the predictor. A referee terminal after its move supplies no target reply. A final missing target metric remains unknown.",
+  "split": "Keep both runs and colors of each seed together. Also keep prescribed openings with the same first two plies together. Natural starts share one board and are partitioned by independent seed. Use the first byte of SHA256(fow-standby-1|group) mod 3: zero is test. Fit one predeclared count table across both seats. No threshold fitting. Compare phase and own material versus adding six private transitions of visibility, last-seen reversals and current visible enemy count. Shrink each table with 32 parent observations. Freeze the counts before reading validation turns.",
+  "opportunity": "Report seats, WDL, number of seats reaching an opposing standby reply and potential points remaining. Gift a win at first such reply, retaining the original result otherwise. Include a separate optimistic missing-data upper bound. This is an oracle ceiling for switching only in those game paths. Earlier moves inducing new emergencies can change it. Describe the persistence of the mode on the next target turn within the same game.",
+  "decision": "In held-out games flag next replies with at least 25% predicted standby probability. A private trigger requires precision >=25%, recall >=20%, a positive grouped 95% lower bound on log-loss improvement over the phase/material reference, and a correct flag in at least ten different nonwinning challenger games from at least five independent groups. Otherwise stop this mode-triggered policy. Even a pass requires normal-clock game points in a subsequent matched intervention.",
+  "bootstrapSeed": 89806312
+}

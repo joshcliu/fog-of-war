@@ -1,0 +1,40 @@
+# Which move works across indistinguishable positions?
+
+Fogitos Memory Growth 128 RC4 tied the submitted v5 at 12/24. In a separate audit of frozen v5, 13 of 16 losses were already at least three pawns down four full moves before the king became capturable. Twelve of the losing moves had an immediate danger witness in the original search roots. This experiment asks whether the bot can better compare two moves *when it still has a choice about how the game develops*. [128-root matches](memory-growth-match-results-2026-11-18.md) · [Frozen v5 private-position audit](full-belief-tactical-coverage-2026-11-18.md)
+
+## What the player gets to know
+
+We found 304 player-visible histories that actually occurred with at least two distinct hidden placements in 7,416 archived continuation streams. For the new experiment, 32 separate families qualified. Within each pair the two game histories give the focal player the same observations from move one, own moves, legal menu and remaining time. The two opponents saw different histories. Each family has its own originating seed and eight-ply opening. Sixteen families have White to move and sixteen Black. Positions and moves were locked without reading their terminal outcomes. [Inventory](../results/local-tactical-twin-inventory-2026-11-18-v1/review.json) · [Selected families](../results/local-twin-action-advantages-2026-11-18-v1/admission.json)
+
+The first action is the move Fogitos actually picked on the first hidden history. In ten families it chose a different move in the other history, providing a second proposal. In the other 22 we used the highest-valued eligible alternative from the first search. Each family now supplies sixteen controlled continuations: both actions, both hidden histories, two common random seeds and both frozen v5 and Misty Resolve as the defender. Both seats resume their own private history and their remaining 180+2 clock. The same opening move charge applies to both alternatives. The acting bot resumes ordinary search after the intervention. [Experiment protocol](../benchmarks/plans/sketch5-twin-action-advantages-2026-11-18-v1.json)
+
+## Forecasts locked before reviewing returns
+
+We fit a small model to the difference in final points between two forced moves in 2,424 older matched comparisons from 462 private histories. Training excludes the 32 evaluation source seeds, openings and complete focal transcripts. Each history has equal total weight. Inputs describe what the moving side can see about its own exposed pieces, visible captures, move geometry and game phase. The model can score a pair without access to the hidden board. [Fit and acceptance rules](../benchmarks/full_belief/twin_ranker_design.json) · [Model and archive exclusions](../results/local-twin-action-ranker-2026-11-18-v1/seal.json)
+
+The frozen model changes four of the 32 native decisions. Simply taking the higher internal search value also changes four, only one of them in common. The older two-ply opponent-reply model changes seven. All 32 have both private search values available. For example, in family 8 the native mover preferred Ng3 from e2 while the fitted comparison prefers advancing h2–h4. This is a prediction about expected points across possible histories. All choices are fixed for both hidden boards, both repeats and both opponents. Only four families can contribute a difference against the native incumbent for this fit. [Every sealed choice and predicted difference](../results/local-twin-action-ranker-2026-11-18-v1/sealed-choices.json)
+
+## Execution and decision
+
+Sketch5 launched the 512 continuations. Four pilots passed independent local replay of both private channels, all 155 plies, clock arithmetic and process exits. The main stage uses 32 disjoint lanes of four logical CPUs each. The previous tactical-coverage diagnostics inadvertently used 48 lanes each against a 32-lane registration. The allocator was corrected and the new run's actual allocation was checked. [Pilot records](../results/sketch5-twin-action-advantages-2026-11-18-v1/pilots.json) · [Measured allocation](../results/sketch5-twin-action-advantages-2026-11-18-v1/hardware.json)
+
+Once all branches close, the grader independently replays each private channel, verifies the final game state and clock, and pairs scores by the 32 originating families. A playing prototype requires gains with a positive paired lower 95% bound over both the original decision and the search-value ranking, nonnegative mean gains against each opponent for both comparisons, and clean execution. A continuation result can qualify a candidate for whole games; it does not establish leaderboard strength. [Independent grader](../benchmarks/full_belief/grade_twin_ranker.py)
+
+### Original execution stopped and untouched branches resumed separately
+
+The first job attempted 70 branches. Sixty-nine completed. Branch 66 failed before either side moved when Misty Resolve's Stockfish startup missed its UCI acknowledgement deadline. All completed games were preserved. An independent audit replayed 3,808 plies and verified 138 clean player exits. Seven played decisions in three branches recorded internal commit deadlines while publishing legal moves on time. The original clean-run requirement failed. [Original stop audit](../results/local-twin-action-ranker-2026-11-18-v1/stopped-v1.json) · [Branch 66 stderr](../results/sketch5-twin-action-advantages-2026-11-18-v1/branch-0066/black/stderr.txt)
+
+A separate Sketch5 diagnostic runs exactly the 442 previously untouched branches with the original opponents, world pairs, seeds and clocks. It has 24 parallel four-logical-CPU lanes and admits one engine startup at a time. All four new pilots passed. The frozen model, native move and both comparison selectors chose the same forced move in the missing branch. This lets us bound absolute points for that opponent within one point and compute differences exactly if the other branches all finish. The two executions will remain identifiable in every report. The segmented grader requires a terminal success receipt and replays private observations, restored histories and clocks before opening any paired score. [Remainder protocol](../benchmarks/plans/sketch5-twin-unstarted-2026-11-18-v1.json) · [Progress](../results/sketch5-twin-unstarted-2026-11-18-v1/progress.jsonl) · [Independent segmented grader](../benchmarks/full_belief/grade_twin_segments.py)
+
+### Terminal returns
+
+All 442 untouched branches completed. Across both executions the independent grader reconstructed 27,727 plies from the two private channels and checked 1,022 clean exits. Eight internal commitment deadlines returned a legal saved move. One earlier startup failure still leaves one missing return. All selectors chose the same action there, so changing its hypothetical score from zero to one leaves every paired difference identical. [Segmented audit](../results/local-twin-action-ranker-2026-11-18-v1/segmented-terminal-audit.json)
+
+| Selected move | Points against v5 out of 128 | Points against Misty Resolve out of 128 |
+|---|---:|---:|
+| Native choice | 66 | 69–70 |
+| Learned pairwise comparison | 63.5 | 68–69 |
+| Higher native search value | 65 | 66.5–67.5 |
+| Two-ply reply forecast | 65 | 68–69 |
+
+The fitted selector lost 1.37 percentage points to the native choice across defenders, with a family-paired 95% interval from −4.30 to +0.78. Its pooled difference against the higher search value was zero. Only four of 32 families changed. In family 6, switching g6–g5 to g6–h5 gained one total point across the eight matched continuations for each action. In family 12, switching c8–c4 to g8–f8 scored 0.5/8 versus 3.5/8, losing ground against both defenders. The position pairs share the mover's entire observable history. They measure the effect of a specific intervention on those histories and cannot establish a whole-game win rate. The model missed its return gate and stops here. [Frozen comparisons](../results/local-twin-action-ranker-2026-11-18-v1/sealed-choices.json) · [Branches and private history IDs](../benchmarks/plans/sketch5-twin-unstarted-2026-11-18-v1.json)

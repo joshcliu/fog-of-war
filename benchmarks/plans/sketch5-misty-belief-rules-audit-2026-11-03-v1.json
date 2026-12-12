@@ -1,0 +1,53 @@
+{
+  "id": "sketch5-misty-belief-rules-audit-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-03T03:21:35.988603+00:00",
+  "output": "results/sketch5-misty-belief-rules-audit-2026-11-03-v1",
+  "afterJob": "sketch5-misty-v1-opponents-v1",
+  "manifest": "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json",
+  "frozenIdentity": "results/sketch5-misty-resolve-throughout-games-2026-11-02-v1/frozen-candidate.json",
+  "studyPlan": "benchmarks/plans/sketch5-misty-v1-opponents-2026-11-03-v1.json",
+  "rationale": "Differentiate one-ply rule/observation rejection of an actual valid trajectory from bounded-support loss. Current evidence shows completed-empty support and missing truth in fully sampled small sets; this audit cannot establish a recovery policy or playing strength.",
+  "authorization": "User-authorized source/game analysis and bounded diagnostics after completing the unchanged20-game opponent evaluations. No new games, rerolls, default change or upload.",
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "physicalCPUs": 2,
+    "addressSpaceLimitGiB": 8,
+    "gpus": 0,
+    "concurrency": 1,
+    "nice": 10,
+    "locks": "remote source and parent compute_slot",
+    "maximumRuntimeSeconds": 600,
+    "maximumSecondsPerTransition": 1
+  },
+  "corpus": "All44 completed scheduled games:4smoke and40strength. Both delivered observer streams, excluding undelivered terminal observations. No outcome selection. Each step is independent and begins from recorded referee truth.",
+  "seeds": "Archived game seeds are reused only in a one-ply diagnostic verifier with no truncation, not to rerun any decision or game.",
+  "oracleBoundary": "Full referee states enter only the postgame rule verifier. Observation and own-move encoding reuse the unchanged private-history/ledger code. No move selection, search, Stockfish, training or repair runs.",
+  "comparison": "Referee position_key: piece placement, side to move, cleaned castling rights and capturable en passant. Draw counters are out of scope.",
+  "controls": [
+    "Actual e2e4 successor survives both own-White and opponent-Black observations.",
+    "An incorrect recorded own move e2e3 must reject the actual e2e4 successor.",
+    "An incorrect visible own piece on e4 must reject the actual successor."
+  ],
+  "selection": "Require all4controls, all44games, all prescribed private transitions, no truncation or unfinished one-ply update, zero actual-successor rejections, and intact source/runtime hashes. Passing rules out tested one-ply actual-trajectory discrepancies only; no automatic candidate or strength stage.",
+  "stopping": "Invalid input, timeout, native exception or provenance mismatch preserves output and stops. Semantic mismatches are recorded across the fixed corpus, then fail the diagnostic. No reroll, repair, source upload during the live cohort, or automatic launch of a subsequent experiment.",
+  "expectedFilesSha256": {
+    "benchmarks/misty_belief_rules_audit/audit.py": "a470be164779191f86fc22d454b8afeca767dd08720a7a46fff795fe796cc1ee",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "benchmarks/misty_deadline_contract/adapter.py": "f3f624014e7e28fb3f676210ba93797a91346d7f1f62abe3fae9beb456702d60",
+    "benchmarks/misty_bridge/adapter.py": "20eae2f1fd85493b54b1730cdd320b99ed4b3531d3aae91aed779c1d34355fec",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/misty_uci/cursor.rs": "b2c040e7a8fdab0dd5afba4b3b71a04fc29edf06ab8a15f79802f37f38e36401",
+    "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json": "d9fab6758897448d4436acc430f48dc1781f948111c488da1cc7b81cc40aa93f",
+    "results/sketch5-misty-resolve-throughout-games-2026-11-02-v1/frozen-candidate.json": "169e26b1aed26620754786989b3a119ccc98968c800df6a6a1512ca068b479b9",
+    "benchmarks/plans/sketch5-misty-v1-opponents-2026-11-03-v1.json": "051847034090d768165d67a9071297fa0e002dfc927402ca781c4a019d60754e"
+  }
+}

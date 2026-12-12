@@ -1,0 +1,29 @@
+{
+  "id": "local-v7-pivotal-reply-cost-2026-11-27-v1",
+  "trees": [
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-0/tree.json",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-1/tree.json",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-2/tree.json",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-3/tree.json",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-4/tree.json",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-5/tree.json",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-6/tree.json",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-7/tree.json"
+  ],
+  "pins": {
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-0/tree.json": "b0744be77c0d4a779108b9b65b7869f27b6744c035c7df333d13b7adb04b5503",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-1/tree.json": "12738bcd4e55ba6ec845fc23d6a05f910f7d32c8b54edc26ca10e437fb250053",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-2/tree.json": "c6c25f0171e1f55b8db7350f7ba82648b5247b4d5b1845fede8bc8701dc82198",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-3/tree.json": "df8f0a84ae36ca2facbd8cbf67c2594ee6180c6c2e472700ded84bc54fdc1365",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-4/tree.json": "619fa325c820d98a336cabf00e30367f44947acd3ec6c19956e3a2a9b0fb57b9",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-5/tree.json": "f1514dbeea449ed86cf3d5fae274d4b50548aa5eca3ed45d578b2ddb9962a7be",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-6/tree.json": "45aae69eed47fd317ff62b68d474af9c280d39c081088a733d875ee2bd79abc1",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-7/tree.json": "9022115caf28271ec828e4d764345d98af417bf5b327b8aa164a2670db3fd04f",
+    "benchmarks/plans/sketch5-sampled-solver-foundation-2026-11-12-v1.json": "57fc6757dc65f9fefb552b5f8e2eadb65bb42b8a919f4edb6178a7911b159086",
+    "benchmarks/v7_fixed_opponent/pivotal_audit.py": "3cca2a12abfa615b44c1846af8aa9949cf3d549ca570258062a4201b61cd7003",
+    "benchmarks/v7_fixed_opponent/pivotal.py": "273ba66a1aaaf44341fce9a0398001febc3159da7978a240c30548910cef7de5",
+    "research/sampled_solver/finite.py": "5fe1eb209091aa4b9af4d7ceef8d1b0988b686261b953298573a730d767de4a0"
+  },
+  "design": "Check eight authentic historical Misty search trees as software fixtures. Normalize recorded nonnegative root weights, including zero-weight worlds. In each compare the highest-probability saved root action against each of the next three (stable native order). Fix every later move to its saved strategy. At the first modeled opposing decision compare the saved, modal and uniform reply laws. The algorithm only sees an information-set reply distribution when it queries; the same answer is shared by all worlds and both options at that set. In descending order of the range of weighted action-value differences, resolve sets until the bound certifies the first or second action. Ties within 1e-10 retain the first move. Include pairs with no differentiated reply nodes. Confirm every full choice, exact forced root value difference, and every reported uncertainty interval with an independent tree traversal. At budget exhaustion, report unresolved intervals and keep the original move in playing use.",
+  "gate": "All exact values agree to 1e-8 and every certified decision matches brute force. Compare actual queries with every distinct positive-reach defender information set with children beneath the two moves. Report savings on pairs that need at least one query as well as across all pairs. If all decisions agree and savings exceed 25%, this qualifies for evaluation on private v7 trees. These historical fixtures and fixed laws do not measure strength or the accuracy of a learned or sampled v7 distribution."
+}

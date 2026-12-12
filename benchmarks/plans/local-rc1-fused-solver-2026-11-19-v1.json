@@ -1,0 +1,9 @@
+{
+  "id": "local-rc1-fused-solver-2026-11-19-v1",
+  "frontiers": "results/local-rc1-timed-solver-frontier-2026-11-19-v1",
+  "parent": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1",
+  "hypothesis": "After the focal CFR update, root values under the current policy are computed twice: in the gadget pass and inside the opponent CFR traversal before its simultaneous update. Reuse the second traversal's values and eliminate the first. Retain identical reach, move weighting, opponent information sets and normal wall clock.",
+  "validity": "All 12 sealed finite games, no exclusions. For each, require exact reference root distributions, purification, gadget mixing and expected values at passes 1,16,64,256. Require equality of the full serialized regret/gadget state after 256 passes and every node fresh bit, internal action utility and counterfactual value. Synthetic zero-chance and zero-action-probability terms must also pass. A zero chance component contributes exactly zero to the gadget and has no regret updates.",
+  "timing": "One local CPU worker at a time. Before measurement verify its restored inputs. Run two 256-pass blocks per arm per frontier, using ABBA or BAAB order chosen by fixed hash. Time only solver iterations excluding restoration, warmup, checksums and disk operations. Require median per-frontier fractional time saved >=10% and a positive saving on >=8/12. Miss means no standalone playing test.",
+  "gamesIfQualified": "Register 50 fresh games per opponent against Deadline + Reserve RC1 and against submitted v5 at 180+2 with matched seeds, 256-root search and unchanged one-second refinement. Check local and Linux default-off parity and deadline contracts. No automatic promotion."
+}

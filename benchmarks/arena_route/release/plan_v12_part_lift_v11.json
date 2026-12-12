@@ -1,0 +1,71 @@
+{
+ "registeredAt": "2026-12-07",
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-base15",
+ "id": "arena-route-v12-part-lift-what-if-2026-12-07-v1",
+ "question": "What-if against submitted v11 (rc12c): which part of the true board carries the value of knowing it? If the search is told exactly one part of the opponent's position (its queens' squares; all its knights, bishops, rooks and queens; its pawns; or which of its men bear on our king's square and the squares next to it) and nothing else, how much of the gain of knowing the whole board does each part give?",
+ "rationale": "The king what-if of 2026-12-06 (runs/v12-king-lift-v11, 800 games): told the opponent king's square, the search scored 66.0% against 54.0% untold (+12.0 [+3.8, +20.0] on shared seeds), while factors of 3 and 10 on that square gave -0.8 and +0.7. A factor k on boards that already hold a share s of the weight raises the true board by at most 1/s, and the belief already has 58% on the king's true square on average, so those two arms moved the true board by little outside the turns where the king is lost (share under a tenth in 16.5% of searches). The whole-board what-ifs gave +9.5 at three times and +15.3 at ten times the true board's weight, so at the sharpness a model could reach the value must come from the other men. A model of one part (one marginal, a far smaller thing to learn than the board) is worth building only for a part whose exact knowledge is worth a large share of the whole. The registered follow-up of the king what-if (the men that attack our own king) is one of the arms.",
+ "intervention": "release/v12-base15: worker fast71 (fast70 plus fast_eval/part_lift_install.py; brain sha256 49771fef...), submitted v11's settings (release/settings_v12_base5.json), as in the king what-if. Every arm: FOW_POSTERIOR_ROOTS=warm and FOW_TRUTH_SHARE=0 (the runner keeps the truth file; every search reports the belief's weight share on boards that agree with the truth on each part: truthQueenShare, truthPiecesShare, truthPawnsShare, truthThreatShare, and truthKingShare as before). Arm P1: nothing else (control). Arms QK, NK, PK, TK: FOW_TRUTH_PART=1, 2, 3, 4 with FOW_TRUTH_PART_LIFT=1000000: every board of the belief that agrees with the truth on that part counts a million times when the roots are drawn. Part 1: the opponent's queens' squares. Part 2: the squares of its knights, bishops, rooks and queens. Part 3: its pawns' squares. Part 4: the set of its men (man and square) that attack our king's square or a square next to it. Arm LK: FOW_TRUTH_LIFT=1000000, the whole true board (the ceiling on the same seeds). The belief itself, the king check and the opponent are unchanged. The lifted arms use information no real bot has; nothing from them can ship.",
+ "arms": {
+  "P1": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_TRUTH_SHARE": "0"
+   }
+  },
+  "QK": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_TRUTH_PART": "1",
+    "FOW_TRUTH_PART_LIFT": "1000000"
+   }
+  },
+  "NK": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_TRUTH_PART": "2",
+    "FOW_TRUTH_PART_LIFT": "1000000"
+   }
+  },
+  "PK": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_TRUTH_PART": "3",
+    "FOW_TRUTH_PART_LIFT": "1000000"
+   }
+  },
+  "TK": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_TRUTH_PART": "4",
+    "FOW_TRUTH_PART_LIFT": "1000000"
+   }
+  },
+  "LK": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_TRUTH_LIFT": "1000000"
+   }
+  }
+ },
+ "opponent": "Submitted v11: release candidate v11-rc12c (castling-repaired v11-rc12 settings).",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc12c",
+ "pairsPerArm": 100,
+ "firstSeed": 2898000001,
+ "stoppingRule": "Play all 1,200 games; arms interleaved by pair.",
+ "reading": "Per arm: points with a paired bootstrap interval, failures, clocks. Each lifted arm against P1 on shared seeds (study_pairs.py), and as a share of LK minus P1. From the worker's log (analysis/part_lift_report.py): the control arm's share on each part by stage of the game (what the belief knows of each part today), and per arm the share of searches in which the lift acted. From the games: blind checks on offer and taken, blind checks given and walk-ins per 100 moves by arm (arena_check_offers.py, arena_king_hazard.py). Beside it, unpaired, the king what-if (K1 54.0%, KK 66.0%) and the truth-lift curve (L1 46.5%, L10 61.8%, LK 73.2%).",
+ "selection": "Nothing is selected: a what-if that decides where model work should aim. A part whose arm is +8 points or more over P1 with its paired interval clear of zero, and at least half of LK minus P1: a model of that part is the next thing to build. It is judged offline first (the belief's share on that part on held-out arena games must rise over the control's share measured here), then as a candidate against v12-def with the lines off (TOP5_GOAL.md). If TK is that part, the model is a map of unseen attackers around our own king. If two parts qualify, the smaller object goes first (queen before pieces). If no single part reaches +8 while LK does: the value sits in the board as a whole, no model of one marginal will reach the goal, and the part-model route closes; the next step is then decided from what the control's shares show the belief lacks. If LK minus P1 is itself under +10, the what-if has failed to reproduce the truth-lift curve on this base and nothing is read from the parts.",
+ "limits": "200 games an arm resolve about seven to eight points either way, so parts worth less than that are not told apart and the shares of LK are rough. The parts overlap (queen is inside pieces; the threat set is made of pieces and pawns) and each also favours boards that agree with the truth in ways tied to it, so the arms do not add up. A lift acts only at the root draw and only while the belief holds a board that agrees on the part; when it holds none the arm plays as the control. Exact knowledge is the ceiling of a model of that part, not what a model would give: the king what-if showed factors of 3 and 10 worth nothing measurable. The report loop over the belief costs every arm, the control included, a little search time (nine squares' attackers per board). The opponent is our own previous build. The host is shared; both bots of a game share a lane."
+}

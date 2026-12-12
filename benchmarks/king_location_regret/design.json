@@ -1,0 +1,11 @@
+{
+  "id": "sketch5-king-location-regret-2026-11-17-v1",
+  "base": "benchmarks/plans/sketch5-two-check-search-2026-11-17-v1.json",
+  "seed": 457117301,
+  "iterations": 256,
+  "expansionCap": 160,
+  "roots": 32,
+  "hypothesis": "The attacking audit found seven false alarms with the true board present but a hidden king in a minority of worlds. At the same root positions and search work test a single mixed policy that minimizes maximum regret across possible enemy king squares. Each possible square gives the average search value of each offered action across sampled worlds sharing that square. Compare to choosing the higher mean over all boards, and to the original move. This uses a king square only inside private world hypotheses. The bot never conditions its actual move on which hidden world is real.",
+  "selection": "Use the 88 previous distinct opening families and their already recorded terminal branches. Private inputs and fixed seeds are sufficient to execute the policy. An ordinary raw native solve considers the entire legal menu; the final comparison uses the archived pair. When both moves tie in every group choose original. If empty keep original. Weight mixed choices by their exact probabilities when scoring pre-existing randomized paired games. No epsilon, probability tuning, thresholds, or opponent-specific variants. The transfer and student cohorts have been examined in earlier unrelated experiments, so this is retrospective development.",
+  "resourcesAndGates": "Run one 256-iteration search per position with up to 32 private roots, up to 160 expansion steps and a cold single-threaded Stockfish. Linux 32 lanes. Check nonempty/valid views and menus, a matching raw cold solve at the first position and analytic minimax-regret fixtures. To qualify for fresh prospective testing, exceed both controls against both opponents in the 37-opening transfer cohort with a pooled opening-paired 95% lower bound above zero for both comparisons. Record if the student follow-through result changes sign. Any failure halts for review; no protected release changes."
+}

@@ -1,0 +1,37 @@
+{
+ "registeredAt": "2026-12-05",
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-base13",
+ "id": "arena-route-v12-opening-defence-cost-v11-2026-12-05-v1",
+ "question": "What does the opening defence against unseen-queen lines (worker fast68: opening caution, board count, trap exposure) cost in games against an opponent that does not play such lines?",
+ "rationale": "Replays (runs/v12-trap2, 6 copies a line): with FOW_KING_OPENING=12, FOW_KING_TRAP=0.05, FOW_KING_OPENING_COUNT=3 and FOW_KING_OPENING_GAP=0.001 the worker keeps its king in 30 of 30 decisions on the lines that beat v11 (v11: 11 of 30) and avoids 4.exd5 in line e 6 times in 6. The same rule gives up a little value whenever a few compatible boards cover a line to the king in the first twelve moves, also against opponents that never play these lines. Opening lines are off on both sides.",
+ "intervention": "release/v12-base13 (worker fast68, v11's settings and wrapper). Arm D0: nothing set (the worker then plays as fast66 with v11's settings). Arm DC3: the four defence settings.",
+ "arms": {
+  "D0": {
+   "env": {}
+  },
+  "DC3": {
+   "env": {
+    "FOW_KING_OPENING": "12",
+    "FOW_KING_TRAP": "0.05",
+    "FOW_KING_OPENING_COUNT": "3",
+    "FOW_KING_OPENING_GAP": "0.001"
+   }
+  }
+ },
+ "opponent": "Submitted v11: release candidate v11-rc12c.",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc12c",
+ "pairsPerArm": 100,
+ "firstSeed": 2796000001,
+ "stoppingRule": "Play all 400 games. Stop for review on any worker failure or forfeit by the candidate.",
+ "reading": "src/study_score.py and src/study_pairs.py (DC3 minus D0 on shared seeds). From the candidate's metrics: the share of games in which the king check replaced a move in turns 1 to 12, per arm, and the value given up (kingRereadBest and kingValueSearched at those turns).",
+ "selection": "The defence goes into the candidate if DC3 minus D0 is not below -5 points and DC3 has no failure. Below -5 the candidate is built with the lines only and the defence is tried again at FOW_KING_OPENING_COUNT=1. D0 is a parity control: outside 43 to 57% the study is reviewed before it is read.",
+ "limits": "200 games an arm resolve about 8 points on the difference; the trigger counts say more than the score. The opponent is our own previous build. Shared host, full of other users' jobs when the study starts."
+}

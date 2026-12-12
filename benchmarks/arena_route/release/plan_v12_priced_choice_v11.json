@@ -1,0 +1,39 @@
+{
+  "registeredAt": "2026-12-04",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-base",
+  "id": "arena-route-v12-priced-choice-v11-2026-12-04-v1",
+  "question": "Against submitted v11 (rc12c): does pricing the opponent's choice among its root information sets beat the free choice our search inherits from Obscuro?",
+  "rationale": "Greek Gift's presentation of 2026-12-03 (benchmarks/arena_route/GREEK_GIFT_TALK.md) reports the Elo lost when each of their changes to Obscuro is switched off. The second largest we do not have is the root rule: -115 Elo for Obscuro's free choice (resolve / maxmargin against an estimated alternative value), which is what update_reaches() in our search does, and -66 for plain expectation, against a priced choice q(J) proportional to p(J) exp(-(v_J - v_min) / lambda) at lambda 0.15. They also report 15% draws under the free choice against 6%; our v11 builds draw 27% of their games against v10. The owner's target for v12 is more than 70% against v11.",
+  "intervention": "release/v12-base: submitted v11's settings on worker fast56 with the castling repair (FOW_CASTLE_NO_PV=1), priced choice off unless set. Arm B0: unchanged, the parity control (expected 50%). Arm KL15: FOW_GADGET_KL=0.15. Arm KL30: FOW_GADGET_KL=0.3.",
+  "arms": {
+    "B0": {
+      "env": {}
+    },
+    "KL15": {
+      "env": {
+        "FOW_GADGET_KL": "0.15"
+      }
+    },
+    "KL30": {
+      "env": {
+        "FOW_GADGET_KL": "0.3"
+      }
+    }
+  },
+  "opponent": "Submitted v11: release candidate v11-rc12c (castling-repaired v11-rc12 settings).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc12c",
+  "pairsPerArm": 100,
+  "firstSeed": 2766000001,
+  "stoppingRule": "Play all 600 games; arms interleaved by pair.",
+  "reading": "Per arm: points and outright wins with a paired bootstrap interval, draws, failures and time forfeits, final clocks; candidate-minus-control differences on shared seeds; both sides measured with analysis/study_sides.py (walk-ins, unseen king attacks made and survived).",
+  "selection": "An arm at 60% or more with no failure, and clearly above B0, goes to a 400-game confirmation against v11 on fresh seeds and to checks against v10, v9 and v8. If both arms are between 53% and 60%, lambda 0.08 and plain expectation are screened next. If neither is above B0 the root rule is set aside and the own-family expert goes first. B0 outside 43-57% means the base is not equivalent to v11 and stops the study for review.",
+  "limits": "200 games an arm resolve about seven points either way. The opponent is our own previous build, which is the comparison the owner asked for; a gain here says nothing yet about other opponents."
+}

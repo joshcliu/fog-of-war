@@ -1,0 +1,682 @@
+{
+  "id": "arena-route-v9-tuning-2026-11-28-v1",
+  "registeredAt": "2026-11-28",
+  "question": "On top of the v9 candidate, which of nine settings should change: the limit on carried boards, how many boards the belief keeps, how fast the clock is spent, a third expansion worker, short searches on the first four moves, expanding the opponent's replies on every tracked board after each move, valuing what each side can see, the mix and memory of the plausibility weights, and repairing the belief instead of going blind?",
+  "rationale": "From arena-route-combined-candidates-2026-11-28-v1 (315 games): the limit of 256 carried boards lowers the share of searches that have the true board from about 80% to 74% (61% to 50% when more than 1,000 boards are compatible) while raising the slowest searches' solver passes; with it the clock arms scored 64 to 68%, without it 64.5%. The clock-aware belief size doubles how often the belief overflows (34% of games against 17%) and overflow games score 62% (38% when the belief then empties) against 76% otherwise. The schedule ends games with a median 73 to 78 s unused. The bot has four hardware threads and uses three. The first four moves take about 30 s of clock while few boards are compatible. Only the replies the search happens to expand are carried to the next move, so a tracked board can drop out of the search even when it was the true one; with the true board always among the search boards the bot scored 61% against 51% (arena-route-true-board-what-if-2026-11-28-v1). Games in which the belief overflows score far lower (62% against 76%), so seeing more of the board should be worth something beyond the engine's value; earlier small tests of the two information terms against v8 pointed up without being conclusive (48.8% and 43.5% against a 37.8% base for the see term, 51.2% for the hide term, about 84 games each). Against frozen v7 the K50 weights stand at 84.5% and the K80 weights at 77.6% after 145 games each; against v8 they were 64.7% and 66.5% (about 84 games each). In arena-route-belief-repair-stress-2026-11-28-v1 (70 games, belief always held to 262,144 boards) the bot scored 76% and 70% against v8 with at most 20 s of belief updates a game, so keeping fewer boards may not cost what was assumed; the repair ran in 3 of 34 games without failures.",
+  "intervention": "Same package in every arm (release/v8-rc22) with the v9 candidate's fixed settings (belief on three threads, clock schedule up to 8 s, set-up counted). Nine two-level factors in a 32-arm fraction of resolution IV (F = R*K*W*E, I = C*K*W*E, P = C*R*W*E, X = C*R*K*E); capital letter = second level. C: keep up to 1,024 consistent and 512 other carried boards instead of 256 and 256. R: 28,000 belief boards per second of clock instead of 2,000 (2,000 means the 262,144 minimum at all times; the candidates use 14,000, between the two). K: search limit (clock - 20) / 15 instead of (clock - 30) / 20. W: three expansion workers instead of two. E: at most 2 s on each of the first four moves. F: after choosing a move, up to 0.4 s expanding the opponent's replies to it on every board consistent with what we have seen, likeliest first. I: add 0.003 to a position's value per square we see beyond what the opponent sees and subtract 0.006 per piece of ours the opponent sees (a pawn is worth about 0.165). P: prior 50% plausibility, 25% reach, 25% even with full memory (K50) instead of 80%, 10%, 10% with memory 0.5 (K80). X: when no tracked board fits an observation, fit the tracked boards to it instead of declaring the belief empty.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc22",
+  "arms": {
+    "crkweFIPX": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "256",
+        "FOW_ROOTS_OFF_CAP": "256",
+        "FOW_BELIEF_RATE": "2000",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_FRONTIER": "0.4",
+        "FOW_LEAF_SEE": "0.003",
+        "FOW_LEAF_HIDE": "0.006",
+        "FOW_PRIOR_LIKE": "0.5",
+        "FOW_PRIOR_REACH": "0.25",
+        "FOW_LIKE_MEMORY": "1",
+        "FOW_BELIEF_REPAIR": "1"
+      }
+    },
+    "crkwEfipx": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "256",
+        "FOW_ROOTS_OFF_CAP": "256",
+        "FOW_BELIEF_RATE": "2000",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_SEARCH_CAP_EARLY": "2",
+        "FOW_SEARCH_EARLY_TURNS": "4",
+        "FOW_PRIOR_LIKE": "0.8",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_LIKE_MEMORY": "0.5"
+      }
+    },
+    "crkWefipX": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "256",
+        "FOW_ROOTS_OFF_CAP": "256",
+        "FOW_BELIEF_RATE": "2000",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_WORKERS": "3",
+        "FOW_PRIOR_LIKE": "0.8",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_LIKE_MEMORY": "0.5",
+        "FOW_BELIEF_REPAIR": "1"
+      }
+    },
+    "crkWEFIPx": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "256",
+        "FOW_ROOTS_OFF_CAP": "256",
+        "FOW_BELIEF_RATE": "2000",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_WORKERS": "3",
+        "FOW_SEARCH_CAP_EARLY": "2",
+        "FOW_SEARCH_EARLY_TURNS": "4",
+        "FOW_FRONTIER": "0.4",
+        "FOW_LEAF_SEE": "0.003",
+        "FOW_LEAF_HIDE": "0.006",
+        "FOW_PRIOR_LIKE": "0.5",
+        "FOW_PRIOR_REACH": "0.25",
+        "FOW_LIKE_MEMORY": "1"
+      }
+    },
+    "crKwefiPx": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "256",
+        "FOW_ROOTS_OFF_CAP": "256",
+        "FOW_BELIEF_RATE": "2000",
+        "FOW_CLOCK_RESERVE": "20",
+        "FOW_CLOCK_SHARE": "15",
+        "FOW_PRIOR_LIKE": "0.5",
+        "FOW_PRIOR_REACH": "0.25",
+        "FOW_LIKE_MEMORY": "1"
+      }
+    },
+    "crKwEFIpX": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "256",
+        "FOW_ROOTS_OFF_CAP": "256",
+        "FOW_BELIEF_RATE": "2000",
+        "FOW_CLOCK_RESERVE": "20",
+        "FOW_CLOCK_SHARE": "15",
+        "FOW_SEARCH_CAP_EARLY": "2",
+        "FOW_SEARCH_EARLY_TURNS": "4",
+        "FOW_FRONTIER": "0.4",
+        "FOW_LEAF_SEE": "0.003",
+        "FOW_LEAF_HIDE": "0.006",
+        "FOW_PRIOR_LIKE": "0.8",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_LIKE_MEMORY": "0.5",
+        "FOW_BELIEF_REPAIR": "1"
+      }
+    },
+    "crKWeFIpx": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "256",
+        "FOW_ROOTS_OFF_CAP": "256",
+        "FOW_BELIEF_RATE": "2000",
+        "FOW_CLOCK_RESERVE": "20",
+        "FOW_CLOCK_SHARE": "15",
+        "FOW_WORKERS": "3",
+        "FOW_FRONTIER": "0.4",
+        "FOW_LEAF_SEE": "0.003",
+        "FOW_LEAF_HIDE": "0.006",
+        "FOW_PRIOR_LIKE": "0.8",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_LIKE_MEMORY": "0.5"
+      }
+    },
+    "crKWEfiPX": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "256",
+        "FOW_ROOTS_OFF_CAP": "256",
+        "FOW_BELIEF_RATE": "2000",
+        "FOW_CLOCK_RESERVE": "20",
+        "FOW_CLOCK_SHARE": "15",
+        "FOW_WORKERS": "3",
+        "FOW_SEARCH_CAP_EARLY": "2",
+        "FOW_SEARCH_EARLY_TURNS": "4",
+        "FOW_PRIOR_LIKE": "0.5",
+        "FOW_PRIOR_REACH": "0.25",
+        "FOW_LIKE_MEMORY": "1",
+        "FOW_BELIEF_REPAIR": "1"
+      }
+    },
+    "cRkwefIpx": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "256",
+        "FOW_ROOTS_OFF_CAP": "256",
+        "FOW_BELIEF_RATE": "28000",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_LEAF_SEE": "0.003",
+        "FOW_LEAF_HIDE": "0.006",
+        "FOW_PRIOR_LIKE": "0.8",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_LIKE_MEMORY": "0.5"
+      }
+    },
+    "cRkwEFiPX": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "256",
+        "FOW_ROOTS_OFF_CAP": "256",
+        "FOW_BELIEF_RATE": "28000",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_SEARCH_CAP_EARLY": "2",
+        "FOW_SEARCH_EARLY_TURNS": "4",
+        "FOW_FRONTIER": "0.4",
+        "FOW_PRIOR_LIKE": "0.5",
+        "FOW_PRIOR_REACH": "0.25",
+        "FOW_LIKE_MEMORY": "1",
+        "FOW_BELIEF_REPAIR": "1"
+      }
+    },
+    "cRkWeFiPx": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "256",
+        "FOW_ROOTS_OFF_CAP": "256",
+        "FOW_BELIEF_RATE": "28000",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_WORKERS": "3",
+        "FOW_FRONTIER": "0.4",
+        "FOW_PRIOR_LIKE": "0.5",
+        "FOW_PRIOR_REACH": "0.25",
+        "FOW_LIKE_MEMORY": "1"
+      }
+    },
+    "cRkWEfIpX": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "256",
+        "FOW_ROOTS_OFF_CAP": "256",
+        "FOW_BELIEF_RATE": "28000",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_WORKERS": "3",
+        "FOW_SEARCH_CAP_EARLY": "2",
+        "FOW_SEARCH_EARLY_TURNS": "4",
+        "FOW_LEAF_SEE": "0.003",
+        "FOW_LEAF_HIDE": "0.006",
+        "FOW_PRIOR_LIKE": "0.8",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_LIKE_MEMORY": "0.5",
+        "FOW_BELIEF_REPAIR": "1"
+      }
+    },
+    "cRKweFipX": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "256",
+        "FOW_ROOTS_OFF_CAP": "256",
+        "FOW_BELIEF_RATE": "28000",
+        "FOW_CLOCK_RESERVE": "20",
+        "FOW_CLOCK_SHARE": "15",
+        "FOW_FRONTIER": "0.4",
+        "FOW_PRIOR_LIKE": "0.8",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_LIKE_MEMORY": "0.5",
+        "FOW_BELIEF_REPAIR": "1"
+      }
+    },
+    "cRKwEfIPx": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "256",
+        "FOW_ROOTS_OFF_CAP": "256",
+        "FOW_BELIEF_RATE": "28000",
+        "FOW_CLOCK_RESERVE": "20",
+        "FOW_CLOCK_SHARE": "15",
+        "FOW_SEARCH_CAP_EARLY": "2",
+        "FOW_SEARCH_EARLY_TURNS": "4",
+        "FOW_LEAF_SEE": "0.003",
+        "FOW_LEAF_HIDE": "0.006",
+        "FOW_PRIOR_LIKE": "0.5",
+        "FOW_PRIOR_REACH": "0.25",
+        "FOW_LIKE_MEMORY": "1"
+      }
+    },
+    "cRKWefIPX": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "256",
+        "FOW_ROOTS_OFF_CAP": "256",
+        "FOW_BELIEF_RATE": "28000",
+        "FOW_CLOCK_RESERVE": "20",
+        "FOW_CLOCK_SHARE": "15",
+        "FOW_WORKERS": "3",
+        "FOW_LEAF_SEE": "0.003",
+        "FOW_LEAF_HIDE": "0.006",
+        "FOW_PRIOR_LIKE": "0.5",
+        "FOW_PRIOR_REACH": "0.25",
+        "FOW_LIKE_MEMORY": "1",
+        "FOW_BELIEF_REPAIR": "1"
+      }
+    },
+    "cRKWEFipx": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "256",
+        "FOW_ROOTS_OFF_CAP": "256",
+        "FOW_BELIEF_RATE": "28000",
+        "FOW_CLOCK_RESERVE": "20",
+        "FOW_CLOCK_SHARE": "15",
+        "FOW_WORKERS": "3",
+        "FOW_SEARCH_CAP_EARLY": "2",
+        "FOW_SEARCH_EARLY_TURNS": "4",
+        "FOW_FRONTIER": "0.4",
+        "FOW_PRIOR_LIKE": "0.8",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_LIKE_MEMORY": "0.5"
+      }
+    },
+    "CrkweFipx": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "1024",
+        "FOW_ROOTS_OFF_CAP": "512",
+        "FOW_BELIEF_RATE": "2000",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_FRONTIER": "0.4",
+        "FOW_PRIOR_LIKE": "0.8",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_LIKE_MEMORY": "0.5"
+      }
+    },
+    "CrkwEfIPX": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "1024",
+        "FOW_ROOTS_OFF_CAP": "512",
+        "FOW_BELIEF_RATE": "2000",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_SEARCH_CAP_EARLY": "2",
+        "FOW_SEARCH_EARLY_TURNS": "4",
+        "FOW_LEAF_SEE": "0.003",
+        "FOW_LEAF_HIDE": "0.006",
+        "FOW_PRIOR_LIKE": "0.5",
+        "FOW_PRIOR_REACH": "0.25",
+        "FOW_LIKE_MEMORY": "1",
+        "FOW_BELIEF_REPAIR": "1"
+      }
+    },
+    "CrkWefIPx": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "1024",
+        "FOW_ROOTS_OFF_CAP": "512",
+        "FOW_BELIEF_RATE": "2000",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_WORKERS": "3",
+        "FOW_LEAF_SEE": "0.003",
+        "FOW_LEAF_HIDE": "0.006",
+        "FOW_PRIOR_LIKE": "0.5",
+        "FOW_PRIOR_REACH": "0.25",
+        "FOW_LIKE_MEMORY": "1"
+      }
+    },
+    "CrkWEFipX": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "1024",
+        "FOW_ROOTS_OFF_CAP": "512",
+        "FOW_BELIEF_RATE": "2000",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_WORKERS": "3",
+        "FOW_SEARCH_CAP_EARLY": "2",
+        "FOW_SEARCH_EARLY_TURNS": "4",
+        "FOW_FRONTIER": "0.4",
+        "FOW_PRIOR_LIKE": "0.8",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_LIKE_MEMORY": "0.5",
+        "FOW_BELIEF_REPAIR": "1"
+      }
+    },
+    "CrKwefIpX": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "1024",
+        "FOW_ROOTS_OFF_CAP": "512",
+        "FOW_BELIEF_RATE": "2000",
+        "FOW_CLOCK_RESERVE": "20",
+        "FOW_CLOCK_SHARE": "15",
+        "FOW_LEAF_SEE": "0.003",
+        "FOW_LEAF_HIDE": "0.006",
+        "FOW_PRIOR_LIKE": "0.8",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_LIKE_MEMORY": "0.5",
+        "FOW_BELIEF_REPAIR": "1"
+      }
+    },
+    "CrKwEFiPx": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "1024",
+        "FOW_ROOTS_OFF_CAP": "512",
+        "FOW_BELIEF_RATE": "2000",
+        "FOW_CLOCK_RESERVE": "20",
+        "FOW_CLOCK_SHARE": "15",
+        "FOW_SEARCH_CAP_EARLY": "2",
+        "FOW_SEARCH_EARLY_TURNS": "4",
+        "FOW_FRONTIER": "0.4",
+        "FOW_PRIOR_LIKE": "0.5",
+        "FOW_PRIOR_REACH": "0.25",
+        "FOW_LIKE_MEMORY": "1"
+      }
+    },
+    "CrKWeFiPX": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "1024",
+        "FOW_ROOTS_OFF_CAP": "512",
+        "FOW_BELIEF_RATE": "2000",
+        "FOW_CLOCK_RESERVE": "20",
+        "FOW_CLOCK_SHARE": "15",
+        "FOW_WORKERS": "3",
+        "FOW_FRONTIER": "0.4",
+        "FOW_PRIOR_LIKE": "0.5",
+        "FOW_PRIOR_REACH": "0.25",
+        "FOW_LIKE_MEMORY": "1",
+        "FOW_BELIEF_REPAIR": "1"
+      }
+    },
+    "CrKWEfIpx": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "1024",
+        "FOW_ROOTS_OFF_CAP": "512",
+        "FOW_BELIEF_RATE": "2000",
+        "FOW_CLOCK_RESERVE": "20",
+        "FOW_CLOCK_SHARE": "15",
+        "FOW_WORKERS": "3",
+        "FOW_SEARCH_CAP_EARLY": "2",
+        "FOW_SEARCH_EARLY_TURNS": "4",
+        "FOW_LEAF_SEE": "0.003",
+        "FOW_LEAF_HIDE": "0.006",
+        "FOW_PRIOR_LIKE": "0.8",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_LIKE_MEMORY": "0.5"
+      }
+    },
+    "CRkwefiPX": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "1024",
+        "FOW_ROOTS_OFF_CAP": "512",
+        "FOW_BELIEF_RATE": "28000",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_PRIOR_LIKE": "0.5",
+        "FOW_PRIOR_REACH": "0.25",
+        "FOW_LIKE_MEMORY": "1",
+        "FOW_BELIEF_REPAIR": "1"
+      }
+    },
+    "CRkwEFIpx": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "1024",
+        "FOW_ROOTS_OFF_CAP": "512",
+        "FOW_BELIEF_RATE": "28000",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_SEARCH_CAP_EARLY": "2",
+        "FOW_SEARCH_EARLY_TURNS": "4",
+        "FOW_FRONTIER": "0.4",
+        "FOW_LEAF_SEE": "0.003",
+        "FOW_LEAF_HIDE": "0.006",
+        "FOW_PRIOR_LIKE": "0.8",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_LIKE_MEMORY": "0.5"
+      }
+    },
+    "CRkWeFIpX": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "1024",
+        "FOW_ROOTS_OFF_CAP": "512",
+        "FOW_BELIEF_RATE": "28000",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_WORKERS": "3",
+        "FOW_FRONTIER": "0.4",
+        "FOW_LEAF_SEE": "0.003",
+        "FOW_LEAF_HIDE": "0.006",
+        "FOW_PRIOR_LIKE": "0.8",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_LIKE_MEMORY": "0.5",
+        "FOW_BELIEF_REPAIR": "1"
+      }
+    },
+    "CRkWEfiPx": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "1024",
+        "FOW_ROOTS_OFF_CAP": "512",
+        "FOW_BELIEF_RATE": "28000",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_WORKERS": "3",
+        "FOW_SEARCH_CAP_EARLY": "2",
+        "FOW_SEARCH_EARLY_TURNS": "4",
+        "FOW_PRIOR_LIKE": "0.5",
+        "FOW_PRIOR_REACH": "0.25",
+        "FOW_LIKE_MEMORY": "1"
+      }
+    },
+    "CRKweFIPx": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "1024",
+        "FOW_ROOTS_OFF_CAP": "512",
+        "FOW_BELIEF_RATE": "28000",
+        "FOW_CLOCK_RESERVE": "20",
+        "FOW_CLOCK_SHARE": "15",
+        "FOW_FRONTIER": "0.4",
+        "FOW_LEAF_SEE": "0.003",
+        "FOW_LEAF_HIDE": "0.006",
+        "FOW_PRIOR_LIKE": "0.5",
+        "FOW_PRIOR_REACH": "0.25",
+        "FOW_LIKE_MEMORY": "1"
+      }
+    },
+    "CRKwEfipX": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "1024",
+        "FOW_ROOTS_OFF_CAP": "512",
+        "FOW_BELIEF_RATE": "28000",
+        "FOW_CLOCK_RESERVE": "20",
+        "FOW_CLOCK_SHARE": "15",
+        "FOW_SEARCH_CAP_EARLY": "2",
+        "FOW_SEARCH_EARLY_TURNS": "4",
+        "FOW_PRIOR_LIKE": "0.8",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_LIKE_MEMORY": "0.5",
+        "FOW_BELIEF_REPAIR": "1"
+      }
+    },
+    "CRKWefipx": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "1024",
+        "FOW_ROOTS_OFF_CAP": "512",
+        "FOW_BELIEF_RATE": "28000",
+        "FOW_CLOCK_RESERVE": "20",
+        "FOW_CLOCK_SHARE": "15",
+        "FOW_WORKERS": "3",
+        "FOW_PRIOR_LIKE": "0.8",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_LIKE_MEMORY": "0.5"
+      }
+    },
+    "CRKWEFIPX": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_ON_CAP": "1024",
+        "FOW_ROOTS_OFF_CAP": "512",
+        "FOW_BELIEF_RATE": "28000",
+        "FOW_CLOCK_RESERVE": "20",
+        "FOW_CLOCK_SHARE": "15",
+        "FOW_WORKERS": "3",
+        "FOW_SEARCH_CAP_EARLY": "2",
+        "FOW_SEARCH_EARLY_TURNS": "4",
+        "FOW_FRONTIER": "0.4",
+        "FOW_LEAF_SEE": "0.003",
+        "FOW_LEAF_HIDE": "0.006",
+        "FOW_PRIOR_LIKE": "0.5",
+        "FOW_PRIOR_REACH": "0.25",
+        "FOW_LIKE_MEMORY": "1",
+        "FOW_BELIEF_REPAIR": "1"
+      }
+    }
+  },
+  "opponent": "Release candidate v8-rc2 as submitted.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+  "pairsPerArm": 25,
+  "firstSeed": 2715900001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side.",
+  "stoppingRule": "Play all 1,600 games; arms interleaved by pair.",
+  "reading": "Nine main effects, each 800 against 800 games, with paired bootstrap intervals; then lowest clocks, forfeits, belief overflow and empty turns, share of searches with the true board among the search boards, memory by level.",
+  "selection": "A setting changes only if its main effect is positive with an interval above zero, and clock or memory safety is not worse. The result is confirmed on fresh seeds before it replaces the v9 candidate.",
+  "limits": "One opponent, itself Fogitos. Single arms have 50 games and are not read individually."
+}

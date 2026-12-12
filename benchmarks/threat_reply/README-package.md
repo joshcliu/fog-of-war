@@ -1,0 +1,3 @@
+# Fogitos Threat Reply RC1
+
+This Linux x86-64 CPython 3.14 package speaks the MIT Fog of War referee protocol through `./run.sh`. It extends the frozen Tactical Frontier RC1. When a simulated opponent has a competitive move that attacks our king, it can spend the next available fourth expansion in that world evaluating all defensive replies. The existing solver chooses the move and shares its strategy across compatible private histories. Capture search uses the remaining fourth-slot opportunities. The private trace logs scheduler activity under `threatReply`. Set `FOGITOS_THREAT_REPLY_DISABLED=1` to use the parent search.

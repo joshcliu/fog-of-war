@@ -1,0 +1,23 @@
+{
+  "id": "private-fitted-search-player-2026-11-16-v1",
+  "output": "results/local-private-fitted-search-player-2026-11-16-v1",
+  "encoder": "results/local-full-menu-search-fit-2026-11-16-v1/player.json",
+  "defenderWeights": "results/local-terminal-plan-selfplay-2026-11-16-v1/170075311/player.json",
+  "defenderReturns": "results/local-private-action-returns-2026-11-16-v1/returns.json",
+  "seeds": [
+    187031107,
+    187031331
+  ],
+  "rounds": 2,
+  "gamesPerRound": 192,
+  "trainingSeed": 187811001,
+  "evaluationSeed": 188091701,
+  "features": 128,
+  "ridge": 0.015,
+  "temperature": 0.2,
+  "evaluationPairs": 24,
+  "design": "Learn a private state/action value function that generalizes simulated consequences between histories. Generate complete fresh games from the opening. Every fourth own decision (with phase fixed by game index) intervene on the three strongest private-prior alternatives, two uniform different alternatives, and the played action. Use the actual offline referee to execute the alternative and one reply from the exact current defender, including its private memory, strategy state and RNG. The real chosen branch must reproduce the next two moves/views when present. Score immediate terminal results exactly; for surviving branches fit the value of the successor's private history from actual whole-game results. This is training-only search on hidden real boards. At play time models receive private observations and their own moves only.",
+  "training": "At each generation collect 192 new complete games independently for each training seed. Balance seats and rotate defenders: frozen reward-trained, frozen factored, and prior-generation self. Generation one acts from the prior. Generation two acts from the fitted alternative-action policy of generation one. Refit both the primary and terminal-return-only control on exactly the same cumulative trajectories, using the same frozen private state/action features, seeded ReLU projections and ridge regression. The control learns from the terminal outcome assigned to just the actual move. Primary regresses on the two-ply counterfactual returns, one vote per parent decision, with private continuation values cross-fitted by eight-ply opening family on training games. Fit an additional final value predictor on the entire training split for diagnostic evaluation. Hold the game-opening hash assignment fixed across all generations and both seats. Keep validation and test families out of every fit. This is a staged policy-improvement experiment under the population used in training, separate from the native teaching protocol.",
+  "play": "Rank all privately legal moves by log frozen move prior + predicted game points / 0.20 after masking actions whose immediate loss is certain from the current view if alternatives exist. Sample rank 1/2/3 with 80/14/6 percent, matching the prior and terminal-only controls. No explicit objective persists across turns. Always record actual terminal points, timings and legality. Four research workers locally, one BLAS thread each, under compute_slot. Existing remote job owns Sketch5.",
+  "gates": "Feature and defender logs must reproduce chosen counterfactuals and all actual move sequences, legal menus, clocks and results. Stop on any error. Reserve families by hash modulo 10: 0=test, 1=validation, remaining=train. Final offline gate: nonempty independent validation and test sets with >=8 families in each for both fits. On each split pooled over decisions within each fit the primary estimates the intervened actions' relative returns better than terminal-only, measured by squared error after centering both predictions and targets within each menu, and incurs no more than 0.01 additional actual immediate-exposure frequency among highest ranked intervened choices. Include full-game return calibration separately. If all gates pass, fixed final fits face both frozen learned opponents in 48 180+2 games each per arm and fit, all from the opening with fresh paired seeds. Candidate must beat both controls for both fits on both defenders, achieve >=50% points against each for fit 1 and a positive paired 95% lower bound vs terminal-only over the four groups. Check both colors externally through the official referee. Only then register separate native strength screens against frozen search and a held-out style. Otherwise stop. No tuning, upload or rerolls."
+}

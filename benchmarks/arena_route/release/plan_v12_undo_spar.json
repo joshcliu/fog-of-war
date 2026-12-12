@@ -1,0 +1,53 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-08",
+ "id": "arena-route-v12-undo-spar-2026-12-08-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-mr2",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponentEnv": {
+  "FOW_POSTERIOR_ROOTS": "warm",
+  "FOW_TRUTH_SHARE": "0",
+  "FOW_TRUTH_LIFT": "1000000"
+ },
+ "opponent": "The sparring opponent of the earlier studies: release/v12-def (rc9 with the opening lines off) told the true board at every root draw (FOW_POSTERIOR_ROOTS=warm, FOW_TRUTH_SHARE=0, FOW_TRUTH_LIFT=1000000; the runner keeps its truth file). It stands in for the arena's top teams.",
+ "arms": {
+  "R11": {
+   "env": {}
+  },
+  "U": {
+   "env": {
+    "FOW_KING_CHECK": "0",
+    "FOW_KING_OPENING": "0",
+    "FOW_NO_REPEAT": "0"
+   }
+  },
+  "GGU": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_WEIGHT_TOP": "0",
+    "FOW_ROOTS_EVEN": "0.5",
+    "FOW_GADGET_KL": "0.15",
+    "FOW_KING_CHECK": "0",
+    "FOW_KING_OPENING": "0",
+    "FOW_NO_REPEAT": "0"
+   }
+  }
+ },
+ "pairsPerArm": 100,
+ "firstSeed": 2932000001,
+ "question": "Against the opponent that is told the true board and takes what is left for it, what do our three layers after the search (king check, opening check, no-repeat rule) cost or save, under our own root recipe (U against R11) and under Greek Gift's (GGU against R11)? This is the second yardstick an arm from runs/v12-undo-def2 must pass before anything is packaged.",
+ "rationale": "The screen against release/v12-def put the arms without our layers ahead (GGU +10.2 [+1.8, +18.2], U +6.8 [-0.8, +14.2]); its second sample is in play (runs/v12-undo-def2, registered at 09:46 UTC). Standing rule since the deep check: no change is cleared on one of the two yardsticks alone, and one clear loss on either stops it. The layers exist to protect the king, and this opponent punishes an exposed king more than a fog-bound one does, so this is where switching them off should cost if it costs anywhere. Registered and started before the second sample is read, on lanes that sample does not use, to save the hours a later start would cost; its reading does not depend on that sample's outcome except as stated under selection.",
+ "intervention": "Candidate release/v12-mr2 (worker fast83, rc11's settings; equal to rc11 in arm R11), the screen's package, unchanged. U: FOW_KING_CHECK=0, FOW_KING_OPENING=0, FOW_NO_REPEAT=0. GGU: FOW_POSTERIOR_ROOTS=warm, FOW_WEIGHT_TOP=0, FOW_ROOTS_EVEN=0.5, FOW_GADGET_KL=0.15 with U's three settings. Exactly the screen's arms of the same names.",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena. Runner: src/runner_spar.py. 18 lanes (cores 92-127 with their sibling threads), beside the 44 lanes of runs/v12-undo-def2. The host is shared with another user's batch; no start gate on its load, the run's speed is reported.",
+ "stoppingRule": "Play all 600 games; arms interleaved by pair. Stop for review on any worker failure or forfeit. If the speed of runs/v12-undo-def2 falls under its floor (1,100 expansions per search second) this run is stopped first and resumed later on the same plan and folder.",
+ "reading": "Per arm: points with a paired bootstrap interval, failures, lowest and median final clock, draws. U minus R11 and GGU minus R11 on shared seeds (study_pairs.py); GGU minus U (pool_pairs.py). From the games (study_sides.py): unseen king attacks faced a game and the share survived, king steps onto mines, how lost games ended.",
+ "selection": "Not read unless R11 scores between 10% and 45%. For an arm that goes on in runs/v12-undo-def2 by that plan's rule: a difference from R11 here at -5 points or below with a paired interval clear of zero stops it; anything else lets it be packaged (rc11's files with the arm's settings as defaults on worker fast83), and the package is then confirmed from its zip against release/v12-def before it is offered to the owner. +5 or more here with an interval clear of zero is recorded as support on the second yardstick. For an arm that does not go on in runs/v12-undo-def2: reported as information only; nothing is packaged on this opponent alone. No final clock under 10 s and no failure in any case.",
+ "limits": "The opponent is told the board, which is more than any arena team knows, and it is our own search. 200 games an arm resolve about eight points either way, so a cost of a few points stays invisible here. The three layers are switched off together.",
+ "amendments": []
+}

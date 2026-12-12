@@ -1,0 +1,81 @@
+{
+ "registeredAt": "2026-12-05",
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-base8",
+ "id": "arena-route-v12-priced-even-roots-v11-2026-12-05-v1",
+ "question": "Against submitted v11 (rc12c), on fresh root boards: does the priced choice at the root gain a second time at lambda 0.3, is Greek Gift's lambda 0.15 better there, and does drawing half of the sampled roots evenly (as they do) add to either?",
+ "rationale": "Interim reading of runs/v12-roots-priced-v11 at 281 of 800 games (not a stopping look; that study plays out): fresh roots with the priced choice at lambda 0.3 stand at 61.4% over 70 games against 52.1% for fresh roots alone and 47.2% at lambda 1.0. On v11's inherited roots the same rule gained nothing (44.8% against 46.5%; lambda 0.15 39.2%), so the rule seems to need root weights that are the belief's own, as Greek Gift say. Their bot differs from ours most in what it does not lose: 11 captures into an unseen recapture per 100 games against our 30, 2 king walk-ins against 21, with a belief no sharper than ours by their own numbers (true board among their 128 roots on 70% of turns; among our 128 heaviest on 82%). The priced choice is a risk-averse reading of the roots (it weighs an opponent information set by its prior times exp(-(our value there - the lowest)/lambda)), and it can only weigh dangers that are among the roots. They draw 64 roots by weight and 64 evenly over the belief, reweighted; we draw the 96 heaviest and 32 by weight. An even draw puts unlikely boards in front of the search at their true small weight, where the pricing can lift the dangerous ones. Offline work on the belief itself (move history, a family table, engine values as the mover sees the board, engine values on 10,000 boards, a board re-ranker, a transformer move model) has not moved the true board, so the lanes go to the search first; the truth-lift what-if is postponed.",
+ "intervention": "release/v12-base8: worker fast63 (fast60 plus FOW_ROOTS_EVEN and FOW_MODEL_MIX, both off unless set, and FOW_MODEL_CUT, which only acts with the mix), submitted v11's settings. Every arm: FOW_POSTERIOR_ROOTS=warm (128 roots drawn from the belief each search, each standing for its share of the belief, matching subtrees kept). K30: FOW_GADGET_KL=0.3 (the leading arm of the running study, on new seeds). K15: FOW_GADGET_KL=0.15. K30H: FOW_GADGET_KL=0.3 and FOW_WEIGHT_TOP=64 (the 64 heaviest boards and 64 drawn by weight; separates the smaller certain part from the even draw). K30E: FOW_GADGET_KL=0.3, FOW_WEIGHT_TOP=64 and FOW_ROOTS_EVEN=0.5 (the 64 heaviest boards, and 64 drawn in proportion to half a board's weight plus half the mean weight, each standing for its weight over its chance of being drawn). K15E: the same draw with FOW_GADGET_KL=0.15, the closest we have to Greek Gift's root. K30M: FOW_GADGET_KL=0.3 and FOW_MODEL_MIX=0.3 (inside the tree the opponent plays 0.7 of its own strategy and 0.3 of the fitted move model when our side is solved; model moves with a chance under 0.05 are stood for by one of them drawn at each visit, FOW_MODEL_CUT at its default). K30M6: the same with FOW_MODEL_MIX=0.6. Two levels of a first probe of that switch.",
+ "arms": {
+  "R": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm"
+   }
+  },
+  "K30": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_GADGET_KL": "0.3"
+   }
+  },
+  "K15": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_GADGET_KL": "0.15"
+   }
+  },
+  "K30H": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_GADGET_KL": "0.3",
+    "FOW_WEIGHT_TOP": "64"
+   }
+  },
+  "K30E": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_GADGET_KL": "0.3",
+    "FOW_WEIGHT_TOP": "64",
+    "FOW_ROOTS_EVEN": "0.5"
+   }
+  },
+  "K15E": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_GADGET_KL": "0.15",
+    "FOW_WEIGHT_TOP": "64",
+    "FOW_ROOTS_EVEN": "0.5"
+   }
+  },
+  "K30M": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_GADGET_KL": "0.3",
+    "FOW_MODEL_MIX": "0.3"
+   }
+  },
+  "K30M6": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_GADGET_KL": "0.3",
+    "FOW_MODEL_MIX": "0.6"
+   }
+  }
+ },
+ "opponent": "Submitted v11: release candidate v11-rc12c (castling-repaired v11-rc12 settings).",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc12c",
+ "pairsPerArm": 100,
+ "firstSeed": 2774000001,
+ "stoppingRule": "Play all 1,600 games. Order (fifth amendment): the 800 games of arms R, K30, K30E and K15E first, interleaved by pair, then the 800 of K15, K30H, K30M and K30M6, interleaved by pair.",
+ "reading": "Per arm: points with a paired bootstrap interval, W-D-L, failures, clocks; each arm minus K30 on shared seeds; from study_sides.py the kings lost by walking onto an attacked square, unseen attacks on the king survived, and material lost to unseen takers, per arm. K30 here and RK30 in the running study are two samples of the same setting on different seeds and are reported side by side, not pooled into a selection.",
+ "selection": "An arm goes to the 400-game confirmation against v11 on fresh seeds (and then to the checks against v10, v9 and v8) if it scores 60% or more with the lower end of its interval above 50%. If several do, the one with the highest score goes, unless it is within 3 points of K30, in which case K30 goes (fewer changes). If none does, the confirmation is not run on this evidence and the priced choice on fresh roots is reported as a gain of the size measured, short of the target.",
+ "limits": "200 games an arm resolve about seven points either way; differences between arms smaller than that are not readable here. The opponent is our own previous build: a rule that punishes v11's habits may not carry to other teams, which is what the checks against v10, v9 and v8 are for.",
+ "amended": "2026-12-05, before any game was played: arm K30H added. Reason, from the same interim look at runs/v12-roots-priced-v11 (about 77 games an arm, analysis/arena_team_profile.py on the games packed per arm): per 100 games the half-sampled draw without pricing lost 178 points of material in exchanges costing two or more against its opponent's 239 but drew 30% of its games and scored 52%; the priced arm at lambda 0.3 lost as much material as its opponent (210 against 209) and scored 58% through king attacks (0.88 unseen attacks on the king a game against 0.44 faced); lambda 1.0 lost 313 points. K30H asks whether the two add up without the even draw. Second amendment, also before any game was played: the candidate package is v12-base7 (worker fast62; with FOW_MODEL_MIX unset it runs the same code paths as fast61) and arm K30M is added as a first probe of the model mix, so that its answer does not wait for a further study. The selection rule is unchanged; K30M competes under it like any other arm. Third amendment, also before any game was played: the candidate package is v12-base8 (worker fast63). In its smoke game fast62 took 1.6 to 1.8 times as long per solver iteration with the mix on, because every opponent move then has a positive chance and two of the three passes of an iteration walk the whole tree; fast63 lets one drawn move stand for the model moves with a chance under 0.05 (FOW_MODEL_CUT, default 0.05), which keeps the model's expected weights. With the mix unset fast63 runs the same code paths as fast61. Arm K30M6 (mix 0.6) is added beside K30M (0.3) so that the probe has two levels: on held-out arena positions where the mover's king is under an attack it cannot see, the mover left it capturable 22.8% of the time and the move model (table and engine terms) says 17%, while the tree's own opponent parries every time; the mix is what gives the search that chance, in proportion to its level. The selection rule is unchanged. Fourth amendment, 2026-12-05, also before any game was played: arm R (fresh roots without the priced choice) is added, eight arms and 1,600 games. The roots-and-priced study ended with RK30 at 53.5% against R at 49.5%, +4.0 [-4.5, +12.5] on shared seeds; its registered rule gives an arm at least 4 points above R with an interval that includes zero a second 200-game sample on fresh seeds, judged on the pooled difference. K30 here is that sample and R is its paired reference. The study now starts on the lanes of the roots-and-clock study (the blind-attack screen, runs/v12-blind-attack-v11, took the lanes of the roots-and-priced study first) and its selection rule is unchanged. Fifth amendment, 2026-12-05 04:20 UTC, also before any game was played: order of play only. At 04:03 UTC the host filled with other jobs (another project of the same account and another user), the study could not get ten idle lanes and our whole capacity is the 26 lanes of the running blind-attack screen. The games of arms R, K30, K30E and K15E are therefore played first (R and K30 are the registered second sample of the priced choice; K30E and K15E are the full root recipe of the talk: half the draw even, priced at two lambdas), the other four arms after them, in the same run folder with the same seeds, packages and rules. The runner may start on as few as four idle lanes and is restarted on more when they are free. If the host stays short the second half may be held before it starts; that is then recorded as not played and the selection rule is read on the arms played. Limit added: arms of the two halves are not interleaved in time, so a difference between a first-half and a second-half arm also carries whatever the host load did between the halves."
+}

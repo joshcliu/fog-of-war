@@ -1,0 +1,13 @@
+{
+  "id": "local-v6-hidden-reply-value-2026-11-21",
+  "archive": "results/local-v6-opening-equilibrium-2026-11-19-v1",
+  "output": "results/local-v6-hidden-reply-value-2026-11-21.json",
+  "design": "Retrospective upper bound in the archived exhaustive three-ply game. Compute the best legal reply with and without revealing the previous opponent action, holding the opposing published policy fixed. White cannot pick its own first move after disclosure. Report the original depth-four scale and previously examined depth-eight leaves. Check both fogged depth-eight replies against the original independent values. Use all histories and both seats. No live strength inference or threshold for promotion.",
+  "inputs": {
+    "results/local-v6-opening-equilibrium-2026-11-19-v1/tree.json": "9a82435231053b70bcace60482a5c8dc60d9913f160c02910934b4d5d666d779",
+    "results/local-v6-opening-equilibrium-2026-11-19-v1/book.json": "f839cf41cb94b5b22f3849a26d0df1b16b717e768a9dcdf12e4494e628e3e38f",
+    "results/local-v6-opening-equilibrium-2026-11-19-v1/leaf-fit.json": "89e05ad8ecd12568683bba2e5e29825a885c4de1691dff0d30160c42acef6fb8",
+    "results/local-v6-opening-equilibrium-2026-11-19-v1/leaf-test.json": "9299c7c7667ca344112ea8444aa945093ea22a5d3fa70c9e9194dbbfdd1ca2be",
+    "results/local-v6-opening-equilibrium-2026-11-19-v1/summary.json": "c57612f6b63a525198c69839bc5a4f6de386f354ede6a5b3755dc153f36288ab"
+  }
+}

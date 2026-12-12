@@ -1,0 +1,54 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-09",
+ "id": "arena-route-v12-hf-smoke-2026-12-09-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-hf",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponent": "release/v12-def: v12-rc9's files with FOW_OPENING_LINES=0 by default, playing in the fog.",
+ "arms": {
+  "R11": {
+   "env": {}
+  },
+  "H6": {
+   "env": {
+    "FOW_LEAF_HIDE": "0.06"
+   }
+  },
+  "A10": {
+   "env": {
+    "FOW_LEAF_HIDE": "0.06",
+    "FOW_LEAF_HIDE_AFTER": "10"
+   }
+  },
+  "P6": {
+   "env": {
+    "FOW_LEAF_HIDE": "0.06",
+    "FOW_LEAF_HIDE_PAWNS": "0"
+   }
+  },
+  "P12": {
+   "env": {
+    "FOW_LEAF_HIDE": "0.12",
+    "FOW_LEAF_HIDE_PAWNS": "0"
+   }
+  },
+  "RM": {
+   "env": {
+    "FOW_LEAF_HIDE": "0.06",
+    "FOW_LEAF_HIDE_ROOM": "1"
+   }
+  }
+ },
+ "pairsPerArm": 3,
+ "firstSeed": 2899999201,
+ "question": "Smoke of worker fast84 (release/v12-hf): does every arm play whole games without failure, and do the first moves show the switches at work?",
+ "rationale": "Plumbing only; never scored. Expected: H6 opens 1.c4 and 1...c5 as on fast83; A10 opens as R11 does (1...d5 as Black) and shows fewer men from move 11.",
+ "stoppingRule": "36 games.",
+ "selection": "None."
+}

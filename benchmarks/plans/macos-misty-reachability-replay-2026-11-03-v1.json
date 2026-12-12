@@ -1,0 +1,101 @@
+{
+  "id": "macos-misty-reachability-replay-v1",
+  "registeredAt": "2026-11-03T21:43:19.300809+00:00",
+  "output": "results/macos-misty-reachability-replay-2026-11-03-v1",
+  "manifest": "results/macos-misty-descendant-diagnostic-2026-11-03-v1/runtime-manifest.json",
+  "nativeManifest": "results/macos-misty-reachability-preflight-2026-11-03-v1/native-manifest.json",
+  "preflightGate": "results/macos-misty-reachability-preflight-2026-11-03-v1/gate.json",
+  "wallSeconds": 1200,
+  "cases": [
+    {
+      "id": "1642106-black",
+      "fixture": "results/macos-misty-failure-fixtures-2026-11-03-v1/1642106-black/fixture.json",
+      "fixtureSha256": "fde0f86dcb54f6eea8e075d3554ecaaca9047d682f06467f0649482fb17055a8",
+      "seed": 1712003
+    },
+    {
+      "id": "1642107-black",
+      "fixture": "results/macos-misty-failure-fixtures-2026-11-03-v1/1642107-black/fixture.json",
+      "fixtureSha256": "3d434312f3dec91d471f378df2bf514b1eb1613997ec430580108221b87be712",
+      "seed": 1712004
+    },
+    {
+      "id": "1642109-black",
+      "fixture": "results/macos-misty-failure-fixtures-2026-11-03-v1/1642109-black/fixture.json",
+      "fixtureSha256": "f5fd2862474cc53a27dcc98eb07494bd915e0f844ab9d039cc78e3b7ac21b5f6",
+      "seed": 1712005
+    },
+    {
+      "id": "1652106-white",
+      "fixture": "results/macos-misty-failure-fixtures-2026-11-03-v1/1652106-white/fixture.json",
+      "fixtureSha256": "14dbbfef69f6049863b8788022f3b1d9787ad55b5276bd4cb6c4d039e4005e64",
+      "seed": 1712012
+    },
+    {
+      "id": "1653106-black",
+      "fixture": "results/macos-misty-failure-fixtures-2026-11-03-v1/1653106-black/fixture.json",
+      "fixtureSha256": "636002b73b98438a2f4d31143d8b07efdab02c9c5bb859b6a09b98f1eb914586",
+      "seed": 1712015
+    }
+  ],
+  "strengthEvidence": false,
+  "gamesAuthorized": false,
+  "hypothesis": "Necessary reachability constraints from already-delivered later observations reduce impossible reconstruction work enough to restore more current private witnesses under the same allowance.",
+  "arms": {
+    "bounded": "Existing persistent bounded replay, native capacity8192",
+    "off": "Strict serial DFS, reachability filter disabled",
+    "on": "Identical strict serial DFS, optimistic four-opponent-move reachability filter enabled"
+  },
+  "selectionRule": "Complete all five captured histories. Enabled filter restores current witnesses in at least two histories, more turns than disabled DFS, at least as many as bounded recovery, at least one resumed recovery, and prunes impossible nodes in at least two histories. All source, current-prefix, legal, full-set-when-comparable, elapsed and resource checks pass. Engineering gate only; no games or default installation.",
+  "stoppingRule": "Stop on first integrity/resource failure; preserve all outputs. No case replacements, threshold changes or rerolls. Failed efficacy ends this protocol.",
+  "resources": {
+    "platform": "macOS arm64",
+    "concurrency": 1,
+    "nice": 10,
+    "aggregateRssGiB": 6,
+    "computeLock": "benchmarks/compute_slot.py",
+    "gpus": 0
+  },
+  "limits": {
+    "perTurn": "Identical frozen recovery allowance: at most1s and20% adaptive budget, with charged main/archive and search reserve.",
+    "callsBeforeFirstWitness": 8,
+    "targetWorlds": 32,
+    "nativeCapacity": 8192,
+    "reachHorizonOpponentMoves": 4,
+    "nativeSliceSeconds": 0.005,
+    "validationWorlds": 64
+  },
+  "methodology": [
+    "All five naturally depleted fixtures from the complete registered 15-history capture. Ten no-depletion outcomes remain preserved; no synthetic depletion or replacement seeds.",
+    "All arms receive identical checkpoint FENs, captured main empty/nonempty flags and measured main costs; main is never rerun. Fresh recovery seed is common across arms per fixture. Rotate arm order each turn.",
+    "Only current-prefix events and checkpoint certificates enter recovery. Later fixture turns are held by the replay driver and never passed to the cursor early.",
+    "Enabled and disabled filters share the same isolated native binary; four-argument constructor leaves filtering disabled. Frozen production native remains unchanged.",
+    "Discard only branches proved impossible by an optimistic move graph: no blockers, waiting allowed, promotions and relaxed castling included. Independent target-piece existence is necessary, not sufficient; no learned likelihood or posterior claim.",
+    "Main costs/clocks and recorded own actions are fixed; this is not closed-loop play, a tournament score, or complete wire-clock validation. Referee truth is absent from fixtures and decisions.",
+    "Previously reviewed historical sources support mechanism tests, not prospective strength validation. A passing diagnostic needs separate controller/clock/strength studies on Linux."
+  ],
+  "hashes": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/misty_bridge/adapter.py": "20eae2f1fd85493b54b1730cdd320b99ed4b3531d3aae91aed779c1d34355fec",
+    "benchmarks/misty_checkpoint_replay/recovery.py": "fa60f47e55e66f2ce2690bf3175a5c62dca0c7e8c644cdd859b0a16f98897268",
+    "benchmarks/misty_deadline_contract/adapter.py": "f3f624014e7e28fb3f676210ba93797a91346d7f1f62abe3fae9beb456702d60",
+    "benchmarks/misty_descendant_search/macos_diagnostic.py": "69b2d61e50c09d3a556eb3a8852974c29694e9e6844259dfcd9f778e76a212e3",
+    "benchmarks/misty_dfs_replay/native.py": "86461d45dc881c6c17ffe556149f4608f3df9c5f392a23a3a4d65c442c27309c",
+    "benchmarks/misty_dfs_replay/recovery.py": "db874377a0b1844bd2ab329b8e1a80dc8b769dda7c63556c9e4884638aa8fc70",
+    "benchmarks/misty_reachability/capture.py": "1d7a7254d3b0293e218b78255b0062855c1b27484838b67426c5c9845b10de10",
+    "benchmarks/misty_reachability/cursor.rs": "f157048e65b0faa664ad30f0e76f127ace0d19c52a3da2f8ec3eb551e56e3fbf",
+    "benchmarks/misty_reachability/local.py": "89323368335bcf1273c0fe13c4d4cb6ad5764d7531ff2c4b84d068245634d58d",
+    "benchmarks/misty_reachability/reach.rs": "ec6caeebdf64124b97f00f1623d7e85cc935a0043318f7704e4e1a6d7985e5d3",
+    "benchmarks/misty_reachability/replay.py": "247e8076db6278e8b8ff935eeecc88fce3346bea3d058dd0b29fe0422fdbb76d",
+    "results/macos-misty-descendant-diagnostic-2026-11-03-v1/runtime-manifest.json": "cfdcdcf4e14702cfb031c75cd703acd563222b5e58f831b830739314eb7a13b2",
+    "results/macos-misty-failure-fixtures-2026-11-03-v1/1642106-black/fixture.json": "fde0f86dcb54f6eea8e075d3554ecaaca9047d682f06467f0649482fb17055a8",
+    "results/macos-misty-failure-fixtures-2026-11-03-v1/1642107-black/fixture.json": "3d434312f3dec91d471f378df2bf514b1eb1613997ec430580108221b87be712",
+    "results/macos-misty-failure-fixtures-2026-11-03-v1/1642109-black/fixture.json": "f5fd2862474cc53a27dcc98eb07494bd915e0f844ab9d039cc78e3b7ac21b5f6",
+    "results/macos-misty-failure-fixtures-2026-11-03-v1/1652106-white/fixture.json": "14dbbfef69f6049863b8788022f3b1d9787ad55b5276bd4cb6c4d039e4005e64",
+    "results/macos-misty-failure-fixtures-2026-11-03-v1/1653106-black/fixture.json": "636002b73b98438a2f4d31143d8b07efdab02c9c5bb859b6a09b98f1eb914586",
+    "results/macos-misty-failure-fixtures-2026-11-03-v1/manifest.json": "c42d74b89cfa4f9b193ec340a62f7b25af7e2f1c7bc18fb9e3ec0fdef589e488",
+    "results/macos-misty-reachability-preflight-2026-11-03-v1/gate.json": "9ae470ed47dd940c78f3667796662b4fc7827d5cc0e6081531055f4ca97aeb6d",
+    "results/macos-misty-reachability-preflight-2026-11-03-v1/native-manifest.json": "e8f485c6f90b84045c592ce91ce3348a5d5bb50ba5c4d1fa31db9d92c561e6a4",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be"
+  }
+}

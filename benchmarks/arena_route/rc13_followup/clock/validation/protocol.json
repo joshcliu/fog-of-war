@@ -1,0 +1,85 @@
+{
+  "id": "rc13-clock-validation-20261130-v1",
+  "question": "Does the frozen half-second clock improve castling-fixed RC13 in direct play and on the submitted field at 180+2?",
+  "basis": "User-requested independent resolution of mixed screens. Prior larger search window did not qualify in the earlier exploratory studies. Do not pool those results or tune the candidate.",
+  "candidateSHA256": "2752116c4b4a05bdd596a901d40079320cb4a211aa52091cdb989429a6b3e9de",
+  "opponentHashes": {
+    "v10-rc19": "66d5a0bff1896b72e1ae133add16dc5d975c4fcb5f8194386beae478d0fdf9d9",
+    "v9-rc3": "2087562aedde03aea2b7232d6a5176d5c13faa213bc4f23e7c61a8873efa2a56",
+    "v8-rc2": "8fee449a4e142900e64a89a330d42280c55298253c64438e41ca2d2c7d7c5f61"
+  },
+  "arms": {
+    "stock": {
+      "FOW_SEARCH_CAP": "8",
+      "FOW_CLOCK_RESERVE": "30",
+      "FOW_CLOCK_SHARE": "20"
+    },
+    "plus": {
+      "FOW_SEARCH_CAP": "8.5",
+      "FOW_CLOCK_RESERVE": "20",
+      "FOW_CLOCK_SHARE": "20"
+    }
+  },
+  "panels": {
+    "direct": {
+      "pairs": 200,
+      "arms": [
+        "plus"
+      ],
+      "firstSeed": 3721181001
+    },
+    "v10-rc19": {
+      "pairs": 200,
+      "arms": [
+        "stock",
+        "plus"
+      ],
+      "firstSeed": 3723281001
+    },
+    "v9-rc3": {
+      "pairs": 100,
+      "arms": [
+        "stock",
+        "plus"
+      ],
+      "firstSeed": 3725381001
+    },
+    "v8-rc2": {
+      "pairs": 100,
+      "arms": [
+        "stock",
+        "plus"
+      ],
+      "firstSeed": 3727481001
+    }
+  },
+  "safety": {
+    "direct": {
+      "pairs": 2,
+      "arms": [
+        "plus"
+      ],
+      "firstSeed": 3730181001
+    },
+    "v10-rc19": {
+      "pairs": 2,
+      "arms": [
+        "stock",
+        "plus"
+      ],
+      "firstSeed": 3732281001
+    }
+  },
+  "fieldWeights": {
+    "v10-rc19": 0.5,
+    "v9-rc3": 0.25,
+    "v8-rc2": 0.25
+  },
+  "opponentSeedOffset": 1000000,
+  "lanes": 24,
+  "design": "400 direct plus-clock vs stock RC13; per arm 400 vs submitted v10, 200 vs submitted v9 and 200 vs submitted v8. Standard board, 180+2. Swap candidate color for every seed pair; keep RNG streams fixed by board color. Match both arms on the same field opponent, seeds, and seat. Rotate order across pairs and sides. Distribute transfer panels throughout the run. These are independent stochastic trajectories, not distinct prescribed opening lines.",
+  "preflight": "Verify castling-repaired release ZIP, its arena checker, release files and submitted opponent ZIPs; verify runner and referee hashes, clean inherited flags, fresh seed blocks, and grading on simulated equal, improved and degraded outcomes. 12 qualification games at 45+1: 4 direct, 4 each field arm against v10. Verify each seat's complete logged launcher settings, seeds, checkpoint, colors, clocks and results. Gate on correct configs and zero forfeits or worker errors. Prior exact-candidate native readback on the independent real games is required.",
+  "budget": "Use idle exclusive two-core/four-SMT-thread lanes on the assigned half of Sketch5, up to 24. 8 GiB address-space limit per process. Stop and drain active games on a forfeit, worker failure, or provenance error; preserve every row, including failures, without replay. No interim selection. Normal games audit both referee clocks turn by turn. Save verified ledger and replay hashes.",
+  "analysis": "Fixed-sample 20,000 opening-seed-pair bootstrap draws per panel (colors together and both field arms together). Resample each opponent independently, then compute the weighted field delta on each bootstrap draw. Report separate W/D/L, scores, colors, outright wins and intervals. Each analysis treats one opening seed pair as one independent block. Older games excluded.",
+  "decision": "Call plus better only if direct points exceed 50% by >=2 percentage points with 95% lower bound above 50%, AND field points uplift is >=2 percentage points with 95% lower bound above zero. Require the v10 paired points lower bound above −5 percentage points and both v9/v8 observed deltas >=−5 points, clean runs and minimum full-clock candidate finish >=10 seconds. Call clear evidence against plus if the direct upper bound <50% or weighted field uplift upper bound <0; otherwise report mixed/inconclusive. Report the raw v10 outright wins separately and whether it reaches 70%; overall clock improvement and beating v10 outright 70% are different claims. No automatic release. A useful effect smaller than the precision of this study may remain unresolved."
+}

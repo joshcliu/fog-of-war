@@ -1,0 +1,168 @@
+{
+  "id": "local-misty-repetition-reply-2026-11-11-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-11T12:24:54.601363+00:00",
+  "runner": "benchmarks/misty_repetition/reply_study.py",
+  "output": "results/local-misty-repetition-reply-2026-11-11-v1",
+  "manifest": "results/macos-misty-descendant-diagnostic-2026-11-03-v1/runtime-manifest.json",
+  "wallSeconds": 300,
+  "childSeconds": 120,
+  "querySeconds": 0.05,
+  "elapsedToleranceSeconds": 0.02,
+  "privateInputs": "benchmarks/misty_repetition/reply-private-2026-11-11.json",
+  "privateFields": [
+    "ply",
+    "endpoint",
+    "digest",
+    "snapshot",
+    "currentWorlds",
+    "roots",
+    "enumerationComplete",
+    "truncated",
+    "droppedContinuations",
+    "error"
+  ],
+  "cases": [
+    {
+      "id": "a-screen-82810001-white",
+      "replay": "results/sketch5-misty-issue-cohort-2026-11-11-v1/a-screen-82810001-white/game/82810001-white.json"
+    },
+    {
+      "id": "b-screen-82810001-white",
+      "replay": "results/sketch5-misty-issue-cohort-2026-11-11-v1/b-screen-82810001-white/game/82810001-white.json"
+    },
+    {
+      "id": "ab-screen-82810001-white",
+      "replay": "results/sketch5-misty-issue-cohort-2026-11-11-v1/ab-screen-82810001-white/game/82810001-white.json"
+    },
+    {
+      "id": "ab-screen-82810001-black",
+      "replay": "results/sketch5-misty-issue-cohort-2026-11-11-v1/ab-screen-82810001-black/game/82810001-black.json"
+    },
+    {
+      "id": "b-screen-82810001-black",
+      "replay": "results/sketch5-misty-issue-cohort-2026-11-11-v1/b-screen-82810001-black/game/82810001-black.json"
+    },
+    {
+      "id": "a-screen-82810001-black",
+      "replay": "results/sketch5-misty-issue-cohort-2026-11-11-v1/a-screen-82810001-black/game/82810001-black.json"
+    },
+    {
+      "id": "b-screen-82810002-black",
+      "replay": "results/sketch5-misty-issue-cohort-2026-11-11-v1/b-screen-82810002-black/game/82810002-black.json"
+    },
+    {
+      "id": "ab-screen-82810002-black",
+      "replay": "results/sketch5-misty-issue-cohort-2026-11-11-v1/ab-screen-82810002-black/game/82810002-black.json"
+    },
+    {
+      "id": "a-screen-82810002-black",
+      "replay": "results/sketch5-misty-issue-cohort-2026-11-11-v1/a-screen-82810002-black/game/82810002-black.json"
+    },
+    {
+      "id": "a-screen-82810002-white",
+      "replay": "results/sketch5-misty-issue-cohort-2026-11-11-v1/a-screen-82810002-white/game/82810002-white.json"
+    },
+    {
+      "id": "ab-screen-82810002-white",
+      "replay": "results/sketch5-misty-issue-cohort-2026-11-11-v1/ab-screen-82810002-white/game/82810002-white.json"
+    },
+    {
+      "id": "b-screen-82810002-white",
+      "replay": "results/sketch5-misty-issue-cohort-2026-11-11-v1/b-screen-82810002-white/game/82810002-white.json"
+    },
+    {
+      "id": "ab-screen-82810003-white",
+      "replay": "results/sketch5-misty-issue-cohort-2026-11-11-v1/ab-screen-82810003-white/game/82810003-white.json"
+    }
+  ],
+  "hashes": {
+    ".build/misty-macos-descendant-diagnostic-v1/venv/lib/python3.14/site-packages/chess/__init__.py": "1fde6a8e932508d14b31f6a584497b49c2969fc3c7cdc675347f819f0d667a5b",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/misty_bridge/install.py": "10580331435c9bacc5848f20a1ebdc0b0c698b7a055a7cad6ad182d72d044c78",
+    "benchmarks/misty_coalesced_kluss/build.py": "015c2ab0bfdaabb20da98d10d523ae11a0304b867577e70eb77aa909b0a6ac4e",
+    "benchmarks/misty_coalesced_kluss/patch.py": "89e98fb9cc6bf8714568108faa4e2e095ba2791481afb9d70030e8e3367c2409",
+    "benchmarks/misty_deadline_contract/build.py": "9785ef33b77fa767e49f3e4a6ace75c04adb78f2b7431dc48d037847fedce116",
+    "benchmarks/misty_descendant_search/macos_diagnostic.py": "69b2d61e50c09d3a556eb3a8852974c29694e9e6844259dfcd9f778e76a212e3",
+    "benchmarks/misty_king_guard/build.py": "5ab5755610efc63d6ca972109ce87623d9f2875d1fe86e544b4f9eadae88a7a3",
+    "benchmarks/misty_king_risk/build.py": "8e8da80d9d2e5875cb6db128fac91f9fadae06fbde66c8036a4f8fa491ce2c9e",
+    "benchmarks/misty_reachability/local.py": "89323368335bcf1273c0fe13c4d4cb6ad5764d7531ff2c4b84d068245634d58d",
+    "benchmarks/misty_repetition/contracts.py": "2d8b1a19ce8b18ee41bf165c7130b8c8b79ac6cae04c536b5cb22d3ddd2db491",
+    "benchmarks/misty_repetition/knowledge.py": "ddd3f46e5ff7d2320ac4354cca760158395ac6da977e8282b308d3b6e19469fb",
+    "benchmarks/misty_repetition/reply-private-2026-11-11.json": "bf5991c9a7cba36599343ac94b762deebbe51ff56aa15929edca141d893d9c42",
+    "benchmarks/misty_repetition/reply_bound.py": "d42008c75e22d3b99c5bfa99aa124d7c2ef63e37bdc433e25a3333a4491579ee",
+    "benchmarks/misty_repetition/reply_study.py": "9618198244dd9163c5486983d883c506305130eeddd4e2814ab9c0c3426bc461",
+    "benchmarks/misty_system_allocator/build.py": "56d3a5f23aadcfea2821e46aead2a9a75477f8862d0bbc81cca2fd717e5c254e",
+    "benchmarks/misty_uci/build.py": "e6c44a3358bb6556865028f26b012bbe4ccf738884247b3547903759d378c248",
+    "results/macos-misty-descendant-diagnostic-2026-11-03-v1/runtime-manifest.json": "cfdcdcf4e14702cfb031c75cd703acd563222b5e58f831b830739314eb7a13b2",
+    "results/misty-issue-cohort-closed-review-2026-11-11-8.json": "99f147a4c9f76960b3a8f41a92e9406a06f94c562648738aa2beba6461a92aa9",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/a-screen-82810001-black/game/82810001-black-metrics.jsonl": "7e83aecd65edbf4b3494d7f6bc9cb999f05450425151be831bf36481a1eaaca5",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/a-screen-82810001-black/game/82810001-black-opponent-metrics.jsonl": "461953841862f79c6558b712989e9c8feecd4be89ec54cbf22cd196d7df6ae9c",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/a-screen-82810001-black/game/82810001-black.json": "95f1e526fdd03b49fb71cddf5470c7ed3ae86799f71326056069f6e8c0f84f35",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/a-screen-82810001-white/game/82810001-white-metrics.jsonl": "60580d537751520da7e1035db1ba03b0aac7774f3dd74d23a17220500370e506",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/a-screen-82810001-white/game/82810001-white-opponent-metrics.jsonl": "c4215eefc5a77d6ec330dc17fe71f7feb560147deb0f6f96cfc5559eba83e4be",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/a-screen-82810001-white/game/82810001-white.json": "6f12c87bb6d0f04f539f144986b93097e42abe49f660d10dc5b9b24d1989c896",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/a-screen-82810002-black/game/82810002-black-metrics.jsonl": "889b945bf266b1b6b75433551608f23cd1c2a1b3fbb0ea392ca467bf19514d00",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/a-screen-82810002-black/game/82810002-black-opponent-metrics.jsonl": "233719cfefb042f7a48ec13d956cb4b3a65ba6d60aa5b6ec4b233c25f5931dd5",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/a-screen-82810002-black/game/82810002-black.json": "25d18a205dc367bffb55579941b8a7d214d467b428e6230615bc9e9fbb807da9",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/a-screen-82810002-white/game/82810002-white-metrics.jsonl": "4cffb26b6d62ac6d88bf8bce213921635bce7a8e4db393d2fb8cc9a0531f0ecb",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/a-screen-82810002-white/game/82810002-white-opponent-metrics.jsonl": "22ffabf16d3cf4d8f8f564bba2197a89f92c402af7a694e38fc43953a03e48e0",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/a-screen-82810002-white/game/82810002-white.json": "0106fe9506ec33998c6ca5f02f8f425262ecb1d68fdc2976e650d4a01132b5fb",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/ab-screen-82810001-black/game/82810001-black-metrics.jsonl": "42cf4a54d1b5b969ce07abc2119aefca58826c0c08e7b05ef8d5541e66fafc53",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/ab-screen-82810001-black/game/82810001-black-opponent-metrics.jsonl": "93421ef247ed2c03e987c2339311d9258e91d0d8c4d791f80e68bc49f9181795",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/ab-screen-82810001-black/game/82810001-black.json": "95407e9f9faff69e9c9b0d13de80218007428e5a71e0760ccf5f25dc13b489f3",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/ab-screen-82810001-white/game/82810001-white-metrics.jsonl": "0d925b4fa7a77c33bceaa4cc064d738424de02c3372916724280ad3046f209fc",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/ab-screen-82810001-white/game/82810001-white-opponent-metrics.jsonl": "b5aa707d9cd241b53bc961d26fd73c1be9320e28457debf03b5990590a2263f1",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/ab-screen-82810001-white/game/82810001-white.json": "3f012fab3a99c2118bda7752fec771786c286ee6e8262a91aa8536ad727b3651",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/ab-screen-82810002-black/game/82810002-black-metrics.jsonl": "e12f3f84e1fb966e19f94b102b13dd42b6b91323c31772ed2f3a81b711b00a90",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/ab-screen-82810002-black/game/82810002-black-opponent-metrics.jsonl": "13292648d4baff307e8a15ba680a3762350daa68a5ee8b744da7bbb479541138",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/ab-screen-82810002-black/game/82810002-black.json": "b7cf818f82e4d4f519891ee81dea5363e8bb451e9aae5fcccfdcf512e15285b4",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/ab-screen-82810002-white/game/82810002-white-metrics.jsonl": "120a9b1cc7280715cc66b70b2206b7fdc283bd3a9fb92fd35734ec8734a9618b",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/ab-screen-82810002-white/game/82810002-white-opponent-metrics.jsonl": "bf57e60352c8618fc9840a53a76abe3e06f76193df22170ff82c74df564d71d8",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/ab-screen-82810002-white/game/82810002-white.json": "2171fa95806ad893db69bb1019875a9b3c48dc8b4eb4567a913862a0c21d5890",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/ab-screen-82810003-white/game/82810003-white-metrics.jsonl": "e55b93913a7b124596a6a8e64d65c8a5718b89f23f9e32f34b5c8db9f806f469",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/ab-screen-82810003-white/game/82810003-white-opponent-metrics.jsonl": "aceeefbc7e33b1e8fee14bcf457b6719ea5b473df764c20128efc7bcf9fe33b6",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/ab-screen-82810003-white/game/82810003-white.json": "4784cba4a3b7300a4073076314621de5bf689d66d308327e8e7fda1e40e66768",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/b-screen-82810001-black/game/82810001-black-metrics.jsonl": "d3567a8237a318f354e3eb7c4351437e11a89a5ae25646b4f5f841ee69ec6b1d",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/b-screen-82810001-black/game/82810001-black-opponent-metrics.jsonl": "09ee34a2d3d01c7c34540d35c8b741583fa4ac70b2b0db398361758e5e7825b5",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/b-screen-82810001-black/game/82810001-black.json": "7da67877e265f024c097b1d160590e867a710b3aff72c32634e3a6cda1b06b0b",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/b-screen-82810001-white/game/82810001-white-metrics.jsonl": "44595766089f0e7d562c958876a871c45906e574ead475b42164aed1c2840d75",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/b-screen-82810001-white/game/82810001-white-opponent-metrics.jsonl": "43474669ad3897a000b30e3c13dfbb9d73e7db896e68a216e4ecef6c49eb0533",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/b-screen-82810001-white/game/82810001-white.json": "75f9c150772a3cb0fa713582e049b98fcb50185fbf806a74b7f470a013d4a464",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/b-screen-82810002-black/game/82810002-black-metrics.jsonl": "781ce68e7a5921e816bb91483bb392ca562b9bc5b137aa261664a37507c4d4b6",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/b-screen-82810002-black/game/82810002-black-opponent-metrics.jsonl": "e453935f910066b32f31e7453dc9ac29dffe0d83283c2008af754089167843a4",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/b-screen-82810002-black/game/82810002-black.json": "e3fbfc0d9805e75b8c4093eedbe5fce1e6f40a4015a2b1901d3fa358494572fb",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/b-screen-82810002-white/game/82810002-white-metrics.jsonl": "a9e620ffbf38d46f086be8e1f1cdb4e3f9b8cdd04b5dfb0308fbc29f7e5904d6",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/b-screen-82810002-white/game/82810002-white-opponent-metrics.jsonl": "1561d5b267f7957fa3e0ed95e0fea45bfada4406f7cda58d22f80049157aadaa",
+    "results/sketch5-misty-issue-cohort-2026-11-11-v1/b-screen-82810002-white/game/82810002-white.json": "dbc6d39ed9445a83843e995381255f46fd7f436b947741bc009e262e4b7b8986",
+    "scripts/local_study_dispatch.py": "235dc0d41f3c67ef65a3512b932225b3070898f997393e49388959063020c506",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be"
+  },
+  "resources": {
+    "host": "local Mac deliberately selected",
+    "computeLock": true,
+    "sequential": true,
+    "nice": 10,
+    "rssWatchdogGiB": 6,
+    "gpu": 0,
+    "newNativeBuilds": 0,
+    "newGames": 0
+  },
+  "newGames": 0,
+  "defaultChanged": false,
+  "strengthEvidence": false,
+  "automaticGameLaunch": false,
+  "hypothesis": "A certified exact private singleton plus witnessed past positions can bound a move by an immediate opponent-forced repetition draw. Current independent roots lose game repetition history.",
+  "selection": "All thirteen already-closed games in audit8, both sides, all decisions. Includes known development draw B82810002white. No held-out claim or outcome selection.",
+  "requiredDevelopmentHit": {
+    "case": "b-screen-82810002-white",
+    "side": "white",
+    "ply": 106,
+    "ownMove": "d6d4",
+    "reply": "g7h8",
+    "played": true
+  },
+  "mechanism": "Preserve existing exact-history conditions and sticky loss of support. Enumerate each legal own move and opponent reply using only the certified board and known occurrence lower bounds. Royal terminal priority before draw. Disable 50-move logic. Return only terminal upper bounds; no move policy is selected. 50ms atomic cancellation.",
+  "selectionRule": "Existing19contracts and6new mechanism contracts pass; zero false terminal certificates in post-prediction official-referee audit; every exact query completes within50ms+20ms elapsed tolerance; detect the declared development reply draw. Passing permits separately registered opt-in integration/parity/safety only, not strength claims or automatic games.",
+  "stoppingRule": "Stop on correctness, privacy, provenance, resource or elapsed error. No fresh cases, rerolls or relaxed gates for this version. Frozen live cohort unchanged."
+}

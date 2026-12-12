@@ -1,0 +1,16 @@
+{
+  "id": "local-opponent-king-hunt-2026-11-17-v1",
+  "panel": "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release",
+  "population": "All 48 archived frozen-v5 population games, both colors against auxiliary and opening-only Misty. Use v5's private trace only. No opponent strength results will be inferred from replay.",
+  "proposal": "Played action plus up to three native alternatives with value within 0.20. Score every complete guard from ply 12 onward, including quiet positions. No outcome filtering.",
+  "prior": "Anchor at the immediately preceding own decision's native roots. Enumerate compatible own move and next enemy replies, requiring all three private observations, survival and legality. Whole-game repetition counts are unavailable per root. Equal parent prior.",
+  "model": "Two opponent types: frozen contextual reply model or that model tilted toward aiming the moved piece at likely king squares. Use only opponent-visible blockers. At home rank files c/e/g receive weight 8, other hidden squares on that rank 2, all other hidden squares 1; visible king if any overrides the prior. Tilt by exp(3 * sqrt(fraction of target mass attacked after move)); mix 5% baseline back in. Estimate type persistently from observed transitions with log-odds decay 0.85, clamp odds to [1/9,9]. Initialize equal odds. Normalize reply probabilities before conditioning on our private observations.",
+  "controls": "Native full guard, uniform replies, learned generic replies, fixed half hunter/generic, and adaptive hunter/generic. All propagated variants mix half native guard; require at least 8 distinct surviving parent roots, else use native for all. Adapt from all witnessed transitions including single-option turns once 8 parents survive.",
+  "actionRule": "Keep played action unless predicted capture risk falls at least 0.05 with a proposed alternative; choose lowest predicted risk, breaking ties by proposal order.",
+  "gate": "Require at least one-third eligible positions with >=8 distinct surviving roots; adaptive improves equal-seed-pair mean within-game mean decision-averaged action Brier over both native and generic, with upper paired 95% bootstrap difference vs generic below 0; per-game false-positive rate at 0.10 on safe alternatives may not exceed generic; actual one-reply exposures after decisions decrease vs played and do not exceed generic. Otherwise stop before full games. Report uniform and fixed-type controls, gameplay examples and latency.",
+  "resources": "Mac local replay diagnostic, 4 workers under compute slot. Sealed forecasts before separate referee scoring, paired bootstrap 20000 with seed 7171601. Model and panel frozen, no fitting or tuning. Fresh match seeds only if gate passes.",
+  "odds": "results/local-native-persistent-opponent-2026-11-16-v1/odds.json",
+  "head": "results/local-private-context-opponent-2026-11-16-v1/head.json",
+  "oddsSha256": "c5ccda1cdce0b106f9283698dda2163e6034ce3c1cdb7d1326bf41cb3bbb72b0",
+  "headSha256": "f97170518d81e3bbd8b2d3927f08a3819f6079c7ba04bad5f59a36ae732a4142"
+}

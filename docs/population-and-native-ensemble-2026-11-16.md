@@ -1,0 +1,33 @@
+# Testing which search decisions win across opponents
+
+The original 376 Sketch5 continuations compared ways of spending four simulated replies per action. Moving from one possible board to four gained 9.5/74 points against Fogitos and cost 0.5/74 against Misty Resolve. Frozen native search earned the most against both. The [376-game audit](observation-planner-2026-11-15.md) and [independent 752-game set](population-planner-returns-2026-11-16.md) motivate two changes to the decision process.
+
+## Giving the simulated opponent its own policy
+
+We trained four reply predictors from authentic historical private observations and legal moves. One learned all three opponents. Each of the remaining three learned one of Fogitos, Misty Resolve or Auxiliary Recovery. The planner plays a separate line against each specialist and preserves that opponent's identity across replies. Each opponent sees through its own pieces. The hero takes its follow-up from its own simulated observations. Both planners spend the same four possible boards and the same number of sampled replies per candidate. Each line ends at a game result or the same hero value estimate. [Protocol](../benchmarks/plans/population-rollout-policies-2026-11-16-v1.json) · [Planner](../research/population_world_search.py)
+
+Training used 2,066 decisions in 346 games. Evaluation used 982 decisions in 88 separate games across 24 seed/opening groups. On this test, lower log loss means predicting the opponent's actual moves better. All three specialists together have more parameters than the pooled model. The models trained on the same total number of batches across the three opponents.
+
+| Held-out opponent | Existing policy at rollout start | Pooled network | Equal mixture of specialists |
+|---|---:|---:|---:|
+| Fogitos | 3.614 | 2.659 | 2.611 |
+| Misty Resolve | 4.177 | 2.838 | 2.725 |
+| Auxiliary Recovery | 3.773 | 2.518 | 2.487 |
+
+The mixture improved over the pooled model on all three opponents. The grouped 95% interval for the average change was −0.098 to −0.020. Each specialist alone gave worse log loss than the mixture even when told the identity of its own opponent. Some benefit may come from averaging several networks. [Prediction results](../results/local-population-rollout-policies-2026-11-16-v1/review.json) · [Checkpoint hashes](../results/local-population-rollout-policies-2026-11-16-v1/frozen.json)
+
+The planners' first moves were sealed before looking up terminal outcomes from 192 recorded continuations. The mixture changed eight of 48 choices relative to the pooled planner. Against Fogitos the mixture, pool and native proposals scored 13, 12.5 and 11.5 points out of 48. Against Resolve they scored 7, 7 and 8. The previous hybrid played subsequent turns on all branches. These 48 decision points belong to one connected seed/opening group. The search missed its development criterion. The model checkpoints are available for research. [Sealed choices and scores](../results/local-persistent-opponent-search-2026-11-16-v1/review.json)
+
+## Comparing independent native searches from one private position
+
+Two native searches receive the same private history and sample their own compatible worlds. When they propose different moves, each search scores both. The second proposal is selected only if both samples give it at most the first proposal's immediate king-capture risk and the two searches' mean utility favors it. Otherwise the first proposal stands. This lets each search examine a different explanation of the fog while retaining the native tactical solver. [Decision and evaluation rule](../benchmarks/plans/native-ensemble-replication-2026-11-16-v1.json)
+
+In 93 archived private positions we could use two searches to choose a move and two independent searches to assess it, then reverse the roles. There were 138 agreements and 48 disagreements. The combined rule changed 23 of those 48, across 12 distinct source openings. The second solve supplied a median of 30 additional distinct root boards. The two reserved solves favored the changed moves by an average of 0.0335 on the engine's utility scale. Referee review found zero immediate king exposures introduced or avoided. Only three changed cases had terminal games for both alternatives in the held-out pair. The estimated utility cannot establish a gain in game points. [Diagnostic results](../results/local-native-ensemble-replication-2026-11-16-v1/review.json)
+
+Four separate archives supplied 287 eligible pairs. The rules selected 27 opportunities with distinct openings and seeds, 16 as White and 11 as Black. The 216-branch test forces the first or combined proposal under matched clocks, then lets the same native player continue to the end against each of Fogitos and Resolve, with two fresh repeats per opponent. Identical private histories and clock receipts are required for each paired first move. The test estimates the value of changing a move when searches disagree. A player doing both solves under a single live deadline still needs a whole-game test. The criterion for building that player is a positive paired difference against both opponents and a pooled 95% lower bound above zero, grouped by starting position. [Origin audit](../results/local-native-ensemble-forced-origins-2026-11-16-v1/review.json) · [Frozen continuation protocol](../benchmarks/plans/sketch5-native-ensemble-returns-2026-11-16-v1.json)
+
+Sketch5 verified the Resolve interface and opened the four paired pilot games. All four had played between eight and fourteen plies on the first inspection. The runner can use 32 CPU lanes after the pilot audit. [Parity receipt](../results/sketch5-native-ensemble-returns-2026-11-16-v1/parity/parity.json) · [Resource allocation](../results/sketch5-native-ensemble-returns-2026-11-16-v1/hardware.json)
+
+## Outcome of the matched continuations
+
+All 216 branches completed across the 27 distinct openings. On the 54 continuations per choice against release Fogitos, the original move earned 37 points and the move chosen using two solves earned 33. Against Misty Resolve the scores were 33.5 and 34. The paired mean change was −3.24 percentage points, with a 95% interval of −14.81 to +8.80 grouped by opening. The protocol required a positive effect against each defender and a pooled lower bound above zero. It closed without qualifying the two-solve player. Independent searches can give a move a better internal score without that move earning more game points. [Final remote results](../results/sketch5-native-ensemble-returns-2026-11-16-v1/review.json) · [Opponent-model experiment](persistent-opponents-and-hidden-moves-2026-11-16.md)

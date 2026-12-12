@@ -1,0 +1,31 @@
+{
+ "registeredAt": "2026-12-05",
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc6",
+ "id": "arena-route-v12-rc6-smoke-rc3-2026-12-05-v1",
+ "question": "Plumbing only: against v12-rc3, whose Black line is ...c5, ...e6, ...Qa5, does line q now end after 1...c5, and does the candidate finish games without failure?",
+ "rationale": "release/v12-rc5 (veto tolerance 0.005) refused line q's 4.c4 in three v11 games of three, at a reading of 1.1% (smoke runs/v12rc5-smoke-v11), which ends the line that wins most as White. release/v12-rc6: tolerance 0.03 (the worker's own trade for a line worth 0.3 of value), and line q only against 1...d5.",
+ "intervention": "release/v12-rc6 with FOW_LINE_WHITE=q. One arm, Q.",
+ "arms": {
+  "Q": {
+   "env": {
+    "FOW_LINE_WHITE": "q"
+   }
+  }
+ },
+ "opponent": "v12-rc3 as packaged (submitted v11 with opening lines, no defence).",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc3",
+ "pairsPerArm": 6,
+ "firstSeed": 2821500001,
+ "stoppingRule": "Play all 12 games.",
+ "reading": "Failures; per scripted move the lineRisk and lineRiskLeast in the candidate's log; moves vetoed (lineVetoed); the lines played and game lengths. Not scored.",
+ "selection": "None: a smoke.",
+ "limits": "Twelve games."
+}

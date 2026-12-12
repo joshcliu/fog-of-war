@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "checkedAt": "2026-11-09T04:56:00.124825+00:00",
+  "sourcePinsVerified": 506,
+  "completedProcesses": 42,
+  "eligibility": {
+    "b": {
+      "fixedCompletedBatches": 3,
+      "controllerCompletedBatches": 4,
+      "completedCaptureBatches": 4,
+      "passed": true
+    },
+    "ab": {
+      "fixedCompletedBatches": 3,
+      "controllerCompletedBatches": 4,
+      "completedCaptureBatches": 4,
+      "passed": true
+    }
+  },
+  "defaultOffParity": true,
+  "existingAParity": true,
+  "realUciValidated": true,
+  "interruptedPolicyRetained": true,
+  "newGames": 0,
+  "strengthEvidence": false,
+  "defaultChanged": false,
+  "limitations": [
+    "Correlated development histories and historical root exports are not strength evidence.",
+    "Additional queries share the native Stockfish transposition table; only Python evaluation caches are separate.",
+    "Thirty-two re-solve iterations are a publication minimum, not a convergence certificate.",
+    "Passing arms still need independent ordinary-history safety and complete registered strength screens."
+  ]
+}

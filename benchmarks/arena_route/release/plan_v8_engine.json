@@ -1,0 +1,52 @@
+{
+  "registeredAt": "2026-11-28",
+  "opponent": "Release candidate v8-rc2, the package submitted as the arena checkpoint and the owner's new baseline, launched exactly as the arena launches it.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots, as in the arena, on Sketch5.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "limits": "Both bots now use several threads on their own turns. Effects under about eight points will not be resolved in 200 games per arm. Sketch5 is shared and its cores are faster than the arena's.",
+  "id": "arena-route-v8-baseline-engine-2026-11-28-v1",
+  "question": "Against the new baseline v8-rc2, which engine settings score above 50%: the solver pausing once instead of three times its pass, 64 or 128 sampled boards, or a third expansion worker?",
+  "rationale": "Owner's direction on 2026-11-28: use v8 as the baseline for new experiments and evaluate a final candidate against both v8 and v7. v8-rc2 is confirmed at 67.5% [63.2, 71.8] against submitted v7 over 400 fresh-seed games. Screening against v7, stopped when the baseline changed: 32 sampled boards 68% (137 games), 64 boards 78% (71), 128 boards 74% (135), 256 boards 75% (63); third worker 70% and four-second early searches 70% against a 69% base (about 89 games each); solver pausing once 72.2% against 68.0% pausing three times (200 games each).",
+  "intervention": "Arms use release/v8-rc5 (v8-rc2's worker plus opt-in options, solver pausing once by default) except the mirror, which is v8-rc2 against itself.",
+  "arms": {
+    "mirror": {
+      "package": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+      "env": {}
+    },
+    "pause1": {
+      "package": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc5",
+      "env": {}
+    },
+    "roots64": {
+      "package": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc5",
+      "env": {
+        "FOW_SEARCH_EARLY_TURNS": "999",
+        "FOW_ROOTS_EARLY": "64"
+      }
+    },
+    "roots128": {
+      "package": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc5",
+      "env": {
+        "FOW_SEARCH_EARLY_TURNS": "999",
+        "FOW_ROOTS_EARLY": "128"
+      }
+    },
+    "w3": {
+      "package": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc5",
+      "env": {
+        "FOW_WORKERS": "3"
+      }
+    }
+  },
+  "pairsPerArm": 100,
+  "firstSeed": 2713500001,
+  "stoppingRule": "Play all 1,000 games; arms interleaved by pair.",
+  "reading": "mirror should be near 50%. An arm is worth carrying forward if it beats the mirror clearly on the same seed pairs. Report sampled boards reached, positions expanded, set-up time per search, time per move and peak memory."
+}

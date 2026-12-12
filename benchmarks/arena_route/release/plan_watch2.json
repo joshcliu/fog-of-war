@@ -1,0 +1,41 @@
+{
+  "registeredAt": "2026-11-28",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "id": "arena-route-king-watch-2026-11-28-v2",
+  "question": "Does the calibrated king watch, which keeps most of the gain in defending real arena king attacks, cost or add strength in ordinary games against v8?",
+  "rationale": "Version 1 (stopped at 365 games) added up to 8 attacked-king boards at 6 or 20 times the weight each, whatever their share of the belief: it halved unsafe replies on the arena replay set but scored 59.0% and 53.3% against a 64.9% base. In top-30 arena games a move that attacks the king unseen is played 21.7% of the time when one is available, 4.7 times as often as an average move. The calibrated version gives the attacked-king boards together the weight k*s / (k*s + 1 - s), where s is their share of the compatible boards, however many are among the search boards. On the first 144 replay cases at a one-second cap it replied unsafely 20.8% (k = 5), 20.8% (k = 10) and 22.2% (k = 20) against 38.2% without it.",
+  "intervention": "Same package in every arm (release/v9-rc8: v9-rc3's settings on the newer worker). base: the package defaults. watch5 and watch10: calibrated king watch with k = 5 or 10, adding up to 8 attacked-king boards to the search boards.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v9-rc8",
+  "arms": {
+    "base": {
+      "env": {}
+    },
+    "watch5": {
+      "env": {
+        "FOW_KING_WATCH": "5",
+        "FOW_KING_EXTRA": "8"
+      }
+    },
+    "watch10": {
+      "env": {
+        "FOW_KING_WATCH": "10",
+        "FOW_KING_EXTRA": "8"
+      }
+    }
+  },
+  "opponent": "Release candidate v8-rc2 as submitted (arena v8).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+  "pairsPerArm": 150,
+  "firstSeed": 2716800001,
+  "stoppingRule": "Play all 900 games; arms interleaved by pair.",
+  "reading": "Each watch arm against base on the same pairs with a paired bootstrap interval. Also how games end (king lost to an unanswered unseen attack, by side), share of searches with a king-attack board among the search boards and its weight, clocks and failures.",
+  "limits": "One opponent, itself Fogitos, which seldom wins by unseen king attacks; the expected benefit is against arena opponents.",
+  "selection": "King watch is added to the next candidate at the strength with the better replay result if that arm is not worse than base by more than its interval allows (lower bound of the difference above -5 points)."
+}

@@ -1,0 +1,38 @@
+{
+  "registeredAt": "2026-11-28",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "id": "arena-route-search-time-ablation-2026-11-28-v1",
+  "question": "How much of v9's gain over v8 comes from the longer searches themselves, with the faster clock-aware belief update, the plausibility weights and the carried-board limit all kept?",
+  "rationale": "v9-rc3 scores 68.2% against v8. Its clock schedule was never separated from the belief changes that came with it: the arm without the schedule in arena-route-combined-candidates-2026-11-28-v1 (48% over 87 games) also lacked the clock-aware belief size. A nine-setting study found that spending the clock faster made no difference (+0.7) and that capping the first four moves at 2 s cost 5.8 points. On replayed arena positions, moves chosen after one, four and twenty seconds give up about the same value on the true board by a depth-10 engine's judgement, although four-second decisions agree with twenty-second ones more often than one-second ones do (58% against 53%).",
+  "intervention": "Same package in every arm (release/v9-rc9: v9-rc3's settings on the newer worker). full: the package defaults (search limit up to 8 s by the clock schedule). cap1 and cap3: the same with the search limit capped at 1 s or 3 s; everything else, including the clock-aware belief size, unchanged.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v9-rc9",
+  "arms": {
+    "full": {
+      "env": {}
+    },
+    "cap1": {
+      "env": {
+        "FOW_SEARCH_CAP": "1"
+      }
+    },
+    "cap3": {
+      "env": {
+        "FOW_SEARCH_CAP": "3"
+      }
+    }
+  },
+  "opponent": "Release candidate v8-rc2 as submitted (arena v8).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+  "pairsPerArm": 150,
+  "firstSeed": 2717100001,
+  "stoppingRule": "Play all 900 games; arms interleaved by pair.",
+  "reading": "cap1 and cap3 against full on the same pairs with paired bootstrap intervals; seconds per move, final clocks, positions expanded per search.",
+  "limits": "One opponent, itself Fogitos."
+}

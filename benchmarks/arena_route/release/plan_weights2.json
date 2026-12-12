@@ -1,0 +1,63 @@
+{
+  "registeredAt": "2026-11-28",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "id": "arena-route-move-model-2026-11-28-v2",
+  "question": "Against submitted v9 (v9-rc3): what does the move-model belief score with the opening book and with the heaviest boards always among the search boards, and do the whole-belief king check or twice as many search boards add to it?",
+  "rationale": "Version 1 (table only, 256 boards by priority sampling) was stopped for lanes at 215 of 1,200 games: base 39.1% (55), table 51.9% (53), table with a 90% prior 52.8% (54), table fitted without our own games 51.9% (53); in its searches the true board was among the search boards on 79%, 75% and 77% of moves against 70% for base (66%, 63%, 66% against 56% above 100 compatible boards) and belief updates cost a median 2.3 s a game against 3.9 s (90th percentile 10 s against 37 s). Against our own bot base already guesses boards well, because its plausibility weights use the very engine its opponent plays with; on other teams' arena games the same base has the true board among its search boards in 53% of searches at 100 to 10,000 compatible boards and 15% above. Offline, on 80 held-out arena game sides (3,019 turns), adding an opening book keyed on what the mover sees (7,344 views, at most 80% of a move's probability) raises the true board's weight from 5.5 to 8.3 times an even share (20.7 from 10.4 above 10,000 boards); the chance that the true board is drawn is then 76.5% for 256 boards by priority sampling, 78.5% for the 192 heaviest plus 64 sampled, 80.4% for 512 sampled and 82.1% for the 384 heaviest plus 128 sampled (84%, 85%, 89%, 90% at 101 to 10,000 boards; 34%, 41%, 42%, 48% above), against 52% for an even draw of 256. The book predicts held-out moves 1-10 at +1.8 to +2.4 nats over even against +1.4 to +1.7 for the table alone, and +1.6 to +2.1 for a bot left out of the book.",
+  "intervention": "Same package in every arm (release/v10-rc13: v9-rc3's settings on worker fast43); every arm loads the table and the book fitted on all saved arena games, keeps the 100,000 heaviest boards after each update, and uses a prior of 75% weight and 25% even. book: 256 search boards, the 192 heaviest for certain and 64 by priority sampling from the rest. check: the same, and a move's value is re-read with its chance of losing the king at once measured over the whole weighted belief; the searched move is replaced when the search understated that chance by at least 0.02 and another move is better by at least 0.02 after re-reading. wide: as book with 512 search boards, the 384 heaviest for certain.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v10-rc13",
+  "arms": {
+    "book": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_POLICY_FILE": "model/policy.bin",
+        "FOW_BOOK_FILE": "model/book.bin",
+        "FOW_BELIEF_KEEP": "100000",
+        "FOW_PRIOR_LIKE": "0.75",
+        "FOW_PRIOR_REACH": "0",
+        "FOW_WEIGHT_ROOTS": "256",
+        "FOW_WEIGHT_TOP": "192"
+      }
+    },
+    "check": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_POLICY_FILE": "model/policy.bin",
+        "FOW_BOOK_FILE": "model/book.bin",
+        "FOW_BELIEF_KEEP": "100000",
+        "FOW_PRIOR_LIKE": "0.75",
+        "FOW_PRIOR_REACH": "0",
+        "FOW_WEIGHT_ROOTS": "256",
+        "FOW_WEIGHT_TOP": "192",
+        "FOW_KING_CHECK": "1"
+      }
+    },
+    "wide": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_POLICY_FILE": "model/policy.bin",
+        "FOW_BOOK_FILE": "model/book.bin",
+        "FOW_BELIEF_KEEP": "100000",
+        "FOW_PRIOR_LIKE": "0.75",
+        "FOW_PRIOR_REACH": "0",
+        "FOW_WEIGHT_ROOTS": "512",
+        "FOW_WEIGHT_TOP": "384"
+      }
+    }
+  },
+  "opponent": "Release candidate v9-rc3 as submitted (arena v9).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v9-rc3",
+  "pairsPerArm": 150,
+  "firstSeed": 2717700001,
+  "stoppingRule": "Play all 900 games; arms interleaved by pair.",
+  "reading": "Each arm's points against v9-rc3 with a bootstrap interval over pairs (no base arm: v9-rc3's settings on recent workers scored 51.3% over 197 games and 39.1% over 55 against v9-rc3); differences between arms on the same pairs; share of searches with the true board among the search boards, its weight and total prior; how often the king check replaced a move and what became of those games; set-up and update seconds; clocks, failures, peak memory.",
+  "limits": "The opponent is our own bot, whose moves v9's own weighting predicts unusually well, so these games understate what the move model adds against other teams; the king-attack replay set and held-out arena games carry that part of the evidence. The table and book were fitted on games that include our earlier versions.",
+  "selection": "The arm with the most points becomes the v10 candidate if it does not score below 50%; it is then confirmed on fresh seeds against v9-rc3, v8 and v7 and checked on the arena king-attack replay set."
+}

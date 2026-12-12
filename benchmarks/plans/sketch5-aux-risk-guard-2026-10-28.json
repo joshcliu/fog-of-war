@@ -1,0 +1,116 @@
+{
+  "id": "sketch5-aux-risk-guard-v1",
+  "createdAt": "2026-10-29T00:59:29.770360+00:00",
+  "authorization": "User accepted the proposed one-parameter risk guard test after reviewing the completed 58/100 auxiliary-recovery evaluation.",
+  "hypothesis": "A bounded immediate king-exposure guard improves points against the unchanged auxiliary-recovery parent by avoiding choices whose sampled exposure exceeds the minimum by more than five percentage points.",
+  "output": "results/sketch5-aux-risk-guard-2026-10-28",
+  "parentRoot": "results/sketch5-aux-recovery-2026-10-27/candidate",
+  "priorLock": "results/sketch5-aux-recovery-100-2026-10-28/locked-artifacts.json",
+  "binarySha256": "d8145559334a01c942b0bfe1d49e7b3b40608e0ba1be16c3adc893206f60140f",
+  "candidateFlags": [
+    "--mode",
+    "research",
+    "--seconds",
+    "1",
+    "--worlds",
+    "4096",
+    "--capacity",
+    "1000000",
+    "--retained-worlds",
+    "4096",
+    "--recovery-checkpoints",
+    "0",
+    "--budget-model",
+    "--model-particles",
+    "4096",
+    "--model-cap",
+    "0.25",
+    "--aux-recovery",
+    "--risk-guard",
+    "0.05"
+  ],
+  "opponentFlags": [
+    "--mode",
+    "research",
+    "--seconds",
+    "1",
+    "--worlds",
+    "4096",
+    "--capacity",
+    "1000000",
+    "--retained-worlds",
+    "4096",
+    "--recovery-checkpoints",
+    "0",
+    "--budget-model",
+    "--model-particles",
+    "4096",
+    "--model-cap",
+    "0.25",
+    "--aux-recovery"
+  ],
+  "onlyDifference": "Existing --risk-guard 0.05 enabled for candidate. Same frozen binary, Stockfish depth, model, 4096 limits, clock controller and search setting on both sides. No bot rebuild.",
+  "guardRule": "After successful search only: uniform sample up to 512 compatible main-pool boards; compute one-reply king exposure for each action. Keep chosen move when its fraction <= minimum + 0.05; otherwise choose highest search utility within that band. At most 30ms cooperative audit inside existing total turn deadline; aborted audit retains searched move. This is not a calibrated opponent probability.",
+  "preflight": [
+    "Reverify every inherited artifact from completed 100-game run",
+    "Compile isolated guard assertions against frozen headers; run boundary, utility-ranking, exposure, default-off and expired-deadline checks",
+    "Run existing frozen native regressions and new runner wiring/telemetry tests",
+    "Run established statistical gate tests"
+  ],
+  "frozenNativeTests": "results/sketch5-aux-recovery-2026-10-27/preflight/native-tests",
+  "developmentEvidence": {
+    "source": "results/sketch5-aux100-exact-audit-v2-2026-10-28",
+    "cases": 7,
+    "flaggedAt005": 4,
+    "interpretation": "Selected losing cases only. No counterfactual win claim or held-out efficacy gate. No rerunning failed trace. Threshold chosen once before new games.",
+    "priorNegative": "Earlier different Mac parent risk-guard screen scored 2/8; preserve as negative evidence, do not pool."
+  },
+  "safety": {
+    "games": 8,
+    "seedPairs": [
+      95001,
+      95004
+    ],
+    "baseSeconds": 5,
+    "incrementSeconds": 0.05,
+    "maxGameSeconds": 300,
+    "gate": "All 8 complete, zero forfeits either side, clean clocks/provenance/aux telemetry and at least one completed guard audit. Outcome score does not gate short-clock safety."
+  },
+  "screen": {
+    "games": 24,
+    "seedPairs": [
+      95101,
+      95112
+    ],
+    "baseSeconds": 180,
+    "incrementSeconds": 2,
+    "maxGameSeconds": 3000,
+    "gate": "At least 15/24 points, zero forfeits either side, complete balanced colors and clean clock/provenance/integrity checks. No early outcome stopping or automatic confirmation."
+  },
+  "order": "Ascending seeds, black then white for each seed; all games sequential. Color-matched seeds use the existing candidate and opponent seed assignments.",
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "physicalCores": 2,
+    "addressSpaceLimitGiB": 8,
+    "nice": 10,
+    "gpu": false,
+    "hardWallSeconds": 21600,
+    "maximumGames": 32,
+    "locks": "Remote source lock and runner compute_slot; no upload while live."
+  },
+  "audits": "Both sides: frozen hashes, legal actions, clock accounting, model and recovery integrity. Candidate: guard activation, overrides, aborted audits, non-increasing measured exposure, move identity; stop on guard duration >50ms (30ms budget plus20ms scheduling tolerance). Save private-history packets for losses and representative wins.",
+  "stopping": "Stop for infrastructure, provenance, clock, integrity or forfeit errors; preserve partial results. No automatic resume, rerolls, replacements, threshold sweep, default change or 100-game launch. Finish all24 if eligible regardless of partial score.",
+  "interpretation": "Independent test against experimental 58/100 parent; not a new comparison to the original Linux incumbent. Same clock opportunity but not equal realized computation. Need fresh confirmation, replication and cross-opponents before any promotion.",
+  "expectedFilesSha256": {
+    "benchmarks/run_aux_risk_guard_study.py": "8993474f25426927f5eab1036c01fd85d4c5e98314ba5e554ba28b00802ad945",
+    "benchmarks/aux_recovery/risk_guard_tests.cpp": "79f564e744461f97e6a82148ab4e42b18297c5456e558af471fb3cef18396d0d",
+    "tests/test_aux_risk_guard_study.py": "3f5d5b25e31aebf69c3f2ce296c31732fae0a780504a09759575fc2dcbb22076",
+    "results/sketch5-aux-recovery-100-2026-10-28/locked-artifacts.json": "b9ddb8bd90353f44e3d77deef8c742096ed39b1c40dc45d623eba32ea0e36a2f"
+  }
+}

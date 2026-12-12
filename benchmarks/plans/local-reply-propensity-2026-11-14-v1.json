@@ -1,0 +1,19 @@
+{
+  "id": "local-reply-propensity-2026-11-14-v1",
+  "hypothesis": "A smoothed propensity for a legal piece move, transferable between different private positions, can concentrate mass on credible hidden replies and improve king-safety decisions under ambiguity.",
+  "fit": "Use exactly the frozen 3605 training trajectories from reply-frequency V1, first 48 plies. For each legal move record one observed indicator and expected count 1/menuSize. Fit multiplicative relative rates with shrinkage (8 uniform-expected pseudocounts) from broad piece/capture/promotion/phase to potential attack on enemy king home, then exact color-normalized origin and destination. Aggregate across training games, no fit on local games. Evaluate the 894 already-consumed public test trajectories descriptively.",
+  "implementation": "Use existing infer and choose on same full previous (<=32)/current (2..32) private board sets. Treat rates as one evidence row, including existing two pseudocounts per menu. Filter and normalize paths, then blend 25% uniform over current endpoints. Retain primary unless alternative has >=0.10 less predicted exposure within 0.35 of native value. Also measure assigned mass to observed endpoint vs uniform across all reconstructed small pools. No subsampling.",
+  "cohorts": [
+    "results/sketch5-complete-small-pool-2026-11-14-rc1",
+    "results/sketch5-before-fog-opening-2026-11-14-rc1",
+    "results/sketch5-king-balanced-roots-2026-11-14-rc2",
+    "results/sketch5-paired-rollouts-2026-11-14-rc1"
+  ],
+  "fitSplit": "results/local-reply-frequency-2026-11-14-v1/split.json",
+  "fitSplitSha": "b7f6119d1e458ad6dc161d24a233b5aba369f6b780c82af637fd31f9e49ba12c",
+  "development": "results/sketch5-compiled-small-pool-2026-11-14-rc1/population-auxiliary-118081001-white/game",
+  "test": "All 216 registered normal-clock archive games from four different seed ranges from V1. Scan pairs of decisions up to ply 48. Remove development private history from validation and average repeated histories before evaluating behavior and conditional log score. Include losses/draws/wins, count unavailable, mismatching support and absent true boards explicitly. All private proposals sealed to file before referee labeling. Report rules-only baseline on same population. No release change.",
+  "gate": "At least eight distinct new switched histories from at least two opponents. More immediate rescues than new losses both in aggregate and averaged within histories; positive mean log gain vs uniform across distinct histories with real position represented. Only a pass triggers new terminal continuation study. Stop on preregistered failure, no parameter or seed retries.",
+  "resources": "Local archival CPU under compute slot; 4 processes for capped training blocks or independent validation folders; fixed historical artifact check, no live clock comparisons and no strength games.",
+  "output": "results/local-reply-propensity-2026-11-14-v1"
+}

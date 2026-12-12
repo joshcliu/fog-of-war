@@ -1,0 +1,23 @@
+{
+  "id": "king-exposure-oracle-2026-11-16-v1",
+  "output": "results/local-king-exposure-oracle-2026-11-16-v1",
+  "design": "Simulator diagnostic. At the point of choosing an action, give two oracle controls exactly one otherwise inaccessible bit per legal move: whether it leaves their king immediately capturable on the actual board. Every other hypothesis, private state, plan, move rank and opponent uses only the corresponding seat's observations. The starting and private filter arms are deployable controls. Oracle modes live only in the benchmark; they are ineligible for native or arena play.",
+  "arms": [
+    "starting",
+    "private",
+    "oracleRank",
+    "oracleVeto"
+  ],
+  "defenders": [
+    "imitation",
+    "factored"
+  ],
+  "pairs": 32,
+  "seed": 178240157,
+  "bootstrapSeed": 178240811,
+  "resources": "Four local CPU workers under project lease; 180+2 with ordinary official rules; charge decisions and diagnostic labels. Use all 512 complete games. Fresh reversed-color pairs shared across arms, different by opponent. Stop on replay, clock, missing move or other integrity failures. No reroll.",
+  "comparison": "Private and oracleRank use starting probability spectrum and reorder by log P(action|option) + 2 log max(1-risk,1e-8), restricted to base's non-certifiably-losing options if available. oracleVeto removes actually immediately losing moves whenever a safe eligible alternative exists, renormalizes the original probabilities on the remainder; if all lose use original probabilities. Enemy plays unmodified. Before any truth labels, seal contextual private probabilities, proposal, ranks and eligibility. Emit actual avoided/introduced losses on first divergent history, avoidable and forced loss counts, and stored full moves.",
+  "decision": "Mechanism only. If oracleVeto improves on private by >=10 percentage points against each defender and the stratified paired pooled 95% lower bound exceeds zero, investigate a calibrated decision rule and learning with hard negative examples. If oracleRank closes under half of that gain on both, focus on probabilities assigned to dangerous moves and the ranking-to-play step. Otherwise prioritize representation of move-conditional loss or longer-term plans per measured contrasts. No model selection, promotion or arena strength claim from an oracle.",
+  "filter": "results/local-private-move-filter-2026-11-16-v1/model.npz",
+  "filterSha256": "efb379023407d23fe8dd6678a72b2727b4fdb6ee17cd3e9e82a4cd5c86553eb4"
+}

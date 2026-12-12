@@ -1,0 +1,43 @@
+{
+  "id": "arena-route-leaf-information-2026-11-28-v1",
+  "registeredAt": "2026-11-28",
+  "question": "With the tree-growth fix in place, does crediting information inside the search, by adding to each leaf value for squares we see beyond what the opponent sees or subtracting for our pieces the opponent sees, score more points against submitted v7?",
+  "rationale": "Owner's direction: seek positions with asymmetric information. The first attempt applied see/hide terms after the search by replacing its chosen move (arena-route-asymmetric-info-2026-11-28-v2, stopped at 190 games): the see term replaced 46% of moves and scored 29% and 25%, hide alone 64%. The replaced moves had almost the same search value as the chosen ones, which shows the search's values for moves it did not choose are not reliable enough to override it. Here the terms enter the leaf values, so the search itself weighs them against everything else. v7's leaf values come from a perfect-information evaluator that gives no credit for information. With material level at ply 24, the side that saw at least three more squares over plies 10-24 scored 64-66% (1,139 games on the old search; an association that may only reflect the better position).",
+  "intervention": "Same package in every arm (release/v8-rc5: v8-rc3 behaviour by default). Leaf values are in [-1, 1], tanh(centipawns/600). see002 and see005 add 0.002 and 0.005 per square of vision differential (ten squares = about 12 and 30 centipawns near equality); hide010 subtracts 0.01 per piece of ours the opponent sees.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc5",
+  "arms": {
+    "base": {
+      "env": {}
+    },
+    "see002": {
+      "env": {
+        "FOW_LEAF_SEE": "0.002"
+      }
+    },
+    "see005": {
+      "env": {
+        "FOW_LEAF_SEE": "0.005"
+      }
+    },
+    "hide010": {
+      "env": {
+        "FOW_LEAF_HIDE": "0.01"
+      }
+    }
+  },
+  "opponent": "The unmodified frozen v7 archive.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/v7-stock",
+  "pairsPerArm": 100,
+  "firstSeed": 2713400001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "stoppingRule": "Play all 800 games; arms interleaved by pair.",
+  "reading": "Compare each arm with base on the same seed pairs. Report positions expanded per search (the terms cost two visibility computations per child), squares seen by each side and our pieces visible to the opponent over plies 10-40, the opponent's tracked board count, and material at plies 24 and 40.",
+  "limits": "Term sizes are guesses. Effects under about eight points will not be resolved in 200 games per arm."
+}

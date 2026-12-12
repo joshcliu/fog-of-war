@@ -1,0 +1,28 @@
+{
+  "registeredAt": "2026-11-29",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors. Natural starts. Fresh seeds, used in no earlier study.",
+  "id": "arena-route-v11-rc2-confirmation-vs-v8-2026-11-29-v1",
+  "question": "Fresh-seed check: how does packaged v11-rc2 score against release candidate v8-rc2 at the arena clock?",
+  "rationale": "The owner's v11 milestone: a packaged build that scores at least 60% against submitted v10 with the interval above 50%, and does no worse than v10 against v9-rc3, v8 and v7. v10-rc19 with one change. The v11 screen against v10-rc19 (800 games) found no setting that clearly beats v10's own at its base, so this candidate adds only the repair, which acts in the games v10 otherwise loses without a search. Here: no worse than v10-rc19, which scored 73.2% [67.5, 78.8] over 200 games with the same settings through the environment.",
+  "intervention": "The packaged release candidate v11-rc2 exactly as it would be uploaded: its launcher's own defaults, no environment overrides. v10-rc19's worker, tables and settings plus: belief repair when no tracked board fits (FOW_BELIEF_REPAIR=1).",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc2",
+  "arms": {
+    "v11": {
+      "env": {}
+    }
+  },
+  "opponent": "Release candidate v8-rc2 as uploaded by the owner (arena v8).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+  "pairsPerArm": 100,
+  "firstSeed": 2720600001,
+  "stoppingRule": "Play all 200 games.",
+  "reading": "Points with a paired bootstrap interval; wins, draws, losses; failures by side; lowest and final clocks; peak memory; belief-update seconds.",
+  "limits": "The opponent is our own older bot. 200 games resolve about seven points either way."
+}

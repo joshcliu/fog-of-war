@@ -1,0 +1,116 @@
+{
+  "id": "sketch5-misty-counter-redundancy-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-03T08:01:37.041128+00:00",
+  "output": "results/sketch5-misty-counter-redundancy-2026-11-03-v1",
+  "afterJobs": [
+    "sketch5-misty-v1-opponents-v1",
+    "sketch5-misty-retention-locator-v1"
+  ],
+  "manifest": "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json",
+  "frozenIdentity": "results/sketch5-misty-resolve-throughout-games-2026-11-02-v1/frozen-candidate.json",
+  "runner": "benchmarks/misty_belief_rules_audit/redundancy.py",
+  "rationale": "The completed locator isolated actual-state loss at an output-cap event. Native PackedPos identity includes halfmove and fullmove counters. Measure whether counter variants materially consume retained slots before designing a compact representation; unlike ordinary repetition keys, these counters cannot simply be deleted because the referee applies the50-move draw rule.",
+  "authorization": "Bounded user-authorized research diagnostic using existing private histories; no new game or policy, no original100 continuation.",
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "physicalCPUs": 2,
+    "addressSpaceLimitGiB": 8,
+    "nice": 10,
+    "gpus": 0,
+    "concurrency": 1,
+    "locks": "remote source and parent compute_slot",
+    "maximumRuntimeSeconds": 600,
+    "maximumSecondsPerCase": 120,
+    "maximumSecondsPerUpdate": 10
+  },
+  "cases": [
+    {
+      "id": "parent-1643105-white",
+      "opponent": "parent",
+      "seed": 1643105,
+      "color": "white",
+      "role": "development",
+      "lastPly": 20,
+      "game": "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643105-white/game"
+    },
+    {
+      "id": "parent-1643108-white",
+      "opponent": "parent",
+      "seed": 1643108,
+      "color": "white",
+      "role": "additional-history",
+      "lastPly": 60,
+      "game": "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643108-white/game"
+    },
+    {
+      "id": "parent-1643108-black",
+      "opponent": "parent",
+      "seed": 1643108,
+      "color": "black",
+      "role": "additional-history",
+      "lastPly": 60,
+      "game": "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643108-black/game"
+    },
+    {
+      "id": "auxiliary-1642108-white",
+      "opponent": "auxiliary",
+      "seed": 1642108,
+      "color": "white",
+      "role": "additional-history",
+      "lastPly": 60,
+      "game": "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642108-white/game"
+    },
+    {
+      "id": "auxiliary-1642108-black",
+      "opponent": "auxiliary",
+      "seed": 1642108,
+      "color": "black",
+      "role": "additional-history",
+      "lastPly": 60,
+      "game": "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642108-black/game"
+    }
+  ],
+  "inputs": "Only delivered observer wire observations and own move outputs. Start from the public initial position, retain original fixed game seeds and native262144cap. No referee board, opponent move, engine, model, search or new sampling.",
+  "sampling": "For each fixed history measure the first completed output reaching262144andtruncated through maxply60 (development20); do not choose a later more favorable endpoint. End earlier at zero support. No-cap cases remain reported and never replaced.",
+  "measurement": "Group full FENs by the first4fields; count distinct counter variants and histograms. These are descriptive groups, not legal equivalence classes. Preserve halfmove and fullmove metadata, changing nothing in the native set.",
+  "minimumVariantFraction": 0.2,
+  "minimumAdditionalHistories": 2,
+  "selection": "All5replays must finish their fixed procedures and provenance checks. Counter compression is worth designing only if development and at least2of4additional histories each have at least20%counter-variant slots at their first completed full output cap. A miss or insufficient capped histories ends this hypothesis without a build or games. This gate only authorizes consideration of a later separately registered lossless representation; no playing strength claim.",
+  "stopping": "Stop on integrity/runtime/timeout errors; save partial rows. Preserve no-cap cases and every negative result. No rerolls, substitutions, cap changes, strength stage, arena upload or default switch.",
+  "expectedFilesSha256": {
+    "benchmarks/misty_belief_rules_audit/redundancy.py": "05151381aa1aeba467439b9c94cc7bf37fccd82c27705cd4daae03b5ec776e15",
+    "benchmarks/misty_belief_rules_audit/locate.py": "f5b713552dd1e5c6d11d718b821811b110f444fa7786bb8b2ff9abcd6c76405d",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "benchmarks/misty_deadline_contract/adapter.py": "f3f624014e7e28fb3f676210ba93797a91346d7f1f62abe3fae9beb456702d60",
+    "benchmarks/misty_bridge/adapter.py": "20eae2f1fd85493b54b1730cdd320b99ed4b3531d3aae91aed779c1d34355fec",
+    "benchmarks/misty_uci/cursor.rs": "b2c040e7a8fdab0dd5afba4b3b71a04fc29edf06ab8a15f79802f37f38e36401",
+    "benchmarks/misty_bridge/upstream-5ba2c31.tar.gz": "648761e3d8b7ca0186c1ce42545b53d16d6ec738b44ca40d8f2e09651dd4c0f7",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json": "d9fab6758897448d4436acc430f48dc1781f948111c488da1cc7b81cc40aa93f",
+    "results/sketch5-misty-resolve-throughout-games-2026-11-02-v1/frozen-candidate.json": "169e26b1aed26620754786989b3a119ccc98968c800df6a6a1512ca068b479b9",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643105-white/game/summary.json": "225ccd1e01e8b88d8b576bfbbd9f17862a3bb218c90a71d0c340040a85206cec",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643105-white/game/audit.json": "70bde12d5d0883c3c56684b1b536579d06dfc4e92610de7966e55da40ef2c61e",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643105-white/game/1643105-white.json": "bdd92c880f7cb958d79b899dc1bdfcee89c4a0fc6234c0c024b7da145851cbd0",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643108-white/game/summary.json": "4f43f9343e8cf634f6b323014d91ed4d09a4215f0228b39ac4a68aaa6b2873eb",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643108-white/game/audit.json": "7c817a24f272ea3fc91aac85336a31530f4001aa7bf70ac15871e4911bce4267",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643108-white/game/1643108-white.json": "73c6b224e5eb780a43b9322be4e3fac8e5d0a761ade29c00fbb5e2e48c36ae9f",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643108-black/game/summary.json": "30949d7def5844fe2b0f059cba8c98224c19e75fd7b22d77ed4abe8ef976bcba",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643108-black/game/audit.json": "2cf572cd5a3edb2cfdf1857146530b3e4c1aea2f0eeb35a0f86041e0ea5be60b",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643108-black/game/1643108-black.json": "241b73a430d522b0dc0c9dd07e9c8d0789e3f8028f2ec037f44ec39c1ad46864",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642108-white/game/summary.json": "984d6b51a31351c4a13117aa55b7c99457cd4cc17f2bf933d683893533a250ab",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642108-white/game/audit.json": "6aa16dfaedf491fefa40088325666a0637297f52976b03b29e2fa1db50229f67",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642108-white/game/1642108-white.json": "52403435eaff14d63d1cce5981cbc80563a04a281999282b41a36b5aa4a26037",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642108-black/game/summary.json": "d3f2ddc614ac6c603ab534fdf0f8c555c1cb32c08eacf96210bd071f80bd4d55",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642108-black/game/audit.json": "83f049786f95731b5c1e2e9199078f4b8940f8edf75665195114f05b0ac67280",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642108-black/game/1642108-black.json": "d3be3b198e73d58387c8bae34591d4243a355c0ad8df5b5aed9826427374f33c"
+  }
+}

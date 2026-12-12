@@ -1,0 +1,90 @@
+{
+  "id": "sketch5-continual-search-foundation-2026-11-11-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-11T18:42:54.018298+00:00",
+  "runner": "benchmarks/continual_search/foundation.py",
+  "output": "results/sketch5-continual-search-foundation-2026-11-11-v1",
+  "purpose": "persistent search architecture foundation; structural semantics only",
+  "hypothesis": "Immutable tree topology and blueprint can survive a knowledge-limited rebase without copying stale optimization regrets. This is a prerequisite for a larger continual-search backend, not a guard or a strength claim.",
+  "cases": [
+    {
+      "tree": "results/local-misty-partial-refinement-2026-11-11-v1/case-0/tree.json",
+      "decision": "results/local-misty-partial-refinement-2026-11-11-v1/case-0/decision.json"
+    },
+    {
+      "tree": "results/local-misty-partial-refinement-2026-11-11-v1/case-1/tree.json",
+      "decision": "results/local-misty-partial-refinement-2026-11-11-v1/case-1/decision.json"
+    },
+    {
+      "tree": "results/local-misty-partial-refinement-2026-11-11-v1/case-2/tree.json",
+      "decision": "results/local-misty-partial-refinement-2026-11-11-v1/case-2/decision.json"
+    },
+    {
+      "tree": "results/local-misty-partial-refinement-2026-11-11-v1/case-3/tree.json",
+      "decision": "results/local-misty-partial-refinement-2026-11-11-v1/case-3/decision.json"
+    },
+    {
+      "tree": "results/local-misty-partial-refinement-2026-11-11-v1/case-4/tree.json",
+      "decision": "results/local-misty-partial-refinement-2026-11-11-v1/case-4/decision.json"
+    },
+    {
+      "tree": "results/local-misty-partial-refinement-2026-11-11-v1/case-5/tree.json",
+      "decision": "results/local-misty-partial-refinement-2026-11-11-v1/case-5/decision.json"
+    },
+    {
+      "tree": "results/local-misty-partial-refinement-2026-11-11-v1/case-6/tree.json",
+      "decision": "results/local-misty-partial-refinement-2026-11-11-v1/case-6/decision.json"
+    },
+    {
+      "tree": "results/local-misty-partial-refinement-2026-11-11-v1/case-7/tree.json",
+      "decision": "results/local-misty-partial-refinement-2026-11-11-v1/case-7/decision.json"
+    }
+  ],
+  "knowledgeOrder": 3,
+  "childSeconds": 180,
+  "wallSeconds": 600,
+  "resources": {
+    "reserveGiB": 16,
+    "rssGateGiB": 2,
+    "maximumWorkers": 8,
+    "physicalCoresPerLane": 2,
+    "logicalCpusPerLane": 4,
+    "gpus": 0,
+    "hostLoadIsAdmissionGate": false
+  },
+  "selection": "All eight previously collected private trees, without outcome filtering. First three structurally eligible own boundary infosets at depth2 in stable information-ID order. No new search or outcome-based tuning.",
+  "gates": [
+    "All synthetic invariants pass; invalid input rejected; independent knowledge-graph reference agrees.",
+    "All eight immutable input trees audited; all selected rebases preserve nodes and previous policies; every new local regret/last-regret/strategy-sum entry zero.",
+    "Report necessary perfect-recall collisions honestly; this is not proof of full privacy or recoverable pre-root histories."
+  ],
+  "stoppingRule": "Any source, integrity, child timeout/RSS or process failure stops new admissions; active workers drain. Preserve every attempt. No reroll, bot integration, new game, release or automatic promotion.",
+  "next": "Implement private-observation conditioning and namespace-safe new-root attachment, then counterfactual alternate values and genuine current-endpoint continuous-controller tests. All remain unimplemented by this primitive.",
+  "hashes": {
+    "research/continual_search/forest.py": "053889234eb1f720d1efad42cf3e86177a5e94120e41888b3bb0dc06051c02fa",
+    "benchmarks/continual_search/foundation.py": "39134b13e87f140f35424ffae1f7c8ea5115bb53bd9269f8d1de8a2372c267fa",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "a12f21af3cf37c078805480ecddc091e772288074c226f54f41b3b8a2375d747",
+    "benchmarks/misty_issue_combination/remainder.py": "5ea917f41bce35966feb1aee2b22ef450902f29edd363ffef3b4bd78be8775ae",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/calibrate_parallel.py": "f07e137b219a6300d6d1626921531ee9b3a63f790deaf20a6c75b93658fd41ee",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-0/tree.json": "b0744be77c0d4a779108b9b65b7869f27b6744c035c7df333d13b7adb04b5503",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-0/decision.json": "3afb83a4c0736fa35222d293de12ef17b14b0f662538957cc3e97f35680497c2",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-1/tree.json": "12738bcd4e55ba6ec845fc23d6a05f910f7d32c8b54edc26ca10e437fb250053",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-1/decision.json": "d53af10eda0831430115cd44a6006f697c7dd514406894ec974975b34c1cbdf2",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-2/tree.json": "c6c25f0171e1f55b8db7350f7ba82648b5247b4d5b1845fede8bc8701dc82198",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-2/decision.json": "f6aed0b98b0a9352ddaf468f82a5677c93b86ea1765088a2ffc22fb8b6f77ed7",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-3/tree.json": "df8f0a84ae36ca2facbd8cbf67c2594ee6180c6c2e472700ded84bc54fdc1365",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-3/decision.json": "cae319dd14c0ec04784eb9442e30660b4b481622975d1ec345befe98cabeb64f",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-4/tree.json": "619fa325c820d98a336cabf00e30367f44947acd3ec6c19956e3a2a9b0fb57b9",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-4/decision.json": "dee14ee46112450bcb66fe2ac9bdf1cbd93607727b5ee6b9d2b8b863bc97bfe0",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-5/tree.json": "f1514dbeea449ed86cf3d5fae274d4b50548aa5eca3ed45d578b2ddb9962a7be",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-5/decision.json": "72e91ae1bf8944437bff1407a683a003773031848f11d724506d9b105ead008f",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-6/tree.json": "45aae69eed47fd317ff62b68d474af9c280d39c081088a733d875ee2bd79abc1",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-6/decision.json": "1412bbd72d84e8204e1a7fcaa4a9f02452ceb62a98cd51b7b09d203156ad1fc4",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-7/tree.json": "9022115caf28271ec828e4d764345d98af417bf5b327b8aa164a2670db3fd04f",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-7/decision.json": "1594e4472b040f4c48fa819aec7202ecc3c2c983e20eecf8fd413a84818972d6"
+  }
+}

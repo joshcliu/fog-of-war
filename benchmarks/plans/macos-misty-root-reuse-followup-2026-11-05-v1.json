@@ -1,0 +1,38 @@
+{
+  "id": "macos-misty-root-reuse-followup-2026-11-05-v1",
+  "registeredAt": "2026-11-05T02:40:18.008853+00:00",
+  "purpose": "One-shot orchestration only; no new playing study or changed gates.",
+  "output": "results/macos-misty-root-reuse-followup-2026-11-05-v1",
+  "targetPid": 82227,
+  "targetIdentity": "Wed Nov  4 20:43:45 2026     /opt/homebrew/Cellar/python@3.14/3.14.0/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python benchmarks/misty_root_reuse/screen.py --plan benchmarks/plans/macos-misty-root-reuse-screen-2026-11-04-v1.json",
+  "screenProtocol": "benchmarks/plans/macos-misty-root-reuse-screen-2026-11-04-v1.json",
+  "maximumWaitSeconds": 10800,
+  "stages": [
+    {
+      "id": "terminal-review",
+      "plan": "benchmarks/plans/macos-misty-root-reuse-screen-review-2026-11-04-v1.json",
+      "runner": "benchmarks/misty_root_reuse/terminal_review.py",
+      "result": "audit.json",
+      "requirePassed": true
+    },
+    {
+      "id": "last-roots-diagnostic",
+      "plan": "benchmarks/plans/macos-misty-last-roots-diagnostic-2026-11-05-v1.json",
+      "runner": "benchmarks/misty_last_roots/diagnostic.py",
+      "result": "gate.json",
+      "requirePassed": false
+    }
+  ],
+  "hashes": {
+    "benchmarks/plans/macos-misty-root-reuse-screen-2026-11-04-v1.json": "36df4200e20a04a681a929f37c4d8d278d262d99214fa895d3ee8478d6862bfd",
+    "benchmarks/misty_root_reuse/followup.py": "4734c7a4f6010fffa9527afbfc9a80e9854c4e13903336a5d3cf82e9496fcab9",
+    "benchmarks/plans/macos-misty-root-reuse-screen-review-2026-11-04-v1.json": "ba854b36be821944c3791c6ecf425c41622b87c5be75808ce2d0fbe139ccf3ba",
+    "benchmarks/misty_root_reuse/terminal_review.py": "6bf9cee95b9caede6fdf7cc23bd74ee6e5ed57aa20e251b7d11177f13dc21753",
+    "benchmarks/plans/macos-misty-last-roots-diagnostic-2026-11-05-v1.json": "13aa1085094d482d736680f5dd55b4327b69de78348e5cab13c1236bea3404f5",
+    "benchmarks/misty_last_roots/diagnostic.py": "5c2e3d0dde275895dfedf47fb97077b1beefab8bc4d63fa334ae3b2165cc4b56"
+  },
+  "onFailure": "Stop and preserve; never restart screen, rerun a stage or overwrite evidence. A negative availability gate is a completed negative diagnostic.",
+  "compute": "Waiter uses no compute slot; each registered child owns its existing lock and limits.",
+  "newGames": 0,
+  "promotion": false
+}

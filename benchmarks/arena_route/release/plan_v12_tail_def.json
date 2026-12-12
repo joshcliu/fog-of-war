@@ -1,0 +1,38 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-09",
+ "id": "arena-route-v12-tail-def-2026-12-09-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-hf",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponent": "release/v12-def: v12-rc9's files with FOW_OPENING_LINES=0 by default, playing in the fog.",
+ "arms": {
+  "R11": {
+   "env": {}
+  },
+  "T30": {
+   "env": {
+    "FOW_SOLVE_TAIL": "0.3"
+   }
+  },
+  "T50": {
+   "env": {
+    "FOW_SOLVE_TAIL": "0.5"
+   }
+  }
+ },
+ "pairsPerArm": 150,
+ "firstSeed": 2964000001,
+ "question": "At the same clock, is a search that stops growing its tree for the last 30% or 50% of its time and lets the solver pass without rest stronger than rc11's, which grows the tree to the end and solves at a quarter of the time?",
+ "rationale": "Written at 13:43 UTC on 2026-12-09 before any game of the screen. Three times the clock grew the tree fourfold on the same number of solver passes and bought nothing on the turn bench (2026-12-07); the other direction, more passes on a smaller tree, was never played in whole games under these settings (FOW_SOLVE_TAIL was tried only inside the early-lead study of 2026-11-28). In 19,122 searches of rc11's settings the solver makes a median 80 passes, the move it names last changed in the final fifth of the search in 8.9% and the last pass and the mean strategy name different moves in 13.0%. The 24-game smoke (runs/v12-tail-smoke, never scored, no failure, lowest clock 64 s) shows what the setting does: median passes 77 (rc11), 163 (0.3), 254 (0.5); median expansions 10,900, 9,700, 7,500. It did not make the root strategy visibly more settled (last pass under half its weight on the move played in 52%, 47% and 46% of searches), so the prior for a gain is low; the screen is played because it is the one direction of the search budget that has no whole-game measurement, and Greek Gift reports +22 Elo for double time with a solver that keeps up with its tree.",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5. Runner: src/runner.py, 62 lanes.",
+ "stoppingRule": "Play all 900 games; arms interleaved by pair. Stop for review on any worker failure or forfeit. Speed rule: the opponent's speed over games started in the last ten minutes under 1,100 expansions per search second on two readings in a row stops the runner until the load falls. The candidate's own expansions per second fall by design in the tail arms and are not judged.",
+ "reading": "Per arm: points with an interval, failures, clocks, by colour; each arm minus R11 on shared pairs with a paired interval. Read whatever the scores: first moves by colour (a search change has twice today turned out to be an opening change), solver passes and expansions per search, material on the way and the kings table.",
+ "selection": "A filter. An arm at +4 or more over R11 whose first moves are those of R11 (no first move played in more than 20 points more or fewer of its games than in R11's) goes on to 200 fresh pairs against release/v12-def and 200 against the sparring opponent; it becomes a release candidate only if the fresh pairs give +2 or more and the pool with this screen (350 pairs) is clear of zero, the sparring estimate is -3 or better and not below zero with a clear interval, and there is no failure or final clock under 10 s. If both arms are below +4 the split between growing and solving is closed as a lever in both directions, together with the clock.",
+ "limits": "One opponent of our own family. 150 pairs resolve about seven points. Two fixed shares only."
+}

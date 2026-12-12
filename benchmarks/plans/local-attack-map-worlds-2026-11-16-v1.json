@@ -1,0 +1,12 @@
+{
+  "id": "local-attack-map-worlds-2026-11-16-v1",
+  "output": "results/local-attack-map-worlds-2026-11-16-v1",
+  "map": "results/local-private-attack-map-2026-11-16-v1/checkpoint.json",
+  "boards": "results/local-private-policy-trees-2026-11-16-v1/choices.json",
+  "historical": "benchmarks/plans/sketch5-observation-planner-returns-2026-11-15-v1.json",
+  "fresh": "benchmarks/plans/sketch5-population-planner-returns-2026-11-16-v1.json",
+  "engine": "reference/assets/stockfish14",
+  "design": "Use the learned attack distribution to weight entire legal candidate boards before evaluating moves. For each of the two proposed moves, project our private observations through its known effects. Use the checkpoint to predict all 64 opponent attack probabilities. Compute exact attack bits on the same at-most-16 compatible boards, disjoint from the original four-board proposal. Fit one common probability distribution to both moves' 128 features by minimizing mean squared attack-map error plus 0.025 times KL divergence to uniform. Each possible world retains positive mass. Match the geometry-only forecast as a control. On identical worlds and identical shallow Stockfish 14 depth-one action values, compare mean action values under uniform, geometry and memory weights. Use FOW royal/halfmove/immobility rules first. No prior repetition ledger on sampled roots. Unavailable or identical proposals keep native.",
+  "primary": "The deployable override keeps native unless uniform chooses native AND memory weighting changes that choice to the four-board alternative. Also report the full uniformly weighted and reweighted choices. Freeze both panels before inspecting any new completed terminal results. Release the actual referee attack labels only after the seal. On the separate 39 fresh positions require positive lower paired 95% Brier improvement over uniform on actual hidden boards and at least four weight-driven changes, then positive lower paired game-point improvement over native on both defenders before timed live integration. Score all comparisons even if a gate fails. No tuning on either panel.",
+  "resources": "Local one worker, single Stockfish thread. Positive weights, sum to one and verify convex optimality gap <= 1e-6. Record effective distinct worlds."
+}

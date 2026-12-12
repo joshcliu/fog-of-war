@@ -1,0 +1,115 @@
+{
+  "id": "sketch5-misty-native-king-risk-v1",
+  "createdAt": "2026-11-01T22:17:58.433857+00:00",
+  "output": "results/sketch5-misty-native-king-risk-2026-11-01-v1",
+  "buildDirectory": ".build/misty-native-king-risk-v1",
+  "baselineManifest": "results/sketch5-misty-uci-2026-11-01-v5/installation-manifest.json",
+  "broadGate": "results/sketch5-misty-broad-guard-audit-2026-11-01-v1/analysis/gate.json",
+  "privateCases": [
+    "results/sketch5-misty-broad-guard-audit-2026-11-01-v1/analysis/1201102-black-private.json",
+    "results/sketch5-misty-broad-guard-audit-2026-11-01-v1/analysis/1201102-white-private.json",
+    "results/sketch5-misty-broad-guard-audit-2026-11-01-v1/analysis/1201104-black-private.json",
+    "results/sketch5-misty-broad-guard-audit-2026-11-01-v1/analysis/1201101-black-private.json",
+    "results/sketch5-misty-broad-guard-audit-2026-11-01-v1/analysis/1201101-white-private.json",
+    "results/sketch5-misty-broad-guard-audit-2026-11-01-v1/analysis/1181101-black-private.json",
+    "results/sketch5-misty-broad-guard-audit-2026-11-01-v1/analysis/1181102-black-private.json",
+    "results/sketch5-misty-broad-guard-audit-2026-11-01-v1/analysis/1181102-white-private.json",
+    "results/sketch5-misty-broad-guard-audit-2026-11-01-v1/analysis/1181103-black-private.json",
+    "results/sketch5-misty-broad-guard-audit-2026-11-01-v1/analysis/1181103-white-private.json",
+    "results/sketch5-misty-broad-guard-audit-2026-11-01-v1/analysis/1181104-black-private.json"
+  ],
+  "syntheticFens": [
+    {
+      "name": "opening",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+    },
+    {
+      "name": "white castling through attack",
+      "fen": "4kr2/8/8/8/8/8/8/R3K2R w KQ - 0 1"
+    },
+    {
+      "name": "white castling into attack",
+      "fen": "6r1/4k3/8/8/8/8/8/R3K2R w KQ - 0 1"
+    },
+    {
+      "name": "black castling into attack",
+      "fen": "r3k2r/8/8/8/8/8/4K3/6R1 b kq - 0 1"
+    },
+    {
+      "name": "en passant reveals rook",
+      "fen": "4k3/8/8/r4pPK/8/8/8/8 w - f6 0 1"
+    },
+    {
+      "name": "promotion",
+      "fen": "4k3/P7/8/8/8/8/8/4K3 w - - 0 1"
+    },
+    {
+      "name": "king capture with promotion",
+      "fen": "1k6/P7/8/8/8/8/8/4K3 w - - 0 1"
+    },
+    {
+      "name": "adjacent kings",
+      "fen": "8/8/8/8/8/8/4k3/4K3 w - - 0 1"
+    },
+    {
+      "name": "pinned enemy still attacks",
+      "fen": "4k3/4n3/8/6K1/8/8/8/4R3 w - - 0 1"
+    }
+  ],
+  "repetitions": 5,
+  "maximumScanSeconds": 0.02,
+  "diagnosticSeed": 1220101,
+  "parityCase": "benchmarks/misty_uci/private_cases/1151101-black-development.json",
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "gpus": 0,
+    "addressSpaceLimitGiB": 8,
+    "concurrency": 1,
+    "locks": "remote source and parent compute_slot",
+    "nice": 10
+  },
+  "hypothesis": "A separate native immediate-king-risk scan can evaluate the existing up-to-1000-world guard sample within a20ms allocation while exactly matching the official Fog of War rules. Two development positions and one historical validation position showed strictly safer moves under broader support.",
+  "procedure": "Build isolated V5 plus an unused pure native function. Test special-rule fixtures, every saved broader sample versus official referee oracle, five sequential fixed-work calls per sample, atomic deadline cancellation and hard input bounds. Then two fresh 32-root/eight-iteration comparisons must match frozen V5 exactly. No policy integration or games.",
+  "gates": [
+    "Exact used/dangerous counts for every tested action and world; no excluded mismatch.",
+    "Deadline interruption returns no partial counts and later calls remain unaffected.",
+    "All55 timed native sample scans finish within20ms; no rerolls or fastest-run selection.",
+    "Playing path remains byte-for-byte equivalent in two fixed-work probes.",
+    "No playing candidate, screen, confirmation or promotion authorized by this diagnostic alone."
+  ],
+  "expectedFilesSha256": {
+    "benchmarks/misty_king_risk/build.py": "8e8da80d9d2e5875cb6db128fac91f9fadae06fbde66c8036a4f8fa491ce2c9e",
+    "benchmarks/misty_king_risk/preflight.py": "3c1c35a0e494be9c8fcfc5af7e5139a44a5a6a30e6d722319218cdb0dd58b8ea",
+    "benchmarks/misty_king_risk/king_risk.rs": "6e0b2a9e9f80f544aad8b9fd00cf490e814d50e6ee6c2dc662a8c7d770f25646",
+    "benchmarks/run_misty_king_risk_diagnostic.py": "26cc8ef7fd713e7cf208aba67e6de7b354789dc8d1253c18d60220fa8efba439",
+    "benchmarks/misty_uci/build.py": "e6c44a3358bb6556865028f26b012bbe4ccf738884247b3547903759d378c248",
+    "benchmarks/misty_uci/cursor.rs": "b2c040e7a8fdab0dd5afba4b3b71a04fc29edf06ab8a15f79802f37f38e36401",
+    "benchmarks/misty_uci/runtime.py": "fbe5b76da6924802d2546abd2903a78e07ad98c9de7084ede469ec2d985634b5",
+    "benchmarks/misty_uci/multiroot_probe.py": "ee3045669237ac2514325135862eef22afb086588cad7821dc3c5c62fd9ebb1f",
+    "benchmarks/misty_uci/adapter.py": "3515ed76c3ad22874a0595893bacc514dffbcaca27c06043875cc41c4ad3900b",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "results/sketch5-misty-broad-guard-audit-2026-11-01-v1/analysis/gate.json": "ab075896c073c1657b8a68f632eb7cd05da7fe5156cb47db879e9e76ca8b5a2e",
+    "results/sketch5-misty-uci-2026-11-01-v5/installation-manifest.json": "3fa598a7c30aa6fcd02d8c768efc0ce9c7dbd57c6b448f3affab07686f06e0f7",
+    "benchmarks/misty_uci/private_cases/1151101-black-development.json": "2782d8060d90a94fb01cbcec4a75fd9feba13e096fb20c85d7f68fe696f33230",
+    "results/sketch5-misty-broad-guard-audit-2026-11-01-v1/analysis/1201102-black-private.json": "a83c64e643a1fe2aeaca795b884f940c2c101d0742942c3e235f7da999801b84",
+    "results/sketch5-misty-broad-guard-audit-2026-11-01-v1/analysis/1201102-white-private.json": "00eb97597162c6f1e4593f9a5c357801608675ae1878f46a65a7985409adca8e",
+    "results/sketch5-misty-broad-guard-audit-2026-11-01-v1/analysis/1201104-black-private.json": "5968c699f402077485461fd264a2485051e118b122d8ed7acf6b044e3f0d8662",
+    "results/sketch5-misty-broad-guard-audit-2026-11-01-v1/analysis/1201101-black-private.json": "502b1078d82889a053707e5040a2a09148f92b1abd6eaf4087c98e441d24e17a",
+    "results/sketch5-misty-broad-guard-audit-2026-11-01-v1/analysis/1201101-white-private.json": "8700e6163551f78f326e85228d38c96ee6cf065de254336dd68f5a92932679c1",
+    "results/sketch5-misty-broad-guard-audit-2026-11-01-v1/analysis/1181101-black-private.json": "31baa80c9b44fc6db785ee6c609ae29374bf7a651c3ff801241e89894eeedba4",
+    "results/sketch5-misty-broad-guard-audit-2026-11-01-v1/analysis/1181102-black-private.json": "62e7d9c978e38b004d53041eb09ed2716c2470857482a5a1ba186ae69c11f89f",
+    "results/sketch5-misty-broad-guard-audit-2026-11-01-v1/analysis/1181102-white-private.json": "41be1b55f37989bc56b3180285f299790db8160cef0ef1b7fb411742b1ed7f13",
+    "results/sketch5-misty-broad-guard-audit-2026-11-01-v1/analysis/1181103-black-private.json": "f608b3d027ef7048b3e7452dd6b22b37d52a9d9aa63a77c2da021d45671a5903",
+    "results/sketch5-misty-broad-guard-audit-2026-11-01-v1/analysis/1181103-white-private.json": "b000ff2114a5df0c5a06e6ad8bc40482ea76ec7d17b963828bbe2517e3bc8bf5",
+    "results/sketch5-misty-broad-guard-audit-2026-11-01-v1/analysis/1181104-black-private.json": "7cd091aa4849e6e31c816026c23240fa37dc88c418d4307f7ead247dbe78b918"
+  }
+}

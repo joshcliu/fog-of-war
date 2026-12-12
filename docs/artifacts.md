@@ -1,6 +1,8 @@
-# Evidence and artifacts
+# October 27 evidence archive
 
-A Git checkout should explain the research without requiring the author's laptop.
+For the December checkpoint packages, datasets, and study records, see the [research guide](research-status.md).
+
+This page documents the October handoff.
 The source tree contains every experiment implementation and protocol. The
 [handoff manifest](../benchmarks/studies/repository-handoff-2026-10-27.json) indexes
 an exact-byte, content-deduplicated snapshot of the locally fetched research

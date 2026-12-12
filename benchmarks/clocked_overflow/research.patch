@@ -1,0 +1,199 @@
+--- a/belief.cpp
++++ b/belief.cpp
+@@ -247,6 +247,8 @@
+     }
+ };
+ struct Pool {
++    void* clock_owner=nullptr;
++    void (*clock_take)(void*,Pool&,const char*,std::unordered_set<State,Hash>&,size_t,size_t)=nullptr;
+     bool side,started=false,pending=false;size_t capacity;std::vector<State> states;
+     std::string error;uint64_t generated=0;
+     size_t overflow_sample=0;
+@@ -298,9 +300,10 @@
+         Evidence evidence(view,pool.side);bool enemy=pool.started&&!pool.pending;
+         std::unordered_set<State,Hash> next;next.reserve(std::min(pool.capacity,pool.states.size()*2));
+         CompatibleSample sample{pool.overflow_sample,pool.overflow_seed+pool.overflow_updates*0x9e3779b97f4a7c15ULL,{}};
+-        bool sampling=false;
++        bool sampling=false;size_t parent_index=0,ordinal=0;
+         auto start=Clock::now();pool.generated=0;
+         auto add=[&](const State& child,bool check,bool mover) {
++            ++ordinal;
+             if((++pool.generated&4095)==0 && seconds>0 && std::chrono::duration<double>(Clock::now()-start).count()>seconds)
+                 throw std::runtime_error("deadline");
+             if(child.halfmove>=100 || (check&&!survived(child,mover)) || !evidence.matches(child))return;
+@@ -308,12 +311,14 @@
+             next.insert(child);
+             if(next.size()>pool.capacity){
+                 if(!pool.overflow_sample)throw std::runtime_error("capacity");
++                if(pool.clock_take)pool.clock_take(pool.clock_owner,pool,view,next,parent_index,ordinal);
+                 for(const auto& state:next)sample.offer(state);
+                 decltype(next){}.swap(next);
+                 sampling=true;
+             }
+         };
+         for(const auto& s:pool.states) {
++            parent_index=&s-pool.states.data();ordinal=0;
+             if(enemy)moves(s,s.turn,[&](Move m){add(apply(s,m),true,!pool.side);});
+             else add(s,pool.pending,pool.side);
+         }
+--- a/adaptive.hpp
++++ b/adaptive.hpp
+@@ -3,6 +3,7 @@
+ #include "search.hpp"
+ #include "knowledge.hpp"
+ 
++#include "layer.hpp"
+ namespace obscuro {
+ inline bool own_symbol(char c,bool side) {
+     return std::string(side?"PNBRQK":"pnbrqk").find(c)!=std::string::npos;
+@@ -110,6 +111,7 @@
+     if(!ptr)throw std::runtime_error("Checkpoint clone: "+p.error);
+     return std::unique_ptr<Pool>(ptr);
+ }
++#include "controller.hpp"
+ struct Recovery {
+     Pool& live;RNG rng;int limit=0,last_attempts=0,attempts=0,successes=0;
+     std::vector<std::pair<bool,std::string>> operations; // true = own move
+@@ -155,6 +157,7 @@
+     size_t size() const {size_t n=0;for(auto& c:checkpoints)n+=c.second->states.size();return n;}
+ };
+ struct Options {
++    bool clock_belief=false;
+     bool adaptive=false,parallel=true,diagnostics=false,paper_v2=false;
+     bool king_roots=false,king_retention=false;
+     bool queen_probe_opening=false;
+@@ -185,6 +188,9 @@
+     std::optional<Move> pending_move;
+     size_t peak=1;
+     bool approximate=false,depleted=false;
++    std::unique_ptr<ClockTracker> clock_tracker;
++    double restored_bank=-1.,clock_branch_started=0.;
++    uint64_t clock_test_steps=UINT64_MAX;
+     int reductions=0,fallbacks=0,own_moves=0;
+     int threat_reductions=0,threat_aborts=0,model_recoveries=0;
+     double increment=2.,construction_estimate=.003;
+@@ -197,6 +203,16 @@
+         recovery.limit=opt.recovery_checkpoints;
+         belief.overflow_sample=opt.overflow_sample;
+         belief.overflow_seed=opt.seed;
++        if(opt.clock_belief){
++            belief.clock_owner=this;
++            belief.clock_take=[](void* owner,Pool& p,const char* view,ClockLayer::Boards& seen,size_t index,size_t ordinal){
++                auto& a=*static_cast<Agent*>(owner);
++                a.clock_tracker=std::make_unique<ClockTracker>(p,a.options.worlds);
++                a.clock_tracker->adopt(p,view,seen,index,ordinal);
++                p.clock_take=nullptr;
++                throw std::runtime_error("clock handoff");
++            };
++        }
+         model.use_policy=!opt.model_uniform;
+         for(int i=0;i<2;i++){
+             evaluators.push_back(std::make_unique<Evaluator>(opt.engine,mock));
+@@ -211,7 +227,9 @@
+         search->threat_search=options.threat_search;
+         search->opponent_weights=options.opponent_model?&model.weights:nullptr;
+     }
+-    void observe(const std::string& view){observations.push_back(view);}
++    void observe(const std::string& view){
++        observations.push_back(view);if(options.clock_belief)fallback.observe(view);
++    }
+     void reduce(double deadline,std::optional<size_t> cursor={}) {
+         size_t count=std::min({options.retained,std::max(size_t(1),belief.capacity/64),
+             size_t(std::max(32.,std::max(0.,deadline-now())*16000))});
+@@ -233,11 +251,15 @@
+     }
+     void record_move(Move move) {
+         own_moves++;
+-        if(options.adaptive){pending_move=move;fallback.record(move);}
++        if(options.clock_belief)fallback.record(move);
++        if(clock_tracker)clock_tracker->append(true,uci(move));
++        else if(options.adaptive){pending_move=move;fallback.record(move);}
+         else move_pool(belief,uci(move));
+         history=recall.append(history,"a:"+uci(move));
+     }
++    #include "decision.inc"
+     Move choose(double remaining) {
++        if(options.clock_belief)return clock_reference(remaining);
+         double started=now();
+         if(!options.adaptive){
+             for(auto& view:observations){observe_pool(belief,view);peak=std::max(peak,belief.states.size());history=recall.append(history,"o:"+view);}
+--- a/obscuro.cpp
++++ b/obscuro.cpp
+@@ -207,6 +207,7 @@
+                 auto mode=arg();if(mode!="reference"&&mode!="research")throw std::runtime_error("Mode must be reference or research");
+                 options.adaptive=mode=="research";
+             }
++            else if(flag=="--clock-belief")options.clock_belief=true;
+             else if(flag=="--paper-v2")options.paper_v2=true;
+             else if(flag=="--seconds")options.seconds=std::stod(arg());
+             else if(flag=="--worlds")options.worlds=size_t(integer(arg()));
+@@ -255,6 +256,7 @@
+            !std::isfinite(options.continuation_risk_cap)||options.continuation_risk_cap>1||options.continuation_risk_cap< -1||
+            !std::isfinite(options.fog_blend)||options.fog_blend<0||options.fog_blend>.25)
+             throw std::runtime_error("Invalid budget or count");
++        if(options.clock_belief&&(options.adaptive||!options.overflow_sample))throw std::runtime_error("--clock-belief requires sampled reference mode");
+         if(options.paper_v2&&options.adaptive)throw std::runtime_error("--paper-v2 requires reference mode");
+         if(options.overflow_sample && (options.adaptive||options.overflow_sample>options.capacity))
+             throw std::runtime_error("--overflow-sample requires reference mode and a count at most capacity");
+--- a/host.cpp
++++ b/host.cpp
+@@ -7,7 +7,7 @@
+ 
+ using namespace obscuro;
+ namespace {
+-int wire, spare, turn;
++int wire, spare, turn, focal_seat;
+ size_t baseline;
+ bool branched=false, fingerprint_pending=false;
+ std::string retained_digest;
+@@ -63,15 +63,20 @@
+         send_line("FORK "+state.str());
+         auto command=read_line();
+         if(command.rfind("GO ",0))std::_Exit(71);
+-        size_t width=std::stoull(command.substr(3));
++        std::istringstream args(command.substr(3));
++        size_t width;int clocked;double bank;uint64_t steps;
++        if(!(args>>width>>clocked>>bank>>steps)||turn!=focal_seat||bank<=0)std::_Exit(71);
++        auto& actor=*seats[turn];
++        if(!clocked){pool.clock_take=nullptr;actor.options.clock_belief=false;}
++        actor.restored_bank=bank;actor.clock_test_steps=steps;
+         if(width<baseline||width>pool.capacity)std::_Exit(71);
+         pool.overflow_sample=sample.limit=seats[turn]->options.overflow_sample=width;
+-        fork_paused_seconds+=now()-pause_start;
++        fork_paused_seconds+=now()-pause_start;actor.clock_branch_started=now();
+     }catch(...){std::_Exit(71);}
+ }
+ }
+ int main(int argc,char** argv){
+-    if(argc!=9)return 64;
++    if(argc!=10)return 64;focal_seat=std::stoi(argv[9]);
+     std::signal(SIGPIPE,SIG_IGN);initialize();
+     wire=std::stoi(argv[1]);spare=std::stoi(argv[2]);
+     for(int fd:{wire,spare})if(fcntl(fd,F_SETFD,FD_CLOEXEC)<0)return 70;
+@@ -79,18 +84,23 @@
+     opt.overflow_sample=baseline=std::stoull(argv[6]);opt.rounds=std::stoi(argv[7]);
+     opt.worlds=std::stoull(argv[8]);opt.paper_v2=true;opt.parallel=!opt.rounds;
+     try{
+-        seats[0]=std::make_unique<Agent>(true,opt);opt.seed+=1000000;
++        opt.clock_belief=focal_seat==0;seats[0]=std::make_unique<Agent>(true,opt);
++        opt.seed+=1000000;opt.clock_belief=focal_seat==1;
+         seats[1]=std::make_unique<Agent>(false,opt);
+         overflow_boundary=boundary;overflow_committed=sample_committed;
+         send_line("READY");
+         for(;;){
+             auto cmd=read_line();if(cmd=="QUIT")return 0;
+             double bank;size_t count;std::istringstream in(cmd);
+-            if(!(in>>turn>>bank>>count)||turn<0||turn>1||count>2)return 70;
++            std::string first,forced;in>>first;
++            if(first=="REPLAY"){in>>forced>>turn;}else turn=std::stoi(first);
++            if(!(in>>bank>>count)||turn<0||turn>1||count>2)return 70;
+             auto& a=*seats[turn];
+             for(size_t i=0;i<count;i++){auto view=read_line();if(view.size()!=64)return 70;a.observe(view);}
+             try{
+-                auto move=a.choose(bank);a.record_move(move);
++                auto move=a.choose(bank);
++                if(!forced.empty())move=parse_move(forced);
++                a.record_move(move);
+                 a.last_metrics.text("move",uci(move));
+                 a.last_metrics.text("firstSampleDigest",retained_digest);
+                 send_line("MOVE "+a.last_metrics.json());

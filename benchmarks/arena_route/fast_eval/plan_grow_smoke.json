@@ -1,0 +1,11 @@
+{
+  "id": "arena-route-tree-growth-smoke",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/v7-fast3",
+  "arms": {
+    "grow3": {"env": {"FOW_EXPAND_PAUSE": "3"}},
+    "grow3fast": {"env": {"FOW_EXPAND_PAUSE": "3", "FOW_EVAL_COMMAND": "evalmoves"}}
+  },
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/v7-stock",
+  "pairsPerArm": 1, "firstSeed": 2712100001, "clock": [180, 2],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python"
+}

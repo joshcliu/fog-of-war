@@ -1,0 +1,13 @@
+{
+  "id": "local-rc1-timed-solver-frontier-2026-11-19-v1",
+  "parent": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1",
+  "panels": {
+    "submitted": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/match",
+    "weighted": "results/sketch5-rc1-reply-weighted-search-2026-11-19-v1/match"
+  },
+  "purpose": "Separate the stability of the numerical solution from search tree expansion on a large, genuinely time-built frontier. The earlier 24-round prefix recovered far fewer carried worlds than historical play. This is a new measurement, not a retry of its playing gate.",
+  "selection": "Six distinct previously unused seeds per panel. Choose the hashed first eligible position per seed then first six by digest; RC1 seat only, matching brain in the receipt. Own turns 5..12, at least 32 archived carried roots, previous private trace ordinary non-overflow search with <=8192 boards. Include positions regardless of future moves and outcomes.",
+  "capture": "Replay the player's private observations and its own recorded actions under RC1's normal 1-second multithreaded refinement. After constructing the selected turn and before opening expansion threads, serialize the entire finite game required by the current CFR iteration, including shared information-set identities, accumulated positive regrets, latest mixed strategies, all leaf values, group gadget, chances and opponent reaches. Save an independent in-process reference policy trace. Original historical thread scheduling is unavailable.",
+  "comparison": "Replay exactly the same finite subgame with structural work frozen for 1,16,64,256 additional complete solver iterations. Compare root probabilities, modal actions, purification, and normalized root value for ordinary and fresh-regret starts. Require exact serialized-policy and value trace parity between the live native structure and its restored warm copy at all four budgets in all 12 cases. Export states for future solver research. Report top-choice switches and total variation; no strength claims or automatic games.",
+  "resources": "Local Mac, maximum two simultaneous research contexts; full 256 roots and one second normal search through the preceding turns; offline finite-tree iterations use no Stockfish after capture."
+}

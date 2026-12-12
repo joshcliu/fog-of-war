@@ -1,0 +1,56 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-11",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-gg",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc18",
+ "id": "arena-route-full-greek-gift-screen-2026-12-11-v1",
+ "opponent": "release/v12-rc18, the live arena build (v15), as packaged",
+ "arms": {
+  "MIR": {
+   "env": {
+    "FOW_MIRROR": "1"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-gg"
+  },
+  "CLK": {
+   "env": {
+    "FOW_SEARCH_CAP": "6.5",
+    "FOW_CLOCK_SHARE": "9",
+    "FOW_CLOCK_RESERVE": "12"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-gg"
+  },
+  "U": {
+   "env": {
+    "FOW_KING_CHECK": "0",
+    "FOW_KING_OPENING": "0"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-gg"
+  },
+  "GGALL": {
+   "env": {
+    "FOW_MIRROR": "1",
+    "FOW_SEARCH_CAP": "6.5",
+    "FOW_CLOCK_SHARE": "9",
+    "FOW_CLOCK_RESERVE": "12",
+    "FOW_KING_CHECK": "0",
+    "FOW_KING_OPENING": "0"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-gg"
+  }
+ },
+ "pairsPerArm": 100,
+ "firstSeed": 3030000001,
+ "question": "Do the parts of Greek Gift's bot that rc18 still lacks add to it, singly or all together?",
+ "rationale": "Registered 14:59 UTC on 2026-12-11 before any game, for the owner's goal (their strategies in our next bot). rc18 has their weighted belief, fresh half-even roots and priced choice at their numbers. It lacks mirror boards and their clock, and it has two layers they do not (the king check and the opening check). Arms on rc18: MIR (one mirror board per opponent node), CLK (their clock: 6.5 s a move, then a ninth of the bank above 12 s; 10 s was theirs in GGUT and ended at 9 s), U (both king layers off; the no-repeat rule stays), GGALL (all of it). On the old engine-valued base none of these held up (MIR, GGUT, GGU); none has been played on learned values. Worker fast94 is fast93 with mirror boards valued by the learned form, which the real board's leaves now are.",
+ "resources": "Up to 62 lanes on Sketch5; speed rule (src/queue-gg.sh).",
+ "stopping": "All 800 games. The host script stops for review if any of the first games failed or the roots are not cold or no leaf is learned, and under the speed rule.",
+ "reading": "First moves by arm and colour; the mechanism (cold roots, fogLeaves, mirrorBoards in MIR and GGALL only, search seconds, clocks, memory); then scores against rc18 by arm and colour with paired 95% intervals.",
+ "decision": "A screen only: the best arm, if it scores 53% or more, goes to 200 fresh pairs against rc18 (release/plan_gg2_ARM.json, seeds 3032000001 on). An arm with a final clock under 10 s cannot go on. Nothing is packaged from this run alone."
+}

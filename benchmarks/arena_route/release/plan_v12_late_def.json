@@ -1,0 +1,54 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-09",
+ "id": "arena-route-v12-late-def-2026-12-09-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-lg",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponent": "release/v12-def: rc9 with its opening lines off, playing in the fog; an opponent of our own strength, closest of our yardsticks to the teams ranked 8 to 40 against which the live bot drops 66% of its points.",
+ "arms": {
+  "R11": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0"
+   }
+  },
+  "GL25": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_WEIGHT_TOP": "0",
+    "FOW_ROOTS_EVEN": "0.5",
+    "FOW_GADGET_KL": "0.15",
+    "FOW_RECIPE_AFTER": "25"
+   }
+  },
+  "SE25": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_LEAF_SEE": "0.004",
+    "FOW_LEAF_SEE_AFTER": "25"
+   }
+  },
+  "SE25H": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_LEAF_SEE": "0.012",
+    "FOW_LEAF_SEE_AFTER": "25"
+   }
+  }
+ },
+ "pairsPerArm": 150,
+ "firstSeed": 2976000001,
+ "question": "The owner asked at about 23:17 UTC on 2026-12-09 whether we can try things that help with belief exhaustion in games longer than 80 plies, and whether it is worth changing our behaviour after ply 50. Does either of two changes that act only from our move 26 (ply 51) gain against a fog-bound opponent of our strength: playing for a wider view (the see term), or the leading team's root recipe, which plans against a belief it trusts less?",
+ "rationale": "Written at 23:25 UTC on 2026-12-09 before any game. Measured the same hour on saved games (decision_bench/belief_by_ply.py, belief_outcome.py): the belief does wear out, and earlier than ply 50. Our side against release/v12-def (1,000 games at rc11's settings): searches on a trimmed belief 59% at plies 21 to 40, 73% at 41 to 50, 82% at 61 to 80, 91% at 101 to 140; median size at the 100,000 cap from ply 21. The board-told opponent's belief about our men (the same belief code; 1,000 games): the true board's weight against an even share falls from a median of 37 at plies 21 to 40 to 11, 7, 5, 3.4 and 3.0 in the bands that follow, and is under an even share in 6% of searches at plies 21 to 40 against 23% past ply 80; it is outside the 128 heaviest boards in 12% to 18%. Whether that costs games is not shown: long games in which our belief was trimmed by ply 60 score 49.0% against 63.5% for those in which it was still exact, but the twin opponent in the same games shows no such split (48.9% against 45.6%), so both sides together give about +5 for an exact belief, under two standard errors; an association, not a cause. In the arena 55 of the live bot's 76 losses ran past 80 plies and 48 of its 58 saved games against the top 20 are level at ply 60, from where it scores 52% (Greek Gift 68%). So late play is where games are decided; whether the worn belief is why is what the arms test. Both arms are switched on at our move 26 so that the first 50 plies are rc11's in every arm: the hide term and the recipe each turned out to be mostly an opening change when applied from move one. Worker fast85 (fast_eval/recipe_gate_install.py, fast_eval/see_gate_install.py; brain 93d138c7...bbce1), package release/v12-lg (rc11's settings; zip 18f376b2...37f8). SE25 and SE25H: FOW_LEAF_SEE 0.004 and 0.012 per square we see beyond the opponent's count, from our move 26 (a ten-square edge is worth a quarter and three quarters of a pawn at a level position). GL25: the recipe's four settings from our move 26, rc11's roots before. Every arm, the reference included, also sets FOW_TRUTH_SHARE=0, which makes the runner hand our bot the truth file; with a share of zero and no lift the worker only measures where the true board stands (search.hpp lines 964 to 1010: the truth is sampled only if truth_share is above zero and lifted only if FOW_TRUTH_LIFT is not 1), so play is rc11's and the belief's ageing can be read on our own side by arm.",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5. Runner: src/runner.py, 62 lanes, started by src/queue-late.sh with the speed rule.",
+ "stopping": "All pairs are played. The host script stops the runner if the opponent's speed over games started in the last ten minutes (at least 20) is under 1,100 expansions per search second twice in a row; that is recorded as an early stop.",
+ "reading": "In this order. (1) First moves by colour per arm: they must be rc11's in every arm (the switches act from move 26); a difference of more than 10 points in any first-move share is reported before anything else. (2) Mechanism, from our own metrics by ply band: share of searches on a trimmed belief, belief size, whether the true board is in the belief, outside the 128 heaviest, and its weight against an even share; the balance of sight at level material (study_sight.py --level); for GL25 the root metrics before and after move 25. (3) Scores: points with an interval, failures, clocks, by colour, each arm minus R11 with a paired interval. (4) Beside the scores: material at plies 60 and 80, score from within 2 at ply 60, kings lost and how, exchanges lost to unseen men.",
+ "decision": "Nothing is packaged from this screen alone. An arm at +5 or more over R11 with a 95% paired interval clear of zero goes on to 200 fresh pairs against release/v12-def and 150 against the board-told opponent, registered then, and counts only if the fresh pairs give +3 or more and the pool is clear of zero. An arm at -5 or below with an interval clear of zero is a loss and is closed. Anything between is flat and closed, with one exception fixed now: if a see arm is flat but keeps the belief exact markedly longer (share of searches on a trimmed belief at plies 61 to 100 lower than R11's by 10 points or more), one further arm with the term from our move 13 is played, because the trimming starts at plies 21 to 40. Whatever the scores, the tables of (2) for R11 are reported to the owner as the answer to how the belief ages on our side.",
+ "limits": "One opponent of our own family; 150 pairs resolve about seven points between two arms; three arms against one reference, so the best of three is expected to look two to three points better than it is."
+}

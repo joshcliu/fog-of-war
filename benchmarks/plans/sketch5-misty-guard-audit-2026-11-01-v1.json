@@ -1,0 +1,91 @@
+{
+  "id": "sketch5-misty-guard-audit-v1",
+  "createdAt": "2026-11-01T22:07:49.818750+00:00",
+  "output": "results/sketch5-misty-guard-audit-2026-11-01-v1",
+  "manifest": "results/sketch5-misty-uci-2026-11-01-v5/installation-manifest.json",
+  "question": "Measure immediate king danger of all private-legal actions over saved search roots near losses, before looking at referee truth. Does cancelled defensive work leave a strictly safer immediate action unused?",
+  "games": [
+    {
+      "id": "1201102-black",
+      "color": "black",
+      "replay": "results/sketch5-misty-live-latency-2026-11-01-v1/matches/1201102-black/game/1201102-black.json",
+      "metrics": "results/sketch5-misty-live-latency-2026-11-01-v1/matches/1201102-black/game/1201102-black-metrics.jsonl"
+    },
+    {
+      "id": "1201102-white",
+      "color": "white",
+      "replay": "results/sketch5-misty-live-latency-2026-11-01-v1/matches/1201102-white/game/1201102-white.json",
+      "metrics": "results/sketch5-misty-live-latency-2026-11-01-v1/matches/1201102-white/game/1201102-white-metrics.jsonl"
+    },
+    {
+      "id": "1201104-black",
+      "color": "black",
+      "replay": "results/sketch5-misty-live-latency-2026-11-01-v1/matches/1201104-black/game/1201104-black.json",
+      "metrics": "results/sketch5-misty-live-latency-2026-11-01-v1/matches/1201104-black/game/1201104-black-metrics.jsonl"
+    },
+    {
+      "id": "1201101-black",
+      "color": "black",
+      "replay": "results/sketch5-misty-live-latency-2026-11-01-v1/matches/1201101-black/game/1201101-black.json",
+      "metrics": "results/sketch5-misty-live-latency-2026-11-01-v1/matches/1201101-black/game/1201101-black-metrics.jsonl"
+    },
+    {
+      "id": "1201101-white",
+      "color": "white",
+      "replay": "results/sketch5-misty-live-latency-2026-11-01-v1/matches/1201101-white/game/1201101-white.json",
+      "metrics": "results/sketch5-misty-live-latency-2026-11-01-v1/matches/1201101-white/game/1201101-white-metrics.jsonl"
+    },
+    {
+      "id": "1181101-black",
+      "color": "black",
+      "replay": "results/sketch5-misty-uci-2026-11-01-v5/matches/safety-1181101-black/game/1181101-black.json",
+      "metrics": "results/sketch5-misty-uci-2026-11-01-v5/matches/safety-1181101-black/game/1181101-black-metrics.jsonl"
+    }
+  ],
+  "lastDecisionsPerGame": 6,
+  "maximumSeconds": 180,
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "gpus": 0,
+    "addressSpaceLimitGiB": 8,
+    "concurrency": 1,
+    "locks": "remote source and parent compute_slot",
+    "nice": 10
+  },
+  "selection": "All three live-diagnostic losses plus first winner of each color, and the already reviewed V5 first safety loss. This is development analysis, not held-out validation.",
+  "rules": [
+    "No new sampling, search, or games. Saved root sets and actual decisions are fixed.",
+    "Evaluate private inputs before separate post-hoc referee audit. Never feed truth into move selection.",
+    "Root fractions are descriptive, not posterior probabilities. Smaller immediate risk need not imply a won game.",
+    "Stop on any private-root consistency or legal-action mismatch; no data exclusions or rerolls.",
+    "Results cannot override the V5 failed safety gate or authorize strength games."
+  ],
+  "expectedFilesSha256": {
+    "benchmarks/misty_guard_audit/audit.py": "0cad0b1fead094c776e0467f8a97a4a4a9f5579baa3e7662226c7c2d3f3ec674",
+    "benchmarks/run_misty_guard_audit.py": "b32e150d173e04bdd7d7f0bc7c7188316de676e2de0cfaef819cea83261c5438",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/misty_bridge/adapter.py": "20eae2f1fd85493b54b1730cdd320b99ed4b3531d3aae91aed779c1d34355fec",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "results/sketch5-misty-uci-2026-11-01-v5/installation-manifest.json": "3fa598a7c30aa6fcd02d8c768efc0ce9c7dbd57c6b448f3affab07686f06e0f7",
+    "results/sketch5-misty-live-latency-2026-11-01-v1/matches/1201102-black/game/1201102-black.json": "cffe9690f46fe24753c55ad8a3f21bbb3d0be12b0f6e17208e9ea9065c24a2ea",
+    "results/sketch5-misty-live-latency-2026-11-01-v1/matches/1201102-black/game/1201102-black-metrics.jsonl": "e440db8c932479a13e50804236819974992074ae5a80b930224d0458b478ace1",
+    "results/sketch5-misty-live-latency-2026-11-01-v1/matches/1201102-white/game/1201102-white.json": "ca636b76d8e5064c8244c55c96d536eaed03c3cc2238dd4f1f1baa4a69018554",
+    "results/sketch5-misty-live-latency-2026-11-01-v1/matches/1201102-white/game/1201102-white-metrics.jsonl": "37c66e265ff0d268fb98a81a61f6c9276607fbe0f833ea1088a0a3ba7072fde3",
+    "results/sketch5-misty-live-latency-2026-11-01-v1/matches/1201104-black/game/1201104-black.json": "f970d66a5fc15052771ec2eba596fa1f36160def291f26376ed3a98fc519e45d",
+    "results/sketch5-misty-live-latency-2026-11-01-v1/matches/1201104-black/game/1201104-black-metrics.jsonl": "1fb4517b25ebd3aa751a290102b306691537d2f17c7562a1889f831ae1b04b75",
+    "results/sketch5-misty-live-latency-2026-11-01-v1/matches/1201101-black/game/1201101-black.json": "18f2779449054f2fd4c5957b0c1c27f78b06895b6d9f264a970f2204a5df78d4",
+    "results/sketch5-misty-live-latency-2026-11-01-v1/matches/1201101-black/game/1201101-black-metrics.jsonl": "d415f6f53b40b6a29999cc64916952b515642b4b7e1c03859d72069e643b26ca",
+    "results/sketch5-misty-live-latency-2026-11-01-v1/matches/1201101-white/game/1201101-white.json": "f08cd969ad4acc1aa9601a01b871b859b0377ce4c548e83f82158ed2a16e2d11",
+    "results/sketch5-misty-live-latency-2026-11-01-v1/matches/1201101-white/game/1201101-white-metrics.jsonl": "58089634228daf8610c4e05b441aa847f5e81cf44a8f21144b2fac3c20a4af22",
+    "results/sketch5-misty-uci-2026-11-01-v5/matches/safety-1181101-black/game/1181101-black.json": "14d1bd0b7420db1678154f21515c241643aa1860374acf02fc0cb3459d309df1",
+    "results/sketch5-misty-uci-2026-11-01-v5/matches/safety-1181101-black/game/1181101-black-metrics.jsonl": "d9271a34aabaf6c91b75c83a81872885c793786371fec7636c2da7e2eae7e7a8"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "before-fog-opening-rc1",
+  "parentSha256": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d",
+  "hypothesis": "Defend one move before the opponent's queen disappears. Preserve the best ordinary native move unless a comparably valued legal option can guarantee a usable response against the opponent's next private maneuver.",
+  "implementation": "Compile all legal first moves from the exact ply-four position after e4 d5 exd5 Qxd5 into a lookup of bounds on two-own-move survival. Fixed model and solver from escape-before-fog-qualification.json. It enumerates all legal enemy replies and groups them by our actual observations and common legal menus. At runtime verify exact one-world snapshot, matching endpoint/digest/size, same side and exact FEN, release search output plus at most two highest-valued fully supported zero-risk options within .08 native value. Substitute only when best alternative lower bound exceeds release upper bound by at least .20. The following turn runs the release again. No hard-coded reply, external opponent identity or actual hidden board.",
+  "scope": "One frequently exploited opening localized from three identical losses; opportunity was observed at seven turns but all were one underlying board. No purported general endgame improvement or unconditional guarantee beyond the two-turn model. Fresh actual starting games decide whether the early change is beneficial.",
+  "screen": "Four short-clock games and 24 balanced 180+2 games versus frozen Auxiliary Recovery, the source of the opening failure, plus 24 against frozen Release. Advance only at >=15/24 per opponent, a real intervention, zero forfeits and clean audits. Independent replication/opponents before promotion.",
+  "seeds": {
+    "safety": 114290001,
+    "auxiliary": 114300001,
+    "release": 114310001
+  },
+  "table": "results/local-before-fog-opening-table.json",
+  "resources": "24 four-thread CPU lanes; no policy or evaluation network runtime changes. Count all outcomes."
+}

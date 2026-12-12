@@ -1,0 +1,848 @@
+{
+  "id": "sketch5-full-belief-tactical-coverage-2026-11-18-v1",
+  "output": "results/sketch5-full-belief-tactical-coverage-2026-11-18-v1",
+  "archive": "results/sketch5-fogitos-v5-release-2026-11-07-v1/fogitos-v5.zip",
+  "runner": "benchmarks/full_belief/capture.py",
+  "cases": [
+    {
+      "id": "case-00",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-00.json",
+      "game": "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147308-black/game",
+      "opponent": "auxiliary",
+      "seed": 844147308,
+      "color": "black",
+      "anchors": [
+        27,
+        79
+      ]
+    },
+    {
+      "id": "case-01",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-01.json",
+      "game": "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147308-white/game",
+      "opponent": "auxiliary",
+      "seed": 844147308,
+      "color": "white",
+      "anchors": [
+        26,
+        42
+      ]
+    },
+    {
+      "id": "case-02",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-02.json",
+      "game": "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147310-black/game",
+      "opponent": "auxiliary",
+      "seed": 844147310,
+      "color": "black",
+      "anchors": [
+        33,
+        45
+      ]
+    },
+    {
+      "id": "case-03",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-03.json",
+      "game": "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147310-white/game",
+      "opponent": "auxiliary",
+      "seed": 844147310,
+      "color": "white",
+      "anchors": [
+        36,
+        80
+      ]
+    },
+    {
+      "id": "case-04",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-04.json",
+      "game": "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712105-black/game",
+      "opponent": "auxiliary",
+      "seed": 386712105,
+      "color": "black",
+      "anchors": [
+        23,
+        87
+      ]
+    },
+    {
+      "id": "case-05",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-05.json",
+      "game": "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712105-white/game",
+      "opponent": "auxiliary",
+      "seed": 386712105,
+      "color": "white",
+      "anchors": [
+        18,
+        92
+      ]
+    },
+    {
+      "id": "case-06",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-06.json",
+      "game": "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623110-black/game",
+      "opponent": "auxiliary",
+      "seed": 382623110,
+      "color": "black",
+      "anchors": [
+        35,
+        81
+      ]
+    },
+    {
+      "id": "case-07",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-07.json",
+      "game": "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623110-white/game",
+      "opponent": "auxiliary",
+      "seed": 382623110,
+      "color": "white",
+      "anchors": [
+        32,
+        76
+      ]
+    },
+    {
+      "id": "case-08",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-08.json",
+      "game": "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623101-black/game",
+      "opponent": "auxiliary",
+      "seed": 382623101,
+      "color": "black",
+      "anchors": [
+        35,
+        73
+      ]
+    },
+    {
+      "id": "case-09",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-09.json",
+      "game": "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623101-white/game",
+      "opponent": "auxiliary",
+      "seed": 382623101,
+      "color": "white",
+      "anchors": [
+        36,
+        42
+      ]
+    },
+    {
+      "id": "case-10",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-10.json",
+      "game": "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712112-black/game",
+      "opponent": "auxiliary",
+      "seed": 386712112,
+      "color": "black",
+      "anchors": [
+        31,
+        61
+      ]
+    },
+    {
+      "id": "case-11",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-11.json",
+      "game": "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712112-white/game",
+      "opponent": "auxiliary",
+      "seed": 386712112,
+      "color": "white",
+      "anchors": [
+        24,
+        52
+      ]
+    },
+    {
+      "id": "case-12",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-12.json",
+      "game": "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714103-black/game",
+      "opponent": "auxiliary",
+      "seed": 389714103,
+      "color": "black",
+      "anchors": [
+        37,
+        77
+      ]
+    },
+    {
+      "id": "case-13",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-13.json",
+      "game": "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714103-white/game",
+      "opponent": "auxiliary",
+      "seed": 389714103,
+      "color": "white",
+      "anchors": [
+        20,
+        62
+      ]
+    },
+    {
+      "id": "case-14",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-14.json",
+      "game": "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714108-black/game",
+      "opponent": "auxiliary",
+      "seed": 389714108,
+      "color": "black",
+      "anchors": [
+        21,
+        59
+      ]
+    },
+    {
+      "id": "case-15",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-15.json",
+      "game": "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714108-white/game",
+      "opponent": "auxiliary",
+      "seed": 389714108,
+      "color": "white",
+      "anchors": [
+        24,
+        60
+      ]
+    },
+    {
+      "id": "case-16",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-16.json",
+      "game": "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712111-black/game",
+      "opponent": "auxiliary",
+      "seed": 386712111,
+      "color": "black",
+      "anchors": [
+        21,
+        61
+      ]
+    },
+    {
+      "id": "case-17",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-17.json",
+      "game": "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712111-white/game",
+      "opponent": "auxiliary",
+      "seed": 386712111,
+      "color": "white",
+      "anchors": [
+        30,
+        90
+      ]
+    },
+    {
+      "id": "case-18",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-18.json",
+      "game": "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714112-black/game",
+      "opponent": "auxiliary",
+      "seed": 389714112,
+      "color": "black",
+      "anchors": [
+        29,
+        57
+      ]
+    },
+    {
+      "id": "case-19",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-19.json",
+      "game": "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714112-white/game",
+      "opponent": "auxiliary",
+      "seed": 389714112,
+      "color": "white",
+      "anchors": [
+        32,
+        78
+      ]
+    },
+    {
+      "id": "case-20",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-20.json",
+      "game": "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147303-black/game",
+      "opponent": "auxiliary",
+      "seed": 844147303,
+      "color": "black",
+      "anchors": [
+        29,
+        41
+      ]
+    },
+    {
+      "id": "case-21",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-21.json",
+      "game": "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147303-white/game",
+      "opponent": "auxiliary",
+      "seed": 844147303,
+      "color": "white",
+      "anchors": [
+        26,
+        66
+      ]
+    },
+    {
+      "id": "case-22",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-22.json",
+      "game": "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714111-black/game",
+      "opponent": "auxiliary",
+      "seed": 389714111,
+      "color": "black",
+      "anchors": [
+        23,
+        71
+      ]
+    },
+    {
+      "id": "case-23",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-23.json",
+      "game": "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714111-white/game",
+      "opponent": "auxiliary",
+      "seed": 389714111,
+      "color": "white",
+      "anchors": [
+        18,
+        52
+      ]
+    },
+    {
+      "id": "case-24",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-24.json",
+      "game": "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715112-black/game",
+      "opponent": "misty-opening",
+      "seed": 389715112,
+      "color": "black",
+      "anchors": [
+        27,
+        77
+      ]
+    },
+    {
+      "id": "case-25",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-25.json",
+      "game": "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715112-white/game",
+      "opponent": "misty-opening",
+      "seed": 389715112,
+      "color": "white",
+      "anchors": [
+        18,
+        64
+      ]
+    },
+    {
+      "id": "case-26",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-26.json",
+      "game": "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-misty-opening-844147403-black/game",
+      "opponent": "misty-opening",
+      "seed": 844147403,
+      "color": "black",
+      "anchors": [
+        33,
+        59
+      ]
+    },
+    {
+      "id": "case-27",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-27.json",
+      "game": "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-misty-opening-844147403-white/game",
+      "opponent": "misty-opening",
+      "seed": 844147403,
+      "color": "white",
+      "anchors": [
+        20,
+        68
+      ]
+    },
+    {
+      "id": "case-28",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-28.json",
+      "game": "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715105-black/game",
+      "opponent": "misty-opening",
+      "seed": 389715105,
+      "color": "black",
+      "anchors": [
+        35,
+        61
+      ]
+    },
+    {
+      "id": "case-29",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-29.json",
+      "game": "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715105-white/game",
+      "opponent": "misty-opening",
+      "seed": 389715105,
+      "color": "white",
+      "anchors": [
+        16,
+        82
+      ]
+    },
+    {
+      "id": "case-30",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-30.json",
+      "game": "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624110-black/game",
+      "opponent": "misty-opening",
+      "seed": 382624110,
+      "color": "black",
+      "anchors": [
+        19,
+        83
+      ]
+    },
+    {
+      "id": "case-31",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-31.json",
+      "game": "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624110-white/game",
+      "opponent": "misty-opening",
+      "seed": 382624110,
+      "color": "white",
+      "anchors": [
+        16,
+        70
+      ]
+    },
+    {
+      "id": "case-32",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-32.json",
+      "game": "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624112-black/game",
+      "opponent": "misty-opening",
+      "seed": 382624112,
+      "color": "black",
+      "anchors": [
+        25,
+        61
+      ]
+    },
+    {
+      "id": "case-33",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-33.json",
+      "game": "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624112-white/game",
+      "opponent": "misty-opening",
+      "seed": 382624112,
+      "color": "white",
+      "anchors": [
+        38,
+        74
+      ]
+    },
+    {
+      "id": "case-34",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-34.json",
+      "game": "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-misty-opening-844147405-black/game",
+      "opponent": "misty-opening",
+      "seed": 844147405,
+      "color": "black",
+      "anchors": [
+        33,
+        51
+      ]
+    },
+    {
+      "id": "case-35",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-35.json",
+      "game": "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-misty-opening-844147405-white/game",
+      "opponent": "misty-opening",
+      "seed": 844147405,
+      "color": "white",
+      "anchors": [
+        36,
+        48
+      ]
+    },
+    {
+      "id": "case-36",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-36.json",
+      "game": "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713111-black/game",
+      "opponent": "misty-opening",
+      "seed": 386713111,
+      "color": "black",
+      "anchors": [
+        31,
+        53
+      ]
+    },
+    {
+      "id": "case-37",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-37.json",
+      "game": "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713111-white/game",
+      "opponent": "misty-opening",
+      "seed": 386713111,
+      "color": "white",
+      "anchors": [
+        26,
+        84
+      ]
+    },
+    {
+      "id": "case-38",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-38.json",
+      "game": "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713104-black/game",
+      "opponent": "misty-opening",
+      "seed": 386713104,
+      "color": "black",
+      "anchors": [
+        17
+      ]
+    },
+    {
+      "id": "case-39",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-39.json",
+      "game": "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713104-white/game",
+      "opponent": "misty-opening",
+      "seed": 386713104,
+      "color": "white",
+      "anchors": [
+        36,
+        48
+      ]
+    },
+    {
+      "id": "case-40",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-40.json",
+      "game": "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713108-black/game",
+      "opponent": "misty-opening",
+      "seed": 386713108,
+      "color": "black",
+      "anchors": [
+        17,
+        81
+      ]
+    },
+    {
+      "id": "case-41",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-41.json",
+      "game": "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713108-white/game",
+      "opponent": "misty-opening",
+      "seed": 386713108,
+      "color": "white",
+      "anchors": [
+        38,
+        44
+      ]
+    },
+    {
+      "id": "case-42",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-42.json",
+      "game": "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715108-black/game",
+      "opponent": "misty-opening",
+      "seed": 389715108,
+      "color": "black",
+      "anchors": [
+        31,
+        53
+      ]
+    },
+    {
+      "id": "case-43",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-43.json",
+      "game": "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715108-white/game",
+      "opponent": "misty-opening",
+      "seed": 389715108,
+      "color": "white",
+      "anchors": [
+        34,
+        44
+      ]
+    },
+    {
+      "id": "case-44",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-44.json",
+      "game": "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713106-black/game",
+      "opponent": "misty-opening",
+      "seed": 386713106,
+      "color": "black",
+      "anchors": [
+        21,
+        47
+      ]
+    },
+    {
+      "id": "case-45",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-45.json",
+      "game": "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713106-white/game",
+      "opponent": "misty-opening",
+      "seed": 386713106,
+      "color": "white",
+      "anchors": [
+        20,
+        56
+      ]
+    },
+    {
+      "id": "case-46",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-46.json",
+      "game": "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715101-black/game",
+      "opponent": "misty-opening",
+      "seed": 389715101,
+      "color": "black",
+      "anchors": [
+        21,
+        49
+      ]
+    },
+    {
+      "id": "case-47",
+      "private": "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-47.json",
+      "game": "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715101-white/game",
+      "opponent": "misty-opening",
+      "seed": 389715101,
+      "color": "white",
+      "anchors": [
+        36,
+        78
+      ]
+    }
+  ],
+  "hashes": {
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-00.json": "411adfcfa6d0a897f36c95d383623dbcb0b273b1a76d91a00a91392c7a5a9650",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-01.json": "33084ab4caf9ff7431e8706d72db2b2ea7691618d6c439d8fd0a1f6b7b0f55ac",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-02.json": "afdd8425dea8522e858590786790c0fbd3f7c0420c7fc8fb0dfa0f3d21e74ce2",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-03.json": "f538c97fc41628372d8a97399daa1aac0ebc8cf148fcf5aaefe76562e330e86a",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-04.json": "601d27c726a1f1deeeed0164985d4c11cd0a2cbe3fb93b245f03869a0843b5e4",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-05.json": "ec34eebc93b9c93c02df951dadf7fa1ab13ed6256d29b9f9426bd30108f3d25d",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-06.json": "e1c54ea9feda2db85e827cd9db7585953511af5f6731841a37094cfad802592b",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-07.json": "e826f269cba3048b196f200dd4ebf4c0fd646a0efb68871a0d520bc4247c2c5d",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-08.json": "e5f63d0f5dafe74e701f63a8e7b43d1a45569493c6a82061671d7c76b40da7eb",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-09.json": "58dcb1945f3fbde94f9832d1887f52930b4765db5bc2bbe4f8858ce32c3e6140",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-10.json": "fadeec9196d78f836900c2edf3d5f546dfd985099cd4fa260f651d289eeb93a7",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-11.json": "69f74e1f101907e81e12564959cac7ee2f9b933051667abb6b8c6a605c6c8a67",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-12.json": "8004ff19ea39a50965211cff598edb53f06605f9bad4a1da1c8b35cf9ceb7122",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-13.json": "149c0e788febcca712f1486c3bb481bd8dba8f3ebe9ef512d54d9ae6eb0f430d",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-14.json": "1cbd1bddf0fdfc01f2e5c3aaa7fe2bf4ccd5861894b8f979dca1f72192f194f8",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-15.json": "a0ae61973ceebcfcf76fda0d2ed96587783ecd56aa4fc7627ecc25068926257e",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-16.json": "28335eef0f8e20bc206ebc628be17f0966c01663e7a9bc95e3a7736510535b83",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-17.json": "fcd0a2eefd249cf7bbe7eb5d88741d2e1a94633f9d4b0cf668b2a87320403cf6",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-18.json": "5e96ea741315fe36f26816c6eeff72ca779668aec7afcfbc00716dad9a7d8ca0",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-19.json": "f23e27d4ad6dd7197bd1980f2b46d026babc9793e0a6ccb3ce8c8763841e3fb6",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-20.json": "09e5a5b67e66cea24c02d25173868f2c5f4a6f2a1debf791a7b02381802aa3a7",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-21.json": "39cc9ec118ede9168364aba63acdf212b263870b221fe9aca35dad9103169665",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-22.json": "cd6c54cda22701ef0bed4488a8573d4bda7b75043b0528cccbef52d326d4d116",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-23.json": "9523be23c4bc15ed09cefe7719523615ff41c911fc9acc422ff33e1d1bc8047a",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-24.json": "2aff2df23274428dcc1003f8014f3b442143c49a2b5fa236b19c5f3d22a75cee",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-25.json": "11b24bc13038389b841875572934fa7093a9ae275d00834e5934e486aaddae9c",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-26.json": "94774bc27077f2ee1c7f7e45e00f898e6bf05180345a7c27c50db7982b8df35f",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-27.json": "dd5c750ca1aaf1aaa807b45a4c1dcbb16fb7a89bff779585b03a473bd87c2045",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-28.json": "d757d9a10dbcff4a1bbced275f2ca06bc6155052acf1fe4541e8d531244ddeef",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-29.json": "deeabeb13ca6f63e0a43522735a00433a8a9ab0971a8c91d0ec71ea5c8464eac",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-30.json": "b5acec2d3ebc42ceeb9ac885fb45517a8d8f5f77f550c077096ee958764f0396",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-31.json": "c949565d649127b509a5b65a6327a1e4740511f0241bb71b525c76358237e275",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-32.json": "b532ade89f33799cd1b29549b9eef174b39e5420d91dbf5d73c6914089bcf7e1",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-33.json": "17e586de7c6f69a1df7352ef3f1d91683bcae292a62611fd7aa3e03a100119f9",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-34.json": "1d8bd012380a4e5548cfc8aefa23c233dd13f8cc6ee45bb76b3d10f2ec9dcbba",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-35.json": "990af7fe58777c13c7f519dfd7ed4ef0c3abbf871ce5ff194444994147b962c1",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-36.json": "94cd127868a6efec5fa9af56b9644ab99bee605ead378095783c615b6ba6c53a",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-37.json": "a9e8f11f5e64bc466e6bc8d9aec90316b203e08f652c64d2cba2ab154729506e",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-38.json": "a0d63c8176f77f783829c279f6f2f0dfcc579d820b6e30d4b6d7f9bbfc6cf618",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-39.json": "46a73e4680c5ec4971f745c8c6e74999dd5fd8fae286ac30e78a7b56a388153a",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-40.json": "5427e756f27f13cda90f03c7a7f7ef5757d83e506daa2f5e66fedb0c145fc15b",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-41.json": "289943a278210f6f2239f3d7915ba604b58c13dd92ed0a6b3f0e0193e36997ff",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-42.json": "e52031c637758bc000fda4e1e8e6e66cb74800cf6eb4c4645dca2499de4327fd",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-43.json": "8177b1d2a1db8af2d281c1fc6f3c1169e1b2aa2af789ed69ee6f0c9f8f8d3b90",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-44.json": "a2f3657e876738d2229cf3d3f298153f0b574ec6199997559e521da43e8986d0",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-45.json": "258a831f4a38ade526903414120baf80c681005d4ca3a235b380a6611286944c",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-46.json": "83bd9158a9beff1730ec981771080564027dc503fdfcba664ad7650d0473763f",
+    "results/local-full-belief-tactical-coverage-2026-11-18-v1/case-47.json": "fd5fbe607bf85176cb03afb01d1e01a4be5458abb6cdc6039432a2f421022ecd",
+    "benchmarks/full_belief/capture.py": "9f3192b3c7e8b233b45e348866565b6b4387e5a8e6660449266bdfe8b16e4b76",
+    "benchmarks/full_belief/register.py": "d40dce5b502c720d09127b60cd78b51db1f53d63448ca0a1c1849102aca8a501",
+    "benchmarks/continual_search/resources.py": "5170949181b74fc761a7790b0921b4359bdd6a5c826c7091d841c83bd5f7e334",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382"
+  },
+  "remoteHashes": {
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/fogitos-v5.zip": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147308-black/game/candidate.jsonl": "a41e4f12f122fa602276db9a7c2e24e4685d2a7bcbf31d3f915eb72e73fc4127",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147308-black/game/replay.json": "dc0e771a00c3824f33d4afb6afcf25fb9bfdee23dd025eb0687f058e35dc0f90",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147308-black/game/candidate.launch.json": "1cf8c082c1e4740d701b61fb972b7bbf55f4fb023a794fcbd585ae990d5aa36d",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147308-black/game/spec.json": "df83fc02881753d1bead638057610b5b170face0b0ef6e0e787cd9c9eb11a071",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147308-white/game/candidate.jsonl": "f9509d97dd7b8f42ef024b15f8b2b74e2fd0689d3a26ba72d6a45ec2739bc59d",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147308-white/game/replay.json": "20ace871f19b4b9eebcf75d96256011e9777348e693605961d4bf3b21883b74d",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147308-white/game/candidate.launch.json": "1cf8c082c1e4740d701b61fb972b7bbf55f4fb023a794fcbd585ae990d5aa36d",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147308-white/game/spec.json": "ed2a44a31476aba54faf960ea07f40b13a9a12dc15569b5732702f70537b30b4",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147310-black/game/candidate.jsonl": "be64cbf6c64f5a7b7623202cee7449f3136794bc28576c6e2b4b7b94719d0dec",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147310-black/game/replay.json": "1b631859a1e1844be8016a7da9aec50cbae6340b60799b8ea997ad43208a8f25",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147310-black/game/candidate.launch.json": "b9ac0bff28f2cd71fd53f8a3d331676ff17ee5348c6251333f60d427c068676e",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147310-black/game/spec.json": "f3b5809e88629e4d03050edc3f0b4c5f6d4e0f15c82177d1bbf6752f76fde446",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147310-white/game/candidate.jsonl": "65de7b67635b9c067cfd9c1a20a9049dcaf67c910e58f53549f4d922160ee85d",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147310-white/game/replay.json": "e63e47c7f6dde5bb0de25afbe16607ba047cd250f47183f415cbefc72b4a1635",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147310-white/game/candidate.launch.json": "b9ac0bff28f2cd71fd53f8a3d331676ff17ee5348c6251333f60d427c068676e",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147310-white/game/spec.json": "0c1c1f57ff6e7ee637e6c4bf436d3d4ea750693116239f8b2256c445c32655a8",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712105-black/game/candidate.jsonl": "496ced586800b17e7b63198ae8e702fd715e23fde767a46c652e5d6cc61ef341",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712105-black/game/replay.json": "3e9fa0f721460317560bcf65cefd6256890098c5f7470babf62c671ec01057a5",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712105-black/game/candidate.launch.json": "7bd3a35961effc850a022553a77d7dca245a15da89637fd1054f84d567b47660",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712105-black/game/spec.json": "2172b2614c89807154a30dd3c68e48ef7e8912f7dd5ee2776a58cc1e7b865426",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712105-white/game/candidate.jsonl": "5ba7cc97118eb767151852edcf15413796e64f2e5802b8ed0f78c0257e90591d",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712105-white/game/replay.json": "307cefbddb43219d54d6bbf72cf0f9a70732f9fd5b3da7b64f18b5c6491b90d3",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712105-white/game/candidate.launch.json": "7bd3a35961effc850a022553a77d7dca245a15da89637fd1054f84d567b47660",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712105-white/game/spec.json": "fdcad3d4a63d6a247b28f26d034ae16487e8d5e76b3ce391a91f56d206d05999",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623110-black/game/candidate.jsonl": "1e94843abc8864b116dcbb09890138c22ed9e1d181c3502e11d0bd85ea8420e6",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623110-black/game/replay.json": "d9cf6511cc07198d3499409707988aa17f1298d000b80e666edc4f67a3031f7e",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623110-black/game/candidate.launch.json": "cbd688ce3ea686c80485ac622e4abea201b63adf2461539270e7eb2495c2fe84",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623110-black/game/spec.json": "833535542869bf18d6b18024f02898cb4bc4db3c7d250494a7884353cd9169a9",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623110-white/game/candidate.jsonl": "bdf7f49aa39cd4416effa96daf2e2732fc8d593289c0f77ec52f5439c1438500",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623110-white/game/replay.json": "5d5af0c391e332f8be2d3dae2476acf8d0ef5fd690a8d709a805c13eb8b2d731",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623110-white/game/candidate.launch.json": "cbd688ce3ea686c80485ac622e4abea201b63adf2461539270e7eb2495c2fe84",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623110-white/game/spec.json": "af693352927ba74d88ecc958f04f25365a49171697c814a46f7fb2a73097099e",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623101-black/game/candidate.jsonl": "817d7918590fa3cf3492615494f3271103d40d2d8e869425753d9896fa751323",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623101-black/game/replay.json": "7df053f4eef1bb6481c758b7adb57c38d35cd29197239878e7bcddde6c9eda82",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623101-black/game/candidate.launch.json": "b63c6421042c1009b6278f69dcf30d34f5477cc40956bd3e340d249ef06c38da",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623101-black/game/spec.json": "787ef03cb51a7a7bcc378f0751618f4bf7cd423ce1215c0fae3b9cdf91b75162",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623101-white/game/candidate.jsonl": "94e28912496c3827102fe53fe6ebe0842d8a0d2c75b5164f8e0457628e266712",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623101-white/game/replay.json": "d2850024cb258fa3be71dc9d3fb9fbc83612ed9631a425607f2cb725b25ad9e8",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623101-white/game/candidate.launch.json": "b63c6421042c1009b6278f69dcf30d34f5477cc40956bd3e340d249ef06c38da",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623101-white/game/spec.json": "6a23a134485333f7da66f7b81e8aac39c62b27c87db76f2fd7d2a8a1ee1dfc4f",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712112-black/game/candidate.jsonl": "8a8276a99affcb6c99895266686df430d4f6576ad9cd219a5b80e4103d48aea6",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712112-black/game/replay.json": "a4444ba54b542a741f6f5824db030cba30ba6096d8f9a9d3ddfd413fe68fadb9",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712112-black/game/candidate.launch.json": "6db5b2f9c2a58264c9162b653597aa40fe48bcdd5f256624d76037b628310d31",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712112-black/game/spec.json": "f7ac29e09ddc6cbf2c0ed1b31821cd17b83609264e296358c4a1ae6aa7206db6",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712112-white/game/candidate.jsonl": "77e79b74b23de1a188f71185381dfb10e6b7c768732ec4c60d104e56b8750373",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712112-white/game/replay.json": "277a4aab872a7c22898942b36e6469d3046a5b7d1fa7919ec6a73a4eca50d950",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712112-white/game/candidate.launch.json": "6db5b2f9c2a58264c9162b653597aa40fe48bcdd5f256624d76037b628310d31",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712112-white/game/spec.json": "37cfc69daec494e9ee8531a440e7189bf19aa77a6c03f84bb127b76a0442149c",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714103-black/game/candidate.jsonl": "6f68e6cd13f642bf5993e4fd36501dff05b8a30fb2bc80a237eec1df935582b4",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714103-black/game/replay.json": "92f59e5ba50da5630ad5dbbb0f883c5ee33b75cbc1a8a339c4341b22bc3aa20d",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714103-black/game/candidate.launch.json": "b184bca48fee82aa08ad68cfcddce7f62b837d85976bcf1f346fd884d95cb980",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714103-black/game/spec.json": "2ead9818a67afae0bdc461e6c53ed967271274fb7596beeef4217ac0adb8d1fd",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714103-white/game/candidate.jsonl": "b07354987f2d5708a8a9cd64c30b199142334bda0e0841dfd7ce818d6053cb13",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714103-white/game/replay.json": "6f81e7bc172dd9337c0ccb93891fe16f33c868ece15120cb20d1a8e13dfd5b18",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714103-white/game/candidate.launch.json": "b184bca48fee82aa08ad68cfcddce7f62b837d85976bcf1f346fd884d95cb980",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714103-white/game/spec.json": "5bd12639b2ccb444450c6115dbd0b6c6e5ab67ff35a98ba7abe2af8e803bbad8",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714108-black/game/candidate.jsonl": "b2aec7bf42f9394541a3eae614486657e7a0fbb9b5000b99a7857cffe60ca0ee",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714108-black/game/replay.json": "b2210b07df74c6c53febba9efbc95898d1a73d18c8f067473d428eecf81af2fc",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714108-black/game/candidate.launch.json": "2a07b8aaa251a47647fae0e1c76b03655b1b31bb8759a6a5cd4c7f73134485f8",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714108-black/game/spec.json": "a5c61a2fb00426caf261fe60b1d374e3fb332d8ae85c8ab77d40788f612d3934",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714108-white/game/candidate.jsonl": "10b4fa3e2788cc1f49d6e58cdb887d5ce5b933db659098e5d03f2a4eaab13f64",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714108-white/game/replay.json": "02129b1dfe65c667305674fc36d8edc72266f88532ab87c3d312de82ffa3841a",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714108-white/game/candidate.launch.json": "2a07b8aaa251a47647fae0e1c76b03655b1b31bb8759a6a5cd4c7f73134485f8",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714108-white/game/spec.json": "9f02c77ab3121f457853901cb8d54400240d0adeb09c14967961b312c7bcdde4",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712111-black/game/candidate.jsonl": "9e32a58a2f9b49ded50ded9f997bc1424a95e143ce31ab2b6c8d916376d8ec32",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712111-black/game/replay.json": "236f1a1c672652d9a487d2da339cfa9367c148a239c0a48da7add709e3f8dab0",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712111-black/game/candidate.launch.json": "4474b8e7f404f7d003c74eea359cb576aeecfcd9cc07f8ed26da224656b27a8d",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712111-black/game/spec.json": "84575b7cfce29dd44614bfaead2cbcba53adaab43e6972fed414b38fcc9d1811",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712111-white/game/candidate.jsonl": "7fe84eeba314b6cf4d63c16c5fef5abc3c636f5e28034d6253170ddf38393b2c",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712111-white/game/replay.json": "51c19964c3179005134dd068b9aff37f89ddd616821fc659139235de8f0a718d",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712111-white/game/candidate.launch.json": "4474b8e7f404f7d003c74eea359cb576aeecfcd9cc07f8ed26da224656b27a8d",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712111-white/game/spec.json": "f0bed18ddd523d0fab09b87a0190d34b1fab2f7543e2a12752b0500dee52c436",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714112-black/game/candidate.jsonl": "3588aa31f8259af88e7c013afdcc3a411a4663d55279d066a6d63eedd92e1bf4",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714112-black/game/replay.json": "0204a5c2a7a73bf026e1fb1cc0ee40657cf91aeda70e051d3919085e81feaf5f",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714112-black/game/candidate.launch.json": "1a272ab66133484997dc4f8f7f82234066ab83070d5f8bb93ccd335125d30104",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714112-black/game/spec.json": "56fecb16d8c68449a2bcbaf437afea9d4abb61a930a37d0adefa80d72456d575",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714112-white/game/candidate.jsonl": "84f70442d09e68fc9fca4e4a86359bc9f9b220fdac4f3cb7c8f9f16b56e3d374",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714112-white/game/replay.json": "cf08102bb70dc192f4c8de911a51c157155939d443c674d6149329410deff4e7",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714112-white/game/candidate.launch.json": "1a272ab66133484997dc4f8f7f82234066ab83070d5f8bb93ccd335125d30104",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714112-white/game/spec.json": "f1e3417c51753b2cc8dbdc9e834f7be9236476302dda0aded88ced81513210e5",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147303-black/game/candidate.jsonl": "b68838c820c1d52788bba348c82001edd8483bd233029b432927571d633617d5",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147303-black/game/replay.json": "695f1a7f29378abd2db0394371f612dc09ad45365b570d0896eedaa561fb3557",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147303-black/game/candidate.launch.json": "f9ed782ae9e6ff997ee427ab3ed39ccb000873bc90caf921c27b6a2ce4088c7c",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147303-black/game/spec.json": "e5b87d0bf06ac4cdf203801d27e80118c43af93861c810da5718782a75ef21b4",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147303-white/game/candidate.jsonl": "0ab74cc557672675e7d2317e8a8de6ea36e262595f10bfe6aeee122e441afafc",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147303-white/game/replay.json": "a9761fca9c7562a0f398e09cce77d2edff1c92195d48532d55c0fa62abba981a",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147303-white/game/candidate.launch.json": "f9ed782ae9e6ff997ee427ab3ed39ccb000873bc90caf921c27b6a2ce4088c7c",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-auxiliary-844147303-white/game/spec.json": "5d0fede664e3e68dafbc5a7844ec4e3f02082f302630da40910c4a79e6b95f3e",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714111-black/game/candidate.jsonl": "68a11f3db2d05b861ea38bf71ec854ce316b59c495d677b691493fea6f8b8e13",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714111-black/game/replay.json": "5bb35d481ab5e72ab7199c38521c9cd8a97f48758805de5e99fb9a1d39100a46",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714111-black/game/candidate.launch.json": "72890167ed611076325f9121120ab6f01c365337a54662543506e28c80cdb8c9",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714111-black/game/spec.json": "3c3f9c6447c3e2ad5e6711b39822314cdfd580006d1808884dadf9a767ad8ceb",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714111-white/game/candidate.jsonl": "8615b3ad4302358b5fba831f9ce9420e8d20ec2a9c3fd5dfd8dad60378fec1d4",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714111-white/game/replay.json": "7b25a1dd0017ef2b1e387693bee3fb7ec33f360ba85a5012659d90c227c1945c",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714111-white/game/candidate.launch.json": "72890167ed611076325f9121120ab6f01c365337a54662543506e28c80cdb8c9",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714111-white/game/spec.json": "c57b2ba77ebb3be95d017ed8e2e630a5ff77ff0129d144f50baf8ceca99a81ae",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715112-black/game/candidate.jsonl": "8cdd6212f7660b19a4be3109a36e8422140e1871ca7b1d6281004fbbc415a136",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715112-black/game/replay.json": "280bae75c8754995cf967f772c5062832c1e6de6c7266fd6610022157e55fd88",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715112-black/game/candidate.launch.json": "bcbd44131aa84f2a715429b59d77e5c7d4ba33617997ccc7b462a5b899cacfce",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715112-black/game/spec.json": "4110f4afe5f572afbdedefafab848c3af9a6291a7a88b31e5d4f396f76e9fb6c",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715112-white/game/candidate.jsonl": "d905917a2b164f4b04bd986a788ab74c3d87b14d0662f1ae8bfa23548f75a58d",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715112-white/game/replay.json": "be7fe38b78739284964d10cb43750ea72dbb7f8c78f62dbd8c13e5a36ac309be",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715112-white/game/candidate.launch.json": "bcbd44131aa84f2a715429b59d77e5c7d4ba33617997ccc7b462a5b899cacfce",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715112-white/game/spec.json": "08374c073e2a19d9e1b66104334df5d73153475acab6566341548f3a381cdda4",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-misty-opening-844147403-black/game/candidate.jsonl": "e4f271de821bece7783a4ee7a043c833876810ae85823baae783de868507ff62",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-misty-opening-844147403-black/game/replay.json": "a4c9d6ab3fa94275f0546f30e941ec957e32ca0abc50374a10a5cddf2902ce2f",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-misty-opening-844147403-black/game/candidate.launch.json": "fe90e28dadc00b30e8d3abfb2a6c3c32c54404bf20cc4ec1cfe36774b8de5318",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-misty-opening-844147403-black/game/spec.json": "7ef0fd3fdb78d34290b59260a55f974d446608c1929b6db1f45e47b2448c16e7",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-misty-opening-844147403-white/game/candidate.jsonl": "e41eb22c23c4238dc244d16d0391a9eb86266215594fbb48e8a5579ae7e01b91",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-misty-opening-844147403-white/game/replay.json": "a0cd073a6fd4acbe05a0f1071c047af2b7a7f758e30a33c36772282b36b25c3a",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-misty-opening-844147403-white/game/candidate.launch.json": "fe90e28dadc00b30e8d3abfb2a6c3c32c54404bf20cc4ec1cfe36774b8de5318",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-misty-opening-844147403-white/game/spec.json": "e5f790c57b875add355a87c857dc1802be9e8a56405526b1efc07a68e3fa67a1",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715105-black/game/candidate.jsonl": "ed0b3f1448f1118ccd4e4b005481670046cac561b73148731bbdcbc87187cb44",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715105-black/game/replay.json": "501f21c2027d63ccded2082426d2f641b04ae867a1121eb42aed2fdba98705db",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715105-black/game/candidate.launch.json": "bfeba612f35e590958163cef4db730472da839012f1c1a8792912bd063f2b513",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715105-black/game/spec.json": "d119c07ce76263616b36f34df55bba6b6664224b56055df90fcd3c6c75583882",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715105-white/game/candidate.jsonl": "481ca508b90e0ee52c22c83883257c7fb9fb80eefd53bf2f183fb7a090caa6e1",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715105-white/game/replay.json": "87f87b36376e6a2f9e9ba53d3ed03ad90e94a8509e70c345341fcde050a3e7d0",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715105-white/game/candidate.launch.json": "bfeba612f35e590958163cef4db730472da839012f1c1a8792912bd063f2b513",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715105-white/game/spec.json": "c07eca5d957060880f2f3cb42de16244dee4ba0c84b9a38a4a08edf40380b3a5",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624110-black/game/candidate.jsonl": "9b4d13cccb71d13fb94f748fc64599caf915e2c7a6f342fddabae7f394d48b84",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624110-black/game/replay.json": "2d7e70fc13ea025f0ed4df19ba0cd8af91a887891117f2555e96834e18231df6",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624110-black/game/candidate.launch.json": "20c259fc49eef8d6b3ba81ce51aa40cfa42b31c2f39785f6cdc5c165cbbab0b3",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624110-black/game/spec.json": "d3e8fe1d3e2054e4686d995f39f8fa6d6370d0d938639ffc37f5ed73c4ffcc1b",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624110-white/game/candidate.jsonl": "3169f83038a1e10fe860960a076fa8dd39ca42cb4a16f8232596fbd39ee13d7d",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624110-white/game/replay.json": "26b36413e2682ecd1d256cd73dad35b5530fc4d11e9cbf9e2470f104df84b2d4",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624110-white/game/candidate.launch.json": "20c259fc49eef8d6b3ba81ce51aa40cfa42b31c2f39785f6cdc5c165cbbab0b3",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624110-white/game/spec.json": "6af35e86be844ec4ebd866c05e9ce49fae93beb303be3d2b49fb36922cc29854",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624112-black/game/candidate.jsonl": "1e34dd7b4b8e7c2ba31e8097dd22fcefd8f1ceaad5d16bfc8b03fa664ab220e2",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624112-black/game/replay.json": "39250d478a6a65b642db89f7b40c483312ef8cae0e87a231e40d6b2ab47c3f82",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624112-black/game/candidate.launch.json": "863c5aeae6d2d60579fdec0aca384fcde2dc9c9c9ef535fa2e80f103e8160369",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624112-black/game/spec.json": "4f41631988516ba823da2ed31d25bce0d3c862e6b0be70eaa681197003a6d4e0",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624112-white/game/candidate.jsonl": "f9e196edeed842815dafecddb94c4ab24794929a6e05248385708e5e3aac2838",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624112-white/game/replay.json": "0e814d06006f03e5852fbb7eefa5ea0f4ea430e101eb3cba46da679d04c4c9f0",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624112-white/game/candidate.launch.json": "863c5aeae6d2d60579fdec0aca384fcde2dc9c9c9ef535fa2e80f103e8160369",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624112-white/game/spec.json": "a7340e2ba2524910c8b4621c96df49511e7fece8d2d4c4a3f4c649c0859426f4",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-misty-opening-844147405-black/game/candidate.jsonl": "87b0bb9f8c712c24241be787ec6a6aeae6babe54c4ab21b75f24914743f24d04",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-misty-opening-844147405-black/game/replay.json": "835dbb5ad8669b5efd031cf3fab4d6b6c9e76454655c765ce0c2e094178eebad",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-misty-opening-844147405-black/game/candidate.launch.json": "abd427380aa61e799fd23a0d97e0f3698245268d8458b88346425b857a469a18",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-misty-opening-844147405-black/game/spec.json": "44779558dfce77f93f501341ff8c94da8d746519f5b4ca501dc866a30164727f",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-misty-opening-844147405-white/game/candidate.jsonl": "9e611cf40b3a6e443457bccbab800742dc06cead53221a5ea8573c9881d1c2dc",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-misty-opening-844147405-white/game/replay.json": "e79694c8615f38746649f4c38a401d0106ceb1b4563694f98adfba068b207177",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-misty-opening-844147405-white/game/candidate.launch.json": "abd427380aa61e799fd23a0d97e0f3698245268d8458b88346425b857a469a18",
+    "results/sketch5-strategic-options-fast-2026-11-17-rc1-audit2/release/release-population-misty-opening-844147405-white/game/spec.json": "2ec2e30e66f4f8aa5535b6803f4f3d603e13b10f3d4cc70fff1dbb508c4c6b4b",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713111-black/game/candidate.jsonl": "9daca3268d835ca7d3a50e62199576ca20c4c57eb5b5cfbf19f7fbbd27c218d5",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713111-black/game/replay.json": "a6ba35363e5b1ac698e67592dd7b8fac4debaba85a2fce0ad2920038e8d433f0",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713111-black/game/candidate.launch.json": "a4579c36fcd3382fe9e47814dfccfc1e08c46602de262f2417dc107edafa164f",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713111-black/game/spec.json": "344b30e7e6b4f3e14843adfc9402aa30c9c1db6602b999f13d6286d5267a4f5f",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713111-white/game/candidate.jsonl": "1a89aac3fe4b8a5fe243c4bfa3d83183a942ae9bcca0893540ec095e10818f72",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713111-white/game/replay.json": "40087b0cc25cd688c7e0304995f2a2fed5fed77e7ad35e41b385afa95a575457",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713111-white/game/candidate.launch.json": "a4579c36fcd3382fe9e47814dfccfc1e08c46602de262f2417dc107edafa164f",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713111-white/game/spec.json": "adc31bc8c6629386f889a891f853ee6cc0565e873f7228d839ba9a3f9736a14e",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713104-black/game/candidate.jsonl": "aaa943173fe6657a84c526cfea53446c8feb099e7fa6fa626cb5866e138fc3ae",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713104-black/game/replay.json": "fcbd2d22fd2d93742a539730b73cca9e41bc9e06d99def9b4f3aaca5c1206471",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713104-black/game/candidate.launch.json": "05216f1b1991182ada61bbdcb4b3c4b2404efa540d03c28b4d66bbcb48f24f93",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713104-black/game/spec.json": "289f575bacc9f4e8c8acdda2b3def60559cf535e263239415eabb4e1d96b1913",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713104-white/game/candidate.jsonl": "7a0a6e3f7f7b62952dfb1f101ce1b52638467f72414713f465d0cdad93a02ffb",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713104-white/game/replay.json": "130a0e11b4ac16d32f3dbacdffaf01930ab8967d1b0fb8359ede6fa39b2bb0a7",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713104-white/game/candidate.launch.json": "05216f1b1991182ada61bbdcb4b3c4b2404efa540d03c28b4d66bbcb48f24f93",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713104-white/game/spec.json": "0c3bf46b30ba10d425a1f21fdc3baabf76272eaf0c626281e23d0c2d64797790",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713108-black/game/candidate.jsonl": "83db27aaf1d66b498a709e740833c03d33118f6e5ce6b5db59dafff995594d09",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713108-black/game/replay.json": "dfc7fffc3327db089ce51ccd67a918b4659e850553e17868cebcd52340c0ed77",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713108-black/game/candidate.launch.json": "ec7f315a160ad86e38e69a4458241afca4b56379f1c13a8b231ad4d0d61ccc3f",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713108-black/game/spec.json": "f54c82edc0931ff6d9b3aa48173fa26004ab91c360934b501ea3c038d4cea72e",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713108-white/game/candidate.jsonl": "ac163c953f34b8db1b84e035faac05bc60842b57a0cb1f27ef098b69a0c81978",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713108-white/game/replay.json": "3841b11e1fd58a385c75080e0f9368220caab6d9a9cf8213dc2d9b10461d669a",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713108-white/game/candidate.launch.json": "ec7f315a160ad86e38e69a4458241afca4b56379f1c13a8b231ad4d0d61ccc3f",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713108-white/game/spec.json": "cef1bcf439820cab16affa156cbb4a799914fe8919a39e062c73d3fc3f895d50",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715108-black/game/candidate.jsonl": "e8559a023dfc4e31b46ab0f9a951bdc8bd9122a1422ad2b1f4490c225426a9d0",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715108-black/game/replay.json": "1c3f1af25ded7b122a8a5cab2fb363fcbe1f2c5675fdf6455978f7ca80cd9f47",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715108-black/game/candidate.launch.json": "fadf4a0d31298c66cefc2b806229a2eafde0c37dfb8bb9b69b2096822f963150",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715108-black/game/spec.json": "ba1bec01a3d3cc5d2d57b09818b283557aeaa4657dcc126fddc025c7ebea3392",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715108-white/game/candidate.jsonl": "112e14b848174cc4c37d0c88a277c90e33d9ba3625f252946c6133883b44f652",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715108-white/game/replay.json": "9ffaf35946c174e5ab57dfd6d2af91ccff83e06c8c0c6c23a8851cb9ab29573a",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715108-white/game/candidate.launch.json": "fadf4a0d31298c66cefc2b806229a2eafde0c37dfb8bb9b69b2096822f963150",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715108-white/game/spec.json": "775f2e892f620af9f18240378cb63b7bde29224cb785ec7787856d96ee701466",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713106-black/game/candidate.jsonl": "6f47aeae35bf847d54277a720ab2e260b86a6e96697e5a634f8c59d56f269fd8",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713106-black/game/replay.json": "c4598e822b9f9c2e9daf1762c54cf3c980be64d67fd25975ac5e453992b13c97",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713106-black/game/candidate.launch.json": "3f9a2f98e9090c7b97fee42df4ed9238c23b73de11a10e22b9d9a0fd369cc852",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713106-black/game/spec.json": "1a214b0d0fb2b78c7f1bb13102a6786d5298d14cdce1a3eac9a337bb6be99839",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713106-white/game/candidate.jsonl": "55fb6f80a821b63fe52cbd44a5b327ad3271f5f59f6e4f00798695ca157e9d35",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713106-white/game/replay.json": "9a965b2451c3c15dfa045c6f63939e97edb699e5704e97d0eb1bdec11a7fbf79",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713106-white/game/candidate.launch.json": "3f9a2f98e9090c7b97fee42df4ed9238c23b73de11a10e22b9d9a0fd369cc852",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713106-white/game/spec.json": "4f4b2c24f45d7fb86e87056dc1e82c9b6688e05c09bc1aa1e1bf0c6addb67d4d",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715101-black/game/candidate.jsonl": "3bf6113cd1b97a37623e9c03b78b74768c49f3144ebc017d0a4272e75b5e02f5",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715101-black/game/replay.json": "680016bbe46cb008d1a8afb62ca21acfb39f8bd94220380a56c36eab62071159",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715101-black/game/candidate.launch.json": "5b5270211154c2ca9df0e618963d5267eb6d732834ef9946f57d14bf9e2a7030",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715101-black/game/spec.json": "c27fec3fce52ab2432da6600c83f7e44fa0a261c3a990c4b1ea8be8d3e3ca4f9",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715101-white/game/candidate.jsonl": "7f25e29c414e84b1169985b3b4dbc253bda69cd15c87ba7696d1f03c32d357b1",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715101-white/game/replay.json": "2239b414c95f35044db374ea548f56a0466d4b6464d360ede5df97e5a84c4d63",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715101-white/game/candidate.launch.json": "5b5270211154c2ca9df0e618963d5267eb6d732834ef9946f57d14bf9e2a7030",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715101-white/game/spec.json": "6bb13bb5364513719a8da9058ab4dc28d757fdfe34259637e8812d6663314941"
+  },
+  "python": ".build/misty-system-allocator-v1/venv/bin/python",
+  "resources": {
+    "maximumWorkers": 32,
+    "logicalCpusPerLane": 4,
+    "reserveGiB": 32,
+    "rssGateGiB": 4,
+    "aggregateRssGiB": 128,
+    "placementSampleSeconds": 1
+  },
+  "design": [
+    "Choose twelve unused color pairs each vs Misty Opening and Auxiliary across frozen v5 release games by hash. Omit seed families and twelve-ply openings shared with the preceding three transfer panels. One outcome-blind turn in each reached phase 16-39 and 40-95. Report all scheduled positions including empty, absent, or divergent cases.",
+    "Rebuild with the exact Linux v5 archive, original seed, private views, own actions and original native operation counts per slice. Write every reached FEN from the current endpoint once before any new draw; seal private-only artifacts before grader reads referee. Check digest, eight ledger counters across entire prefix, membership of every logged root. Label any disagreement a reconstruction and keep its evidence separate from matched games. Matching counters and logged roots cannot certify unseen world identity.",
+    "Use nested, seeded uniform 32/128 boards and full available collection. Compute exact-placement coverage and distinguish it from coverage of immediate geometric king attack and recapture of the capturing piece after each legal action. Use action-level likelihood and false alarms as well as witness recall. Grade king-winning moves as terminal. Exclude such moves from recapture denominator. Mark rule disagreement explicitly. No hidden piece or future move enters candidate selection.",
+    "New 32-root option: draw up to 512 private boards. Assign them tactical signatures describing, across all legal actions, king capture and loss of the capturing piece on the reply. Order by both masks and use a randomized systematic draw with equal inclusion probability. Compare at the same final 32 roots, including setup cost. Use seed-family paired bootstrap on position-mean Brier, distinguish match vs reconstruction. To earn a playing prototype need >=16 matched families, positive lower 95% endpoint for joint tactical Brier improvement versus uniform32, no point regression for king Brier, Linux feature-selection p95 <=150ms on nontrivial pools. Test architectural routing by full collection vs draws separately; no self-play score or promotion from predictions."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "middlegame-exchange-transfer-2026-11-16-v1",
+  "job": "sketch5-middlegame-exchange-transfer-2026-11-16-v1",
+  "origins": "results/local-middlegame-exchange-transfer-2026-11-16-v1",
+  "template": "benchmarks/plans/sketch5-paired-observation-forks-2026-11-16-v1.json",
+  "sources": ["sketch5-contextual-replies-2026-11-16-v1", "sketch5-learned-search-value-2026-11-16-v1"],
+  "exclude": "benchmarks/trajectory_value/protocol.json",
+  "maximumCases": 32,
+  "minimumCases": 24,
+  "repeats": 4,
+  "seedBase": 251116001,
+  "bootstrapSeed": 251116033,
+  "hypothesis": "Eight-ply exchange outcomes from one native continuation identify moves with higher terminal value on independent repeats in authentic middlegames. Previous retrospective ten-family results were known.",
+  "selection": "Use only normal-clock frozen-release turns at plies 20 through 56. Rank source games and eligible plies by salted hash before looking at any suffix outcomes. Use one case per origin seed and first eight moves, excluding both keys from all five old intervention studies. Balance focal colors. Menu is native plus the highest-valued distinct native proposal with complete independent king-guard support, no greater immediate exposure, and native value gap at most 0.20. Include no emergency turns or guard overrides. Inputs to proposal selection are private.",
+  "method": "Restore both private transcripts, repetition ledger and 180+2 clocks. On each original position cross both actions, four new random-seed repeats and two native defenders (release and Misty Resolve). Charge both actions the same original elapsed time. Pair repeats 0/1 and 2/3 in both directions, reproducing the historical single-repeat teacher. Use +100/0/-100 for terminal win/draw/loss within eight plies and otherwise use material change in pawn units. Ties use an even mixture. Score choices by independent terminal returns. All action forks go to the ordinary referee terminal condition; any failure or censorship invalidates the study. Four real pilot branches are included in the total.",
+  "primary": "Gain over uniform action choice in held-out game points, equal weight to repeat direction, paired repeats, defender and opening. Bootstrap 20,000 draws over full opening families. Report both defenders, both colors, gains over always choosing native, terminal-label control, and the live-at-eight subset. No horizon search. Distinguish forecast-target reliability from playing strength.",
+  "advance": "Confirm target transfer only with at least 24 independent opening/seed families, a positive lower endpoint of the two-sided 95% opening-bootstrap interval against uniform, a positive mean against each defender, and positive live-at-eight effect. Invest in a private playing student on this menu only if the same teacher also has positive mean gain over frozen native. Any trained player must subsequently pass whole-game population tests on fresh seeds.",
+  "resources": "Up to 32 parallel pinned CPU lanes on Sketch5 under the existing source and parent compute locks. Per-branch wall limit 950s and per-process virtual memory cap 8 GiB. No GPU training in this measurement."
+}

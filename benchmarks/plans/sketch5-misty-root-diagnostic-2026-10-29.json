@@ -1,0 +1,85 @@
+{
+  "id": "sketch5-misty-root-diagnostic-v1",
+  "createdAt": "2026-10-29T03:44:14.180795+00:00",
+  "output": "results/sketch5-misty-root-diagnostic-2026-10-29",
+  "authorization": "User requested more compute for Misty backup recovery and up-to256-root comparisons.",
+  "purpose": "Bounded fixed-work root-breadth and two-lane resource diagnostic. No strength games or timed-parallel approval.",
+  "installationManifest": "results/sketch5-misty-incumbent-2026-10-29/installation-manifest.json",
+  "cases": [
+    {
+      "id": "97102-white-ply24",
+      "path": "benchmarks/misty_variants/private_cases/97102-white-ply24.json"
+    },
+    {
+      "id": "97102-black-ply25",
+      "path": "benchmarks/misty_variants/private_cases/97102-black-ply25.json"
+    },
+    {
+      "id": "97102-white-ply40",
+      "path": "benchmarks/misty_variants/private_cases/97102-white-ply40.json"
+    },
+    {
+      "id": "97102-black-ply41",
+      "path": "benchmarks/misty_variants/private_cases/97102-black-ply41.json"
+    }
+  ],
+  "sourceReplay": "results/sketch5-misty-incumbent-2026-10-29/matches/screen-97102-black/game/97102-black.json",
+  "sourceReplaySha256": "e03db913983eaca98f2770801355d28ef83518220c825dd5c11945020186930b",
+  "inputPrivacy": "Probe receives only observations and own moves, no referee boards/opponent moves. Original replay remains in the audit driver.",
+  "settings": {
+    "profile": "v1.6",
+    "rootCaps": [
+      32,
+      256
+    ],
+    "iterations": 128,
+    "clockTimeEnabled": false,
+    "poolCap": 16000000,
+    "seedRange": [
+      1010001,
+      1010008
+    ]
+  },
+  "resources": {
+    "maxPhysicalCPUs": 4,
+    "maxLogicalCPUs": 8,
+    "lanes": [
+      [
+        126,
+        127,
+        254,
+        255
+      ],
+      [
+        124,
+        125,
+        252,
+        253
+      ]
+    ],
+    "gpus": 0,
+    "computeLock": "single parent for entire diagnostic",
+    "addressSpaceLimitGiBPerProcess": 8,
+    "maxConcurrentProbes": 2
+  },
+  "hardWallSeconds": 1200,
+  "perProbeWallSeconds": 180,
+  "expectedProbes": 32,
+  "order": "Four cases;32then256roots;solo and two-lane order alternates; same case/seed on both conditions. Each fresh process has empty caches.",
+  "diagnosticGate": "Each requested root count equals min(cap,beliefSize);128iterations;legal move. Compare fixed-work policy/tree/value parity across solo/two-lane. Report exact mismatches without tuning or reruns.",
+  "scope": "Historical traces are development diagnostics. No strength conclusion, no confirmation, no automatic games. Parallel timed matches still require their own calibration.",
+  "stopping": "Stop on timeout,forfeit-equivalent,invalid action,unexpected policy bypass,missing result,provenance or infrastructure error; preserve every attempt.",
+  "expectedFilesSha256": {
+    "benchmarks/misty_variants/probe.py": "54df43627e460787868e779a1a5f58c3b7a8925a0034751e77db5358d7827cc3",
+    "benchmarks/run_misty_root_diagnostic.py": "2d13e814553188d12567876eec2bc89e989ba4c9b479fdb849e9b02da57eb40a",
+    "benchmarks/misty_bridge/adapter.py": "20eae2f1fd85493b54b1730cdd320b99ed4b3531d3aae91aed779c1d34355fec",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "benchmarks/misty_variants/private_cases/97102-white-ply24.json": "5465886bc658c634ad8bc1676caf3c569ff7ad8abd4f4534cbbdc0ab5261553a",
+    "benchmarks/misty_variants/private_cases/97102-black-ply25.json": "01d2238b134bd9f25fb7c755b391848d05d712c883bfe89abd40612888335416",
+    "benchmarks/misty_variants/private_cases/97102-white-ply40.json": "8d98319cbf635889eb1651b056596eff1a44924e48d78aa3bf27705fa86892dc",
+    "benchmarks/misty_variants/private_cases/97102-black-ply41.json": "b4686905355e904a3dbd18a5724a2379d06596320bc74c0bee9565b870fcb63a"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "rc12c-material-repeat-feasibility-20261201-v1",
+  "type": "retrospective feasibility, separate from RC15",
+  "population": "200 existing ordinary-clock R12stock games vs v9/v8 in rc13-t2-matched-controls-20261130-v2. Both colors, first alert per game. These are held out from the original v10 recapture census. No game or opening may be dropped based on outcome.",
+  "trigger": "Consider a quiet nonpawn move repeating the same (private observation, own committed move) since the last own pawn move, detected capture, or change in own inventory. Only use own private views and own moves. Require at least +1 by private material accounting: current known own material minus enemy starting material less directly observed captures, including en passant. Unseen enemy promotions can bias this proxy; validate prospectively at the first alert with the true board used only afterward. Also use the first unconditioned repeat in each game as a descriptive reference. Neither detector can act until search provides a legal, competitive alternative in the future fork experiment.",
+  "outcomes": "Real material lead at alert; threefold draw within 12 subsequent plies; eventual win/draw/loss. No inferred game-point gain from these observational labels.",
+  "advance": "At least 12 game-level alerts combined, at least 3 each against v9 and v8, at least 80% real material leads, and at least 30% actual threefold outcomes within 12 plies. If passed, register a fresh matched private fork seeking a nonrepeating move close in solver value, requiring a material lead in the wider weighted belief as well. If failed, shelve this trigger. No anti-repetition rule is included in RC15."
+}

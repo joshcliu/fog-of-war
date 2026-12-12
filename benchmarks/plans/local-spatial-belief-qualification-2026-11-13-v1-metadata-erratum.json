@@ -1,0 +1,15 @@
+{
+  "recordedAt": "2026-11-13T14:34:54.709025+00:00",
+  "protocol": "benchmarks/plans/local-spatial-belief-qualification-2026-11-13-v1.json",
+  "protocolSha256": "c532b850d3bbaad174db7e69eff315ac734dc5897f8b39bcaa49582981da564f",
+  "kind": "descriptive-metadata-clarification",
+  "reason": "The plan copied candidate/control/amendment prose from the prior budget-feature qualification. Its new runner, source hashes, architecture, hypothesis, gate and seed correctly specify spatial attention. Preserve the original plan; clarify the three stale descriptions without changing code, data, gates or outcomes.",
+  "candidate": "SpatialBelief(attention_enabled=True), with inherited inventory and budget features enabled.",
+  "control": "Identically initialized BudgetBelief; SpatialBelief with attention disabled; SpatialBelief with zero attention-output projection. Budget features enabled throughout these parity comparisons.",
+  "amendment": "This is a separate new architecture qualification, not a rerun of the old budget feature fixture/oracle repairs.",
+  "sourceChanged": false,
+  "gatesChanged": false,
+  "dataChanged": false,
+  "modelFitted": false,
+  "runRepeated": false
+}

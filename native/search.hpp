@@ -169,6 +169,7 @@ public:
     std::vector<std::unique_ptr<Evaluator>>& evaluators;
     RNG& rng;
     size_t min_worlds;
+    bool paper_v2=false;
     bool king_sampling=false;
     bool threat_search=false;
     const StateWeights* opponent_weights=nullptr;
@@ -257,6 +258,14 @@ public:
         return result;
     }
     std::vector<Root> harvest(int target_ply,Hist actual_history) {
+        if(paper_v2){
+            // An opponent infoset with zero new counterfactual reach has zero gift.
+            // cfr_pass only visits positive-reach branches of our own strategy.
+            for(auto& entry:infos)if(entry.second->player!=me){
+                auto& values=entry.second->cf_values;
+                std::fill(values.begin(),values.end(),0.);
+            }
+        }
         cfr_pass(weighted_roots(false),!me,me,false,hard_deadline);
         Vec margins;double root_value=0.;
         for(auto& g:groups){
@@ -395,11 +404,11 @@ public:
         }
         selector->utilities=utilities;selector->rm.observe(utilities);update_reaches();iterations++;
     }
-    void expand_once(Evaluator& evaluator,RNG& random) {
+    void expand_once(Evaluator& evaluator,RNG& random,std::optional<bool> explorer={}) {
         NodePtr node;bool biased=false;
         {
             std::lock_guard<std::mutex> guard(mutex);
-            auto attempt=step++;bool exploring=attempt%2==0?me:!me;
+            auto attempt=step++;bool exploring=explorer.value_or(attempt%2==0?me:!me);
             bool priority=threat_search&&threat_attempt(attempt);
             if(priority)threat_attempts++;
             Vec reaches;for(auto& g:groups)reaches.push_back(g.reach);
@@ -446,15 +455,23 @@ public:
                 for(size_t i=0;i<stable.size();i++)stable[i]=stable[i]&&actual->rm.strategy[i]>0;
             }
         };
+        std::vector<std::array<uint64_t,2>> worker_attempts(evaluators.size(),{0,0});
         std::vector<std::thread> workers;
         auto join=[&](){stop=true;for(auto& t:workers)if(t.joinable())t.join();};
         try{
             if(parallel&&!rounds){
                 for(auto& e:evaluators){
                     auto engine=e.get();auto seed=rng();
-                    workers.emplace_back([&,engine,seed](){
-                        RNG random(seed);
-                        try{while(!stop&&now()<loop_end)expand_once(*engine,random);}
+                    size_t worker=workers.size();
+                    workers.emplace_back([&,engine,seed,worker](){
+                        RNG random(seed);bool exploring=me;
+                        try{while(!stop&&now()<loop_end){
+                            if(paper_v2){
+                                worker_attempts[worker][exploring==me?0:1]++;
+                                expand_once(*engine,random,exploring);
+                                exploring=!exploring;
+                            }else expand_once(*engine,random);
+                        }}
                         catch(const Deadline&){stop=true;}
                         catch(...){std::lock_guard<std::mutex> guard(mutex);worker_error=std::current_exception();stop=true;}
                     });
@@ -492,6 +509,14 @@ public:
         weights=normalized(std::move(weights));previous_value=0.;
         for(size_t i=0;i<weighted.size();i++)previous_value+=weights[i]*value(weighted[i].first,hard_deadline);
         Metrics m;m.text("implementation","cpp");
+        if(paper_v2){
+            m.flag("paperV2",true);
+            for(size_t i=0;i<worker_attempts.size();i++){
+                auto label="worker"+std::to_string(i);
+                m.set(label+"Own",worker_attempts[i][0]);
+                m.set(label+"Opponent",worker_attempts[i][1]);
+            }
+        }
         m.set("positions",belief.states.size());m.set("rootWorlds",actual_count);m.set("carriedWorlds",carried);
         m.set("offPathWorlds",outside_actual);m.set("freshWorlds",fresh_roots);m.set("infosets",infos.size());
         m.set("iterations",iterations-bi);m.set("expansions",expansions-be);

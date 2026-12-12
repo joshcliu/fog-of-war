@@ -1,0 +1,17 @@
+{
+  "purpose": "Diagnose v2 synthetic-position Stockfish omitted-nonterminal-move crash; no strength games or tuning.",
+  "source": "results/sketch5-compact-belief-2026-10-28-v2/matches/screen-83501/game/83501-black.json",
+  "sourceSha256": "19006b36cb97d5f6f230f1998b1e0894d79df05729a3b5245b1228829d9ddecc",
+  "privateInputsOnly": true,
+  "frozenSnapshot": "results/sketch5-compact-belief-2026-10-28-v2/candidate",
+  "proposalSeeds": [
+    84001,
+    84100
+  ],
+  "maxEvaluatedScenarios": 4096,
+  "maxEvaluationSeconds": 90,
+  "maxWallSeconds": 300,
+  "output": "results/sketch5-compact-engine-diagnostic-2026-10-28",
+  "resources": "same pinned sequential Sketch5 CPU lane,8GiB,source and compute locks",
+  "stopping": "Stop at first omitted-move reproduction; export the synthetic board for development analysis. Original games remain failures. Never launch strength from this diagnostic."
+}

@@ -1,0 +1,184 @@
+{
+  "python": ".venv-attacker-v1/bin/python",
+  "payload": "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated",
+  "nativePython": ".build/misty-system-allocator-v1/venv/bin/python",
+  "rosterPlan": "benchmarks/plans/sketch5-catastrophe-goal-roster-2026-11-06-v1.json",
+  "id": "sketch5-apprentice-native-games-2026-11-16-v1",
+  "output": "results/sketch5-apprentice-native-games-2026-11-16-v1",
+  "resources": {
+    "maximumWorkers": 16
+  },
+  "registeredAt": "2026-11-16T14:09:16.748477+00:00",
+  "parent": "benchmarks/plans/private-search-apprentice-2026-11-16-v1.json",
+  "fitReview": "results/sketch5-private-search-apprentice-2026-11-16-v1/review.json",
+  "runner": "benchmarks/plan_returns/apprentice_games.py",
+  "models": {
+    "native-only": "results/sketch5-private-search-apprentice-2026-11-16-v1/native-only.pt",
+    "elite-transfer": "results/sketch5-private-search-apprentice-2026-11-16-v1/elite-transfer.pt"
+  },
+  "games": [
+    {
+      "id": "native-only-199332001-white",
+      "arm": "native-only",
+      "pair": 0,
+      "seed": 199332001,
+      "white": true
+    },
+    {
+      "id": "elite-transfer-199332001-black",
+      "arm": "elite-transfer",
+      "pair": 0,
+      "seed": 199332001,
+      "white": false
+    },
+    {
+      "id": "elite-transfer-199332001-white",
+      "arm": "elite-transfer",
+      "pair": 0,
+      "seed": 199332001,
+      "white": true
+    },
+    {
+      "id": "native-only-199332001-black",
+      "arm": "native-only",
+      "pair": 0,
+      "seed": 199332001,
+      "white": false
+    },
+    {
+      "id": "native-only-199332002-white",
+      "arm": "native-only",
+      "pair": 1,
+      "seed": 199332002,
+      "white": true
+    },
+    {
+      "id": "elite-transfer-199332002-black",
+      "arm": "elite-transfer",
+      "pair": 1,
+      "seed": 199332002,
+      "white": false
+    },
+    {
+      "id": "elite-transfer-199332002-white",
+      "arm": "elite-transfer",
+      "pair": 1,
+      "seed": 199332002,
+      "white": true
+    },
+    {
+      "id": "native-only-199332002-black",
+      "arm": "native-only",
+      "pair": 1,
+      "seed": 199332002,
+      "white": false
+    },
+    {
+      "id": "native-only-199332003-white",
+      "arm": "native-only",
+      "pair": 2,
+      "seed": 199332003,
+      "white": true
+    },
+    {
+      "id": "elite-transfer-199332003-black",
+      "arm": "elite-transfer",
+      "pair": 2,
+      "seed": 199332003,
+      "white": false
+    },
+    {
+      "id": "elite-transfer-199332003-white",
+      "arm": "elite-transfer",
+      "pair": 2,
+      "seed": 199332003,
+      "white": true
+    },
+    {
+      "id": "native-only-199332003-black",
+      "arm": "native-only",
+      "pair": 2,
+      "seed": 199332003,
+      "white": false
+    },
+    {
+      "id": "native-only-199332004-white",
+      "arm": "native-only",
+      "pair": 3,
+      "seed": 199332004,
+      "white": true
+    },
+    {
+      "id": "elite-transfer-199332004-black",
+      "arm": "elite-transfer",
+      "pair": 3,
+      "seed": 199332004,
+      "white": false
+    },
+    {
+      "id": "elite-transfer-199332004-white",
+      "arm": "elite-transfer",
+      "pair": 3,
+      "seed": 199332004,
+      "white": true
+    },
+    {
+      "id": "native-only-199332004-black",
+      "arm": "native-only",
+      "pair": 3,
+      "seed": 199332004,
+      "white": false
+    }
+  ],
+  "hashes": {
+    "benchmarks/belief_value/data.py": "29c91cc6d1fe788b2798f50a28368eb8ad40fb53f3b9dcfcd370a2f3d67df2f1",
+    "benchmarks/branch_iteration/elite_reference.py": "17218eb61634b0bd8edd3d42a2be03c575d784761d410c049c5817eeb3d79971",
+    "benchmarks/branch_iteration/planner_returns.py": "296002578dd2110c398dbfce4a7ed2fc49d22af777c721a400a0bb88aaf05d9a",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/continuation_value/actor_v3.py": "236eebc3f465c8505db9d60353f5310b7060fa0ec81656e13844026c2865c9a2",
+    "benchmarks/continuation_value/study_v3.py": "d265039dcf3edc0be1325fb77266920496fa392bef35dd802a44363c77b217df",
+    "benchmarks/continuation_value/worker_v3.py": "42318400086e2e6f3407645c5df5d019a9a467ed5ae0f377d9af27ecbce36b80",
+    "benchmarks/correction_returns/branch.py": "12c8789822f6e35688e02f638ef06803d90e9a9521406cf72a28840800ca09be",
+    "benchmarks/correction_returns/resolve_actor.py": "6fa793a4e89d47430af2af775303a869276be75ca563c6fa48d1e2847a4a999e",
+    "benchmarks/correction_returns/study.py": "19c4095e75b0d4b74dae993282885ec01764328a9090175ea6479847950ed80e",
+    "benchmarks/full_menu_search/rollout_player.py": "0fb8c054891d16ffa3a23e45569afd9bb36b94de92bfe340e8ca97fdd9df2bab",
+    "benchmarks/guard_monotonic_games/run.py": "14720a68ffff88f40b0f199d10307cedf2fc679713774e86e626b91e0ca1b798",
+    "benchmarks/misty_capacity_early/terminal_review.py": "7e1fae68e1e20c64255e5d885b1e46208466703b7d368ce49f3f5f5b9869bb8e",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "a12f21af3cf37c078805480ecddc091e772288074c226f54f41b3b8a2375d747",
+    "benchmarks/misty_rules_baselines/turn_isolation.py": "5b6493429af9657dd1d338585839aba6d187110a0b3f7fba1bf87709af4514c0",
+    "benchmarks/misty_soft_selection/startup_contract.py": "086b79d8c3b1d5881995d9de5f5f159e6c2cde61e891f156116547b1939d1425",
+    "benchmarks/misty_validation/contracts.py": "5d0412085076fd44de817fa47b4ac4ade96e10f22701d406b0a04e3d7bd21e4b",
+    "benchmarks/opponent_portfolio/review.py": "036f7052772f0a410911be66f62c9d814c25210b25c0c457d9f8e080d33b4eee",
+    "benchmarks/plan_returns/apprentice_actor.py": "2213d2589fb519679a0dadb4c5296a852343cdc728f72e10fc1f504ac27e7c32",
+    "benchmarks/plan_returns/apprentice_games.py": "0742ddf480504999e9c5c36fb77ee99122ef0acb558a22ac5139d79390407cb4",
+    "benchmarks/plan_returns/opening_actor.py": "85059a865bb72427941ec8dab23307f8cdf18942508c59224259caf075610d66",
+    "benchmarks/plan_returns/opening_games.py": "3beea7909485d3fd5b447483d8730201f37dce1cc9f9cb31dabe03b3b64e9141",
+    "benchmarks/plan_returns/register_apprentice_games.py": "d4c338283aef31b3d23a6bf42d556fffef70dd722a0ff56024b30cee0efd1123",
+    "benchmarks/plans/elite-opening-policies-2026-11-16-v1.json": "603672de5ab096723c8fe4251d95c778be01048fd65b8b5d048966f6f9316df6",
+    "benchmarks/plans/private-search-apprentice-2026-11-16-v1.json": "6f8e5ff6e6e15383b5ff17d64ab3a2b5c9aba0868fc820e8f028a3e12805d1ea",
+    "benchmarks/plans/sketch5-catastrophe-goal-roster-2026-11-06-v1.json": "45708487a9c411138735b27fa308799d2254e5eaf271baeae5abfed0e4dd0040",
+    "benchmarks/plans/terminal-plan-selfplay-2026-11-16-v1.json": "ba48ce91717ca895d94cc23092bb96908efd323050362fbd3e60dd41fc3102e3",
+    "benchmarks/search_corrections/study.py": "c53e50ce4daf492518dd38660958540b6ed823e4f85800440ca988c81e87ef90",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "research/full_menu_player.py": "70713b2cc33565e81b0d408f34c6ce74a538715616e97147e048224b53c536f9",
+    "research/joint_history_player.py": "4abaf047823640b2dc968e8dfbf7823061f7c84efa51cd309b1d65d02ae90d58",
+    "research/private_opening.py": "c4fb5fe7a23324695836ea5f8aebe98661fa9cf27cd7f74ad2d19924ff947e50",
+    "research/search_apprentice.py": "b909f991a6dd2725272807c2399b8a3cdf048ce80aa0fccd44e798e9efd87161",
+    "results/local-search-apprentice-wire-2026-11-16-v1/qualification.json": "b21c0cfed60eb8bcdbc51337a25810de85b23cd6c313197c29c7450b04552a22",
+    "scripts/remote_compute.py": "4980ad3e2f607d28d99b908e964415e278b65f0c010413259d0ff64bd74f6934",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a"
+  },
+  "remoteHashes": {
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated/package-manifest.json": "bd87858cf8fe679730386c4d90d2f8c2115d6d1bf76d483fd6a0190351709c8d",
+    "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json": "d9fab6758897448d4436acc430f48dc1781f948111c488da1cc7b81cc40aa93f",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/assets/native-manifest.json": "af88f39e8b44dbd20d464352a0d1f7b499b7f53efe87027cce02d0664d8f0d24",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/assets/obscuro-manifest.json": "c982fa25418d460c5548830386f2b70a9ad2cb8defd0b40d926e2eed6f8e8c8a",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/assets/manifest.json": "bc368431dda65ef49e618ec57bb7e8189666c44469a00736d8275a01b5b667e0",
+    "results/sketch5-private-search-apprentice-2026-11-16-v1/native-only.pt": "88a86a2175037fb1ec639961c1e7259c9c0e0552fa53483bf25e563e6f12f56e",
+    "results/sketch5-private-search-apprentice-2026-11-16-v1/elite-transfer.pt": "129d32c09c38e46f8aa2fd6571b090e4f63764986e4ed8ae92ad21c00f944876",
+    "results/sketch5-private-search-apprentice-2026-11-16-v1/review.json": "656759b9b9ed2b52930c2122bdd827c250d30ac33ecdb4b968b1a34efbd949a4"
+  }
+}

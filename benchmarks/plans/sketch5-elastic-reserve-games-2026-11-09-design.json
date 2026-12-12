@@ -1,0 +1,145 @@
+{
+  "id": "sketch5-elastic-reserve-games-2026-11-09-design",
+  "status": "conditional design only; not registered or dispatchable",
+  "preparedAt": "2026-11-09T01:35:25.126539+00:00",
+  "dispatchAllowed": false,
+  "runner": null,
+  "prerequisite": {
+    "protocol": "benchmarks/plans/sketch5-elastic-reserve-2026-11-08-v1.json",
+    "protocolSha256": "d5739448771ca805387f78f53a613f6970d2929cc8330045811b359aea6850b9",
+    "required": "Complete all12paired private histories with a passing declared mechanism gate, independent closed accounting, zero technical failures. Inspect actual use of the added reserve and regressions before binding this game protocol. A failed gate cancels this design, without trace substitutions or retries."
+  },
+  "hypothesis": "Changing only the emergency search reserve from1s to350ms yields fewer unfinished-empty emergencies and stronger live play, under the unchanged total adaptive turn allowance.",
+  "candidate": {
+    "adapter": "benchmarks/misty_elastic_reserve_games/adapter.py",
+    "flags": [
+      "--elastic-reserve",
+      "--correctness-plan",
+      "results/sketch5-catastrophe-shortcircuit-2026-11-06-v1/runtime.json",
+      "--correctness-arm",
+      "combined",
+      "--catastrophe-shortcircuit",
+      "--seed-once",
+      "--bounded",
+      "--king-guard",
+      "--deadline-contract",
+      "--coalesced-kluss",
+      "--resolve-throughout",
+      "--idle-belief-budget"
+    ],
+    "runtimeBuild": ".build/misty-catastrophe-shortcircuit-linux-v1/parent"
+  },
+  "parent": {
+    "adapter": "benchmarks/misty_elastic_reserve_games/adapter.py",
+    "flags": [
+      "--correctness-plan",
+      "results/sketch5-catastrophe-shortcircuit-2026-11-06-v1/runtime.json",
+      "--correctness-arm",
+      "combined",
+      "--catastrophe-shortcircuit",
+      "--seed-once",
+      "--bounded",
+      "--king-guard",
+      "--deadline-contract",
+      "--coalesced-kluss",
+      "--resolve-throughout",
+      "--idle-belief-budget"
+    ],
+    "runtimeBuild": ".build/misty-catastrophe-shortcircuit-linux-v1/parent"
+  },
+  "resources": {
+    "host": "Sketch5 Linux",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "physicalCores": 2,
+    "gpus": 0,
+    "addressSpaceGiB": 8,
+    "rssGateGiB": 6,
+    "parallelTimedGames": 1,
+    "computeLock": true,
+    "sourceLock": true,
+    "builds": 0
+  },
+  "hostAdmission": {
+    "sampleSeconds": 20,
+    "consecutiveSamples": 3,
+    "maximumLoadPerLogicalCPU": 0.75,
+    "maximumCpuPressureAvg10": 10.0,
+    "maximumMemoryFullAvg10": 0.5,
+    "minimumPinnedIdleFraction": 0.0,
+    "maximumWaitPerGateSeconds": 900,
+    "maximumTotalWaitSeconds": 14400
+  },
+  "stages": [
+    {
+      "name": "wire-safety-short",
+      "opponent": "parent",
+      "games": 4,
+      "base": 30,
+      "increment": 0.3,
+      "maxPlies": 600,
+      "seedStart": 73300101,
+      "selection": "All4games clean; no strength selection on score."
+    },
+    {
+      "name": "wire-safety-normal",
+      "opponent": "parent",
+      "games": 4,
+      "base": 180,
+      "increment": 2,
+      "maxPlies": 1000,
+      "seedStart": 73310101,
+      "selection": "All4games clean; no strength selection on score."
+    },
+    {
+      "name": "parent-screen",
+      "opponent": "parent",
+      "games": 24,
+      "base": 180,
+      "increment": 2,
+      "maxPlies": 1000,
+      "seedStart": 73320101,
+      "selection": "Complete24with>=15points,zeroforfeits on either side,clean clocks/provenance and independent audit permits a separate unchanged-candidate goal-roster protocol. No default promotion."
+    }
+  ],
+  "pairing": "Each consecutive pair uses one seed and both colors; alternate which candidate color plays first by pair. No selection on partial scores.",
+  "requiredAuditChanges": [
+    "Existing misty_idle_budget.match.audit_idle hardcodes1s. Add an isolated candidate-specific audit that validates350ms directly; do not normalize away actual deadline differences or modify the frozen parent auditor.",
+    "Run real wire/referee games; do not substitute recorded own moves or recorded clocks.",
+    "Verify default-off route, candidate flags, runtime/library/source manifests, source lock, compute lock,CPU affinity,host admission and process-tree memory before any seed.",
+    "Audit every private endpoint,legal move and completed policy, including normal cancellations, emergency choices and all falls back; retain all raw outputs before assertions.",
+    "Use per-decision idle extension and extra-band timing fields to report opportunities, successful searched returns, emergencies, roots, iterations and cancellations; lower emergencies alone is not a strength score.",
+    "Freeze runner,decision audit and protocol source/input hashes before dispatch; candidate playing code must match the diagnostic exactly."
+  ],
+  "subsequentGoalRoster": {
+    "template": "benchmarks/plans/sketch5-catastrophe-goal-roster-2026-11-06-v1.json",
+    "opponents": [
+      "adaptive",
+      "auxiliary",
+      "misty-opening",
+      "misty-resolve",
+      "misty-idle"
+    ],
+    "requiredPointsPerOpponent": 18,
+    "gamesPerOpponent": 24,
+    "scope": "All five opponents with the original frozen versions and isolated opponent sources. Separately bind fresh seeds and hashes before launch; no pooled score,substitutions or silent continuation after errors."
+  },
+  "stoppingRule": "Stop and preserve every attempt on any integrity,infrastructure,forfeit,clock or provenance failure. No rerolls or adjustments inside a cohort. Finish a score cohort even if its threshold becomes unreachable unless a technical stop occurs.",
+  "confirmation": "A screen is not reproducible proof or permission to promote. Separate unchanged-candidate100-game confirmation and independent replication remain required before proposing a default.",
+  "defaultChanged": false,
+  "arenaUpload": false,
+  "strengthEvidence": false,
+  "unresolved": [
+    "Requires passing complete diagnostic and mechanism review",
+    "Prepared runner,audit and both-arm counter wrapper have only been syntax-parsed; remote corruption/delegation contracts and actual wire safety have not run",
+    "Final game source/input hashes and closed prerequisite audit are not yet bound"
+  ],
+  "preparedRunner": "benchmarks/misty_elastic_reserve_games/study.py",
+  "preparedMatch": "benchmarks/misty_elastic_reserve_games/match.py",
+  "preparedDecisionAudit": "benchmarks/misty_elastic_reserve_games/audit.py",
+  "evidenceWrapper": "Both arms use the same read-only cumulative Stockfish fallback counter wrapper; all playing decisions delegate to the exact frozen elastic-reserve/parent controllers. Wire clocks include the wrapper overhead."
+}

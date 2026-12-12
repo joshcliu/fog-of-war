@@ -1,0 +1,46 @@
+{
+  "id": "sketch5-misty-native-profile-v1",
+  "createdAt": "2026-11-02T03:21:23.026624+00:00",
+  "output": "results/sketch5-misty-native-profile-2026-11-02-v1",
+  "manifest": "results/sketch5-misty-deadline-contract-2026-11-02-v7/installation-manifest.json",
+  "seed": 1280101,
+  "cases": [
+    "benchmarks/misty_native_profile/private_cases/1271103-white.json",
+    "benchmarks/misty_native_profile/private_cases/1271101-black.json"
+  ],
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "physicalCPUs": 2,
+    "gpus": 0,
+    "addressSpaceLimitGiB": 8,
+    "measuredVASGateGiB": 6,
+    "concurrency": 1,
+    "locks": "remote source lock and parent compute_slot",
+    "nice": 10
+  },
+  "perCaseTimeout": 300,
+  "maxProfileBytes": 268435456,
+  "hypothesis": "Live V7 captured CPU-bound1.189s expansion and462/307ms belief slices. Own-process native stacks may identify work below Python that violates cooperative latency.",
+  "procedure": "Check installed unprivileged perf with one200ms CPU fixture; no sudo, installation or kernel changes. If available, one frozen private-history replay per captured game with fresh diagnostic seeds and software CPU-clock199HzDWARF stacks. No inherited Stockfish profiling. Frozen runtime/source and strategic parameters remain unchanged.",
+  "selection": "Diagnostic only, no scored games or candidate selection. Distinguish binding/allocator/native operation cost using stack evidence. Non-reproduction is inconclusive.",
+  "stopping": "Unavailable profiler stops without replays; no retries. Infrastructure/provenance/memory/profile-output errors stop. No source changes, games, default change or extension.",
+  "sourceReplaysSha256": {
+    "results/sketch5-misty-deadline-live-2026-11-02-v1/matches/1271103-white/game/1271103-white.json": "d9c3e13711ef7dd533cb7c7f550556ed5119a95dfe68be4ee0c260bd92b4a834",
+    "results/sketch5-misty-deadline-live-2026-11-02-v1/matches/1271103-white/game/1271103-white-metrics.jsonl": "4ae783ba45bc29e4738e33fd25b6f5b1c47fb3bad9a58fbc28604b9db54ce5d6",
+    "results/sketch5-misty-deadline-live-2026-11-02-v1/matches/1271101-black/game/1271101-black.json": "e6bdf2a295a711092fccf4266e55054faff6ab0e336d783700f5cd001acbf20e",
+    "results/sketch5-misty-deadline-live-2026-11-02-v1/matches/1271101-black/game/1271101-black-metrics.jsonl": "1c3846cf3f377beb86c4ae06b4d382671ceaccb591acea7bef46e124798a1f33"
+  },
+  "expectedFilesSha256": {
+    "benchmarks/run_misty_native_profile.py": "2abe635f851da18ba05e8532b04951126b33e730333f7ba7f0b6271762901732",
+    "benchmarks/misty_deadline_trace/trace.py": "ec86336e51ef082448929670d459e71b30be5330f5291eacdd7c4245de8aaae3",
+    "results/sketch5-misty-deadline-contract-2026-11-02-v7/installation-manifest.json": "798a0587c68631ff5437f400ff3d1d5a6d79e775a63bf0c5cdf7977577faaed0",
+    "benchmarks/misty_native_profile/private_cases/1271103-white.json": "1058076a4439edc35ef9bf4d7758e04b303b6049d19a603111c33f443d6df302",
+    "benchmarks/misty_native_profile/private_cases/1271101-black.json": "4b461639f20f26f7cdbe56a2fe06da2687b52d658d53bca1921deb712789d1f0"
+  }
+}

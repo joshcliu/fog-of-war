@@ -1,0 +1,10 @@
+{
+  "id": "student-fork-parity-2026-11-16-v1",
+  "source": "results/sketch5-terminal-plan-anchors-2026-11-16-v1",
+  "cases": "results/local-student-history-search-teacher-2026-11-16-v1/cases.json",
+  "output": "results/local-student-fork-parity-2026-11-16-v1",
+  "purpose": "Validate the prospective matched-continuation executor independently of teacher recommendations and outcomes.",
+  "test": "Use all 36 reached cases. Reproduce every historical student action and latent plan at the branch, including the sampled root move. For both the original action and the next legal move in sorted cyclic order, use the same new continuation RNG. Simulate against a uniform legal opponent for 12 subsequent plies or a legitimate earlier terminal. Compare every actual private observation, subsequent student draw, legal move, plan index and age to the ordinary student instantiated from its independently replayed prefix. Exercise the external RPC for both seats. This is simulator and restoration parity only.",
+  "seed": 184011541,
+  "resource": "Local repository compute lock, one CPU and no GPU. Stop on any mismatch. Preserve all records."
+}

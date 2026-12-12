@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "checkedAt": "2026-11-09T03:54:47.439316+00:00",
+  "sourcePinsVerified": 488,
+  "completedProcesses": 22,
+  "fixed": [
+    {
+      "index": 0,
+      "parentExpansions": 5,
+      "candidateExpansions": 100,
+      "refinementIterations": 384,
+      "parentNodes": 129,
+      "candidateNodes": 2934,
+      "parentMove": "e2e4",
+      "candidateMove": "e2e4",
+      "mechanism": true
+    },
+    {
+      "index": 1,
+      "parentExpansions": 10,
+      "candidateExpansions": 100,
+      "refinementIterations": 384,
+      "parentNodes": 414,
+      "candidateNodes": 3636,
+      "parentMove": "e4d5",
+      "candidateMove": "e4d5",
+      "mechanism": true
+    },
+    {
+      "index": 2,
+      "parentExpansions": 78,
+      "candidateExpansions": 100,
+      "refinementIterations": 384,
+      "parentNodes": 2810,
+      "candidateNodes": 3678,
+      "parentMove": "b1c3",
+      "candidateMove": "b1c3",
+      "mechanism": true
+    },
+    {
+      "index": 3,
+      "parentExpansions": 202,
+      "candidateExpansions": 100,
+      "refinementIterations": 384,
+      "parentNodes": 7730,
+      "candidateNodes": 3857,
+      "parentMove": "c1e3",
+      "candidateMove": "c1e3",
+      "mechanism": false
+    }
+  ],
+  "controllers": [
+    {
+      "index": 0,
+      "parentSeconds": 1.0387846194207668,
+      "candidateSeconds": 4.9804029408842325,
+      "parentIterations": 160,
+      "candidateIterations": 15264
+    },
+    {
+      "index": 1,
+      "parentSeconds": 0.5867934264242649,
+      "candidateSeconds": 1.9212280381470919,
+      "parentIterations": 192,
+      "candidateIterations": 5216
+    },
+    {
+      "index": 2,
+      "parentSeconds": 1.8406763589009643,
+      "candidateSeconds": 4.980572331696749,
+      "parentIterations": 160,
+      "candidateIterations": 15712
+    },
+    {
+      "index": 3,
+      "parentSeconds": 1.856409159488976,
+      "candidateSeconds": 1.8567061591893435,
+      "parentIterations": 22304,
+      "candidateIterations": 3424
+    }
+  ],
+  "defaultOffParity": true,
+  "completedCheckpointRetained": true,
+  "mechanismGatePassed": true,
+  "controllerGatePassed": true,
+  "nativeChanged": false,
+  "newGames": 0,
+  "strengthEvidence": false,
+  "defaultChanged": false,
+  "limitations": [
+    "Four fixed histories are correlated development cases from one game.",
+    "Whole-controller tests use historical private-root exports, not ordinary full games.",
+    "No efficacy or general-strength claim follows; current frozen parent itself may have defects."
+  ]
+}

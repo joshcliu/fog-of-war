@@ -1,0 +1,6 @@
+{
+  "id":"local-full-menu-small-roots-2026-11-17-v1",
+  "question":"Does a small private root sample reject the correct proposal before it can score it? Can the full search communicate its cheap candidate shortlist before the reduced solver evaluates any continuation?",
+  "data":"Use all 80 closed parallel-reserve replay positions as development examples. Model and board samples stay frozen. Compare the unchanged eight-board policy to scoring the original root/native/attack/escape menu on the identical eight boards and positive stratum masses. Observe the choice made by full fixed work only when grading. Validate that every forced menu move is legal on all eight boards, and apply the original full guard and 0.03 switching margin.",
+  "gate":"Report root action agreement, conditional policy overlap, elapsed small evaluation, reason for every missed full-reference change, and whether the move was considered on the small shortlist. To pursue a fresh timed study require at least four additional correct choices, at least 90% agreement overall and >=75% agreement on full-reference changes. No strength claim, reroll, or new match batch from these development cases."
+}

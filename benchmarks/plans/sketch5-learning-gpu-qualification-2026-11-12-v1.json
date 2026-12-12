@@ -1,0 +1,40 @@
+{
+  "id": "sketch5-learning-gpu-qualification-2026-11-12-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-12T08:07:44.775856+00:00",
+  "runner": "benchmarks/belief_value/gpu_qualification.py",
+  "output": "results/sketch5-learning-gpu-qualification-2026-11-12-v1",
+  "python": ".venv-attacker-v1/bin/python",
+  "resourceProfile": "learning-rss-v1",
+  "wallSeconds": 300,
+  "resources": {
+    "cpus": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "gpus": 1,
+    "gpuMemoryFraction": 0.08,
+    "aggregateRssGiB": 64
+  },
+  "contractSeed": 94630001,
+  "hashes": {
+    "benchmarks/belief_value/gpu_qualification.py": "b599d56a0bf0e3412d11ceaae81dfa54ca6c525649e3b9ce8c29415f9a5a5468",
+    "benchmarks/belief_value/model_v2.py": "b25890e76897d6c79393b488744202db7818f58050d87759ebf2e12eba86a60e",
+    "benchmarks/belief_value/model.py": "bdbce33a337c58a5bfdd7d2a2cb74f736d3a4d003cfe1f0ce6fceeb8be18c77d",
+    "benchmarks/belief_value/model_study_v3.py": "3aba98ecce3e106736abdd8c6e3d26d9af49b9d61a939c43eb78816e4368b994",
+    "benchmarks/belief_value/data.py": "29c91cc6d1fe788b2798f50a28368eb8ad40fb53f3b9dcfcd370a2f3d67df2f1",
+    "benchmarks/belief_value/features.py": "59a1945bff21cc2ade67ee5861a207a59a76b107a3ca849bb79a90aeb3c33633",
+    "benchmarks/belief_value/fit_v2.py": "19ea09e3a480e8518aa26674177ad23faf01b6a248bc1aa75d5fba3eb3f2a8ed",
+    "benchmarks/continuation_value/study_v3.py": "d265039dcf3edc0be1325fb77266920496fa392bef35dd802a44363c77b217df",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "scripts/learning/remote_worker_v3.py": "7d6df272d90ccef73f81ec00c1581c5f3075009668308c2750a6e89d9984b5be",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "scripts/remote_learning_v5.py": "6e75f266c1a7202543d601bf58469d6a2027454cb1d7eb684e7f1b34a3c5003f",
+    "docs/belief-value-model-protocol-2026-11-12-v7.md": "d510cf9f66892388ac030d48ec2370bab629d4fb569d17ea95b55459ea12e642"
+  },
+  "remoteHashes": {},
+  "labelsRead": false
+}

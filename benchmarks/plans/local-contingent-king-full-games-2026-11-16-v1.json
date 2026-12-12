@@ -1,0 +1,18 @@
+{
+  "id": "local-contingent-king-full-games-2026-11-16-v1",
+  "output": "results/local-contingent-king-full-games-2026-11-16-v1",
+  "parent": "results/local-contingent-king-search-2026-11-16-v1",
+  "source": "results/sketch5-ranked-hidden-attacks-2026-11-15-v1",
+  "population": "All 24 population-release games in this archive, two colors of 12 seed families outside the first study. Inspect frozen Fogitos turns from start to terminal. Stop when all games are audited.",
+  "rationale": "The prior sample of ordinary decisions and the achieved horizon had zero real opportunities. Measure whether later turns in whole games contain missed verifiable captures, including fully enumerated small endgames. This is an opportunity survey before any new strength trial.",
+  "rule": "Use completed endpoint/digest-matched private search telemetry, guard menu, and compatible live logged search roots. Hash-order distinct boards by seed, game and ply. Take four, or all for a verified exact set of fewer than four. Check every action. If there is a four-board win, compute common plans for all provisional winning actions on all logged compatible search roots. Retain native if certified, otherwise choose earliest worst forced ending then UCI. All winning plans must share moves for identical private observations. If the primary native move wins on the private four and all roots, skip alternatives beyond the native check. Sampled repetition starts at the root.",
+  "resources": {
+    "workers": 3,
+    "seed": 151167709,
+    "depth": 4,
+    "clock": "historical replay off clock, 3 Mac processes under compute_slot"
+  },
+  "audit": "Seal all choices and witnesses before accessing referee frames. Independently validate selected nonnative plans on all their logged roots. On the full physical ledger verify their resulting wins and whether native could force a win in the same four plies. Count all qualifying turns, first switches per game, phase and outcomes. Replaying one move gives no game-strength estimate. Ineligible private turns count toward coverage.",
+  "criterion": "Only consider a separate new live pilot if at least 3 distinct original seed families produce a first override with a genuinely new physical forced win, and at least half of all first overrides verify. Otherwise close this horizon as a primary checkpoint direction. The original 76-position gate remains failed.",
+  "externalEffects": "local offline diagnostic only"
+}

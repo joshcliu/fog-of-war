@@ -1,0 +1,34 @@
+{
+  "id": "checkpoints-by-position-2026-11-17-v1",
+  "job": "sketch5-checkpoints-by-position-2026-11-17-v1",
+  "origins": "results/local-checkpoints-by-position-2026-11-17-v1",
+  "template": "benchmarks/plans/sketch5-private-material-exchange-2026-11-16-v1.json",
+  "sources": {
+    "sketch5-threat-reply-2026-11-16-rc1": [
+      "threat",
+      "release"
+    ],
+    "sketch5-tactical-frontier-2026-11-16-rc1": [
+      "frontier",
+      "release"
+    ],
+    "sketch5-live-belief-checkpoint-2026-11-16-rc1-package2": [
+      "live",
+      "release"
+    ],
+    "sketch5-search-value-checkpoint-2026-11-16-rc1": [
+      "combined",
+      "release"
+    ]
+  },
+  "seedBase": 432715301,
+  "maximumCases": 160,
+  "maximumDisagreementsPerSplit": 32,
+  "repeats": 2,
+  "question": "Can decisions made before search predict when tactical expansion improves a move's terminal return? Compares frozen Tactical Frontier and Live Belief from identical private histories. Existing experiments where whole policies switched by assumed opponent identity are closed.",
+  "selection": "Normal-clock audited archived games only. Take one midgame decision at a hash-fixed target in plies 18–55, of the correct seat. If the game ended or the supplied clock is below 12 seconds skip. Select at most one game per seed and distinct eight-ply opening across both training and holdout. Choose in hash order, balance colors, then alternate each color between development and holdout. Endpoint selection never uses the archived move or game result.",
+  "proposals": "Two normal-budget searches per architecture with two common random seeds on the same recorded private transcript, clock and legal menu. Alternate which architecture runs first. Validate identical restored state across architectures at each seed, telemetry and clean exits. Forced/single-move/book/empty-belief endpoints do not count as evidence for altered search. Register every first-seed disagreement where both moves come from search regardless of repeat agreement. Count repeat stability and incidence against same-architecture controls. Take up to 32 disagreements per split after hash ordering, outcome blind. If either split has fewer than eight disagreements, stop and report supply. No replacement for failed or insufficient cases.",
+  "returns": "Play both first-seed moves to termination from the same archived hidden position and two actual complete private histories with equal elapsed charge (maximum of both first-seed move times). Live Belief follows both moves. Opponents are release v5 and Live Belief. Two common random seeds per opponent and endpoint. Four pilot branches before full schedule. Verify moves, receipts, fog traffic, clocks and healthy exits. Treat an incomplete branch as a failed experiment and retain it. No automatic rerolls.",
+  "policy": "Pre-search features only. Intercept plus scaled phase, visible fraction, own remaining material, visible opponent material, best visible capture gain, fraction of legal moves capturing a visible enemy piece, fraction starting at our king, and fraction of squares whose private observation changed on the preceding opponent ply. Fit ridge least squares to development per-position Tactical minus Live terminal payoff averaged across defender and repeat, with penalty 2, unpenalized intercept, no tuning. Play Tactical on strictly positive predicted gain. Persist before evaluating the holdout. Record the two fixed players' points, all recommendations, and paired 95% intervals with the same resampled position indices for both comparisons. Advance to a playable adaptation only with at least four held-out selections for each, nonnegative against each fixed expert against each defender, and a positive lower bound over both fixed choices aggregating defenders with equal weight. This measures a single decision and common follow-through. A passing candidate still needs full matches.",
+  "budget": "Up to 32 independent four-logical-CPU lanes, two engine startup slots, CPU only, 8 GiB worker limit. Archive a maximum of 640 root queries and 512 paired continuations, 180+2 elapsed clocks, 800-ply censoring limit. Fresh proposal seed base 432715301 plus 64 per origin and 2 per repeat, branch seed offset 100000. No arena upload."
+}

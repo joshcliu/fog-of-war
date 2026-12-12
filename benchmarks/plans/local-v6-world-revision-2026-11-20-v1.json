@@ -1,0 +1,357 @@
+{
+  "base": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources",
+  "engine": "reference/assets/stockfish14",
+  "pins": {
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/fog_evaluator.hpp": "7883fd18a9c7a5e96a77f6284529a8cf72fa47c7377f97c2070600ac9147eb7d",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/runtime.hpp": "ab1574882336c34f3b59a0e545779352367f2ac4b604deed4fbeeee7ce6ff30d",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/fog_evaluator_tests.cpp": "64b08334ca89d1757e027e5d028460e124a58e3f0499e9c2c8392581eb3a8e18",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/sampling.hpp": "632ff968bf4bcbc6aeaf8db2166b03e77795f7908d094b9b826758b27885c6e9",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/deep.hpp": "b97aa5ac94de00dd92a1cee34d2ff1546cf7b7259db8c4b1850363cba44a934e",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/knowledge.hpp": "1fbd73bbb525307567632ff83761c6179f63493004cd95e763c503ced65abf98",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/adaptive.hpp": "96dc71588b8be6b459dbfa258e041b1a8cbff3c1b312938fb5bab72ad461ac7f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/contracts.cpp": "600ebec640cdef372b237872144d72e8bc3f77cccba5db70d1c62dc200d956ef",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/threat_search.hpp": "e6c330c0eca092dec2837852d62487dbd9f014a8405587b08e9604ca4697064c",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/search.hpp": "f52c7bde012b5187ec2b22030ebeb7309c255fdf5a4447bd7fb548c42b4cb5a5",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/update.inc": "2291104de6925c149a3ccd3f8fd2cfedea371e5b69fa214c45ff7321c77982ab",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/belief.cpp": "87f9c4c4e4f82ec7fd057548e509f6cff49bf511e8003453df54595c0e2f7dfa",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/brain.cpp": "bfb31fc992d837a2e20b8478babc24434fd128c8d50fd4886f62f567e15d2b2f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/tests.cpp": "5915857f2f5bb1fd7642c7b765ba4d91e32979223625b35df5fa7a6238593ef8",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/obscuro.cpp": "85a9f855bf9aa0cf2b7f620b563df638aafe2b339e9314e425981f1a70a6800f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/threat_search_tests.cpp": "fdab404fcd5092b6bb731052ace6ce42dbdc65075d0139806820f0b571d815ed",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/reserve.hpp": "284b43fc024d4e0dfd0e587b85a71c37c73bc5f404e7c9b7c9a2c6d5c80c3f1f",
+    "reference/assets/stockfish14": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7",
+    "benchmarks/v6_search_allocation/world_revision.py": "e9179a37caa60ccb77c471d8a6fb09aaa3bdada4c081efaf66ce25fa8fc8560b",
+    "benchmarks/v6_search_allocation/world_revision.inc": "f55cb3eed323d07f9ffdf8afa3d79d7abe76a16322108752e7dffb2ca1e16e74",
+    "benchmarks/v6_search_allocation/boundary_probe.py": "b4532cbf073161089d54df64115e83e54f6f434cf5b231bde3711850d34a171c",
+    "benchmarks/v6_live_forks/controller.py": "94419385acce326c232f0f91b189348133836e4baefd50056930384c57026564",
+    "benchmarks/v5_deadline_reserve/player.py": "75e573f90c495459b8f3d0c8bcaabb9b37b05aa8f2e89aaa6a8d1caa9b64fed0",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-13/decision.json": "8079ea66775f3ab26d802799cbc3da31175913bdac6d99d924abd713f67c7a47",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-16/decision.json": "cb6ca367a95b3e47b712068f0846c0d0992812b771fdb7d186ec96667412a1fe",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-14/decision.json": "96d30773fdda11896eb2bdc7cd0df187ad48b629e16f574d74fbf84054c0dc88",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-09/decision.json": "32ca51968f191a296d7e57f69a0ed82e6a8cd41f9f30bdcf98269fbb6b285176",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-33/decision.json": "3635d6654f15ce17f8c05edb656d473c8631be00c108c769ffcd031075387369",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-34/decision.json": "6dd8eb07967e9f30db92990d95ba4bfad35457270a4bdd2915d28235103d8de1",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-27/decision.json": "6c2be0cf6a04684d9ec692718fa835b9332f667f4f67e1d80248b2eae7ac76b0",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-28/decision.json": "a0fd30865d382ff35b6d0660d3960689a502f75f1cdb08e1ea4202dade4534ee",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-07/decision.json": "70fa586ca0e8abeecc4ef2db922e6ecc87925de8826e8ae0d7550367c0a3de2f",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-01/decision.json": "291853a7367b55cd8a60eff39fe5357d9e233f2f2613830e39100d69ed14c739",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-02/decision.json": "5f1ace94bd1ee11557de2ceaa4f81e569f0da30b41f3a8bf43ceee129dbf32c5",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-06/decision.json": "50cded3ad52ed8ad85b3126a5f8ceafbea8c3befa4d1a951a5f75ecb42866941",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-22/decision.json": "0ca02b9825d387c4539b1f3ff21397f79a8cb766ba5b1d89ca13d1cb119cc1d7",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-19/decision.json": "cab5ab0fc6317d8a17c6dd1e088cd25a87cbf38c262bf40c236898df444a4994",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-23/decision.json": "0faffad1c86129fcd17d7017bdc8fd2c867aa10ad149626bda845018c96814ec",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-24/decision.json": "3d5bd61c0abf5ef3aefd8c471cc248230342b29e001fbc9b556c0db3a668ac53",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-47/decision.json": "e873f8d6bcf7e173a32a1234a85a790f7ee8909f9379628465c500ce36ce9494",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-48/decision.json": "cc0edb6a5cbc8028ae37330a3c33cf2e483ee5ede1cdc07bc643b53b477003f4",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-46/decision.json": "8d82c7990905c71e714f56a7814b0f7e58d6549ab9b42e921f7539bdace92cb0",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-52/decision.json": "1d34ad9aa2efa5a79bb5425a60d91e671f8602930363e66518032525346cb89e",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-68/decision.json": "f16a12c45460ed3720852bf43c890d1d44dabc598936ae7509750f59f6b74481",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-66/decision.json": "488e6f1e04b6ed6787ad9ad9f465e71ab85a6462cab661a2f0717c4756928691",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-64/decision.json": "04daf092ca6758563c449f9f29b13a246c0e8111426e925230d9a441e6766825",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-63/decision.json": "53202fb163316749e78403c07b5fb2869963311832daa8949ffaf0f691d7c452",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-38/decision.json": "5904361bf1263c8b1e417bd9da79ef5e74f8d0587682038d26a75d78a8f19d02",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-40/decision.json": "83f4fd20b106f7b139356226812deb345ffb4201534ec710038aa595cde8873a",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-43/decision.json": "13bbbee9d0136254821f9e7e30d155a69b313d87fcd10cd824eb141f0a327cc8",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-37/decision.json": "48f97223b3f188dcab7af62c6899a72a806373d6b2fe6d92576700690eb0be13",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-58/decision.json": "b4abbf2c87f4c0b5ade72c729101e33a5093264b0e8c818b2b2d134277e07f25",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-54/decision.json": "35c250bce039c2ef8d366ed591d5871243661e45ec343310df0438983d352d52",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-57/decision.json": "e9912befcee10a7d3dee2bfffb4ac5538ce39e25551939d6f41933269841e04b",
+    "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-55/decision.json": "4f6bd572929235be56d8870eb1266367903984de5b299d801a439c9c2636d803"
+  },
+  "id": "local-v6-world-revision-2026-11-20-v1",
+  "cases": [
+    {
+      "id": "pilot-13",
+      "side": "w",
+      "phase": "middlegame",
+      "opponent": "candidate",
+      "opening": "7cd5abe2f892da80f1ed18c501b9c628cee89cb56b032677d8d71307c4bc74d7",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-13/decision.json",
+      "replaySeed": 1867424100
+    },
+    {
+      "id": "pilot-16",
+      "side": "w",
+      "phase": "middlegame",
+      "opponent": "candidate",
+      "opening": "237450529c085b955d701660cceb4aa6a4e912e21fdd289091006ad3fec3d67e",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-16/decision.json",
+      "replaySeed": 1867424101
+    },
+    {
+      "id": "pilot-14",
+      "side": "w",
+      "phase": "middlegame",
+      "opponent": "candidate",
+      "opening": "a0f39cf8fc52dd8d402fb49c3bf382610570fac17d6309f75b9ae6b79a53fd49",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-14/decision.json",
+      "replaySeed": 1867424102
+    },
+    {
+      "id": "pilot-09",
+      "side": "w",
+      "phase": "middlegame",
+      "opponent": "candidate",
+      "opening": "13ae8176ed52ba2ee7b09dbf490929996857d1c993399087d233557bc2d5eb19",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-09/decision.json",
+      "replaySeed": 1867424103
+    },
+    {
+      "id": "pilot-33",
+      "side": "w",
+      "phase": "middlegame",
+      "opponent": "plain",
+      "opening": "2b3d0b8ae49669085981ae576fbbd7277e6f30737aa5b03aca9f5fadf36735cf",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-33/decision.json",
+      "replaySeed": 1867424104
+    },
+    {
+      "id": "pilot-34",
+      "side": "w",
+      "phase": "middlegame",
+      "opponent": "plain",
+      "opening": "89ce7d4f89ce01dc68441a9ec68e5ecb269d3e7e0e9993c1435db6a097c4fb20",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-34/decision.json",
+      "replaySeed": 1867424105
+    },
+    {
+      "id": "pilot-27",
+      "side": "w",
+      "phase": "middlegame",
+      "opponent": "plain",
+      "opening": "173a80d6459decb01cb5ea7802966918fad5891179112bfdfad56e75ca9cca48",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-27/decision.json",
+      "replaySeed": 1867424106
+    },
+    {
+      "id": "pilot-28",
+      "side": "w",
+      "phase": "middlegame",
+      "opponent": "plain",
+      "opening": "a6f09f7cd90723935eaad6bf5e5f9497224b7a3765d979ae18176a5ece3cd6d7",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-28/decision.json",
+      "replaySeed": 1867424107
+    },
+    {
+      "id": "pilot-07",
+      "side": "w",
+      "phase": "opening",
+      "opponent": "candidate",
+      "opening": "bce0511d0490fd4898e5a0a7b82fbafd0f5fadac22af1bfe7daa96e58b8075f2",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-07/decision.json",
+      "replaySeed": 1867424108
+    },
+    {
+      "id": "pilot-01",
+      "side": "w",
+      "phase": "opening",
+      "opponent": "candidate",
+      "opening": "f7f405c06afec76d1c223fdf905ca892d5f3aee37682d332a564a1edf6a8f0f7",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-01/decision.json",
+      "replaySeed": 1867424109
+    },
+    {
+      "id": "pilot-02",
+      "side": "w",
+      "phase": "opening",
+      "opponent": "candidate",
+      "opening": "4521fb7ee17044555d578cffcf56fca97e30144c24270bc6b3b2f90f4a36c6af",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-02/decision.json",
+      "replaySeed": 1867424110
+    },
+    {
+      "id": "pilot-06",
+      "side": "w",
+      "phase": "opening",
+      "opponent": "candidate",
+      "opening": "c5b951d4e3f906744c1f7953d95f3aea04ba1d7928bf14b48028d601e8305898",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-06/decision.json",
+      "replaySeed": 1867424111
+    },
+    {
+      "id": "pilot-22",
+      "side": "w",
+      "phase": "opening",
+      "opponent": "plain",
+      "opening": "552a1eec215e771dbe344f3393e73d01f412a7a83480c02680baa35ff14adcf0",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-22/decision.json",
+      "replaySeed": 1867424112
+    },
+    {
+      "id": "pilot-19",
+      "side": "w",
+      "phase": "opening",
+      "opponent": "plain",
+      "opening": "e83bc92b5bb4454d0b3d26017ee68f63b2275d8e9491b9edc824e76fad366f84",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-19/decision.json",
+      "replaySeed": 1867424113
+    },
+    {
+      "id": "pilot-23",
+      "side": "w",
+      "phase": "opening",
+      "opponent": "plain",
+      "opening": "63e2764c4ec64f6047d9a40c609375d713e087ad7a57b2d186a2afd1d5ff6b04",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-23/decision.json",
+      "replaySeed": 1867424114
+    },
+    {
+      "id": "pilot-24",
+      "side": "w",
+      "phase": "opening",
+      "opponent": "plain",
+      "opening": "359efbda8527f70ed12fee20dd5f847cef424dd3a6cee05a54f68240fbe02e93",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-24/decision.json",
+      "replaySeed": 1867424115
+    },
+    {
+      "id": "pilot-47",
+      "side": "b",
+      "phase": "middlegame",
+      "opponent": "candidate",
+      "opening": "026092e1f5e11c3c5a983870984eeea7a1806e07604123f39f324a593c0e4cea",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-47/decision.json",
+      "replaySeed": 1867424116
+    },
+    {
+      "id": "pilot-48",
+      "side": "b",
+      "phase": "middlegame",
+      "opponent": "candidate",
+      "opening": "c822c7039852d2d071157ee2aa01c8e5dfe7766132654172932e862b9999467d",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-48/decision.json",
+      "replaySeed": 1867424117
+    },
+    {
+      "id": "pilot-46",
+      "side": "b",
+      "phase": "middlegame",
+      "opponent": "candidate",
+      "opening": "37457ddf66fdd970a57301a1762e85e16fee35a6ea8618a50e0578ed2717214a",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-46/decision.json",
+      "replaySeed": 1867424118
+    },
+    {
+      "id": "pilot-52",
+      "side": "b",
+      "phase": "middlegame",
+      "opponent": "candidate",
+      "opening": "97eba0f7d24824a1cc6b995a4208dc2dba2b528e9659f4e3eeb876d303ae8d2a",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-52/decision.json",
+      "replaySeed": 1867424119
+    },
+    {
+      "id": "pilot-68",
+      "side": "b",
+      "phase": "middlegame",
+      "opponent": "plain",
+      "opening": "0882884d83393ecff848e38b6fad480768f12eced1d26efefdd4d0494549b1e0",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-68/decision.json",
+      "replaySeed": 1867424120
+    },
+    {
+      "id": "pilot-66",
+      "side": "b",
+      "phase": "middlegame",
+      "opponent": "plain",
+      "opening": "4b1e11e2ec9cab27332e69f26e641b2e3d59d36e5dafb77c59c8c6cf61f1437a",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-66/decision.json",
+      "replaySeed": 1867424121
+    },
+    {
+      "id": "pilot-64",
+      "side": "b",
+      "phase": "middlegame",
+      "opponent": "plain",
+      "opening": "27916898ad024ed4bba182d4df609ac310350abe4cdf94dc46db25ce5c80e88a",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-64/decision.json",
+      "replaySeed": 1867424122
+    },
+    {
+      "id": "pilot-63",
+      "side": "b",
+      "phase": "middlegame",
+      "opponent": "plain",
+      "opening": "a5db50913acb820ac369dbff2715f1c88826aa1fa0909eb8a3ae980a61ee2a7a",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-63/decision.json",
+      "replaySeed": 1867424123
+    },
+    {
+      "id": "pilot-38",
+      "side": "b",
+      "phase": "opening",
+      "opponent": "candidate",
+      "opening": "aa61362df0996ab516a644d7293800978ac19dc94a388f170e2bd35b053204dc",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-38/decision.json",
+      "replaySeed": 1867424124
+    },
+    {
+      "id": "pilot-40",
+      "side": "b",
+      "phase": "opening",
+      "opponent": "candidate",
+      "opening": "975373c962cc674a9d8e7e9d2024e88d2c60f3457de7a3e9e21533bc00fd5186",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-40/decision.json",
+      "replaySeed": 1867424125
+    },
+    {
+      "id": "pilot-43",
+      "side": "b",
+      "phase": "opening",
+      "opponent": "candidate",
+      "opening": "34909441b7cdf39d7e681c74dd739fe667421e6835d8d361fa282e5aad1194d6",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-43/decision.json",
+      "replaySeed": 1867424126
+    },
+    {
+      "id": "pilot-37",
+      "side": "b",
+      "phase": "opening",
+      "opponent": "candidate",
+      "opening": "dfe9eeff8f4130c5bcba4062d5840837ff76efcf28736caa36e2e477a18d728e",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-37/decision.json",
+      "replaySeed": 1867424127
+    },
+    {
+      "id": "pilot-58",
+      "side": "b",
+      "phase": "opening",
+      "opponent": "plain",
+      "opening": "60f0f3da2d6ce9c988a9492058a85db1961bbbb99f059edc165719ac4cd0bb4e",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-58/decision.json",
+      "replaySeed": 1867424128
+    },
+    {
+      "id": "pilot-54",
+      "side": "b",
+      "phase": "opening",
+      "opponent": "plain",
+      "opening": "9c0003c88ff831630758d1d25b71c4c03b67419ae4d26c008db01b14f6cd97e6",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-54/decision.json",
+      "replaySeed": 1867424129
+    },
+    {
+      "id": "pilot-57",
+      "side": "b",
+      "phase": "opening",
+      "opponent": "plain",
+      "opening": "30711a062261703226881790b0977daaf7b2cebd46c5bf01503879e44f495b78",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-57/decision.json",
+      "replaySeed": 1867424130
+    },
+    {
+      "id": "pilot-55",
+      "side": "b",
+      "phase": "opening",
+      "opponent": "plain",
+      "opening": "ad4b8d982aa9c3fe4ab216ec91dcdd4228faece2668a824c1bfcf0a8889c7a44",
+      "input": "results/sketch5-v6-forced-pairs-2026-11-20-v1/pilot/pilot-55/decision.json",
+      "replaySeed": 1867424131
+    }
+  ],
+  "output": "results/local-v6-world-revision-2026-11-20-v1",
+  "clocks": "Private clocks replayed; prefix four fixed passes, focal search 32, snapshot after 4, 8 and 32 before settlement, fixed-work Mac, two lanes under compute slot",
+  "selection": "First four by SHA256(private-infoset-rank-v1/ + ID), in each opponent/phase/side cell, after excluding the four integration fixtures. Outcomes inaccessible to the scorer and are unused in selection or grading.",
+  "hypothesis": "Earlier within-root revisions in the relative value of the two leading moves should predict further revisions more effectively than the spread between root worlds. Uses two moves identified at pass 8 and fixes the private worlds and their pass-8 strategic weights throughout. Target absolute change of weighted mean gap from pass 8 to pass 32, in native utility units.",
+  "gate": "At least 24 of 32 positions yield a valid positive-mass comparison, all default-off native traces identical, top quarter by earlier within-world movement has >=3 later gap changes >=.05, mean absolute revision exceeds both the top quarter by cross-world spread and the all-origin mean by >=.02, and its rank correlation with revision is positive for each opponent style. A qualifying diagnostic only warrants fresh interventions with actual game points."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "local-private-event-search-2026-11-16-v1",
+  "output": "results/local-private-event-search-2026-11-16-v1",
+  "publicCorpus": "results/local-public-dynamics-corpus-2026-11-16-v1",
+  "interventions": "results/local-private-dynamics-corpus-2026-11-16-v1",
+  "expertProtocol": "benchmarks/plans/sketch5-elite-action-returns-2026-11-16-v1.json",
+  "query": "results/sketch5-elite-action-reference-2026-11-16-v1/choices.json",
+  "prior": "results/sketch5-public-prior-foundation-2026-11-12-v2/current-95110001.json",
+  "seeds": [
+    154010003,
+    154010021
+  ],
+  "batch": 48,
+  "steps": 768,
+  "window": 24,
+  "hidden": 64,
+  "maximumWorlds": 24,
+  "repliesPerWorld": 2,
+  "question": "Can a learned private-history player improve its first moves by planning through complete opponent responses with observable effects, at the same frozen network weights?",
+  "arms": "Two action-aware fits. Primary first seed. One matched action-blind fit on the first seed with the same observations and targets, all proposed-action inputs blank and no own-move projection. Do not choose a seed by validation results.",
+  "targets": "Four mutually exclusive observable events by our next decision: game ended; opponent captured one of our pieces; opponent changed the visible enemy pieces without a capture of ours; remaining responses. Project our own move, then train changes relative to this view for two private observations. Forecast per-event returns using the actual labels. Fit the direct move head from observed actions. All labels and action-conditioned inputs are separated.",
+  "training": "Equal draws from training public groups and matched branch groups, 768 batches each. Use only the public validation split for forecasting on 2048 fixed family-uniform turns. Public test split remains reserved.",
+  "selection": "On all 60 reserved expert origins select between the native first proposal and the frozen neural first proposal. Do not supply the expert move or payoff when choosing. Compare direct behavior, unsearched expected return, and planning on the same frozen weights. The second training seed checks sensitivity. Score unchanged choices on all positions; record zero-root and insufficient-support fallbacks.",
+  "planning": "Use up to 24 unique compatible native search boards in deterministic hash order, equal weight by board. Two common opponent quantiles per board and move, from a frozen policy receiving its own current view and legal menu. Exact game rules generate correlated observations and terminal outcomes. Score a live private successor using the expected value for the network's greedy legal follow-up, chosen solely from its private history. Aggregate by the four event classes with the network's private class probabilities, using the trained conditional value for a class absent from sampled futures. Direct control uses behavior probability in the same root menu. A uniform-world rollout is a second planning control. Record relative cost; no equal-time claim before timed games.",
+  "forecastGate": "Both action-aware fits must have lower mean marginal token log loss than smoothed copying (0.90 on the last observed token) and lower event log loss than the first-seed action-blind fit on the identical validation cases. No model selection.",
+  "decisionGate": "Primary learned planner changes at least 4 native choices, scores above native and direct policy against both independent defenders with positive game-family paired 95% lower bounds against native, and the secondary seed scores at least native on each. Both forecast and decision gates are needed for a 24 full-game screen. This is a branch decision test. No default promotion.",
+  "stopping": "Record one fit per arm, seal all 60 choices before fetching terminal returns. No strength games if a gate fails. Count all failed predictions, illegal moves, data or clock violations. No hidden board or opponent's actual private history in a decision."
+}

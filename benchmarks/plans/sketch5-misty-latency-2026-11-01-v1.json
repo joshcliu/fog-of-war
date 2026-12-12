@@ -1,0 +1,49 @@
+{
+  "id": "sketch5-misty-latency-trace-v1",
+  "createdAt": "2026-11-01T21:07:21.626263+00:00",
+  "output": "results/sketch5-misty-latency-2026-11-01-v1",
+  "manifest": "results/sketch5-misty-guarded-2026-11-01-v4/installation-manifest.json",
+  "seed": 1170101,
+  "cases": [
+    "benchmarks/misty_latency/private_cases/1161101-black.json",
+    "benchmarks/misty_latency/private_cases/1161101-white.json",
+    "benchmarks/misty_latency/private_cases/1161104-black.json"
+  ],
+  "perCaseTimeout": 300,
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "physicalCPUs": 2,
+    "gpus": 0,
+    "addressSpaceLimitGiB": 8,
+    "measuredVASGateGiB": 6,
+    "concurrency": 1,
+    "locks": "remote source lock and parent compute_slot",
+    "nice": 10
+  },
+  "hypothesis": "V4 emergencies cluster after evaluator restart; late clock failures may be unbounded work outside commit guards. Measure phases before choosing another repair.",
+  "procedure": "One frozen-V4 private-history replay percase underfreshseeds1170101-3. All recorded own observations, moves and clocks; no referee truth. Every own decision called, outputs never replace original moves. Instrument coarse phases,UCI startup/go/wait,selected native calls. Include timing overhead caveat; do not interpret changed moves as strength.",
+  "selection": "No candidate selection or games. Report largest phase times, evaluator restarts/errors, positive support and overshoots. Use causally specific evidence to preregister one next repair.",
+  "stopping": "Stop on runner/integrity/provenance failure; no trace rerolls. Timing overruns are measured outcomes. Frozen candidate and sources unchanged.",
+  "sourceReplaysSha256": {
+    "results/sketch5-misty-guarded-2026-11-01-v4/matches/safety-1161101-black/game/1161101-black.json": "3990c77906a9c268945650d91c836e407cf48c35bc05142f1e6dbba50f983f27",
+    "results/sketch5-misty-guarded-2026-11-01-v4/matches/safety-1161101-black/game/1161101-black-metrics.jsonl": "4e27ffdb5cb13008829ef8cd7e0e54bc354fe0b7f3f71f048f46a64b7d558b38",
+    "results/sketch5-misty-guarded-2026-11-01-v4/matches/safety-1161101-white/game/1161101-white.json": "0a1ebdb049e4f617e82f93878b060adced9beb96db6626fcaa21310ed7c78f12",
+    "results/sketch5-misty-guarded-2026-11-01-v4/matches/safety-1161101-white/game/1161101-white-metrics.jsonl": "d0813f1c16f5f9765273d6c2f77ab82a4143ec6fa84e2128b6dc4f7e0a516c28",
+    "results/sketch5-misty-guarded-2026-11-01-v4/matches/safety-1161104-black/game/1161104-black.json": "1649d4ca54c2df89a2214501a03da5b0318ebb23c51485a969993dd25f48b854",
+    "results/sketch5-misty-guarded-2026-11-01-v4/matches/safety-1161104-black/game/1161104-black-metrics.jsonl": "e1d1d8dc00343729aa9087ddfb7d736c2df75fdc08cd7e930507e813345079ab"
+  },
+  "expectedFilesSha256": {
+    "benchmarks/run_misty_latency_diagnostic.py": "5e166201ab0e027d83a46d29919a5e3717902821bdecbada69539926378091a6",
+    "benchmarks/misty_latency/trace.py": "f97dffce799ba3dc7287deaa8d6babf9d8bd4ac9584153dddcc8c2c9fe2edecf",
+    "benchmarks/misty_latency/private_cases/1161101-black.json": "f0220bb6effcb521930db9505a9f5335c08542d36e8bd648752aafb15ee7b9e9",
+    "benchmarks/misty_latency/private_cases/1161101-white.json": "b3006066977bef288299a4fda71ce4009312bcb93d43be6675098917231278a5",
+    "benchmarks/misty_latency/private_cases/1161104-black.json": "839cefe60699c3e5a438e100f1a54550ad24849be6fcd68d333e5a62a2827958",
+    "results/sketch5-misty-guarded-2026-11-01-v4/installation-manifest.json": "613abed86fdf765924f606f813e83ada5de3205bb6b9c0f05936c01a5984a535"
+  }
+}

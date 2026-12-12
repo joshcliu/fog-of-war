@@ -1,0 +1,25 @@
+{
+  "id": "arena-route-early-roots-2026-11-28-v1",
+  "registeredAt": "2026-11-28",
+  "question": "When Fogitos v7 searches six seconds on its first twenty moves, does it score more points if those searches also sample three times as many compatible boards?",
+  "rationale": "Interim: early-time settings scored about 58% against 44% for their control at 265 of 600 games; that study (arena-route-search-schedule-2026-11-27-v1) was then stopped for capacity and is interim only. v7 always samples 32 boards, so extra time only deepens the search on the same 32. Its defence against unseen king attacks degrades as the number of compatible boards grows (lost at once: 15% under 100 boards, 35% at 100-10k, 52% at 10k-1M), which points at sampling.",
+  "intervention": "Same binary in both arms (v7-combo2): six-second searches on own moves 1-20 and the own-king risk term. The treatment also sets the search's target to 96 sampled boards on those twenty moves.",
+  "releaseSha256": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/v7-combo2",
+  "arms": {
+    "early6king": {"env": {"FOW_SEARCH_CAP_EARLY": "6", "FOW_SEARCH_EARLY_TURNS": "20", "FOW_LAYER": "1", "FOW_LAYER_KING": "1", "FOW_LAYER_ATTACK": "0"}},
+    "early6king96": {"env": {"FOW_SEARCH_CAP_EARLY": "6", "FOW_SEARCH_EARLY_TURNS": "20", "FOW_ROOTS_EARLY": "96", "FOW_LAYER": "1", "FOW_LAYER_KING": "1", "FOW_LAYER_ATTACK": "0"}}
+  },
+  "opponent": "The unmodified frozen v7 archive, original binary, in every game.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/v7-stock",
+  "pairsPerArm": 100,
+  "firstSeed": 2711700001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in both arms. Natural starts. Fresh seeds.",
+  "clock": [180, 2],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores on Sketch5 CPUs 0-63,128-191.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "stoppingRule": "Play all 400 games; arms interleaved by pair.",
+  "reading": "Compare early6king96 with early6king on the same seed pairs; report sampled boards actually reached per search, time per search and forfeits.",
+  "limits": "No rebuild control here; early6king is the reference and also runs in arena-route-combo-2026-11-28-v1. Sketch5 cores are faster than the arena's."
+}

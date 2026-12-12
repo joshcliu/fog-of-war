@@ -1,0 +1,77 @@
+{
+  "reader": ".build/local-v7-shadow-reader-20261127-v2/brain",
+  "brain": "results/local-v7-alias-attack-private-replay-2026-11-27-v1/parent/brain",
+  "engine": "results/arena-openings-v1/reference/assets/stockfish14",
+  "model": "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model",
+  "id": "local-v7-short-attack-best-response-2026-11-27-v1",
+  "output": "results/local-v7-short-attack-best-response-2026-11-27-v1",
+  "depth": 8,
+  "proposals": 36,
+  "proposalPerOpener": 6,
+  "width": 12,
+  "perOpener": 3,
+  "perStream": 4,
+  "maxTables": 4,
+  "selectSeeds": 12,
+  "testSeeds": 24,
+  "selectionStart": 3414000001,
+  "testStart": 3417000001,
+  "orderSeed": 752572,
+  "bootstrapSeed": 752573,
+  "discovery": [
+    {
+      "seat": 0,
+      "first": null,
+      "seed": 3412000001
+    },
+    {
+      "seat": 0,
+      "first": null,
+      "seed": 3412002049
+    },
+    {
+      "seat": 1,
+      "first": "e2e4",
+      "seed": 3412004097
+    },
+    {
+      "seat": 1,
+      "first": "d2d4",
+      "seed": 3412006145
+    },
+    {
+      "seat": 1,
+      "first": "c2c4",
+      "seed": 3412008193
+    }
+  ],
+  "hypothesis": "A short attacking sequence can induce a recurring v7 defense that loses its king. A table indexed by the attacker\u2019s exact private observation and actual move history can reuse such a sequence prospectively.",
+  "discoveryDesign": "Simulate from the ordinary initial board. Black discovery covers three White first moves. Only the offline line generator sees the simulated board. The defender replays only its own complete observation and move history, at four rounds and a synthetic 180s bank. Rank legal attacker branches by pressure around the king and material; keep diverse opening moves. Admit only referee-confirmed King capturable wins by the eighth attacking move. Merge discovered choices only if all shared private keys agree. Unknown histories use ordinary v7.",
+  "selection": "For each eligible seat, compare up to four frozen tables plus ordinary play on 12 fresh natural-start game seeds. Both sides freely choose actual moves. No prescribed opponent choices. Require at least 2 extra terminal points and at least 2 new early wins with a recorded policy change on seeds where ordinary play did not win early. An early win ends with King capturable by ply 16 as White or 17 as Black. Rank qualified tables by points, new early wins, then stable index. Use ordinary v7 for an unqualified seat. Stop if neither seat qualifies.",
+  "evaluation": "Freeze the two-color policy and its SHA before a 24-seed natural-start assessment. In each block, each seat plays both the specialist and native control against ordinary release-source v7 with matched role seeds. Require >=60% candidate points, positive lower bound of a 95% paired seed-block bootstrap against control and >=8 changed candidate games. Report W/D/L per color. These are Mac four-round development games with elapsed time charged at 180+2. Fully timed Linux and independent fresh openings are necessary for the 85% goal.",
+  "resources": "Two local lanes under the shared compute lock. No retries. Stop for worker errors, forfeits, hash or private replay mismatches. Preserve partial records.",
+  "pins": {
+    ".build/local-v7-shadow-reader-20261127-v2/brain": "6a6de5740b5ca54f062b6c1b2bc48141aa3fc39bdb305b6a8921e5dcd2160c17",
+    "benchmarks/greek_gift_model/expert_choice_study.py": "9d12e0c58ec735e5436c74d93060a2342c8687925b2c19322bfeac2e3faf485f",
+    "benchmarks/overflow_fork/family.py": "2190327f9c7d1cddc5b21522c0c2fe0addd2cc5c35dd1a511f772419f3075aa0",
+    "benchmarks/plans/local-v7-white-hidden-knight-continuations-2026-11-27-v1.json": "a4101575a04597caa7d7543f24745c6736f98769cf7cba5468b2e8c939f3e259",
+    "benchmarks/v5_deadline_reserve/player.py": "75e573f90c495459b8f3d0c8bcaabb9b37b05aa8f2e89aaa6a8d1caa9b64fed0",
+    "benchmarks/v6_live_forks/controller.py": "94419385acce326c232f0f91b189348133836e4baefd50056930384c57026564",
+    "benchmarks/v6_live_forks/family.py": "fc6a2d95be5974985a0212e44b68cc2d87379651b6f8e094edbc91e16d5703cf",
+    "benchmarks/v7_alias_attack/local_check.py": "736ec31f90045eb503e7dc39c6b5c8fdd1ee6bbe8730c80e1299ea0efe895b7c",
+    "benchmarks/v7_opening_best_response/attack_line_study.py": "3762c87f9f4de6fe1ec2a7d0eb94c9078492cef0199a364ff9a65b896e99fbd0",
+    "benchmarks/v7_opening_best_response/attack_lines.py": "8e86b4db9adcd760a8e456b6b6513877a7a12e56a128753cebc8e7c957f3a81d",
+    "benchmarks/v7_opening_best_response/build_player.py": "728969f27df78c582fa76b3f9e358c44a45f3f238a1e83340286dc8ecc5b2d13",
+    "benchmarks/v7_opening_best_response/policy.py": "23a624d8eb12b44719431cc482fd6fe8e0b55e786e46b9b8ca59a32f10a87da2",
+    "benchmarks/v7_opening_best_response/review.py": "3d5a3a3f51f2ca594cc850042eda61e84d689db6e8d1fbc09510988cc0bf1cfa",
+    "benchmarks/v7_opening_best_response/study.py": "7ac4d2ac4109119ed1ecb5bedf8fca3c41f6d31253ef7417b3da1c1116cf6a8d",
+    "benchmarks/v7_opening_best_response/verify_player.py": "96098518573bb4bdab283ddd3baece3107b84c87ca47a22873918352947894f2",
+    "dist/fogitos-v7-tactical32.zip": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258",
+    "results/arena-openings-v1/reference/assets/stockfish14": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7",
+    "results/local-v7-alias-attack-private-replay-2026-11-27-v1/parent/brain": "14b4db3dc4ff3a2b1d6ba3872724433476f9f7086de17b5b10d5e67424d8a8d8",
+    "results/local-v7-same-seed-private-history-reproducibility-2026-11-27.json": "4b6ddf3e2077b9d502bf2b9c1501a399f2e71bc0ac3137ea1cbdef3f6a87436a",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model/0.npz": "430364bd44217dc6ec5fdbf24b6b7d2ce55b02c81c52b95ac90f0b66ff6d71a0",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model/1.npz": "d10d54f560b08b2fd8f2a4b109b1ec9e7d9cb112caa8a30858b6d22ac2c46002",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be"
+  }
+}

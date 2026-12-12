@@ -1,0 +1,733 @@
+{
+  "id": "sketch5-followup-oracle-2026-11-18-v1",
+  "output": "results/sketch5-followup-oracle-2026-11-18-v1",
+  "model": "results/local-full-menu-search-fit-2026-11-16-v1/player.json",
+  "workers": 24,
+  "resources": {
+    "maximumWorkers": 12
+  },
+  "cases": [
+    {
+      "id": "population-659117102-black",
+      "group": "forecast",
+      "seed": 659117102,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117102-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 g1f3 g8f6 f1e2 d5d6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117102-black/game/replay.json"
+    },
+    {
+      "id": "population-659117102-white",
+      "group": "forecast",
+      "seed": 659117102,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117102-white/game/opponent.jsonl",
+      "opening": "e2e4 c7c6 d2d4 d7d5 e4e5 c8d7 b1c3 g7g6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117102-white/game/replay.json"
+    },
+    {
+      "id": "population-659117103-black",
+      "group": "forecast",
+      "seed": 659117103,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117103-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 g8f6 b1c3 g7g6 d2d4 c7c6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117103-black/game/replay.json"
+    },
+    {
+      "id": "population-659117103-white",
+      "group": "forecast",
+      "seed": 659117103,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117103-white/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 g8f6 b1c3 g7g6 g1f3 c7c6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117103-white/game/replay.json"
+    },
+    {
+      "id": "population-659117104-black",
+      "group": "forecast",
+      "seed": 659117104,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117104-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 b1c3 d5d8",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117104-black/game/replay.json"
+    },
+    {
+      "id": "population-659117104-white",
+      "group": "forecast",
+      "seed": 659117104,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117104-white/game/opponent.jsonl",
+      "opening": "e2e4 e7e6 g1f3 g8f6 b1c3 c7c5 d2d4 c5d4",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117104-white/game/replay.json"
+    },
+    {
+      "id": "population-659117106-black",
+      "group": "forecast",
+      "seed": 659117106,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117106-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 b8c6 c2c3 d5d7",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117106-black/game/replay.json"
+    },
+    {
+      "id": "population-659117106-white",
+      "group": "forecast",
+      "seed": 659117106,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117106-white/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 c8f5 c1e3 d5d7",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117106-white/game/replay.json"
+    },
+    {
+      "id": "population-659117107-black",
+      "group": "forecast",
+      "seed": 659117107,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117107-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 b1c3 d5e6 f1e2 e6g6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117107-black/game/replay.json"
+    },
+    {
+      "id": "population-659117107-white",
+      "group": "forecast",
+      "seed": 659117107,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117107-white/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 b1c3 d5d8 d1e2 b8c6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117107-white/game/replay.json"
+    },
+    {
+      "id": "population-659117108-black",
+      "group": "forecast",
+      "seed": 659117108,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117108-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 b8c6 c2c3 d5d7",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117108-black/game/replay.json"
+    },
+    {
+      "id": "population-659117108-white",
+      "group": "forecast",
+      "seed": 659117108,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117108-white/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 g8f6 b1c3 g7g6 g1f3 c7c6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117108-white/game/replay.json"
+    },
+    {
+      "id": "population-659117110-black",
+      "group": "forecast",
+      "seed": 659117110,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117110-black/game/opponent.jsonl",
+      "opening": "e2e4 c7c6 d2d4 d7d5 e4e5 c8f5 b1c3 f5g6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117110-black/game/replay.json"
+    },
+    {
+      "id": "population-659117110-white",
+      "group": "forecast",
+      "seed": 659117110,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117110-white/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 b1c3 d5d8 g1e2 b8c6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117110-white/game/replay.json"
+    },
+    {
+      "id": "population-659117112-black",
+      "group": "forecast",
+      "seed": 659117112,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117112-black/game/opponent.jsonl",
+      "opening": "e2e4 c7c6 d2d4 d7d5 e4e5 b8d7 b1c3 g7g6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117112-black/game/replay.json"
+    },
+    {
+      "id": "population-659117112-white",
+      "group": "forecast",
+      "seed": 659117112,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117112-white/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 f1e2 d5e6 g1f3 g7g6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117112-white/game/replay.json"
+    },
+    {
+      "id": "population-659117113-black",
+      "group": "forecast",
+      "seed": 659117113,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117113-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 g8f6 b1c3 g7g6 g1f3 c7c6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117113-black/game/replay.json"
+    },
+    {
+      "id": "population-659117113-white",
+      "group": "forecast",
+      "seed": 659117113,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117113-white/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 e7e5 g1e2 d5d6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117113-white/game/replay.json"
+    },
+    {
+      "id": "population-659117115-black",
+      "group": "forecast",
+      "seed": 659117115,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117115-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 b8c6 g1f3 d5d8",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117115-black/game/replay.json"
+    },
+    {
+      "id": "population-659117115-white",
+      "group": "forecast",
+      "seed": 659117115,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117115-white/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 c1e3 d5d8",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117115-white/game/replay.json"
+    },
+    {
+      "id": "population-659117116-black",
+      "group": "forecast",
+      "seed": 659117116,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117116-black/game/opponent.jsonl",
+      "opening": "e2e4 c7c6 d2d4 d7d5 e4e5 g7g6 b1c3 a7a5",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117116-black/game/replay.json"
+    },
+    {
+      "id": "population-659117116-white",
+      "group": "forecast",
+      "seed": 659117116,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117116-white/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 d5e6 c1e3 g8f6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117116-white/game/replay.json"
+    },
+    {
+      "id": "population-659117117-black",
+      "group": "forecast",
+      "seed": 659117117,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117117-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 b8c6 b1c3 d5d7",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117117-black/game/replay.json"
+    },
+    {
+      "id": "population-659117117-white",
+      "group": "forecast",
+      "seed": 659117117,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117117-white/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 d5c6 c1e3 b8d7",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117117-white/game/replay.json"
+    },
+    {
+      "id": "population-659117119-black",
+      "group": "forecast",
+      "seed": 659117119,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117119-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 d5d8 c1e3 g8f6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117119-black/game/replay.json"
+    },
+    {
+      "id": "population-659117119-white",
+      "group": "forecast",
+      "seed": 659117119,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117119-white/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 b1c3 d5d7 f1e2 g8f6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117119-white/game/replay.json"
+    },
+    {
+      "id": "population-659117120-black",
+      "group": "forecast",
+      "seed": 659117120,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117120-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 e7e6 d5e6 d8e7 f1c4 c8e6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117120-black/game/replay.json"
+    },
+    {
+      "id": "population-659117120-white",
+      "group": "forecast",
+      "seed": 659117120,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117120-white/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 f1e2 d5d6 g1f3 d6d7",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117120-white/game/replay.json"
+    },
+    {
+      "id": "population-659117121-black",
+      "group": "forecast",
+      "seed": 659117121,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117121-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 g8f6 g1f3 g7g6 b1c3 c7c6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117121-black/game/replay.json"
+    },
+    {
+      "id": "population-659117121-white",
+      "group": "forecast",
+      "seed": 659117121,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117121-white/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 f1e2 d5d7 g1f3 g8f6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117121-white/game/replay.json"
+    },
+    {
+      "id": "population-659117122-black",
+      "group": "forecast",
+      "seed": 659117122,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117122-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 d5d6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117122-black/game/replay.json"
+    },
+    {
+      "id": "population-659117122-white",
+      "group": "forecast",
+      "seed": 659117122,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117122-white/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 f1e2 d5f5 g1f3 b8c6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117122-white/game/replay.json"
+    },
+    {
+      "id": "population-659117123-black",
+      "group": "forecast",
+      "seed": 659117123,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117123-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 c2c3 d5d8",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117123-black/game/replay.json"
+    },
+    {
+      "id": "population-659117123-white",
+      "group": "forecast",
+      "seed": 659117123,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117123-white/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 b1c3 d5d8",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117123-white/game/replay.json"
+    },
+    {
+      "id": "population-659117124-black",
+      "group": "forecast",
+      "seed": 659117124,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117124-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 g8f6 b1c3 g7g6 g1f3 c7c6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117124-black/game/replay.json"
+    },
+    {
+      "id": "population-659117124-white",
+      "group": "forecast",
+      "seed": 659117124,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117124-white/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 e7e6 g1f3 b8d7",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117124-white/game/replay.json"
+    },
+    {
+      "id": "population-659117125-black",
+      "group": "forecast",
+      "seed": 659117125,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117125-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 b1c3 d5e6 f1e2 e6g6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117125-black/game/replay.json"
+    },
+    {
+      "id": "population-659117125-white",
+      "group": "forecast",
+      "seed": 659117125,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117125-white/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 b1c3 d5d8 d1e2 b8c6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117125-white/game/replay.json"
+    },
+    {
+      "id": "population-659117127-black",
+      "group": "forecast",
+      "seed": 659117127,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117127-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 e7e5 c2c3 d5d6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117127-black/game/replay.json"
+    },
+    {
+      "id": "population-659117127-white",
+      "group": "forecast",
+      "seed": 659117127,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117127-white/game/opponent.jsonl",
+      "opening": "e2e4 c7c6 d2d4 d7d5 e4d5 c6d5 c1f4 g8f6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117127-white/game/replay.json"
+    },
+    {
+      "id": "population-659117128-black",
+      "group": "forecast",
+      "seed": 659117128,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117128-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 b1c3 d5e6 f1e2 e6g6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117128-black/game/replay.json"
+    },
+    {
+      "id": "population-659117128-white",
+      "group": "forecast",
+      "seed": 659117128,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117128-white/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 c8f5 b1c3 d5d8",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117128-white/game/replay.json"
+    },
+    {
+      "id": "population-659117129-black",
+      "group": "forecast",
+      "seed": 659117129,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117129-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d1e2 d5d7 b1c3 e7e6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117129-black/game/replay.json"
+    },
+    {
+      "id": "population-659117129-white",
+      "group": "forecast",
+      "seed": 659117129,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117129-white/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 f1e2 d5e6 g1f3 e6f5",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117129-white/game/replay.json"
+    },
+    {
+      "id": "population-659117130-black",
+      "group": "forecast",
+      "seed": 659117130,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117130-black/game/opponent.jsonl",
+      "opening": "e2e4 g8f6 d2d4 c7c6 b1c3 a7a5 f1d3 d7d5",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117130-black/game/replay.json"
+    },
+    {
+      "id": "population-659117130-white",
+      "group": "forecast",
+      "seed": 659117130,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117130-white/game/opponent.jsonl",
+      "opening": "e2e4 c7c6 d2d4 d7d5 e4e5 d8a5 b1c3 c8f5",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117130-white/game/replay.json"
+    },
+    {
+      "id": "population-659117131-black",
+      "group": "forecast",
+      "seed": 659117131,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117131-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 b8c6 g1f3 e7e6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117131-black/game/replay.json"
+    },
+    {
+      "id": "population-659117131-white",
+      "group": "forecast",
+      "seed": 659117131,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117131-white/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 e7e6 g1f3 d5d8",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117131-white/game/replay.json"
+    },
+    {
+      "id": "population-659117132-black",
+      "group": "forecast",
+      "seed": 659117132,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117132-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 g1f3 c8g4 f1e2 d5d8",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117132-black/game/replay.json"
+    },
+    {
+      "id": "population-659117132-white",
+      "group": "forecast",
+      "seed": 659117132,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117132-white/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 g1f3 b8c6 f1e2 d5f5",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117132-white/game/replay.json"
+    },
+    {
+      "id": "population-659117133-black",
+      "group": "forecast",
+      "seed": 659117133,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117133-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 g1f3 d5d8 f1e2 c7c5",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117133-black/game/replay.json"
+    },
+    {
+      "id": "population-659117133-white",
+      "group": "forecast",
+      "seed": 659117133,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117133-white/game/opponent.jsonl",
+      "opening": "e2e4 c7c6 g1f3 d7d5 e4d5 c6d5 d2d4 b8c6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117133-white/game/replay.json"
+    },
+    {
+      "id": "population-659117135-black",
+      "group": "forecast",
+      "seed": 659117135,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117135-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 g1f3 c8g4 f1e2 d5f5",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117135-black/game/replay.json"
+    },
+    {
+      "id": "population-659117135-white",
+      "group": "forecast",
+      "seed": 659117135,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117135-white/game/opponent.jsonl",
+      "opening": "e2e4 c7c6 g1f3 d7d5 e4d5 c6d5 d2d4 b8c6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117135-white/game/replay.json"
+    },
+    {
+      "id": "population-659117138-black",
+      "group": "forecast",
+      "seed": 659117138,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117138-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 e7e6 f1b5 c7c6 d5c6 b8c6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117138-black/game/replay.json"
+    },
+    {
+      "id": "population-659117138-white",
+      "group": "forecast",
+      "seed": 659117138,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117138-white/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 g1e2 d5e6 b1c3 g8f6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117138-white/game/replay.json"
+    },
+    {
+      "id": "population-659117140-black",
+      "group": "forecast",
+      "seed": 659117140,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117140-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 b1c3 d5d8",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117140-black/game/replay.json"
+    },
+    {
+      "id": "population-659117140-white",
+      "group": "forecast",
+      "seed": 659117140,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117140-white/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 b8c6 c1e3 d5d7",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117140-white/game/replay.json"
+    },
+    {
+      "id": "population-659117142-black",
+      "group": "forecast",
+      "seed": 659117142,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117142-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 d5e6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117142-black/game/replay.json"
+    },
+    {
+      "id": "population-659117142-white",
+      "group": "forecast",
+      "seed": 659117142,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117142-white/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 d5e6 c1e3 g8f6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117142-white/game/replay.json"
+    },
+    {
+      "id": "population-659117144-black",
+      "group": "forecast",
+      "seed": 659117144,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117144-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 e7e6 g1f3 d5d8",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117144-black/game/replay.json"
+    },
+    {
+      "id": "population-659117144-white",
+      "group": "forecast",
+      "seed": 659117144,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117144-white/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 g1f3 d5d7 f1e2 b8c6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117144-white/game/replay.json"
+    },
+    {
+      "id": "population-659117145-black",
+      "group": "forecast",
+      "seed": 659117145,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117145-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 c8f5 c2c3 e7e6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117145-black/game/replay.json"
+    },
+    {
+      "id": "population-659117145-white",
+      "group": "forecast",
+      "seed": 659117145,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117145-white/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 b1c3 d5e6 d1e2 g7g6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117145-white/game/replay.json"
+    },
+    {
+      "id": "population-659117146-black",
+      "group": "forecast",
+      "seed": 659117146,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117146-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 c8g4",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117146-black/game/replay.json"
+    },
+    {
+      "id": "population-659117146-white",
+      "group": "forecast",
+      "seed": 659117146,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117146-white/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 e7e5 g1e2 d5d6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117146-white/game/replay.json"
+    },
+    {
+      "id": "population-659117147-black",
+      "group": "forecast",
+      "seed": 659117147,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117147-black/game/opponent.jsonl",
+      "opening": "e2e4 c7c6 d2d4 d7d5 e4e5 c8f5 b1c3 d8d7",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117147-black/game/replay.json"
+    },
+    {
+      "id": "population-659117147-white",
+      "group": "forecast",
+      "seed": 659117147,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117147-white/game/opponent.jsonl",
+      "opening": "e2e4 c7c6 d2d4 d7d5 e4e5 a7a5 c2c3 a5a4",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117147-white/game/replay.json"
+    },
+    {
+      "id": "population-659117148-black",
+      "group": "forecast",
+      "seed": 659117148,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117148-black/game/opponent.jsonl",
+      "opening": "e2e4 d7d5 e4d5 g8f6 c2c4 c7c6 b1c3 g7g6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117148-black/game/replay.json"
+    },
+    {
+      "id": "population-659117148-white",
+      "group": "forecast",
+      "seed": 659117148,
+      "trace": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117148-white/game/opponent.jsonl",
+      "opening": "e2e4 c7c6 g1f3 d7d5 e4d5 c6d5 d2d4 a7a6",
+      "replay": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117148-white/game/replay.json"
+    }
+  ],
+  "selection": "results/sketch5-private-followup-rollout-2026-11-18-v1/forecasts.json",
+  "hashes": {
+    "benchmarks/exchange_choice/followup_rollout.py": "68aaf0ab3b53ffe4a8121370f7d5662a2565bf3c6c25b05a94090d0447b8b4f1",
+    "benchmarks/exchange_choice/register_followup.py": "fec7f7bc5704ebcbc542691c4fcb9245ed8121368b6df5bc113114d4de365fba",
+    "benchmarks/exchange_choice/terminal_rules_audit.py": "4fd7609ea192c998e7c85b518cf6838aa04ce1bf7d679ef853cb80721edaafa0",
+    "benchmarks/exchange_choice/learned_choice.py": "f8a4405b37623aa1fd26b3f9e5ad5ee7fd0d10e597d2cb17b12a3d32a32c3058",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continuation_value/study_v3.py": "d265039dcf3edc0be1325fb77266920496fa392bef35dd802a44363c77b217df",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "research/full_menu_player.py": "70713b2cc33565e81b0d408f34c6ce74a538715616e97147e048224b53c536f9",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a",
+    "results/local-full-menu-search-fit-2026-11-16-v1/player.json": "9106a04d564381e3e876ea75429783dc1a79f6e710529260f991814b4cfb5bf1",
+    "benchmarks/plans/sketch5-exchange-choice-2026-11-18-v1.json": "2998789cf73e413faffc2b515e5cdadcd444695917b33846280539e063eae442",
+    "benchmarks/plans/sketch5-full-menu-release-2026-11-17-v1.json": "a3458ab43ccc75d61715b79be0b3b1b60368a56b35dd7099e1f96301047aec1f",
+    "benchmarks/exchange_choice/followup_oracles.py": "39060aaa4bea1c61685281b2821c662f715667c356137e81ab6d29947d0f2957",
+    "benchmarks/plans/sketch5-private-followup-rollout-2026-11-18-v1.json": "e95f511b01cdaae1d3cf8e7f668f6aee12acf348bc02ccd19096bad0baaff5c5"
+  },
+  "remoteHashes": {
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117102-black/game/opponent.jsonl": "9e7c31a3e3e68e5ace42c1ce4e113b052c8226bee4ec83d74e96346946b976c9",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117102-black/game/replay.json": "a668d228091cfc6fb63a52ffabcd58a29dcc7ec1f8592bd36fb4b3e9286ac97d",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117102-white/game/opponent.jsonl": "e31e2751a172a7e9c1c973afef162df18a470465e98d1a3028ea3b7b519f2dd0",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117102-white/game/replay.json": "f651bee39da866f6bf42da031113c9b2ed48958866cc825da54a2f9c3ba52feb",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117103-black/game/opponent.jsonl": "463f60b6807c17c61002de98e088633b82f7c1916c19d5dd09f0c70270ff045a",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117103-black/game/replay.json": "5bb7acd848f09f4a37ee22752acc4dd8d437cfe47f0140fa7687de4d962341e3",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117103-white/game/opponent.jsonl": "da336fb79390f648c1cc75f0d12a724fdf5f492f473dcc63b91962e7f52c4f49",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117103-white/game/replay.json": "8f744ed0f99a528e46dfa32b5d8f0182b209c80357dee853163e3c3837d21f50",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117104-black/game/opponent.jsonl": "626bc9ce8e1989b793602ac384414413bcea9c92159fc137a7957453a271d1aa",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117104-black/game/replay.json": "6b4d0e01ca22e09d9c89a011b087bea23454ff1962c5662896e3db76549397a3",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117104-white/game/opponent.jsonl": "859408072edb09ec310cbff1177b22497ecd68ddc7d0df64d57837b950eb3007",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117104-white/game/replay.json": "040a06e4da8aff4119e2015219a10a0363dd63cf0a061c43056bcde7fc40e723",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117106-black/game/opponent.jsonl": "18344a63689d85a4b457ad8a1ab3ac1aad1260cc9361b04f94fcc9ab817e781a",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117106-black/game/replay.json": "75ce38c6cc77fde3aaa7a343ada30ece25575bb2bcdcb7b0ea41bf513f8c51c3",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117106-white/game/opponent.jsonl": "33f1dd6fc13f3221a61a3ffb79fa40c40f2d7585baff38360eb3d95754736e8e",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117106-white/game/replay.json": "e95934068d42d272128fb2eb2f5bdbc32e3773bc87c46c32b5cc3a4f06ca708f",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117107-black/game/opponent.jsonl": "fed7fb5767149cfed4f813fef1d3c6ba76bba249b831c107094c66198458b162",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117107-black/game/replay.json": "a86e0c8b7cbab2f4d2f849b966bf83d788e5f2358ffcfb78aba547a5dac55f69",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117107-white/game/opponent.jsonl": "8712e88ff9f089c3497905052c6045a4611a1241be65c5fbee1eaaa346068538",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117107-white/game/replay.json": "b365ffc13c96993b19781f0625d557d7574145d6ed6b4c6010355bc7016542c7",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117108-black/game/opponent.jsonl": "dbdace0e8310ee181038ebcf81f32f8f4c40a19d7023ecab37730dcb0ed581e7",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117108-black/game/replay.json": "ffa51b5a951cdc79632298fa153d96f3f48f4ce38776fde76e9638419c68d848",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117108-white/game/opponent.jsonl": "50617f7d153ed10230615b22a5f694e4a0b0983c420f2a98a79120607cff1c52",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117108-white/game/replay.json": "3d0084e521afd174980332a5d3c452ae562e6a05b9e85ef6574a4e52a4a13bef",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117110-black/game/opponent.jsonl": "107454de29cb59f52e192a114f0804fd9401203ab3f583173c0247ecd7e4955f",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117110-black/game/replay.json": "f9865ecf5e49b598fa0627a3b1370541342f6a97173c339d6ba4d97e61da055d",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117110-white/game/opponent.jsonl": "6ccc8cc9df6979c53bc7ef167c6747c78d7072e8e9c1e54bfec142ef8f2ade05",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117110-white/game/replay.json": "5dcb90ad22fb1a4d298542bc8e2845c70d01dfd98010c696cc66f8f606f6afcc",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117112-black/game/opponent.jsonl": "428cce41541f3b0e8bdda6bcf2890f0c6cb4df8c5b7ce48b872a36f1cc8b7197",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117112-black/game/replay.json": "0041e65f47853d7ff23496d0f01887b5b49e92c98c8325b544d186bbc09386c2",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117112-white/game/opponent.jsonl": "2013edca9a9ce25a97e45f1b540fb25194bc9edc948aadfb62d990c21cb12bef",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117112-white/game/replay.json": "9d071c7c8e58a543d78a6b0bfc9742069d91c23cf66df8f7906c4aecf15e0318",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117113-black/game/opponent.jsonl": "621c8ddbe37eadbf41535ac758165c524f1a0e9cea57402b0d6eca18421b95f0",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117113-black/game/replay.json": "aea10785e4361969204b1298d6f51267a401076d3d634f5123826e8ccced3c03",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117113-white/game/opponent.jsonl": "f14264235fcdf2d9bd62db67e8cc6df694957e54c9aeca0f00d2e064bda14173",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117113-white/game/replay.json": "edb62a6a97c169c9848ac3c7628698fc67674665442f1d79ce17628da8d0c579",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117115-black/game/opponent.jsonl": "5905dfd7aafafe519b6c01be3a5084a0fb3a654016db3f57c1995cd26d77dc64",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117115-black/game/replay.json": "51838bdbd0e25b94a08471dadf27421124cc0d717b48bc49d09cb50d32f58767",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117115-white/game/opponent.jsonl": "41be4b00cfb905342e92af3fb0e3bde6e68a5cab9fc4c496be8701724aa3a535",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117115-white/game/replay.json": "aa2ba7b6ec90ea855c9ae146eaa72e0bf1896118e2e392c676509306c2f23657",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117116-black/game/opponent.jsonl": "2a98a6c7c8dd4805d8ff4ba46250f4ca8aceb2d60a54e71014fc4672aba9a98f",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117116-black/game/replay.json": "3b64126e1233c2465e168a84ae6c6ce8765f4ccc4cad5addf48ef7ef3df4befd",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117116-white/game/opponent.jsonl": "c4b76aafae425bb79babc7c22153d43c247a8ea8ffad29dc7bf9d9430ba39c26",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117116-white/game/replay.json": "68ec7aaeeb33c496fae22823dead54eb5592fea44d50b0a966a90429d4f833f2",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117117-black/game/opponent.jsonl": "06e3078e8468dc6d6feb39795e757ec8cc9ab185475860fd577ceaac5634cc95",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117117-black/game/replay.json": "12651dfc725f762960bbcacc9648ade9f89f70766532c652016353e49d1ed520",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117117-white/game/opponent.jsonl": "e20c00fe349acc617fcaff0f542c17bdc3e8b40d3452f084e46e8dfe99276a24",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117117-white/game/replay.json": "9976fcf87c39de9ac71dee5509e4ac7fa569402702f001915e5f58e5bc98d031",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117119-black/game/opponent.jsonl": "995f54bbf24fd825973fb989bad111297217a757158d8506cc38de1eaba7b5da",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117119-black/game/replay.json": "878c241ab7750ec202e1acee921b2591c0626e0801e715be053306914f122ea9",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117119-white/game/opponent.jsonl": "111ed961da000a286a779d44757b3161de1cf052b1b3f15de435f8d3e8d6f83a",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117119-white/game/replay.json": "ee03d5fe2d4cf7121b164bdebc455c43ca4706c78d6f78138aea08d25b657cfe",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117120-black/game/opponent.jsonl": "15f45d2ba6284d746be65cc30ce8bb59f44409fb889db68482d04eba1fd3116b",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117120-black/game/replay.json": "f9963a68d5253ebf9fb3f66eb16e99be31cb7a7a910d5290a77a5f97b396ce18",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117120-white/game/opponent.jsonl": "ce2c50945e3392ce8d27f4050896e9172ecf0aa190b93ad7176a07b39637393d",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117120-white/game/replay.json": "02f401fac0f3d26c76a663183ca7fe89b6941cd5c518e6ec133ecb6d1d8069e9",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117121-black/game/opponent.jsonl": "258a70de70975cceab8a95f9bc986dff5b3ba56e04ac11065a3b77dac903ecc9",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117121-black/game/replay.json": "28708c241bd548b20c178a2aee80e0697b7ae6eecb0ec3a797308c5872d40911",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117121-white/game/opponent.jsonl": "256f7b05fcafa0ce50994599390936cf5a3a8bcf47c5d77e9084e2e5a23eb7ae",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117121-white/game/replay.json": "78aa782d96c2a99dad3b8675494b88071e225bb203e84abbf2e0651aeac468a3",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117122-black/game/opponent.jsonl": "ed0988f62ea392592246750b9bfe86330c6c99d38dbd98113d5dffaa220948f1",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117122-black/game/replay.json": "549433e5876d2bf75f5e2357f96d4438a915b02dea7febee690ccfc26bcb61dd",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117122-white/game/opponent.jsonl": "da86c55a9745eef9fa9c4a20784913bcf7f28b2dee934610d120291ba2ce0691",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117122-white/game/replay.json": "f85066ee6052a736910e1a95157c3dc821155aedb28a40b0ed74cd75f141a634",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117123-black/game/opponent.jsonl": "bc9cf25378615721517fc650f2e28060b1b6c604df006b0897583f9de421ef03",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117123-black/game/replay.json": "1a1765c78a86dbd4270d9177f3bb22e87915530b2b39e3d9ca0a64fae563f2ca",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117123-white/game/opponent.jsonl": "0b0b4f2eec9e6dba63c8688e8c524b9a20aee92472c928acc33ab06ed9995c26",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117123-white/game/replay.json": "952c6404e1149de1c7471513664f83ed9891e7414b26078f4ef8f67c85f16f28",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117124-black/game/opponent.jsonl": "6098c686b242a9e8d2312ee0b3bcaa56f0f7a7e4aa4184ead04d7af25fc337c6",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117124-black/game/replay.json": "23f2de67169d7883a8993a4f8bef0c40a5e5c010526d46f2a9c38337037bc77e",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117124-white/game/opponent.jsonl": "2e849d6adcf6de3607f6e5708260e5f8a03600537700e1de1df3a8e407a8681a",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117124-white/game/replay.json": "41e46d70b850d241e75615e59cac8275769d3468e3afc24fe50973ba48e7af37",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117125-black/game/opponent.jsonl": "71cb2f87b2d42fdf9426e2f5aeb6c80a7bf5097138113e3994b596311c82b5dc",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117125-black/game/replay.json": "d6d9be77925a6a34d4e2781964bf845e2dabc99089299bb17c9e59871eea6ed5",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117125-white/game/opponent.jsonl": "05fbb5673eb4754392595ee5e142562e8891ec6fd7c5859d11be471032382063",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117125-white/game/replay.json": "b09a413bbe0c39e2d9f78cb2f3b2a1953fa8eec47a0a752b52a4709390054163",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117127-black/game/opponent.jsonl": "28dc41eb56c1948bf9bef6a6b4f477f0d8ccfdd97c672695efbed308238862e8",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117127-black/game/replay.json": "5f70ff1387dbfd8dcc6beff329e8f88837353431b17f1b24068071ef83b3cd9f",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117127-white/game/opponent.jsonl": "77fce87d02c5619738ddff5094a798c7b27c76f77ac62edab2ebc3e13dcf3175",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117127-white/game/replay.json": "88cc76c62907f3c16171a6bcb7874ee1d8eddba5f48016e9a6c037605d5ca565",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117128-black/game/opponent.jsonl": "d409b8b0253d103fb5fcfa1bb0830414c0c26e5c0e0015cc84082e1e860e16d7",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117128-black/game/replay.json": "eb483ae013d87e45429f59c600f56914197e111ba6d2fa0b822b3a499bc25930",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117128-white/game/opponent.jsonl": "03645a0624cc63503fd544a2ef721b553cf684a1ff109ce55dcab12bf3ecdfc6",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117128-white/game/replay.json": "85c888d57bd25ecc5002796916b22c5a14a46323e4357f66ea075e18793aa5c0",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117129-black/game/opponent.jsonl": "a5aa76bf541e35f5242815aa2a0ebfef135a71b7f7a3f58730b7470b18314d95",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117129-black/game/replay.json": "381209f38d566e45c173cdcc49f2a79feca834276144fdea9fb6b3cc55c5c015",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117129-white/game/opponent.jsonl": "da9684b84a1a1194a16e4407086f5e54edfc320cab78c3aa4f8a651721bab5b8",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117129-white/game/replay.json": "d338b28a55b91a0fd9e35aab91e92107b0915058963bd3da97e558991d353e4d",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117130-black/game/opponent.jsonl": "e4b1c8fdf5b9856724b482c8e2a431a856a26fa813ad5b7a2c8bf6cab0458508",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117130-black/game/replay.json": "9d614f10563a204dfef73e697404f9320c4a5345de513a14f86aefc770b9ccaf",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117130-white/game/opponent.jsonl": "f00f59fb90f2db2981aa67de3918132d6ecb2de4839be151eff379fe3583b554",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117130-white/game/replay.json": "be51ba462e3b39882ea8c9435af0d05be57bdf013baf45b84824b000e18414f3",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117131-black/game/opponent.jsonl": "750cb6d412c3438831a546ce68fb03eadbdcc7a76e0196513c2320f46304880d",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117131-black/game/replay.json": "46f51795504b7129b8e9420d1e630687861c4b6a8f85ebc10cf6ca9cc8515b97",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117131-white/game/opponent.jsonl": "4a04f75634313efda79b6d10a5426d32d60f142a4f51118802c11002c7506712",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117131-white/game/replay.json": "c5a5d78cfcbebbcebe2b3f99378023720eb7cfa54264e89536af7c932a5628b5",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117132-black/game/opponent.jsonl": "11ce4ee8c961cd5e23e0f9246cfd0e56724d132795b2c38a0a503c1413a64715",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117132-black/game/replay.json": "2a00f7cf4c1cb2d3476a838a8abc3596ad8a5c4ccefaa03f31a05929145a0502",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117132-white/game/opponent.jsonl": "dc5720e0b40452bca310016bfab115e29881ada6cf4e5d761d165e31550c7fb1",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117132-white/game/replay.json": "f9d9f28091b1f2be201c30f2b18a8a5362a22ba9553f1227191ca6df084b2e45",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117133-black/game/opponent.jsonl": "649e1bca66ab0922d2ffbdd8bea63af7ae8af215c2001e27fb636be22c2b7f6b",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117133-black/game/replay.json": "94054a3fcd054f0392f8c8a3313c2147be265b07d42924c827d4d51215393ff0",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117133-white/game/opponent.jsonl": "ab04ef876521d6167ab9cec6e971dcbcec4177ea438f187a21e4f16df2579172",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117133-white/game/replay.json": "2d514fb87f0812a1d3bcb69e2b9111b803a924f5a88d0c78c4a6b6dd677fcff9",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117135-black/game/opponent.jsonl": "39415fa99cb2034b626be307eeae1d64d98b5b938015ced2a4ca898e5cd98427",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117135-black/game/replay.json": "35aa0398c744343d6ccd2ae9de6d59900677f723ccf1c93f9a5c7bb491b04e6e",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117135-white/game/opponent.jsonl": "c21129f0e2e7040cba71d41b8dc457bec4dee3fc781c6abc39db8df256bea4c5",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117135-white/game/replay.json": "bcc40c0eee9b4beaa29d72ba023faae350e1e5e3a6b814ea05151559270fd732",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117138-black/game/opponent.jsonl": "c749ebba94f281f5712dff7caf1a89bfdb7292a3bbf05071c4505c6774fa7b5a",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117138-black/game/replay.json": "b19d79359233836630465ee08297c606a18343091c2356377c4943f6b974efe6",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117138-white/game/opponent.jsonl": "88697d591afd12467c375fa1d6404367ba9b04b422b4a7f79e298116f589595f",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117138-white/game/replay.json": "3a7acd3726caff2e676acb974cfbe0b385a31611ef27bba1d6eebc9ead09a029",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117140-black/game/opponent.jsonl": "aefc7b30729ae86fc2eadab42c0f173489926b4e1eb2dd6b1d12ebda3374e041",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117140-black/game/replay.json": "9977d3399803f7154b69fe495ed27fd53d36e16640421a273b6e0dfbd0cf8f67",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117140-white/game/opponent.jsonl": "e9bab92a58068129da1628de7c391569b6610b2f42bbf3e407487ba02a1f16a4",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117140-white/game/replay.json": "e0f1306010526e34d74fb8e38e390f44d777a7ef2a1f634cbeb1a99703f4895d",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117142-black/game/opponent.jsonl": "fd855a389e809f38ddb140a9a8b1ff52d71a3c43a56b47d75913fce828a8c9a4",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117142-black/game/replay.json": "cc8dd7d8ca34954f57f843903bff357c36585456db036908d9704274216c1031",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117142-white/game/opponent.jsonl": "d1a29380049c199a70405dcc22b0ad2cefcf0a665a12fd4a0bd1f0f7ac9d9851",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117142-white/game/replay.json": "c1c16522ce9cff41a417d95fa6a9c240c5010d506e5797e5448cf994ee040c18",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117144-black/game/opponent.jsonl": "497362c90a2ae38b340ccd67fc9e94ec8e4f16cf2687fdab204405b50b1b4510",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117144-black/game/replay.json": "6c8377ac2409726bc11806db1b967d76c75f857acb5826be80a6938417e07f35",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117144-white/game/opponent.jsonl": "392a71b898cd414d3dff9a2c498129012bfa679338509436136a1f99cd759965",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117144-white/game/replay.json": "a3695f42d76af62c7c5797e0a995fde9bf0f3f3eb48715e1dc748a3e1e856da7",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117145-black/game/opponent.jsonl": "10f7745f2e735e6ce51f8e3de1a704182058efdfd29a1149c58507273c13ad5e",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117145-black/game/replay.json": "74779462aadc2185491e4ee9ec19aa5d0f6a89758e5f1b4c57374f0da849f1b2",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117145-white/game/opponent.jsonl": "ad57637bd2bbe43154b63f41d6602b2aa7a0e40538b130acc68e81d0f26624e1",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117145-white/game/replay.json": "6ef7f0061d675fa82760605a844a982f51cc69a2f406039cb3592720ab8bdae1",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117146-black/game/opponent.jsonl": "4c34f3d3e67a52d40deb011b16d323818dfa2813eba4622ad656826af858bc45",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117146-black/game/replay.json": "6b93c02d1ae5aa9a2b57e0a2b46d827505b891072ee1c5228da10b696a00df40",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117146-white/game/opponent.jsonl": "eb03d3b022661b3b069d95172ac221a012d0218705832caebb9ef8bb629642dc",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117146-white/game/replay.json": "7cb21fa300ee7dd0ab71b7c91ceb985f7fa6238452c1e1c8d2cb22865a49866a",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117147-black/game/opponent.jsonl": "e7c01a4aad0dd6e0fa4dfcaf4c71a0fe7888a49fda9ffefbfdd6037f061de22a",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117147-black/game/replay.json": "b31ef04b45fc2bf4032d82645139431f6b49221281f660018f1a898191e7c39e",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117147-white/game/opponent.jsonl": "06d72d17c66c315cfef016ac1a4f2093ef658d40b21ec24b1e4d5c5ba17e4c82",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117147-white/game/replay.json": "10ece94a59d988a4c08d67e6b3b88df0b5fd85d0440d9cce950755c333446d8c",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117148-black/game/opponent.jsonl": "78c84298d3441c4ba2ff888129df0581b07ba9e85d4955c6347b5fe424ad95ed",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117148-black/game/replay.json": "58813962efe9a870aa0bf6be70802678c3ac6f4685a34a817d8494e188e91d44",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117148-white/game/opponent.jsonl": "a2d153260615fe7163f190bf60566a87e2a843ce6509d80aec2224ab6e516ebb",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117148-white/game/replay.json": "91ca6aacade7b142c8300fed1a9fbbb69832e769befcf7f28c08de4f71cc3777",
+    "results/sketch5-private-followup-rollout-2026-11-18-v1/forecasts.json": "a24e6327b389027ae23b8d32bfc61f02859c76a96767c737073eafcc43947540"
+  },
+  "protocol": "Retrospective attribution on the same 70 game traces. Integrate ALL full-menu reply probabilities. Replace only starting boards, only the observed opposing response (Bayes-weight compatible roots by reply probability), or both. Hold both frozen private policies fixed. The seat taking the move only sees its private simulated legal menu. Include early endings. Report zero-likelihood cases; compare four arms on common support, resampling 35 independent seed families. The full-information interventions are postgame diagnoses, never playable. No change to the prior failed strength gate."
+}

@@ -1,0 +1,41 @@
+{
+  "id": "persistent-native-history-prior-design-2026-11-11-v1",
+  "status": "design only; not registered or dispatched",
+  "createdAt": "2026-11-11T17:49:25.552775+00:00",
+  "rationale": "The one-step three-expert forecast improved log loss but its prepared-search mechanism gate failed: only1/91positions changed actions in both replicates. Test the distinct issue17 hypothesis that resetting board likelihoods every turn discards the useful accumulated signal. Do not retune the failed one-step threshold or remove its uniform hedge.",
+  "hypothesis": "A bounded chronological native-action likelihood ledger over the same hypothetical support as its one-step control supplies useful persistent information at acceptable cost. It is not a replacement main belief or a recovery claim.",
+  "proposedMechanism": [
+    "Begin from the standard known initial board and process only the private observation stream and our recorded actions.",
+    "Use the existing untrained native private-view action prior. Propagate incoming state mass through opponent action probabilities and sum transposed paths; apply known own actions and observations as exact filters. Do not substitute true opponent actions.",
+    "Cumulative arm carries these masses; one-step control resets incoming mass to uniform on the same parent states. Keep identical transition/observation rules and support in both arms.",
+    "If support exceeds4096distinct states, use the same independently seeded uniform survivor set for both weighting arms. Account for truncation and mass discarded; do not call resulting weights an exact posterior or model certainty. No likelihood-based pruning.",
+    "A uniform floor belongs only to the eventual search proposal; do not erase the temporal evidence after each observation. Persistent root sampling would still retain16uniform roots out of32.",
+    "An empty/unsupported/stale/late advisory yields unavailable, not invented states or confident zero risk. Frozen main belief and move policy stay unchanged during collection."
+  ],
+  "requiredBeforeRegistration": [
+    "Review whether existing native enumeration can expose weighted transitions without hidden referee data or quadratic work; choose one bounded implementation.",
+    "Specify exact log-mass/transposition/castling/en-passant semantics and a brute-force uncapped history oracle with default-off and deadline contracts.",
+    "Freeze a fresh prospective private-history collection against search, uniform and capture-first opponents; no training or selection on the91search contexts just analyzed.",
+    "Fix exact seeds, private data split, timing budget, full-process overhead scope, support/forecast gate and search-impact gate before outcome-bearing work."
+  ],
+  "proposedResources": {
+    "backend": "Sketch5 when source and host admission permit; separately identified Mac diagnostics remain authorized",
+    "gpu": 0,
+    "computeSlot": true,
+    "sequential": true,
+    "auxiliaryStateCap": 4096,
+    "maximumForecastSeconds": 1
+  },
+  "proposedGates": [
+    "Coverage and latency cannot regress to create a spurious predictive gain; all unsupported, truncated and censored records must remain.",
+    "Compare cumulative and one-step models with shared support before any action study; evaluate proper scoring rules and per-style failure rates.",
+    "Only a passed prospective prediction/cost gate permits a fresh prepared-root impact test.",
+    "Live integration still requires matched total turn budgets, full safety and fresh strength games; no automatic promotion."
+  ],
+  "limitations": [
+    "4096states is a proposed work bound, not evidence of adequate hidden-state coverage.",
+    "Sequential likelihood can amplify model misspecification and still omit the truth.",
+    "This design is not an amendment or rerun of the failed one-step search study."
+  ],
+  "nextPriority": "Complete the34remaining eligible Linux issue-cohort games under their existing admission/deadline protocol when host pressure allows. Preserve both neural and Misty checkpoints."
+}

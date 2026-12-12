@@ -1,0 +1,140 @@
+{
+  "id": "sketch5-selfplay-cpu-wire-2026-11-10-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-10T22:37:52.671388+00:00",
+  "output": "results/sketch5-selfplay-cpu-wire-2026-11-10-v1",
+  "runner": "benchmarks/selfplay_foundation/wire_study.py",
+  "hypothesis": "The preselected learned checkpoint retains its trained probabilities on CPU and obeys the actual queued-observation protocol under process isolation and real game clocks.",
+  "learningReview": "results/selfplay-pilot-terminal-review-2026-11-10.json",
+  "model": "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010001/final.pt",
+  "modelSha256": "1b292620b860b6d479b4f2581069ad4be544a4a9bd464f1eef996b3827afd4bf",
+  "selection": "First training seed final, chosen before held-out results; unchanged weights and inference policy.",
+  "resources": {
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "parentAddressSpaceGiB": 8,
+    "maxSampledBotRssGiB": 4,
+    "gpu": false,
+    "torchThreads": 1,
+    "nice": 10,
+    "locks": [
+      "source",
+      "compute"
+    ],
+    "isolation": "Owned process groups stopped between turns. Boundary RSS samples are not a hard arena memory quota or gVisor reproduction."
+  },
+  "runtime": {
+    "python": ".venv-attacker-v1/bin/python",
+    "freezeFile": "results/sketch5-attacker-v2-2026-10-26/environment.txt",
+    "freezeSha256": "caa38ee57f806fdf793b1e72ce449b951786371757fc897cf8e920c7075cf24a",
+    "installOrModifyEnvironment": false
+  },
+  "parityReference": "results/sketch5-selfplay-pilot-2026-11-10-v1-evaluation/seed-75010001-final-uniform.json",
+  "parityGames": 8,
+  "maxParityError": 0.0003,
+  "games": [
+    {
+      "id": "short-75710101-white",
+      "seed": 75710101,
+      "white": true,
+      "base": 15,
+      "increment": 0.1
+    },
+    {
+      "id": "short-75710101-black",
+      "seed": 75710101,
+      "white": false,
+      "base": 15,
+      "increment": 0.1
+    },
+    {
+      "id": "short-75710102-white",
+      "seed": 75710102,
+      "white": true,
+      "base": 15,
+      "increment": 0.1
+    },
+    {
+      "id": "short-75710102-black",
+      "seed": 75710102,
+      "white": false,
+      "base": 15,
+      "increment": 0.1
+    },
+    {
+      "id": "normal-75710201-white",
+      "seed": 75710201,
+      "white": true,
+      "base": 180,
+      "increment": 2
+    },
+    {
+      "id": "normal-75710201-black",
+      "seed": 75710201,
+      "white": false,
+      "base": 180,
+      "increment": 2
+    },
+    {
+      "id": "normal-75710202-white",
+      "seed": 75710202,
+      "white": true,
+      "base": 180,
+      "increment": 2
+    },
+    {
+      "id": "normal-75710202-black",
+      "seed": 75710202,
+      "white": false,
+      "base": 180,
+      "increment": 2
+    }
+  ],
+  "wallSeconds": 600,
+  "outerWallSeconds": 900,
+  "checks": [
+    "Hash/runtime/CPU/learning-review gate",
+    "Trained CPU probabilities and values agree with GPU records on first four predetermined held-out seed pairs; this is translation validation, never retraining or strength selection",
+    "Eight fresh sequential subprocess games against the official uniform legal bot, four short and four normal clock; preserve all scores and failures",
+    "Exact decision/ply telemetry, model identity, clocks, stopped process groups and sampled RSS below 4GiB per bot"
+  ],
+  "stoppingRule": "Stop on first illegal action, forfeit, protocol/output/private replay, hash/runtime, memory sample, isolation or infrastructure error; preserve every attempted game. No reroll or substitution.",
+  "gate": "All translation and eight safety games clean; no score threshold in this qualification. Does not establish historical-population strength or arena-version compatibility.",
+  "defaultChanged": false,
+  "arenaUpload": false,
+  "strengthEvidence": false,
+  "hashes": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/selfplay_foundation/evaluate_pilot.py": "7640fa5e11fe32bb10cb6b8286da345ff4d155cd061ffb121ff02fd0a32c5705",
+    "benchmarks/selfplay_foundation/preflight.py": "6e468dc059ec531419839752d2799042595166db354b25e3f8ba3a7f2cdcb583",
+    "benchmarks/selfplay_foundation/run_pilot.py": "629205ad9d97ac1f6d40b83e362d0796fb0d9c6a0801e9c21a531489e3110881",
+    "benchmarks/selfplay_foundation/sim_probe.py": "80af215022c27feda3b0e7d7cfd282251d2b1903fdebb816e43138dc0ee91087",
+    "benchmarks/selfplay_foundation/train_pilot.py": "55ac07f430894bc9300992cc014469737183325c265c0f84d2b652da40b83485",
+    "research/selfplay/__init__.py": "1b18956dcd32ce5c03b9ff25bc10a268b630829038104b889711b41e0897cb36",
+    "research/selfplay/bot.py": "1badafbe07af31eac9c2f3e511f2253988a44331c9541a6541344f5476da8bdf",
+    "research/selfplay/collect.py": "a3f5cc91a1ce7b62fbb98254fe0300ef05528e7b82dfd7bc5fbc1cd89ec22f4b",
+    "research/selfplay/environment.py": "39fb98268027e3ca5788a5f9641e7e671962c8722fccca9301395d9f9c3cd783",
+    "research/selfplay/episodes.py": "ab0a9d3babbe4394769cbb4c8d20884ecad5f93bd50879a7e18fe3bd3af55a46",
+    "research/selfplay/evaluation.py": "64779f40739e77865c42da43b910742de7b936360e52d39d07f2196caf455508",
+    "research/selfplay/learner.py": "b27157e5feeae0973bc5f31ec6445085bee073746e3574d12f43d646e3b5bb7c",
+    "research/selfplay/model.py": "dffeae7614d6c70e8defb20ce7cc1f3f132bea07742b4f6ec187811d7c0bc590",
+    "research/selfplay/optimization.py": "8cebe0be47c77e60e16f3595651c786487cccacb858b5278574133b907ce8016",
+    "research/selfplay/private.py": "72896c5219fc228ce8d7e9841f5ae1b05ec2ce5c1abe463002881f5ff46518fb",
+    "research/selfplay/returns.py": "348730fb4e3b70d97de4bdd35868790e8d7a18695c0f22c2c5dd3cebbf7468fd",
+    "scripts/remote_compute.py": "c9801993c8c40286cfde37a7c4f820953a2d80e8f28b44a4da76e9ad6f9f8e53",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "tests/test_selfplay_foundation.py": "dd236cdd6e3c680a8ac8410264df594ed740dc5d5661213b2ea955538ad60cbc",
+    "tests/test_selfplay_learning.py": "42a14968669ae04b411f6415bf50aa6c2d293529fa920e7a7e2879835a639864",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a",
+    "benchmarks/selfplay_foundation/wire_study.py": "e522393813af8d4d974619b967685f365f384a807932da698bc535448a972798",
+    "benchmarks/misty_rules_baselines/turn_isolation.py": "5b6493429af9657dd1d338585839aba6d187110a0b3f7fba1bf87709af4514c0",
+    "results/selfplay-pilot-terminal-review-2026-11-10.json": "c9f97e98796b60038c7c70f282aa15a93a657588e47095dcde7b7dbd40d54d3c",
+    "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010001/final.pt": "1b292620b860b6d479b4f2581069ad4be544a4a9bd464f1eef996b3827afd4bf",
+    "results/sketch5-selfplay-pilot-2026-11-10-v1-evaluation/seed-75010001-final-uniform.json": "9efa4890fec7b7c3943e3a8dac6c8aa713dad2560aefe368b7144b0cf9a9f9f6"
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "id": "sketch5-selfplay-memory-diagnostic-2026-11-10-v1",
+  "status": "registered",
+  "output": "results/sketch5-selfplay-memory-diagnostic-2026-11-10-v1",
+  "runner": "benchmarks/selfplay_foundation/memory_study.py",
+  "createdAt": "2026-11-11T04:02:36.947693+00:00",
+  "question": "How much do original learned-policy decisions depend on recurrent context, and do terminal mistakes involve low-probability choices or the preferred move?",
+  "authorization": "User authorized standalone learning research and bounded Sketch5 compute. This is read-only model inference and post-decision analysis, not a policy change.",
+  "prerequisite": "V2 is verified terminal and independently audited; source/compute locks are idle. Do not dispatch until the registered GPU is idle and host load is reasonable; check status before launch.",
+  "resources": {
+    "profile": "Existing remote_worker --gpu-pilot; new authorized study, no historical attacker runner",
+    "gpuUuid": "GPU-f0b57ac4-0f17-b0ce-950e-bbcc657db849",
+    "gpuAllocatorGiB": 8,
+    "aggregateRssWatchdogGiB": 32,
+    "cpuAffinity": [
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255
+    ],
+    "gpuAdmission": "Registered GPU must have no compute process, <=256 MiB used and <=5% utilization; no alternate device or process eviction.",
+    "locks": [
+      "source",
+      "compute",
+      "gpu"
+    ],
+    "nice": 10
+  },
+  "runtime": {
+    "python": ".venv-attacker-v1/bin/python",
+    "freezeFile": "results/sketch5-attacker-v2-2026-10-26/environment.txt",
+    "freezeSha256": "caa38ee57f806fdf793b1e72ce449b951786371757fc897cf8e920c7075cf24a",
+    "installOrModifyEnvironment": false
+  },
+  "wallSeconds": 1800,
+  "outerWallSeconds": 2100,
+  "models": [
+    {
+      "path": "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010001/final.pt",
+      "sha256": "1b292620b860b6d479b4f2581069ad4be544a4a9bd464f1eef996b3827afd4bf",
+      "updates": 119,
+      "decisions": 250403,
+      "stateDigest": "e343811a3c56a3803f485113243cd8a88b470ce402258ea1af4fd603d3390706"
+    },
+    {
+      "path": "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010002/final.pt",
+      "sha256": "a567d7e683b97d53eb9fc24e6f4bc46104b9129ea76503168d57bffd56527f15",
+      "updates": 135,
+      "decisions": 252437,
+      "stateDigest": "528ea051741c215d88db5afb355816d79e80ed4160aad8f668d5841ba032642c"
+    }
+  ],
+  "cases": "results/selfplay-memory-probe-cases-2026-11-10.json",
+  "expectedCases": 48,
+  "windows": [
+    1,
+    4,
+    16
+  ],
+  "behaviorTolerance": 0.0003,
+  "hypothesis": "Measure context dependence and dangerous action-tail mass without assuming history sensitivity is beneficial or that greedy deployment would win more games.",
+  "contracts": {
+    "count": 4,
+    "suite": "tests/test_selfplay_memory_probe.py",
+    "seeds": [
+      77910001,
+      77910002
+    ]
+  },
+  "privacy": "Probe gets only original private feature histories and privately derived legal action coordinates. No board, opponent actions, clocked future or label enters model. Action masks, current castling rights and last own move remain unchanged in every ablation.",
+  "metrics": [
+    "Full policy replay matches original chosen-action probability and value",
+    "Per-game mean total variation, KL and top-action changes after recurrent-window reset",
+    "Actual-board immediate king-danger mass and greedy danger computed separately after ALL policies return",
+    "Full legal move distributions saved to distinguish sampling tail from high-probability errors"
+  ],
+  "interpretation": "Window resets are off-distribution interventions on recurrent context, not a no-history agent or full-game ablation. Counterfactual actual-board danger is not posterior risk or regret. Report game-level summaries and each trained seed separately. No strength gate, beneficial-memory claim or checkpoint selection.",
+  "integrityGate": [
+    "Four contracts pass",
+    "All 48 original games replay naturally with unchanged private histories and legal actions",
+    "Full-context chosen probability/value match within 0.0003",
+    "Finite distributions, source/runtime/model checks, no weight updates"
+  ],
+  "stoppingRule": "Failure preserves this diagnostic and stops; no window selection by score, rerun, retraining, strength games or deployment.",
+  "newGames": 0,
+  "modelUpdates": 0,
+  "strengthEvidence": false,
+  "defaultChanged": false,
+  "hashes": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/selfplay_foundation/audit_evaluation.py": "6ac3b19c483b47e1c902fb0ab74f6a9d8212a3036ea820440f662a12d90e2741",
+    "benchmarks/selfplay_foundation/audit_training.py": "539f5669ff9fbf3a2be29a1ce9ccc8d82f548e7d107fcdbd602f0179940137c8",
+    "benchmarks/selfplay_foundation/evaluate_pilot.py": "7640fa5e11fe32bb10cb6b8286da345ff4d155cd061ffb121ff02fd0a32c5705",
+    "benchmarks/selfplay_foundation/league_preflight.py": "916463d7dbfb0efa657d8584f6fbe7f0dcef605f7ec2f82da7c869ca077de370",
+    "benchmarks/selfplay_foundation/memory_study.py": "935e31c080071792b24277f6f7c2cfd5a6474d96ffa5de81bfbec2f8b33b6ec3",
+    "benchmarks/selfplay_foundation/preflight.py": "6e468dc059ec531419839752d2799042595166db354b25e3f8ba3a7f2cdcb583",
+    "benchmarks/selfplay_foundation/run_pilot.py": "629205ad9d97ac1f6d40b83e362d0796fb0d9c6a0801e9c21a531489e3110881",
+    "benchmarks/selfplay_foundation/sim_probe.py": "80af215022c27feda3b0e7d7cfd282251d2b1903fdebb816e43138dc0ee91087",
+    "benchmarks/selfplay_foundation/train_pilot.py": "55ac07f430894bc9300992cc014469737183325c265c0f84d2b652da40b83485",
+    "research/selfplay/__init__.py": "1b18956dcd32ce5c03b9ff25bc10a268b630829038104b889711b41e0897cb36",
+    "research/selfplay/bot.py": "1badafbe07af31eac9c2f3e511f2253988a44331c9541a6541344f5476da8bdf",
+    "research/selfplay/collect.py": "a3f5cc91a1ce7b62fbb98254fe0300ef05528e7b82dfd7bc5fbc1cd89ec22f4b",
+    "research/selfplay/environment.py": "39fb98268027e3ca5788a5f9641e7e671962c8722fccca9301395d9f9c3cd783",
+    "research/selfplay/episodes.py": "ab0a9d3babbe4394769cbb4c8d20884ecad5f93bd50879a7e18fe3bd3af55a46",
+    "research/selfplay/evaluation.py": "64779f40739e77865c42da43b910742de7b936360e52d39d07f2196caf455508",
+    "research/selfplay/league.py": "bbe43308705773b96254fb678a5e9c39c7525d5a5338787cd253e808bbf0180c",
+    "research/selfplay/learner.py": "b27157e5feeae0973bc5f31ec6445085bee073746e3574d12f43d646e3b5bb7c",
+    "research/selfplay/model.py": "dffeae7614d6c70e8defb20ce7cc1f3f132bea07742b4f6ec187811d7c0bc590",
+    "research/selfplay/optimization.py": "8cebe0be47c77e60e16f3595651c786487cccacb858b5278574133b907ce8016",
+    "research/selfplay/private.py": "72896c5219fc228ce8d7e9841f5ae1b05ec2ce5c1abe463002881f5ff46518fb",
+    "research/selfplay/private_policy_probe.py": "3d9310326bbb3d38142d0e86121423a2f03c1f3edeca6f6c998d87762fa1f4b4",
+    "research/selfplay/returns.py": "348730fb4e3b70d97de4bdd35868790e8d7a18695c0f22c2c5dd3cebbf7468fd",
+    "results/selfplay-memory-probe-cases-2026-11-10.json": "b027d68fbcd63b87d8ac4e8324f6816b6fb1cb3a6d56818c700025a587e6bd53",
+    "results/selfplay-pilot-evaluation-audit-2026-11-10.json": "d3b9c8f5e6db3bfb99a53739430003cf502df7ad2ada4cf745c8503f4d699cb8",
+    "results/selfplay-pilot-terminal-review-2026-11-10.json": "c9f97e98796b60038c7c70f282aa15a93a657588e47095dcde7b7dbd40d54d3c",
+    "results/sketch5-selfplay-pilot-2026-11-10-v1-evaluation/seed-75010001-final-capture.json": "2f1164c1a4ff20d8261af91b1861e155b405e11d3d2e24aac530ffc7223240bd",
+    "results/sketch5-selfplay-pilot-2026-11-10-v1-evaluation/seed-75010001-final-uniform.json": "9efa4890fec7b7c3943e3a8dac6c8aa713dad2560aefe368b7144b0cf9a9f9f6",
+    "results/sketch5-selfplay-pilot-2026-11-10-v1-evaluation/seed-75010002-final-capture.json": "3285c36f2f6712426ffe43525e52b59ab2c560ee785c1136c6bf26c8f0169737",
+    "results/sketch5-selfplay-pilot-2026-11-10-v1-evaluation/seed-75010002-final-uniform.json": "45c6291c1c7b1e4f3ceadfde4afd3834543aab23582c2de68edcc838351a248c",
+    "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010001/checkpoint-000025095.pt": "bc87a05ce52c9cf8966ae14477c5d0126a22b4d3e596a6a411bd16007e02cb96",
+    "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010001/checkpoint-000101357.pt": "9ae237df423595fda20582e4edadfcc84021afa891f73a0bc17e11db478ac217",
+    "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010001/checkpoint-000250403.pt": "576a4d49a92dd27151e30878aa00580a98c14dd1073af83d5630f908c55d2e23",
+    "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010001/final.pt": "1b292620b860b6d479b4f2581069ad4be544a4a9bd464f1eef996b3827afd4bf",
+    "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010002/final.pt": "a567d7e683b97d53eb9fc24e6f4bc46104b9129ea76503168d57bffd56527f15",
+    "scripts/remote_compute.py": "c9801993c8c40286cfde37a7c4f820953a2d80e8f28b44a4da76e9ad6f9f8e53",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "tests/test_selfplay_foundation.py": "dd236cdd6e3c680a8ac8410264df594ed740dc5d5661213b2ea955538ad60cbc",
+    "tests/test_selfplay_league.py": "e3061e8011d6b95255c154afe4780c82f2e3c13aa642b02e33c3025af074161d",
+    "tests/test_selfplay_learning.py": "42a14968669ae04b411f6415bf50aa6c2d293529fa920e7a7e2879835a639864",
+    "tests/test_selfplay_memory_probe.py": "ad3539239da6af79166b4766eec6398ccdf86fec0c47606d5a5adfb702d5ebdd",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a",
+    "results/selfplay-league-v2-terminal-review-2026-11-11.json": "b8331a04c1568c27d96f0ff0d2fd28b852f96e25d88484767fcdff6b1cd52c9c"
+  },
+  "registeredAt": "2026-11-11T04:17:08.056101+00:00",
+  "terminalReview": "results/selfplay-league-v2-terminal-review-2026-11-11.json",
+  "dispatchCommand": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=10s",
+    "2100s",
+    ".venv-attacker-v1/bin/python",
+    "-u",
+    "benchmarks/selfplay_foundation/memory_study.py",
+    "--plan",
+    "benchmarks/plans/sketch5-selfplay-memory-diagnostic-2026-11-10-v1.json"
+  ]
+}

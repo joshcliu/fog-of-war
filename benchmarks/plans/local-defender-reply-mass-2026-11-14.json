@@ -1,0 +1,11 @@
+{
+  "name": "Private defender reply probabilities on fresh threat events",
+  "priorStudy": "benchmarks/plans/local-concealed-threats-2026-11-14.json",
+  "previousEvidence": "results/local-concealed-threats-2026-11-14-v1",
+  "model": "results/sketch5-public-prior-foundation-2026-11-12-v2/current-95110001.json",
+  "modelTrainingInventory": "results/sketch5-public-policy-foundation-2026-11-12-v1/inventory.json",
+  "output": "results/local-defender-reply-mass-2026-11-14-v1",
+  "sample": "Order cached both-top-20 games by SHA256('defender-reply-mass-01' + id). Require the timestamp to exceed the latest game in the frozen model's full inventory by 30 minutes. Exclude IDs and first-24-ply prefixes of the entire inventory and the earlier 256 games, and exclude repeated first-24-ply prefixes in this batch. Take the first 128 eligible games or all remaining if smaller. Team overlap is allowed. No training, threshold changes or new downloads.",
+  "test": "On every effective threat where some legal defenses save the king and some lose, calculate the frozen difficulty-and-view prediction. The history-free frozen opponent model sees the defender's own current view, its legal moves, color and ply only. For scoring, sum its probability over king-losing moves enumerated by the referee. Adjust the baseline odds by the square root of the ratio between the model's losing odds and the uniform-legal losing odds. For example, if the model assigns less probability to fatal replies than uniform does, the prediction falls. No weight fitting. Compare Brier scores with the frozen view baseline on identical events. The label is whether the actual defender chose a fatal move. Verify the recorded label independently from the game's terminal result.",
+  "gate": "Require at least 48 escapable decisions, 12 distinct unordered team matchups, and a negative upper endpoint of the paired 95% matchup-cluster bootstrap difference in mean Brier loss using 4000 draws with seed 2111570251. If the gate passes, seal private choices on fresh paired continuations before outcome access. Only a positive return result permits a strength screen. On failure retire this frozen model for this use. No effect on the separate running correction study, release or sealed 48 validation/test families."
+}

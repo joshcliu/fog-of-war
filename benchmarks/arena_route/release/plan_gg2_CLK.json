@@ -1,0 +1,32 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-11",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-gg",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc18",
+ "id": "arena-route-full-greek-gift-confirm-CLK-2026-12-11-v1",
+ "opponent": "release/v12-rc18, the live arena build (v15), as packaged",
+ "arms": {
+  "CLK": {
+   "env": {
+    "FOW_SEARCH_CAP": "6.5",
+    "FOW_CLOCK_SHARE": "9",
+    "FOW_CLOCK_RESERVE": "12"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-gg"
+  }
+ },
+ "pairsPerArm": 200,
+ "firstSeed": 3032000001,
+ "question": "Does CLK beat the live build rc18 on fresh games?",
+ "rationale": "Registered 14:59 UTC on 2026-12-11 before any game of the screen (release/plan_gg.json); played only if CLK is its best arm at 53% or more.",
+ "resources": "Up to 62 lanes on Sketch5; speed rule (src/queue-gg.sh).",
+ "stopping": "All 400 games; same review and speed rules as the screen.",
+ "reading": "First moves by arm and colour; the mechanism (cold roots, fogLeaves, mirrorBoards in MIR and GGALL only, search seconds, clocks, memory); then scores against rc18 by arm and colour with paired 95% intervals.",
+ "decision": "Packaged as rc20 if these 400 games alone read 54% or more with no failure and no final clock under 10 s. Otherwise rc18 stays."
+}

@@ -1,0 +1,35 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-08",
+ "id": "arena-route-v12-rc12-spar-2026-12-08-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-mr2",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponentEnv": {
+  "FOW_POSTERIOR_ROOTS": "warm",
+  "FOW_TRUTH_SHARE": "0",
+  "FOW_TRUTH_LIFT": "1000000"
+ },
+ "opponent": "The sparring opponent of the earlier studies: release/v12-def told the true board at every root draw (FOW_POSTERIOR_ROOTS=warm, FOW_TRUTH_SHARE=0, FOW_TRUTH_LIFT=1000000; the runner keeps its truth file). It stands in for the arena's top teams.",
+ "arms": {
+  "R11": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-mr2"
+  },
+  "RC12": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc12"
+  }
+ },
+ "pairsPerArm": 100,
+ "firstSeed": 2938000001,
+ "question": "Second yardstick for v12-rc12 as packaged (rc11's settings plus Greek Gift's root recipe as launcher defaults, our layers on): against the opponent that is told the true board, is it clearly below rc11?",
+ "rationale": "Written at 17:31 UTC on 2026-12-08, while the confirmation against release/v12-def (runs/v12rc12-confirm-def) was at 130 of 800 rows and unread, so that the rule is fixed before either result. It is started only if the confirmation's four criteria hold. The recipe with our layers on has not met this opponent (GGU, layers off, scored -1.3 [-10.8, +8.8] on 100 pairs).",
+ "decision": "rc12 is withdrawn if RC12 minus R11 is below zero with a 95% paired interval clear of zero, or on any failure, forfeit or final clock under 10 s of its own. Otherwise it is offered to the owner beside rc11 in the wording fixed by the confirmation's plan (equal on our local yardsticks, closer to the top teams on a measured trait, not shown to be stronger). Not read unless R11 scores 10 to 45% (the opponent is then the one the earlier studies met). No arm is added and no pair is replayed.",
+ "stopping": "Fixed 400 games. Stop for review on any failure. Speed rule as in the day's other runs: the opponent's speed over games started in the last ten minutes under 1,100 expansions per search second on two readings in a row stops the runner until the load falls."
+}

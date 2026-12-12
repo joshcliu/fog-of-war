@@ -1,0 +1,93 @@
+{
+  "id": "local-v7-queen-block-continuations-2026-11-27-v1",
+  "pins": {
+    "benchmarks/v7_opening_best_response/certified_queen_prefix.py": "d3723c2c242d1f5d6234c9923a070d81bc249d1ba7aa662903e1505a92698696",
+    "dist/fogitos-v7-tactical32.zip": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258",
+    "benchmarks/plans/local-v7-timed-queen-prefix-2026-11-27-v1.json": "fe3fc784ff3ccb67ece9eb081c1e60b69663a38de283ae2c347533cf8098342c",
+    "results/local-v7-short-attack-best-response-2026-11-27-v1/result.json": "afc00aeb411bcdec59220f6d90546740b12377fd122e359b54d6a28ec09fc2d8",
+    "results/local-v7-short-attack-best-response-2026-11-27-v1/policy.json": "9406e7a3cfee653f503464494a6116dc6c6fe0b088a96ce986db7f7c3810ed84",
+    "results/local-v7-alias-attack-private-replay-2026-11-27-v1/parent/brain": "14b4db3dc4ff3a2b1d6ba3872724433476f9f7086de17b5b10d5e67424d8a8d8",
+    "results/arena-openings-v1/reference/assets/stockfish14": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7",
+    "benchmarks/v6_live_forks/family.py": "fc6a2d95be5974985a0212e44b68cc2d87379651b6f8e094edbc91e16d5703cf",
+    "benchmarks/v6_live_forks/controller.py": "94419385acce326c232f0f91b189348133836e4baefd50056930384c57026564",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model/1.npz": "d10d54f560b08b2fd8f2a4b109b1ec9e7d9cb112caa8a30858b6d22ac2c46002",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model/0.npz": "430364bd44217dc6ec5fdbf24b6b7d2ce55b02c81c52b95ac90f0b66ff6d71a0",
+    "results/local-v7-certified-queen-prefix-2026-11-27-v2/3431000001-candidate/prefix.json.gz": "61c77ed5ae339c87d377e5c8698b961c2e17f64d00c30afc705aa4b363b432b5",
+    "results/local-v7-certified-queen-prefix-2026-11-27-v2/3431002049-candidate/prefix.json.gz": "51ca8c03df0c203dd01ee3f15f34fe3a993a5653e0c916837557f519d6348ef9",
+    "results/local-v7-certified-queen-prefix-2026-11-27-v2/3431004097-native/prefix.json.gz": "5912d74a7ba5ad3587201ef567ccc1520b1de09882f3baf72794954c499e96ce",
+    "results/local-v7-certified-queen-prefix-2026-11-27-v2/3431006145-candidate/prefix.json.gz": "89a853fdc061706f58be56a02194417f5d09466b68f927bc41648560eab68e24",
+    "benchmarks/plans/local-v7-certified-queen-prefix-2026-11-27-v2.json": "404c94ac6df02320af1b1ad85e372ecb0fdabdfab09a7811b986b3ad5271a564",
+    "benchmarks/v7_opening_best_response/queen_prefix_frame_repair.py": "c297fd31ccab57c083cb08c715073036e0db679c1c956f2d98f0b70087be70a8",
+    "benchmarks/v7_opening_best_response/queen_continuation.py": "2c1569c41ec5aa51b2ddcbcbbcda76982449342d564afcc80ebfd13c217b8ca7",
+    "benchmarks/plans/local-v7-certified-queen-prefix-2026-11-27-v3.json": "4a93dfc18939e59ebbfd884144709553eb55a41458afef830b56d7edc9bfd38f",
+    "benchmarks/v7_opening_best_response/defended_policy.py": "82f53e84be049569936920f1f51cd8b843a909c39061bd697bcc09fe94516415",
+    "benchmarks/plans/local-v7-queen-weight-forks-2026-11-27-v1.json": "6ea64b0e6fb8966d85500b2b9d5374a46a5f0b68035f1e55694f391da4b1e6df",
+    "results/local-v7-queen-weight-forks-2026-11-27-v1/result.json": "a8c6b38879174d1f1f5e94ebfd000dba94bb148f3059b79e32889238b862a6d6"
+  },
+  "brain": "results/local-v7-alias-attack-private-replay-2026-11-27-v1/parent/brain",
+  "engine": "results/arena-openings-v1/reference/assets/stockfish14",
+  "model": "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model",
+  "cert": {
+    "de216ba6f345b1ec10c16dfa6aa4b3b402a18174ce225b68486347134075b29e": [
+      [
+        "c2c3",
+        "d7d6",
+        "d1a4",
+        "b8c6"
+      ],
+      [
+        "c2c3",
+        "d7d5",
+        "d1a4",
+        "b8c6"
+      ]
+    ],
+    "41b1cd6c156d96d1450bef7d9ff55369fec2ab3c578588d583090b44d59c0965": [
+      [
+        "c2c3",
+        "d7d6",
+        "d1a4",
+        "c7c6"
+      ],
+      [
+        "c2c3",
+        "d7d5",
+        "d1a4",
+        "c7c6"
+      ]
+    ]
+  },
+  "dev": [
+    3541011001,
+    3541013049,
+    3541015097,
+    3541017145,
+    3541019193,
+    3541021241
+  ],
+  "assessment": [
+    3542101001,
+    3542103049,
+    3542105097,
+    3542107145,
+    3542109193,
+    3542111241,
+    3542113289,
+    3542115337,
+    3542117385,
+    3542119433,
+    3542121481,
+    3542123529,
+    3542125577,
+    3542127625,
+    3542129673,
+    3542131721
+  ],
+  "bootstrap": 3543101001,
+  "depth": 12,
+  "question": "After Black meets the rare queen threat with a sound block, can an offline continuation chosen against actual frozen-v7 replies improve the position White gets, including the cases where the opponent defends well?",
+  "design": "White can distinguish \u2026Nc6 from \u2026c6. At each of these two White information sets complete fog-legal enumeration leaves exactly two possible histories (Black first played d5 or d6). Use both equally and commit to the same White action across them. Start from the previous separately tested queen opening. Obtain ordinary White proposals and real Black responses from private transcript replays of the normal-clock frozen release worker. Each queried seat is supplied only its private observations, its actual preceding own moves and a synthetic 180-second input bank on every replay turn. No private menu, hidden actions or referee labels are passed to it. All indistinguishable Black histories share a query for each seed. Enumerate every legal White third move in development. Final utility uses official fog outcomes and otherwise a reset depth-12 Stockfish leaf after the actual response. Also evaluate the post-White board alone as a best-defense proxy. This is a private continuation-value proxy; no inferred full-game points.",
+  "selection": "Relative to the native White choices under the same seeds, admit a move only if in both possible worlds its mean post-response utility gain is positive and its mean best-defense proxy decreases by at most .02. Across the two worlds require at least .03 mean response gain and at least .015 excess over the proxy gain. Select one action per key by its minimum world response gain, break ties by mean then move code. Leave ordinary play at ineligible keys. Freeze both choices and the derived standard-input player before held-out replies. If neither key qualifies, preserve the negative result and stop.",
+  "gate": "Use 16 fresh paired query seeds, both keys and all four compatible histories. Include nonchanged decisions and unmodified keys as zeros. Require at least 8 changed White decisions across the two keys, mean response gain >=.03 and excess over proxy >=.015, per-world proxy loss <=.02 and a strictly positive seed-paired 95% lower bound on mean response gain. Stop on missing native search, illegal actions or worker failure. No rerolls. A pass earns fresh timed terminal games comparing the frozen continuation with the same queen opening and ordinary post-block v7; it cannot qualify the old immediate-win gate or establish specialist strength."
+}

@@ -1,0 +1,145 @@
+{
+  "id": "sketch5-external-sampling-2026-11-12-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-12T02:51:26.648244+00:00",
+  "runner": "benchmarks/sampled_solver/external_study.py",
+  "output": "results/sketch5-external-sampling-2026-11-12-v1",
+  "python": ".build/misty-system-allocator-v1/venv/bin/python",
+  "cases": [
+    {
+      "tree": "results/local-misty-partial-refinement-2026-11-11-v1/case-0/tree.json",
+      "seeds": [
+        88710001,
+        88710002,
+        88710003,
+        88710004
+      ]
+    },
+    {
+      "tree": "results/local-misty-partial-refinement-2026-11-11-v1/case-1/tree.json",
+      "seeds": [
+        88710011,
+        88710012,
+        88710013,
+        88710014
+      ]
+    },
+    {
+      "tree": "results/local-misty-partial-refinement-2026-11-11-v1/case-2/tree.json",
+      "seeds": [
+        88710021,
+        88710022,
+        88710023,
+        88710024
+      ]
+    },
+    {
+      "tree": "results/local-misty-partial-refinement-2026-11-11-v1/case-3/tree.json",
+      "seeds": [
+        88710031,
+        88710032,
+        88710033,
+        88710034
+      ]
+    },
+    {
+      "tree": "results/local-misty-partial-refinement-2026-11-11-v1/case-4/tree.json",
+      "seeds": [
+        88710041,
+        88710042,
+        88710043,
+        88710044
+      ]
+    },
+    {
+      "tree": "results/local-misty-partial-refinement-2026-11-11-v1/case-5/tree.json",
+      "seeds": [
+        88710051,
+        88710052,
+        88710053,
+        88710054
+      ]
+    },
+    {
+      "tree": "results/local-misty-partial-refinement-2026-11-11-v1/case-6/tree.json",
+      "seeds": [
+        88710061,
+        88710062,
+        88710063,
+        88710064
+      ]
+    },
+    {
+      "tree": "results/local-misty-partial-refinement-2026-11-11-v1/case-7/tree.json",
+      "seeds": [
+        88710071,
+        88710072,
+        88710073,
+        88710074
+      ]
+    }
+  ],
+  "workPasses": [
+    50,
+    200
+  ],
+  "seconds": [
+    1,
+    4
+  ],
+  "contractSeed": 88700001,
+  "toySeeds": [
+    88700011,
+    88700012,
+    88700013,
+    88700014
+  ],
+  "kuhnPasses": 20000,
+  "maxKuhnGap": 0.04,
+  "maxKuhnValueError": 0.03,
+  "nonRegressionFactor": 1.1,
+  "nonRegressionSlack": 0.001,
+  "minimumQualityCases": 6,
+  "maximumMedianGapRatio": 0.8,
+  "worstSeedFactor": 2.0,
+  "worstSeedSlack": 0.01,
+  "maximumOvershootSeconds": 0.25,
+  "childSeconds": 300,
+  "resources": {
+    "maxWorkers": 8,
+    "workerMemoryGiB": 1,
+    "reserveGiB": 16,
+    "threadsPerWorker": 1,
+    "physicalCoresPerWorker": 1,
+    "gpus": 0
+  },
+  "automaticGames": false,
+  "defaultChanged": false,
+  "design": "docs/external-sampling-protocol-2026-11-12.md",
+  "hypothesis": "External sampling of opponent actions improves finite-game equilibrium quality per second over alternating dense ordinary CFR",
+  "stoppingRule": "Stop on mechanics, graph assumptions, infrastructure or provenance failure; preserve all artifacts without retries, dropped cases or gate changes",
+  "limitations": [
+    "Fixed private graphs with uniform root chance and saved leaf values; no original gadget qualification",
+    "Development graphs, not held-out full-game strength",
+    "Python prototype, not a native or end-to-end speedup claim"
+  ],
+  "hashes": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "research/sampled_solver/finite.py": "5fe1eb209091aa4b9af4d7ceef8d1b0988b686261b953298573a730d767de4a0",
+    "research/sampled_solver/kuhn.py": "b3da54fb5715fc161591b0bee285d04ae5e9cd373527de9337eb61acbfe9ea3b",
+    "benchmarks/sampled_solver/probe.py": "8fb5534803f9383b60b52b2b658bca2f087420344713a60b8a985a92070e6299",
+    "benchmarks/sampled_solver/study.py": "ef19455649456186883a20582cb150743343989aee60d821f739903569ee563c",
+    "research/sampled_solver/external.py": "d5d47dadb449e2f7f50629950a81dc851cdfde9b3de2c351cc10a70b0b43ebe1",
+    "benchmarks/sampled_solver/external_probe.py": "447445e93423230584302024827f84d8c5ac37042b43cea05f9bd062305fb59a",
+    "benchmarks/sampled_solver/external_study.py": "77cbef77a24c7718d47b17068016e666459398d2fe0a466a68d60b4c7107ea06",
+    "docs/external-sampling-protocol-2026-11-12.md": "1dc9e3a95fd2a82b28315107df4f0051e721d3edd26d51ba2d0ac19e85820dff",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-0/tree.json": "b0744be77c0d4a779108b9b65b7869f27b6744c035c7df333d13b7adb04b5503",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-1/tree.json": "12738bcd4e55ba6ec845fc23d6a05f910f7d32c8b54edc26ca10e437fb250053",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-2/tree.json": "c6c25f0171e1f55b8db7350f7ba82648b5247b4d5b1845fede8bc8701dc82198",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-3/tree.json": "df8f0a84ae36ca2facbd8cbf67c2594ee6180c6c2e472700ded84bc54fdc1365",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-4/tree.json": "619fa325c820d98a336cabf00e30367f44947acd3ec6c19956e3a2a9b0fb57b9",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-5/tree.json": "f1514dbeea449ed86cf3d5fae274d4b50548aa5eca3ed45d578b2ddb9962a7be",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-6/tree.json": "45aae69eed47fd317ff62b68d474af9c280d39c081088a733d875ee2bd79abc1",
+    "results/local-misty-partial-refinement-2026-11-11-v1/case-7/tree.json": "9022115caf28271ec828e4d764345d98af417bf5b327b8aa164a2670db3fd04f"
+  }
+}

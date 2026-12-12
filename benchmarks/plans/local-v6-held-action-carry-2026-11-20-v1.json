@@ -1,0 +1,18 @@
+{
+  "question": "Can spending the rest of a search on its challenger change the next decision through retained search state when both players have seen and played exactly the same moves?",
+  "output": "results/local-v6-held-action-carry-2026-11-20-v1",
+  "brain": "results/local-v6-allocation-game-forks-2026-11-20-v1/brain",
+  "brainSha256": "e1c3482b6824525ac179a876390233fd9aa99cc667356d24fb9693055f2b1ff6",
+  "engine": "reference/assets/stockfish14",
+  "engineSha256": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7",
+  "seedStart": 1941857000,
+  "forkPlies": [6,7,10,11,14,15,18,19,22,23,26,27],
+  "futureSeedStart": 1941860000,
+  "rounds": 48,
+  "standardDebitSeconds": 5,
+  "resources": "One local fixed-work referee under the compute lock. V6 controls both sides. No Linux scores pooled.",
+  "treatments": "Clone the same live search boundary. Run ordinary search twice and challenger search once. Use the ordinary move in all branches. Synchronize future RNGs, give both players identical synthetic clock debits for the focal move and reply, and require each actual elapsed cost to fit the standardized debit. The opponent independently replies in every branch.",
+  "validity": "Native repeats must agree on selected moves, solver policies, counts, and private inputs. All arms must expose the same private views and clocks through the next focal decision and get the same opponent reply. Record early endings and unenrolled prefixes with no replacement. Stop on mismatches or infrastructure failures.",
+  "primary": "Count eligible positions where the next focal move changes under challenger versus ordinary search. Also record TV distance of played policies, carried worlds, and how often ordinary allocation selected a different first move naturally.",
+  "decision": "A positive changed-move count with positive targeted work demonstrates a causal path through retained engine state in this fixed-work harness. It does not establish scoring gain, a learned selection rule or an arena checkpoint."
+}

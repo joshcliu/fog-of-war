@@ -1,0 +1,96 @@
+{
+  "id": "sketch5-v6-cow-filter-2026-11-21-v1",
+  "sources": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources",
+  "engine": "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14",
+  "cases": [
+    {
+      "folder": "results/sketch5-v6-opening-posterior-2026-11-21-v1/match/posterior-2137526107-black",
+      "side": "white",
+      "kind": "deadline",
+      "group": "validation",
+      "first": 26,
+      "last": 27
+    },
+    {
+      "folder": "results/sketch5-v6-opening-posterior-2026-11-21-v1/match/posterior-2137526112-black",
+      "side": "white",
+      "kind": "deadline",
+      "group": "validation",
+      "first": 29,
+      "last": 44
+    },
+    {
+      "folder": "results/sketch5-v6-opening-posterior-2026-11-21-v1/match/posterior-2137526113-white",
+      "side": "black",
+      "kind": "deadline",
+      "group": "validation",
+      "first": 38,
+      "last": 38
+    },
+    {
+      "folder": "results/sketch5-v6-opening-posterior-2026-11-21-v1/match/posterior-2137526115-white",
+      "side": "black",
+      "kind": "deadline",
+      "group": "validation",
+      "first": 24,
+      "last": 24
+    }
+  ],
+  "resources": {
+    "reserveGiB": 48,
+    "rssGateGiB": 8,
+    "placementSampleSeconds": 1
+  },
+  "remoteHashes": {
+    "results/sketch5-v6-opening-posterior-2026-11-21-v1/match/posterior-2137526107-black/replay.json.gz": "a43510f55c610335f08848e6e27888189448691ba5f61978e0931b45017827ea",
+    "results/sketch5-v6-opening-posterior-2026-11-21-v1/match/posterior-2137526107-black/spec.json": "954a75832247de3d2a8ab02cfbd49e1ebe68b434452f865a0f4c5bd52c1f61c3",
+    "results/sketch5-v6-opening-posterior-2026-11-21-v1/match/posterior-2137526107-black/white.jsonl.gz": "41216c301505b702d4af93b30345b4b9702707a09e6d7d5882635f3cdb96c1e3",
+    "results/sketch5-v6-opening-posterior-2026-11-21-v1/match/posterior-2137526112-black/replay.json.gz": "97291ed1874264baf9b5981d3d6579ba61773ea8aabf31690a73bd1ca26ae918",
+    "results/sketch5-v6-opening-posterior-2026-11-21-v1/match/posterior-2137526112-black/spec.json": "3018a354e69eb3220316f70fe7233a708ef21f7d26a7265a87ceeebdc88e6562",
+    "results/sketch5-v6-opening-posterior-2026-11-21-v1/match/posterior-2137526112-black/white.jsonl.gz": "985ccdf1d53821a30a3c2792a30e7748050674d3be738eac538e18395e92be42",
+    "results/sketch5-v6-opening-posterior-2026-11-21-v1/match/posterior-2137526113-white/black.jsonl.gz": "0f47455fba1000fb60bc2f7cb4b882df3a36b742498a3f85adb7753c82be54af",
+    "results/sketch5-v6-opening-posterior-2026-11-21-v1/match/posterior-2137526113-white/replay.json.gz": "76ddb67637449b8a77ba62a99cf4175e189d5aa95df0ecb5808f15f6faef3cd4",
+    "results/sketch5-v6-opening-posterior-2026-11-21-v1/match/posterior-2137526113-white/spec.json": "304b13556705e848f7b42f1ee9988c2cda61cac7d843e94f99300f0687064ae0",
+    "results/sketch5-v6-opening-posterior-2026-11-21-v1/match/posterior-2137526115-white/black.jsonl.gz": "c0c32e3e740c7a44617b6d949474575f69ef84eb1875124bcdca6ccd177c6d70",
+    "results/sketch5-v6-opening-posterior-2026-11-21-v1/match/posterior-2137526115-white/replay.json.gz": "3ff1e528bbe175720cc89647c1cf3bf628bdaae9352845ddc3f2596e3b78cf24",
+    "results/sketch5-v6-opening-posterior-2026-11-21-v1/match/posterior-2137526115-white/spec.json": "9a5ecd9a89396e7ea5332a5c7e3174c61834de638316e5c39e67fb90b75299d3",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14": "165241d4bd9ba53b28a24b2469e329cd3eed5fdbda7abbb16856ab136f60db37",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/fog_evaluator.hpp": "7883fd18a9c7a5e96a77f6284529a8cf72fa47c7377f97c2070600ac9147eb7d",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/runtime.hpp": "ab1574882336c34f3b59a0e545779352367f2ac4b604deed4fbeeee7ce6ff30d",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/fog_evaluator_tests.cpp": "64b08334ca89d1757e027e5d028460e124a58e3f0499e9c2c8392581eb3a8e18",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/sampling.hpp": "632ff968bf4bcbc6aeaf8db2166b03e77795f7908d094b9b826758b27885c6e9",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/deep.hpp": "b97aa5ac94de00dd92a1cee34d2ff1546cf7b7259db8c4b1850363cba44a934e",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/knowledge.hpp": "1fbd73bbb525307567632ff83761c6179f63493004cd95e763c503ced65abf98",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/adaptive.hpp": "96dc71588b8be6b459dbfa258e041b1a8cbff3c1b312938fb5bab72ad461ac7f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/contracts.cpp": "600ebec640cdef372b237872144d72e8bc3f77cccba5db70d1c62dc200d956ef",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/threat_search.hpp": "e6c330c0eca092dec2837852d62487dbd9f014a8405587b08e9604ca4697064c",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/search.hpp": "f52c7bde012b5187ec2b22030ebeb7309c255fdf5a4447bd7fb548c42b4cb5a5",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/update.inc": "2291104de6925c149a3ccd3f8fd2cfedea371e5b69fa214c45ff7321c77982ab",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/belief.cpp": "87f9c4c4e4f82ec7fd057548e509f6cff49bf511e8003453df54595c0e2f7dfa",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/brain.cpp": "bfb31fc992d837a2e20b8478babc24434fd128c8d50fd4886f62f567e15d2b2f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/tests.cpp": "5915857f2f5bb1fd7642c7b765ba4d91e32979223625b35df5fa7a6238593ef8",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/obscuro.cpp": "85a9f855bf9aa0cf2b7f620b563df638aafe2b339e9314e425981f1a70a6800f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/threat_search_tests.cpp": "fdab404fcd5092b6bb731052ace6ce42dbdc65075d0139806820f0b571d815ed",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/reserve.hpp": "284b43fc024d4e0dfd0e587b85a71c37c73bc5f404e7c9b7c9a2c6d5c80c3f1f"
+  },
+  "hashes": {
+    "benchmarks/v6_provisional_search/cow_filter.py": "c46a2b687348b9f8ac5c2e7b1d70653a75b71a819994de6b597f5f6d13bb1657",
+    "benchmarks/v6_provisional_search/cow_filter.cpp": "d3a7b4973c1f1d6ebe452797891293b6d43ebb47b655240a8dbf6a9557e09292",
+    "benchmarks/v6_provisional_search/preview.hpp": "64ad48f99156332d091bbf1e1c9bdd513f3e097dca06fab1cb344a14eb3b10c1",
+    "benchmarks/v6_provisional_search/bookmark.inc": "7c971d854926edd975b3e94486e684c0fcd68f982f374910f9502dc04b8c9f36",
+    "benchmarks/v6_provisional_search/replay.cpp": "a117a5c882facf738c2e16f232a270e1c44178fbe1207143f968a1d05a7c9d35",
+    "benchmarks/v6_provisional_search/bookmark_study.py": "be1540ad1eb45eb6a527fcf162421a85d14279483def7580e707025524de9163",
+    "benchmarks/v6_provisional_search/study.py": "2318080436a6fdfdf26531d5cc65622019e768c3fcb7242dfbfaed19ade34f65",
+    "benchmarks/v6_checkpoint_handoff/study.py": "65ab201c0225c8ad1cb41e9bc6d0870e087d14de9862e220d95b0fc9f8271a00",
+    "benchmarks/v6_checkpoint_handoff/build.py": "451165b8a44db98aeaa936f9b941d59fa9ca88c06b47834efd5a70ba456554e0",
+    "benchmarks/v6_live_forks/controller.py": "94419385acce326c232f0f91b189348133836e4baefd50056930384c57026564",
+    "benchmarks/v5_deadline_reserve/player.py": "75e573f90c495459b8f3d0c8bcaabb9b37b05aa8f2e89aaa6a8d1caa9b64fed0",
+    "benchmarks/v6_phase_clock/contracts.py": "b3e49b22e9e0246ee11c9557d61d4b92e187925ec3b3edcfa892418c2120007c",
+    "benchmarks/continual_search/resources.py": "5170949181b74fc761a7790b0921b4359bdd6a5c826c7091d841c83bd5f7e334",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "8cf05519572bfa83ee92d0f5526991dabeddbead821e38961ff578911f86df6a",
+    "benchmarks/misty_thp/launch.py": "0b23eca5763ffe0f8e3f1cf2e25b925b3aa982a0a8e64998f00096789bb3e3b3",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be"
+  },
+  "design": "Can a quiescent Linux belief owner lend its intact pre-turn address space to a fresh provisional process using fork copy-on-write, while its own exact filter advances? Prior scale trials fully serialized up to 340 MiB. Here the child borrows the inherited ordered vector, starts a fresh Stockfish after the clock starts, and processes the actual private input. Normal initialized sample, fresh-parent refill and search are unchanged. Alternate serial then helper vs helper then serial by predeclared fixture index, each on the same physical lane. Rebuild the exact private prefix each time. Verify active and reserve digests/counters after the same actions, native root views and legal menus against the separate course referee, 4/4 legal timely provisional replies and at least one earlier than primary. Record primary filter time, time to helper reply, fork-return elapsed and memory/fault counters. Child's ru_maxrss inherits a high-water baseline and includes descendants; do not sum it with parent RSS as physical memory. This is a belief-only interception feasibility test on selected positions, not the V/S/H end-to-end supervisor timing study: no carried search, cutoff commit, pausing or game points tested here. Stop on discrepancies; no rerolls."
+}

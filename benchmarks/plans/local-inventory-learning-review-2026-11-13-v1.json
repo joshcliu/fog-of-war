@@ -1,0 +1,21 @@
+{
+  "id": "local-inventory-learning-review-2026-11-13-v1",
+  "registeredAt": "2026-11-13T12:43:04.421672+00:00",
+  "runner": "benchmarks/inventory_learning/archive_review.py",
+  "output": "results/local-inventory-learning-review-2026-11-13-v1",
+  "studyProtocol": "benchmarks/plans/sketch5-inventory-learning-2026-11-13-v1.json",
+  "closedStatus": "results/inventory-learning-final-status-20261113-v1.json",
+  "purpose": "Audit the closed downloaded study and independently reproduce its existing family-bootstrap and gate arithmetic, with no model selection or refitting.",
+  "resources": {
+    "host": "local",
+    "computeLock": "results/.compute-slot.lock",
+    "threads": 1
+  },
+  "gate": "Exact supervisor absent, clean terminal/provenance,4609local+1remote pins, all exported data hashes,76successful CPU-study executions, all8epochs and validation-only selections, all6sealed evaluations, independent bootstrap/gate agreement, immutable fetched artifacts before/after.",
+  "stoppingRule": "Run only after exact terminal and fetch. Preserve first audit failure; do not rerun scored experiments or alter scientific criteria. A passed prediction gate does not authorize automatic games or submission.",
+  "hashes": {
+    "benchmarks/inventory_learning/archive_review.py": "e0c829fe54e170482fc879acc5bd536301caf9cff59910fc43ed2ba0b20f7ad4",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/plans/sketch5-inventory-learning-2026-11-13-v1.json": "ddd748da407a6718f0c2c34aefa257284feb62e05023e33abc98083b2f626aa8"
+  }
+}

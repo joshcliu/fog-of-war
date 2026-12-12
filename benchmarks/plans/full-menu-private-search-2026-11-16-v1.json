@@ -1,0 +1,22 @@
+{
+  "id": "full-menu-private-search-2026-11-16-v1",
+  "fitOutput": "results/local-full-menu-search-fit-2026-11-16-v1",
+  "training": [
+    "results/local-public-dynamics-corpus-2026-11-16-v1",
+    "results/local-private-dynamics-corpus-2026-11-16-v1"
+  ],
+  "base": "results/sketch5-fogitos-v5-release-2026-11-07-v1/fogitos-v5.zip",
+  "hypothesis": "Fogitos can use learned search priorities together with a learned private-history continuation value on each turn. The two components can interact even when they are weak as standalone players.",
+  "model": "One portable 48-unit nonlinear model over actor-oriented current squares, last sightings, side to move and game phase. A legal-move policy and a terminal-points value share those features. No opponent observation, full board, future observation or testing outcome is supplied to either head. Train both seats. Public training and native intervention groups are sampled equally in minibatches. Freeze one primary seed.",
+  "data": "Use existing family-disjoint public train and validation, reserve public test and all 60 recent expert test origins. Hold out every fifth intervention family in sorted order. Per trajectory sample up to 10 ordinary own decisions, excluding the first forced move of a branch and all terminal frames. Also train the value immediately after own moves when play continues. The control is uniform over the exact legal menu and the training mean points.",
+  "seed": 155410037,
+  "steps": 1200,
+  "batch": 128,
+  "hidden": 48,
+  "validation": "Report actual held-out legal move NLL, top1/top3 and return MSE against constant separately by source. For match qualification require lower move log loss than uniform and lower point MSE than constant on public validation, valid finite exports, exact legal parity, terminal precedence and verified Linux execution for both arms. Report branch generalization even if lower. No retry of a failed fit.",
+  "mechanism": "Native every legal action is retained. On an exploring own node use a 3:1 learned/uniform mixture across eligible children in the native stochastic exploration branch; keep native PUCT and opponent exploration. Blend 25% learned current player's private continuation value in [-1,1] with 75% native at nonterminal children. All hypothetical histories extend the acting bot's actual history, with its own perspective at both sides' turns. Exact terminal leaves keep original values. Frozen input and same code for all modes.",
+  "test": "Four configurations (native, ordering, value, both), each versus frozen Fogitos and original Misty Resolve, same paired seeds by configuration, 12 color pairs/opponent. Two fresh short-clock safety games per active configuration before normal clocks. 180+2, 800 ply ceiling, 32 or fewer independent parallel games and inherited resource caps. Log priorities consumed, changed evaluations, search work, clocks, belief fallback and every failure. Evaluate factorial interaction by seed pair. Only preselected combined can advance at >=15/24 against each, no forfeits and clean provenance. Fresh confirmation and population replication before promotion.",
+  "safetySeed": 155420001,
+  "gameSeed": 155430001,
+  "resource": "Local CPU for fitting and validating portable weights, Linux on Sketch5 for native build and parallel matches. Stop on evidence or runtime integrity failure. Preserve every result and the frozen release."
+}

@@ -1,0 +1,16 @@
+{
+  "id": "local-observation-roots-2026-11-17-v1",
+  "parentPlan": "benchmarks/plans/sketch5-paired-reply-search-2026-11-17-v1.json",
+  "seed": 439718643,
+  "proposals": 4,
+  "rootCount": 32,
+  "maxProposal": 256,
+  "examples": [
+    20,
+    21
+  ],
+  "design": "Replay the same 32 previously scored private histories. The two known extreme examples are development illustrations. Report separately the remaining 30 openings, including cases where the arms are identical. The outcomes and position origins were previously studied, so this is a retrospective representation diagnostic. Test no additional sampler variant.",
+  "sampler": "From the full current private pool sample a uniform proposal without replacement. If at least 32 worlds exist, choose the largest multiple of 32 up to min(256,N). Smaller pools use all worlds. Simulate each of the two private candidate moves in each proposed world and order by their pair of resulting private observations. Alternate which action leads the sort on consecutive proposal replicas. A uniform offset chooses 32 evenly spaced worlds in this order. Every individual proposed world retains exactly the same marginal probability of reaching search. Average over every offset. Baseline uses the exact hypergeometric probability that a uniform draw of the same size from the same proposal contains any world with each possible observation. Preserve native belief reconstruction seed.",
+  "audit": "Seal all position and per-view forecasts before using the referee position to label the player's next observation under either legal proposed move. Score probability of representing the observed view, averaged across proposals and both actions, and mean coverage of views weighted by the private proposal's empirical frequency. Each opening counts once for the paired bootstrap. This does not test support for subsequent opponent moves or measure game strength.",
+  "gate": "A positive opening-paired 95% lower bound on the actual-view coverage difference on the remaining 30 openings plus improved proposal-mass-weighted coverage qualifies the sampler for an independent held-out decision test. Otherwise keep the negative result and stop this design. Record partial proposal coverage, at-budget CPU cost, and sample invariants. No release or game promotion from this diagnostic."
+}

@@ -1,0 +1,55 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponent": "release/v12-def: rc9 with its opening lines off, playing in the fog; an opponent of our own strength, closest of our yardsticks to the teams ranked 8 to 40 against which the live bot drops 66% of its points.",
+ "registeredAt": "2026-12-10",
+ "id": "arena-route-v12-shelter-def-2026-12-10-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-sh",
+ "arms": {
+  "R11": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0"
+   }
+  },
+  "SH3": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_LEAF_SHELTER": "0.03"
+   }
+  },
+  "SH6": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_LEAF_SHELTER": "0.06"
+   }
+  },
+  "SH12": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_LEAF_SHELTER": "0.12"
+   }
+  },
+  "SH6T": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_LEAF_SHELTER": "0.06",
+    "FOW_LEAF_SHELTER_THEIRS": "0.06"
+   }
+  }
+ },
+ "pairsPerArm": 50,
+ "firstSeed": 2980000001,
+ "question": "The owner asked at about 02:50 UTC on 2026-12-10 for a candidate that can reach the top five, built on everything learned, and said a bot that is drastically better should show it within 40 to 50 games. Does a belief-independent price on lines to our own king that we cannot see along (fog shelter) gain against a fog-bound opponent of our strength, and does it cut the games we lose by leaving the king capturable to men we do not see?",
+ "rationale": "Written at 03:14 UTC on 2026-12-10 before any game. Arena replays (756 saved games among the top twenty; analysis/arena_blind_exposure.py, arena_shelter_value.py, arena_shelter_kinds.py): 678 games end with a side leaving its king capturable, 528 of them to men it does not see (queen 269, rook 183, knight 44, bishop 40); Fogitos v11 and v12 lose 76 of 258 games that way. A man can attack a king unseen only along a line with a hidden square before the king's own men or a man in view. Read two own moves before the end, so that no attack stands yet: no such line, 0.47% of moves are followed by a blind king loss within two own moves; one line a hidden enemy slider could use 1.72%, two 4.09%, three or more 10.0%; first hidden square at distance two 4.47%, further out about 1%. Greek Gift v36/v37 and Foggy Fischer v19 keep 0.37 to 0.40 open lines after their moves, Fogitos 0.48 to 0.54, Foggy Fischer v18 0.64 (it went from 50% to 74% among the top twenty between v18 and v19). In 27% of Fogitos's moves a legal move with fewer open lines existed, and those moves carry 56 of its 76 blind king losses. This is association, not cause: at level material the better sheltered side scores 50.6% of 392, a test with no power for an effect of this size. Every price on the king tried before read the belief (king aversion, the strict check, the leaf charge for an unseen check after the reply), and the belief's chances of losing the king are 2.4 times too low against the top ten; this term reads only our own men and what we would see, so it is the same against any opponent. Worker fast87 (fast_eval/shelter_install.py, sha256 3382f669...603d; brain 1b8775bc...3ced), package release/v12-sh (rc11's settings, lines off; zip 962458a1...507a). FOW_LEAF_SHELTER=s: a leaf value v becomes v - s*(1+v)*units, units counting each open line 1 (hidden square at distance two) or 0.3 (further), times 1 if a hidden enemy slider of the kind exists, 0.4 if all are in sight, plus 0.15 per hidden knight square with an enemy knight out of sight. At a level position one unit at s=0.06 is about 36 centipawns (leaf values are tanh(cp/600)); the two-move hazard of one distance-two line is about 4%. SH6T adds the mirror credit for open lines at the opponent's king read from its side of the board. Every arm sets FOW_TRUTH_SHARE=0 (truth observer only; play unchanged), as in the screens of 2026-12-09.",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5. Runner: src/runner.py, 62 lanes, started by src/queue-shelter.sh with the speed rule.",
+ "stopping": "All pairs are played (500 games). The host script stops the runner if the opponent's speed over games started in the last ten minutes (at least 20) is under 1,100 expansions per search second twice in a row; that is recorded as an early stop.",
+ "reading": "In this order. (1) First moves by colour per arm; the term acts from move one, so they may differ from R11's, and any first-move share that differs by more than 10 points is reported before a score. (2) Mechanism: the metric shelterUnits by ply band and arm; open lines after our moves and games lost by leaving the king capturable to unseen men, per arm, from the games (the arena reader's count on the study's games); our expansions per search second against R11's (the term costs one visibility pass per leaf). (3) Scores: points with an interval, failures, clocks, by colour, each arm minus R11 with a paired interval. (4) Beside the scores: draws, game length, kings lost and how, material at ply 60.",
+ "decision": "Sized to the owner's instruction (a drastic gain shows in 40 to 50 games), with the one confirmation I said I would add. An arm at +8 or more over R11 on its 50 pairs is confirmed on 100 fresh pairs against release/v12-def and 50 against the board-told opponent, registered then; it is packaged on rc10's base only if the fresh pairs give +4 or more and the pool is clear of zero. An arm at -8 or below is closed. Between: if an arm loses its king to unseen men in at least a third fewer games than R11, the best such arm gets one further sample of 100 pairs before a decision; otherwise the term is closed at these doses. Nothing is uploaded by me in any case.",
+ "limits": "One opponent of our own family, whose attacks from the fog are as frequent as the arena's by walk-in rate (0.4 per 100 moves) but come from our own search. 50 pairs resolve about twelve points between two arms; four arms against one reference, so the best of four is expected to look three to five points better than it is. The hazard figures in the rationale are confounded by lost positions."
+}

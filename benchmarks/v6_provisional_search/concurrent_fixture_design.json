@@ -1,0 +1,36 @@
+{
+  "study": "v6-two-core-concurrent-handoff",
+  "stage": "design",
+  "fixtureSource": "benchmarks/plans/sketch5-v6-checkpoint-scale-2026-11-21-v1.json",
+  "fixtureSourceSha256": "ce752694903741ab33144e0af9ffb8882ed93a46b3a76ae71650169054465cf6",
+  "nextProtocol": "benchmarks/v6_provisional_search/live_fork_design.json",
+  "nextProtocolSha256": "c40bad460c13b46876b82c962fb29251e12cbe5ec3aa73b82dd7f83a0e8b765f",
+  "arms": {
+    "V": "Submitted V6. Both physical cores available.",
+    "S": "Experimental supervisor. Helper disabled. Both cores available to the primary.",
+    "H": "Same supervisor with the helper enabled. One core for each worker during belief construction. The helper yields its core to ordinary search when the primary finishes the current update."
+  },
+  "roster": [
+    {"case": 0, "color": "white", "ownTurn": 26, "orders": ["VSH", "HSV"]},
+    {"case": 1, "color": "white", "ownTurn": 29, "orders": ["SHV", "VHS"]},
+    {"case": 2, "color": "black", "ownTurn": 38, "orders": ["HVS", "SVH"]},
+    {"case": 3, "color": "black", "ownTurn": 24, "orders": ["SVH", "HVS"]}
+  ],
+  "restore": "For each repeat restore all three arms from the same quiescent pre-turn state, bank, carried tree, private input queue and random state. Record their digests before admitting a timing. A regenerated pool count alone is insufficient. Use the four archived episodes as fixtures even when they fall below prospective game enrollment.",
+  "allocation": "Two distinct physical cores per case including every Stockfish process. Keep the same lane across all six observations for one case. Unrelated cases may run in parallel on disjoint lanes.",
+  "cutoff": "The submitted V6 cutoff, on the supervisor's monotonic clock. Start before live checkpoint export and helper setup. Resource reclamation and logging must not block the clock owner.",
+  "events": ["turn_open", "anchor_published", "helper_started", "primary_belief_ready", "helper_policy_received", "helper_park_requested", "helper_tree_parked", "primary_policy_received", "move_sent"],
+  "evidence": ["turn and consumed private transcript", "clock at turn open and move send", "completed active and reserve pool digests after the same forced own action", "full or provisional policy, or standby", "helper activation and resource-limit skips", "per-process CPU, placement, and aggregate memory high water", "core reclamation latency", "off-clock task states and CPU use"],
+  "qualification": {
+    "expectedTimedTurns": 24,
+    "requires": [
+      "A legal timely move and the correct private transcript in every arm and every repeat.",
+      "The instrumented helper-off supervisor matches the submitted primary in a separate fixed-work check. Timed move equality is not required.",
+      "The complete permanent pool and reserve match the serial reference after forced identical actions. Exercises include two successive helper moves.",
+      "At least one slow case where submitted V6 uses standby and the live helper supplies a searched move before the cutoff in the paired repeat.",
+      "No paired fixture in which submitted V6 delivers an ordinary searched move but the helper treatment falls back to standby.",
+      "Reject stale and partial replies; retain standby on a failed helper, missed activation or memory denial; suspend all compute off clock."
+    ],
+    "failure": "Record every attempted case and which condition failed. Do not turn isolated helper timings into concurrent measurements or launch strength games from this diagnostic."
+  }
+}

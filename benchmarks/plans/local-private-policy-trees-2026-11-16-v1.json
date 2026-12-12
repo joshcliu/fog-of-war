@@ -1,0 +1,35 @@
+{
+  "id": "local-private-policy-trees-2026-11-16-v1",
+  "output": "results/local-private-policy-trees-2026-11-16-v1",
+  "rationale": "Represent future decisions with a small executable policy on private observations. Estimate the value of committing to each first move by testing its learned follow-ups on unseen possible boards. This can value nonterminal plans and partial information after any root move.",
+  "historical": [
+    "results/local-observation-planner-2026-11-15-v1/cases.json",
+    "benchmarks/plans/sketch5-observation-planner-returns-2026-11-15-v1.json"
+  ],
+  "fresh": [
+    "results/local-private-set-ranker-2026-11-16-v1-proposals/cases.json",
+    "benchmarks/plans/sketch5-population-planner-returns-2026-11-16-v1.json"
+  ],
+  "privateInputs": "Replay only the actor's observations and own moves from the recorded prefix to verify the root menu. Compare the native move and the previously sealed four-board proposal. Exclude all four of the proposal's private boards, then hash-order the remaining compatible, nonterminal distinct search boards using a fresh fixed seed. Retain at most 16. Cases with fewer than four unused boards keep native. Each world gets two stratified reply quantiles shared across the two first moves. The fixed opponent prior gets its own visible board and legal menu only. Current-only prior, with neutral absent memory, is also the fallback for a new or unavailable continuation action.",
+  "primary": "Fit a one-question decision tree per proposed move. It may ask whether a particular square shows a particular symbol in either of the two observations after our move. Each leaf chooses a fixed follow-up or the public prior; an illegal stored follow-up falls back to the prior. Require each side of a split to contain replies from at least two distinct training worlds. Prefer a simpler plan on a tie. Cross-fit over two alternating world folds, keeping all replies from a given board together. Select the move with the higher mean cross-fitted value; tie to native. No adjustment by outcomes or additional guards.",
+  "controls": [
+    "native",
+    "always four-board move",
+    "same scoring with a single unconditional follow-up",
+    "same scoring with exact lookup of observation pairs and the public prior for an unseen pair",
+    "perfect-information continuation for descriptive upper value only"
+  ],
+  "leaf": "Competition terminal rules, including draws since sampled root, override evaluation. Other leaves receive single-thread Stockfish 14 depth 3 values using the existing full-menu evaluator, from the player's perspective. A new UCI game resets the evaluator for every uncached position query. Both controls get exactly the same simulated responses and action values.",
+  "model": "results/sketch5-public-prior-foundation-2026-11-12-v2/current-95110001.json",
+  "engine": "reference/assets/stockfish14",
+  "resources": {
+    "workers": 3,
+    "seed": 151169821,
+    "depth": 3,
+    "maxWorlds": 16,
+    "host": "Mac, under compute_slot",
+    "threadsPerEngine": 1
+  },
+  "audit": "Check grouping, structured fixture with out-of-sample private observations, legality fallback, distinct-board fold disjointness, selected policies, simulated roots, source hashes, and finite values. Freeze both cohorts' selections before consulting any terminal branch score. Never use a factual hidden board for selecting a move.",
+  "gate": "Primary endpoint on 39 fresh positions uses audited terminal returns only. Require at least 4 switches and paired 95% lower bound above zero against native for each of both defenders, plus nonnegative total paired difference from the exact-lookup control against both. Report all controls and historical results descriptively. Pass qualifies timed end-to-end implementation. Failure closes this design without retuning on these positions."
+}

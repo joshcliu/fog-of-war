@@ -1,0 +1,49 @@
+{
+  "registeredAt": "2026-12-04",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-base4",
+  "id": "arena-route-v12-roots-priced-v11-2026-12-04-v1",
+  "question": "On fresh root boards, against submitted v11 (rc12c): does a priced root choice gain at lambda 0.3 or 1, and does drawing half the roots by sampling instead of a quarter gain?",
+  "rationale": "Fresh roots draw the search boards from the belief by weight; the other session measured +9.0 points [+0.5, +17.0] for them against v11 and runs/v12-roots-clock-v11 is taking a second sample. (1) Priced choice: in runs/v12-priced-choice-v11, on v11's mix of carried and drawn roots, lambda 0.15 lost clearly (38.4% against the control's 47.5% at 541 of 600 games) and lambda 0.3 was level (46.4%). Greek Gift price a belief drawn afresh, where the prior over root sets is the belief itself; their value scale is not known, so 0.3 (their 0.15 if their values run from 0 to 1) and the mild 1.0 are tried on fresh roots. (2) Greek Gift draw half of their 128 roots by sampling; v11 takes the 96 heaviest and samples 32. Dropped from this study before its start: move history (361 weights on the mover's last four moves, worker fast58/fast59). It predicts held-out moves 0.086 nats better but left the true board's standing in the belief unchanged in replays (82.7% among the 256 heaviest without it, 82.9% to 83.3% with it in three variants on arena games; 83.1% against 83.0% to 83.1% on our own), so it gets no games.",
+  "intervention": "release/v12-base4: worker fast59 (fast57 plus per-board move memory and a belief size that can fall with the clock), submitted v11's settings, every new option off unless set. Arm R: FOW_POSTERIOR_ROOTS=warm (the reference here). Arm RK30: R plus FOW_GADGET_KL=0.3. Arm RK100: R plus FOW_GADGET_KL=1.0. Arm R64: R plus FOW_WEIGHT_TOP=64 (64 heaviest, 64 sampled).",
+  "arms": {
+    "R": {
+      "env": {
+        "FOW_POSTERIOR_ROOTS": "warm"
+      }
+    },
+    "RK30": {
+      "env": {
+        "FOW_POSTERIOR_ROOTS": "warm",
+        "FOW_GADGET_KL": "0.3"
+      }
+    },
+    "RK100": {
+      "env": {
+        "FOW_POSTERIOR_ROOTS": "warm",
+        "FOW_GADGET_KL": "1.0"
+      }
+    },
+    "R64": {
+      "env": {
+        "FOW_POSTERIOR_ROOTS": "warm",
+        "FOW_WEIGHT_TOP": "64"
+      }
+    }
+  },
+  "opponent": "Submitted v11: release candidate v11-rc12c (castling-repaired v11-rc12 settings).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc12c",
+  "pairsPerArm": 100,
+  "firstSeed": 2770000001,
+  "stoppingRule": "Play all 800 games; arms interleaved by pair.",
+  "reading": "Per arm: points and outright wins with a paired bootstrap interval, draws, failures and time forfeits, final clocks; each arm minus R on shared seeds; both sides measured with analysis/study_sides.py.",
+  "selection": "An arm joins the base if it is above R on shared seeds with an interval excluding zero and has no failure. An arm at least 4 points above R whose interval includes zero gets a second 200-game sample on fresh seeds and is judged on the pooled difference. R below 43% stops the study for review (the reference is expected at 50% or above).",
+  "limits": "200 games an arm resolve about seven points either way. The opponent is our own previous build."
+}

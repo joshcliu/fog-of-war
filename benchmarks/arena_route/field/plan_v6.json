@@ -1,0 +1,30 @@
+{
+  "id": "arena-route-field-v6-2026-11-28-v2",
+  "registeredAt": "2026-11-28",
+  "question": "Does the candidate hold its ground against submitted Fogitos v6 (Deadline + Reserve RC1) compared with plain submitted v7 on the same seeds?",
+  "rationale": "The goal requires that a bot tuned against v7 does not lose ground against other bots. v7-specific gains may not transfer.",
+  "arms": {
+    "plain": {
+      "package": "/mnt/md0/jcliu/fow-arena-route/v7-stock",
+      "env": {}
+    },
+    "rc2": {
+      "package": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+      "env": {}
+    }
+  },
+  "opponent": "submitted Fogitos v6 (Deadline + Reserve RC1)",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/opponents/fogitos-deadline-reserve-rc1",
+  "opponentMetrics": true,
+  "pairsPerArm": 50,
+  "firstSeed": 2711400001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm.",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side; failures during play are losses; start failures are replayed up to three attempts.",
+  "stoppingRule": "Play all games; arms interleaved by pair.",
+  "reading": "Compare the candidate arm with the plain arm on the same seed pairs."
+}

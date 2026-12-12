@@ -1,0 +1,10 @@
+{
+  "id": "paired-rollout-independent-risk-ranking",
+  "registered": "2026-11-14T10:17:37.618486+00:00",
+  "source": "benchmarks/checkpoint_rollouts/risk_rank.py",
+  "sha256": "8c529809c615696a04d2eef283e98fc9bc9c1d356d4348a619c29c5db2dc6acf",
+  "discovery": "RC1, all 2954 playing turns. 43 private substitutions, four immediate losses avoided, zero introduced. This is retrospective.",
+  "validation": "Apply unchanged private selection to every turn of the closed RC2 population run. Do not inspect partial RC2 replays for the effect. Use referee truth after selection. Count both immediate losses introduced and avoided, including prior wins.",
+  "diagnosticGate": "Eligible fresh effect only if at least 2 immediate losses avoided and more avoided than introduced. This gate permits designing a playing ablation. It does not demonstrate more game points.",
+  "interaction": "Lower risk alone can trade away longer-term winning chances; measure continuations with both real frozen bots plus matched full games on fresh seeds."
+}

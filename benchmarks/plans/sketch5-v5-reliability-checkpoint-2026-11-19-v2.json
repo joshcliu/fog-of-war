@@ -1,0 +1,18 @@
+{
+  "id": "sketch5-v5-reliability-checkpoint-2026-11-19-v2",
+  "output": "results/sketch5-v5-reliability-checkpoint-2026-11-19-v2",
+  "seed": 1798609410,
+  "archive": "dist/fogitos-deadline-reserve-rc1.zip",
+  "archiveSha256": "a105fa03ba34c20e0fd9fa4b7e10ed48fdc1fcd636730af2133b5fa4f1267dd8",
+  "hashes": {
+    "dist/fogitos-deadline-reserve-rc1.zip": "a105fa03ba34c20e0fd9fa4b7e10ed48fdc1fcd636730af2133b5fa4f1267dd8",
+    "benchmarks/v5_deadline_reserve/verify_checkpoint.py": "097fc5dc82068f0024a2cff7b7e6b3dc2608422c79ac7c3fadc8b724fd206c93",
+    "benchmarks/v5_deadline_reserve/package_checkpoint.py": "f79b4f3bead90e0c08a10e87e6e33ebda5117a7b2ccdc37ba93b8daa01c50515",
+    "benchmarks/obscuro_transfer/study.py": "8a80bba987ef34c57c7994f7b9f8876e6667eed7099dc28903b2c4b773ddc196",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "vendor/mit-starter/baseline.py": "b2b9bfcde789a7c8bd86badd2c0c34d7cc243a8df1a1d75276acabd569498c3d",
+    "scripts/remote_compute.py": "d688ebea3c11973b67a3f6295aacea977a04c52d89a50afd7ee31f5a123d6e11"
+  },
+  "remoteHashes": {},
+  "design": "The source reconstruction smoke stopped before play because the corresponding-source archive was absent at the old server asset location. Test the exact local checkpoint ZIP in a clean Linux directory, verify its hash, build.sh, fixed seed launch and legal private moves in both colors on fresh seeds against the course baseline. Stop on any packaging or game error."
+}

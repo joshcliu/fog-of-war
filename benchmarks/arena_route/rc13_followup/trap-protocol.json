@@ -1,0 +1,89 @@
+{
+  "id": "rc13-private-trap-price-20261129-v1",
+  "opponents": [
+    "v10-rc19",
+    "v9-rc3",
+    "v8-rc2"
+  ],
+  "maxLanes": 8,
+  "hypothesis": "On a quiet leaf, when the moved piece is hidden and covers a possible king destination, add min(0.30, fitted probability of an immediately fatal unwitting reply) times the remaining headroom to a win. Preserve RC13's original direct hidden attack value. Both arms get original RC13 clock and thread settings.",
+  "origin": "Held-out one-move defender-history calibration. Locked quiet-stratum parameters for all defenders. The filtered intervention is a fresh gameplay hypothesis. Search cannot read the actual opponent's view or the hidden true board; evaluate the simulated defender in each hypothetical search world.",
+  "preflight": "Verify every frozen release, compare 186 indexed pricing decisions with an independently evaluated offline fit, absolute error <= 1e-6, compare unchanged search policy/choices/work on three fixed-work private turns when off. Two safety games with positive usage and zero failures.",
+  "evaluation": "Same referee starting position, independent RNG seeds across pairs (the arena starts every game from standard chess), same seeds per arm and color, 180+2 for all strength games, original solver budget. Summarize each opponent separately, both colors, W/D/L, forfeits, 95% bootstrap by matched seed pair. Distinguish win rate and points. Stop for infrastructure/provenance errors without repeats.",
+  "decision": "Advance only with zero failures, at least 16/24 v10 and ahead of matched RC13, at least 14/24 v9 and 16/24 v8 and nonnegative pooled field delta. Fresh confirmation needs at least 280/400 v10 points, lower paired 95% improvement bound above zero, at least 129/200 v9 and 147/200 v8 and nonnegative delta against RC13 on both. Qualification leads to independent replication, never automatic public submission.",
+  "packages": {
+    "v10-rc19": "66d5a0bff1896b72e1ae133add16dc5d975c4fcb5f8194386beae478d0fdf9d9",
+    "v9-rc3": "2087562aedde03aea2b7232d6a5176d5c13faa213bc4f23e7c61a8873efa2a56",
+    "v8-rc2": "8fee449a4e142900e64a89a330d42280c55298253c64438e41ca2d2c7d7c5f61",
+    "v11-rc13": "7eae093c107873334381d59cd0f8d1523ba81574a06f3925bc67e70525e8dade"
+  },
+  "inputs": {
+    "trap.patch": "eda25275fd5449b676fa7e6b05973b6dab80743a6c23b5868f9cb8c4784fb1f2",
+    "quiet_fit.hpp": "33d9d38a3309a51903257748f897b4d1fc84aac7c320690d8b64a2e8c02c56d8",
+    "reply_hazard.hpp": "df597b1de920ec7967fc5e87b4728f2df7b83dc602ad0a401b2ffeec3d2d139c",
+    "trap_price.hpp": "3f6c92ab1ef99e6f3aedc926ea222fd4c8823cc1ad503110425dd55d3b12fc7c",
+    "serving_check.cpp": "d428d1d5f802b4b5e746d8ff0fddd350dbcc47352d5afbc8d2e1a6f2723fce5c",
+    "field.py": "80a41197a99ae47f9d392f669c3bcf8358ee298f9f240fac6b985bff207789e2",
+    "trap_study.py": "a1b4199a3d33ff805a92e1988ca2106fe28f5220c18fdf9b5e2e45556ffed9ab",
+    "parity.py": "084fb2b8b7eecbed3caadcec0ac45cd19216277893f794f6c88e0e2c9f2ab4b3",
+    "fixture.txt": "94a2c20a88d71ab6b7293fcca93b380ecdad30080f91fe26ae72c2b2fadd370d",
+    "reference.json": "4a9e06e1427e14f276fc8c34aa8218c98756614cf366d138a3851cf081c15644"
+  },
+  "stages": {
+    "safety": {
+      "pairs": {
+        "v10-rc19": 1
+      },
+      "seed": {
+        "v10-rc19": 3217501001
+      },
+      "clock": [
+        15,
+        0.25
+      ],
+      "arms": [
+        "trap"
+      ]
+    },
+    "screen": {
+      "pairs": {
+        "v10-rc19": 12,
+        "v9-rc3": 12,
+        "v8-rc2": 12
+      },
+      "seed": {
+        "v10-rc19": 3217600001,
+        "v9-rc3": 3217700001,
+        "v8-rc2": 3217800001
+      },
+      "clock": [
+        180,
+        2
+      ],
+      "arms": [
+        "parent",
+        "trap"
+      ]
+    },
+    "confirmation": {
+      "pairs": {
+        "v10-rc19": 200,
+        "v9-rc3": 100,
+        "v8-rc2": 100
+      },
+      "seed": {
+        "v10-rc19": 3227600001,
+        "v9-rc3": 3227700001,
+        "v8-rc2": 3227800001
+      },
+      "clock": [
+        180,
+        2
+      ],
+      "arms": [
+        "parent",
+        "trap"
+      ]
+    }
+  }
+}

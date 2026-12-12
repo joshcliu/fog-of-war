@@ -1,0 +1,162 @@
+{
+  "id": "sketch5-compact-forensics-v1",
+  "output": "results/sketch5-compact-forensics-2026-10-28",
+  "authorization": "User requested analysis of compact backup losses and reconstructed-board realism versus move evaluation. Diagnostic only; no new games.",
+  "candidate": "results/sketch5-compact-belief-2026-10-28-v3/candidate",
+  "question": "Does partial-history scenario ambiguity, incomplete threat coverage or value aggregation explain the backup losses?",
+  "selection": "All eight screen games that invoked compact backup, including both wins and all six losses. Analyze first and last three backup decisions in each; no exclusions or replacements.",
+  "cases": [
+    {
+      "seed": 84401,
+      "color": "white",
+      "score": 1.0,
+      "replay": "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84401/game/84401-white.json",
+      "summary": "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84401/game/summary.json",
+      "plies": [
+        58,
+        66,
+        68,
+        70
+      ]
+    },
+    {
+      "seed": 84403,
+      "color": "white",
+      "score": 0.0,
+      "replay": "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84403/game/84403-white.json",
+      "summary": "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84403/game/summary.json",
+      "plies": [
+        18,
+        114,
+        116,
+        118
+      ]
+    },
+    {
+      "seed": 84404,
+      "color": "white",
+      "score": 0.0,
+      "replay": "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84404/game/84404-white.json",
+      "summary": "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84404/game/summary.json",
+      "plies": [
+        22,
+        76,
+        78,
+        80
+      ]
+    },
+    {
+      "seed": 84406,
+      "color": "white",
+      "score": 0.0,
+      "replay": "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84406/game/84406-white.json",
+      "summary": "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84406/game/summary.json",
+      "plies": [
+        14,
+        44,
+        46,
+        48
+      ]
+    },
+    {
+      "seed": 84406,
+      "color": "black",
+      "score": 0.0,
+      "replay": "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84406/game/84406-black.json",
+      "summary": "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84406/game/summary.json",
+      "plies": [
+        77,
+        127,
+        129,
+        131
+      ]
+    },
+    {
+      "seed": 84408,
+      "color": "black",
+      "score": 0.0,
+      "replay": "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84408/game/84408-black.json",
+      "summary": "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84408/game/summary.json",
+      "plies": [
+        27,
+        101,
+        103,
+        105
+      ]
+    },
+    {
+      "seed": 84409,
+      "color": "black",
+      "score": 1.0,
+      "replay": "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84409/game/84409-black.json",
+      "summary": "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84409/game/summary.json",
+      "plies": [
+        45,
+        69,
+        71,
+        73
+      ]
+    },
+    {
+      "seed": 84410,
+      "color": "black",
+      "score": 0.0,
+      "replay": "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84410/game/84410-black.json",
+      "summary": "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84410/game/summary.json",
+      "plies": [
+        25,
+        63,
+        65,
+        67
+      ]
+    }
+  ],
+  "sampling": "One new predeclared proposal seed per position:86001+100*caseIndex+ply. Same frozen generator, up to64 ordinary/16 stress scenarios, .2sec generation/1sec total. Uses private observation and own-move stream only. These are newly generated diagnostic samples, not recovered production RNG/scenarios; no exact action-reproduction claim.",
+  "analysis": "Only after the probe exits, compare referee full state with domains/sample coverage and immediate king exposure. Compare actual move and diagnostic choice, score/terminal-risk tradeoff and safe certificates. Truth cannot enter generator/evaluator choices. This selected post-hoc review is not a strength test or causal ablation.",
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "affinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "addressSpaceGiB": 8,
+    "compileTimeoutSeconds": 180,
+    "perStreamTimeoutSeconds": 60,
+    "maxStreams": 8,
+    "maxDecisions": 32,
+    "maxCompletedScenarios": 2560,
+    "timedLanes": 1,
+    "gpu": false
+  },
+  "stopping": "No rebuild of candidate, no matches or default changes. Fail closed on build/provenance/private-stream errors, preserve attempt. Do not reroll.",
+  "hashes": {
+    "benchmarks/compact_belief/forensics.cpp": "5b737a7cadbea93cc1a2663546112191a758d89c5656f34b4e04b9fccb0ac212",
+    "benchmarks/run_compact_forensics.py": "78f81c4b80cf928f89612ccea701ff4aa65718a392f6753c80235e72b2c54c13",
+    "results/sketch5-compact-belief-2026-10-28-v3/candidate/native/adaptive.hpp": "e232a45271db8430e36eb5b37715c51cb2ca3a1768cef1535ec0f207a8bb6281",
+    "results/sketch5-compact-belief-2026-10-28-v3/candidate/native/belief.cpp": "d789935cbb2547f8891666b8b1a7577d0209d31287ae6c4ae13e1ffb66f5ede0",
+    "results/sketch5-compact-belief-2026-10-28-v3/candidate/native/compact_backup.hpp": "23cff890a5f9f31296c09fac7afe5d9c22820522feb3846ea265a95f3ba5dd41",
+    "results/sketch5-compact-belief-2026-10-28-v3/candidate/native/knowledge.hpp": "1fbd73bbb525307567632ff83761c6179f63493004cd95e763c503ced65abf98",
+    "results/sketch5-compact-belief-2026-10-28-v3/candidate/native/obscuro.cpp": "309473170e36b9d4f97093205c4b1e74d058befd4da2f0ae49dad792ad104fa8",
+    "results/sketch5-compact-belief-2026-10-28-v3/candidate/native/runtime.hpp": "ec61e3343771d90293c5ed5436a5ebf8620b0e0d5fdf9b3edbe7577606828769",
+    "results/sketch5-compact-belief-2026-10-28-v3/candidate/native/sampling.hpp": "632ff968bf4bcbc6aeaf8db2166b03e77795f7908d094b9b826758b27885c6e9",
+    "results/sketch5-compact-belief-2026-10-28-v3/candidate/native/search.hpp": "7a76cacec784d4591a3cd386b2e9b42a4f01d3449b2cd0ab241e4153c4d606db",
+    "results/sketch5-compact-belief-2026-10-28-v3/candidate/native/tests.cpp": "f797965b304976186c8da1ac91a601bc3dac9397388f77e37f6302ae0fd3f4aa",
+    "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84401/game/84401-white.json": "61fd51b92bed6c7b31ba8eef823d9f78152e206e4fcc45383d3c93cc98715784",
+    "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84403/game/84403-white.json": "eb8cce19e391b2c250bad5a7122101e22f0d058a847a915a20aae60ea6599fd8",
+    "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84404/game/84404-white.json": "609e4c2e24d758a8dc2ef4d550476d5ecf7ad5c7234d8187aaf5879bd4c09fe8",
+    "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84406/game/84406-white.json": "6c3fe0df3ef3710d8115a89adc6f084e050616ae5d858bcd016162434de72de6",
+    "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84406/game/84406-black.json": "c39baee53a106c33b1d7b6d39492963cb61bc2eedd9209b52c6b205f34ff62fb",
+    "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84408/game/84408-black.json": "3472471af8381e253d8be81ea67097fd5e7075df04f401debac0121d422943a3",
+    "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84409/game/84409-black.json": "0f77db83ee44fadcc1e497c8e6eb705f7b848ba38f245d3e9d4f1bf429eca2d4",
+    "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84410/game/84410-black.json": "92ea712a83be299541ab18d26d4c2e30145a03f4b5a8d1ac34c4926ef4a98f6a",
+    "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84401/game/summary.json": "b5e52641b4f0adb80e1cbf310a3fe385217e4cabb9bcc5165d211a76a86cb75f",
+    "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84403/game/summary.json": "5dc277eb3c38c9e1f1a6f7b981dbdc70cd0c3ddec915e825bd12de7e7d8d6966",
+    "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84404/game/summary.json": "3cdce424e4f94bb29aca041a45e9808b4102948a79788589aa24711bb1b166bd",
+    "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84406/game/summary.json": "ef47a163b579c058208b154633ac222b98567ab868781ff22fdcc36921e8efb1",
+    "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84408/game/summary.json": "c462cd1ac191b616216ffe6913f922e3a692c61d9410ec7ae9c6aed19f80ef16",
+    "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84409/game/summary.json": "144b1fd6061f1676373d1c5209b9b5a50e94a60f4bf04bbb10b65bd372c48851",
+    "results/sketch5-compact-belief-2026-10-28-v3/matches/screen-84410/game/summary.json": "344d3b95b91fafb0925212459686a2998c66c88f2535b3831055db143363e88a"
+  }
+}

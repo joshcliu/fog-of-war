@@ -1,0 +1,12 @@
+{
+  "pins": {
+    "benchmarks/v7_target_structure/forcing_private_parity.py": "49b814f5110329de5d3150bc89e1ead714aaf78b1a24ddc58998578bf03c514e",
+    ".build/misty-macos-private-castling-v1/native/fow_rust/fow_rust.cpython-314-darwin.so": "b3b66e405056a32354ef71659b59a262c6f27f807693c012d6873cd4b9522dd3",
+    "benchmarks/plans/local-v7-forcing-private-case-2026-11-27-v1.json": "86b138fa79105c8ab29b510021edae91351d107e80591cc7f5594cc2acbe48dd",
+    "results/local-v7-forcing-material-2026-11-27-v1-full-private-case-decisions.json": "a9ed6424972b912f83ecd0c888edccd642e0ec2498723895814dc50663146f70",
+    "results/local-v7-forcing-material-2026-11-27-v1-full-private-case-failure.json": "20de89f72596bf63aaf8892637d7363a7785ea2679e10289632ab7a2c7859304",
+    "reference/assets/libfogbelief.so": "30086d4ea545cc5c160fa5cf3798cd33368c0bc44d547da87c325ab6d473d451",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be"
+  },
+  "method": "Cross-check the already sealed decision against an independently implemented Rust exact updater using only White inputs, an initial standard board, and no sampling. Compare every Rust size with the original older Linux log. At every turn deduplicate the reference by FOW pseudo-legal EP, preserving halfmove and fullmove counters, and compare counts. Require equality of complete canonical endpoint sets, plus inclusion of the actual board after private processing. This does not recreate Linux sampled search roots or probability weights."
+}

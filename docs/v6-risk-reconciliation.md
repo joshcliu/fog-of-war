@@ -1,0 +1,30 @@
+# When should Fogitos trust a king threat?
+
+Submitted v6 evaluates a move under the weights produced by its search. A separate random draw from its retained belief can assign a very different probability to being captured on the next turn. We tested whether that disagreement could improve the move, keeping the native 256-root search and carried tree. For each action we kept its continuation value on surviving search paths and replaced only its immediate-loss probability when the two estimates disagreed beyond sampling uncertainty. This prices the positional cost of an escape. Uniform sampling still assumes all retained boards are equally plausible. [Decision rule and thresholds](../benchmarks/v6_risk_reconciliation/design.md)
+
+## Prospective test against submitted v6
+
+Sketch5 played 24 games at 180+2. The candidate logged its ordinary and proposed moves before the referee scored either move. It always played the ordinary move. The supervisor checked 1,018 decisions within the allowance and abandoned five partial checks. There were zero forfeits. It proposed 42 changes across 17 games. All 42 original moves survived the next reply on the real board. Eight proposed alternatives exposed the king immediately, across seven games. The other 34 also survived. The candidate failed its diagnostic. Its shadow score of 14/24 measures ordinary play with the audit time charged. [Timed receipts](../results/sketch5-v6-risk-reconciliation-2026-11-21-v1/result.json) · [Independent referee and forecast audit](../results/sketch5-v6-risk-reconciliation-2026-11-21-v1/independent-audit.json)
+
+For all eight harmful alternatives, the independent draw assigned less danger than the search did. On the 42 proposed alternatives the mean survey probability was 7.2%, the search mean was 31.1%, and the observed rate was 19.0%. This is a selected set of disagreements. On the 1,018 played moves, the means were 0.8% and 1.6% respectively, with seven actual losses (0.7%). A forecast can look well calibrated across ordinary moves and still underestimate risk where it recommends overriding the search.
+
+In one example White played 20.Kg3. The survey suggested 20.Bd6, leaving the king on f3. Search put the alternative's immediate-loss probability at 82.9%, whereas only 7.5% of the surveyed boards allowed it. On the actual board that alternative lost immediately. [Private recommendations and matching referee replay](../results/sketch5-v6-risk-reconciliation-2026-11-21-v1/diagnostic/shadow-2261191005-white/score.json)
+
+## How much can an immediate escape be worth?
+
+In 50 historical control games we replayed the final decision of both players. There were 47 king-capture endings. In 44 the losing player could have survived the next reply. The attacker was outside the losing player's view immediately before the move in all 44. The median losing side was down 8.5 material points; five were even or ahead. Exactly four of those five normally searched, and one had an empty belief. In all four normally searched cases, a move minimizing capture frequency over private compatible boards happened to escape on the true board. This is retrospective selection on losses. The prospective shadow test above measures the opposite risk of intervening in positions v6 was handling well. [All 50 replays graded](../results/local-v6-private-king-losses-2026-11-21-v1.json) · [Four private reconstructions](../results/local-v6-level-ending-beliefs-2026-11-21-v1.json)
+
+One of the clearest cases was White to move on ply 46, up three material points. The original rook move b4b1 lost on two of the 196 compatible boards, including the real board. The knight move f3e1 avoided immediate loss on all 196 boards and was the only escape on the real board. The other three cases included an even-material ending where moving from e2 to e5 had 27 immediate losses in 512 sampled worlds, while the played king move a5a6 had 144. [Defender's private belief and alternative moves](../results/local-v6-level-ending-beliefs-2026-11-21-v1.json)
+
+The continuation experiment compares the archived move and the privately selected escape from each reconstructed position on eight paired futures per origin. Both players retain their own private information and the two branches share clocks and reconstructed search state. Its score applies only to these four losses. [Fork protocol](../benchmarks/plans/sketch5-v6-level-escape-forks-2026-11-21-v1.json)
+
+All 32 pairs finished. The archived moves reproduced the immediate loss in every pair. The private alternatives earned 13.5/32 points, all from two of the four starting positions. All 64 continuations ended on the board. We replayed the referee states and checked moves, private views, clocks, seed probes and snapshot receipts for each pair. These four positions were chosen from known losses. Repeated futures from the same position do not estimate a new bot's win rate. [Terminal scores](../results/sketch5-v6-level-escape-forks-2026-11-21-v1/result.json) · [Independent replay audit](../results/sketch5-v6-level-escape-forks-2026-11-21-v1/independent-audit.json)
+
+| Originally losing side and ply | Archived move | Alternative | Alternative wins / draws / losses | Points |
+|---|---|---|---:|---:|
+| Black, 69 | d8f7 | g7h8 | 3 / 5 / 0 | 5.5/8 |
+| White, 82 | a5a6 | e2e5 | 0 / 0 / 8 | 0/8 |
+| White, 46 | b4b1 | f3e1 | 0 / 0 / 8 | 0/8 |
+| Black, 91 | d6e7 | b2d2 | 8 / 0 / 0 | 8/8 |
+
+White's knight block on e1 looked safe in all 196 boards for one reply. In every continuation Black's rook took the knight from c1. After that capture, all 17 legal White moves exposed the king. By contrast, shifting Black's rook from b2 to d2 in the fourth position turned an immediate loss into a win in all eight futures. An evaluation target worth testing is the eventual points gained by switching at a live decision. Training it requires ordinary positions where a switch can also do harm. [Knight-block replay](../results/sketch5-v6-level-escape-forks-2026-11-21-v1/2261220021/alternative.json.gz) · [Rook-shift replay](../results/sketch5-v6-level-escape-forks-2026-11-21-v1/2261220031/alternative.json.gz)

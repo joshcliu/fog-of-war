@@ -1,0 +1,13 @@
+{
+  "id": "local-hidden-defense-runtime-2026-11-14-v1",
+  "registeredAt": "2026-11-14T23:52:03.373787+00:00",
+  "output": "results/local-hidden-defense-runtime-2026-11-14-v1",
+  "diagnostic": "results/local-hidden-defenses-2026-11-14-v1",
+  "rule": "On all prior private positive positions and the first eligible turn per nontriggering game, run a 50 ms absolute deadline once. Compare with the exhaustive sealed choices. Return a pair only when fully certified; expired input must preserve native. Require all 16 positives reproduced with unlimited time, at least 12 within the budget, zero wrong pairs and no call past 60ms wall. Record full timings and abstentions. Local hardware feasibility only.",
+  "pins": {
+    "benchmarks/position_leverage/anytime_mix.py": "79e182288da6103224c60dc8dc5830a9964035ddcf73b0515f0f013019ec5064",
+    "benchmarks/position_leverage/time_mixed_choice.py": "fbed47959b34bcea7163adbf1ee5792f4c117b002afbb7565348050590321946",
+    "results/local-hidden-defenses-2026-11-14-v1/private.json": "5c2ae0969550eea139142c26ba6c916ba653b52bdf07826a2ecf8cd3148fb72a",
+    "results/local-hidden-defenses-2026-11-14-v1/protocol.json": "3505f2dc756fe86665aa99992cc66904b322804c9969e13d6cf1096f29fd13c1"
+  }
+}

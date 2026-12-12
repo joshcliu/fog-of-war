@@ -1,0 +1,1702 @@
+{
+  "id": "sketch5-full-menu-search-games-2026-11-16-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-16T08:41:33.499077+00:00",
+  "runner": "benchmarks/full_menu_search/games.py",
+  "output": "results/sketch5-full-menu-search-games-2026-11-16-v1",
+  "python": ".build/misty-system-allocator-v1/venv/bin/python",
+  "buildReceipt": "results/sketch5-full-menu-search-build-2026-11-16-v1/qualification.json",
+  "archive": "results/sketch5-full-menu-search-build-2026-11-16-v1/fogitos-private-policy-value-rc1.zip",
+  "parent": "results/sketch5-fogitos-v5-release-2026-11-07-v1/fogitos-v5.zip",
+  "parentSha256": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d",
+  "modelSha256": "9106a04d564381e3e876ea75429783dc1a79f6e710529260f991814b4cfb5bf1",
+  "rosterPlan": "benchmarks/plans/sketch5-catastrophe-goal-roster-2026-11-06-v1.json",
+  "clocks": {
+    "safety": {
+      "base": 30.0,
+      "increment": 0.5,
+      "maxPlies": 800
+    },
+    "population": {
+      "base": 180.0,
+      "increment": 2.0,
+      "maxPlies": 800
+    }
+  },
+  "resources": {
+    "maximumWorkers": 16,
+    "logicalCpusPerLane": 4,
+    "reserveGiB": 32,
+    "rssGateGiB": 8,
+    "aggregateRssGiB": 128,
+    "placementSampleSeconds": 2,
+    "startupSlots": 4
+  },
+  "maxGameSeconds": 2400,
+  "wallSeconds": 32400,
+  "protocol": "benchmarks/plans/full-menu-private-search-2026-11-16-v1.json",
+  "selection": "Combined scores >=15/24 per defender with zero failures after all eligible arms complete. Replication and confirmation needed for promotion.",
+  "games": [
+    {
+      "id": "safety-value-fogitos-155420001-black",
+      "stage": "safety",
+      "mode": "value",
+      "opponent": "fogitos",
+      "seed": 155420001,
+      "color": "black"
+    },
+    {
+      "id": "safety-both-fogitos-155420001-white",
+      "stage": "safety",
+      "mode": "both",
+      "opponent": "fogitos",
+      "seed": 155420001,
+      "color": "white"
+    },
+    {
+      "id": "safety-both-fogitos-155420001-black",
+      "stage": "safety",
+      "mode": "both",
+      "opponent": "fogitos",
+      "seed": 155420001,
+      "color": "black"
+    },
+    {
+      "id": "safety-value-fogitos-155420001-white",
+      "stage": "safety",
+      "mode": "value",
+      "opponent": "fogitos",
+      "seed": 155420001,
+      "color": "white"
+    },
+    {
+      "id": "safety-ordering-fogitos-155420001-white",
+      "stage": "safety",
+      "mode": "ordering",
+      "opponent": "fogitos",
+      "seed": 155420001,
+      "color": "white"
+    },
+    {
+      "id": "safety-ordering-fogitos-155420001-black",
+      "stage": "safety",
+      "mode": "ordering",
+      "opponent": "fogitos",
+      "seed": 155420001,
+      "color": "black"
+    },
+    {
+      "id": "population-native-fogitos-155430009-black",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "fogitos",
+      "seed": 155430009,
+      "color": "black"
+    },
+    {
+      "id": "population-ordering-misty-resolve-155431012-white",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "misty-resolve",
+      "seed": 155431012,
+      "color": "white"
+    },
+    {
+      "id": "population-ordering-fogitos-155430001-white",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "fogitos",
+      "seed": 155430001,
+      "color": "white"
+    },
+    {
+      "id": "population-native-fogitos-155430005-white",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "fogitos",
+      "seed": 155430005,
+      "color": "white"
+    },
+    {
+      "id": "population-ordering-misty-resolve-155431008-black",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "misty-resolve",
+      "seed": 155431008,
+      "color": "black"
+    },
+    {
+      "id": "population-both-misty-resolve-155431004-white",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "misty-resolve",
+      "seed": 155431004,
+      "color": "white"
+    },
+    {
+      "id": "population-value-fogitos-155430003-black",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "fogitos",
+      "seed": 155430003,
+      "color": "black"
+    },
+    {
+      "id": "population-value-fogitos-155430007-black",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "fogitos",
+      "seed": 155430007,
+      "color": "black"
+    },
+    {
+      "id": "population-both-fogitos-155430009-black",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "fogitos",
+      "seed": 155430009,
+      "color": "black"
+    },
+    {
+      "id": "population-native-misty-resolve-155431006-black",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "misty-resolve",
+      "seed": 155431006,
+      "color": "black"
+    },
+    {
+      "id": "population-ordering-fogitos-155430011-white",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "fogitos",
+      "seed": 155430011,
+      "color": "white"
+    },
+    {
+      "id": "population-ordering-fogitos-155430003-white",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "fogitos",
+      "seed": 155430003,
+      "color": "white"
+    },
+    {
+      "id": "population-both-misty-resolve-155431001-white",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "misty-resolve",
+      "seed": 155431001,
+      "color": "white"
+    },
+    {
+      "id": "population-both-fogitos-155430012-white",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "fogitos",
+      "seed": 155430012,
+      "color": "white"
+    },
+    {
+      "id": "population-native-fogitos-155430004-white",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "fogitos",
+      "seed": 155430004,
+      "color": "white"
+    },
+    {
+      "id": "population-value-fogitos-155430012-black",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "fogitos",
+      "seed": 155430012,
+      "color": "black"
+    },
+    {
+      "id": "population-ordering-fogitos-155430010-white",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "fogitos",
+      "seed": 155430010,
+      "color": "white"
+    },
+    {
+      "id": "population-native-misty-resolve-155431003-white",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "misty-resolve",
+      "seed": 155431003,
+      "color": "white"
+    },
+    {
+      "id": "population-both-misty-resolve-155431002-black",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "misty-resolve",
+      "seed": 155431002,
+      "color": "black"
+    },
+    {
+      "id": "population-ordering-fogitos-155430001-black",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "fogitos",
+      "seed": 155430001,
+      "color": "black"
+    },
+    {
+      "id": "population-both-fogitos-155430002-white",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "fogitos",
+      "seed": 155430002,
+      "color": "white"
+    },
+    {
+      "id": "population-value-misty-resolve-155431004-black",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "misty-resolve",
+      "seed": 155431004,
+      "color": "black"
+    },
+    {
+      "id": "population-native-fogitos-155430010-black",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "fogitos",
+      "seed": 155430010,
+      "color": "black"
+    },
+    {
+      "id": "population-value-misty-resolve-155431004-white",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "misty-resolve",
+      "seed": 155431004,
+      "color": "white"
+    },
+    {
+      "id": "population-both-misty-resolve-155431010-black",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "misty-resolve",
+      "seed": 155431010,
+      "color": "black"
+    },
+    {
+      "id": "population-both-fogitos-155430011-white",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "fogitos",
+      "seed": 155430011,
+      "color": "white"
+    },
+    {
+      "id": "population-value-fogitos-155430002-black",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "fogitos",
+      "seed": 155430002,
+      "color": "black"
+    },
+    {
+      "id": "population-native-misty-resolve-155431010-white",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "misty-resolve",
+      "seed": 155431010,
+      "color": "white"
+    },
+    {
+      "id": "population-value-misty-resolve-155431009-white",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "misty-resolve",
+      "seed": 155431009,
+      "color": "white"
+    },
+    {
+      "id": "population-ordering-misty-resolve-155431007-black",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "misty-resolve",
+      "seed": 155431007,
+      "color": "black"
+    },
+    {
+      "id": "population-value-misty-resolve-155431011-black",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "misty-resolve",
+      "seed": 155431011,
+      "color": "black"
+    },
+    {
+      "id": "population-value-misty-resolve-155431002-white",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "misty-resolve",
+      "seed": 155431002,
+      "color": "white"
+    },
+    {
+      "id": "population-both-misty-resolve-155431009-black",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "misty-resolve",
+      "seed": 155431009,
+      "color": "black"
+    },
+    {
+      "id": "population-native-misty-resolve-155431002-black",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "misty-resolve",
+      "seed": 155431002,
+      "color": "black"
+    },
+    {
+      "id": "population-both-misty-resolve-155431011-white",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "misty-resolve",
+      "seed": 155431011,
+      "color": "white"
+    },
+    {
+      "id": "population-value-fogitos-155430011-black",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "fogitos",
+      "seed": 155430011,
+      "color": "black"
+    },
+    {
+      "id": "population-ordering-misty-resolve-155431002-white",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "misty-resolve",
+      "seed": 155431002,
+      "color": "white"
+    },
+    {
+      "id": "population-ordering-fogitos-155430010-black",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "fogitos",
+      "seed": 155430010,
+      "color": "black"
+    },
+    {
+      "id": "population-ordering-misty-resolve-155431001-white",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "misty-resolve",
+      "seed": 155431001,
+      "color": "white"
+    },
+    {
+      "id": "population-both-misty-resolve-155431005-black",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "misty-resolve",
+      "seed": 155431005,
+      "color": "black"
+    },
+    {
+      "id": "population-native-misty-resolve-155431001-black",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "misty-resolve",
+      "seed": 155431001,
+      "color": "black"
+    },
+    {
+      "id": "population-native-misty-resolve-155431007-white",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "misty-resolve",
+      "seed": 155431007,
+      "color": "white"
+    },
+    {
+      "id": "population-value-fogitos-155430008-black",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "fogitos",
+      "seed": 155430008,
+      "color": "black"
+    },
+    {
+      "id": "population-native-misty-resolve-155431010-black",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "misty-resolve",
+      "seed": 155431010,
+      "color": "black"
+    },
+    {
+      "id": "population-value-misty-resolve-155431007-white",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "misty-resolve",
+      "seed": 155431007,
+      "color": "white"
+    },
+    {
+      "id": "population-both-fogitos-155430005-white",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "fogitos",
+      "seed": 155430005,
+      "color": "white"
+    },
+    {
+      "id": "population-native-misty-resolve-155431011-white",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "misty-resolve",
+      "seed": 155431011,
+      "color": "white"
+    },
+    {
+      "id": "population-value-misty-resolve-155431008-black",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "misty-resolve",
+      "seed": 155431008,
+      "color": "black"
+    },
+    {
+      "id": "population-value-misty-resolve-155431010-white",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "misty-resolve",
+      "seed": 155431010,
+      "color": "white"
+    },
+    {
+      "id": "population-native-fogitos-155430001-black",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "fogitos",
+      "seed": 155430001,
+      "color": "black"
+    },
+    {
+      "id": "population-ordering-misty-resolve-155431004-white",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "misty-resolve",
+      "seed": 155431004,
+      "color": "white"
+    },
+    {
+      "id": "population-ordering-misty-resolve-155431005-black",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "misty-resolve",
+      "seed": 155431005,
+      "color": "black"
+    },
+    {
+      "id": "population-value-fogitos-155430011-white",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "fogitos",
+      "seed": 155430011,
+      "color": "white"
+    },
+    {
+      "id": "population-native-misty-resolve-155431008-black",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "misty-resolve",
+      "seed": 155431008,
+      "color": "black"
+    },
+    {
+      "id": "population-value-misty-resolve-155431012-white",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "misty-resolve",
+      "seed": 155431012,
+      "color": "white"
+    },
+    {
+      "id": "population-ordering-fogitos-155430004-black",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "fogitos",
+      "seed": 155430004,
+      "color": "black"
+    },
+    {
+      "id": "population-native-misty-resolve-155431012-black",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "misty-resolve",
+      "seed": 155431012,
+      "color": "black"
+    },
+    {
+      "id": "population-value-fogitos-155430001-black",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "fogitos",
+      "seed": 155430001,
+      "color": "black"
+    },
+    {
+      "id": "population-native-misty-resolve-155431008-white",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "misty-resolve",
+      "seed": 155431008,
+      "color": "white"
+    },
+    {
+      "id": "population-both-fogitos-155430001-white",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "fogitos",
+      "seed": 155430001,
+      "color": "white"
+    },
+    {
+      "id": "population-ordering-fogitos-155430004-white",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "fogitos",
+      "seed": 155430004,
+      "color": "white"
+    },
+    {
+      "id": "population-both-fogitos-155430004-black",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "fogitos",
+      "seed": 155430004,
+      "color": "black"
+    },
+    {
+      "id": "population-both-fogitos-155430002-black",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "fogitos",
+      "seed": 155430002,
+      "color": "black"
+    },
+    {
+      "id": "population-both-misty-resolve-155431007-white",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "misty-resolve",
+      "seed": 155431007,
+      "color": "white"
+    },
+    {
+      "id": "population-ordering-fogitos-155430005-black",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "fogitos",
+      "seed": 155430005,
+      "color": "black"
+    },
+    {
+      "id": "population-native-fogitos-155430012-white",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "fogitos",
+      "seed": 155430012,
+      "color": "white"
+    },
+    {
+      "id": "population-both-fogitos-155430001-black",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "fogitos",
+      "seed": 155430001,
+      "color": "black"
+    },
+    {
+      "id": "population-value-misty-resolve-155431001-black",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "misty-resolve",
+      "seed": 155431001,
+      "color": "black"
+    },
+    {
+      "id": "population-ordering-misty-resolve-155431001-black",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "misty-resolve",
+      "seed": 155431001,
+      "color": "black"
+    },
+    {
+      "id": "population-native-misty-resolve-155431001-white",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "misty-resolve",
+      "seed": 155431001,
+      "color": "white"
+    },
+    {
+      "id": "population-ordering-misty-resolve-155431002-black",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "misty-resolve",
+      "seed": 155431002,
+      "color": "black"
+    },
+    {
+      "id": "population-native-fogitos-155430002-white",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "fogitos",
+      "seed": 155430002,
+      "color": "white"
+    },
+    {
+      "id": "population-ordering-fogitos-155430009-black",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "fogitos",
+      "seed": 155430009,
+      "color": "black"
+    },
+    {
+      "id": "population-value-fogitos-155430006-black",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "fogitos",
+      "seed": 155430006,
+      "color": "black"
+    },
+    {
+      "id": "population-both-fogitos-155430004-white",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "fogitos",
+      "seed": 155430004,
+      "color": "white"
+    },
+    {
+      "id": "population-native-fogitos-155430006-white",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "fogitos",
+      "seed": 155430006,
+      "color": "white"
+    },
+    {
+      "id": "population-native-misty-resolve-155431007-black",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "misty-resolve",
+      "seed": 155431007,
+      "color": "black"
+    },
+    {
+      "id": "population-both-misty-resolve-155431010-white",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "misty-resolve",
+      "seed": 155431010,
+      "color": "white"
+    },
+    {
+      "id": "population-both-misty-resolve-155431008-white",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "misty-resolve",
+      "seed": 155431008,
+      "color": "white"
+    },
+    {
+      "id": "population-value-fogitos-155430007-white",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "fogitos",
+      "seed": 155430007,
+      "color": "white"
+    },
+    {
+      "id": "population-both-misty-resolve-155431012-black",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "misty-resolve",
+      "seed": 155431012,
+      "color": "black"
+    },
+    {
+      "id": "population-value-misty-resolve-155431001-white",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "misty-resolve",
+      "seed": 155431001,
+      "color": "white"
+    },
+    {
+      "id": "population-native-fogitos-155430010-white",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "fogitos",
+      "seed": 155430010,
+      "color": "white"
+    },
+    {
+      "id": "population-value-misty-resolve-155431005-black",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "misty-resolve",
+      "seed": 155431005,
+      "color": "black"
+    },
+    {
+      "id": "population-value-misty-resolve-155431005-white",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "misty-resolve",
+      "seed": 155431005,
+      "color": "white"
+    },
+    {
+      "id": "population-native-fogitos-155430008-white",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "fogitos",
+      "seed": 155430008,
+      "color": "white"
+    },
+    {
+      "id": "population-both-misty-resolve-155431005-white",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "misty-resolve",
+      "seed": 155431005,
+      "color": "white"
+    },
+    {
+      "id": "population-ordering-misty-resolve-155431006-black",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "misty-resolve",
+      "seed": 155431006,
+      "color": "black"
+    },
+    {
+      "id": "population-value-misty-resolve-155431010-black",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "misty-resolve",
+      "seed": 155431010,
+      "color": "black"
+    },
+    {
+      "id": "population-ordering-misty-resolve-155431006-white",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "misty-resolve",
+      "seed": 155431006,
+      "color": "white"
+    },
+    {
+      "id": "population-value-fogitos-155430004-black",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "fogitos",
+      "seed": 155430004,
+      "color": "black"
+    },
+    {
+      "id": "population-native-fogitos-155430004-black",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "fogitos",
+      "seed": 155430004,
+      "color": "black"
+    },
+    {
+      "id": "population-ordering-misty-resolve-155431011-black",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "misty-resolve",
+      "seed": 155431011,
+      "color": "black"
+    },
+    {
+      "id": "population-value-fogitos-155430006-white",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "fogitos",
+      "seed": 155430006,
+      "color": "white"
+    },
+    {
+      "id": "population-native-fogitos-155430012-black",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "fogitos",
+      "seed": 155430012,
+      "color": "black"
+    },
+    {
+      "id": "population-ordering-fogitos-155430011-black",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "fogitos",
+      "seed": 155430011,
+      "color": "black"
+    },
+    {
+      "id": "population-ordering-misty-resolve-155431005-white",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "misty-resolve",
+      "seed": 155431005,
+      "color": "white"
+    },
+    {
+      "id": "population-both-misty-resolve-155431002-white",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "misty-resolve",
+      "seed": 155431002,
+      "color": "white"
+    },
+    {
+      "id": "population-value-fogitos-155430004-white",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "fogitos",
+      "seed": 155430004,
+      "color": "white"
+    },
+    {
+      "id": "population-native-misty-resolve-155431004-white",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "misty-resolve",
+      "seed": 155431004,
+      "color": "white"
+    },
+    {
+      "id": "population-native-fogitos-155430003-white",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "fogitos",
+      "seed": 155430003,
+      "color": "white"
+    },
+    {
+      "id": "population-value-misty-resolve-155431009-black",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "misty-resolve",
+      "seed": 155431009,
+      "color": "black"
+    },
+    {
+      "id": "population-ordering-fogitos-155430002-black",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "fogitos",
+      "seed": 155430002,
+      "color": "black"
+    },
+    {
+      "id": "population-both-fogitos-155430008-white",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "fogitos",
+      "seed": 155430008,
+      "color": "white"
+    },
+    {
+      "id": "population-value-fogitos-155430009-black",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "fogitos",
+      "seed": 155430009,
+      "color": "black"
+    },
+    {
+      "id": "population-both-misty-resolve-155431001-black",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "misty-resolve",
+      "seed": 155431001,
+      "color": "black"
+    },
+    {
+      "id": "population-both-misty-resolve-155431012-white",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "misty-resolve",
+      "seed": 155431012,
+      "color": "white"
+    },
+    {
+      "id": "population-ordering-fogitos-155430002-white",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "fogitos",
+      "seed": 155430002,
+      "color": "white"
+    },
+    {
+      "id": "population-native-misty-resolve-155431011-black",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "misty-resolve",
+      "seed": 155431011,
+      "color": "black"
+    },
+    {
+      "id": "population-native-misty-resolve-155431003-black",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "misty-resolve",
+      "seed": 155431003,
+      "color": "black"
+    },
+    {
+      "id": "population-value-fogitos-155430012-white",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "fogitos",
+      "seed": 155430012,
+      "color": "white"
+    },
+    {
+      "id": "population-both-fogitos-155430003-white",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "fogitos",
+      "seed": 155430003,
+      "color": "white"
+    },
+    {
+      "id": "population-value-fogitos-155430005-black",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "fogitos",
+      "seed": 155430005,
+      "color": "black"
+    },
+    {
+      "id": "population-value-misty-resolve-155431006-white",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "misty-resolve",
+      "seed": 155431006,
+      "color": "white"
+    },
+    {
+      "id": "population-value-misty-resolve-155431012-black",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "misty-resolve",
+      "seed": 155431012,
+      "color": "black"
+    },
+    {
+      "id": "population-both-fogitos-155430010-white",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "fogitos",
+      "seed": 155430010,
+      "color": "white"
+    },
+    {
+      "id": "population-native-misty-resolve-155431005-white",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "misty-resolve",
+      "seed": 155431005,
+      "color": "white"
+    },
+    {
+      "id": "population-native-misty-resolve-155431006-white",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "misty-resolve",
+      "seed": 155431006,
+      "color": "white"
+    },
+    {
+      "id": "population-both-fogitos-155430007-white",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "fogitos",
+      "seed": 155430007,
+      "color": "white"
+    },
+    {
+      "id": "population-native-fogitos-155430011-black",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "fogitos",
+      "seed": 155430011,
+      "color": "black"
+    },
+    {
+      "id": "population-ordering-misty-resolve-155431008-white",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "misty-resolve",
+      "seed": 155431008,
+      "color": "white"
+    },
+    {
+      "id": "population-native-misty-resolve-155431005-black",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "misty-resolve",
+      "seed": 155431005,
+      "color": "black"
+    },
+    {
+      "id": "population-both-misty-resolve-155431003-black",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "misty-resolve",
+      "seed": 155431003,
+      "color": "black"
+    },
+    {
+      "id": "population-native-fogitos-155430008-black",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "fogitos",
+      "seed": 155430008,
+      "color": "black"
+    },
+    {
+      "id": "population-native-fogitos-155430007-black",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "fogitos",
+      "seed": 155430007,
+      "color": "black"
+    },
+    {
+      "id": "population-both-fogitos-155430006-black",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "fogitos",
+      "seed": 155430006,
+      "color": "black"
+    },
+    {
+      "id": "population-both-misty-resolve-155431004-black",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "misty-resolve",
+      "seed": 155431004,
+      "color": "black"
+    },
+    {
+      "id": "population-ordering-fogitos-155430008-black",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "fogitos",
+      "seed": 155430008,
+      "color": "black"
+    },
+    {
+      "id": "population-both-fogitos-155430011-black",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "fogitos",
+      "seed": 155430011,
+      "color": "black"
+    },
+    {
+      "id": "population-native-fogitos-155430007-white",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "fogitos",
+      "seed": 155430007,
+      "color": "white"
+    },
+    {
+      "id": "population-value-misty-resolve-155431003-black",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "misty-resolve",
+      "seed": 155431003,
+      "color": "black"
+    },
+    {
+      "id": "population-both-misty-resolve-155431006-black",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "misty-resolve",
+      "seed": 155431006,
+      "color": "black"
+    },
+    {
+      "id": "population-ordering-fogitos-155430006-white",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "fogitos",
+      "seed": 155430006,
+      "color": "white"
+    },
+    {
+      "id": "population-native-fogitos-155430009-white",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "fogitos",
+      "seed": 155430009,
+      "color": "white"
+    },
+    {
+      "id": "population-ordering-misty-resolve-155431009-black",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "misty-resolve",
+      "seed": 155431009,
+      "color": "black"
+    },
+    {
+      "id": "population-both-fogitos-155430012-black",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "fogitos",
+      "seed": 155430012,
+      "color": "black"
+    },
+    {
+      "id": "population-value-fogitos-155430010-white",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "fogitos",
+      "seed": 155430010,
+      "color": "white"
+    },
+    {
+      "id": "population-ordering-fogitos-155430005-white",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "fogitos",
+      "seed": 155430005,
+      "color": "white"
+    },
+    {
+      "id": "population-both-fogitos-155430009-white",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "fogitos",
+      "seed": 155430009,
+      "color": "white"
+    },
+    {
+      "id": "population-value-fogitos-155430003-white",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "fogitos",
+      "seed": 155430003,
+      "color": "white"
+    },
+    {
+      "id": "population-both-misty-resolve-155431011-black",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "misty-resolve",
+      "seed": 155431011,
+      "color": "black"
+    },
+    {
+      "id": "population-ordering-misty-resolve-155431010-white",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "misty-resolve",
+      "seed": 155431010,
+      "color": "white"
+    },
+    {
+      "id": "population-value-fogitos-155430005-white",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "fogitos",
+      "seed": 155430005,
+      "color": "white"
+    },
+    {
+      "id": "population-native-fogitos-155430005-black",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "fogitos",
+      "seed": 155430005,
+      "color": "black"
+    },
+    {
+      "id": "population-ordering-misty-resolve-155431007-white",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "misty-resolve",
+      "seed": 155431007,
+      "color": "white"
+    },
+    {
+      "id": "population-value-fogitos-155430001-white",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "fogitos",
+      "seed": 155430001,
+      "color": "white"
+    },
+    {
+      "id": "population-both-fogitos-155430006-white",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "fogitos",
+      "seed": 155430006,
+      "color": "white"
+    },
+    {
+      "id": "population-ordering-fogitos-155430003-black",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "fogitos",
+      "seed": 155430003,
+      "color": "black"
+    },
+    {
+      "id": "population-value-fogitos-155430009-white",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "fogitos",
+      "seed": 155430009,
+      "color": "white"
+    },
+    {
+      "id": "population-value-misty-resolve-155431008-white",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "misty-resolve",
+      "seed": 155431008,
+      "color": "white"
+    },
+    {
+      "id": "population-both-fogitos-155430005-black",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "fogitos",
+      "seed": 155430005,
+      "color": "black"
+    },
+    {
+      "id": "population-ordering-fogitos-155430012-black",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "fogitos",
+      "seed": 155430012,
+      "color": "black"
+    },
+    {
+      "id": "population-ordering-fogitos-155430012-white",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "fogitos",
+      "seed": 155430012,
+      "color": "white"
+    },
+    {
+      "id": "population-native-misty-resolve-155431009-black",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "misty-resolve",
+      "seed": 155431009,
+      "color": "black"
+    },
+    {
+      "id": "population-ordering-misty-resolve-155431010-black",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "misty-resolve",
+      "seed": 155431010,
+      "color": "black"
+    },
+    {
+      "id": "population-value-misty-resolve-155431003-white",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "misty-resolve",
+      "seed": 155431003,
+      "color": "white"
+    },
+    {
+      "id": "population-native-fogitos-155430002-black",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "fogitos",
+      "seed": 155430002,
+      "color": "black"
+    },
+    {
+      "id": "population-value-misty-resolve-155431006-black",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "misty-resolve",
+      "seed": 155431006,
+      "color": "black"
+    },
+    {
+      "id": "population-both-fogitos-155430010-black",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "fogitos",
+      "seed": 155430010,
+      "color": "black"
+    },
+    {
+      "id": "population-native-misty-resolve-155431002-white",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "misty-resolve",
+      "seed": 155431002,
+      "color": "white"
+    },
+    {
+      "id": "population-native-misty-resolve-155431004-black",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "misty-resolve",
+      "seed": 155431004,
+      "color": "black"
+    },
+    {
+      "id": "population-ordering-fogitos-155430006-black",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "fogitos",
+      "seed": 155430006,
+      "color": "black"
+    },
+    {
+      "id": "population-both-misty-resolve-155431008-black",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "misty-resolve",
+      "seed": 155431008,
+      "color": "black"
+    },
+    {
+      "id": "population-native-misty-resolve-155431012-white",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "misty-resolve",
+      "seed": 155431012,
+      "color": "white"
+    },
+    {
+      "id": "population-native-fogitos-155430001-white",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "fogitos",
+      "seed": 155430001,
+      "color": "white"
+    },
+    {
+      "id": "population-ordering-fogitos-155430009-white",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "fogitos",
+      "seed": 155430009,
+      "color": "white"
+    },
+    {
+      "id": "population-value-misty-resolve-155431007-black",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "misty-resolve",
+      "seed": 155431007,
+      "color": "black"
+    },
+    {
+      "id": "population-value-misty-resolve-155431011-white",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "misty-resolve",
+      "seed": 155431011,
+      "color": "white"
+    },
+    {
+      "id": "population-both-misty-resolve-155431009-white",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "misty-resolve",
+      "seed": 155431009,
+      "color": "white"
+    },
+    {
+      "id": "population-ordering-misty-resolve-155431011-white",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "misty-resolve",
+      "seed": 155431011,
+      "color": "white"
+    },
+    {
+      "id": "population-value-fogitos-155430010-black",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "fogitos",
+      "seed": 155430010,
+      "color": "black"
+    },
+    {
+      "id": "population-both-fogitos-155430003-black",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "fogitos",
+      "seed": 155430003,
+      "color": "black"
+    },
+    {
+      "id": "population-native-fogitos-155430011-white",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "fogitos",
+      "seed": 155430011,
+      "color": "white"
+    },
+    {
+      "id": "population-ordering-fogitos-155430007-black",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "fogitos",
+      "seed": 155430007,
+      "color": "black"
+    },
+    {
+      "id": "population-ordering-fogitos-155430007-white",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "fogitos",
+      "seed": 155430007,
+      "color": "white"
+    },
+    {
+      "id": "population-value-misty-resolve-155431002-black",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "misty-resolve",
+      "seed": 155431002,
+      "color": "black"
+    },
+    {
+      "id": "population-both-misty-resolve-155431003-white",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "misty-resolve",
+      "seed": 155431003,
+      "color": "white"
+    },
+    {
+      "id": "population-both-fogitos-155430007-black",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "fogitos",
+      "seed": 155430007,
+      "color": "black"
+    },
+    {
+      "id": "population-ordering-misty-resolve-155431004-black",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "misty-resolve",
+      "seed": 155431004,
+      "color": "black"
+    },
+    {
+      "id": "population-both-fogitos-155430008-black",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "fogitos",
+      "seed": 155430008,
+      "color": "black"
+    },
+    {
+      "id": "population-both-misty-resolve-155431006-white",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "misty-resolve",
+      "seed": 155431006,
+      "color": "white"
+    },
+    {
+      "id": "population-value-fogitos-155430002-white",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "fogitos",
+      "seed": 155430002,
+      "color": "white"
+    },
+    {
+      "id": "population-ordering-misty-resolve-155431012-black",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "misty-resolve",
+      "seed": 155431012,
+      "color": "black"
+    },
+    {
+      "id": "population-native-misty-resolve-155431009-white",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "misty-resolve",
+      "seed": 155431009,
+      "color": "white"
+    },
+    {
+      "id": "population-ordering-misty-resolve-155431009-white",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "misty-resolve",
+      "seed": 155431009,
+      "color": "white"
+    },
+    {
+      "id": "population-ordering-misty-resolve-155431003-black",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "misty-resolve",
+      "seed": 155431003,
+      "color": "black"
+    },
+    {
+      "id": "population-both-misty-resolve-155431007-black",
+      "stage": "population",
+      "mode": "both",
+      "opponent": "misty-resolve",
+      "seed": 155431007,
+      "color": "black"
+    },
+    {
+      "id": "population-native-fogitos-155430006-black",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "fogitos",
+      "seed": 155430006,
+      "color": "black"
+    },
+    {
+      "id": "population-value-fogitos-155430008-white",
+      "stage": "population",
+      "mode": "value",
+      "opponent": "fogitos",
+      "seed": 155430008,
+      "color": "white"
+    },
+    {
+      "id": "population-ordering-misty-resolve-155431003-white",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "misty-resolve",
+      "seed": 155431003,
+      "color": "white"
+    },
+    {
+      "id": "population-native-fogitos-155430003-black",
+      "stage": "population",
+      "mode": "native",
+      "opponent": "fogitos",
+      "seed": 155430003,
+      "color": "black"
+    },
+    {
+      "id": "population-ordering-fogitos-155430008-white",
+      "stage": "population",
+      "mode": "ordering",
+      "opponent": "fogitos",
+      "seed": 155430008,
+      "color": "white"
+    }
+  ],
+  "hashes": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/resources.py": "5170949181b74fc761a7790b0921b4359bdd6a5c826c7091d841c83bd5f7e334",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/full_menu_search/games.py": "11691117f19dae179f45c49ff3c68d817cf8c88e01e72e68bbb86a2247f9934d",
+    "benchmarks/guard_monotonic_games/run.py": "14720a68ffff88f40b0f199d10307cedf2fc679713774e86e626b91e0ca1b798",
+    "benchmarks/host_admission.py": "99ad7e527206e86f7747d424453b030547a227c784afb0d7fe679d80e8213e75",
+    "benchmarks/misty_bridge/adapter.py": "48658ebcca06de6ca01cd1a07667ef599e74b61b37d6262556a6a18ef7032b74",
+    "benchmarks/misty_bridge/install.py": "10580331435c9bacc5848f20a1ebdc0b0c698b7a055a7cad6ad182d72d044c78",
+    "benchmarks/misty_capacity_early/terminal_review.py": "7e1fae68e1e20c64255e5d885b1e46208466703b7d368ce49f3f5f5b9869bb8e",
+    "benchmarks/misty_coalesced_kluss/adapter.py": "fb6f43c133bc966f1c5d5eb67948a7f7418af7915ccbe8d98dcc427d42ec3471",
+    "benchmarks/misty_coalesced_kluss/build.py": "015c2ab0bfdaabb20da98d10d523ae11a0304b867577e70eb77aa909b0a6ac4e",
+    "benchmarks/misty_coalesced_kluss/patch.py": "89e98fb9cc6bf8714568108faa4e2e095ba2791481afb9d70030e8e3367c2409",
+    "benchmarks/misty_deadline_contract/adapter.py": "9e7f3b708e4d79962587faae7320a3a447f47f60e596b3ac21e772d97ab371d9",
+    "benchmarks/misty_deadline_contract/build.py": "9785ef33b77fa767e49f3e4a6ace75c04adb78f2b7431dc48d037847fedce116",
+    "benchmarks/misty_deep_refinement/adapter.py": "19924c438e999b00e300e4473f261dfb07fbc2bb4f47fc6a7d0952e858d24e1d",
+    "benchmarks/misty_deep_refinement/configuration.py": "7b79e933919669c87cc28a2ea911165fc581f54a167658e6c159d16488504dee",
+    "benchmarks/misty_descendant_search/macos_diagnostic.py": "69b2d61e50c09d3a556eb3a8852974c29694e9e6844259dfcd9f778e76a212e3",
+    "benchmarks/misty_early_guard/strength_audit.py": "d3252374b5d80ac3cadf90104eb38e90a725d610aa76a0058f783250812177bd",
+    "benchmarks/misty_fallback_knowledge/audit.py": "c6ad9c2dbb524762bcd5b5b9344c6e1786b0e5a554ed135f3efa40792e610bea",
+    "benchmarks/misty_fog_rules/repair.py": "e03e662c2889fb1cb1698bf434939c6a4e0190539cce8f5e6ce8f41b441cf9ff",
+    "benchmarks/misty_goal_roster/match.py": "83faf6ed8d1b606d48aabfcb790c6c523271bcac60987d56f992a4041586ae32",
+    "benchmarks/misty_goal_roster/opponents.py": "90592ccf0b7b8bef0e228e78ddf16c2232819c6c16e0d5fb939f1385d3578cfc",
+    "benchmarks/misty_hidden_captor/policy.py": "5fc3830c3c1649b8707051866be13b234ca17389ab169cce84e63ae70b650f8e",
+    "benchmarks/misty_idle_budget/adapter.py": "5fbbb474910b391f7e9f391c51b3108cf5cd477f6a74198eca826041000a8d13",
+    "benchmarks/misty_idle_budget/match.py": "e05c2ecd2a35087f0274b3a7f402079d9e23cd3b65e0cea7ed0fd35d97898586",
+    "benchmarks/misty_idle_budget/policy.py": "cdc9a172245ea334788165497fd0b9f3655bb62b62665fd88ddb978506535484",
+    "benchmarks/misty_issue_combination/closed_review.py": "6701526106d7e4e8544855f2330fc67278c71db52de7b59b878bd307eec08f4d",
+    "benchmarks/misty_issue_combination/cohort_selection.py": "038ea74837fcd4454b2a977282875ed6d432c66d251195f5a57075a5d2295dd8",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "a12f21af3cf37c078805480ecddc091e772288074c226f54f41b3b8a2375d747",
+    "benchmarks/misty_issue_combination/remainder.py": "5ea917f41bce35966feb1aee2b22ef450902f29edd363ffef3b4bd78be8775ae",
+    "benchmarks/misty_king_guard/build.py": "5ab5755610efc63d6ca972109ce87623d9f2875d1fe86e544b4f9eadae88a7a3",
+    "benchmarks/misty_king_risk/build.py": "8e8da80d9d2e5875cb6db128fac91f9fadae06fbde66c8036a4f8fa491ce2c9e",
+    "benchmarks/misty_king_shield/policy.py": "270ba50702ba60ad6a4c4d1010901439f5870037240ef0fb4a41306922485c7d",
+    "benchmarks/misty_lazy_material/local_screen.py": "20cdb2afc3ebe5a70c0d58b30a2b09cb2f823c060593e0f02fc6d6649e4facf1",
+    "benchmarks/misty_reachability/local.py": "89323368335bcf1273c0fe13c4d4cb6ad5764d7531ff2c4b84d068245634d58d",
+    "benchmarks/misty_resilience/emergency.py": "b0307fe77ed07bf8e3f412b07e1d91b6bbf9b58bff836c3387799114c29b26b1",
+    "benchmarks/misty_resilience/match.py": "673c26debe9bf4826ab98a214ff805b5b2b63c8d46887ce1dbb12ef85bea1c66",
+    "benchmarks/misty_resolve_throughout/adapter.py": "ca76e27191153645fe5402866ed5f30962955aa62a8dd6aa9412bf5ad9ad626b",
+    "benchmarks/misty_resolve_throughout/configuration.py": "26ce922329b5a082466e6f2612a8ecaa9a3d7b205f6950c91fd7f6dc11e6dc6b",
+    "benchmarks/misty_rules_baselines/turn_isolation.py": "5b6493429af9657dd1d338585839aba6d187110a0b3f7fba1bf87709af4514c0",
+    "benchmarks/misty_soft_selection/guard_contract.py": "d01cfd33de9b33be5d3a1ecf2e483ae36525eef93d1723dd9e4b2bb6649d7eda",
+    "benchmarks/misty_soft_selection/startup_contract.py": "086b79d8c3b1d5881995d9de5f5f159e6c2cde61e891f156116547b1939d1425",
+    "benchmarks/misty_system_allocator/build.py": "56d3a5f23aadcfea2821e46aead2a9a75477f8862d0bbc81cca2fd717e5c254e",
+    "benchmarks/misty_tactical_refresh/decision_review.py": "4df7a772250837691b321d946199ded779f8d8213e4437f666934df06474ae31",
+    "benchmarks/misty_tactical_refresh/game_review.py": "f26111e53678c5b2124cd17e69c315fbada92cb18e73e819aae43cf7b612ed78",
+    "benchmarks/misty_tactical_refresh/private_safety_review.py": "da510e45e395194dccfaa1ccd1b19a10fa594db4fcf2cbf2bc861c7e182930fd",
+    "benchmarks/misty_tree_capacity/adapter.py": "27574caab097b4154acb6c542c1cb9eb80e4eff236551464e5d5cb7650ceda62",
+    "benchmarks/misty_tree_capacity/configuration.py": "83848c411b4781abeca20be5ca093862c2f6bda6de84da03da3f32f75369d8fa",
+    "benchmarks/misty_tree_capacity/safety.py": "1108ffa9185b23eed01a0683ed48355b923f9e8d65bb424cc4d5d9c9197236b9",
+    "benchmarks/misty_tree_refinement/configuration.py": "68413f5f295a864f691238095a4b0d92651f351c0f6c217dc61041bb7600266e",
+    "benchmarks/misty_uci/build.py": "e6c44a3358bb6556865028f26b012bbe4ccf738884247b3547903759d378c248",
+    "benchmarks/misty_v1_opponents/decision_contract.py": "c9fc04f19e6a78c7b6f5bb5e2c82102e0e45629e4961d0bd389637467931920c",
+    "benchmarks/misty_v1_opponents/match.py": "bc7f23cbf5838e3e9bdfc054b4d232232827424fb380d606def66dc8135dfef6",
+    "benchmarks/misty_v1_opponents/preflight.py": "2bb0c78dfae6ed8ecdce08f8d71155167f49f340216d5ff7866c62097380286b",
+    "benchmarks/misty_v1_opponents/study.py": "e4b7c42fc0197d3ac28bb61c8cf810301ebb3a7002eee65449d51c50781d60be",
+    "benchmarks/misty_validation/audit.py": "814341df2c096d49b2d40ce28e4b43f3b6e103ce5cf2e4a942112b4055619a28",
+    "benchmarks/misty_validation/contracts.py": "5d0412085076fd44de817fa47b4ac4ade96e10f22701d406b0a04e3d7bd21e4b",
+    "benchmarks/plans/full-menu-private-search-2026-11-16-v1.json": "cb015db4c22776c826263c7bad6f04e33d45aa885738c56b45de4c6384736320",
+    "benchmarks/plans/sketch5-catastrophe-goal-roster-2026-11-06-v1.json": "45708487a9c411138735b27fa308799d2254e5eaf271baeae5abfed0e4dd0040",
+    "benchmarks/plans/sketch5-full-menu-search-build-2026-11-16-v1.json": "7ef643e76d4d0e004b164aa2b4646491feb1b20924a8eabce2154870a85a2651",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "benchmarks/run_misty_resolve_confirmation_thp.py": "7b85262df3c31c220e477ebf107e34efaccbb15e8a07098d318d647fbe388e34",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "benchmarks/three_bot_comparison/match.py": "7adaf33d78546f1d56cd988e7d14108dc7fb6986f17ef2cb76dd6351c35330f8",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/remote_compute.py": "112bd791485553e156bcf5163007792442579292b33de94cf2461e6d7b9a113d",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be"
+  },
+  "remoteHashes": {
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/fogitos-v5.zip": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d",
+    "results/sketch5-full-menu-search-build-2026-11-16-v1/fogitos-private-policy-value-rc1.zip": "de310fbdea99539fd25164a25a9b8bfff9af088065dc2d6161ebaab637d3cb5d",
+    "results/sketch5-full-menu-search-build-2026-11-16-v1/qualification.json": "3d4adfd49122d9115970a4fbf2cb3b68e01a0924f10d88fecd8f30df909bec50",
+    "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json": "d9fab6758897448d4436acc430f48dc1781f948111c488da1cc7b81cc40aa93f"
+  }
+}

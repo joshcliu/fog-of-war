@@ -1,0 +1,59 @@
+{
+  "id": "sketch5-misty-retention-locator-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-03T03:40:02.181178+00:00",
+  "output": "results/sketch5-misty-retention-locator-2026-11-03-v1",
+  "afterJobs": [
+    "sketch5-misty-v1-opponents-v1",
+    "sketch5-misty-belief-rules-audit-v1"
+  ],
+  "rulesAudit": "results/sketch5-misty-belief-rules-audit-2026-11-03-v1",
+  "manifest": "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json",
+  "frozenIdentity": "results/sketch5-misty-resolve-throughout-games-2026-11-02-v1/frozen-candidate.json",
+  "game": "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643105-white/game",
+  "lastPly": 38,
+  "rationale": "Locate the first actual-state loss in a completed-empty example whose original updates all finished with zero pending-continuation drops. Distinguish output retention from unfinished-work scheduling after the independent one-ply rules gate.",
+  "authorization": "User-authorized postgame source/replay diagnostics; no changed bot, new games, score selection, default promotion or upload.",
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "physicalCPUs": 2,
+    "addressSpaceLimitGiB": 8,
+    "nice": 10,
+    "gpus": 0,
+    "concurrency": 1,
+    "locks": "remote source and parent compute_slot",
+    "maximumRuntimeSeconds": 300,
+    "maximumSecondsPerUpdate": 10
+  },
+  "inputs": "Recorded White private observations and own moves, starting from the public initial position; original game seed1643105. Native frozen262144-cap enumerator and original observation queue boundaries.",
+  "oracleBoundary": "Referee full states are independently reconstructed and compared only after the private-only update finishes. They never seed, constrain, prioritize or repair enumeration; no move selection, engine or training runs.",
+  "timing": "Offline diagnostic completion allowance10seconds, not an alternative game budget. All original turns in this window finished within their ordinary one-second allowance. Require complete replay/no input drops, exact original counts/digests and membership of every originally searched root.",
+  "measurement": "For every White decision through ply38, scan the complete retained set in4096-board chunks and compare the actual state using referee position_key (pieces,turn,castling,capturable EP). Save full support hash, counts and first missing state.",
+  "hypothesis": "The actual position is first lost at the first output-cap truncation, ply20. A different result is preserved and does not trigger rerolls or threshold changes.",
+  "selection": "Diagnostic validity requires passed44-game one-ply rules audit, completed opponent cohort, all20decision endpoints reproduced with zero unfinished work/input drops, matched original counts,digests,roots and intact provenance. Report hypothesisSupported separately; no automatic candidate or strength stage.",
+  "stopping": "Stop and preserve all output on invalid inputs, timeout, mismatched reproduction or provenance. No replay reroll, cap change, source upload during active job or continuation to games.",
+  "expectedFilesSha256": {
+    "benchmarks/misty_belief_rules_audit/locate.py": "f5b713552dd1e5c6d11d718b821811b110f444fa7786bb8b2ff9abcd6c76405d",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "benchmarks/misty_deadline_contract/adapter.py": "f3f624014e7e28fb3f676210ba93797a91346d7f1f62abe3fae9beb456702d60",
+    "benchmarks/misty_bridge/adapter.py": "20eae2f1fd85493b54b1730cdd320b99ed4b3531d3aae91aed779c1d34355fec",
+    "benchmarks/misty_uci/cursor.rs": "b2c040e7a8fdab0dd5afba4b3b71a04fc29edf06ab8a15f79802f37f38e36401",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/plans/sketch5-misty-belief-rules-audit-2026-11-03-v1.json": "b33c4b2a25da141d7ca506dff18c16a6df8e2727ccda57b5718e72e268cd083e",
+    "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json": "d9fab6758897448d4436acc430f48dc1781f948111c488da1cc7b81cc40aa93f",
+    "results/sketch5-misty-resolve-throughout-games-2026-11-02-v1/frozen-candidate.json": "169e26b1aed26620754786989b3a119ccc98968c800df6a6a1512ca068b479b9",
+    "benchmarks/plans/sketch5-misty-v1-opponents-2026-11-03-v1.json": "051847034090d768165d67a9071297fa0e002dfc927402ca781c4a019d60754e",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643105-white/game/summary.json": "225ccd1e01e8b88d8b576bfbbd9f17862a3bb218c90a71d0c340040a85206cec",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643105-white/game/audit.json": "70bde12d5d0883c3c56684b1b536579d06dfc4e92610de7966e55da40ef2c61e",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643105-white/game/1643105-white.json": "bdd92c880f7cb958d79b899dc1bdfcee89c4a0fc6234c0c024b7da145851cbd0",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643105-white/game/1643105-white-metrics.jsonl": "616b1a7bd74a3e749326fd3f393d7f84ddd7fc5f516d12a2f45c70393ad12229"
+  }
+}

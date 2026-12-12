@@ -1,0 +1,128 @@
+--- a/native/search.hpp
++++ b/native/search.hpp
+@@ -977,14 +977,49 @@
+         }
+         selector->utilities=utilities;selector->rm.observe(utilities);update_reaches();iterations++;
+     }
+-    void expand_once(Evaluator& evaluator,RNG& random,std::optional<bool> explorer={}) {
++    bool tactical_continue=false;
++    std::atomic<size_t> tactical_queued{0}, tactical_completed{0};
++
++    // Called with the tree lock. Only choose where to spend an expansion; the
++    // ordinary solver still chooses each player's actions at shared information sets.
++    NodePtr unresolved_child(const NodePtr& node,RNG& random) const {
++        const State& before=node->board;
++        const bool mover=before.turn;
++        const U their_king=before.pieces[5]&before.colors[!mover];
++        const bool already_threatened=their_king&&attacked(before,__builtin_ctzll(their_king),mover);
++        Vec mass(node->children.size(),0.);
++        double total=0.;
++        for(size_t i=0;i<node->children.size();++i){
++            const auto& child=node->children[i];
++            if(child->terminal||child->expanding||!child->children.empty())continue;
++            const Move move=node->info->actions[i];
++            const State& after=child->board;
++            const int piece=before.kind(move.from);
++            const bool capture=(before.colors[!mover]&bit(move.to))||
++                (piece==0&&before.ep==move.to&&move.from%8!=move.to%8);
++            const bool contested=(capture||(piece>=1&&piece<=4))&&attacked(after,move.to,!mover);
++            const bool gives_threat=their_king&&!already_threatened&&attacked(after,__builtin_ctzll(their_king),mover);
++            if(!contested&&!gives_threat)continue;
++            mass[i]=.75*node->info->rm.strategy[i]+.25/double(mass.size());
++            total+=mass[i];
++        }
++        if(total==0.)return nullptr;
++        for(double& p:mass)p/=total;
++        return node->children[draw(mass,random)];
++    }
++    void expand_once(Evaluator& evaluator,RNG& random,std::optional<bool> explorer={},NodePtr* pending=nullptr) {
+         if(full.load(std::memory_order_relaxed)){
+             std::this_thread::sleep_for(std::chrono::microseconds(500));return;
+         }
+-        NodePtr node;bool biased=false;
++        if(pending&&*pending){
++            NodePtr reply=std::move(*pending);
++            if(expand(reply,evaluator)){++tactical_completed;return;}
++        }
++        NodePtr node;bool biased=false,request_continuation=false;
+         {
+             Turn guard(*this);double walk_start=now();
+             auto attempt=step++;bool exploring=explorer.value_or(attempt%2==0?me:!me);
++            request_continuation=pending&&(attempt/2)%4==0;
+             bool priority=threat_search&&threat_attempt(attempt);
+             if(priority)threat_attempts++;
+             Vec reaches;for(auto& g:groups)reaches.push_back(g.reach);
+@@ -1008,7 +1043,13 @@
+             ns_walk.fetch_add(nanos(now()-walk_start),std::memory_order_relaxed);
+             if(node->terminal||node->expanding){busy_hits.fetch_add(1,std::memory_order_relaxed);return;}
+         }
+-        if(expand(node,evaluator)&&biased){
++        const bool expanded=expand(node,evaluator);
++        if(expanded&&request_continuation){
++            Turn guard(*this);
++            *pending=unresolved_child(node,random);
++            if(*pending)++tactical_queued;
++        }
++        if(expanded&&biased){
+             Turn guard(*this);threat_expansions++;
+             threat_max_depth=std::max(threat_max_depth,ply(node->board)-threat_root_ply);
+             for(auto& child:node->children)if(child->terminal){
+@@ -1155,6 +1196,7 @@
+         construct(belief,history);phase="solve";double constructed=now();
+         const uint64_t root_expansions=expansions-be;
+         for(auto* counter:{&ns_lock,&ns_engine,&ns_build,&ns_intern,&ns_publish,&ns_walk,&fresh_hits,&busy_hits,&batch_count,&batch_valued})counter->store(0);
++        tactical_queued=0;tactical_completed=0;
+         pass_total=pause_total=0.;step=0;stop=false;worker_error=nullptr;full=false;
+         growing=true;stopped_early=false;size_t top_action=SIZE_MAX,top_changes=0;double top_since=constructed;
+         Vec held;double held_from=constructed,held_mark=constructed;
+@@ -1179,15 +1221,16 @@
+                     auto engine=e.get();auto seed=rng();
+                     size_t worker=workers.size();
+                     workers.emplace_back([&,engine,seed,worker](){
++                        NodePtr pending;
+                         RNG random(seed);bool exploring=me;
+                         try{while(!stop&&growing.load(std::memory_order_relaxed)){
+                             if(batch_limit>0&&paper_v2&&!threat_search){
+                                 expand_many(*engine,random,worker_attempts[worker]);
+                             }else if(paper_v2){
+                                 worker_attempts[worker][exploring==me?0:1]++;
+-                                expand_once(*engine,random,exploring);
++                                expand_once(*engine,random,exploring,tactical_continue?&pending:nullptr);
+                                 exploring=!exploring;
+-                            }else expand_once(*engine,random);
++                            }else expand_once(*engine,random,{},tactical_continue?&pending:nullptr);
+                         }}
+                         catch(const Deadline&){stop=true;}
+                         catch(...){Turn guard(*this);worker_error=std::current_exception();stop=true;}
+@@ -1332,6 +1375,7 @@
+                 m.set(label+"Opponent",worker_attempts[i][1]);
+             }
+         }
++        m.set("tacticalQueued",tactical_queued.load());m.set("tacticalCompleted",tactical_completed.load());
+         m.set("positions",belief.states.size());m.set("rootWorlds",actual_count);m.set("carriedWorlds",carried);
+         m.set("offPathWorlds",outside_actual);m.set("freshWorlds",fresh_roots);m.set("infosets",infos.size());
+         m.set("iterations",iterations-bi);m.set("expansions",expansions-be);
+--- a/native/brain.cpp
++++ b/native/brain.cpp
+@@ -193,6 +193,7 @@
+                         bot->search->truth_file=truth_file;bot->search->truth_share=truth_share;bot->search->truth_mass=truth_mass;
+                         bot->search->roots_on_cap=roots_on_cap;bot->search->roots_off_cap=roots_off_cap;bot->search->roots_off_ratio=roots_off_ratio;
+                         bot->search->batch_limit=batch_limit;bot->search->batch_factor=batch_factor;bot->search->truth_boost=truth_boost;
++                        bot->search->tactical_continue=setting("FOW_TACTICAL_CONTINUE",0.)>0.;
+                         bot->search->like_temp=like_temp;bot->search->like_memory=like_memory;bot->search->prior_reach=prior_reach;bot->search->prior_like=prior_like;bot->search->selector_mix=selector_mix;bot->search->frontier_seconds=frontier_seconds;bot->search->king_watch=king_watch;bot->search->king_extra=king_extra;bot->search->leaf_silent=leaf_silent;bot->search->final_rule=final_rule;bot->search->final_floor=final_floor;bot->search->root_log=root_log;bot->search->board_weights=board_weights;bot->search->weight_roots=weight_roots;bot->search->weight_top=weight_top;bot->search->weight_hybrid=weight_hybrid;bot->search->prior_weight=prior_weight;
+                         const double whole=std::min(guarded(seq<=early_turns?early_cap:seq<=mid_turns?mid_cap:search_cap,belief_rate>0.?bank-elapsed:bank),std::max(.01,(bank-elapsed-.5)/2));
+                         const double part=prefix?whole:whole/double(extras.size()+1);
+@@ -253,6 +254,13 @@
+                         m.set("kingRiskBestWhole",whole[best]);m.set("kingValueSearched",value[searched]);m.set("kingRereadSearched",reread(searched));
+                         m.set("kingRereadBest",reread(best));m.set("kingScanned",scanned);m.set("kingCheckSeconds",now()-check_start);
+                         m.flag("kingUnderstated",understated);m.flag("kingOverride",replace);
++                        if(seq==71&&std::getenv("FOW_AUDIT_KC4")){
++                            std::ostringstream rows;
++                            rows<<std::setprecision(9);
++                            for(size_t a=0;a<actions.size();++a)
++                                rows<<uci(actions[a])<<","<<value[a]<<","<<sample[a]<<","<<whole[a]<<","<<reread(a)<<" ";
++                            m.text("auditActions",rows.str());
++                        }
+                         if(replace){m.text("kingSearchedMove",choice);choice=uci(actions[best]);}
+                     }
+                     }catch(const std::exception&){m.flag("kingCheckFailed",true);}   // the searched move stands

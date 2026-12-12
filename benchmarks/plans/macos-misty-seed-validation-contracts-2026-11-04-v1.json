@@ -1,0 +1,27 @@
+{
+  "id": "macos-misty-seed-validation-contracts-v1",
+  "registeredAt": "2026-11-04T21:36:08.063662+00:00",
+  "output": "results/macos-misty-seed-validation-contracts-2026-11-04-v1",
+  "sourceProtocol": "benchmarks/plans/sketch5-misty-seed-once-2026-11-04-v3.json",
+  "roster": "benchmarks/plans/sketch5-misty-validation-roster-2026-11-03-v1.json",
+  "purpose": "Non-playing contract tests for transferring the sole fully selected repair candidate into the unchanged five-opponent roster. Synthetic scores/seeds only; no real candidate binding or dispatch.",
+  "gate": "Require source64-game accounting including all21preflight attempts; test15point eligibility and combined tie-break; reject incomplete/failed/altered cohorts. Preserve every opponent and candidate flag/native-manifest binding,20safety+120fresh strength schedule,18/24against each. Reject weaker goals, stale/duplicate seeds and resource/clock changes.",
+  "resources": {
+    "host": "local",
+    "computeSlot": true,
+    "botExecution": false,
+    "builds": false,
+    "newGames": 0
+  },
+  "dispatchAllowed": false,
+  "strengthEvidence": false,
+  "hashes": {
+    "benchmarks/misty_seed_once/validation.py": "7029018c9a4cf5c25332a36c20d6bcceaa16004958bc879cf5def45fe7d21c82",
+    "benchmarks/misty_seed_once/validation_harness.py": "bdff48024e3385389a4dd837b4c2b44005f5e0848281374a28fcd6a721c217b7",
+    "benchmarks/misty_validation/contracts.py": "5d0412085076fd44de817fa47b4ac4ade96e10f22701d406b0a04e3d7bd21e4b",
+    "benchmarks/misty_timing_validation/dispatch.py": "a72dd9ba0743a67a1301fd85786fbf57f7994c4b21a59318a39f6e8fcff35453",
+    "benchmarks/misty_timing_validation/audit.py": "121a9ba5db8f6897baae84607194e3fcf5b4617206529e0070a4b03112c1ea34",
+    "benchmarks/plans/sketch5-misty-seed-once-2026-11-04-v3.json": "560c30f7446fe2bd92508bb28fed2ea28a6b350930820e4af1e664192c66d10e",
+    "benchmarks/plans/sketch5-misty-validation-roster-2026-11-03-v1.json": "04b137e2cfb98eb81be804fc9227c3f3f76969958a7a1c29aab14a61fc487592"
+  }
+}

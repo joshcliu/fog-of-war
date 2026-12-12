@@ -1,0 +1,306 @@
+{
+  "registeredAt": "2026-11-29",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "id": "arena-route-v11-screen-2026-11-29-v1",
+  "question": "Against submitted v10 (v10-rc19): which of five changes to the hybrid add points or cost them: more boards drawn by weight, credit for our own unseen king attacks, aversion to king risk at the final choice, a faster clock schedule, and keeping a million boards instead of 100,000?",
+  "rationale": "The owner uploaded v10-rc19 (hybrid 'even') on 2026-11-28 and asked for v11 candidates overnight. Against v9-rc3 'even' stood at 63.7% over 117 games of its screen and 'few' at 56.3%; against v8 they scored 73.2% and 75.0% over 200 games each (v9-rc3: 68.2%). 'even' draws four times as many boards by weight and gives them 35% of the prior instead of 10%, so the first factor asks whether more of the same helps further. The other three leaned positive earlier without reaching significance alone. A: a position in which the enemy king is attacked by pieces the opponent cannot see has its value raised by 0.15 of the remaining distance to a win; 69.0% and 69.4% at two strengths against 65.2% over 900 games against v8. V: all 982 decisive games of three studies ended with a king left capturable, 71 of 72 logged king losses came on a move to which the bot's own belief gave some chance of that, and against our own engine those chances ran at about half the true rate; here the chance is read as the larger of the whole-belief and search-board shares and a king loss counts double when moves are compared. T: belief updates now cost at most about 20 s a game and the lowest final clock in 996 games was 54 s, so the schedule can spend more: (clock - 20) / 14 seconds a move instead of (clock - 30) / 20. This replaces the unstarted arena-route-hybrid-stack-vs-v9 plan, whose opponent and base are superseded by the upload. K was added before the first game finished. The owner pointed at arena game cvw82a6r, which v9 lost as Black to TA Baseline A (rank 45) while a queen ahead, by answering an unseen rook check with a capture. Replayed, that opponent's quiet opening (a3, h4, b3, long castling, nothing in view for twelve moves) lets the compatible boards grow past two million; v9 loses the true board at ply 15 when it falls back to a 262,144-board sample and v10-rc19 at ply 21, when the true board's rank by weight passes the 100,000 it keeps (the table rates this opponent's moves as unlikely: the true board has 0.02 to 0.1 of an even share for most of the game). Keeping a million boards holds it throughout (worst rank 411,383) and has it 19th of 411 at the decisive move. On that position v10-rc19 still moved its king in 8 of 8 replays and v9-rc3 in 0 of 8, but v10 was playing from a wrong set of boards. K asks what the larger set costs against v10 itself, where the cheap trim is not a handicap.",
+  "intervention": "Same package in every arm (release/v10-rc17, worker fast45) with v10-rc19's settings; five two-level factors in sixteen arms (a half fraction with I = -WAVTK, so every main effect is clear of every two-factor interaction); a capital letter means the factor is on. W: 256 boards drawn by weight (192 heaviest for certain) with a prior of 20% plausibility, 10% reach, 50% weight, 20% even, instead of 128 (96) with 30%, 15%, 35%, 20%. A: FOW_LEAF_SILENT=0.15. V: FOW_KING_PESSIMIST=1 and FOW_KING_AVERSION=1. T: FOW_CLOCK_RESERVE=20 and FOW_CLOCK_SHARE=14. K: FOW_BELIEF_KEEP=1000000. Arm wavtk plays exactly as v10-rc19.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v10-rc17",
+  "arms": {
+    "wavtk": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_POLICY_FILE": "model/policy.bin",
+        "FOW_BOOK_FILE": "model/book.bin",
+        "FOW_BELIEF_KEEP": "100000",
+        "FOW_WEIGHT_HYBRID": "1",
+        "FOW_KING_CHECK": "1",
+        "FOW_WEIGHT_ROOTS": "128",
+        "FOW_WEIGHT_TOP": "96",
+        "FOW_PRIOR_LIKE": "0.3",
+        "FOW_PRIOR_REACH": "0.15",
+        "FOW_PRIOR_WEIGHT": "0.35"
+      }
+    },
+    "wavTK": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_POLICY_FILE": "model/policy.bin",
+        "FOW_BOOK_FILE": "model/book.bin",
+        "FOW_BELIEF_KEEP": "1000000",
+        "FOW_WEIGHT_HYBRID": "1",
+        "FOW_KING_CHECK": "1",
+        "FOW_WEIGHT_ROOTS": "128",
+        "FOW_WEIGHT_TOP": "96",
+        "FOW_PRIOR_LIKE": "0.3",
+        "FOW_PRIOR_REACH": "0.15",
+        "FOW_PRIOR_WEIGHT": "0.35",
+        "FOW_CLOCK_RESERVE": "20",
+        "FOW_CLOCK_SHARE": "14"
+      }
+    },
+    "waVtK": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_POLICY_FILE": "model/policy.bin",
+        "FOW_BOOK_FILE": "model/book.bin",
+        "FOW_BELIEF_KEEP": "1000000",
+        "FOW_WEIGHT_HYBRID": "1",
+        "FOW_KING_CHECK": "1",
+        "FOW_WEIGHT_ROOTS": "128",
+        "FOW_WEIGHT_TOP": "96",
+        "FOW_PRIOR_LIKE": "0.3",
+        "FOW_PRIOR_REACH": "0.15",
+        "FOW_PRIOR_WEIGHT": "0.35",
+        "FOW_KING_PESSIMIST": "1",
+        "FOW_KING_AVERSION": "1"
+      }
+    },
+    "waVTk": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_POLICY_FILE": "model/policy.bin",
+        "FOW_BOOK_FILE": "model/book.bin",
+        "FOW_BELIEF_KEEP": "100000",
+        "FOW_WEIGHT_HYBRID": "1",
+        "FOW_KING_CHECK": "1",
+        "FOW_WEIGHT_ROOTS": "128",
+        "FOW_WEIGHT_TOP": "96",
+        "FOW_PRIOR_LIKE": "0.3",
+        "FOW_PRIOR_REACH": "0.15",
+        "FOW_PRIOR_WEIGHT": "0.35",
+        "FOW_KING_PESSIMIST": "1",
+        "FOW_KING_AVERSION": "1",
+        "FOW_CLOCK_RESERVE": "20",
+        "FOW_CLOCK_SHARE": "14"
+      }
+    },
+    "wAvtK": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_POLICY_FILE": "model/policy.bin",
+        "FOW_BOOK_FILE": "model/book.bin",
+        "FOW_BELIEF_KEEP": "1000000",
+        "FOW_WEIGHT_HYBRID": "1",
+        "FOW_KING_CHECK": "1",
+        "FOW_WEIGHT_ROOTS": "128",
+        "FOW_WEIGHT_TOP": "96",
+        "FOW_PRIOR_LIKE": "0.3",
+        "FOW_PRIOR_REACH": "0.15",
+        "FOW_PRIOR_WEIGHT": "0.35",
+        "FOW_LEAF_SILENT": "0.15"
+      }
+    },
+    "wAvTk": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_POLICY_FILE": "model/policy.bin",
+        "FOW_BOOK_FILE": "model/book.bin",
+        "FOW_BELIEF_KEEP": "100000",
+        "FOW_WEIGHT_HYBRID": "1",
+        "FOW_KING_CHECK": "1",
+        "FOW_WEIGHT_ROOTS": "128",
+        "FOW_WEIGHT_TOP": "96",
+        "FOW_PRIOR_LIKE": "0.3",
+        "FOW_PRIOR_REACH": "0.15",
+        "FOW_PRIOR_WEIGHT": "0.35",
+        "FOW_LEAF_SILENT": "0.15",
+        "FOW_CLOCK_RESERVE": "20",
+        "FOW_CLOCK_SHARE": "14"
+      }
+    },
+    "wAVtk": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_POLICY_FILE": "model/policy.bin",
+        "FOW_BOOK_FILE": "model/book.bin",
+        "FOW_BELIEF_KEEP": "100000",
+        "FOW_WEIGHT_HYBRID": "1",
+        "FOW_KING_CHECK": "1",
+        "FOW_WEIGHT_ROOTS": "128",
+        "FOW_WEIGHT_TOP": "96",
+        "FOW_PRIOR_LIKE": "0.3",
+        "FOW_PRIOR_REACH": "0.15",
+        "FOW_PRIOR_WEIGHT": "0.35",
+        "FOW_LEAF_SILENT": "0.15",
+        "FOW_KING_PESSIMIST": "1",
+        "FOW_KING_AVERSION": "1"
+      }
+    },
+    "wAVTK": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_POLICY_FILE": "model/policy.bin",
+        "FOW_BOOK_FILE": "model/book.bin",
+        "FOW_BELIEF_KEEP": "1000000",
+        "FOW_WEIGHT_HYBRID": "1",
+        "FOW_KING_CHECK": "1",
+        "FOW_WEIGHT_ROOTS": "128",
+        "FOW_WEIGHT_TOP": "96",
+        "FOW_PRIOR_LIKE": "0.3",
+        "FOW_PRIOR_REACH": "0.15",
+        "FOW_PRIOR_WEIGHT": "0.35",
+        "FOW_LEAF_SILENT": "0.15",
+        "FOW_KING_PESSIMIST": "1",
+        "FOW_KING_AVERSION": "1",
+        "FOW_CLOCK_RESERVE": "20",
+        "FOW_CLOCK_SHARE": "14"
+      }
+    },
+    "WavtK": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_POLICY_FILE": "model/policy.bin",
+        "FOW_BOOK_FILE": "model/book.bin",
+        "FOW_BELIEF_KEEP": "1000000",
+        "FOW_WEIGHT_HYBRID": "1",
+        "FOW_KING_CHECK": "1",
+        "FOW_WEIGHT_ROOTS": "256",
+        "FOW_WEIGHT_TOP": "192",
+        "FOW_PRIOR_LIKE": "0.2",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_PRIOR_WEIGHT": "0.5"
+      }
+    },
+    "WavTk": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_POLICY_FILE": "model/policy.bin",
+        "FOW_BOOK_FILE": "model/book.bin",
+        "FOW_BELIEF_KEEP": "100000",
+        "FOW_WEIGHT_HYBRID": "1",
+        "FOW_KING_CHECK": "1",
+        "FOW_WEIGHT_ROOTS": "256",
+        "FOW_WEIGHT_TOP": "192",
+        "FOW_PRIOR_LIKE": "0.2",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_PRIOR_WEIGHT": "0.5",
+        "FOW_CLOCK_RESERVE": "20",
+        "FOW_CLOCK_SHARE": "14"
+      }
+    },
+    "WaVtk": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_POLICY_FILE": "model/policy.bin",
+        "FOW_BOOK_FILE": "model/book.bin",
+        "FOW_BELIEF_KEEP": "100000",
+        "FOW_WEIGHT_HYBRID": "1",
+        "FOW_KING_CHECK": "1",
+        "FOW_WEIGHT_ROOTS": "256",
+        "FOW_WEIGHT_TOP": "192",
+        "FOW_PRIOR_LIKE": "0.2",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_PRIOR_WEIGHT": "0.5",
+        "FOW_KING_PESSIMIST": "1",
+        "FOW_KING_AVERSION": "1"
+      }
+    },
+    "WaVTK": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_POLICY_FILE": "model/policy.bin",
+        "FOW_BOOK_FILE": "model/book.bin",
+        "FOW_BELIEF_KEEP": "1000000",
+        "FOW_WEIGHT_HYBRID": "1",
+        "FOW_KING_CHECK": "1",
+        "FOW_WEIGHT_ROOTS": "256",
+        "FOW_WEIGHT_TOP": "192",
+        "FOW_PRIOR_LIKE": "0.2",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_PRIOR_WEIGHT": "0.5",
+        "FOW_KING_PESSIMIST": "1",
+        "FOW_KING_AVERSION": "1",
+        "FOW_CLOCK_RESERVE": "20",
+        "FOW_CLOCK_SHARE": "14"
+      }
+    },
+    "WAvtk": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_POLICY_FILE": "model/policy.bin",
+        "FOW_BOOK_FILE": "model/book.bin",
+        "FOW_BELIEF_KEEP": "100000",
+        "FOW_WEIGHT_HYBRID": "1",
+        "FOW_KING_CHECK": "1",
+        "FOW_WEIGHT_ROOTS": "256",
+        "FOW_WEIGHT_TOP": "192",
+        "FOW_PRIOR_LIKE": "0.2",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_PRIOR_WEIGHT": "0.5",
+        "FOW_LEAF_SILENT": "0.15"
+      }
+    },
+    "WAvTK": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_POLICY_FILE": "model/policy.bin",
+        "FOW_BOOK_FILE": "model/book.bin",
+        "FOW_BELIEF_KEEP": "1000000",
+        "FOW_WEIGHT_HYBRID": "1",
+        "FOW_KING_CHECK": "1",
+        "FOW_WEIGHT_ROOTS": "256",
+        "FOW_WEIGHT_TOP": "192",
+        "FOW_PRIOR_LIKE": "0.2",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_PRIOR_WEIGHT": "0.5",
+        "FOW_LEAF_SILENT": "0.15",
+        "FOW_CLOCK_RESERVE": "20",
+        "FOW_CLOCK_SHARE": "14"
+      }
+    },
+    "WAVtK": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_POLICY_FILE": "model/policy.bin",
+        "FOW_BOOK_FILE": "model/book.bin",
+        "FOW_BELIEF_KEEP": "1000000",
+        "FOW_WEIGHT_HYBRID": "1",
+        "FOW_KING_CHECK": "1",
+        "FOW_WEIGHT_ROOTS": "256",
+        "FOW_WEIGHT_TOP": "192",
+        "FOW_PRIOR_LIKE": "0.2",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_PRIOR_WEIGHT": "0.5",
+        "FOW_LEAF_SILENT": "0.15",
+        "FOW_KING_PESSIMIST": "1",
+        "FOW_KING_AVERSION": "1"
+      }
+    },
+    "WAVTk": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_POLICY_FILE": "model/policy.bin",
+        "FOW_BOOK_FILE": "model/book.bin",
+        "FOW_BELIEF_KEEP": "100000",
+        "FOW_WEIGHT_HYBRID": "1",
+        "FOW_KING_CHECK": "1",
+        "FOW_WEIGHT_ROOTS": "256",
+        "FOW_WEIGHT_TOP": "192",
+        "FOW_PRIOR_LIKE": "0.2",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_PRIOR_WEIGHT": "0.5",
+        "FOW_LEAF_SILENT": "0.15",
+        "FOW_KING_PESSIMIST": "1",
+        "FOW_KING_AVERSION": "1",
+        "FOW_CLOCK_RESERVE": "20",
+        "FOW_CLOCK_SHARE": "14"
+      }
+    }
+  },
+  "opponent": "Release candidate v10-rc19 as uploaded by the owner (arena v10).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v10-rc19",
+  "pairsPerArm": 25,
+  "firstSeed": 2718700001,
+  "stoppingRule": "Play all 800 games; arms interleaved by pair.",
+  "reading": "Main effect of each factor (400 games at each level, same pairs) with a paired bootstrap interval, and the two-factor interactions; each arm's points (arm wavt should sit near 50%); king losses a game by whether the king was attacked before the losing move; how often aversion replaced a move; lowest and final clocks; failures; peak memory. For K also belief-update seconds a game and the lowest clocks, since the larger set costs time.",
+  "limits": "The opponent is our own bot: against it king risk is under-called, so aversion can look better here than it would against other teams. Each main effect resolves about six points; single arms (50 games) are not readable on their own.",
+  "selection": "Factors with a positive main effect are switched on together in v11-rc1, packaged with those settings as launcher defaults and confirmed from the zip: 400 games against v10-rc19 and 200 each against v9-rc3, v8 and v7."
+}

@@ -1,0 +1,27 @@
+# Does ordered observation history improve the simulated belief model?
+
+The original simulation-trained ensemble remains the offline checkpoint. It beat the old raw24 scorer on two independent-of-training panels. A follow-up with eight chronological private views identified occupied hidden squares more accurately, but missed the predeclared requirement for a reliable overall Brier improvement versus the locked ensemble on both fresh panels. Both experiments ran on an RTX 6000 Ada on Sketch5. [Original comparison](v6-simulated-belief-2026-11-21.md) · [Follow-up protocol](../benchmarks/plans/sketch5-v6-temporal-belief-2026-11-21-v1.json)
+
+## Matched training experiment
+
+All training arms received the player's sighting summary. The new input contained the eight most recent private views, including the current one. The capacity-matched control received eight copies of the current view. Both arms used the same initialization seeds, minibatch order, parameter count, eight epochs per seed, loss and validation selection. A separate comparison used the frozen ensemble from the original experiment. The training set contained 34,988 decisions from 797 games, and validation used 1,030 decisions from 25 games. [Forecast model](../benchmarks/v6_temporal_belief/model.py) · [Run and selection code](../benchmarks/v6_temporal_belief/study.py)
+
+We evaluated on 89 games from 61 v6-family openings and 50 games against Adaptive from 27 openings. Every opening family and replay seed in these panels was absent from the entire original manifest, including its test data. The Adaptive panel used only the focal player's view. The table reports game-balanced scores on 963 decisions. Occupied accuracy requires the most probable of all seven classes, including empty, to equal the true piece type. [Game manifest](../results/local-v6-temporal-belief-panel-2026-11-21-v1.json)
+
+| Forecast | New openings Brier ↓ | New openings occupied accuracy ↑ | Held-out Adaptive Brier ↓ | Held-out Adaptive occupied accuracy ↑ |
+|---|---:|---:|---:|---:|
+| Frozen simulation-trained ensemble | .21362 | 65.09% | .20990 | 69.28% |
+| Matched repeated-view control | .21689 | 64.51% | .21285 | 68.67% |
+| Ordered private views | .21358 | 66.20% | .20648 | 71.43% |
+
+Against the frozen ensemble, the 95% paired opening-bootstrap intervals for Brier improvement were [−.00252, .00278] and [−.00372, .01113]. The corresponding intervals for occupied-piece accuracy improvement were [+0.32, +1.99] and [+0.80, +3.76] percentage points. Against the matched control, the Brier interval on Adaptive excluded zero but the opening-panel interval crossed zero. The runner completed all four fits. Both ensembles' weights were hash-checked and the summary recomputed from the fetched paired scores. [Full results](../results/sketch5-v6-temporal-belief-2026-11-21-v1/report.json) · [Paired scores](../results/sketch5-v6-temporal-belief-2026-11-21-v1/paired.json)
+
+An exploratory slice at plies 96–97 and 128–129 contained 106 decisions from 46 games. Ordered views raised exact occupied-piece accuracy from 31.3% to 35.1%, and lowered Brier from .1282 to .1204. This analysis motivates a future late-game experiment. The full-panel advancement rule still failed. No playing test or deployment was part of this study.
+
+## Next training hypothesis
+
+One Black private history through ply nine occurred 113 times in the training set. Black had exactly the same observations and had played d7–d5, d8–d5, d5–d8 and c7–c5 in every instance. White's king was on g1 in 82 games and e1 in 31. The empirical frequencies describe this archive. They illustrate why individually valid boards can deserve different probabilities. Of 31,719 distinct training histories, 322 had multiple observed enemy placements. From ply 64 onward, none had multiple recorded placements under the identical full private history. At the sampled late training turns, 7,390 of 12,569 preceding opponent moves left the entire private board view unchanged. [Training-only counts](../results/local-v6-sim-belief-training-ambiguity-2026-11-21-v1.json) · [Reproducible audit](../benchmarks/v6_belief_diagnostics/training_ambiguity.py)
+
+I would next test a change to how the training targets are generated. Fork before a hidden opponent move from multiple replay-valid earlier states. Draw moves from a mixture of frozen opponent policies playing their own private views. Hold the focal player's recorded actions fixed and accept paths that reproduce every subsequent private observation through the target turn. Record the effective sample size and discard poorly supported soft targets. If proposals bias the draw toward interesting paths, correct their weights. Counting identical existing examples again adds no evidence.
+
+Use the empirical piece-location frequencies of accepted paths alongside the real-game labels. Compare with the same model trained using an equal simulator budget of independent games. Keep an opponent style and opening families unseen throughout training and selection. Score calibrated probability forecasts, occupied-piece accuracy and how often 32 compatible roots cover the real king and immediate threats. Replicating high forecast accuracy would qualify an equal-clock playing experiment. Learning beliefs conditioned on how other agents act has a precedent in cooperative Hanabi. Fog opponents' moves are usually latent and must be inferred through our observations. [Bayesian Action Decoder](https://proceedings.mlr.press/v97/foerster19a.html)

@@ -1,0 +1,258 @@
+{
+  "id": "local-inventory-sequence-diagnostic-2026-11-13-v1",
+  "registeredAt": "2026-11-13T13:15:21.432777+00:00",
+  "runner": "benchmarks/inventory_learning/sequence_diagnostic.py",
+  "output": "results/local-inventory-sequence-diagnostic-2026-11-13-v1",
+  "hypothesis": "Inventory-only forced tokens and excess marginal error concentrate in later hidden-square decoding steps. This training-only diagnostic distinguishes a possible sequence-pressure pattern from final-token Monte Carlo noise; board geometry remains a confound, so it cannot establish causation.",
+  "index": "results/sketch5-inventory-learning-2026-11-13-v1/data-index.json",
+  "models": [
+    {
+      "name": "raw_train-101170001-raw",
+      "arm": "raw_train",
+      "decoder": "raw",
+      "seed": 101170001,
+      "checkpoint": "results/sketch5-inventory-learning-2026-11-13-v1/raw_train-101170001/epoch-07.pt"
+    },
+    {
+      "name": "raw_train-101170001-inventory",
+      "arm": "raw_train",
+      "decoder": "inventory",
+      "seed": 101170001,
+      "checkpoint": "results/sketch5-inventory-learning-2026-11-13-v1/raw_train-101170001/epoch-07.pt"
+    },
+    {
+      "name": "inventory_train-101170001-inventory",
+      "arm": "inventory_train",
+      "decoder": "inventory",
+      "seed": 101170001,
+      "checkpoint": "results/sketch5-inventory-learning-2026-11-13-v1/inventory_train-101170001/epoch-08.pt"
+    },
+    {
+      "name": "raw_train-101170002-raw",
+      "arm": "raw_train",
+      "decoder": "raw",
+      "seed": 101170002,
+      "checkpoint": "results/sketch5-inventory-learning-2026-11-13-v1/raw_train-101170002/epoch-08.pt"
+    },
+    {
+      "name": "raw_train-101170002-inventory",
+      "arm": "raw_train",
+      "decoder": "inventory",
+      "seed": 101170002,
+      "checkpoint": "results/sketch5-inventory-learning-2026-11-13-v1/raw_train-101170002/epoch-08.pt"
+    },
+    {
+      "name": "inventory_train-101170002-inventory",
+      "arm": "inventory_train",
+      "decoder": "inventory",
+      "seed": 101170002,
+      "checkpoint": "results/sketch5-inventory-learning-2026-11-13-v1/inventory_train-101170002/epoch-08.pt"
+    }
+  ],
+  "games": [
+    {
+      "id": "7av8jsax",
+      "group": "7av8jsax",
+      "ordinal": 0
+    },
+    {
+      "id": "b173cly8",
+      "group": "b173cly8",
+      "ordinal": 1
+    },
+    {
+      "id": "rygpodbc",
+      "group": "rygpodbc",
+      "ordinal": 2
+    },
+    {
+      "id": "oi97zxul",
+      "group": "1guld8um",
+      "ordinal": 3
+    },
+    {
+      "id": "h7o2p95q",
+      "group": "h7o2p95q",
+      "ordinal": 4
+    },
+    {
+      "id": "mz0zxxkz",
+      "group": "mz0zxxkz",
+      "ordinal": 5
+    },
+    {
+      "id": "4jgz171h",
+      "group": "4jgz171h",
+      "ordinal": 6
+    },
+    {
+      "id": "lcly6p48",
+      "group": "lcly6p48",
+      "ordinal": 7
+    },
+    {
+      "id": "uovjk9ov",
+      "group": "uovjk9ov",
+      "ordinal": 8
+    },
+    {
+      "id": "w9hf5osy",
+      "group": "ub6vnyzw",
+      "ordinal": 9
+    },
+    {
+      "id": "i1rh0t76",
+      "group": "i1rh0t76",
+      "ordinal": 10
+    },
+    {
+      "id": "52ivydh2",
+      "group": "3l7vylnk",
+      "ordinal": 11
+    },
+    {
+      "id": "pf0q22i5",
+      "group": "pf0q22i5",
+      "ordinal": 12
+    },
+    {
+      "id": "ikolu5lc",
+      "group": "ikolu5lc",
+      "ordinal": 13
+    },
+    {
+      "id": "521do78w",
+      "group": "521do78w",
+      "ordinal": 14
+    },
+    {
+      "id": "jjl9y7z9",
+      "group": "2xd7up2z",
+      "ordinal": 15
+    }
+  ],
+  "selection": "16distinct training families by SHA256(seed|group|id),first eligible game with>=4post-opening hidden decisions in both perspectives. No outcome, loss or test-score selection.",
+  "samplingSeed": 101210001,
+  "fitSeeds": [
+    101170001,
+    101170002
+  ],
+  "samples": 64,
+  "contexts": "Four unchanged context_indices per perspective (first,one-third,two-thirds,last);128contexts per configuration.",
+  "metrics": "For each context: marginal Brier from draws and from average step probabilities; forced-choice rates; inventory-only forced choices where parent mask has>1choice. Split hidden squares in decoder order into first floor(n/2) and remainder.",
+  "mechanismRule": "Late-pressure pattern only if both fitted seeds have larger inventory-only forced rate in the late half and larger integrated-Brier excess versus raw/raw in the late than early half. Descriptive training pattern, not a statistical/causal/strength gate.",
+  "engineeringGate": "All frozen checkpoints/data/source pins; identical tokens and likelihoods to canonical sampler at every context with identical seeds; all official observations; zero impossible inventories for constrained decoders; finite normalized conditional probabilities; no labels passed into generation.",
+  "stoppingRule": "One pass; preserve any failure and all negative patterns. No fitting, held-out prediction reuse, model integration, games, parameter sweep or automatic successor.",
+  "resources": {
+    "host": "local",
+    "threads": 1,
+    "wallSeconds": 600,
+    "computeLock": "results/.compute-slot.lock",
+    "maximumTraceBytes": 167772160
+  },
+  "hashes": {
+    "benchmarks/calibrate_parallel.py": "f07e137b219a6300d6d1626921531ee9b3a63f790deaf20a6c75b93658fd41ee",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/resources.py": "5170949181b74fc761a7790b0921b4359bdd6a5c826c7091d841c83bd5f7e334",
+    "benchmarks/host_admission.py": "99ad7e527206e86f7747d424453b030547a227c784afb0d7fe679d80e8213e75",
+    "benchmarks/inventory_learning/data.py": "9950292e708b0f23c35f00b1b1edc4da7a07ab4a9946bf106c3338fa62ac2394",
+    "benchmarks/inventory_learning/device_contracts.py": "9cc8455919b5c9fbe932f8cdafb436381c1bc1108fae6befa94b9be2579446ab",
+    "benchmarks/inventory_learning/evaluate.py": "7d59de759646a800fce003b3bc50a0df3e9b27267405bac41986936dc69f614b",
+    "benchmarks/inventory_learning/export_worker.py": "832e3e7999cf850960775a898448ad2938c274077213fc3fb49bb94e524a401f",
+    "benchmarks/inventory_learning/fit.py": "8a07688b4e41669245abbc2345e96425dfdc5d67059ead1d9484d0fbebbaf103",
+    "benchmarks/inventory_learning/freeze.py": "e4aa4fa89ec392c08c6b1d11a00bc12ba44b3ac22e9956f01786e3d5c67f582f",
+    "benchmarks/inventory_learning/learning_data.py": "fb175fdff84d7729f22874beb4da3be23fabad70da460198da996d1569dc3e0e",
+    "benchmarks/inventory_learning/pipeline_contracts.py": "5eadd4419325d7c18dbea667230fd20bfec3728379de66042430fe2f5eeb4181",
+    "benchmarks/inventory_learning/qualification.py": "771e54539b3c9fa52a6701eea4236dfe7d060bab5a73c5b687d540217466685a",
+    "benchmarks/inventory_learning/register_freeze.py": "1bf16b06673d28baaee4a343643bc40d2202fd86a9d7515a0cede8338e0f7909",
+    "benchmarks/inventory_learning/register_learning.py": "97179ecd9890ca1aa768b7dd76a2f1851bb591c0917687b6411a3d03ed2a7f27",
+    "benchmarks/inventory_learning/review.py": "4813aae48a7b8bd1b320a093b17bbc31c77b6b67c4f770eb19a9eb11c03ff3d6",
+    "benchmarks/inventory_learning/sequence_diagnostic.py": "1ef1fc3c2f7952678e7d9012f73bba1d1610a149ede620b08875645a011d4284",
+    "benchmarks/inventory_learning/study.py": "06b67b3660c82823421a6d8463992b017cda3a3bb5b9df5daacfc9a3d62ce646",
+    "benchmarks/joint_belief/data.py": "e1d377d36bae23a6e516cd3b2fc904354fa5ab1138dfdcba30b16684c73c33ad",
+    "benchmarks/joint_belief/evaluate.py": "0b4e327bf6317876a7cecb400a38ff67c5524a043c0ed6367a5b37b1c188942b",
+    "benchmarks/joint_belief/fit.py": "d8755260b88878928078f23d0c6d3b6a55727bcaa4a2b39141624477517a905e",
+    "benchmarks/joint_belief/freeze.py": "6f8d97944ed2d4cfbab01eac31710683aa33c1e989390e3d070669ca739aa579",
+    "benchmarks/joint_belief/inventory_decoder_contracts.py": "64af0b4927712125ae253e4fafac728b7d4c541afd44f1b957478690af33475c",
+    "benchmarks/joint_belief/inventory_review.py": "0ccfa5bf9c0cbb41e871b88ba74a9b4ab7486f30b014dd9af9944ead6dbb80bb",
+    "benchmarks/joint_belief/learning_data.py": "b6080dc2dc127dd22f0b008a49c0a955c31acde08965bde41e95755626dcc489",
+    "benchmarks/joint_belief/register_learning.py": "723526f9778adeaaf0052877d3750c72a0fc4efe4c15c7bcd80814c9ed4ec56e",
+    "benchmarks/joint_belief/review.py": "a24f2f3f78180891744f0c8c99b70af9ef005873cbc857776da4d5a03c8a218f",
+    "benchmarks/misty_issue_combination/closed_review.py": "6701526106d7e4e8544855f2330fc67278c71db52de7b59b878bd307eec08f4d",
+    "benchmarks/misty_issue_combination/cohort_selection.py": "038ea74837fcd4454b2a977282875ed6d432c66d251195f5a57075a5d2295dd8",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "a12f21af3cf37c078805480ecddc091e772288074c226f54f41b3b8a2375d747",
+    "benchmarks/misty_issue_combination/remainder.py": "5ea917f41bce35966feb1aee2b22ef450902f29edd363ffef3b4bd78be8775ae",
+    "benchmarks/misty_soft_selection/guard_contract.py": "d01cfd33de9b33be5d3a1ecf2e483ae36525eef93d1723dd9e4b2bb6649d7eda",
+    "benchmarks/misty_soft_selection/startup_contract.py": "086b79d8c3b1d5881995d9de5f5f159e6c2cde61e891f156116547b1939d1425",
+    "benchmarks/misty_tactical_refresh/decision_review.py": "4df7a772250837691b321d946199ded779f8d8213e4437f666934df06474ae31",
+    "benchmarks/misty_tactical_refresh/game_review.py": "f26111e53678c5b2124cd17e69c315fbada92cb18e73e819aae43cf7b612ed78",
+    "benchmarks/misty_tactical_refresh/private_safety_review.py": "da510e45e395194dccfaa1ccd1b19a10fa594db4fcf2cbf2bc861c7e182930fd",
+    "benchmarks/misty_v1_opponents/decision_contract.py": "c9fc04f19e6a78c7b6f5bb5e2c82102e0e45629e4961d0bd389637467931920c",
+    "benchmarks/misty_v1_opponents/match.py": "bc7f23cbf5838e3e9bdfc054b4d232232827424fb380d606def66dc8135dfef6",
+    "benchmarks/misty_v1_opponents/preflight.py": "2bb0c78dfae6ed8ecdce08f8d71155167f49f340216d5ff7866c62097380286b",
+    "benchmarks/misty_v1_opponents/study.py": "e4b7c42fc0197d3ac28bb61c8cf810301ebb3a7002eee65449d51c50781d60be",
+    "benchmarks/misty_validation/contracts.py": "5d0412085076fd44de817fa47b4ac4ade96e10f22701d406b0a04e3d7bd21e4b",
+    "benchmarks/public_policy/review.py": "874bef28aefa69baa352c30e43343b14a6e575ffd11762e23f4746e9e528ae79",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "benchmarks/run_misty_resolve_confirmation_thp.py": "7b85262df3c31c220e477ebf107e34efaccbb15e8a07098d318d647fbe388e34",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/sketch5_tree_reuse.py": "ab6d08439600861b30e3013492122011a4e9ffd655deb32735eb284771aec357",
+    "benchmarks/three_bot_comparison/match.py": "7adaf33d78546f1d56cd988e7d14108dc7fb6986f17ef2cb76dd6351c35330f8",
+    "research/__init__.py": "f30da5859c00b688df975a8aa8558c08e762413cee62743df667ee06c3cb62c2",
+    "research/selfplay/__init__.py": "1b18956dcd32ce5c03b9ff25bc10a268b630829038104b889711b41e0897cb36",
+    "research/selfplay/belief_model.py": "7cf8b4b47b93ff20c05f9ad1ca03c6ce060f48fd3d37820e25bf4fc3519ab893",
+    "research/selfplay/inventory_decoder.py": "4d94b58b062b970525efb6b78e10aa90189663b53f163247fba8fda049b6a32b",
+    "research/selfplay/inventory_feasibility.py": "0fe2812f7241d6f1224fee34f49603f42757d5f230f3ebe0318ea6371b012dae",
+    "research/selfplay/joint_belief.py": "0ed56331fbc61ae0505793f18ad13876da28f990a8fbf95d619e91a907d5aaf8",
+    "research/selfplay/private.py": "72896c5219fc228ce8d7e9841f5ae1b05ec2ce5c1abe463002881f5ff46518fb",
+    "research/selfplay/sighting_belief.py": "a58017401b11386bcd4a5fa14ea40d1aecce3afeb8b082ce076e8b410274bf7c",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data-index.json": "dd9161e94a608dd019fc7b2c05ada69be924e748b0bfa2f68a15a20e926b43ae",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/4jgz171h-black.npz": "c10dc6652e36165f1a581aa8370833d16254eba4a2bc7ca9962f139d623b175f",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/4jgz171h-white.npz": "3422a70f5fee1f93060c8eb1276154592d37c177b290f4bea7fc8342fdae0c8a",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/521do78w-black.npz": "8eca636954f48d14bea56584ab6d102b8d1662d592ba20860ce5b0b4b4ad55d1",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/521do78w-white.npz": "a08d91509a170c34cdaaed6d9c5817918b743f3d15eefa5421370bc335edc9fd",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/52ivydh2-black.npz": "84b1bf7d333c41effe5228dd0b193fa97265764ceadfe0cac754f0f4ba8c9bf0",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/52ivydh2-white.npz": "545bb59d75eb9610cb5ac8321ee6d26187c4f48e80270fe4e0b8bf193cacbf8d",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/7av8jsax-black.npz": "938b2f59e8e899d3babfcf73ae03e18f551c2ebc004bd6aaa0260d07a901ab9a",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/7av8jsax-white.npz": "5c084114d8fead3d96bd4708f047d11ef6acd91eb8d97a975671b4298f483587",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/b173cly8-black.npz": "f03d3e972410ba1e23fe9551b21c1cea4a2847647a5689ab1163d3edf75fb1ea",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/b173cly8-white.npz": "f6ecb3ae46a60aad8a582704ccbb3a5725d700cb02165b683585d633232320ce",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/h7o2p95q-black.npz": "31285da998dc140197e443bf6529c2544e12ed336e5d30f70e0a712d1d5fd2f7",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/h7o2p95q-white.npz": "313f1b63aa8046d88559b855cce3c59977d56956993609d0f23bb378a73e31f1",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/i1rh0t76-black.npz": "249a7fdb429a09c57c88ad25f9277f496eeef8814fa61fffdf75badf14d533ca",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/i1rh0t76-white.npz": "5f10342ee5708332acaba8140a8048b2b878d05bcacf52e9e33c3ce713376f71",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/ikolu5lc-black.npz": "1472918aedd546130b0a2c76f4bfe3cb63d92a162c9e3bfa7c904372cac66cc2",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/ikolu5lc-white.npz": "f25cc32a28772ca5b513a7d4deab66ebf41d1509f4d3723350bf51d2fdc0b27a",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/jjl9y7z9-black.npz": "e068aafcd3799601bc13d6ccac5105cbfd1f40860e2d5f178005f5c899f7b362",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/jjl9y7z9-white.npz": "cdc1912158f8585683a635773dc8482e4e3c7faf2b745c81ff02a0234187e03c",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/lcly6p48-black.npz": "17e82c54e71a4df8cfb0b310c971faff5d66952fb9980ae7476954b7e0cf4a79",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/lcly6p48-white.npz": "11c8043a4e6f39d9a8d692a48b64835dac043b9b6d5bf32fcc412075960326c9",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/mz0zxxkz-black.npz": "687a8ec07b23fb877346d192130e49f7210aeaf0a0e2f6b42e2dd9201e3b275d",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/mz0zxxkz-white.npz": "fdefd0361fe837dbdffed069e57fb7131d3150c1cbea02e747fc9154e2d358b9",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/oi97zxul-black.npz": "fcf8e85ab1cc71e51dc739f9288aa68a1eb7e7281209b04271604e340a361bb6",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/oi97zxul-white.npz": "184f99e1c6e4d67723e845f1f6ce9e2b8083b64eef0662817916c2c6c6d1d250",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/pf0q22i5-black.npz": "d9929862075b14d4086ca56d9d60b3464047b4e4956163e46436a4136876c244",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/pf0q22i5-white.npz": "c8d5f947a47bec866ef4c21425d8bfe534927baaad29f9728e3d44939fef4e3b",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/rygpodbc-black.npz": "b5178b941e61b766c49ced9c0b4f23a08b0f2cdcfcb0e9dd5eaaf542a7738091",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/rygpodbc-white.npz": "7934ab81f31d875d959f3476363eb5098b105ad94f8314be51df2cf759f52758",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/uovjk9ov-black.npz": "a8d755baee83ec638a1dcf054b052be9d858e715dc27cb49f9dcd524ac277d0b",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/uovjk9ov-white.npz": "f0eb273ce7dbebae9e734f1d1dbf782c5492dcdf35812250df35c9dc2959dffa",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/w9hf5osy-black.npz": "905ccc7d2586fbe8047e3ffaf211282ff659eef23779f4ed1c39fb48a768e4b2",
+    "results/sketch5-inventory-learning-2026-11-13-v1/data/w9hf5osy-white.npz": "c120bce936cec62e37552a49bc8958d6df0d001954e5f96cea46ccc3fac4c8e2",
+    "results/sketch5-inventory-learning-2026-11-13-v1/inventory_train-101170001/epoch-08.pt": "0f1f051021316e86778fc092baac9c68ce616f6caacb3017584661dbdcd7d03f",
+    "results/sketch5-inventory-learning-2026-11-13-v1/inventory_train-101170002/epoch-08.pt": "8e7d38b89eaf6d7453cd03f3735b54926d91cb31707a080a8ebbf71e9d8545d7",
+    "results/sketch5-inventory-learning-2026-11-13-v1/raw_train-101170001/epoch-07.pt": "b30cd87113c1ca3b42e1970d04011a2c1a7d56801b5bae6cb2c50d26cfbb4603",
+    "results/sketch5-inventory-learning-2026-11-13-v1/raw_train-101170002/epoch-08.pt": "d4b9b456c3e347a5b90f7828f39b906391e676d0edbf1b4a74c972894bfc661e",
+    "results/sketch5-inventory-learning-2026-11-13-v1/selected-before-test.json": "e889d686f2972f219131704cf4140bde44506114ba7fab7aa495a65264b4bc16",
+    "scripts/completed_game_snapshot.py": "35ee54d7ed6deec889d30efc6689408b58f07424491ddacde2850502e294568b",
+    "scripts/learning/inventory_learning_worker.py": "de7f0f99fed9c2a9f2cb3970b58165f6d9ac31eadc65e82c1661b30c51d5bea8",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/remote_compute.py": "b8cc9bdb946d38236556d68b98684c9ff6fe3a80b7b6a535b9a2789bf32aa636",
+    "scripts/remote_inventory_learning.py": "48bcc7083ad4f0a2005d38d7ea995eb031fc4c6d024e848b9eaf340b84a35bec",
+    "scripts/remote_inventory_learning_status.py": "a3db67309e57cf3e9a623ff00bf306ff3766bcad9dacae8df2e4175219fbc3f6",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "scripts/runtime_metadata_snapshot.py": "57ce8f73c6905f05e4e3a2007f10df62d61dd1eb249a837872cf2bdb67a34c17",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "local-v7-exchange-activation-ceiling-2026-11-27-v1",
+  "pins": {
+    "benchmarks/v7_target_structure/exchange_reach.py": "9a65d96c5ebd34c026388c7684b6f646a3472696e0338ccea5d7a274c25fe3cd",
+    "results/local-v7-same-seed-private-history-reproducibility-2026-11-27.json": "4b6ddf3e2077b9d502bf2b9c1501a399f2e71bc0ac3137ea1cbdef3f6a87436a",
+    "benchmarks/v7_target_structure/standby_opportunity.py": "8eb159f7e6bd6dae282fdcb6935b7481ca887246c333483327075dadba95cdfa",
+    "benchmarks/v7_target_structure/twin_histories.py": "52dadf3a99498d437516178000af26fe5459e10de73486d060bd867a45ef1b29",
+    "benchmarks/plans/local-v7-private-exchange-player-2026-11-27-v1.json": "782ed82dbdb350cbdf5c9dae02d298f80ac06819806d0f238ece566e405322b7",
+    "benchmarks/v7_target_structure/exchange_search.hpp": "64035fb707d3e8b19f58de01a5d1659ed918fab5ac983e1083644cff1cfd169c",
+    "dist/fogitos-v7-tactical32.zip": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258"
+  },
+  "population": "All 600 previously sealed 180+2 Linux v7 self-play games, both seats. Verify the archive hashes, move alignment and original command identities from the registered source. Keep repeated openings together in the existing standby assessment split.",
+  "rules": "On accepted nonprescribed turns count an opportunity when the actor just saw one of its pieces captured, its released search produced a move, positions is between 1 and 64 inclusive, and overflowUpdates is zero. Allow every such turn the benefit of the doubt about private halfmove clocks and computation. Mark unobserved, deadline, or incomplete primary telemetry as unknown on capture turns. Show a separate relaxed bound that includes those. For diagnosis, also count any capture with unlimited support, and small exact beliefs on turns without the capture restriction.",
+  "decision": "Award a full terminal point to every seat ever reaching a qualifying turn and retain the actual result for all other seats. Compare this deliberately optimistic same-path score with 85%. A ceiling below target even with unknowns rules out the specialist alone under unchanged pre-trigger decisions. If the ceiling reaches 85%, report how many of its available points a real intervention must convert to reach target. This is opportunity accounting; no wins are claimed."
+}

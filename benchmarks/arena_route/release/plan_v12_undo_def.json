@@ -1,0 +1,84 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-07",
+ "id": "arena-route-v12-undo-def-2026-12-07-v2",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-mr2",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponent": "release/v12-def: v12-rc9's files with FOW_OPENING_LINES=0 by default, playing in the fog. The opponent of criterion 1 of TOP5_GOAL.md.",
+ "arms": {
+  "R11": {
+   "env": {}
+  },
+  "U": {
+   "env": {
+    "FOW_KING_CHECK": "0",
+    "FOW_KING_OPENING": "0",
+    "FOW_NO_REPEAT": "0"
+   }
+  },
+  "GG": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_WEIGHT_TOP": "0",
+    "FOW_ROOTS_EVEN": "0.5",
+    "FOW_GADGET_KL": "0.15"
+   }
+  },
+  "GGU": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_WEIGHT_TOP": "0",
+    "FOW_ROOTS_EVEN": "0.5",
+    "FOW_GADGET_KL": "0.15",
+    "FOW_KING_CHECK": "0",
+    "FOW_KING_OPENING": "0",
+    "FOW_NO_REPEAT": "0"
+   }
+  },
+  "GGUM": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_WEIGHT_TOP": "0",
+    "FOW_ROOTS_EVEN": "0.5",
+    "FOW_GADGET_KL": "0.15",
+    "FOW_KING_CHECK": "0",
+    "FOW_KING_OPENING": "0",
+    "FOW_NO_REPEAT": "0",
+    "FOW_MIRROR": "1"
+   }
+  },
+  "GGUT": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_WEIGHT_TOP": "0",
+    "FOW_ROOTS_EVEN": "0.5",
+    "FOW_GADGET_KL": "0.15",
+    "FOW_KING_CHECK": "0",
+    "FOW_KING_OPENING": "0",
+    "FOW_NO_REPEAT": "0",
+    "FOW_SEARCH_CAP": "6.5",
+    "FOW_CLOCK_SHARE": "9",
+    "FOW_CLOCK_RESERVE": "10"
+   }
+  }
+ },
+ "pairsPerArm": 100,
+ "firstSeed": 2928000001,
+ "question": "The owner's question of 2026-12-07 (about 20:12 UTC): to make use of Greek Gift's parts, do some of our own components have to be undone? Every test of their parts so far laid them over our whole stack. Against release/v12-def, does their root recipe (128 fresh boards, half drawn evenly, priced choice at lambda 0.15), with and without mirror boards, play better once our own layers on top of the search (the king check, the opening's strict king check, the no-repeat rule) are switched off, and what are those layers worth by themselves on this yardstick?",
+ "rationale": "Greek Gift's design keeps risk inside the search: the even half of the root draw puts unlikely boards in front of it and the priced choice lets the opponent lean toward the boards that hurt us. Our design keeps Obscuro's free choice and handles risk after the search: a king check that re-reads the searched move over the whole belief, a strict check in the opening, a no-repeat rule. With the root recipe switched on, both mechanisms act on the same decisions. The earlier arms (K15E, K30E against v11 on 2026-12-05, 47.2% and 49.2% of 200 games) and the bench arm GG15 all kept our layers on, and none was played against v12-def. On the bench the plain king check replaces the searched move on under 1% of turns (3 of 434 replays, worse by the full-sight engine on 2 of them), so the prior is that removing it changes little; the screen is run because the combination has never been played and the owner asked. The layers by themselves (arm U) have never been measured against a fog-bound build either.",
+ "intervention": "Candidate release/v12-mr2 (worker fast83: rc11's settings, mirror boards off unless FOW_MIRROR is set; equal to rc11 in arm R11). U: FOW_KING_CHECK=0, FOW_KING_OPENING=0, FOW_NO_REPEAT=0 (the searched move is played as it is; the opening's strict check and trap charge are off with it). GG: FOW_POSTERIOR_ROOTS=warm, FOW_WEIGHT_TOP=0, FOW_ROOTS_EVEN=0.5, FOW_GADGET_KL=0.15 (128 roots drawn afresh from the belief each move, half of the draw spread evenly, each standing for its weight over its chance; nothing carried over; the opponent's choice among its root information sets priced at 0.15 per nat instead of Obscuro's free choice). GGU: GG and U together. GGUM: GGU with FOW_MIRROR=1 (one mirror board per opponent node up to three plies from the root, half the weight). GGUT: GGU with their clock in place of ours (FOW_SEARCH_CAP=6.5, FOW_CLOCK_SHARE=9, FOW_CLOCK_RESERVE=10: 6.5 s a move for about 24 moves, then a ninth of the bank above 10 s, settling at 2 s a move with 28 s left; ours is 7.5 s falling to 2 s by move 25 with 66 to 70 s never used). Greek Gift spend 5.9, 7.5, 5.9 and 3.8 s a move over moves 1-10, 11-20, 21-30 and 31-45 and finish with 13 to 21 s.",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena. Runner: src/runner.py.",
+ "stoppingRule": "Play all 1,200 games; arms interleaved by pair. Stop for review on any worker failure or forfeit.",
+ "reading": "Per arm: points with a paired bootstrap interval, failures, lowest and median final clock, draws. Each arm minus R11 on shared seeds (study_pairs.py). The interaction the question asks for: (GGU - GG) beside (U - R11), both on shared seeds. From the metrics (mirror_read.py, arm_turns.py): expansions and solver passes a move, the search's own value by stage, how often the king check acted in R11 and GG. From the games (study_sides.py): king steps onto mines and how lost games ended.",
+ "selection": "A screen. An arm at +5 points or more over R11 with a paired interval clear of zero gets a second sample of 100 pairs on fresh seeds, and the pool decides by the same rule; a pooled gain is then read against the sparring opponent before anything is packaged. GGU minus GG at +8 or more with an interval clear of zero, while U minus R11 is not, is taken as support for the owner's hypothesis and sends the work on to the rest of our stack under their recipe (the clock, the forced heaviest boards, the engine terms), registered then. An arm at -5 or below with an interval clear of zero is closed. Anything else is reported as flat: the hypothesis in this form (our post-search layers mask their root recipe) is then not supported at the size 200 games can see, about eight points. No final clock under 10 s and no failure in any case.",
+ "limits": "Five arms and one opponent of our own family, which attacks from the fog less than half as often as the arena's top teams; 200 games an arm resolve about eight points either way, so a masking effect of a few points stays invisible. The engine terms in the belief, the 100,000-board keep and the solver are unchanged in every arm; they are also ours and are not tested here. The clock is changed only together with their recipe (GGUT): on our own root set every clock study so far was flat, and on the bench a fourfold larger tree got no more solver passes, so no clock-only arm is spent. Lambda is theirs (0.15) on our value scale (-1 to 1); if their scale is 0 to 1 the matching value here is 0.3, which was the better of the two against v11 by a margin inside the noise. The host is shared; both bots of a game share a lane.",
+ "amendments": [
+  "v2, 2026-12-07 20:22 UTC, before any game or smoke: arm GGUT added (their recipe, our layers off, their clock); 1,200 games. Nothing else changed."
+ ]
+}

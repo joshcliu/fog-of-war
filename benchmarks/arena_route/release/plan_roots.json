@@ -1,0 +1,40 @@
+{
+  "id": "arena-route-sampled-boards-2026-11-28-v2",
+  "registeredAt": "2026-11-28",
+  "question": "With the tree-growth fix in place, does sampling 64 or 128 compatible boards per search, where v7 samples 32, score more points against submitted v7?",
+  "rationale": "Plain v7's defence against unseen king attacks degraded as its set of compatible boards grew (lost at once: 15% under 100 boards, 35% at 100-10k, 52% at 10k-1M), which points at how few boards the search samples. On the starved search more sampled boards could not help, because the tree barely grew (the first version of this study, on that search, showed nothing in about 30 games per arm and was stopped). The fixed search expands about 3,000 positions per move, so it can afford to spread over more boards. Confirmed baseline: v8-rc2 67.5% [63.2, 71.8] over 400 fresh-seed games.",
+  "intervention": "Same package in every arm (release/v8-rc4). Arms set the search's target number of sampled boards for the whole game.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc4",
+  "arms": {
+    "roots32": {
+      "env": {}
+    },
+    "roots64": {
+      "env": {
+        "FOW_SEARCH_EARLY_TURNS": "999",
+        "FOW_ROOTS_EARLY": "64"
+      }
+    },
+    "roots128": {
+      "env": {
+        "FOW_SEARCH_EARLY_TURNS": "999",
+        "FOW_ROOTS_EARLY": "128"
+      }
+    }
+  },
+  "opponent": "The unmodified frozen v7 archive.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/v7-stock",
+  "pairsPerArm": 100,
+  "firstSeed": 2713200001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "stoppingRule": "Play all 600 games; arms interleaved by pair.",
+  "reading": "Compare roots64 and roots128 with roots32 on the same seed pairs. Report sampled boards actually reached, positions expanded, set-up time per search, time per move, and how often the candidate lost at once to an unseen king attack.",
+  "limits": "With FOW_SEARCH_EARLY_TURNS=999 and no early limit set, searches stay at one second. Effects under about eight points will not be resolved in 200 games per arm."
+}

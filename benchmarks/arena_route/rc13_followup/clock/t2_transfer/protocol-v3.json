@@ -1,0 +1,28 @@
+{
+  "id": "rc13-t2-repaired-field-20261130-v3",
+  "question": "Does T2 buy wins and points against frozen submitted v10 and v9 when the only difference between the two candidates is their clock? Test both arms on the verified RC13 castling-fix checkpoint.",
+  "prerequisites": "The repaired ZIP must pass the arena launch/build and two full course baseline games. In the registered clock-phase-h2h study wait for every one of the 200 T2 and 200 T3 first-completed slots and the terminal summary. Require the predeclared T2 qualification of at least 55% points vs stock RC13, zero candidate time forfeits, and minimum final candidate bank above 10 s. Count the documented T2-044-black process exit as a loss. Stop if that is not the only T2 process exit or there are infrastructure errors. Do not restart, replace or change those games. Stop on a terminal failure or a missing prerequisite process.",
+  "candidates": {
+    "stock": {},
+    "T2": {
+      "FOW_SEARCH_EARLY_TURNS": "10",
+      "FOW_SEARCH_CAP_EARLY": "3.5",
+      "FOW_SEARCH_CAP": "6",
+      "FOW_CLOCK_SHARE": "12"
+    }
+  },
+  "checkpoint": "2752116c4b4a05bdd596a901d40079320cb4a211aa52091cdb989429a6b3e9de",
+  "sourceHashes": {
+    "v10-rc19": "66d5a0bff1896b72e1ae133add16dc5d975c4fcb5f8194386beae478d0fdf9d9",
+    "v9-rc3": "2087562aedde03aea2b7232d6a5176d5c13faa213bc4f23e7c61a8873efa2a56"
+  },
+  "screen": "24 games in each of four cells. Both candidates play both fixed opponents at 180+2, with identical seeds and both colors per pair. Normal starting position. Release budget (two physical cores/four logical threads), exclusive per-lane locks, up to four empty lanes in our half, 8 GiB per process. Report opening-seed-paired uncertainty, points and outright wins separately. Four preceding 45+1 safety games with T2 against v10 (two seed pairs) require readback of ordinary decision metrics, clean clocks, no errors, and legal terminal outcomes.",
+  "seeds": {
+    "safety": 2790117001,
+    "v10-rc19": 2792207001,
+    "v9-rc3": 2794307001
+  },
+  "seedPolicy": "Add pair number 0..11 to each base, add another 1000000 for opponent. Before dispatch verify the full range is unused in existing match ledgers and manifest plans. Refuse any overlap. Never reroll.",
+  "advance": "Finish all 96 games with zero forfeits and worker errors. T2 needs at least 16/24 points and more outright wins and points than stock against v10, and at least 14/24 points with nonnegative uplift against v9. No final candidate bank may go below 10 s. A pass admits an independent 200-game-per-arm field confirmation including v8 as specified in CLOCK_RESEARCH_PLAN.md. The submission recommendation can change only on new field evidence.",
+  "amendment": "V1 found a prior seed reservation. V2 checked an absolute process argument but the live clock runner uses a relative --out. Both stopped before taking any lane or playing any game. V3 resolves the real --out argument against /proc/PID/cwd and checks the launch manifest PID. New unused seed blocks. No score, resource or admission changes."
+}

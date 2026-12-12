@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-11-09T05:01:33.316750+00:00",
+  "failed": true,
+  "completedGames": 0,
+  "startedGames": 0,
+  "sourcePinsVerified": 523,
+  "failedStage": "transaction-audit-contracts",
+  "cause": "New ordinary-game audit applied endpoint==ply to previously declared re-rooted diagnostic fixture; snapshot endpoint0 agrees with tactical endpoint0 but original historical ply is9/8/24/41.",
+  "classification": "Harness fixture-domain error; not a playing failure, not a candidate mechanism miss.",
+  "preserve": "Original523pins/protocol/failedprocess/output/seeds retained; no reroll.",
+  "repair": "SeparateV2 contracts explicitly verify diagnostic snapshot identity before projecting only its historical ply label to the local endpoint for ordinary-game audit corruption tests. Real game endpoint==ply stays unchanged. Candidate/native/budgets unchanged; new safety seeds.",
+  "evidence": {
+    "stderr": "results/sketch5-tactical-refresh-safety-2026-11-09-v1/transaction-audit-contracts/stderr.txt",
+    "preflight": "results/sketch5-tactical-refresh-integration-2026-11-09-v1/closed-inspection.json"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "sketch5-full-belief-tactical-forecasts-2026-11-18-v1",
+  "output": "results/sketch5-full-belief-tactical-forecasts-2026-11-18-v1",
+  "upstream": "sketch5-full-belief-tactical-coverage-2026-11-18-v1",
+  "hashes": {
+    "benchmarks/full_belief/forecast.py": "1354c5f26c3ec9352aee6e3f4e0eac461afd65e71344582b21b59408aca93d22",
+    "benchmarks/full_belief/menus.py": "5d7c8870481fe8b4ef9ac26a8a8c605c30e712e5cfa0c5733d44494aada04513",
+    "benchmarks/full_belief/tactics.cpp": "86f753797f986bea7a1c27dfe471ba6a1ef745ea3f61382c2f73489fff3af269",
+    "benchmarks/full_belief/verify_kernel.py": "8967189751b5d81717d7ecd5a6348ed86efd482f74431c6d77a7582478c03cbb",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/resources.py": "5170949181b74fc761a7790b0921b4359bdd6a5c826c7091d841c83bd5f7e334",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382"
+  },
+  "remoteHashes": {
+    "results/sketch5-full-belief-tactical-coverage-2026-11-18-v1/protocol.json": "7d842fb6ecfe334a5b33c69d459add67c8adce8e0d6d5c4e544d7b136cea98e1",
+    "results/sketch5-full-belief-tactical-coverage-2026-11-18-v1/receipt.json": "b2f5e42d5d6e01a99b0caa9357c0edf09652a3b4807214872fffab42d53cf017"
+  },
+  "sampling": "Use the parent protocol. Common nested random draw of up to 512 boards, a separate independent systematic offset. For every move record king exposure, recapture of our capturing piece, capture, direct king win and legality. All weighted probabilities in this diagnostic are equal-weight empirical means. The Linux timing includes sampling indices, reading the real native BTreeSet by index, parsing FENs, evaluating all private legal actions, grouping and selection. Use the same constant seed per position in all comparisons."
+}

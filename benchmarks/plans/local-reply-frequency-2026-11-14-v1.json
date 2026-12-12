@@ -1,0 +1,21 @@
+{
+  "id": "local-reply-frequency-2026-11-14-v1",
+  "question": "Can an opponent-view move frequency table weight the same small retained world set well enough to select safer moves on private positions?",
+  "training": "Union of previously frozen top20 vs top20 2026-11-12-v1, 11-13-v1 and 11-13-v3 manifests, each replay hash checked. Deduplicate full UCI trajectories, split by stable SHA256 of trajectory modulo 5 (0=test). Ascending game ID breaks ties. First 20 plies, exact side, ply, and mover private view. With at least three distinct teams and eight game records, normalize each team's counts over current legal choices with two uniform pseudocounts; average teams equally. Uncovered parent uses uniform legal action. No training from local opponents.",
+  "manifests": [
+    "data/public-top20-2026-11-12-v1/manifest.json",
+    "data/public-top20-2026-11-13-v1/manifest.json",
+    "data/public-top20-2026-11-13-v3/manifest.json"
+  ],
+  "development": "results/sketch5-compiled-small-pool-2026-11-14-rc1/population-auxiliary-118081001-white/game",
+  "validation": [
+    "results/sketch5-compiled-reach-games-2026-11-14-rc1",
+    "results/sketch5-verified-escape-roster-2026-11-14-rc2",
+    "results/sketch5-opponent-slip-games-2026-11-14-rc1"
+  ],
+  "selection": "Use every archived population game from the three named separate seed ranges. First ten own move pairs per side (opponent ply <20). Both endpoint supports must be completely present (1..32 distinct retained boards before, 2..32 after), and each accepted successor reachable. Previous worlds uniformly likely before one transition. Sum compatible path likelihood, renormalize, then blend 25% uniform belief. Current legal candidates within 0.35 guard value of default. Rank by one-reply exposure, then guard value; change only with >=0.10 probability improvement, completed private guard on same boards.",
+  "developmentExclusion": "Exclude the full private history of the repeated ply-six queen game from qualifying changes; deduplicate identical private observation and own-action histories. Report separately duplicate occurrences in play, label conflicts and per-opponent points of evidence. No arena rank inference.",
+  "gate": "On split public games the model must beat uniform move log-loss on covered decisions. At least eight distinct held-out private histories must switch, across two opponent styles, with more immediate king rescues than newly introduced exposures on held-out occurrences (also report outcomes averaged within history). Only then freeze terminal paired continuations before strength games. Never reroll this validation; keep checkpoints and all failures.",
+  "environment": "Deliberately local fixed archival computation on Mac, no timed bot matches. CPU only, single compute lock; preexisting top-team moves supply training. No new arena downloads. No Sketch5 or Arena speed/strength claim.",
+  "output": "results/local-reply-frequency-2026-11-14-v1"
+}

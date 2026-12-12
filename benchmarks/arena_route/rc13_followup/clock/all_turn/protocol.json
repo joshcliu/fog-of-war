@@ -1,0 +1,31 @@
+{
+  "id": "rc13-all-turn-clock-20261130-v1",
+  "question": "Does adding up to half a second to RC13's ordinary search allowance on any move buy outright wins against submitted v10 and transfer to v9? Use the castling-repaired RC13 for both arms.",
+  "checkpoint": "2752116c4b4a05bdd596a901d40079320cb4a211aa52091cdb989429a6b3e9de",
+  "opponents": {
+    "v10-rc19": "66d5a0bff1896b72e1ae133add16dc5d975c4fcb5f8194386beae478d0fdf9d9",
+    "v9-rc3": "2087562aedde03aea2b7232d6a5176d5c13faa213bc4f23e7c61a8873efa2a56"
+  },
+  "arms": {
+    "stock": {
+      "FOW_SEARCH_CAP": "8",
+      "FOW_CLOCK_RESERVE": "30",
+      "FOW_CLOCK_SHARE": "20"
+    },
+    "plus": {
+      "FOW_SEARCH_CAP": "8.5",
+      "FOW_CLOCK_RESERVE": "20",
+      "FOW_CLOCK_SHARE": "20"
+    }
+  },
+  "mechanism": "No early/middle phase override. At the same post-update bank b and before the usual absolute deadline guard, plus = clamp((b-20)/20,1,8.5), stock = clamp((b-30)/20,1,8). Each ordinary turn has 0 to 0.5 s more available, with an exact 0.5 s increase above 50 s; a common real-clock safety limit still applies. On an actual game path earlier spending reduces future cash, so inspect actual phase times as well as nominal requests.",
+  "diagnostic": "Use the archived fixed-history RC13 v10/v9/v8 traces and 190 RC12-v10 stress histories to show actual projected phase spending, minimum pre-increment bank and projected flags. Real-game opening and middlegame spending is also measured. No fitting, seed replacement or further clock-arm selection on the projections. Record an anticipated stress flag for review; live clock forfeits fail the field study. Compare to stock and use existing external hard deadlines.",
+  "seeds": {
+    "safety": 3361117001,
+    "v10-rc19": 3363217001,
+    "v9-rc3": 3365317001
+  },
+  "design": "8 45+1 safety games versus v10 (2 opening seeds, two seats, both clock arms). Native process setting readback for both arms and search metrics required. Then 24 games per arm per opponent (96 games), same 180+2 clock, normal starts, fixed same seed and color per matchup, opponent seeds +1,000,000. Check first-completion records and reservations before starting. Up to four leased lanes from our half with two physical cores/four threads and 8 GiB per process. Same package hash, policy, roots, models and implementation for both clock arms. Include all failures and stop on a forfeit or infrastructure error; no rerolls.",
+  "analysis": "Separate points and outright wins; paired bootstrap over the 12 complete color-paired seed blocks for each matchup and difference. For each opponent, compare real referee time of the same color on matched own moves reached by both arms. Report both colors and minimum interim and final bank. Complete both screens before selection.",
+  "gate": "Zero forfeits and errors and a lowest final candidate bank above 10 seconds in normal games. Plus must achieve at least 16/24 points and 15/24 outright wins against submitted v10 and strictly improve on stock in both. Against v9 require 14/24 points or above with nonnegative uplift. A pass qualifies independent 200-game v10 confirmation, plus v9/v8 transfer and replication, before a strength or submission claim. Prior T2 and T3 games remain separate."
+}

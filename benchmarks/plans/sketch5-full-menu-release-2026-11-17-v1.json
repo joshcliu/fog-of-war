@@ -1,0 +1,1481 @@
+{
+  "python": ".venv-attacker-v1/bin/python",
+  "payload": "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated",
+  "nativePython": ".build/misty-system-allocator-v1/venv/bin/python",
+  "resources": {
+    "maximumWorkers": 32
+  },
+  "rosterPlan": "benchmarks/plans/sketch5-catastrophe-goal-roster-2026-11-06-v1.json",
+  "branchWallSeconds": 950,
+  "wallSeconds": 14400,
+  "opponents": [
+    "release",
+    "misty-resolve"
+  ],
+  "maxSuffixPlies": 800,
+  "runner": "benchmarks/plan_returns/native_ensemble_returns.py",
+  "id": "sketch5-full-menu-release-2026-11-17-v1",
+  "output": "results/sketch5-full-menu-release-2026-11-17-v1",
+  "cases": {
+    "0": {
+      "index": 0,
+      "id": "origin-000",
+      "side": "white",
+      "ply": 60,
+      "originSeed": 389715104,
+      "native": "a5c7",
+      "actions": [
+        "a5c7",
+        "g3d6"
+      ],
+      "rootSeconds": 0.5544839999999738,
+      "opening": "e2e4 c7c6 d2d4 g7g6 b1c3 f8g7 g1f3 d7d5",
+      "sourceFolder": "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715104-white/game",
+      "proposal": {
+        "native": "a5c7",
+        "move": "g3d6",
+        "offer": "g3d6",
+        "reason": "changed",
+        "worlds": 32,
+        "legal": 53,
+        "offers": 5,
+        "strictlyImprovedRoots": 1,
+        "nativeScore": -0.5199978042018689,
+        "offerScore": -0.6319733256856636,
+        "broadDanger": [
+          0,
+          0
+        ],
+        "baseClasses": {
+          "0": 31,
+          "2": 1
+        },
+        "nativeForecast": {
+          "take": -0.03125,
+          "quiet": 1.0
+        },
+        "alternativeForecast": {
+          "take": 4.4375,
+          "quiet": 1.0
+        },
+        "cohort": "transfer",
+        "selectorSeconds": 0.08134424989111722,
+        "logDigest": "a02071bb2c66638ebb72feeee0eaa07c14ea0ea81b109c9d385f243a770b140e",
+        "privateObservation": "----R-K-P?P--PP-------Qp---?----B?-?-?-?p-R-b?-???-???b??---????"
+      }
+    },
+    "1": {
+      "index": 1,
+      "id": "origin-001",
+      "side": "black",
+      "ply": 63,
+      "originSeed": 729117307,
+      "native": "h8h7",
+      "actions": [
+        "h8h7",
+        "b7b3"
+      ],
+      "rootSeconds": 0.553038000000015,
+      "opening": "d2d4 c7c6 c2c4 d7d5 c4d5 c6d5 b1c3 b8c6",
+      "sourceFolder": "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117307-black/game",
+      "proposal": {
+        "native": "h8h7",
+        "move": "b7b3",
+        "offer": "b7b3",
+        "reason": "changed",
+        "worlds": 32,
+        "legal": 34,
+        "offers": 14,
+        "strictlyImprovedRoots": 1,
+        "nativeScore": 0.9091703883646641,
+        "offerScore": 0.8793934877402311,
+        "broadDanger": [
+          0,
+          0
+        ],
+        "baseClasses": {
+          "0": 27,
+          "1": 5
+        },
+        "nativeForecast": {
+          "take": 1.375,
+          "quiet": 0.34375
+        },
+        "alternativeForecast": {
+          "take": 11.75,
+          "quiet": 1.15625
+        },
+        "cohort": "transfer",
+        "selectorSeconds": 0.053132541943341494,
+        "logDigest": "0e17d2b906052e64bffc9e8f3726a5a02112d6906922ad3631b53a4d4edb2a2b",
+        "privateObservation": "???????????-?-???P-???P??-??n????--pN--pp---?-p--q---pb------r-k"
+      }
+    },
+    "2": {
+      "index": 2,
+      "id": "origin-002",
+      "side": "white",
+      "ply": 38,
+      "originSeed": 389715103,
+      "native": "a1d1",
+      "actions": [
+        "a1d1",
+        "g3f2"
+      ],
+      "rootSeconds": 1.195966999999996,
+      "opening": "e2e4 g8f6 g1f3 e7e5 b1c3 b8c6 d2d4 e5d4",
+      "sourceFolder": "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715103-white/game",
+      "proposal": {
+        "native": "a1d1",
+        "move": "g3f2",
+        "offer": "g3f2",
+        "reason": "changed",
+        "worlds": 32,
+        "legal": 40,
+        "offers": 30,
+        "strictlyImprovedRoots": 1,
+        "nativeScore": 0.8948228741393152,
+        "offerScore": 0.8898104747846592,
+        "broadDanger": [
+          0,
+          0
+        ],
+        "baseClasses": {
+          "0": 31,
+          "1": 1
+        },
+        "nativeForecast": {
+          "take": -1.03125,
+          "quiet": 0.0
+        },
+        "alternativeForecast": {
+          "take": 1.25,
+          "quiet": 0.4375
+        },
+        "cohort": "transfer",
+        "selectorSeconds": 0.05491574993357062,
+        "logDigest": "d79e76129a7095e37714230b29f238b0ab3b635b60173f1f29838a88b5a89e41",
+        "privateObservation": "R---R-K--?P?--PP-?PB-?B--?-?--?-P-??--??-p?--?-???p?-??-????-???"
+      }
+    },
+    "3": {
+      "index": 3,
+      "id": "origin-003",
+      "side": "black",
+      "ply": 59,
+      "originSeed": 729117405,
+      "native": "a8e8",
+      "actions": [
+        "a8e8",
+        "a8b8"
+      ],
+      "rootSeconds": 1.9983239999999967,
+      "opening": "e2e4 d7d5 e4d5 d8d5 b1c3 d5e6 d1e2 g8f6",
+      "sourceFolder": "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117405-black/game",
+      "proposal": {
+        "native": "a8e8",
+        "move": "a8b8",
+        "offer": "a8b8",
+        "reason": "changed",
+        "worlds": 32,
+        "legal": 26,
+        "offers": 15,
+        "strictlyImprovedRoots": 1,
+        "nativeScore": -0.7593177999013966,
+        "offerScore": -0.7022613914997209,
+        "broadDanger": [
+          0,
+          0
+        ],
+        "baseClasses": {
+          "1": 5,
+          "0": 27
+        },
+        "nativeForecast": {
+          "take": -1.0625,
+          "quiet": 0.375
+        },
+        "alternativeForecast": {
+          "take": -0.96875,
+          "quiet": 0.375
+        },
+        "cohort": "transfer",
+        "selectorSeconds": 0.054378499975427985,
+        "logDigest": "bb58e1e44513b534d86f9f04214c077533fa3879884ec6b2f23fb697a99d8749",
+        "privateObservation": "?-???????-??????PrB??-??p-???p??p--?--?----?--?p--p?pp-?r----k-?"
+      }
+    },
+    "4": {
+      "index": 4,
+      "id": "origin-004",
+      "side": "white",
+      "ply": 50,
+      "originSeed": 378613009,
+      "native": "e2e5",
+      "actions": [
+        "e2e5",
+        "c3e5"
+      ],
+      "rootSeconds": 4.406465999999995,
+      "opening": "e2e4 d7d5 e4d5 d8d5 g1f3 c8f5 f1e2 d5d6",
+      "sourceFolder": "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613009-white/game",
+      "proposal": {
+        "native": "e2e5",
+        "move": "c3e5",
+        "offer": "c3e5",
+        "reason": "changed",
+        "worlds": 32,
+        "legal": 42,
+        "offers": 31,
+        "strictlyImprovedRoots": 3,
+        "nativeScore": 0.23152965688189897,
+        "offerScore": 0.3694662437345524,
+        "broadDanger": [
+          0,
+          0
+        ],
+        "baseClasses": {
+          "0": 29,
+          "1": 3
+        },
+        "nativeForecast": {
+          "take": 2.34375,
+          "quiet": 4.875
+        },
+        "alternativeForecast": {
+          "take": 7.84375,
+          "quiet": 5.84375
+        },
+        "cohort": "transfer",
+        "selectorSeconds": 0.06866470910608768,
+        "logDigest": "fd22bcccb5fe77d9d36d72c5c24007dcb4a96fb5fe1dd8a185832734fbb96ac4",
+        "privateObservation": "R-----K--P--Q---P-B---P?--P--?-P-N?Pb??-???-????p?-?????????????"
+      }
+    },
+    "5": {
+      "index": 5,
+      "id": "origin-005",
+      "side": "black",
+      "ply": 19,
+      "originSeed": 729117306,
+      "native": "d8d6",
+      "actions": [
+        "d8d6",
+        "f6e4"
+      ],
+      "rootSeconds": 1.7214730000000031,
+      "opening": "d2d4 c7c6 c2c4 d7d5 c4d5 c6d5 c1f4 b8c6",
+      "sourceFolder": "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117306-black/game",
+      "proposal": {
+        "native": "d8d6",
+        "move": "f6e4",
+        "offer": "f6e4",
+        "reason": "changed",
+        "worlds": 32,
+        "legal": 36,
+        "offers": 18,
+        "strictlyImprovedRoots": 1,
+        "nativeScore": 0.18067590370085845,
+        "offerScore": -0.3312259690464004,
+        "broadDanger": [
+          0,
+          0
+        ],
+        "baseClasses": {
+          "0": 31,
+          "2": 1
+        },
+        "nativeForecast": {
+          "take": 5.6875,
+          "quiet": 3.15625
+        },
+        "alternativeForecast": {
+          "take": 6.03125,
+          "quiet": 3.28125
+        },
+        "cohort": "transfer",
+        "selectorSeconds": 0.07534099998883903,
+        "logDigest": "6368f70c717759f734924f38d34e2d88882a16b8e1a826b62b22f8026e86f1f4",
+        "privateObservation": "?????????????????????????-?P-?-?--?p-?--p-nBpn-p-p---pp-r-bqk--r"
+      }
+    },
+    "6": {
+      "index": 6,
+      "id": "origin-006",
+      "side": "white",
+      "ply": 52,
+      "originSeed": 389715110,
+      "native": "a1c1",
+      "actions": [
+        "a1c1",
+        "a8c7"
+      ],
+      "rootSeconds": 0.5873299999999801,
+      "opening": "e2e4 d7d5 e4d5 d8d7 c2c4 c7c6 b1c3 c6d5",
+      "sourceFolder": "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715110-white/game",
+      "proposal": {
+        "native": "a1c1",
+        "move": "a8c7",
+        "offer": "a8c7",
+        "reason": "changed",
+        "worlds": 12,
+        "legal": 30,
+        "offers": 5,
+        "strictlyImprovedRoots": 3,
+        "nativeScore": 0.9439316233556022,
+        "offerScore": 0.9272603000914698,
+        "broadDanger": [
+          0,
+          0
+        ],
+        "baseClasses": {
+          "0": 9,
+          "1": 3
+        },
+        "nativeForecast": {
+          "take": 12.583333333333334,
+          "quiet": 0.0
+        },
+        "alternativeForecast": {
+          "take": 22.083333333333332,
+          "quiet": 0.5
+        },
+        "cohort": "transfer",
+        "selectorSeconds": 0.017384250182658434,
+        "logDigest": "0ef3833e2dfa1efed582dda00c32f501f86e17d8595c95800cde79142c5e8c34",
+        "privateObservation": "R-------PP??-?PK--??-P-P--?PR---????-????-??-?????-?-???N???-???"
+      }
+    },
+    "7": {
+      "index": 7,
+      "id": "origin-007",
+      "side": "black",
+      "ply": 31,
+      "originSeed": 378614005,
+      "native": "g7f5",
+      "actions": [
+        "g7f5",
+        "h7h6"
+      ],
+      "rootSeconds": 1.498311000000001,
+      "opening": "e2e4 d7d5 e4d5 d8d5 d1e2 d5d7 b1c3 g8f6",
+      "sourceFolder": "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614005-black/game",
+      "proposal": {
+        "native": "g7f5",
+        "move": "h7h6",
+        "offer": "h7h6",
+        "reason": "changed",
+        "worlds": 32,
+        "legal": 40,
+        "offers": 18,
+        "strictlyImprovedRoots": 2,
+        "nativeScore": -0.498831018349083,
+        "offerScore": -0.45539317529667345,
+        "broadDanger": [
+          0,
+          0
+        ],
+        "baseClasses": {
+          "2": 2,
+          "0": 30
+        },
+        "nativeForecast": {
+          "take": 0.25,
+          "quiet": 0.875
+        },
+        "alternativeForecast": {
+          "take": 0.53125,
+          "quiet": 2.53125
+        },
+        "cohort": "transfer",
+        "selectorSeconds": 0.07472458388656378,
+        "logDigest": "75bc06bd83ce8d3725bd25b0d35b6fbe33757c382c70263021644358f745fcfa",
+        "privateObservation": "??????????????P???N??-?--?-?-?-?----?-?---q---p-pppbn-npr---k--r"
+      }
+    },
+    "8": {
+      "index": 8,
+      "id": "origin-008",
+      "side": "white",
+      "ply": 46,
+      "originSeed": 378614001,
+      "native": "e1f1",
+      "actions": [
+        "e1f1",
+        "f3f1"
+      ],
+      "rootSeconds": 1.2765679999999975,
+      "opening": "e2e4 c7c6 d2d4 d7d5 e4e5 g7g6 b1c3 f8g7",
+      "sourceFolder": "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614001-white/game",
+      "proposal": {
+        "native": "e1f1",
+        "move": "f3f1",
+        "offer": "f3f1",
+        "reason": "changed",
+        "worlds": 32,
+        "legal": 49,
+        "offers": 15,
+        "strictlyImprovedRoots": 32,
+        "nativeScore": 0.8053751749242704,
+        "offerScore": 0.8851703596883659,
+        "broadDanger": [
+          0,
+          0
+        ],
+        "baseClasses": {
+          "1": 32
+        },
+        "nativeForecast": {
+          "take": -2.0,
+          "quiet": 0.0
+        },
+        "alternativeForecast": {
+          "take": 0.21875,
+          "quiet": 1.0
+        },
+        "cohort": "transfer",
+        "selectorSeconds": 0.08531779213808477,
+        "logDigest": "39fa6dda3568745a1bbfb5191b5493152c89d5fa89cac175b52c840f86997f31",
+        "privateObservation": "R-B-Q--KPPP---PP---B-R------n-?--N???--????-?-?-p?-??-???????-??"
+      }
+    },
+    "9": {
+      "index": 9,
+      "id": "origin-009",
+      "side": "black",
+      "ply": 35,
+      "originSeed": 389714101,
+      "native": "b6d6",
+      "actions": [
+        "b6d6",
+        "b6f2"
+      ],
+      "rootSeconds": 1.8354750000000024,
+      "opening": "g1f3 d7d5 g2g3 c7c6 f1g2 a7a5 e1g1 b8d7",
+      "sourceFolder": "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714101-black/game",
+      "proposal": {
+        "native": "b6d6",
+        "move": "b6f2",
+        "offer": "b6f2",
+        "reason": "changed",
+        "worlds": 11,
+        "legal": 48,
+        "offers": 7,
+        "strictlyImprovedRoots": 10,
+        "nativeScore": 0.49409255838883814,
+        "offerScore": 0.580833760540178,
+        "broadDanger": [
+          0,
+          0
+        ],
+        "baseClasses": {
+          "1": 11
+        },
+        "nativeForecast": {
+          "take": 0.2727272727272727,
+          "quiet": 3.1818181818181817
+        },
+        "alternativeForecast": {
+          "take": 32.27272727272727,
+          "quiet": 9.545454545454545
+        },
+        "cohort": "transfer",
+        "selectorSeconds": 0.03553304192610085,
+        "logDigest": "ca86aa370b9117c95656d1e436cb530118c99739d4abc9e1ce7e2b416b70ac05",
+        "privateObservation": "?????????????P????-?--??--p-?-??pp-n--?--q-P?----b-n--ppr----rk-"
+      }
+    }
+  },
+  "jobs": [
+    {
+      "index": 0,
+      "parent": 0,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 0,
+      "seed": 827117001
+    },
+    {
+      "index": 1,
+      "parent": 0,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 1,
+      "seed": 827117001
+    },
+    {
+      "index": 2,
+      "parent": 0,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 0,
+      "seed": 827117017
+    },
+    {
+      "index": 3,
+      "parent": 0,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 1,
+      "seed": 827117017
+    },
+    {
+      "index": 4,
+      "parent": 8,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 0,
+      "seed": 827118025
+    },
+    {
+      "index": 5,
+      "parent": 6,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 1,
+      "seed": 827117787
+    },
+    {
+      "index": 6,
+      "parent": 6,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 1,
+      "seed": 827117769
+    },
+    {
+      "index": 7,
+      "parent": 1,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 0,
+      "seed": 827117129
+    },
+    {
+      "index": 8,
+      "parent": 9,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 0,
+      "seed": 827118171
+    },
+    {
+      "index": 9,
+      "parent": 2,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 1,
+      "seed": 827117273
+    },
+    {
+      "index": 10,
+      "parent": 9,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 1,
+      "seed": 827118171
+    },
+    {
+      "index": 11,
+      "parent": 2,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 0,
+      "seed": 827117259
+    },
+    {
+      "index": 12,
+      "parent": 1,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 1,
+      "seed": 827117147
+    },
+    {
+      "index": 13,
+      "parent": 5,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 0,
+      "seed": 827117643
+    },
+    {
+      "index": 14,
+      "parent": 0,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 0,
+      "seed": 827117003
+    },
+    {
+      "index": 15,
+      "parent": 4,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 0,
+      "seed": 827117531
+    },
+    {
+      "index": 16,
+      "parent": 4,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 0,
+      "seed": 827117513
+    },
+    {
+      "index": 17,
+      "parent": 3,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 0,
+      "seed": 827117401
+    },
+    {
+      "index": 18,
+      "parent": 1,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 1,
+      "seed": 827117129
+    },
+    {
+      "index": 19,
+      "parent": 8,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 1,
+      "seed": 827118025
+    },
+    {
+      "index": 20,
+      "parent": 5,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 1,
+      "seed": 827117643
+    },
+    {
+      "index": 21,
+      "parent": 6,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 0,
+      "seed": 827117785
+    },
+    {
+      "index": 22,
+      "parent": 3,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 0,
+      "seed": 827117385
+    },
+    {
+      "index": 23,
+      "parent": 7,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 1,
+      "seed": 827117913
+    },
+    {
+      "index": 24,
+      "parent": 5,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 0,
+      "seed": 827117657
+    },
+    {
+      "index": 25,
+      "parent": 4,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 1,
+      "seed": 827117513
+    },
+    {
+      "index": 26,
+      "parent": 8,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 1,
+      "seed": 827118041
+    },
+    {
+      "index": 27,
+      "parent": 4,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 1,
+      "seed": 827117529
+    },
+    {
+      "index": 28,
+      "parent": 1,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 1,
+      "seed": 827117131
+    },
+    {
+      "index": 29,
+      "parent": 8,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 1,
+      "seed": 827118043
+    },
+    {
+      "index": 30,
+      "parent": 1,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 0,
+      "seed": 827117147
+    },
+    {
+      "index": 31,
+      "parent": 7,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 1,
+      "seed": 827117897
+    },
+    {
+      "index": 32,
+      "parent": 3,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 1,
+      "seed": 827117387
+    },
+    {
+      "index": 33,
+      "parent": 9,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 0,
+      "seed": 827118169
+    },
+    {
+      "index": 34,
+      "parent": 5,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 1,
+      "seed": 827117659
+    },
+    {
+      "index": 35,
+      "parent": 5,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 0,
+      "seed": 827117659
+    },
+    {
+      "index": 36,
+      "parent": 7,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 0,
+      "seed": 827117915
+    },
+    {
+      "index": 37,
+      "parent": 4,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 0,
+      "seed": 827117515
+    },
+    {
+      "index": 38,
+      "parent": 1,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 1,
+      "seed": 827117145
+    },
+    {
+      "index": 39,
+      "parent": 7,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 0,
+      "seed": 827117913
+    },
+    {
+      "index": 40,
+      "parent": 8,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 1,
+      "seed": 827118027
+    },
+    {
+      "index": 41,
+      "parent": 5,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 1,
+      "seed": 827117657
+    },
+    {
+      "index": 42,
+      "parent": 2,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 0,
+      "seed": 827117257
+    },
+    {
+      "index": 43,
+      "parent": 3,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 0,
+      "seed": 827117387
+    },
+    {
+      "index": 44,
+      "parent": 6,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 0,
+      "seed": 827117769
+    },
+    {
+      "index": 45,
+      "parent": 8,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 0,
+      "seed": 827118027
+    },
+    {
+      "index": 46,
+      "parent": 9,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 0,
+      "seed": 827118155
+    },
+    {
+      "index": 47,
+      "parent": 0,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 0,
+      "seed": 827117019
+    },
+    {
+      "index": 48,
+      "parent": 3,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 0,
+      "seed": 827117403
+    },
+    {
+      "index": 49,
+      "parent": 1,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 0,
+      "seed": 827117145
+    },
+    {
+      "index": 50,
+      "parent": 7,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 0,
+      "seed": 827117899
+    },
+    {
+      "index": 51,
+      "parent": 6,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 1,
+      "seed": 827117771
+    },
+    {
+      "index": 52,
+      "parent": 5,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 0,
+      "seed": 827117641
+    },
+    {
+      "index": 53,
+      "parent": 9,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 1,
+      "seed": 827118155
+    },
+    {
+      "index": 54,
+      "parent": 6,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 0,
+      "seed": 827117787
+    },
+    {
+      "index": 55,
+      "parent": 3,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 1,
+      "seed": 827117401
+    },
+    {
+      "index": 56,
+      "parent": 2,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 0,
+      "seed": 827117273
+    },
+    {
+      "index": 57,
+      "parent": 3,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 1,
+      "seed": 827117385
+    },
+    {
+      "index": 58,
+      "parent": 2,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 1,
+      "seed": 827117257
+    },
+    {
+      "index": 59,
+      "parent": 9,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 1,
+      "seed": 827118169
+    },
+    {
+      "index": 60,
+      "parent": 2,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 1,
+      "seed": 827117275
+    },
+    {
+      "index": 61,
+      "parent": 2,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 1,
+      "seed": 827117259
+    },
+    {
+      "index": 62,
+      "parent": 7,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 0,
+      "seed": 827117897
+    },
+    {
+      "index": 63,
+      "parent": 6,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 1,
+      "seed": 827117785
+    },
+    {
+      "index": 64,
+      "parent": 9,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 1,
+      "seed": 827118153
+    },
+    {
+      "index": 65,
+      "parent": 7,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 1,
+      "seed": 827117899
+    },
+    {
+      "index": 66,
+      "parent": 0,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 1,
+      "seed": 827117019
+    },
+    {
+      "index": 67,
+      "parent": 4,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 0,
+      "seed": 827117529
+    },
+    {
+      "index": 68,
+      "parent": 7,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 1,
+      "seed": 827117915
+    },
+    {
+      "index": 69,
+      "parent": 1,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 0,
+      "seed": 827117131
+    },
+    {
+      "index": 70,
+      "parent": 4,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 1,
+      "seed": 827117531
+    },
+    {
+      "index": 71,
+      "parent": 2,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 0,
+      "seed": 827117275
+    },
+    {
+      "index": 72,
+      "parent": 9,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 0,
+      "seed": 827118153
+    },
+    {
+      "index": 73,
+      "parent": 3,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 1,
+      "seed": 827117403
+    },
+    {
+      "index": 74,
+      "parent": 0,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 1,
+      "seed": 827117003
+    },
+    {
+      "index": 75,
+      "parent": 4,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 1,
+      "seed": 827117515
+    },
+    {
+      "index": 76,
+      "parent": 5,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 1,
+      "seed": 827117641
+    },
+    {
+      "index": 77,
+      "parent": 8,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 0,
+      "seed": 827118043
+    },
+    {
+      "index": 78,
+      "parent": 6,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 0,
+      "seed": 827117771
+    },
+    {
+      "index": 79,
+      "parent": 8,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 0,
+      "seed": 827118041
+    }
+  ],
+  "hashes": {
+    "benchmarks/branch_iteration/planner_returns.py": "296002578dd2110c398dbfce4a7ed2fc49d22af777c721a400a0bb88aaf05d9a",
+    "benchmarks/branch_iteration/register_planner_returns.py": "d0172a97a5bfbb730820a8d7e5f5a11a9f2f23bd945a2121d856f45e4452a50b",
+    "benchmarks/branch_iteration/register_population_returns.py": "71176ae7436dc4e3be4407cec5b658564070bb3dd2db04eec255678b73d1c1b7",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/continuation_value/actor_v3.py": "236eebc3f465c8505db9d60353f5310b7060fa0ec81656e13844026c2865c9a2",
+    "benchmarks/continuation_value/study_v3.py": "d265039dcf3edc0be1325fb77266920496fa392bef35dd802a44363c77b217df",
+    "benchmarks/continuation_value/worker_v3.py": "42318400086e2e6f3407645c5df5d019a9a467ed5ae0f377d9af27ecbce36b80",
+    "benchmarks/correction_returns/branch.py": "12c8789822f6e35688e02f638ef06803d90e9a9521406cf72a28840800ca09be",
+    "benchmarks/correction_returns/resolve_actor.py": "6fa793a4e89d47430af2af775303a869276be75ca563c6fa48d1e2847a4a999e",
+    "benchmarks/correction_returns/study.py": "19c4095e75b0d4b74dae993282885ec01764328a9090175ea6479847950ed80e",
+    "benchmarks/guard_monotonic_games/run.py": "14720a68ffff88f40b0f199d10307cedf2fc679713774e86e626b91e0ca1b798",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "a12f21af3cf37c078805480ecddc091e772288074c226f54f41b3b8a2375d747",
+    "benchmarks/misty_validation/contracts.py": "5d0412085076fd44de817fa47b4ac4ade96e10f22701d406b0a04e3d7bd21e4b",
+    "benchmarks/plans/local-population-advantage-2026-11-16-v1.json": "b3cc4e7ade22f110df7ff076f20827dad348942960323c9db57099c6f16acced",
+    "benchmarks/plans/sketch5-catastrophe-goal-roster-2026-11-06-v1.json": "45708487a9c411138735b27fa308799d2254e5eaf271baeae5abfed0e4dd0040",
+    "benchmarks/search_corrections/study.py": "c53e50ce4daf492518dd38660958540b6ed823e4f85800440ca988c81e87ef90",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "scripts/learning/planner_returns_worker.py": "a32c74d2fc8da5a4eea03a02e397567640a0c654d6e488d2a12f4bc73a65d654",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/remote_planner_returns.py": "d428298aebd18ea12535ec37d20a30ae7a9e4fc596a78b07fbf3972b9037e6d5",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "benchmarks/plan_returns/native_ensemble_returns.py": "16001ee39c67503e173a7fa5fdd41bf2c0da0c4e7d0f73618914e3e16cbbf80a",
+    "benchmarks/plans/native-ensemble-forced-origins-2026-11-16-v1.json": "ed36d611d0868fff86294c65d6600d46e640dfa2805bf1218d62416eddd89e5a",
+    "benchmarks/plan_returns/native_ensemble_origins.py": "4d26caf107df8d92ea0c26062155bcd8ebf9c473782a5cca46f10310fcfb1e39",
+    "benchmarks/plan_returns/register_native_ensemble.py": "125878916be14abe9517106fb095f929be3b0e5c88b9b416f7165f3ad51e132b",
+    "benchmarks/plan_returns/native_ensemble_replication.py": "7ef366e94ead9460b688ca43ae9f7931b6845381eda86bc8c24df4ec19d4ea26",
+    "benchmarks/branch_iteration/audit_planner_returns.py": "16d6c96e542f32efa086a71541ba93b779a43c87f2ef4629faa52318a15435ac",
+    "benchmarks/opponent_portfolio/review.py": "036f7052772f0a410911be66f62c9d814c25210b25c0c457d9f8e080d33b4eee",
+    "benchmarks/plans/native-ensemble-replication-2026-11-16-v1.json": "9af30703a0d9775787b059bc69d450558455e7d1f50d08bb1581f874418a8b23",
+    "benchmarks/full_menu_challenger/release-design.json": "dc3da36c28b5f9df39f58a386f5bd89b4d54c746f76bdc42f6ff2d2830b7b6bc",
+    "benchmarks/full_menu_challenger/release_register.py": "4295ee666451c02b00d8b2854a25cdab0e13c3993782c98d1221c8e6b94b7235",
+    "benchmarks/full_menu_challenger/register.py": "acad6e862991a0963f697114c138ad267a867bfe31f7ee6fa74f3cb5b3da15cc",
+    "benchmarks/full_menu_challenger/mechanics.py": "b752d851ccbdf321025ff27621503251a7650b5956fc0081f826a2ee739a14f0",
+    "benchmarks/full_menu_challenger/policy.py": "a913ab07f5daa2b3c87796c13f300a2dfd65c4a192a0be07b95f69c6f6fab48f",
+    "benchmarks/exchange_branches/proposal.py": "20fccd13a7d37f1bac2ccaaf8cddac2c87b006b606d89d56599dc7332e8e4ed5",
+    "benchmarks/king_support/proposal.py": "08e667cfb7194608b81fa08b1e33426c7f067233e6503ee64f084c5494ec036f",
+    "benchmarks/trajectory_value/register_middlegames.py": "4533aa753fcde8d85941e72f38daa7ee0354197ee8682cf70c86190a10386a15",
+    "benchmarks/conditional_king/policy.py": "c91df45642feb44fa5aaf9aceac9bfad35dbd54bfd974c39c5866abca9c6aaf5",
+    "benchmarks/private_danger/histogram.py": "5065075e32e06b693b55d0bec5c4ab40929177b1c827f551054765da18018d84",
+    "benchmarks/plans/sketch5-native-ensemble-returns-2026-11-16-v1.json": "fabee0df01b554808a9d9b0ddb0f5a2a25c1964b5b386d37d83a3d78f9889ede",
+    "results/local-full-menu-challenger-2026-11-17-v2/private-screen.json": "a3a356bb945058a8893c93a56c6c75d5c5007d28464f05de01a6ac54f592df8a",
+    "results/local-full-menu-release-2026-11-17-v1/supply.json": "c4126a588748e403a2aaf193a9eab41114db254b9c8e480df3b43a97e88faaef",
+    "results/local-full-menu-release-2026-11-17-v1/private-screen.json": "1d4d98fd8e11d4fb20c16579b430bcd4db770aacf059f4054128ab8c900b62f1",
+    "results/local-full-menu-release-2026-11-17-v1/design.json": "dc3da36c28b5f9df39f58a386f5bd89b4d54c746f76bdc42f6ff2d2830b7b6bc",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-004/black-private.json": "ad4a72d3a7dbea5642e5c63a8218aa463802999d8c153eefdc7d745a2db7fa72",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-004/white-private.json": "16407330115fc3a489cdb81ed1cf12434a331fabca304b6c09b76fc6aee5054a",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-004/prefix.json": "6488dcaef134d19a60833793ceea51e095f9f8cb25b9debcf5311ec5936d0ce7",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-003/black-private.json": "3bdac6821e2885d0a29246d87348d3c51f74a474d6770c69ac0777f74cdf0cfd",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-003/white-private.json": "88fa5e17d21df6d312659709587a23ed0167a95fad20630e14d89e85bd875297",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-003/prefix.json": "8fffb92c958213916a651acd5351140e40fa94d29d55d4357e20e5193d2bdeb8",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-002/black-private.json": "af0f5d8243bc8ccfccd45e2c604fc8923f153e2db42942338ef238829b49f7c5",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-002/white-private.json": "0d06600e89fcf3a3deb570416801018a06db40e1df41a330a3c6f6b7e99a39af",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-002/prefix.json": "b2a26a0a126846ee4faee7fba9357230e62ac57dee4eb17aa58c06ea075885a9",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-005/black-private.json": "e675fcd29eabc028b65fad69d7805c66680e56d70223a6a55f34b6538115ebbf",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-005/white-private.json": "4abbb81c5ab247d8228b3d7a81615dadf6a4c99a3ce48b85cfbfff0df0b4ffb3",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-005/prefix.json": "1bb0c8cf32124dddce6efa1bf49f9ff5e369384cb5d1d75cfbee5c1bd94a3b0d",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-000/black-private.json": "dd57ce77705184b47fd18b7fbc5ccc1aa10295e69d66e31785a2ecf8073c9c24",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-000/white-private.json": "d78a7c6db2828b179256996a7beeab2f76ef1c55478f117d141be8c6648afcf0",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-000/prefix.json": "8c663bb53e760806f457f080574e63ffbe09fda507abe14959be058b6febbcbd",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-007/black-private.json": "2d2e0d181da9cd01f26e2d262b416ca35927d130060d8e39a557ea927da81e09",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-007/white-private.json": "23aaa267ebb1d8711e431fc6830673fd7fbdd81a5de5c33d4761f02a4a340f52",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-007/prefix.json": "201b1f3b1b50f3acbbb171c7afc5d91c3e9029305b6585c6a6e4094ca84e5a73",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-009/black-private.json": "956d79e065f1011779854d5370a6924774fe83b9613c90537c5057ebd3e8dd19",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-009/white-private.json": "2cee54fd576c94df70d108bf3bbe6b70ec5d9780bba5867cea22a54571cdd591",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-009/prefix.json": "85b729ecdd05a4bfb1c84b71d501ba75a81b4b847267d04f91924329b96fa617",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-008/black-private.json": "1026938dff38976155c52ebd7d2a5a8b3beb433ccda1570a65e71b829db40c7f",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-008/white-private.json": "045f3382b3d5cb73d64ea8e5a35d001493dc93c6f98f4434d3670e068b8cac85",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-008/prefix.json": "e66cfdab5681c5c2b2bf3421a1509a4fb7af39bcf0fd1f839dacc091a8df36d5",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-006/black-private.json": "a2c32b407f1d7b7e6e746d6463c9260c24810db1e875e5ed10347c8f542b8920",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-006/white-private.json": "c17282fda10adfc20480fa35194f201f067f7e4e1eae51928cb9d8ec52aa384b",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-006/prefix.json": "a973df816956337653d42fc8f898c8debbd153280544c5419752d08f7e580107",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-001/black-private.json": "ad040439184d746ca9be783feb7ac3b46bfd69a90563e1fad000d42a637352ea",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-001/white-private.json": "0f11f6ee484462ecb0798028472caad26d78672b79c0ea4c2fc7a393c5630e62",
+    "results/local-full-menu-release-2026-11-17-v1/origins/origin-001/prefix.json": "3155fcc3b45f018bbe8c0f734df1c35a1ac4db190c6848de494bc51887185a41"
+  },
+  "remoteHashes": {
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated/package-manifest.json": "bd87858cf8fe679730386c4d90d2f8c2115d6d1bf76d483fd6a0190351709c8d",
+    "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json": "d9fab6758897448d4436acc430f48dc1781f948111c488da1cc7b81cc40aa93f",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117408-white/game/candidate.jsonl": "24a991f2d9aae147cc41b91629dd4ee1f72f9b62b0ffe07519bf9dbf81e69a80",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117408-white/game/spec.json": "bb8e40a5a225500c724f2398c4e88c7b100d4798e9276df4a922dbf75aabaed9",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117408-white/game/replay.json": "382b2a596bd80f5ffd9d887ee7cd111838d12fe2380730b85ece949e8570b99b",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715104-white/game/candidate.jsonl": "e06ac31b28363092de11f6adddd9c6141cb6c093771fb5dd0085b6dd668ce222",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715104-white/game/spec.json": "f89087e2cbfac2411b97fcdd5ecd47179f41fdda92b25ae26c5ebcff74ed3ef6",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715104-white/game/replay.json": "d8d3bcadb33a6baa8ff63f8e716fbb66e4be8f5f8d8bf3bae4f90d02121998fc",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714107-black/game/candidate.jsonl": "d03a2966ac2366e93f3ba5956e21a50f38ed08639394b9d9c11c17832ebe34f4",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714107-black/game/spec.json": "f21f833813b856c3831b2573016a9b85ac9fa269eb519a13e1bfce150d735d2c",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714107-black/game/replay.json": "39aaba9d4a44d7f6b9f00f5cb621f9e90c3436d31342628b04c226cc16ee0790",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117311-black/game/candidate.jsonl": "8f988174d180559e0e9dde3d653ed7fbea17bb3a1b501570ac8329d2967a47c2",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117311-black/game/spec.json": "025c3a649ca74fd217a6762f13de201d526d851559010f3e0b33f5fe3fd0a3ad",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117311-black/game/replay.json": "c0beb8ab575a5a993832e6231a6e8fff80e52a09f24d52ead919cc199d123467",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715104-black/game/candidate.jsonl": "9f4c2428d4ccfc9ed9d69eb58faa73b7c34353ba0d91656dc273c65c82691cc7",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715104-black/game/spec.json": "6b302d2a63dd08e8561e6cb93d6bbed70d760f070a40bcca878df9b96213f302",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715104-black/game/replay.json": "d3314e97ddbdcc540c08b6d01aecdc18471f35f134e97357c9e7e623c52d8e08",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117307-white/game/candidate.jsonl": "3452332d30f0d10facb72b223d07ee78d799aab04634363eb126609019737625",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117307-white/game/spec.json": "e518f22b9949d5069c795353af1ecc1e23ed30f5facc8cefb780aebcac279836",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117307-white/game/replay.json": "76e25cad98b61373bbde44f973d9ef6cc02b7214004c45c34dbf52f97bd644f2",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624108-black/game/candidate.jsonl": "439e3e98f147822042c4ac3908ed9d7a6e86bf25f42e3df69c8b0ff879c74705",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624108-black/game/spec.json": "08bd858589003da4e3ec0ad40b0d6ec92366523cf706644ad0e6dc8e749c1171",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624108-black/game/replay.json": "5ba71d2070929539cbf1947fe69e4573f9a7c689d0814e2420470f8897f66e6d",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715103-white/game/candidate.jsonl": "76f32f1dac16d087b3fe9180c491444aa99af2c8938b6bd0cfb7b0fd64eab819",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715103-white/game/spec.json": "6f5056c54d6b55ac2a96884addf2d56d4710dd9cb290ab4a550d6cf2614970ac",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715103-white/game/replay.json": "ae7de5f92c18279e1480ba7f171d1ca7d858597e903906207be84dff9b6b66aa",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613006-white/game/candidate.jsonl": "7c4652125f815ae83ea31b2260431837935de48309d45d8151a5a7d87ff1e926",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613006-white/game/spec.json": "12f9d1921be60745102dffb5019b254b3f74aa9a81bd2f8d5801cedc3c874a12",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613006-white/game/replay.json": "a311bf53941b43f2e777fe50ca5e9a095b84b5c47dbf2c316002a4b3e341e198",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624103-white/game/candidate.jsonl": "e68daaea8d1eb8645e2d9f16bd1247fdd8e54a2710adf45721be62fa7b587010",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624103-white/game/spec.json": "97a43db6e024889eb65b3b3ecd2cda0fc31ba90602eff1dfab01969a9257f277",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624103-white/game/replay.json": "c8549779ab7054cd09273233fe518ec73ed34ad00a677014a9e6b6751f0b6795",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714109-black/game/candidate.jsonl": "9a224bca4c552fd1b779220188f34da7998c50c3e893e1ba422c749e8b4685bb",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714109-black/game/spec.json": "8ba5a5d58c0d1a22af6394e500760ad0246e83a64f2873d442c3a176440338df",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714109-black/game/replay.json": "5a911c3d538516479f618600e30bfce8153d939aee21eea7a841a7f5d62a60d7",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714104-white/game/candidate.jsonl": "aeebb89d9d358029bd0e2904df5a32c5a932c371679fab4a2365a7bbbbb753d3",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714104-white/game/spec.json": "4d0367bbc679b14cfd75c2c792830d5a991fb31c3d519268182d581b83e2b782",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714104-white/game/replay.json": "f34f3f130986c1ca41389d1526396ffe9775a20bad41be3928991c60e2917d50",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117303-black/game/candidate.jsonl": "6721ea31c80626895c55ceff0edf1050ab600a79b0ec6fa119e68472d7e61295",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117303-black/game/spec.json": "757722f8f0ba20c816b9dc1cf78eacc5e37c230a34fcee0053b1fc3344b5b32a",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117303-black/game/replay.json": "b859a42cca8464f49a526f2bb46bc48ddf031d6ac811c92c399b3d19a3ced9b0",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624109-black/game/candidate.jsonl": "622ef1200471677f962b97fbe8d7f6c71a7d72613cc7f103165e910860b09288",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624109-black/game/spec.json": "5e136d24d7bc84aaf292c4f57bcd7d3df2daf2de27df833c400796900cb174c0",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624109-black/game/replay.json": "568c86eb20163908f87eb419f9cec4486190b57ef321759182b6e77ec6479d21",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613011-black/game/candidate.jsonl": "2f2260e4a26115c21e24fe5b062b1ab9c1aaef43c794f1d2bd2f09cf8b2c1ba3",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613011-black/game/spec.json": "55684fbddcb0ffa75ab38d3212783191cf93ef5902be4bcba76b1f0f95b76bba",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613011-black/game/replay.json": "f45f1fd914691fdc25bbcc55af7da0bfe3cf0eedf32093071859f28737c4e500",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117307-black/game/candidate.jsonl": "6c7943d568208fa506d0996a363c76d39db07bcfbfa583859e2e9053951b23ec",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117307-black/game/spec.json": "bbed22623044931369b31b55a86c87ae950a94065962ee465c4285f8d5cb8e19",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117307-black/game/replay.json": "4b6180a2a707f2a923c1aa69b5578497e910f5d3096686f9fee6e83cfcc4c189",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715112-black/game/candidate.jsonl": "8cdd6212f7660b19a4be3109a36e8422140e1871ca7b1d6281004fbbc415a136",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715112-black/game/spec.json": "4110f4afe5f572afbdedefafab848c3af9a6291a7a88b31e5d4f396f76e9fb6c",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715112-black/game/replay.json": "280bae75c8754995cf967f772c5062832c1e6de6c7266fd6610022157e55fd88",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614008-white/game/candidate.jsonl": "1a0175f966e711e83b60a396f28075f8a9ec69782db8ce33dda062bf6f9fdcd0",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614008-white/game/spec.json": "2ce3ed2a5cd9aeb7610487114c49f842561b637be93f899f2f5d5c9ebdfeeee8",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614008-white/game/replay.json": "6f869d12a50827b8a77ffcc616f867350acb92f8abb7817598196f764d0659aa",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714105-black/game/candidate.jsonl": "cd64f5beda59e6fd63b31c66b443e0d2b56fb0ab7b88fe880c69d21891178dd6",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714105-black/game/spec.json": "0d08e6b9d9ce91a9a31c1c527a3d85754616f5bb3d090e490d08dc3fdc3bd54e",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714105-black/game/replay.json": "5fa4475f1d7f7dc95897bf58baba7cfcb348ea1036cdc2300b14fc085b1e1654",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613006-black/game/candidate.jsonl": "893c03a9a6808e0a25e97c55e34a705f474efd193e79d847fd8f37dbf009e657",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613006-black/game/spec.json": "138f3aa5969f23dfd2470f90fa3ef3bb0601ec78fa81497ad41d7e89c3079ad3",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613006-black/game/replay.json": "649e9615f496f2e728baed553fe9532a847bb3bce970ad06033cee620bc5ba5c",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623106-white/game/candidate.jsonl": "2e9031a11f45d0158fc37473288d04ef2f91b5accc900aad07f3de976c9297e5",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623106-white/game/spec.json": "9c6ab67dba8e2a66b73e666c3778bc489e684f1325d6d4ace5411a618e2ec90d",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623106-white/game/replay.json": "57cdc7697c62c01298c9b5c99fbb048a0494669d29e72d71b2d1711d71e6cf75",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117403-white/game/candidate.jsonl": "61f584e724cf30954ea49a443d9fef05f626a5b767aef92b599a93eb6a475dbe",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117403-white/game/spec.json": "380bc5267fe3120a050314d8c365fe537ac3a522808ae8189c8aaa4048436ddb",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117403-white/game/replay.json": "b182cdba5e7ba8cde428acd280e601c348de69314f2cc28f4c4fb3f9ce5db0a7",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117405-white/game/candidate.jsonl": "5614e7dca5b84073dc1e05fc7dfbdd9deaba6b9d443e72eb32b8de57c61b5c5e",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117405-white/game/spec.json": "3dfc7c67ec7d31b0f882eadef8f8aa228b3b3f7faef849a1b0534aa5971f1b11",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117405-white/game/replay.json": "abae0f1e689f978ec84957644f1917eef1a69b3fc25a6dec8fcaca8d669d1d83",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614012-white/game/candidate.jsonl": "05ad7b891ef99b5727b5a7e0426df224b5fe9f6a8b6cecc912d3e04ddadc8ed5",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614012-white/game/spec.json": "e805c20afb1a2d9ea290fd388f08bc23d6efe146b4850d979609d15ffff50e08",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614012-white/game/replay.json": "063b036d7fe22e7e955726de3889af9a8324e7d342da98f0e836333303123aec",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714109-white/game/candidate.jsonl": "3aa3530c3cee377ade6b41a73382b1cc0a0328ace792e42dc5864e8073f26ad3",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714109-white/game/spec.json": "313d5003ccfc34d232804a4cb5a2426e6d7cddc86d164f9fa1c5fd7431298249",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714109-white/game/replay.json": "b8daa6bb0f41f6f7de04d4cd5878184dd8602a360c92f7457c1eb265703d31aa",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613008-black/game/candidate.jsonl": "864ac4c656c8e85267e2c44677a65d9a309e58642e6e8e9d4634950210f7f5e7",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613008-black/game/spec.json": "d4276df5bc9a60c0500e11ffb43b2b54e7f5662ef3ef2bb1083cbf497aecebd6",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613008-black/game/replay.json": "1d369d2e22458935959641f58752fd3622004752c042f4dd7f1e9f82a7fbe1e4",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613012-black/game/candidate.jsonl": "70c3d29a3eb066a9cbc7e491f6bc6d9fae9892a849a759806ccf26e091d72978",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613012-black/game/spec.json": "c69e03d40b69fd4ff16a2b4f38f79e69a71c14dc49c5194b06ecf7fa46f6057b",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613012-black/game/replay.json": "23fa15b90fac5557e61c2c7486090dc11b4c4c162f16474138f9d8aa06fe7fa5",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614003-black/game/candidate.jsonl": "7413ce8fc53227f62584b4c07a1308506fc4a081231bab13aea1f1f9e1f8b010",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614003-black/game/spec.json": "6d90e8f853b996b58b638b9caa5f0f036ff5eae05511459645dc54fd7253a393",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614003-black/game/replay.json": "304547dd33c67e23a1bcebcaee8dd5bdcccf46bef2c1f28cee6f8adb0d8e7d43",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714111-white/game/candidate.jsonl": "8615b3ad4302358b5fba831f9ce9420e8d20ec2a9c3fd5dfd8dad60378fec1d4",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714111-white/game/spec.json": "c57b2ba77ebb3be95d017ed8e2e630a5ff77ff0129d144f50baf8ceca99a81ae",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714111-white/game/replay.json": "7b25a1dd0017ef2b1e387693bee3fb7ec33f360ba85a5012659d90c227c1945c",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117303-white/game/candidate.jsonl": "60a73d9b8e74dbf973cf73a28bd915f4cfe4b7fda936f9f565a429eb9a97d1e8",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117303-white/game/spec.json": "7b4823df3ee784f577b6aa21f7d972457aa85ab9a7a6dded543b7c026cebd56c",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117303-white/game/replay.json": "ec804ad7f41cf3b5d8bc2ac86eb9c1e86af4668061299457c9d094a7398d3248",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623105-black/game/candidate.jsonl": "ae4310fc8dd085fcc56302df9d8a0d88b2079c53ef6373032af976c8d7d9b90d",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623105-black/game/spec.json": "4fc67ed63027c0cc9c2e06439bbf16d5e72f0ad1a9a81b2822cd223560ddb3ad",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623105-black/game/replay.json": "da391a68c86a46d60c52b97b5829278c637359005cb618b911fd2f98ced80405",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117405-black/game/candidate.jsonl": "919b157deba4e1d5a41996ec9cda0a8ed04217ac910beec8186e4e5429a65251",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117405-black/game/spec.json": "27cba870658e72ef99ee3263e45e1a4b5cf6a0e77b6cb8aaa4e5c640639afc8a",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117405-black/game/replay.json": "76e996372668652c7a9eb9eb97a036f2c6acc4e4943cbdb8826260fef239a207",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614001-black/game/candidate.jsonl": "b7dff460d0fcfb098a8f9967d88cc880c636c11e58ac54b94220c06694bc47eb",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614001-black/game/spec.json": "f3d730f776fe03bfea55e934917f1a01f6607d1cd809ddd9b26af43a8f9cb5ff",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614001-black/game/replay.json": "b946570806578ba130dd12871b3c851410d65e5d790edd99a3d6a725535e3843",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117308-black/game/candidate.jsonl": "bd5636bc9df3cc904becb18b623e21dfe074ea8f001725ff09182a5c2d157fa8",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117308-black/game/spec.json": "01209bea9b7a7e66db81b248f1eaa4268426583751f02e0ef1a016da7a0c2902",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117308-black/game/replay.json": "c237f2e2c1b3a53959ad5f27ba677526c4e189c13a630857ed951dbc6693d701",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715107-white/game/candidate.jsonl": "ca1a495edff1992c49d59d72888d4cbf9fc9be48e575abe481ac226d41c3210a",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715107-white/game/spec.json": "df986aeb7524f6208e350b5b1a3911bb6b5923600b4e593a20860364c76c330e",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715107-white/game/replay.json": "95c0d092f0c0e9db9d7c7b3d01172adc230efad680248655df114b6055a08cf2",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117401-black/game/candidate.jsonl": "fba83317574bc664efcbeb2aa1cd31beef0bf895c8f4ee74cdfd51fa09e9482b",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117401-black/game/spec.json": "d545a02417f57d344e701627bb199760b652b41359ff34cb64088638dd690990",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117401-black/game/replay.json": "dcbe88b3c8e4407d40f9e9e67dd2327a99517c8efaad47dc2e61880803655552",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117301-white/game/candidate.jsonl": "f4a59beae708d589d8315c16b9c15efccd619c41252fd39990173a7f202e4249",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117301-white/game/spec.json": "57f570d179abe6cde7fd3e66fcf9e556df7ce73e39fbbcd8839de4bd881e5140",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117301-white/game/replay.json": "91974ba7542135e99f13ad4cbb2edab2df6049c4e95f01325da00d017192c6c3",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117410-white/game/candidate.jsonl": "f76c092d32076142c55d63cdedc9a7ca7c872aeecfa7c6d2763e92a50db5f8cd",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117410-white/game/spec.json": "218e6ff948fa4e83af280444e7de9ba20074489fb9a03e42858b6cdd49bbfde5",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117410-white/game/replay.json": "529554e61a09a256fdec09410f63680b45cabfc89fa2699d7081c5bf003226be",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614006-black/game/candidate.jsonl": "915d9194008aadbb6ac206835f2b31d5c7f74c96f3038704ef0c08a4c3d06dad",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614006-black/game/spec.json": "126396b45ce45b41ae79dcb7a42a39178b44d1c7eb7f9826c5adeebcf7b43ab4",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614006-black/game/replay.json": "74a1e9a63e30195ff107f02b096dfad62f4e56c73a4b8d967f23ca7904f7fa71",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117306-black/game/candidate.jsonl": "6fa24b13ad96136218576291675af4dc4018dda14d44fd60106b5c31d27ed4e2",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117306-black/game/spec.json": "04ebee16a75d50f6d7f6111872dfefd498213e010cd7b95d971b3e773d77dc32",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117306-black/game/replay.json": "28dd5a90396b889094a1f6b3191c29081f00a1efffb66483732497db10268fd8",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117404-black/game/candidate.jsonl": "56adb506c5521ead23537465a290654d807b6241a45048a105643595f744c96a",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117404-black/game/spec.json": "3d230037a286c0d5c360b2cb6a38149d0642840d021bd6d3553903112839f1f9",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117404-black/game/replay.json": "2141c4e8d3d7ef11c68bf9c81dd3656ff796323217312e11b37a725dd9963d91",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613005-black/game/candidate.jsonl": "5499ec9164663558e9c82eaad2e7255f1fe61d16d37f26afe9092c2f5b9a6721",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613005-black/game/spec.json": "96d653db68193097fbe126287b389be3dd56e5ff1a98ce40f3dce6d7ddb4e0a4",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613005-black/game/replay.json": "90cdc17f4bd534f738d453987331a10a63a105281f925096c448bfb812aedc7e",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715103-black/game/candidate.jsonl": "5c67f157943d452c1fcf59b11f65e15192e0a007770c6043ef1ca54e65c4cede",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715103-black/game/spec.json": "09d16ae475e79a04e009754d28b2918b4162e93553c707e7813ae1b1e4fb1c56",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715103-black/game/replay.json": "03e01a95da2903d5ca0ebfb3a99ceb1227fa248c7966e6bae1cb2c8f2d3ecc47",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614007-white/game/candidate.jsonl": "ff2d6b493eb6b6d4f45cc03a7cf7c336525f23cc0e71f04dca64f39ddc9ab3ed",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614007-white/game/spec.json": "c2e447f947b681c902b0e66218422acf598a8a096c0465bbb0fc0d1d8608165d",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614007-white/game/replay.json": "186994f8573882a41d6e5f99fab84968ba25d9354a911ee946e7a95581d90e51",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624108-white/game/candidate.jsonl": "4c42c93d71e1f71bcd9105d61e1596903a96304d9e0fe5960d75c7377b908735",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624108-white/game/spec.json": "4fd2829d51b661fdb30747f3b239f911e985c6266975a5a21288154023413792",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624108-white/game/replay.json": "75a273d274dabf0313f07dfea94bb646816921a6b688dad5c7eaa098384748a2",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614008-black/game/candidate.jsonl": "77384a4061b88e57327b5af594be802351d3b60325c9a9afb8eb9a6ffd4db2ef",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614008-black/game/spec.json": "9042c3f11df787100d515b515147383a3cce55c6f5cfeb0fd13160185bf673c7",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614008-black/game/replay.json": "c73df19f727a89f698485ce84349e2813578e6cf29dc5df578f3b189ceecc0f0",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117304-black/game/candidate.jsonl": "89c5609f9990f7fd664f843628cc6cd3d2c8e5683f9259fab382b531401ed565",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117304-black/game/spec.json": "6cde6e57304854c5b4a6003f7df030a84d27c7165dbafd09dd18b808e0097d61",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117304-black/game/replay.json": "500282434deb6c6900bfcf963c48e7156c5aeab77ccdb601aab15b18631c9600",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613009-white/game/candidate.jsonl": "ae516bebfd97164580944b1e558d3a60e1fcc3b7847f81a0e45284f37115fe97",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613009-white/game/spec.json": "ac0aee0934f19161d8e565e6c638b65734f21d3a8e0e4cea0f91882ce9cf0868",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613009-white/game/replay.json": "62c46cbca6d1e025093fc76249e5550ad63694781b139109ed2db2fc02517316",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623102-black/game/candidate.jsonl": "ceb7f83ef9195f35aafcfe11a92627a1d3ab16479e9a171469d02fb7d8db7165",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623102-black/game/spec.json": "b4748a1924b3ee8511bb2f69991409bdcd2651ac417b7dbe746ff619d4aa42c1",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623102-black/game/replay.json": "4db0218ccfe78c14cb259ac77196a4550d1319ad19e9064ee21b21988ab134e0",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714106-black/game/candidate.jsonl": "13da4cd07403fb2b160776523c391dc44c6d61796322b11ccb3d85298cefd7b6",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714106-black/game/spec.json": "6ef278209fee4af7392e8bab3d049d7f0039b356dff5b2399263e9838c68415c",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714106-black/game/replay.json": "7f69f03dd427729ced2b72ebd247e487e5d519e04461276407c05112fd21aa73",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614009-black/game/candidate.jsonl": "bb30fd92a5a6990d1a3e9998efdf29479aa77a0d0f6c267a000b45e2acb512c7",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614009-black/game/spec.json": "09760bb4fbd6db69c99ef3bf509c6078474f95a4afd570247c6f6e282ba21c3b",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614009-black/game/replay.json": "332d3982178a334b87c247b4f9c40b68929b368a79e0d71adc7366985b298496",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714110-black/game/candidate.jsonl": "a6808336c40fb7b8810bbb69562fb1e4fa985e0c38420a7fb3f5a53c8b8fd725",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714110-black/game/spec.json": "d6be24ec062e3e932ebbc0eca9178595ac01fb8189d8fde89374156018df67c3",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714110-black/game/replay.json": "32d7add74f0eca49ac5f7fdb22ed7517bd0498dfd22cb1afcc3f70d5efea01e1",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613005-white/game/candidate.jsonl": "65b7344502defef17aff51f2d2f527ca1512dd1d5ed3affada97e92ce7ea7c76",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613005-white/game/spec.json": "e7fde6db7afbd020eef914cad8cc8160dc636e3a88704a7fb53de480f143e2f6",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613005-white/game/replay.json": "4f017434c9acfccf0bf9c297bf246fee34123403e0ef6a944c83cf25fb9f9511",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614007-black/game/candidate.jsonl": "7ff90fde5d11c8353a309263cd4b0f77cdda18b9772753321d5b30107e42a798",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614007-black/game/spec.json": "9275de3c7305ef38685716dff3b2a14f6bfaec91e27aeb7b3c4caf5e867aa4a2",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614007-black/game/replay.json": "e51308a15a0afa74ab446290b59a39ab8e50781786ec9379ca95772dbb0ccc8c",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614005-black/game/candidate.jsonl": "330ed13c25387d6f4d7369be025bd32f647f6f99e44f529a51153221091cc80c",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614005-black/game/spec.json": "18b1c5ee3c4457648aa35b8483ae7c96e742c7b576885fad1f08f2cbfd254341",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614005-black/game/replay.json": "92b29705c0028c001aa421651ed42a8091349dc464c41bb60a2654558c0ef60c",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117306-white/game/candidate.jsonl": "31bfea9d8cb63b17860d12f4ba79a58e0938c44de1a02ff592f60641acc622f1",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117306-white/game/spec.json": "b455979d25093a0a6bc22200ae2877df65ecdf2976d4e21ca7d2d9451e897e8c",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117306-white/game/replay.json": "f875e20528d02310c8668faa45e1458d0076a286e476b0b7e12e09094101548e",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715110-white/game/candidate.jsonl": "c77255940f4ff3b19a9224a64962ea2c31e1fc5fe5990f8bb8f16c2cabaad895",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715110-white/game/spec.json": "b854d0a01d2c11094207a48ce0429f4bdaef772a079e9d7d62ac20d8ef04b47e",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715110-white/game/replay.json": "da07f2e2275a915310d136b42b4238b70c1e0c6d8abb02714fda3a86ac47b0ad",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117402-black/game/candidate.jsonl": "0ef0772d92a4e6ca43c5ee8a85d3e0bee9c09b1fbd75b099fbf89a8777875931",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117402-black/game/spec.json": "babd8e5a89c2955bc0fe655e2eb7ee9a5dbf0f269d80e1d719772b3d23e90f24",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117402-black/game/replay.json": "8dc460c0d5b1cfcb13e71d2c20a8095702f0decf1bfc16f0e0d549e3aa3ade4e",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117411-white/game/candidate.jsonl": "ddb609f8ba5680b72790a94098547facef3e894d9a55769d553b4ff861f00736",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117411-white/game/spec.json": "fb95e3275c1eeaaebf96217eea15937969e03a2aa3b89d02e0796f4f23b0dbbc",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117411-white/game/replay.json": "89e295b39a6a9d1969d2ce1155bec972d8121b32fd3c125e1d3d8a82b61e7fff",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714101-black/game/candidate.jsonl": "9d9589e71fe109238faa37779a4be808ffd6fe234e331c2d016ee54f68bc7a30",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714101-black/game/spec.json": "fc34623bb3a7e867003d36f156e2b9780c47a2ed05c6be139b23dbaec5b35775",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714101-black/game/replay.json": "2a43b97cfd3a019826b2c4d9898e3be756c2e3fa40a224268a1b79ac89957a9c",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613009-black/game/candidate.jsonl": "ce88b7858485d819a754f963c74dbf2a9c3f54ebe560963acb5414be033ed0ce",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613009-black/game/spec.json": "c727e13d39949783fd30228055ba1489592abeabacb706b8a4cb2c65df1ec30c",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613009-black/game/replay.json": "312d760d5d7e77f1e944e8b43b4f483d6ea791102916e43b71c4da9501a336eb",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714111-black/game/candidate.jsonl": "68a11f3db2d05b861ea38bf71ec854ce316b59c495d677b691493fea6f8b8e13",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714111-black/game/spec.json": "3c3f9c6447c3e2ad5e6711b39822314cdfd580006d1808884dadf9a767ad8ceb",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714111-black/game/replay.json": "5bb35d481ab5e72ab7199c38521c9cd8a97f48758805de5e99fb9a1d39100a46",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117310-black/game/candidate.jsonl": "0edf249d68e9229111176bf4785cd1722a3f668254b877257b90e9ed5a965f89",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117310-black/game/spec.json": "089ffddab765a0abed20b6691c7bcca8d7a13693c7bcfc89ec1a778efaac541d",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117310-black/game/replay.json": "69dc5ea9cb9277e2e64c0532bebc37c6a5d61636ec4aec5f0bf041d8ab3eab42",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624105-white/game/candidate.jsonl": "6b307b9bcac3facac6acbd7ceb43619aba712985b1aac1ad610c3f007e635764",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624105-white/game/spec.json": "8997436f84a7b31e9e04d431a511f2b0366142fc2e3aa43f823acdd65d7a2fb0",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624105-white/game/replay.json": "bb20a7560d3a0fc5bea8658485181f6b84a05204a1d5bbdb7d68a9355f3a7622",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714108-black/game/candidate.jsonl": "b2aec7bf42f9394541a3eae614486657e7a0fbb9b5000b99a7857cffe60ca0ee",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714108-black/game/spec.json": "a5c61a2fb00426caf261fe60b1d374e3fb332d8ae85c8ab77d40788f612d3934",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714108-black/game/replay.json": "b2210b07df74c6c53febba9efbc95898d1a73d18c8f067473d428eecf81af2fc",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117402-white/game/candidate.jsonl": "0808ef344e0724da278d69cebeff9a5f226f752a8feb8ef9f08820d2e86660b2",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117402-white/game/spec.json": "e716141c15f7991e9a2c7994a52156eec7d0531170532bd01a856bf0167ca625",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117402-white/game/replay.json": "6139c08c2056cc751191903fe460886da5e1979a67323ebae25a134633f0f788",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117407-black/game/candidate.jsonl": "e230a2035413f3175cfef99f9fcc0bcc2b0027a07445c827710b25f95a6c4467",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117407-black/game/spec.json": "af1c4deeaff72d1a4f24ac3f94c82b3b26f7a6e0ff9ed4195426d7ce9af6957c",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117407-black/game/replay.json": "ab2811b31ccdbf871415058f46fbf9e47bf9db64ce084d4a97283b9b523e0f3d",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613003-white/game/candidate.jsonl": "082c21c466ca5679d0f4fa8e310bf724c2fd1d9bcb22e2be711a6ef051cf5a68",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613003-white/game/spec.json": "8e7176c30af0e6ab1fc5efe6803bea3476d28d931892813118a827666bb98d0b",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613003-white/game/replay.json": "949d325716591a5887d760ec199a44d6e91b5aaf26d50ab368a513edc50df28d",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714104-black/game/candidate.jsonl": "b7e16c8426e06e7f74e31f23ff9b69d267ca29d42c26020ef1783ddc6a194f68",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714104-black/game/spec.json": "fdd1099e2947812eb2afbf0160768a9df7cdd97655a3eca395ec119b644bf8b9",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714104-black/game/replay.json": "708e03f479b5a4439b79e01f5779ae06c2113683ca460bf75573282b33d4d1e2",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715110-black/game/candidate.jsonl": "f5a842941a69a0fca4255e58930e2ab82a3b9176c97bd23119f2fc358e8bc281",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715110-black/game/spec.json": "6a7265bbf1e1c44098d735fa6d282913c70bc930ccdfce6f036964e4615e0c5c",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715110-black/game/replay.json": "c6d437e20e0fee60a4fb7ea08eda046cda973f05313e26745fa25461f15f505d",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714102-black/game/candidate.jsonl": "b5240ba5202a91b4c3d8bee292611d3f871a7ce95ef9c207265bf9fd15d1420f",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714102-black/game/spec.json": "bcf24fa497dcf81ba61c97a0311b0441b0eabcf0c4b4affac452c5ad2444ba52",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-auxiliary-389714102-black/game/replay.json": "c5b27b3087e5134d9ada30452977e871348c6b6450497642ee5ede9a8ebb23fe",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624112-black/game/candidate.jsonl": "1e34dd7b4b8e7c2ba31e8097dd22fcefd8f1ceaad5d16bfc8b03fa664ab220e2",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624112-black/game/spec.json": "4f41631988516ba823da2ed31d25bce0d3c862e6b0be70eaa681197003a6d4e0",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624112-black/game/replay.json": "39250d478a6a65b642db89f7b40c483312ef8cae0e87a231e40d6b2ab47c3f82",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624112-white/game/candidate.jsonl": "f9e196edeed842815dafecddb94c4ab24794929a6e05248385708e5e3aac2838",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624112-white/game/spec.json": "a7340e2ba2524910c8b4621c96df49511e7fece8d2d4c4a3f4c649c0859426f4",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-misty-opening-382624112-white/game/replay.json": "0e814d06006f03e5852fbb7eefa5ea0f4ea430e101eb3cba46da679d04c4c9f0",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623112-white/game/candidate.jsonl": "e3003e14c223455a630baaa6ce034e52626ac42d143bd7f14ac9f20e18fc5259",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623112-white/game/spec.json": "5418f14922fd58da67cf0ed987aed2660c9d0c7cef1beb3e0038c9d222af6c84",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623112-white/game/replay.json": "dfcf6b0100547ea5258701e3e003fa981273f355af3102becc3466eda7adee24",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623107-black/game/candidate.jsonl": "078399adca657f1dcac149ea0508ab4df6fb6b5f905a1f5a6afd6707da38449f",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623107-black/game/spec.json": "c5a52ff513bd1cd392eaa3625cd546a4b3f3f698d64cfe1aa8cd08502d1dc535",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623107-black/game/replay.json": "e12568285ae07b420cc1fbd532e854a888fd8971b6f7a781a3c5de893842a0e7",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117412-black/game/candidate.jsonl": "81e5f421fed0cf6e1bf4e71d54d47135847c845c870fea0985973dee118d0b39",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117412-black/game/spec.json": "ce69c5cacba27020513ef527581554a067793b4e91e514ed3271b28c566bd84c",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117412-black/game/replay.json": "212ec9f8b4e25c94e36d9c287b74c8cc38b5558561a195d6a76e062e080d41f7",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613007-black/game/candidate.jsonl": "55824aadd7d7718a9552e70eb6874faa6f7b0558e6520f9b3a9e031de26db889",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613007-black/game/spec.json": "6f8ee17ba1f23f8ba9c60b91cd9fda4489c40accfc873bc19cfc4b23323910c5",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613007-black/game/replay.json": "21dd0054e4631fe42a863cf7020d9ba131122e05de9ec914ada7f01c250517bf",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614012-black/game/candidate.jsonl": "3fe3408d28f3ce2258893c762f919162f5431301047c25714bf03e8cc135a871",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614012-black/game/spec.json": "c72ce23b87a8829d2ed1793b2ce1918de5c23f1c95e189bb9e3282fcf01e74f9",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614012-black/game/replay.json": "94cf2095ef2ae368967c0a7297cd590db475f7a766fc305a7574001a9732b149",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614001-white/game/candidate.jsonl": "d527dc39a51ce76edca4622eb042a21a2faec6a783de4cfc3e17004bf1dbbc14",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614001-white/game/spec.json": "f39ea91319a40f7134b40b89ef90955d3af1d2e85b539e591e43d0ccab7c6921",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614001-white/game/replay.json": "6b9074e23282aada89e1fc3ae593902b5f4b836a048868e48c74293262feb027",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614004-black/game/candidate.jsonl": "ce89265ed7aed6874f5f2a5581081a82e24e145b1067e24d645ac9e1dc2ba9af",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614004-black/game/spec.json": "ced0130451d82814a0658677d8e64a2917c0526dbb18009e3241b93996a1dffd",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614004-black/game/replay.json": "ba3058a9c3a7799fcf419d7030511e15e4cf38696c66b84b49d8595087d16c4c",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623112-black/game/candidate.jsonl": "fac0a2d19d9fdde3fb3e5186504eb2aa247c39797ac07aa8f97ba1e32e3e5d31",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623112-black/game/spec.json": "f116fa30217252e18e50a352406814f2bcb290b93d1523a1f4825b5a95d3cc36",
+    "results/sketch5-live-belief-checkpoint-2026-11-16-rc1-package2/release/release-population-auxiliary-382623112-black/game/replay.json": "bedf83170961057cf3a1423fc1ff7f36553bf50e0e1070261d2c538f86ec7872",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715106-white/game/candidate.jsonl": "41197fb9c7db75d8bef3bbfe1179587d396a8335ebfc19e952b0ae162ef1dc33",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715106-white/game/spec.json": "fcc42be85a78df2b482c2ef03586b2dbba5287e65e0d5da169e390d6d1b3d5d6",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715106-white/game/replay.json": "2f680f50c05c88a3f57c561ad6f484c51f4643e6ae956a433e6677cf2ad76eab",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117312-black/game/candidate.jsonl": "b470dc138ba5285c85239066a5dee95fe14a4919ead54d87e58bc239d17c81e9",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117312-black/game/spec.json": "5cfad4832b512ad146cbcde50b34db84d05bea219b7b7b73ed66c5045764294d",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117312-black/game/replay.json": "d5769699401d33ad2f4e595c449d25097cfe449dffeee31df642a8c859f2cf3d",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613003-black/game/candidate.jsonl": "5609940e0e1aa64b3a50c7ff2d9840416d0df77f8bfed439abe3ab29202ce156",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613003-black/game/spec.json": "a76df51cf6e2973f3aead6f01f9083f64f31e42c8145a8a8953c632eac169861",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-auxiliary-378613003-black/game/replay.json": "443abbb454f6fd79e8d027fc0c790105d6c37f07530b8c9d0d8d6f6558336d23",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117309-black/game/candidate.jsonl": "fb3628c3a66d88583a3ce400877466297a8851db84162098ad449312eb2fdad2",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117309-black/game/spec.json": "b052e053875fd4690d4e56a9adfe377228ad4ca2effc692bc9421ed6cd2ae530",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117309-black/game/replay.json": "58e4b50cfeaaf3cb3ae6f14db5cf9202edbe05c3debbaac98de17eb0bf9fd903",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614005-white/game/candidate.jsonl": "32d5d94e44b1a9c47798f5993d13a1a7d0b2bdbdb2f35ba2f4da704edfaf2bd3",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614005-white/game/spec.json": "bc4369b82363fd4cfa64964ba38b5ae0d188f893723899b514f5a4471c5494b6",
+    "results/sketch5-search-value-checkpoint-2026-11-16-rc1/release/release-population-misty-opening-378614005-white/game/replay.json": "1b62dbfc7f2b9789c06383887b3d67e20f78fc236981c53d1de4e91f4f621ab3",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715108-white/game/candidate.jsonl": "112e14b848174cc4c37d0c88a277c90e33d9ba3625f252946c6133883b44f652",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715108-white/game/spec.json": "775f2e892f620af9f18240378cb63b7bde29224cb785ec7787856d96ee701466",
+    "results/sketch5-threat-reply-2026-11-16-rc1/release/release-population-misty-opening-389715108-white/game/replay.json": "9ffaf35946c174e5ab57dfd6d2af91ccff83e06c8c0c6c23a8851cb9ab29573a",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117305-black/game/candidate.jsonl": "e5168a6540eb98f8444696ad24a5474b814b3d1345a6bbf68204a895ac9a33c1",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117305-black/game/spec.json": "97ef0bc2eb1b4e1e554e3ca1c5140aa6cf734382251b6db23b3ca77cda6ec41e",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117305-black/game/replay.json": "c6d2cbeb60feb3ff135ed7b49b733ce027d2901203598a100bf45eb6aa42fa98",
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/fogitos-v5.zip": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d"
+  },
+  "discovery": "results/local-full-menu-release-2026-11-17-v1/origins",
+  "seedBase": 827117001,
+  "repeats": 2,
+  "design": "benchmarks/full_menu_challenger/release-design.json"
+}

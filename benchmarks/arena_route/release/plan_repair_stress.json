@@ -1,0 +1,60 @@
+{
+  "id": "arena-route-belief-repair-stress-2026-11-28-v1",
+  "registeredAt": "2026-11-28",
+  "question": "When the belief is forced to sample down often, does fitting the tracked boards to the observation (instead of declaring the belief empty) reduce blind moves and help the score, and does it run without failures?",
+  "rationale": "In the combined-candidates study the clock arms' belief overflowed in 34% of games; 26% of those then had turns with an empty belief, and those games scored 38% against 62% for overflow games without empty turns. With an empty belief the bot plays its standby moves. The repair path would run in about one game in ten at release settings, too rarely to test, so this study keeps only 262,144 boards at all times to exercise it.",
+  "intervention": "Same package in both arms (release/v8-rc22) with the v9 candidate's settings, except that the belief keeps at most 2,000 boards per second of clock (in effect always the 262,144 minimum). repair also sets FOW_BELIEF_REPAIR=1.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc22",
+  "arms": {
+    "plain": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_PRIOR_LIKE": "0.8",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_LIKE_MEMORY": "0.5",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_BELIEF_RATE": "2000",
+        "FOW_ROOTS_ON_CAP": "256",
+        "FOW_ROOTS_OFF_CAP": "256"
+      }
+    },
+    "repair": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_PRIOR_LIKE": "0.8",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_LIKE_MEMORY": "0.5",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_BELIEF_RATE": "2000",
+        "FOW_ROOTS_ON_CAP": "256",
+        "FOW_ROOTS_OFF_CAP": "256",
+        "FOW_BELIEF_REPAIR": "1"
+      }
+    }
+  },
+  "opponent": "Release candidate v8-rc2 at its submitted settings.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+  "pairsPerArm": 40,
+  "firstSeed": 2716000001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side.",
+  "stoppingRule": "Play all 160 games; arms interleaved by pair.",
+  "reading": "Failures by side (a worker crash in the repair arm would show as a candidate failure), turns with an empty belief and moves decided without search per game, repairs per game, and each arm's points.",
+  "limits": "A stress setting, not a release setting. 80 games an arm."
+}

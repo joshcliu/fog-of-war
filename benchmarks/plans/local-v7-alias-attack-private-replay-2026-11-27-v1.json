@@ -1,0 +1,56 @@
+{
+  "id": "local-v7-alias-attack-private-replay-2026-11-27-v1",
+  "output": "results/local-v7-alias-attack-private-replay-2026-11-27-v1",
+  "purpose": "Mechanism and private activation on the first eight assigned control seats (four paired openings) of a different archive from the 20 retrospective opportunities. No tuning or outcome selection. No strength claims.",
+  "seed": 3358100001,
+  "ownMoves": 22,
+  "rounds": 4,
+  "cases": [
+    {
+      "path": "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/match/v7-3200310001-ordinary-black/replay.json.gz",
+      "sha256": "e8056858ab53738fde7dd382712ffea800430761425462a6775c030bc163cf64",
+      "side": "black"
+    },
+    {
+      "path": "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/match/v7-3200310001-ordinary-white/replay.json.gz",
+      "sha256": "d1a358994245af3f9cf841be74883c8c2e5ab3beb4ce9f823e237ace396dc1f1",
+      "side": "white"
+    },
+    {
+      "path": "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/match/v7-3200310002-ordinary-black/replay.json.gz",
+      "sha256": "9715ebd25007f317a58e8b0ff23fb44c15cd877868b35ada2ca59e034a9d0316",
+      "side": "black"
+    },
+    {
+      "path": "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/match/v7-3200310002-ordinary-white/replay.json.gz",
+      "sha256": "127d6ab42fd4ee4dac0a4d5ee68099971abdff466a25722a6517cbaabd1c20bc",
+      "side": "white"
+    },
+    {
+      "path": "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/match/v7-3200310003-ordinary-black/replay.json.gz",
+      "sha256": "fce47f4e95b248b26bb25831ad3e1d4e4c6ec054279d4cf3c255475c22a18b94",
+      "side": "black"
+    },
+    {
+      "path": "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/match/v7-3200310003-ordinary-white/replay.json.gz",
+      "sha256": "19e241261919784d641147f304b4ca183400b265c91c563ecb176ee337e0896b",
+      "side": "white"
+    },
+    {
+      "path": "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/match/v7-3200310004-ordinary-black/replay.json.gz",
+      "sha256": "cdccc3f0ba5f831ee9527926a9d1c653ad2fe6f058f3f41adfd839a5401eb072",
+      "side": "black"
+    },
+    {
+      "path": "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/match/v7-3200310004-ordinary-white/replay.json.gz",
+      "sha256": "1193d71c536ba662ab9f43500b5eb1add62f3516fef0e95e1c90230f38fa9af3",
+      "side": "white"
+    }
+  ],
+  "pins": {
+    "benchmarks/v7_alias_attack/build.py": "36d555418d7aa02ef6060682da17c10c3fb03d7549fd057767cd2583770235f4",
+    "benchmarks/v7_alias_attack/local_check.py": "736ec31f90045eb503e7dc39c6b5c8fdd1ee6bbe8730c80e1299ea0efe895b7c",
+    "benchmarks/v7_alias_attack/attack.hpp": "6390de6a4221f52ac6838cb59b1640094229683df6eca141ae7a805fe37b1af1"
+  },
+  "gate": "All fixed-work source parity and legality checks must pass. Require at least one change during an ordinary private replay to proceed to a prospective switched-decision fork study. Count all attempted turns, unavailable proposals, estimated tactical differences and copies of real replies evaluable only after decisions. Halt on gate failure."
+}

@@ -1,0 +1,25 @@
+{
+  "brain": "results/local-v7-alias-attack-private-replay-2026-11-27-v1/parent/brain",
+  "engine": "results/arena-openings-v1/reference/assets/stockfish14",
+  "model": "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model",
+  "id": "local-v7-private-exchange-player-2026-11-27-v1",
+  "pins": {
+    "benchmarks/v7_target_structure/exchange_build.py": "842b79492de916f9005a6e568002149aa0e22059568a753eb32993c842aa3ee1",
+    "benchmarks/v7_target_structure/exchange_search.hpp": "64035fb707d3e8b19f58de01a5d1659ed918fab5ac983e1083644cff1cfd169c",
+    "benchmarks/v7_target_structure/exchange_contract.cpp": "38f8a3754048ae197235650491e6e59b6f1bb945be7adcc9473b417e2f2ca9f8",
+    "benchmarks/plans/local-v7-persistent-line-plans-2026-11-27-v1.json": "f40ad942f4e2fc23b5654a5c713815da78603c1ebfba4cd0fd9a10ff5cb7d6f6",
+    "dist/fogitos-v7-tactical32.zip": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258",
+    "benchmarks/plans/local-v7-private-exchange-nomination-2026-11-27-v1.json": "f9d9fcf920821ab49af2e2192b4d054ebc1a1c2f2e14232c87ab821c11d80d94",
+    "results/local-v7-private-exchange-nomination-2026-11-27-v1/decision.json": "8663df8d6e93e7b193bcb45cfee3f7375a88bc156f7a0eaafb2a26dae84f58f5",
+    "benchmarks/v6_tactical_sampler/verify_release.py": "bb5481a490cf5e832d8e9a603c895c6cb1bb9f4c1b9a8120a210eb2cb211f46a",
+    "benchmarks/v6_live_forks/controller.py": "94419385acce326c232f0f91b189348133836e4baefd50056930384c57026564",
+    "results/local-v7-alias-attack-private-replay-2026-11-27-v1/parent/brain": "14b4db3dc4ff3a2b1d6ba3872724433476f9f7086de17b5b10d5e67424d8a8d8",
+    "results/arena-openings-v1/reference/assets/stockfish14": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model/0.npz": "430364bd44217dc6ec5fdbf24b6b7d2ce55b02c81c52b95ac90f0b66ff6d71a0",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model/1.npz": "d10d54f560b08b2fd8f2a4b109b1ec9e7d9cb112caa8a30858b6d22ac2c46002"
+  },
+  "flag": "FOGITOS_EXCHANGE_PLAN=1 on candidate worker only. All other release flags unmodified.",
+  "activation": "After a private sight shows the loss of one of our pieces, use the whole current belief if it has 1\u201364 worlds, no previous overflow and every halfmove clock is zero. Compare the native choice with all legal actions against every reply, common private continuations and the largest immediate countercapture. Protect every baseline world floor. Order candidates by frequency of checking a king to find useful complete candidates early. Keep the most valuable fully verified choice on expiry. Execute its continuation once when the actual setup, sequence, two private sights and legal menu match.",
+  "clock": "At most 250 ms after ordinary search; retain 40 ms before its hard deadline. Test unbounded fixed-position parity separately. Measure actual elapsed in timed games.",
+  "gate": "Build only under local compute lock. Require the fixture choice, all 43 per-world floors and its conditional policy to equal the independent Python reference. Verify expired-readout fallback and fixed-work flag-off parity in both colors. Failure stops for audit. No games in this runner. Both independent archive studies precede a fresh normal-clock match against submitted v7."
+}

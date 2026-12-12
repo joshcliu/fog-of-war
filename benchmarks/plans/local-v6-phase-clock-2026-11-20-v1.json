@@ -1,0 +1,17 @@
+{
+  "arenaPanels": [
+    "Greek Gift v30",
+    "Fogitos v6",
+    "Fogitos v5"
+  ],
+  "manifests": [
+    "data/public-top20-castling-2026-11-19-v1/manifest.json",
+    "data/public-top20-greek-gift-black-2026-11-19-v1/manifest.json",
+    "data/public-top20-secured-captures-2026-11-19-v1/manifest.json",
+    "data/public-top20-submitted-v5-2026-11-19-v1/manifest.json"
+  ],
+  "prospective": "data/public-top20-prospective-fogitos-v6-2026-11-19",
+  "linux": "results/sketch5-v6-misty-transfers-2026-11-20-v1",
+  "out": "results/local-v6-phase-clock-2026-11-20-v1.json",
+  "analysis": "Include unique cached eligible game IDs across named manifests. Compare mean charged seconds per own turn on turns 1\u20135 and 16\u201320 within each game reaching 20 own turns. Report medians and count signs. Exclude move one separately, split colors, and report other five-turn bands with denominators. Decompose only submitted v6 private timings on Linux. Descriptive clock evidence; no claims about Greek Gift internals or time causing wins."
+}

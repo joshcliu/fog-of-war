@@ -1,0 +1,20 @@
+{
+  "name": "Fogitos Compiled Reach RC1",
+  "parent": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d",
+  "mechanism": "Compile each ordered root forest to a depth-first arithmetic schedule once per topology. Preserve original action, child, root, and float reduction order; merge by native information set and action key. Run forward reaches, original postorder values/regrets, and sparse per-infoset commits. Cache only topology; read each current leaf value, strategy, perspective, weight and action statistic fresh every pass. Invalidate on reset, linking or expanding nodes including other game types. Duplicate paths/roots remain separate arithmetic visits.",
+  "rationale": "Across eight held-aside recorded subgames, just 44–101 information sets have expanded actions among 804–2536 allocated IDs. Packed Reach RC1 changed per-pass representation and reached only 1.065x. This approach amortizes traversal construction across solver iterations on stable trees.",
+  "qualification": "Dedicated dynamic mutation qualification against original Linux release: reset, relink parent without adding nodes, cross-root duplicate ordering, weight and perspective change, leaf reseeding, invalid mixed menus and recovery. Exact parity on 216 oracle checks, 6 rejection cases and eight disjoint archived chess graph files; compare action stats and readouts after 1, 8 and 64 rounds. Four alternating timed trials per graph of 300 full-width rounds under single CPU affinity. Threshold median >=1.20x, >=6/8 faster, worst >=0.90x. Opening launch parity check for legal moves and actual work. Do not send a failed systems candidate to matches.",
+  "strength": "If qualification passes, run four safety games plus 24 paired-color fresh 180+2 games per comparator against Auxiliary Recovery and opening-only Misty, >=15 points in each with zero forfeits, clean provenance/clocks and startup. Next step conditional direct frozen-release validation and independent replication, no automatic upload.",
+  "seeds": {
+    "preflight": 115700001,
+    "safety": [
+      115710001,
+      115710101
+    ],
+    "normal": [
+      115720001,
+      115720101
+    ]
+  },
+  "resources": "Build once in Sketch5 compute/source lock; serial alternating timings pinned to same core; use maximum useful parallel games, up to 24 four-logical-CPU lanes according to the host. Statistical and human review distinguishes hot fixed-graph speed from whole-game strength."
+}

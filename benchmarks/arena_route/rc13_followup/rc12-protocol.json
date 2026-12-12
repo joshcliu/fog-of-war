@@ -1,0 +1,36 @@
+{
+  "id": "rc12-private-field-20261129-v1",
+  "candidate": "v11-rc12",
+  "arm": "rc12",
+  "maxLanes": 10,
+  "clock": [
+    180,
+    2
+  ],
+  "packages": {
+    "v11-rc12": "0644b9e621e7d5cf0b5671d6848e079977fc572a952f68a3e791f52041c735f6",
+    "v10-rc19": "66d5a0bff1896b72e1ae133add16dc5d975c4fcb5f8194386beae478d0fdf9d9",
+    "v9-rc3": "2087562aedde03aea2b7232d6a5176d5c13faa213bc4f23e7c61a8873efa2a56",
+    "v8-rc2": "8fee449a4e142900e64a89a330d42280c55298253c64438e41ca2d2c7d7c5f61"
+  },
+  "opponents": {
+    "v10-rc19": {
+      "pairs": 100,
+      "seed": 3217300001
+    },
+    "v9-rc3": {
+      "pairs": 50,
+      "seed": 3217400001
+    },
+    "v8-rc2": {
+      "pairs": 50,
+      "seed": 3217500001
+    }
+  },
+  "reason": "Session handoff: RC12 has never played a packaged field test. Measure engine-weighted belief and repair without the RC13 attack credit. Freeze as a matched reference for later attack experiments.",
+  "qualification": "Already zip-qualified frozen releases; require each archive SHA-256, embedded manifest and every installed file match. Use the natural starting position with the same seeds in both seat swaps. Only private views enter play. No modification to a release.",
+  "stopping": "All scheduled games once. Record every forfeit. Stop new starts upon an infrastructure error; do not reroll. No early selection. No promotion from this attribution study.",
+  "reading": "Report paired points, W/D/L, color, failures against each separate baseline. The mission seeks 70% game points against v10 and transfer to v9/v8. Historical v10 point estimates 64.2%/73.2% against v9/v8.",
+  "resource": "Research node 1 only, 2 physical cores plus SMT per lane, 8GiB per process, dynamically admit up to ten lanes; leave all inherited runs and their pinned CPUs alone.",
+  "runnerSha256": "80a41197a99ae47f9d392f669c3bcf8358ee298f9f240fac6b985bff207789e2"
+}

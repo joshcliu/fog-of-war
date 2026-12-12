@@ -1,0 +1,241 @@
+{
+  "id": "macos-misty-resilience-diagnostic-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-03T18:33:34.213519+00:00",
+  "output": "results/macos-misty-resilience-diagnostic-2026-11-03-v1",
+  "manifest": "results/macos-misty-descendant-diagnostic-2026-11-03-v1/runtime-manifest.json",
+  "hypotheses": [
+    "Private emergency scorer repairs avoidable visible-threat and promotion choices.",
+    "Evidence-only guard arbitration rejects dominated or weakly supported overrides.",
+    "An independent 4096-world cursor can retain full-history witnesses when the recorded main belief was exhausted."
+  ],
+  "flags": [
+    "--private-emergency",
+    "--evidence-guard",
+    "--shadow-belief"
+  ],
+  "parent": "frozen idle-budget Misty; all defaults unchanged",
+  "wallSeconds": 360,
+  "resources": {
+    "platform": "macOS arm64",
+    "concurrency": 1,
+    "nice": 10,
+    "aggregateRssGiB": 6,
+    "rayonThreads": 4,
+    "gpus": 0,
+    "computeLock": "benchmarks/compute_slot.py"
+  },
+  "budgets": {
+    "turn": "unchanged adaptive cap 5s",
+    "emergencySeconds": ".02s maximum and .02 of allowance",
+    "shadowSeconds": ".10s maximum and .05 of allowance, charged before main update",
+    "beliefCapacity": 262144,
+    "shadowCapacity": 4096,
+    "roots": 32,
+    "nodeCap": 8192
+  },
+  "guard": {
+    "wilsonZ": 2.576,
+    "minimumLowerModeledRisk": 0.1,
+    "requireDisjointIntervals": true,
+    "valueBand": 0.2,
+    "realWorldProbabilityClaim": false
+  },
+  "attempts": [
+    {
+      "id": "regressions",
+      "script": "benchmarks/misty_resilience/checks.py",
+      "args": [
+        "--mode",
+        "checks",
+        "--seed",
+        "1674101"
+      ],
+      "timeoutSeconds": 40
+    },
+    {
+      "id": "emergency-review",
+      "script": "benchmarks/misty_resilience/checks.py",
+      "args": [
+        "--mode",
+        "replay",
+        "--seed",
+        "1674102"
+      ],
+      "timeoutSeconds": 40
+    },
+    {
+      "id": "parent",
+      "script": "benchmarks/misty_resilience/probe.py",
+      "args": [
+        "--arm",
+        "parent",
+        "--mode",
+        "normal",
+        "--case",
+        "benchmarks/misty_uci/private_cases/1151101-black-development.json",
+        "--seed",
+        "1674201",
+        "--stockfish",
+        "@STOCKFISH"
+      ],
+      "timeoutSeconds": 45
+    },
+    {
+      "id": "off",
+      "script": "benchmarks/misty_resilience/probe.py",
+      "args": [
+        "--arm",
+        "off",
+        "--mode",
+        "normal",
+        "--case",
+        "benchmarks/misty_uci/private_cases/1151101-black-development.json",
+        "--seed",
+        "1674201",
+        "--stockfish",
+        "@STOCKFISH"
+      ],
+      "timeoutSeconds": 45
+    },
+    {
+      "id": "emergency",
+      "script": "benchmarks/misty_resilience/probe.py",
+      "args": [
+        "--arm",
+        "emergency",
+        "--mode",
+        "normal",
+        "--case",
+        "benchmarks/misty_uci/private_cases/1151101-black-development.json",
+        "--seed",
+        "1674203",
+        "--stockfish",
+        "@STOCKFISH"
+      ],
+      "timeoutSeconds": 45
+    },
+    {
+      "id": "guard",
+      "script": "benchmarks/misty_resilience/probe.py",
+      "args": [
+        "--arm",
+        "guard",
+        "--mode",
+        "normal",
+        "--case",
+        "benchmarks/misty_uci/private_cases/1151101-black-development.json",
+        "--seed",
+        "1674204",
+        "--stockfish",
+        "@STOCKFISH"
+      ],
+      "timeoutSeconds": 45
+    },
+    {
+      "id": "shadow-empty-main",
+      "script": "benchmarks/misty_resilience/probe.py",
+      "args": [
+        "--arm",
+        "shadow",
+        "--mode",
+        "empty-main",
+        "--case",
+        "benchmarks/misty_uci/private_cases/1151101-black-development.json",
+        "--seed",
+        "1674205",
+        "--stockfish",
+        "@STOCKFISH"
+      ],
+      "timeoutSeconds": 45
+    },
+    {
+      "id": "combined",
+      "script": "benchmarks/misty_resilience/probe.py",
+      "args": [
+        "--arm",
+        "combined",
+        "--mode",
+        "normal",
+        "--case",
+        "benchmarks/misty_uci/private_cases/1151101-black-development.json",
+        "--seed",
+        "1674206",
+        "--stockfish",
+        "@STOCKFISH"
+      ],
+      "timeoutSeconds": 45
+    },
+    {
+      "id": "combined-deadline",
+      "script": "benchmarks/misty_resilience/probe.py",
+      "args": [
+        "--arm",
+        "combined",
+        "--mode",
+        "deadline",
+        "--case",
+        "benchmarks/misty_uci/private_cases/1151101-black-development.json",
+        "--seed",
+        "1674207",
+        "--stockfish",
+        "@STOCKFISH"
+      ],
+      "timeoutSeconds": 45
+    },
+    {
+      "id": "shadow-history",
+      "script": "benchmarks/misty_resilience/shadow_probe.py",
+      "args": [
+        "--cases",
+        "benchmarks/misty_resilience/private-history-cases.json",
+        "--seed",
+        "1674301"
+      ],
+      "timeoutSeconds": 60
+    }
+  ],
+  "selectionRule": "All integrity/regression/controller and flag-off parity checks pass. All81 known emergency turns legal and fully scored within50ms; three named failures corrected. Shadow requires at least one of the two predeclared histories with current full-history support at target before proceeding to a Linux shadow gate. No counterfactual wins or strength inference.",
+  "stoppingRule": "Preserve first failed process or infrastructure error; no reroll. Shadow mechanism failure rejects shadow only; do not combine it into strength tests. New version required for repairs.",
+  "gamesAuthorized": false,
+  "strengthEvidence": false,
+  "linuxPreflightPassed": false,
+  "expectedFilesSha256": {
+    "benchmarks/misty_resilience/controller.py": "c4a32d3e1024d913982a9693e242fa6ed03b36053e50b05bd03a0030228a7757",
+    "benchmarks/misty_resilience/adapter.py": "25d0c1fd1cb8bc7d36132e93d57796a9d03ed34cf4875cdfb0124c9023f4a2ac",
+    "benchmarks/misty_resilience/checks.py": "71683757ad76ddc068732cb6e374f986b7d02072529439a0ebc26a30f7cda44b",
+    "benchmarks/misty_resilience/diagnostic.py": "104adba027547c103655bd15187a1522bcef9824bdd48de5e90cbfdb110d6d64",
+    "benchmarks/misty_resilience/emergency.py": "b0307fe77ed07bf8e3f412b07e1d91b6bbf9b58bff836c3387799114c29b26b1",
+    "benchmarks/misty_resilience/probe.py": "7b0b7e550989e3b32e7c86300b5422da59de9a158beea139fe154e17091bba1a",
+    "benchmarks/misty_resilience/guard.py": "5d86d9af24de3d4cee248bdaa743501019bae9a5536528a04cee686396de4b3e",
+    "benchmarks/misty_resilience/shadow.py": "81d74128e5e99657b09e7a204eecb5a76f6d16b4df77801423c2ce60aedd260f",
+    "benchmarks/misty_resilience/shadow_probe.py": "aff6b06014a54306840474e257bffa1152595c9f9bd163d5c66d7ac45436923f",
+    "benchmarks/misty_resilience/private-history-cases.json": "e2a978442663d41ba08612d92aa2426b4a028084e5fa6495779537b02d71ecab",
+    "benchmarks/misty_idle_budget/policy.py": "cdc9a172245ea334788165497fd0b9f3655bb62b62665fd88ddb978506535484",
+    "benchmarks/misty_idle_budget/adapter.py": "5fbbb474910b391f7e9f391c51b3108cf5cd477f6a74198eca826041000a8d13",
+    "benchmarks/misty_deadline_contract/adapter.py": "f3f624014e7e28fb3f676210ba93797a91346d7f1f62abe3fae9beb456702d60",
+    "benchmarks/misty_bridge/adapter.py": "20eae2f1fd85493b54b1730cdd320b99ed4b3531d3aae91aed779c1d34355fec",
+    "benchmarks/misty_resolve_throughout/configuration.py": "26ce922329b5a082466e6f2612a8ecaa9a3d7b205f6950c91fd7f6dc11e6dc6b",
+    "benchmarks/misty_resolve_throughout/adapter.py": "ca76e27191153645fe5402866ed5f30962955aa62a8dd6aa9412bf5ad9ad626b",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/misty_descendant_search/macos_diagnostic.py": "69b2d61e50c09d3a556eb3a8852974c29694e9e6844259dfcd9f778e76a212e3",
+    "benchmarks/misty_belief_rules_audit/redundancy.py": "05151381aa1aeba467439b9c94cc7bf37fccd82c27705cd4daae03b5ec776e15",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/misty_uci/private_cases/1151101-black-development.json": "2782d8060d90a94fb01cbcec4a75fd9feba13e096fb20c85d7f68fe696f33230",
+    "results/macos-misty-descendant-diagnostic-2026-11-03-v1/runtime-manifest.json": "cfdcdcf4e14702cfb031c75cd703acd563222b5e58f831b830739314eb7a13b2",
+    "results/sketch5-misty-idle-budget-games-2026-11-03-v1/frozen-candidate.json": "cf91f5eaa0df8fcbdf8beaf7d34c84cfd32665706f4618e052774f80f3a187df",
+    "results/misty-v1-sixty-review-2026-11-03/review-v1.json": "b86dfa6c8c2b4404483b39b2e85c19fecc682c4f7774aa20ef754a7f222941ac",
+    "results/misty-v1-sixty-review-2026-11-03/selected-private-geometries-v1.json": "34c547ee1da1106fe96c74571ea27bf3768343c1e4980a5740685b0bbe7af5f6",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642103-black/game/1642103-black.json": "9cff16e58544c28bb4111719aabc2ae89205f01cb1cb14990cb62472ec753854",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642105-white/game/1642105-white.json": "bdfc114fc387b719b41b1dbfd3075a2cb632c1980e9f5b90d2c94ada8cfc6018",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642106-black/game/1642106-black.json": "d8239b4c48ad6839ffccff663bf55e6cfd5eb36700bfe31b087e192efbccb8cb",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642107-black/game/1642107-black.json": "a1b0b15697fe0daa757bee144b88e28d51d5cd1c28a2109d28a896859fa25b95",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642109-black/game/1642109-black.json": "b9601cbc93955b747611c523b65ceb7b82ea6af90eb9ac2af037b91bd1811fad",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642109-white/game/1642109-white.json": "3024e3dd528f6023ff5b83affee8abc8297203ce7e2b3c0cde048f7ba6ad8016",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-auxiliary-1642110-white/game/1642110-white.json": "ce91bb41242ef2f8b76827ab66de2952c127c9956010f2218cd267bf1e0badcd",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643102-black/game/1643102-black.json": "b84fe5cc0645830d296715574e863c290f9cef0ee5f24bcbd95650d6bb8b43bf",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643102-white/game/1643102-white.json": "04e344013c06b30d2885de099c88a0797d1a9420e76563e906968ed3b70ee1de",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643104-white/game/1643104-white.json": "ed1b9ce64654a24d06da6ab931ec040327d95842d5eb8c93d3b8c9f3693565c1",
+    "results/sketch5-misty-v1-opponents-2026-11-03-v1/matches/screen-parent-1643105-white/game/1643105-white.json": "bdd92c880f7cb958d79b899dc1bdfcee89c4a0fc6234c0c024b7da145851cbd0"
+  }
+}

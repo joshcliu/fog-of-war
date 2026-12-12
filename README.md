@@ -1,124 +1,33 @@
-# Fog of War chess research
+# Fogitos
 
-An Obscuro-inspired Fog of War chess bot, a controlled experiment harness, and a
-local replay/experiment viewer for MIT 6.7980. The project asks whether better
-belief maintenance, search allocation, or learned policies improve play under
-partial observability and a real game clock.
+Fogitos plays Fog of War chess in MIT 6.7980. Each side sees only part of the board and wins by capturing the opposing king. Our bot tracks positions compatible with its private observations, samples boards to search, and chooses one move across those possibilities.
 
-**The benchmark remains the frozen native Adaptive bot.** New features are
-isolated, opt-in experiments; none of the recent Linux candidates has earned a
-default promotion. This is a research implementation, not the authors' official
-Obscuro code or a claim of full paper reproduction.
+**Read the [project report (PDF)](output/pdf/fogitos-report.pdf)** for the progression from the random starter through arena v15. **[Download the v14 checkpoint](https://github.com/joshcliu/fog-of-war/releases/download/course-archive-2026-12/fogitos-v12-rc17.zip)** to run the version we restored on December 11. It uses RC17 for both colors. [Arena reactivation receipt](results/arena-route/submitted-v14-rc17/reactivation-20261211.json)
 
-## Start here
-
-| What you want | Read |
+| To explore | Start here |
 | --- | --- |
-| Understand the bot, beliefs, search, and fallbacks | [Architecture](docs/architecture.md) |
-| See what worked, failed, or is still running | [Research status](docs/research-status.md) |
-| Set up, inspect jobs, or contribute code | [Development guide](docs/development.md) |
-| Restore historical sources, replays, and results | [Evidence and artifacts](docs/artifacts.md) |
-| Find detailed reports and papers | [Documentation index](docs/README.md) |
-| Understand benchmark gates and experiment layout | [Benchmark guide](benchmarks/README.md) |
+| How the bot works | [Report source](report/main.tex) and [v14 engine and launcher](submission/arena-v14/) |
+| Which version produced a result | [Arena versions, downloads and hashes](releases/README.md) |
+| What we tested | [Research and results guide](docs/research-status.md) and [benchmark protocols](benchmarks/plans/) |
+| Later release candidates | [Arena experiments](benchmarks/arena_route/) and [release settings](benchmarks/arena_route/release/) |
+| Unsubmitted candidates and design proposals | [Experimental work](experimental/README.md) |
+| Training and evaluation data | [Game corpus and selection rules](data/quality-games-2026-11-23/README.md) |
+| Course starter and third-party engines | [Source credits](docs/provenance.md) |
 
-## Browse the experiments locally
+### Run locally
 
-From the repository root, using standard-library Python 3.10 or newer:
-
-```sh
-# A fresh clone has a compressed evidence archive instead of a populated results/.
-python3 scripts/research_archive.py restore
-python3 scripts/visualize.py
-```
-
-Open [the experiment log](http://127.0.0.1:7980/experiments) or
-[the replay viewer](http://127.0.0.1:7980/). The viewer supports full-board and
-player-private perspectives, stepping through moves, clocks, and bot telemetry.
-It reads saved files; it does not launch experiments or poll SSH. Restored progress
-is a dated snapshot, not a live status signal.
-
-Existing workspace with newer results: do **not** restore over them. The restore
-command refuses conflicting files; use a separate checkout or `--destination`.
-See [artifact instructions](docs/artifacts.md).
-
-## The implementations
-
-| Entry point | Purpose |
-| --- | --- |
-| `run.sh` → `agent/` | Early Python heuristic bot and packaging smoke tests |
-| `run_reference.sh` → native `--mode reference` | Paper-oriented search reconstruction |
-| `run_research.sh` → native `--mode research` | Adaptive controller with clock guards and fallback policy |
-| `reference/`, `research/` | Python reference implementations, native bindings, and research policies |
-| `benchmarks/<idea>/` | Isolated patches, probes, audits, and tests for experimental candidates |
-
-The working `native/` tree contains later opt-in experiments. For an **exact
-benchmark comparison**, use the frozen source/runtime identifiers in the protocol,
-not whichever binary happens to be built from HEAD. Linux incumbent sources are
-archived at `results/sketch5-2026-10-25/incumbent`; the original Mac reference is
-`results/arena-openings-v1`. Their scores and binary hashes are kept separate.
-
-## Run locally or on Sketch5
-
-**Local execution is supported and is Make's default.** On macOS or Linux, install
-Python 3.10+ for tooling, `uv`, Make and a C++17 compiler (Xcode command-line tools
-on macOS; GCC on Linux). The setup target creates a Python 3.14 environment.
+The Makefile runs the development harness. From the repository root, use Python 3.10+, Make and `uv`.
 
 ```sh
-make setup
-make test                     # Python/referee checks; native tests may skip until built
-make reference-setup          # Pinned Stockfish + C++ bot; initial build downloads sources/NNUE
-make test                     # Includes available native integration tests
-make research-match           # Current Adaptive vs capture baseline, one color-balanced pair
-make viewer
-```
-
-For a short local smoke game, not a strength evaluation:
-
-```sh
+make setup PYTHON_VERSION=3.12
+uv pip install --python .venv/bin/python -r requirements-tests.txt
+make test
+make reference-setup
 make research-match SECONDS=0.1 WORLDS=32 MAX_PLIES=40 BASE_TIME=15 INCREMENT=0.1
 ```
 
-**Sketch5 is our shared compute backend**, not a dependency for local use. Add
-`COMPUTE=sketch5 JOB_ID=your-unique-id` to dispatch a build/test/match there:
+The last command plays a short match with the development bot. To run an exact arena checkpoint on Linux, unpack its release ZIP in an empty directory and use its bundled `run.sh` with the referee. It includes the matching models and native executables. [Development and Sketch5 instructions](docs/development.md) · [Arena package format](benchmarks/arena_route/release/SUBMISSION.md)
 
-```sh
-make test COMPUTE=sketch5 JOB_ID=collaborator-check-01
-make remote-status
-make remote-fetch
-```
+### Inspect the experiments
 
-Both paths serialize compute through the repository lock. Do not use `make -j`
-for timed work or run builds beside a match. Close a local casual-play server if
-it owns the slot before starting another local job. Remote sources remain locked
-while a job runs; local edits do not affect that deployed job until uploaded.
-
-Our registered research cohorts continue on Sketch5, with Linux results kept
-separate from local/Mac runs. The [development guide](docs/development.md) covers
-configuration, custom runs and prerequisites. Never rerun historical runners just
-to explore the repo: many allocate fixed seeds and advance through gated stages.
-
-A fresh clone contains source, protocols, tests, viewer assets, and a sharded,
-compressed evidence archive. Executables, virtual environments, credentials,
-large belief dumps, and trained binary weights are excluded. Rebuilding creates a
-new runtime and requires new provenance for comparisons. [Artifact details](docs/artifacts.md).
-
-## Repository map
-
-- `native/`: C++ rules, belief enumeration, evaluator bridge, search, and controller.
-- `agent/`, `reference/`, `research/`: Python bots, bindings, and learning code.
-- `benchmarks/`: experiments, locked protocols, audits, and compact evidence.
-- `scripts/`: setup, remote worker/client, packaging, archive tools, and local servers.
-- `tests/`: Python regression checks; native tests also live beside their C++ code.
-- `viewer/`: replay, experiment dashboard, and casual-play interfaces.
-- `docs/`: architecture, current status, methods, and dated research reports.
-- `vendor/mit-starter/`: unchanged course referee and starter assets.
-- `results/`, `reference/assets/`, `.build/`, `dist/`: generated, ignored work products.
-
-## Attribution and research honesty
-
-Based on [Obscuro](https://arxiv.org/abs/2506.01242), with a pinned Stockfish 14
-engine and the course referee. See [reproduction limits](docs/obscuro-fidelity.md),
-[upstream provenance](docs/provenance.md), and [AI assistance log](AI_USAGE.md).
-Starter assets retain their supplied licenses; this repository does not assert a
-new blanket license. Keep course/private artifacts private unless redistribution
-has been explicitly authorized.
+Run `make repo-audit` to check sources, links and the October evidence archive. Run `make viewer` to open the [local viewer](http://127.0.0.1:7980/) after restoring the evidence you want to browse. The [research guide](docs/research-status.md) explains which files are in Git and which are downloadable.

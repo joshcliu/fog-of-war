@@ -1,0 +1,39 @@
+{
+  "registeredAt": "2026-11-28",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "id": "arena-route-unseen-attack-credit-2026-11-28-v1",
+  "question": "Does crediting positions in which we attack the enemy king with a piece the opponent cannot see win more games against v8?",
+  "rationale": "A king attacked by a piece its owner cannot see is lost on the next move about 25% of the time across the top 30 arena bots and about 40% for v7 and v8. The engine's value gives such positions no credit, and earlier attempts to seek them replaced the searched move at the root from board counts, where a plain count overstates how often the attack is real; they did not help. Here the credit is given inside the search, on each board where the attack is real and unseen, so the weighing over boards is the search's own. v8 defends these attacks as badly as v7, so games against it should show the effect if the mechanism works; arena opponents defend better on average.",
+  "intervention": "Same package in every arm (release/v9-rc5: v9-rc3's settings on the newer worker). base: the package defaults. silent15 and silent30: a position reached by our move in which the enemy king is attacked by pieces of ours that the opponent cannot see has its value raised by 0.15 or 0.30 of the remaining distance to a win.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v9-rc5",
+  "arms": {
+    "base": {
+      "env": {}
+    },
+    "silent15": {
+      "env": {
+        "FOW_LEAF_SILENT": "0.15"
+      }
+    },
+    "silent30": {
+      "env": {
+        "FOW_LEAF_SILENT": "0.30"
+      }
+    }
+  },
+  "opponent": "Release candidate v8-rc2 as submitted (arena v8).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+  "pairsPerArm": 150,
+  "firstSeed": 2716500001,
+  "stoppingRule": "Play all 900 games; arms interleaved by pair.",
+  "reading": "Each credit arm against base on the same pairs with a paired bootstrap interval. Also unseen king attacks delivered per game and how often they won at once, material lead at plies 40 and 60, clocks and failures.",
+  "limits": "One opponent, itself Fogitos and a poor defender of these attacks; the gain against arena opponents would be smaller.",
+  "selection": "The credit is added to the next candidate at the better strength if that arm beats base with an interval above zero; it is left out otherwise."
+}

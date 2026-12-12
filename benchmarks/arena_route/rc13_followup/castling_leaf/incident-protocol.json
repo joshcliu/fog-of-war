@@ -1,0 +1,6 @@
+{
+  "id":"rc13-castling-incident-transcript-20261130-v1",
+  "question":"On the failed game's private transcript, do any current compatible boards still allow White to castle? Does one reconstruction encounter the repaired branch or produce a legal 35th Black move?",
+  "procedure":"Use the Black side's 35 original observation batches and referee banks, its 34 actual own moves and original candidate seed from T2-044-Black. Force four-round prefix searches and the historical own actions, then ask the instrumented repaired worker to search once at decision 35 with its actual T2 settings and bank. The prefix carries the trees it actually builds. It cannot reproduce the original time-limited tree, so an absence of the exception is inconclusive. Count each arm's castling rights in the current private belief, one count per board. Grade final legality using a separate referee file. Run once, no alternate seeds and no contribution to standings. Log observed orthodox terminal leaf uses.",
+  "resources":"One idle leased four-thread Sketch5 lane and 8 GiB per task, independently compiled diagnostic copy of the previously qualified repair. No modifications to the frozen release or other jobs."
+}

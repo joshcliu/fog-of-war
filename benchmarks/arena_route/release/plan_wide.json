@@ -1,0 +1,62 @@
+{
+  "id": "arena-route-wide-roots-2026-11-28-v1",
+  "registeredAt": "2026-11-28",
+  "question": "Against v8-rc2 at the arena clock: does starting each search from many more of the compatible boards (up to 500 or 2,000, all of them when there are fewer) help, alone and with the clock schedule?",
+  "rationale": "In the first 63 games of arena-route-true-board-what-if-2026-11-28-v1 the bot scored 74% when the true board was always among its search boards, 62% when it was added on 30% of moves and 52% otherwise. Without help the true board was among the search boards on 72 to 88% of moves depending on the phase, 62% when 1,000 to 30,000 boards were compatible and 42% above 30,000. The median number of compatible boards in the middle game is about 900, so most searches could start from every compatible board; the search asks for only 32 and tops up no further when the previous tree already supplies that many. Earlier tests of 64 to 256 boards at one second were inconclusive at about 110 games.",
+  "intervention": "Same package in every arm (release/v8-rc12, which values root boards on both engines). wide500 and wide2k raise the number of boards each search asks for from 32 to 500 and 2,000 on every move (at most 512 new boards are drawn per search). bankwide2k adds the clock schedule: search limit (bank - 30) / 20 seconds, at most 8, never below 1, set-up counted, solver off the tree up to 0.25 s. All three wide arms also limit the boards carried over from the previous tree: at most the 2,000 likeliest boards consistent with what we have seen, and half as many (never fewer than 64) of the boards we know to be impossible. In the four-game smoke test without that limit, long searches carried up to 27,000 boards, took 6 to 8 seconds to set up and ran 12 to 25 solver passes. Every arm also reports, without using it, whether the true board was in the belief and among the search boards.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc12",
+  "arms": {
+    "t1": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0"
+      }
+    },
+    "wide500": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_MID": "500",
+        "FOW_SEARCH_MID_TURNS": "999",
+        "FOW_ROOTS_ON_CAP": "2000",
+        "FOW_ROOTS_OFF_RATIO": "0.5"
+      }
+    },
+    "wide2k": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_ROOTS_MID": "2000",
+        "FOW_SEARCH_MID_TURNS": "999",
+        "FOW_ROOTS_ON_CAP": "2000",
+        "FOW_ROOTS_OFF_RATIO": "0.5"
+      }
+    },
+    "bankwide2k": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_ROOTS_MID": "2000",
+        "FOW_SEARCH_MID_TURNS": "999",
+        "FOW_ROOTS_ON_CAP": "2000",
+        "FOW_ROOTS_OFF_RATIO": "0.5"
+      }
+    }
+  },
+  "opponent": "Release candidate v8-rc2 at its submitted settings.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+  "pairsPerArm": 150,
+  "firstSeed": 2714800001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side.",
+  "stoppingRule": "Play all 1,200 games; arms interleaved by pair.",
+  "reading": "Each arm's points with a paired bootstrap interval against t1; share of moves with the true board among the search boards, by belief size; set-up seconds, solver passes and positions expanded per search; seconds per move, lowest clock, forfeits; pawns lost to unseen capturers; material lead at plies 40 and 60; peak memory.",
+  "limits": "Lanes give the thinking bot four hardware threads; the arena gives two cores. One opponent. The wide arms change two things at once against t1 (boards asked for, and the limit on carried boards); arena-route-clock-and-carried-boards-2026-11-28-v1 tests limits on their own."
+}

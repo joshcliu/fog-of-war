@@ -1,0 +1,44 @@
+# Testing open Misty issues on submitted Fogitos v6
+
+Misty's public tracker lists 16 open issues. Nine address engine strength. Submitted Fogitos v6 is the reconstructed Obscuro-based engine with a hard reply deadline and reserve recovery. Its leaf evaluator uses Stockfish 14. [Misty's tracker](https://github.com/brianhliou/misty/issues) · [Submitted checkpoint](submitted-v5-hard-deadline-reserve.md)
+
+| Upstream issue | Relevance to v6 |
+|---|---|
+| [5, stalled leaf expansion](https://github.com/brianhliou/misty/issues/5) and [6, whole-tree solves](https://github.com/brianhliou/misty/issues/6) | Misty's empty scope-restricted selector is specific to its implementation. V6 workers sample paths by reach and exploration; a walk can still terminate at a fresh, terminal or busy node. Conflating those events would give a misleading stall count. |
+| [7, spending the clock](https://github.com/brianhliou/misty/issues/7) | V6 has already undergone a 50-game-per-cell opening-clock and belief-budget comparison. [Timing experiment](v6-belief-and-opening-clocks.md) |
+| [8, convergence](https://github.com/brianhliou/misty/issues/8) | New experiment measuring the full root distribution at three points during normal refinement and banking the remainder on stable turns. |
+| [9, bare-king endings](https://github.com/brianhliou/misty/issues/9) | New incidence and conversion audit on frozen v6 seats. |
+| [10, losing the true board](https://github.com/brianhliou/misty/issues/10) | V6 saves a disjoint sample at overflow and can replay it through the private history. Missing a particular board can still bias a nonempty search. [Reserve](submitted-v5-hard-deadline-reserve.md) · [Selective refresh test](v6-carry-and-private-coverage.md) |
+| [11, Obscuro parity](https://github.com/brianhliou/misty/issues/11) | V6 already carries the tree and prior opponent information-set values, replenishes toward 256 roots and runs concurrent solver and expansion work. [Carry ablation](obscuro-roots-and-carry-2026-11-18.md) |
+| [16, a missed recapture](https://github.com/brianhliou/misty/issues/16) | New depth-four evaluation of root alternatives after losing a nonpawn, when a recapture is legal and at most 32 private boards remain. |
+| [17, equal hidden-history weights](https://github.com/brianhliou/misty/issues/17) | V6 combines group priors, reach and the resolving gadget. Changing prior weights already has a direct v6 comparison. [Prior-weight experiment](v6-resolving-and-common-action-search.md) |
+
+## Live comparison
+
+The two independent changes run against the same frozen opponent in 50 games apiece, with 50 disabled-control games on the same color-swapped seeds at 180+2. Fifty concurrent games are allocated two physical cores and four hardware threads each. Eight 15+1 safety games per arm finished without a forfeit. Eight fixed-work opening decisions matched the frozen binary. [Protocol](../benchmarks/v6_misty_issues_8_16/design.md) · [Safety scores](../results/sketch5-v6-misty-issues-8-16-2026-11-21-v1/safety-summary.json)
+
+**The example in #16.** From the issue's published full-board FEN, our Stockfish 14 evaluator already preferred Black's f7xe6 to Kg8–f8 at depth 1. At depth 4 both scores changed and f7xe6 stayed ahead. On our Black utility scale the two scores went from −0.446 and −0.757 to −0.521 and −0.741. The fixture isolates the evaluator on one compatible board. Misty's report gives quite different results with Stockfish 18 and 19. [Linux fixture](../results/sketch5-v6-misty-issues-8-16-2026-11-21-v1/contract.json) · [Upstream game and engine comparisons](https://github.com/brianhliou/misty/issues/16)
+
+In four independent archived v6 private histories, baseline and depth-four builds agreed on every earlier fixed-work decision. On the target turn between 36 and 396 leaf values changed. Three selected moves were identical. In the fourth, after Black's e5xf4 with seven possible boards, White chose Qe1 with deeper scoring and Qd5 with ordinary evaluation. Both choices declined an immediate recapture. There are no game points attached to these local replay alternatives. [Replay roster](../results/local-v6-misty-recapture-replays-2026-11-21-v1/manifest.json) · [Changed decision](../results/local-v6-misty-recapture-replays-2026-11-21-v1/case-3.json)
+
+**The endgame concern in #9.** On every accepted frozen-v6 turn in two completed 100-game cohorts, the observer inferred remaining enemy material from the player's own captures and checked the count afterward on the referee board. Frozen v6 reached a queen or rook against a lone king twice in the covered-solve cohort and four times in the sibling-score cohort. All six games were wins. This sample supports prioritizing other positions and gives little precision about rare conversion failures. [New 200-game audit](../results/local-v6-misty-bare-king-2026-11-21-v1.json)
+
+**Does an early stability signal survive the rest of the same search?** On the first eight decisions of four archived private histories we recorded when the stability rule would stop, then let that exact search continue for the usual time. The rule fired on six of 32 local timed decisions. All six kept the same leading action and committed that action after settlement. This checks a short opening sample. The Linux head-to-head tests whether the shortened search, including its effect on the tree inherited on subsequent turns, earns game points. [Same-search comparisons](../results/local-v6-misty-8-stability-shadow-2026-11-21-v1/summary.json)
+
+## Completed 180+2 results
+
+| Configuration against submitted v6 | W–D–L | Points | Score as White | Score as Black | Paired 95% interval for difference from control |
+|---|---|---:|---:|---:|---|
+| Disabled control | 20–14–16 | 27/50 | 15/25 | 12/25 | Reference |
+| Stop after a stable policy | 22–3–25 | 23.5/50 | 9.5/25 | 14/25 | −28 to +14 percentage points |
+| Rescore a small-belief recapture | 20–9–21 | 24.5/50 | 15/25 | 9.5/25 | −20 to +10 percentage points |
+
+All 150 full games finished on the board. An independent referee replay checked all moves, arm assignments, the binary named for each seat and all game scores against the published summaries. Four focal final move telemetry rows were missing across the three arms. The referee preserved the moves and their outcomes. Neither treatment reached the 30-point threshold for replication or the checkpoint goal of 37.5 points. The paired intervals include modest gains and losses. [Official scores and telemetry](../results/sketch5-v6-misty-issues-8-16-2026-11-21-v1/match-summary.json) · [Independent replay audit](../results/local-v6-misty-issues-game-review-2026-11-21-v1.json)
+
+The stability rule stopped refinement on 335 of 2,290 logged searched moves, across all 50 games. At the stopping decisions, 82.2 seconds of scheduled refinement remained in total, averaging 1.64 seconds per game. This measures time budget released before worker joins and settling. The observed saving offers limited leverage on a 180+2 clock. The variant drew only three games, against fourteen for control, and lost nine more games than control. These outcomes alone cannot attribute a particular move or draw to an early stop.
+
+The recapture rule changed leaf scores on 58 of 2,325 logged searched turns across 32 games. The engine recaptured on 50/59 eligible private turns; the control recaptured on 45/57 comparable turns in its own games. Those groups reached different positions. White's turn 22 in seed 2243702001 shows how local the change can be. Black played ...Re1, White recaptured from d1 after 94 frontier values changed, and White lost much later at ply 83. In seed 2243702002 White recaptured on e3, with 639 updated leaf values, and won at ply 116. The controlled four-history replay above is the direct evidence for a changed action. [Loss](../results/sketch5-v6-misty-issues-8-16-2026-11-21-v1/match/recapture-2243702001-white/score.json) · [Win](../results/sketch5-v6-misty-issues-8-16-2026-11-21-v1/match/recapture-2243702002-white/score.json)
+
+The issue #5 follow-up reconstructed 16 private positions on Sketch5. Redirecting blocked workers missed both diagnostic thresholds. [Stalled-expansion reconstruction and outcome](v6-blocked-expansion-walks.md)
+
+For issue #17, two previously trained models improved held-out forecasts of immediate queen exposure across 33 eligible decisions from eight distinct private histories. A hindsight-selected opening fork scored 4/8 for the knight recapture and 2/8 for the queen recapture. The outcome comparison forced the two moves with frozen v6 continuing in both arms. A search using the learned prior still needs a prospective playing comparison. [Forecast, controls and paired continuations](v6-forcing-frontier.md#can-private-board-weights-identify-that-risk)

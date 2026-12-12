@@ -1,0 +1,29 @@
+{
+  "checkpoint": "Fogitos Tactical 32",
+  "researchIncumbent": true,
+  "arenaStatus": "Active",
+  "lastVerifiedArenaVersion": 7,
+  "archive": "dist/fogitos-v7-tactical32.zip",
+  "sha256": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258",
+  "sizeBytes": 98984307,
+  "selection": "Explicit owner decision to use Tactical 32 as the research incumbent. The preregistered 120/200 score gate was missed.",
+  "normalMatch": {
+    "opponent": "submitted Fogitos v6",
+    "games": 200,
+    "points": 113,
+    "paired95Percent": [
+      50.0,
+      63.25
+    ],
+    "forfeits": 0,
+    "source": "results/sketch5-v6-tactical-sampler-200-2026-11-21-v1/result.json"
+  },
+  "linuxVerificationStatus": "Passed on the frozen archive",
+  "linuxVerificationProtocol": "benchmarks/plans/sketch5-v7-tactical32-release-2026-11-21-v2.json",
+  "builder": "benchmarks/v6_tactical_sampler/package_release.py",
+  "linuxVerification": "results/sketch5-v7-tactical32-release-2026-11-21-v2/verified.json",
+  "courseNumPyCheck": "results/local-v7-tactical32-release-2026-11-21-v1/numpy-parity.json",
+  "arenaVersion": 7,
+  "receipt": "results/arena-fogitos-v7-submission-2026-11-21/release.json",
+  "verifiedAt": "2026-11-22T03:05:59.964302+00:00"
+}

@@ -155,7 +155,7 @@ struct Recovery {
     size_t size() const {size_t n=0;for(auto& c:checkpoints)n+=c.second->states.size();return n;}
 };
 struct Options {
-    bool adaptive=false,parallel=true,diagnostics=false;
+    bool adaptive=false,parallel=true,diagnostics=false,paper_v2=false;
     bool king_roots=false,king_retention=false;
     bool queen_probe_opening=false;
     // Optional one-move experiments motivated by public arena replays.
@@ -163,7 +163,7 @@ struct Options {
     bool opponent_model=false,model_uniform=false,threat_retention=false,continuations=false;
     bool threat_search=false;
     int rounds=0,recovery_checkpoints=0;
-    size_t worlds=256,capacity=1000000,retained=4096;
+    size_t worlds=256,capacity=1000000,retained=4096,overflow_sample=0;
     uint64_t seed=1;
     double seconds=1.,risk_guard=-1.,continuation_risk_cap=-1.;
     double fog_blend=.15;
@@ -195,6 +195,8 @@ public:
         caution(opt.seed^0xe7037ed1a0b428dbULL),
         fallback(side,rng()),recovery(belief,sampling),model(side,opt.seed^0xa0761d6478bd642fULL) {
         recovery.limit=opt.recovery_checkpoints;
+        belief.overflow_sample=opt.overflow_sample;
+        belief.overflow_seed=opt.seed;
         model.use_policy=!opt.model_uniform;
         for(int i=0;i<2;i++){
             evaluators.push_back(std::make_unique<Evaluator>(opt.engine,mock));
@@ -204,6 +206,7 @@ public:
     }
     void reset_search(){
         search=std::make_unique<Search>(side,recall,evaluators,rng,options.worlds);
+        search->paper_v2=options.paper_v2;
         search->king_sampling=options.king_roots;
         search->threat_search=options.threat_search;
         search->opponent_weights=options.opponent_model?&model.weights:nullptr;
@@ -412,6 +415,11 @@ public:
         add_metrics();return move;
     }
     void add_metrics(){
+        if(options.overflow_sample){
+            last_metrics.set("overflowSampleLimit",options.overflow_sample);
+            last_metrics.set("overflowUpdates",belief.overflow_updates);
+            last_metrics.flag("approximateBelief",belief.overflow_updates>0);
+        }
         last_metrics.set("beliefPeak",peak);uint64_t calls=0,castles=0;
         for(auto& e:evaluators){calls+=e->calls;castles+=e->castle_fallbacks;}
         last_metrics.set("stockfishCalls",calls);last_metrics.set("castlingEvalFallbacks",castles);

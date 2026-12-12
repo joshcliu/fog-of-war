@@ -1,0 +1,53 @@
+{
+  "id": "macos-misty-reachability-preflight-v1",
+  "stage": "build",
+  "status": "registered",
+  "registeredAt": "2026-11-03T21:40:41.073520+00:00",
+  "output": "results/macos-misty-reachability-preflight-2026-11-03-v1",
+  "build": ".build/misty-reachability-v1",
+  "crate": ".build/misty-macos-descendant-diagnostic-v1/source/fow_rust",
+  "manifest": "results/macos-misty-descendant-diagnostic-2026-11-03-v1/runtime-manifest.json",
+  "wallSeconds": 900,
+  "seed": 1711001,
+  "hypothesis": "When reconstructing already-observed history, necessary opponent-piece reachability to subsequent private sightings can rule out impossible partial branches before expensive full suffix enumeration. All constraints lie inside the current decision prefix.",
+  "gate": "Original seven DFS regression groups pass; disabled, enabled and single-step enabled enumeration yield identical exhaustive FEN sets on 31 tiny private histories; official move reachability covers promotion, castling and en passant; append/revalidation and zero-time checks pass; a two-knight-origin example prunes at least one impossible root and uses fewer transitions without changing witnesses.",
+  "resources": {
+    "computeLock": "benchmarks/compute_slot.py",
+    "nice": 10,
+    "buildJobs": 2,
+    "concurrency": 1,
+    "aggregateRssGiB": 6,
+    "gpus": 0
+  },
+  "stoppingRule": "Stop on first build, exact-set, source, memory or elapsed failure. Keep artifacts; repair requires new version/output and fresh validation seed. No games automatically.",
+  "limits": {
+    "reachabilityHorizonOpponentMoves": 4,
+    "unknownObstacles": "ignored",
+    "waitingAllowed": true,
+    "promotionRoles": "N,B,R,Q",
+    "castling": "optimistic horizontal king jump even without rights; rook displacement covered by unobstructed rook moves",
+    "filter": "Existence of at least one reachable source piece for each later visible opponent role/square; no probability weights, no distinct-piece matching.",
+    "defaultEnabled": false
+  },
+  "hashes": {
+    ".build/misty-macos-descendant-diagnostic-v1/source/fow_rust/Cargo.lock": "abc4b1d1b861f08a84162ea0130e69df5f79bfe6d8ebaeed5bf6efac178fb044",
+    ".build/misty-macos-descendant-diagnostic-v1/source/fow_rust/Cargo.toml": "b6a6757775ad56c4bbd251a791e6c61117d1103a362dff287c088cb5c8310983",
+    ".build/misty-macos-descendant-diagnostic-v1/source/fow_rust/pyproject.toml": "1a59ec2445e860de7e682910a23baf1fa7034229359f520ac408de01d39f22a5",
+    ".build/misty-macos-descendant-diagnostic-v1/source/fow_rust/src/bounded.rs": "b2c040e7a8fdab0dd5afba4b3b71a04fc29edf06ab8a15f79802f37f38e36401",
+    ".build/misty-macos-descendant-diagnostic-v1/source/fow_rust/src/king_risk.rs": "6e0b2a9e9f80f544aad8b9fd00cf490e814d50e6ee6c2dc662a8c7d770f25646",
+    ".build/misty-macos-descendant-diagnostic-v1/source/fow_rust/src/lib.rs": "0b3c888913e7737d290ca730b0611545aabd1a446de4ad663e3cf31dce34b0a5",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/misty_bridge/adapter.py": "20eae2f1fd85493b54b1730cdd320b99ed4b3531d3aae91aed779c1d34355fec",
+    "benchmarks/misty_deadline_contract/adapter.py": "f3f624014e7e28fb3f676210ba93797a91346d7f1f62abe3fae9beb456702d60",
+    "benchmarks/misty_descendant_search/macos_diagnostic.py": "69b2d61e50c09d3a556eb3a8852974c29694e9e6844259dfcd9f778e76a212e3",
+    "benchmarks/misty_dfs_replay/checks.py": "a040c230056e893e5a31ff652254fb03d4ee00d8bc77360cf87083e62bde7a1b",
+    "benchmarks/misty_dfs_replay/cursor.rs": "c2747b0c71f1cfb2ab331fa0a755523cbf9ce2a2335d6784f295f5ca97d51663",
+    "benchmarks/misty_dfs_replay/native.py": "86461d45dc881c6c17ffe556149f4608f3df9c5f392a23a3a4d65c442c27309c",
+    "benchmarks/misty_dfs_replay/run.py": "a67d2330e0566f002751a306ea8f099bd00ac85d847403cd67aeccaff05789d2",
+    "benchmarks/misty_reachability/build.py": "a1f450e8d5c24c629c97727d3cf2e95409c4968ab623fa7f2e1210c081714a72",
+    "benchmarks/misty_reachability/checks.py": "55846a37fbbfd98e4b3a0738d2b78440b9ea6385acb2500f8d88638d3c4446f6",
+    "benchmarks/misty_reachability/cursor.rs": "f157048e65b0faa664ad30f0e76f127ace0d19c52a3da2f8ec3eb551e56e3fbf",
+    "benchmarks/misty_reachability/local.py": "89323368335bcf1273c0fe13c4d4cb6ad5764d7531ff2c4b84d068245634d58d",
+    "benchmarks/misty_reachability/reach.rs": "ec6caeebdf64124b97f00f1623d7e85cc935a0043318f7704e4e1a6d7985e5d3"
+  }
+}

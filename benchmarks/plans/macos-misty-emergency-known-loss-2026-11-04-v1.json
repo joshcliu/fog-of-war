@@ -1,0 +1,41 @@
+{
+  "id": "macos-misty-emergency-known-loss-2026-11-04-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-04T23:01:07.382317+00:00",
+  "manifest": "results/macos-misty-descendant-diagnostic-2026-11-03-v1/runtime-manifest.json",
+  "output": "results/macos-misty-emergency-known-loss-2026-11-04-v1",
+  "replay": "results/sketch5-misty-seed-once-2026-11-04-v3/seed-screen-2404101-black/game/2404101-black.json",
+  "metrics": "results/sketch5-misty-seed-once-2026-11-04-v3/seed-screen-2404101-black/game/2404101-black-metrics.jsonl",
+  "side": "black",
+  "ply": 89,
+  "wallSeconds": 60,
+  "hypothesis": "Determine whether the existing private-emergency policy actually avoids the visible-queen loss on this known recorded prefix, rather than assuming a richer fallback saves it.",
+  "selectionRule": "Unchanged emergency.choose, full private prefix and last12 own recorded moves, existing20ms-or2%turn budget; seal before full-board one-ply audit. No feature tuning or candidate selection.",
+  "stoppingRule": "Stop and preserve any error; no game or alternative-seed rerun. Either tactical outcome is informative.",
+  "resources": {
+    "compute": "local selected",
+    "computeLock": true,
+    "nice": 10,
+    "maxRssGiB": 6,
+    "gpus": 0,
+    "concurrency": 1
+  },
+  "knownDevelopmentCase": true,
+  "newGames": 0,
+  "strengthEvidence": false,
+  "hashes": {
+    "results/sketch5-misty-seed-once-2026-11-04-v3/seed-screen-2404101-black/game/2404101-black.json": "e21989149c555fa460a0bbdd3d9be5275ee70dc555f52333d6978f6eacd10d4a",
+    "results/sketch5-misty-seed-once-2026-11-04-v3/seed-screen-2404101-black/game/2404101-black-metrics.jsonl": "406f210b2a3c3b0c1db44c2b4030b0b6ff27b986f92566d5f8f99f60c50ddc29",
+    "results/macos-misty-descendant-diagnostic-2026-11-03-v1/runtime-manifest.json": "cfdcdcf4e14702cfb031c75cd703acd563222b5e58f831b830739314eb7a13b2",
+    "benchmarks/misty_resilience/known_loss_probe.py": "f14fe68a2700c47f455651ca060e0d738380acfc4116fbf018674f7b699b1ebb",
+    "benchmarks/misty_resilience/emergency.py": "b0307fe77ed07bf8e3f412b07e1d91b6bbf9b58bff836c3387799114c29b26b1",
+    "benchmarks/misty_bridge/adapter.py": "20eae2f1fd85493b54b1730cdd320b99ed4b3531d3aae91aed779c1d34355fec",
+    "benchmarks/misty_belief_rules_audit/redundancy.py": "05151381aa1aeba467439b9c94cc7bf37fccd82c27705cd4daae03b5ec776e15",
+    "benchmarks/misty_reachability/local.py": "89323368335bcf1273c0fe13c4d4cb6ad5764d7531ff2c4b84d068245634d58d",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/misty_descendant_search/macos_diagnostic.py": "69b2d61e50c09d3a556eb3a8852974c29694e9e6844259dfcd9f778e76a212e3",
+    "benchmarks/misty_bridge/install.py": "10580331435c9bacc5848f20a1ebdc0b0c698b7a055a7cad6ad182d72d044c78",
+    "benchmarks/misty_system_allocator/build.py": "56d3a5f23aadcfea2821e46aead2a9a75477f8862d0bbc81cca2fd717e5c254e",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be"
+  }
+}

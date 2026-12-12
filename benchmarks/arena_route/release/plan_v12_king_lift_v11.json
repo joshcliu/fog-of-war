@@ -1,0 +1,53 @@
+{
+ "registeredAt": "2026-12-06",
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-base14",
+ "id": "arena-route-v12-king-lift-what-if-2026-12-06-v1",
+ "question": "What-if against submitted v11 (rc12c): how much of the value of a sharper belief is the opponent king's square alone? If the search is told only where the king stands (not the rest of the board), how far up the truth-lift curve (46.5% unlifted, 61.8% at ten times, 73.2% with the board known) does it get?",
+ "rationale": "Replays of 2026-12-06 (analysis/arena_check_offers.py, arena_king_hazard.py): against the top eleven teams v11 has a blind check on offer in 9.4 of 100 positions and plays it 9.9% of the time, the top teams 7.9 and 21.5%; the top four take 24 to 27% everywhere. v11's king steps onto an unseen attacker 0.52 times per 100 moves against their 0.21. The same counts on the truth-lift what-ifs move with the lift: uptake 12.4% unlifted, 17.5% at a hundred times, 22.8% with the board known; blind checks given 0.92, 1.78, 2.32 per 100 moves; walk-ins 0.42, 0.19, 0.20. So the top teams' profile is our own search with a sharper belief. A blind check needs one fact, the king's square; the whole-board share that the earlier model work was judged by (and moved by hundredths of a nat) may be the wrong yardstick if most of the value sits in that one marginal, which is a far smaller thing to learn. This what-if prices it.",
+ "intervention": "release/v12-base14: worker fast70 (fast69 plus fast_eval/king_lift_install.py), submitted v11's settings (release/settings_v12_base5.json), as in the two truth-lift what-ifs apart from the worker's later, unset options. Every arm: FOW_POSTERIOR_ROOTS=warm and FOW_TRUTH_SHARE=0 (the runner keeps the truth file; the search reports truthKingShare, the belief's weight share on the king's true square). Arm K1: nothing else (control). Arms K3, K10, KK: FOW_TRUTH_KING=3, 10, 1000000: every board of the belief with the opponent king on its true square counts that many times when the roots are drawn. The belief itself, the king check and the opponent are unchanged. The lifted arms use information no real bot has; nothing from them can ship.",
+ "arms": {
+  "K1": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_TRUTH_SHARE": "0"
+   }
+  },
+  "K3": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_TRUTH_KING": "3"
+   }
+  },
+  "K10": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_TRUTH_KING": "10"
+   }
+  },
+  "KK": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_TRUTH_KING": "1000000"
+   }
+  }
+ },
+ "opponent": "Submitted v11: release candidate v11-rc12c (castling-repaired v11-rc12 settings).",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc12c",
+ "pairsPerArm": 100,
+ "firstSeed": 2896000001,
+ "stoppingRule": "Play all 800 games; arms interleaved by pair.",
+ "reading": "Per arm: points with a paired bootstrap interval, failures, clocks. Each lifted arm against K1 on shared seeds (study_pairs.py). From the worker's log: truthKingShare by arm and by stage of the game (the control arm's value is what our belief knows today), the share of searches in which the lift acted. From the games: blind checks on offer and taken, blind checks given and walk-ins per 100 moves by arm (arena_check_offers.py, arena_king_hazard.py). Beside it, unpaired, the truth-lift curve (L1 46.5%, L3 56.0%, L10 61.8%, L100 72.5%, LK 73.2%).",
+ "selection": "Nothing is selected: a what-if that decides where model work should aim. KK minus K1 at +10 points or more with its paired interval clear of zero: the king's square carries a large part of the belief's value. Then the next step is offline and local: a model of the king's square fitted on arena replays must beat the belief's present share on the true square (K1's truthKingShare) on held-out games, and it goes into the belief only if K3 or K10 is also +5 or more here (a real model lifts by a small factor, not a million). KK minus K1 under +5 points: the king's square alone is not the lever; closed, and the next what-if asks the same of the men that attack our own king. In between: recorded with the dose response over K3 and K10, not built on.",
+ "limits": "200 games an arm resolve about seven points either way. A factor on the king's square also favours boards that agree with the truth in ways tied to that square (castled or not, the rook beside it), so it prices slightly more than the bare square. It acts only at the root draw and only while the belief holds a board with the king there. The opponent is our own previous build, whose king habits are ours and not the arena's. The host is shared; both bots of a game share a lane."
+}

@@ -1,0 +1,32 @@
+{
+  "id": "macos-native-exchange-portability-admission-2026-11-06-v1",
+  "status": "registered; not dispatched",
+  "registeredAt": "2026-11-06T21:57:50.199600+00:00",
+  "runner": "benchmarks/misty_native_exchange/linux_portability_contracts.py",
+  "output": "results/macos-native-exchange-portability-admission-2026-11-06-v1",
+  "manifest": "results/macos-misty-descendant-diagnostic-2026-11-03-v1/runtime-manifest.json",
+  "wallSeconds": 90,
+  "processSeconds": 60,
+  "hypothesis": "Admission rejects incomplete, failed or inconsistent terminal Mac evidence before any future Linux native-exchange build. No engine execution.",
+  "gate": "Valid complete evidence accepted and all 16 corrupted or ineligible records rejected; 17 checks total. Does not establish Linux functionality or strength.",
+  "scheduling": "Do not dispatch while the native screen or its independent terminal review owns local compute. Only needed if the complete screen passes advancement.",
+  "resources": {
+    "computeSlot": true,
+    "nice": 10,
+    "processTreeRssGiB": 6,
+    "newGames": 0,
+    "engineProcesses": 0,
+    "gpus": 0
+  },
+  "hashes": {
+    "benchmarks/misty_native_exchange/linux_portability_contracts.py": "08de2b2608b8a9311756fcc4ab5b61632566863c058e0e0807d48fd7dffed089",
+    "benchmarks/misty_native_exchange/linux_portability.py": "3bc20e13a230e0b9791339ad5f456b8833e70e5c36da9707af29bf3cf9f9f113",
+    "benchmarks/misty_reachability/local.py": "89323368335bcf1273c0fe13c4d4cb6ad5764d7531ff2c4b84d068245634d58d",
+    "benchmarks/misty_descendant_search/macos_diagnostic.py": "69b2d61e50c09d3a556eb3a8852974c29694e9e6844259dfcd9f778e76a212e3",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/misty_bridge/install.py": "10580331435c9bacc5848f20a1ebdc0b0c698b7a055a7cad6ad182d72d044c78",
+    "benchmarks/misty_system_allocator/build.py": "56d3a5f23aadcfea2821e46aead2a9a75477f8862d0bbc81cca2fd717e5c254e",
+    "scripts/local_study_dispatch.py": "235dc0d41f3c67ef65a3512b932225b3070898f997393e49388959063020c506"
+  },
+  "stoppingRule": "Preserve failed contract results. No automatic Linux dispatch or game launch."
+}

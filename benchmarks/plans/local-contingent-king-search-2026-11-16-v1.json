@@ -1,0 +1,24 @@
+{
+  "id": "local-contingent-king-search-2026-11-16-v1",
+  "output": "results/local-contingent-king-search-2026-11-16-v1",
+  "rationale": "Can deeper king-capture search propose a common plan against all legal defenses on sampled boards, and is the frozen plan executable in the played game?",
+  "ordinary": [
+    "results/local-observation-planner-2026-11-15-v1",
+    "results/local-private-set-ranker-2026-11-16-v1-proposals"
+  ],
+  "enriched": "results/local-private-forcing-attacks-2026-11-15-v1/private-offers.json",
+  "oracle": "results/local-private-forcing-attacks-2026-11-15-v1/forcing.so",
+  "resources": {
+    "host": "local Mac under compute_slot",
+    "workers": 3,
+    "worlds": 4,
+    "seed": 151160918,
+    "depthPlies": 4
+  },
+  "cases": "All ordinary private-plan files in the two cohorts. Separately examine all 66 first tactical offers selected by an archived private rule, retaining cases with at least four distinct compatible live roots. Hash-sort the tactical roots with the fixed seed. The first ordinary world is the archived first planning world.",
+  "controls": "Use all legal first moves. Compare native, all winning moves with a shared follow-up on four boards, and wins on the first board alone. Also record perfect-information upper bound that permits a different continuation for every hidden reply. No heuristic opponent pruning. Repetition counts begin at the sampled root. Retain every completed witness.",
+  "decision": "When the native move has a witness keep it. Otherwise use a proven move with the shortest worst-case horizon then UCI ascending. If none has a witness, keep native. On a new private observation the witness is undefined, count it as uncovered at validation.",
+  "audit": "Seal all policies before reading factual boards. Independently evaluate all positive certificates on every originating world against all replies under the Python referee. Replay the full actual repetition ledger to verify selected new plans, the native comparator and the count of genuinely new forced wins. Reject on any disagreement on the sampled worlds. Archive per-position provenance.",
+  "gate": "Before any strength pilot require at least 3 native overrides across distinct ordinary game seed families that verify as wins on the actual board while native has no forced four-ply win there. Require at least half of ordinary overrides to validate. The selected tactical panel and constructed tests cannot satisfy the gate. A passing study calls for prospective clocks and new seeds. Stop after the two panels, with no threshold rerolls.",
+  "exec": "Local research script only, no runtime flags or checkpoint changes."
+}

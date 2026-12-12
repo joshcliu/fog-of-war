@@ -1,0 +1,15 @@
+{
+  "id": "local-king-location-privacy-2026-11-15-v1",
+  "registeredAt": "2026-11-15T00:10:56.732125+00:00",
+  "output": "results/local-king-location-privacy-2026-11-15-v1",
+  "sourcesFrom": "results/local-hidden-defenses-2026-11-14-v1/protocol.json",
+  "hashes": {
+    "benchmarks/position_leverage/king_location_privacy.py": "91baaece06590056aece3d552e3f66955fb6502d41ee2cb2c4e5d23f0aaabcad",
+    "results/local-hidden-defenses-2026-11-14-v1/protocol.json": "3505f2dc756fe86665aa99992cc66904b322804c9969e13d6cf1096f29fd13c1",
+    "benchmarks/position_leverage/hidden_defenses.py": "bbfb8357a978423a9036725e028b37b04023690a2163a9545cf554a4e3609f7f",
+    "benchmarks/king_information/policy.py": "8ec3161e4b228d474da21af1dd23724674a1ebad20cd3322024a71048807b917",
+    "benchmarks/public_policy/private_stream.py": "7095cbb3627f91dbcc5ab57d6c30085cd85d4a4604115b8efd82baea659b1a8c",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be"
+  },
+  "design": "On two locked 72-game cohorts, compare native with its closest safe alternative by native value. From ply 24, at least one of the two must move the king. For every root in a fixed hash-ordered sample of up to eight of the 4-32 unique private worlds, both moves must be quiet, noncastling and leave our king safe. Group these moves and all Safe quiet king moves in the same starting world by the full resulting enemy view plus legal menu. Count distinct final squares for our king in each group. This gives a lower bound on ambiguity under the explicit move menu even if the enemy knew the full previous board; it is not a calibrated posterior. Take first gain of >=0.5 in mean log2 count ratio per game. Sequester all decisions before scoring them on referee boards. Require at least six distinct seed/opponent families in each cohort and a strict majority of factual location-count improvements in each. Record failures. Only if this supply gate passes, design paired terminal return comparisons versus native and a simple prefer-king-move control. No strength claims from location counts."
+}

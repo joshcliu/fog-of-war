@@ -1,0 +1,15 @@
+{
+  "id": "local-reply-support-2026-11-18-v1",
+  "sources": [
+    "sketch5-fast-material-games-2026-11-18-v1",
+    "sketch5-early-solve-games-2026-11-18-v1"
+  ],
+  "model": "results/local-full-menu-search-fit-2026-11-16-v1/player.json",
+  "seed": 138541129,
+  "phases": [[16, 39], [40, 63], [64, 95]],
+  "sampling": "All 48 normal games of the two 128-root candidates against frozen v5. In each phase pick one candidate turn by hash of study, game and ply from every logged turn including emergencies. No resampling when the selected turn has no usable roots. Report short games, abstentions, terminal branches and unsupported replies. This is a secondary mechanism analysis of previously studied games. Model weights predate the games.",
+  "prediction": "After the played move, use the hypothetical opponent's private view and legal menu on each equally weighted saved root. Use the frozen full-menu model with empty stale memory and an equal-probability legal control. Include terminal as a separate outcome for known king exposure, halfmove and no legal moves. Repetition counters before the root are unavailable. Shuffle roots deterministically and seal nested predictions on up to 8, 32 and all available (at most 128). Save all predictions before reading the replays.",
+  "oracle": "For score decomposition only, reconstruct the actual defender's own private legal menu and view from its archived observations and own moves. Apply exactly the same learned and uniform policies. This privileged diagnostic is unavailable to the live focal player. For terminal turns give both oracle controls the known terminal outcome and also report the live-reply-only comparison.",
+  "metrics": "Exact UCI multiclass Brier (sum of squared errors), top-four coverage, actual move legal on at least one root, and mean root mass supporting the played move. On live replies with more than 32 roots, compare the same-model 32-to-all change, all-to-actual-defender-view change and uniform-to-learned on the actual view. Paired 95% percentile bootstrap of mean position differences clustered by original game seed across colors, 20,000 draws. Distinct estimands, do not add these gains. If the learned actual-view forecast beats actual-view uniform in both cohorts and the 95% lower bound for all-to-actual-view Brier improvement is positive, prioritize better representations of the opponent's private information. A width improvement requires its own positive lower bound. Neither result advances a playing checkpoint.",
+  "resources": "One local compute lock, up to six CPU processes, one numerical library thread each. No change or upload to the running Sketch5 study."
+}

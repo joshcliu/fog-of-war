@@ -1,0 +1,23 @@
+{
+  "id": "rc18-rd8-witness-forks-20261202-v2",
+  "case": "Historical RC12c vs v10, pair 333 White, prior to ply 83",
+  "question": "On the twelve compatible boards where Black cannot capture on d8 from c8, does White earn more terminal points by playing Rd8 than Rg1?",
+  "moves": {"rd8": "d7d8", "rg1": "g6g1"},
+  "choice": "Rg1 was preselected by the independently frozen, no-outcome RC18 infoset utility ranking. The simulated referee never supplies that ranking or a board to either player.",
+  "rankingSHA256": "30bfc24b22c241bd835b7323f3bda01fa9ea8a7e17dbf8387a09bbdc63a81927",
+  "rootTSVSHA256": "8ebaa12994a118dade27b4b9746e7274f13b9aed60069094fdbeb6d035ae58c5",
+  "originalGameSHA256": "05808c11c35e3316c169d12c52802d38ead565ae584fe4be11b90df15d752429",
+  "packages": {"v11-rc18":"b411be6510afc15298455b122cfb0d6e8e65f2633c17af2f84f417ed13cb228d","v10-rc19":"66d5a0bff1896b72e1ae133add16dc5d975c4fcb5f8194386beae478d0fdf9d9"},
+  "paths": "One deterministic legally witnessed full 82-ply path per board, maximizing the shared historical prefix and then using a reproducible tie-break independent of continuation outcomes. The alternate opponent's private view and repetition stack are recomputed down that path. Conclusions are conditional on these paths.",
+  "resource": "Up to sixteen leased initially idle lanes of four logical CPUs; 8 GiB address-space ceiling per process. Two branches sequential on the same lane, prefix searched once then forked. Free resources already held by active studies are excluded.",
+  "seeds": [4160200001,4160200002,4160200003,4160200004,4160200005,4160200006,4160200007,4160200008],
+  "opponentSeedOffset": 1000000,
+  "maxLanes": 16,
+  "armOrderSeed": 332810,
+  "bootstrapSeed": 332820,
+  "prefix": "Both seats receive their own visible board after every ply, their own prior moves and actual archived clock sequence. Timed search reconstructs each player's state. After White's target search the registered moves are forced one at a time on independent clones (same native state/RNG and referee repetitions). Both branches start Black to move with White 75.644234s, Black 75.485486s and +2s per future move.",
+  "checks": "Verify archive, action ranking, root priors and frozen packages by SHA256. Re-execute every witness with the referee, including terminal and repetition checks, all preceding White observations/own moves, both current action legalities and absence of c8xd8. Check release/fork worker fixed-work parity and a same-move twin fixture. For each pair require identical native signatures, clocks and prefix. Log every timeout, illegal reply, crash and incomplete pair; halt new starts for review on failure. Never reroll or substitute.",
+  "primary": "Difference in eventual White points, Rd8 minus Rg1, after weighting the twelve FENs using the archived high-work RC18 prior conditional on no c8 capture, with one aggregate per common seed. Percentile bootstrap over eight seed aggregates (descriptive) and individual seed and board tables. These 12 boards form a census of one information set. No unconditional improvement claim.",
+  "secondary": "Raw points, W/D/L, sign of paired changes, first Black reply, immediate loss to king capturable on that reply, final clocks, forfeits and per-board uncertainty. Show how large the unmeasured danger-board cost would have to be to erase any off-danger gain. Opponent RNG/wall timing and chosen witness add uncertainty.",
+  "stopping": "One predeclared 12 x 8 paired study (192 full continuations); no outcome-based stopping, thresholds, promotions or submissions. Infrastructure or input failure stops for investigation. Report only sealed complete pairs."
+}

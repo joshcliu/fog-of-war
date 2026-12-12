@@ -1,0 +1,20 @@
+{
+  "id": "local-budget-development-review-2026-11-13-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-13T14:07:20.992672+00:00",
+  "runner": "benchmarks/inventory_learning/budget_archive_review.py",
+  "studyProtocol": "benchmarks/plans/sketch5-budget-development-2026-11-13-v2.json",
+  "closedStatus": "results/budget-development-final-status-20261113-v2.json",
+  "output": "results/local-budget-development-review-2026-11-13-v1",
+  "wallSeconds": 600,
+  "scope": "Closed archive integrity and independent statistic reconstruction; no fitting, selection, new score thresholds, or playing integration",
+  "admission": "Run only after exact study supervisor is absent with completed exit0 terminal and all outputs fetched. Reject live, missing, failed or mismatched receipts.",
+  "stoppingRule": "Any failure is preserved; do not rewrite study records, rerun models or relax its gate.",
+  "hashes": {
+    "benchmarks/inventory_learning/budget_archive_review.py": "85fb7a51579de21317648167a1bc7003efb0782f7c67670b99403f29a9b04804",
+    "benchmarks/inventory_learning/archive_review.py": "e0c829fe54e170482fc879acc5bd536301caf9cff59910fc43ed2ba0b20f7ad4",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/plans/sketch5-budget-development-2026-11-13-v2.json": "c284d49bb0ee3eaacf8bd0043939f1877c842a05156f9c199ed0671eb124147f",
+    "benchmarks/plans/sketch5-budget-development-2026-11-13-v1-data.json": "751aca64940505966d3423e33b51fca84d9c49218b05aa1d22b224914649ee08"
+  }
+}

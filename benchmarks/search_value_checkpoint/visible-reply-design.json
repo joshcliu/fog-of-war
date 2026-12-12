@@ -1,0 +1,12 @@
+{
+  "sealedAt": "2026-11-16T20:58:52.016411+00:00",
+  "study": "results/sketch5-search-value-checkpoint-2026-11-16-rc1",
+  "motivation": "In previous games the tested bots never chose a move losing in every one of their privately sampled boards when an alternative existed. A simulator can instead certify a subset of losing moves using only the simulated actor\u2019s own private view.",
+  "data": "Use every candidate ply from 16 in the 72 normal-clock whole games of the combined bot. Mid-run aggregate scores seen before design, no decision records inspected. No fit. Do not use the true board or actual opponent private history to form a reply distribution.",
+  "gate": "No excluded actually-safe action; at most 0.5% of avoidable turns exclude the action actually played; >=25% proportional reduction in true immediate exposure of a uniform reply and paired-color seed bootstrap 95% lower bound positive. This licenses an integrated test, not a stronger player. If the private representation supplies only a subset of moves at an internal tree node, renormalize over that represented menu.",
+  "pins": {
+    "research/visible_reply_prior.py": "e6d61b29857d74c7888f6ebacefb4474ad9df21949059607997386cb6b71a76b",
+    "research/afterstate_geometry.py": "94bf6c637f8fe640911a3987b9aa29fca725f5b8a48de823ce60c228d7da15ec",
+    "benchmarks/search_value_checkpoint/visible_reply_review.py": "c038272b2ac89ae799956a57acc0eb9394bdee22831730962a720c1ed6fcdab5"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "study": "v6-two-core-deadline-live-fork",
+  "stage": "design",
+  "reference": "submitted Fogitos v6",
+  "frozenBrain": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/brain",
+  "forkController": "benchmarks/v6_live_forks/controller.py",
+  "handoff": "benchmarks/v6_provisional_search/decision_pipes.py",
+  "clock": {
+    "startingSeconds": 180,
+    "incrementSeconds": 2,
+    "deadline": "released v6 supervisor cutoff"
+  },
+  "seeds": {
+    "first": 2087305100,
+    "lastInclusive": 2087305199,
+    "secondSeatOffset": 1000000,
+    "lowerSeedWhite": "even base seed",
+    "focalColors": [
+      "white",
+      "black"
+    ]
+  },
+  "enrollment": {
+    "oncePerGame": true,
+    "bankAtMostSeconds": 30,
+    "previousFocalDecision": "search",
+    "previousFocalPositionsAtLeast": 262144,
+    "previousFocalBacklog": 0,
+    "laboratorySnapshotRequiresOpponentQuiescence": true,
+    "chooseBeforeSearchResult": true
+  },
+  "resources": {
+    "physicalCoresPerGame": 2,
+    "opponentOffClockSuspended": true,
+    "helperRetainedCheckpoints": 1,
+    "chargeToClock": [
+      "helper activation",
+      "retaining checkpoint",
+      "enumeration",
+      "search",
+      "pause and publish"
+    ],
+    "excludeEqually": [
+      "laboratory cloning of both seats and referee"
+    ]
+  },
+  "helper": {
+    "initialParents": 1024,
+    "refillBatchParents": 64,
+    "refillCeilingSeconds": 0.6,
+    "reserveForSearchSeconds": 0.4,
+    "searchRoots": 32,
+    "refinementCeilingSeconds": 0.35,
+    "eligibility": "completed current private endpoint and move in the private legal menu",
+    "publishPriority": [
+      "full",
+      "provisional",
+      "standby"
+    ],
+    "reject": [
+      "wrong turn",
+      "wrong consumed transcript digest",
+      "partial frame",
+      "receipt at or after cutoff"
+    ]
+  },
+  "qualification": {
+    "requires": [
+      "independent consumed history digests",
+      "actual sent action consumed by both after two consecutive helper commits",
+      "no compute from either bot or its children on the opponent clock",
+      "helper and active evaluator yield core to primary search",
+      "matching clone receipts, clocks and repetition history",
+      "per-game memory bound and skip helper on insufficient headroom",
+      "referee legality and all failures recorded"
+    ]
+  },
+  "evaluation": {
+    "branchOrder": "alternate by seed",
+    "arms": [
+      "submitted v6",
+      "same v6 plus helper"
+    ],
+    "primary": "mean paired terminal point difference over every enrolled game",
+    "unconditional": "sum of paired differences divided by all 200 screened starts",
+    "record": [
+      "focal and opponent decision sources",
+      "first move divergence and publication times",
+      "net points",
+      "saved focal losses",
+      "new focal losses",
+      "forfeits",
+      "unused or failed helpers",
+      "peak resident memory",
+      "primary delay"
+    ],
+    "advance": {
+      "minDistinctImprovedSeedFamiliesAfterHelperMove": 2,
+      "netPairedPointsStrictlyAbove": 0,
+      "cleanClocksPrivacyMemoryProvenance": true
+    },
+    "stoppingRule": "Close after both focal colors for all 100 families. Too few eligible forks remains inconclusive. A qualifying pilot proceeds to an independent 50-game match."
+  }
+}

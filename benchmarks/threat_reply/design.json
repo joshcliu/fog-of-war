@@ -1,0 +1,18 @@
+{
+  "candidate": "Fogitos Threat Reply RC1",
+  "parent": "Fogitos Tactical Frontier RC1",
+  "basis": "In 13 of the 16 terminal losses with at least one compatible root reporting immediate exposure, the actual move already tied for minimum exposure. Test an earlier native expansion of a forcing line, before an irreversible private decision.",
+  "selection": "Inside each hypothetical board, after expanding an opponent node, consider up to three of its highest-valued nonterminal children within 0.125 of the best mover value, sorted by descending value and then ascending (from,to,promotion,node). If any gives check to our king in this hypothetical position, queue the first for this root. Keep the pending reply until serviced. Every fourth successful native leaf selection in this solve can expand that child, giving the solver all of our legal replies. Stale threats yield the same slot to the original Tactical Frontier. Preserve terminal values, native root decision and other slots.",
+  "information": "No cross-world access for a player move. Scheduling uses simulated boards only. Native solver shares strategies by private information. The rule explores checks regardless of whether the defender sees the attacker. This is not a calibrated opponent model.",
+  "gates": "Qualify turn ownership, signed node values, top-three and value band, quiet/discovered checks, promotion, en passant, castling, terminal exclusions, same-root queue, stale fallback and one-in-four budget. Verify disabled parity with the Tactical Frontier archive and the reproducible Linux package. Eight clean short-clock games before 24 balanced games vs each of v5, Tactical Frontier, Live Belief, Auxiliary Recovery, and Misty Opening. Matched v5 controls against Auxiliary and Misty Opening. Freeze one candidate; no tuning on these seeds. Require >=15/24 vs v5, >=12/24 vs all four other opponents, historical aggregate >= matched v5, attacks actually redirect search in at least 4 normal games, zero forfeits and passing clocks, labels, traces and provenance. Only a pass permits fresh confirmation. Keep all failures and stop on an infrastructure/integrity failure.",
+  "resources": "Sketch5, up to 32 four-logical-CPU game lanes, four startup slots, 8 GiB bot cap. Same 180+2 clocks and 800-ply maximum for all normal games; 30+0.5 safety. Keep frozen artifacts. No arena changes.",
+  "seeds": {
+    "safety": 389710101,
+    "frozen": 389711101,
+    "frontier": 389712101,
+    "live": 389713101,
+    "auxiliary": 389714101,
+    "misty-opening": 389715101
+  },
+  "registeredAt": "2026-11-16T23:33Z"
+}

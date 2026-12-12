@@ -1,0 +1,156 @@
+{
+  "id": "sketch5-public-prior-foundation-2026-11-12-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-12T09:38:10.196960+00:00",
+  "runner": "benchmarks/public_prior/study.py",
+  "output": "results/sketch5-public-prior-foundation-2026-11-12-v1",
+  "protocol": "docs/public-prior-foundation-2026-11-12.md",
+  "resourceProfile": "learning-rss-v1",
+  "python": ".build/misty-system-allocator-v1/venv/bin/python",
+  "learningPython": ".venv-attacker-v1/bin/python",
+  "archive": "results/sketch5-fogitos-v5-release-2026-11-07-v1/fogitos-v5.zip",
+  "payload": "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated",
+  "build": ".build/public-prior-linux-20261112-v1",
+  "rustBase": ".build/misty-5ba2c31-v1",
+  "resources": {
+    "maximumWorkers": 8,
+    "logicalCpusPerLane": 4,
+    "startupSlots": 2,
+    "workerRssGiB": 8,
+    "aggregateRssGiB": 64
+  },
+  "mixture": 0.25,
+  "iterations": 64,
+  "contractSeed": 95200002,
+  "cases": [
+    {
+      "id": "ur0u9dqw",
+      "replay": "data/public-top20-2026-11-12-v1/replays/ur0u9dqw.json",
+      "group": "mrxrpvsn",
+      "sha256": "91965ee00913fcc63de61574720d2e46ecb69d208c6bc4e5c5b7ca5e74a4dd2c",
+      "ply": 24,
+      "side": "white",
+      "seed": 95210001
+    },
+    {
+      "id": "8h7g6vqf",
+      "replay": "data/public-top20-2026-11-12-v1/replays/8h7g6vqf.json",
+      "group": "8h7g6vqf",
+      "sha256": "97a1e1ebb1b46fef8bfa8da3fa744f1f0324c1671004bbcf396e0951155020a8",
+      "ply": 25,
+      "side": "black",
+      "seed": 95210002
+    },
+    {
+      "id": "2f7o4cl4",
+      "replay": "data/public-top20-2026-11-12-v1/replays/2f7o4cl4.json",
+      "group": "2f7o4cl4",
+      "sha256": "c09cdc074afe4dc03b0612496c6dc21e3dc7010af8660f895c37fd6a4d813016",
+      "ply": 40,
+      "side": "white",
+      "seed": 95210003
+    },
+    {
+      "id": "ge1jtihg",
+      "replay": "data/public-top20-2026-11-12-v1/replays/ge1jtihg.json",
+      "group": "ge1jtihg",
+      "sha256": "228ca9f7af634e9273572dc5f6c1ed48cb7781ccb62c7b2423d1b2b09a83de55",
+      "ply": 41,
+      "side": "black",
+      "seed": 95210004
+    },
+    {
+      "id": "xnftbsov",
+      "replay": "data/public-top20-2026-11-12-v1/replays/xnftbsov.json",
+      "group": "x0itplql",
+      "sha256": "826809ebdd6b289472ba51a635c07e7adfb90965ee1db6479e568deca8c1b80a",
+      "ply": 64,
+      "side": "white",
+      "seed": 95210005
+    },
+    {
+      "id": "vnsck2fg",
+      "replay": "data/public-top20-2026-11-12-v1/replays/vnsck2fg.json",
+      "group": "iy4g0anz",
+      "sha256": "c892223b8b791cfd62aa91754502651f4393ec68e1fe11ee19a05b0200f89893",
+      "ply": 65,
+      "side": "black",
+      "seed": 95210006
+    },
+    {
+      "id": "ibmd9ick",
+      "replay": "data/public-top20-2026-11-12-v1/replays/ibmd9ick.json",
+      "group": "1ep9dodk",
+      "sha256": "29d984625628d547db1955fc668cf889c496613c76dc98144b1021731b53df80",
+      "ply": 96,
+      "side": "white",
+      "seed": 95210007
+    },
+    {
+      "id": "lu61sse0",
+      "replay": "data/public-top20-2026-11-12-v1/replays/lu61sse0.json",
+      "group": "b5flyy9r",
+      "sha256": "52ad2c7107e3b490cdb7b95fb954bcad8e546ca564392ec996594fe2646330ba",
+      "ply": 97,
+      "side": "black",
+      "seed": 95210008
+    }
+  ],
+  "models": [
+    {
+      "seed": 95110001,
+      "path": "results/sketch5-public-policy-model-2026-11-12-v1/current-95110001/epoch-36.pt",
+      "sha256": "9f8d82607d6be464f19a183c181adc70f5c3282a5aa1a501e61ed625c59f763b"
+    },
+    {
+      "seed": 95110002,
+      "path": "results/sketch5-public-policy-model-2026-11-12-v1/current-95110002/epoch-38.pt",
+      "sha256": "19beb90e8c53f7b751e4752c04c8edc2afe8d63f2dd40685cd4e1caa296827a1"
+    }
+  ],
+  "wallSeconds": 7200,
+  "hashes": {
+    "benchmarks/belief_value/data.py": "29c91cc6d1fe788b2798f50a28368eb8ad40fb53f3b9dcfcd370a2f3d67df2f1",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/continuation_value/study_v3.py": "d265039dcf3edc0be1325fb77266920496fa392bef35dd802a44363c77b217df",
+    "benchmarks/misty_thp/launch.py": "0b23eca5763ffe0f8e3f1cf2e25b925b3aa982a0a8e64998f00096789bb3e3b3",
+    "benchmarks/public_policy/learning_data.py": "841c33f58548c1939b2444981b4eadd215af433e82dede768eb52a21c538742c",
+    "benchmarks/public_policy/learning_model.py": "cfb2fd1a5d86e86c7a0df9899f6680993473f93f70c070d720645fed5f8441a2",
+    "benchmarks/public_policy/private_stream.py": "7095cbb3627f91dbcc5ab57d6c30085cd85d4a4604115b8efd82baea659b1a8c",
+    "benchmarks/public_prior/build.py": "c826db801fa27af3468f52635bd6b8d07f8194c9621618af19f6da343a2f026d",
+    "benchmarks/public_prior/contracts.py": "06dcc72cab095c02cec428fb89611ba8e259d0129fcf9f02b2529f8815dfec36",
+    "benchmarks/public_prior/exploration.rs.inc": "763e0597f115bbc08879440650de3209464cbacc33e4e24fd2a605c117217461",
+    "benchmarks/public_prior/export.py": "93003e66c617cb666e39659df8b03642640ddd959dd741cf0055735fa5be1229",
+    "benchmarks/public_prior/features.py": "72ae5f665b3186fa4521271c8a4cc46d837816b7236301aa4b62a4bf9bb95a68",
+    "benchmarks/public_prior/inference.py": "0a71cbe0e43cdd3bccdee6e7eb6a786f06e471cf21ece938b331816e8e963ba5",
+    "benchmarks/public_prior/probe.py": "66cdc874a010d9b8e86383b8ea42e6acfe346ac3b09742b94df672d40739a50b",
+    "benchmarks/public_prior/register.py": "6459e242e0489bad070c971638a3b20ea8d35364bf0bbcbcd2d8be58e6a84b09",
+    "benchmarks/public_prior/study.py": "bef3c2d6b960ba555ccf65ed5cc83dc82b3940deffbeb681cfe0b03a54d82977",
+    "data/public-top20-2026-11-12-v1/replays/2f7o4cl4.json": "c09cdc074afe4dc03b0612496c6dc21e3dc7010af8660f895c37fd6a4d813016",
+    "data/public-top20-2026-11-12-v1/replays/8h7g6vqf.json": "97a1e1ebb1b46fef8bfa8da3fa744f1f0324c1671004bbcf396e0951155020a8",
+    "data/public-top20-2026-11-12-v1/replays/ge1jtihg.json": "228ca9f7af634e9273572dc5f6c1ed48cb7781ccb62c7b2423d1b2b09a83de55",
+    "data/public-top20-2026-11-12-v1/replays/ibmd9ick.json": "29d984625628d547db1955fc668cf889c496613c76dc98144b1021731b53df80",
+    "data/public-top20-2026-11-12-v1/replays/lu61sse0.json": "52ad2c7107e3b490cdb7b95fb954bcad8e546ca564392ec996594fe2646330ba",
+    "data/public-top20-2026-11-12-v1/replays/ur0u9dqw.json": "91965ee00913fcc63de61574720d2e46ecb69d208c6bc4e5c5b7ca5e74a4dd2c",
+    "data/public-top20-2026-11-12-v1/replays/vnsck2fg.json": "c892223b8b791cfd62aa91754502651f4393ec68e1fe11ee19a05b0200f89893",
+    "data/public-top20-2026-11-12-v1/replays/xnftbsov.json": "826809ebdd6b289472ba51a635c07e7adfb90965ee1db6479e568deca8c1b80a",
+    "docs/public-prior-foundation-2026-11-12.md": "ef5b6c88869e97401061129745babfd5689365ec6203d90c5240acffd2567bc9",
+    "results/frozen-public-policy-2026-11-12-v1.json": "b65b89a73b7ad4ee10152f1ae9bc2e5b1df30cd0d73f41cec1fee9ede263582b",
+    "results/sketch5-public-policy-foundation-2026-11-12-v1/inventory.json": "597823ea046d9c5fee0f92903148070962e2b4c1d6f510f86f86ef0ebe689d00",
+    "scripts/learning/prior_worker.py": "52d545368ddc56aa098d5e71b2c7d261c18f44537e105984c383b91d29f88035",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/remote_prior.py": "795e69d8111cb45bb0c37f10bdbaef64604858cd94cd5cf7cbcc23336a05c69e",
+    "scripts/remote_prior_status.py": "f8aeb041925645add72b4b6a2fd8af4ce05e8b3875df7fb6e6c2d4ab26e4459c",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a"
+  },
+  "remoteHashes": {
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/fogitos-v5.zip": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d",
+    "results/sketch5-public-policy-model-2026-11-12-v1/current-95110001/epoch-36.pt": "9f8d82607d6be464f19a183c181adc70f5c3282a5aa1a501e61ed625c59f763b",
+    "results/sketch5-public-policy-model-2026-11-12-v1/current-95110002/epoch-38.pt": "19beb90e8c53f7b751e4752c04c8edc2afe8d63f2dd40685cd4e1caa296827a1"
+  },
+  "modelTrained": false,
+  "automaticGames": false,
+  "defaultChanged": false
+}

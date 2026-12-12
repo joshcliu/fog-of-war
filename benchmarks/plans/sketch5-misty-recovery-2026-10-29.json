@@ -1,0 +1,122 @@
+{
+  "id": "sketch5-misty-recovery-v1",
+  "createdAt": "2026-10-29T04:23:39.761004+00:00",
+  "authorization": "User explicitly requested implementing the reviewed Misty refusal-to-auxiliary-recovery design; earlier authorized two independent24game Misty comparisons. This is the32root recovery arm only.",
+  "hypothesis": "A continuously updated4096-world private backup can replace an unaffordable nonempty Misty belief before the game clock is consumed and allow Misty search to continue.",
+  "output": "results/sketch5-misty-recovery-2026-10-29",
+  "installationManifest": "results/sketch5-misty-incumbent-2026-10-29/installation-manifest.json",
+  "implementation": "Opt-in process supervision of unchanged pinned Misty core. Interrupted worker groups are killed, never resumed. Snapshot transfer reconstructs a complete current endpoint and clears dependent search state. This port uses uniform bottom-K backup support rather than the older C++ weighted opponent model.",
+  "defaultOff": "Without --enable-recovery, exec unchanged original adapter with identical arguments.",
+  "flags": {
+    "enableRecovery": true,
+    "mainPoolCap": 16000000,
+    "backupPoolCap": 4096,
+    "rootCap": 32,
+    "profile": "v1.6",
+    "stockfish": "frozen Stockfish18"
+  },
+  "timing": {
+    "wholeTurnFormula": "max(0,min(5,0.5*increment+max(0,remaining-3)/40,remaining-0.15))",
+    "returnReserveSeconds": 0.1,
+    "backupUpdateCapSeconds": 0.25,
+    "backupUpdateFraction": 0.1,
+    "mainUpdatePhaseEndFraction": 0.45,
+    "recoveryPhaseEndFraction": 0.8,
+    "backupReseedPhaseEndFraction": 0.7,
+    "solverFractionOfRemainingPhase": 0.8,
+    "projectionMinPool": 500000,
+    "projectionInitialSecondsPerWorld": 6e-06,
+    "projectionEWMA": 0.5,
+    "projectionSafetyFactor": 1.5,
+    "decisionOverrunToleranceSeconds": 0.1
+  },
+  "lastResort": "If no complete search returns by the deadline, use a legal completed-solver policy if published; otherwise a deterministic visible-capture/private-legal emergency move. Count both separately. These are not called recovered policies. No invisible information is used.",
+  "privateCases": [
+    "benchmarks/misty_variants/recovery_cases/97101-white.json",
+    "benchmarks/misty_variants/recovery_cases/97101-black.json",
+    "benchmarks/misty_variants/recovery_cases/97103-white.json",
+    "benchmarks/misty_variants/recovery_cases/97103-black.json",
+    "benchmarks/misty_variants/recovery_cases/97104-white.json",
+    "benchmarks/misty_variants/recovery_cases/97104-black.json",
+    "benchmarks/misty_variants/recovery_cases/97105-white.json",
+    "benchmarks/misty_variants/recovery_cases/97105-black.json",
+    "benchmarks/misty_variants/recovery_cases/97106-black.json"
+  ],
+  "sourceReplaysSha256": {
+    "results/sketch5-misty-incumbent-2026-10-29/matches/screen-97101-white/game/97101-white.json": "9172ba5d1a3ff43a89a2c39a0dc0dbfac7e2efc3bc9b1ef12a7800d08682e8ef",
+    "results/sketch5-misty-incumbent-2026-10-29/matches/screen-97101-black/game/97101-black.json": "0903b6145f9d1d1d4ae62c3895b020c05938aaa96419b083da189141cb458c41",
+    "results/sketch5-misty-incumbent-2026-10-29/matches/screen-97103-white/game/97103-white.json": "2dcd19899efa4b58035b4f7a32db2d57aad948c4a8ef39c8a111d335c9e34dec",
+    "results/sketch5-misty-incumbent-2026-10-29/matches/screen-97103-black/game/97103-black.json": "469223d7fb1bc95d03fe961bd0359cee5100e401c7e54ce0b7bff25ab67d7830",
+    "results/sketch5-misty-incumbent-2026-10-29/matches/screen-97104-white/game/97104-white.json": "413a6fbbca61c2ca4d0ecc42b1b2f44889a8000de5b676ba9296b5733ddab846",
+    "results/sketch5-misty-incumbent-2026-10-29/matches/screen-97104-black/game/97104-black.json": "c1f8354467cfa82f166d82c8e877762f74b41c4ba2f339ea70686ce7e46b833d",
+    "results/sketch5-misty-incumbent-2026-10-29/matches/screen-97105-white/game/97105-white.json": "7641870322324b6b99f30bda8a464dd69ac3b408bd020f801e700d4ddb052f38",
+    "results/sketch5-misty-incumbent-2026-10-29/matches/screen-97105-black/game/97105-black.json": "8f865595538a6c90361cb60fc75c97b9a5857434f1472761de52f98f26f12815",
+    "results/sketch5-misty-incumbent-2026-10-29/matches/screen-97106-black/game/97106-black.json": "0bcfe97cb51a7f74240986c0b471a9e645d8dc3c2bad30b3621a457a9f15f50b"
+  },
+  "regressionCase": "benchmarks/misty_variants/private_cases/97102-white-ply40.json",
+  "preflightGate": "Default-off delegation, fixed-work128iteration restoration parity, stale/wrong-turn rejection, process-group cancellation retaining completed output, low-clock bounds, forced-refusal continuation; then all9historical private streams with >=1natural recovery and >=95%current endpoints, all within5.10seconds. Historical/synthetic cases are diagnostic only; no trace rerolls if gate fails.",
+  "preflightWallSeconds": 1200,
+  "hardWallSeconds": 10800,
+  "safety": {
+    "games": 8,
+    "seedPairs": [
+      1011201,
+      1011204
+    ],
+    "base": 30,
+    "increment": 0.5,
+    "maxPlies": 160,
+    "maxGameSeconds": 300
+  },
+  "screen": {
+    "games": 24,
+    "seedPairs": [
+      1011301,
+      1011312
+    ],
+    "base": 180,
+    "increment": 2,
+    "maxPlies": 1000,
+    "maxGameSeconds": 1800
+  },
+  "comparison": "Candidate whole integration versus unchanged pinned Misty v1.6, not a pure backup ablation: whole-turn supervision and recovery are both new. All old scores preserved and not pooled. A later shared-clock-only ablation is needed for causal attribution.",
+  "selection": "Complete24balanced-color games, >=15points, zero forfeits either side and clean provenance/clocks. No automatic100game confirmation or promotion. 256root arm remains unimplemented/unlaunched.",
+  "stopping": "Stop on any regression/mechanism/integrity/provenance/forfeit/budget gate failure. Preserve attempt; repairs need a new version and fresh diagnostic/game seeds. Intended phase cancellations are measured candidate behavior, not infrastructure crashes.",
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "physicalCPUs": 2,
+    "gpus": 0,
+    "addressSpaceLimitGiB": 8,
+    "strengthConcurrency": 1,
+    "workers": "Main and backup persistent processes, sequential requests. No background opponent-clock compute. Parent compute_slot and remote source lock. Memory peaks recorded."
+  },
+  "expectedFilesSha256": {
+    "benchmarks/misty_variants/recovery.py": "4d965b58315642d582a5374bd719296e4c17715c8086aedc3882276eca77ed7b",
+    "benchmarks/misty_variants/recovery_worker.py": "2cd1fb9e98ed9955d9c3b18e64715707de14bf295d0b7c450d05b144e93d5796",
+    "benchmarks/misty_variants/recovery_preflight.py": "4bc42a7e8ac624b8118d693291fe9cb3484b93f83c2835ff78aa5903512677b9",
+    "benchmarks/misty_variants/recovery_match.py": "e0c630b8a4e8bb54b99eef4c9bc4a1789e3e0493b5f3a93c08d5dc290105abb8",
+    "benchmarks/run_misty_recovery_study.py": "1936d2e3cb783cd9b543c26d57d77f1240b2233588a4cfdf083a56106c42c95c",
+    "benchmarks/misty_bridge/adapter.py": "20eae2f1fd85493b54b1730cdd320b99ed4b3531d3aae91aed779c1d34355fec",
+    "benchmarks/misty_variants/private_cases/97102-white-ply40.json": "8d98319cbf635889eb1651b056596eff1a44924e48d78aa3bf27705fa86892dc",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "benchmarks/simulate.py": "f4c68025222ae27db4152f8e4a9763b6147a632624a6edf1d1484a8525c9f115",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/misty_variants/recovery_cases/97101-white.json": "9bf7caf7ca39f1ffbe7b64d5ae7c43c18b540c2d90ac75ffa651910ab5c23b29",
+    "benchmarks/misty_variants/recovery_cases/97101-black.json": "3876a272b81f4bf5eb53adbcc69d8102f2ceed2e2e964799834102aca45da7f5",
+    "benchmarks/misty_variants/recovery_cases/97103-white.json": "429b43af7452ae83e405739058c015b50faec68c591662b34e4d20bb64d2aa51",
+    "benchmarks/misty_variants/recovery_cases/97103-black.json": "125e4eddc8415553728c39ddf5e51073532be5ec59703b55a83809ef523dc930",
+    "benchmarks/misty_variants/recovery_cases/97104-white.json": "e04d59f431f08e98e1636be0ee707b1a984d656b1cadd5883baf4e3c7b625af3",
+    "benchmarks/misty_variants/recovery_cases/97104-black.json": "6d67f6153b629f125be5035e153b4652f53eedc0c700637e54228b55b6d412c5",
+    "benchmarks/misty_variants/recovery_cases/97105-white.json": "e84ad55b0335411fbed10f79caec1fb83e636accd3ca1a55555622f0a2137e80",
+    "benchmarks/misty_variants/recovery_cases/97105-black.json": "c0acd46000f98fdcb3cf2ec43a26ba57e076c4cbbf9d6bf0405f0b5ddef702a3",
+    "benchmarks/misty_variants/recovery_cases/97106-black.json": "085e5d08151d7dd6e9b730e335cb24980e612ad7bfec60a585b30943c6db5dee"
+  }
+}

@@ -1,0 +1,38 @@
+{
+ "registeredAt": "2026-12-05",
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-lines3",
+ "id": "arena-route-v12-lines-screen2-v11-2026-12-05-v1",
+ "question": "Do two further white lines win at once against packaged v11 more often than a3 (42.5%) and q (55.0%) did in the first screen: line e with colours reversed (m), and line a3 continued with c3-c4 and cxd5 when the check is parried by ...c6 (as)? And does line e hold its score with the stop after 1...c5 when White did not open 1.d4?",
+ "rationale": "First screen (runs/v12-lines-screen-v11): v11 as White walked into line e's position (two unseen checks, no move parries both) in 62% of its games and lost every one of the 50; as Black it always answers blind with 1...d5, so the same structure with colours reversed needs 2...d4 and 3...e5 from it. Line a3 was parried by a pawn on c6 in 16 of 40 games; if that pawn retakes on d5 the diagonal from a4 to e8 opens (the retake on d5 with the e-pawn, which v11 makes knowing a 3% risk, won line q's games). v12-rc3's own study runs beside this screen; this one is for a later candidate.",
+ "intervention": "release/v12-lines3: submitted v11's worker, engine and model files with the wrapper's opening lines; each arm fixes one line for White, line e for Black in both.",
+ "arms": {
+  "M": {
+   "env": {
+    "FOW_LINE_WHITE": "m",
+    "FOW_LINE_BLACK": "e"
+   }
+  },
+  "AS": {
+   "env": {
+    "FOW_LINE_WHITE": "as",
+    "FOW_LINE_BLACK": "e"
+   }
+  }
+ },
+ "opponent": "Submitted v11: release candidate v11-rc12c.",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc12c",
+ "pairsPerArm": 40,
+ "firstSeed": 2806000001,
+ "stoppingRule": "Play all 160 games. Stop for review on any worker failure or forfeit by the candidate.",
+ "reading": "analysis/lines_report.py and analysis/lines_groups.py: per colour and line the games, score, games won at once, the score of the other games, and where each line went. Line e over both arms (80 games as Black).",
+ "selection": "A new white line replaces or joins a3 and q in a later candidate only if it scores above 75% over its 40 games (the better of the two in the first screen scored 73.8%) and its other games (if 20 or more) do not score under 40%. Nothing here counts toward the 70% bar.",
+ "limits": "40 games a white line resolve about 15 points either way. The opponent is our own previous build and the lines are chosen against it. Shared host."
+}

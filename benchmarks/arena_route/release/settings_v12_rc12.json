@@ -1,0 +1,9 @@
+{
+ "defaults": {
+  "FOW_POSTERIOR_ROOTS": "warm",
+  "FOW_WEIGHT_TOP": "0",
+  "FOW_ROOTS_EVEN": "0.5",
+  "FOW_GADGET_KL": "0.15"
+ },
+ "notes": "**Roots and the opponent's choice (v12-rc12).** rc11 starts each search from boards carried over from the previous search plus boards drawn by their weight, and lets the opponent choose freely among its information sets at the root. Here each search starts from boards drawn afresh from the whole belief, half by weight and half evenly, each standing for its weight over its chance of being drawn (FOW_POSTERIOR_ROOTS=warm, FOW_WEIGHT_TOP=0, FOW_ROOTS_EVEN=0.5), and the opponent's choice among its information sets at the root is priced: it may shift weight away from the belief towards the boards where we stand worst at a cost of 0.15 per unit of divergence (FOW_GADGET_KL=0.15). These are the root recipe and the priced choice described by the arena's leading team. Everything else is rc11: the king check, the opening check, the no-repeat rule, the clock, the move model and its files. The worker binary is that of release/v12-mr2 (fast83); its mirror-board code is compiled in and off."
+}

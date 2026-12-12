@@ -1,0 +1,161 @@
+{
+  "id": "local-v7-hidden-escape-interception-2026-11-27-v1",
+  "pins": {
+    "benchmarks/v7_target_structure/escape_interception.py": "aab64f856ab88cdd8484d6f1aabf1270b907c0e1f6c881f73a124ce9095ee6fc",
+    "benchmarks/plans/local-v7-hidden-choice-tactics-2026-11-27-v1.json": "2bd486a5a3306a94c17c86a3c65e93c71a30049f92eb44d759aeb1761c7dc885",
+    "results/local-v7-hidden-choice-tactics-2026-11-27-v1/result.json": "b76e3e056e3b1b1247a1204b45ef0aa30101789868865a493d1bd91e0bbc2fbe",
+    "results/local-v7-same-seed-private-history-reproducibility-2026-11-27.json": "4b6ddf3e2077b9d502bf2b9c1501a399f2e71bc0ac3137ea1cbdef3f6a87436a",
+    "benchmarks/v7_target_structure/twin_histories.py": "52dadf3a99498d437516178000af26fe5459e10de73486d060bd867a45ef1b29",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/v7_target_structure/concealed_material.py": "b480ef7904f2b3a17885eafabec735af3a44f0e9d2eb1505f716f591a05ee524",
+    "dist/fogitos-v7-tactical32.zip": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258"
+  },
+  "priorFamilies": [
+    [
+      "b1a3",
+      "b7b5"
+    ],
+    [
+      "b1a3",
+      "c7c5"
+    ],
+    [
+      "b1a3",
+      "c7c6"
+    ],
+    [
+      "b1a3",
+      "g8f6"
+    ],
+    [
+      "b1c3",
+      "b8c6"
+    ],
+    [
+      "b1c3",
+      "e7e6"
+    ],
+    [
+      "b1c3",
+      "f7f6"
+    ],
+    [
+      "b2b3",
+      "b7b5"
+    ],
+    [
+      "b2b3",
+      "g7g6"
+    ],
+    [
+      "b2b4",
+      "c7c6"
+    ],
+    [
+      "b2b4",
+      "g8h6"
+    ],
+    [
+      "c2c3",
+      "d7d5"
+    ],
+    [
+      "c2c3",
+      "f7f5"
+    ],
+    [
+      "c2c3",
+      "f7f6"
+    ],
+    [
+      "d2d3",
+      "b7b5"
+    ],
+    [
+      "d2d3",
+      "g7g6"
+    ],
+    [
+      "d2d4",
+      "c7c5"
+    ],
+    [
+      "d2d4",
+      "e7e6"
+    ],
+    [
+      "d2d4",
+      "g7g5"
+    ],
+    [
+      "d2d4",
+      "g8h6"
+    ],
+    [
+      "e2e3",
+      "b8a6"
+    ],
+    [
+      "e2e3",
+      "b8c6"
+    ],
+    [
+      "e2e4",
+      "e7e6"
+    ],
+    [
+      "f2f3",
+      "b8c6"
+    ],
+    [
+      "f2f3",
+      "f7f5"
+    ],
+    [
+      "f2f4",
+      "b8a6"
+    ],
+    [
+      "f2f4",
+      "c7c5"
+    ],
+    [
+      "g1f3",
+      "d7d5"
+    ],
+    [
+      "g1f3",
+      "f7f5"
+    ],
+    [
+      "g2g4",
+      "b7b5"
+    ],
+    [
+      "g2g4",
+      "b8a6"
+    ],
+    [
+      "g2g4",
+      "c7c5"
+    ],
+    [
+      "g2g4",
+      "d7d5"
+    ],
+    [
+      "g2g4",
+      "g7g5"
+    ],
+    [
+      "g2g4",
+      "g7g6"
+    ]
+  ],
+  "question": "When v7 has committed to an actual check with a bishop, rook or queen, could the same piece stop at another square on the same ray, produce the identical defender view and menu, and attack every safe king move that the original check allowed? Require the feint itself to be nonchecking and nonterminal. Other defenses can include blocks and countercaptures.",
+  "population": "Use both seats of all 600 previously pinned Linux v7 self-play games at 180+2, including all support sizes and phases. Retain all free plies after prescribed openings. Primary assessment excludes all 35 opening families in the previous hidden-choice study and all natural starts. Report those two populations separately. These archives have previously been used for other hypotheses.",
+  "information": "The archive census gives the proposer the exact board and repetition counts. For each actual slider check compute every legal same-ray alternative before reading the recorded reply. Select by maximum worst-world fraction of ordinary viable defenses defeated, then maximum worst-world fraction of all replies defeated, then ascending UCI. The same routine can take several compatible worlds and requires a common legal feint, identical signals within each world, and interception of all viable king moves across every world. Never transfer the opposing reply between different sights or menus.",
+  "scoring": "Seal origin choices, menus and winning replies before grading. Report all checked plies, candidates and actually played replies. For a policy estimate use only the first nomination per seat per game. Measure newly immediate wins, prior immediate wins given up, and spare terminal points computed as one minus original points for newly immediate wins. In a separate all-turn opportunity count allow any qualifying alternative from any later turn and cap by unique seat. This is same-reply retrospective accounting, not a full-game win rate.",
+  "gate": "Proceed to private replay of fresh origins only if in the primary assessment the first-choice intervention creates immediate wins with at least four available game points across at least six opening families and available points exceed the number of formerly immediate wins given up. Stop this rule on a miss. No timed games or repeat seeds in this protocol.",
+  "resources": "One serial local static archive reader, no running engine, capture all terminal adjudications and stop on provenance or sight mismatch."
+}

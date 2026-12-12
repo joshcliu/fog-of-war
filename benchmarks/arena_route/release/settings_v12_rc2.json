@@ -1,0 +1,9 @@
+{
+ "defaults": {
+  "FOW_OPENING_LINES": "1"
+ },
+ "notes": "**Opening lines.** `player.py` plays a few scripted first moves (`FOW_OPENING_LINES=1`; 0 gives the source release's play exactly): as White 1.d4, then c3 or c4 and the queen to a4, or c4, Qb3, Qe3 and cxd5; as Black c5, e6, exd5 and the queen to a5, or c6, d5 and the queen to a5. Each puts the queen on a line to the enemy king from a square the opponent usually cannot see (the diagonal its d-pawn has left, or the e-file behind a pawn exchange). If the reply leaves the king capturable the game is over; otherwise the search takes over from a sound position. Every scripted move is checked against the bot's own view and the line is dropped the first time a condition fails. The lines are the ones Farsight v53 wins a fifth of its arena games with (35 of its latest 176 games ended within 12 plies in its favour, against ten different teams).",
+ "files": {
+  "player.py": "/mnt/md0/jcliu/fow-arena-route/src/release/v12_lines/player.py"
+ }
+}

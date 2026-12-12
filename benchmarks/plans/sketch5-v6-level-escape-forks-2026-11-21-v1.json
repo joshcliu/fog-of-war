@@ -1,0 +1,263 @@
+{
+  "id": "sketch5-v6-level-escape-forks-2026-11-21-v1",
+  "output": "results/sketch5-v6-level-escape-forks-2026-11-21-v1",
+  "resources": {
+    "maximumWorkers": 32,
+    "placementSampleSeconds": 1,
+    "reserveGiB": 48,
+    "rssGateGiB": 12
+  },
+  "labBrain": "results/sketch5-v6-paired-preference-2026-11-21-v1/brain",
+  "stockfish": "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14",
+  "hashes": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/resources.py": "5170949181b74fc761a7790b0921b4359bdd6a5c826c7091d841c83bd5f7e334",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/guard_monotonic_games/run.py": "14720a68ffff88f40b0f199d10307cedf2fc679713774e86e626b91e0ca1b798",
+    "benchmarks/misty_capacity_early/terminal_review.py": "7e1fae68e1e20c64255e5d885b1e46208466703b7d368ce49f3f5f5b9869bb8e",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "8cf05519572bfa83ee92d0f5526991dabeddbead821e38961ff578911f86df6a",
+    "benchmarks/misty_rules_baselines/turn_isolation.py": "5b6493429af9657dd1d338585839aba6d187110a0b3f7fba1bf87709af4514c0",
+    "benchmarks/misty_thp/launch.py": "0b23eca5763ffe0f8e3f1cf2e25b925b3aa982a0a8e64998f00096789bb3e3b3",
+    "benchmarks/misty_validation/contracts.py": "5d0412085076fd44de817fa47b4ac4ade96e10f22701d406b0a04e3d7bd21e4b",
+    "benchmarks/obscuro_factorial/study.py": "8633d4678b4bc2c71e484f5ed2265cf0518d5ea67f240a1087b1243b607d67df",
+    "benchmarks/obscuro_retention/study.py": "85f88d7cd93eee88ffbfc01b45264cf092e2687481b3de9da27ab0e024a47ffa",
+    "benchmarks/obscuro_transfer/study.py": "8a80bba987ef34c57c7994f7b9f8876e6667eed7099dc28903b2c4b773ddc196",
+    "benchmarks/overflow_fork/family.py": "2190327f9c7d1cddc5b21522c0c2fe0addd2cc5c35dd1a511f772419f3075aa0",
+    "benchmarks/paper_clock/package.py": "e9c8dac387ba090ca4d666f441e30289188bcef4c34117e9d9823d6cdbd0162e",
+    "benchmarks/paper_clock/study.py": "7eebd9cb237d2254278d79dbbb0d5fc6c22c298b74d34de71729311d693a19ff",
+    "benchmarks/rc1_population/study.py": "bcf174bcc198b11d2adc3985f03c4cbd539ef17c00ed2b8798f51fbccd62c7dc",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "benchmarks/v5_deadline_reserve/ablation.py": "4844493d966f332a7e320229c1080a64de72d9a8eacf9cba4e83685c1e0a3e23",
+    "benchmarks/v5_deadline_reserve/contracts.py": "0495aa0e0786c25fadb6f631c2b9f1743fec4e1127a3d4704c1489797f945470",
+    "benchmarks/v5_deadline_reserve/player.py": "75e573f90c495459b8f3d0c8bcaabb9b37b05aa8f2e89aaa6a8d1caa9b64fed0",
+    "benchmarks/v5_deadline_reserve/study.py": "f8f0405c26446e6b179c574d67219e468e46e1e991c6f8b2c983ddba7dafdda8",
+    "benchmarks/v5_deep_reserve/study.py": "ed9eb85af57beb6af75ab889b312bd0d07de99de7868c4147603a504911461b1",
+    "benchmarks/v6_forced_pairs/build.py": "f5a3103df4557fa07da8dabb8446dfeea37f6b3d17907c482e85be605ce82c27",
+    "benchmarks/v6_forced_pairs/family.py": "ac83e83236da98dfe99535db0ae6953e8e497837ac15ed16fb82642b33f25e7f",
+    "benchmarks/v6_forced_pairs/study.py": "a62726ac7a88b96b64c171da281aec17b1d331470976f997990e2caf34685e34",
+    "benchmarks/v6_live_forks/build.py": "8f3153bb2be973bbd6ea0c9ba1a4cfc4286e70d9f60bd8995c2e1060b2e303d6",
+    "benchmarks/v6_live_forks/controller.py": "94419385acce326c232f0f91b189348133836e4baefd50056930384c57026564",
+    "benchmarks/v6_live_forks/family.py": "fc6a2d95be5974985a0212e44b68cc2d87379651b6f8e094edbc91e16d5703cf",
+    "benchmarks/v6_live_forks/study.py": "fdde8632eca0fddcda6ef7346644b19f73fe6f0d67e40fb3d0ea3a9c53b1b234",
+    "benchmarks/v6_paired_preference/model.py": "e7a2d26bf0ced4038b1e45c4d9385dc8d85a0fdc8780ed629bdf3c996547c6a8",
+    "benchmarks/v6_paired_preference/prepare.py": "1ff2247ddf2830db2f3e30b507d881ff52e12216dcf8b3d9b0dda8c6c7c4b403",
+    "benchmarks/v6_paired_preference/study.py": "9bfe7a39aa8bc8c8194c8601fa4bacc57b37bb0be4457912a72712af172984b8",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/remote_compute.py": "b8fb00a3e65d39467a48567b60265a03003b919e752de4120ce5ea42af59ed07",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "vendor/mit-starter/baseline.py": "b2b9bfcde789a7c8bd86badd2c0c34d7cc243a8df1a1d75276acabd569498c3d",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a",
+    "benchmarks/v6_archived_choice_forks/study.py": "e848e50133fd616e5d961da01b4441fb6a97afd28b0ee20da6cf1b1f50ccbbe3",
+    "benchmarks/v6_archived_choice_forks/opening_review.py": "246dc1b373b8c054b8bcd5845da2509e519fa7bf23f253ecfd337660cfec70dc",
+    "benchmarks/v6_risk_reconciliation/forks.py": "8b171b04aa7ae44cb3713690865a3f3756cb97289b49062b5c26c9581a603ae3",
+    "benchmarks/v6_risk_reconciliation/forks.md": "6908507d122247fcb69b96c5491e6b8f28b0279fffcd6e57d58d47ec75ae33c4",
+    "results/local-v6-level-ending-beliefs-2026-11-21-v1.json": "64e1cb4bc0498f52a2be6cbd41011f28b1cdaed924d4ffab875eeb0b312a1a5f"
+  },
+  "remoteHashes": {
+    "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14": "165241d4bd9ba53b28a24b2469e329cd3eed5fdbda7abbb16856ab136f60db37",
+    "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1/obscuro": "1b1460439a4e2476bd664f1093a311f306e132551fccb2d43caa87d2b8dee965",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/brain": "d0742582b3f4021855864a2ec48d2d9a951aaed13e93f0d9f77f08db31de0843",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/adaptive.hpp": "96dc71588b8be6b459dbfa258e041b1a8cbff3c1b312938fb5bab72ad461ac7f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/belief.cpp": "87f9c4c4e4f82ec7fd057548e509f6cff49bf511e8003453df54595c0e2f7dfa",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/brain.cpp": "bfb31fc992d837a2e20b8478babc24434fd128c8d50fd4886f62f567e15d2b2f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/contracts.cpp": "600ebec640cdef372b237872144d72e8bc3f77cccba5db70d1c62dc200d956ef",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/deep.hpp": "b97aa5ac94de00dd92a1cee34d2ff1546cf7b7259db8c4b1850363cba44a934e",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/fog_evaluator.hpp": "7883fd18a9c7a5e96a77f6284529a8cf72fa47c7377f97c2070600ac9147eb7d",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/fog_evaluator_tests.cpp": "64b08334ca89d1757e027e5d028460e124a58e3f0499e9c2c8392581eb3a8e18",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/knowledge.hpp": "1fbd73bbb525307567632ff83761c6179f63493004cd95e763c503ced65abf98",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/obscuro.cpp": "85a9f855bf9aa0cf2b7f620b563df638aafe2b339e9314e425981f1a70a6800f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/reserve.hpp": "284b43fc024d4e0dfd0e587b85a71c37c73bc5f404e7c9b7c9a2c6d5c80c3f1f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/runtime.hpp": "ab1574882336c34f3b59a0e545779352367f2ac4b604deed4fbeeee7ce6ff30d",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/sampling.hpp": "632ff968bf4bcbc6aeaf8db2166b03e77795f7908d094b9b826758b27885c6e9",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/search.hpp": "f52c7bde012b5187ec2b22030ebeb7309c255fdf5a4447bd7fb548c42b4cb5a5",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/tests.cpp": "5915857f2f5bb1fd7642c7b765ba4d91e32979223625b35df5fa7a6238593ef8",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/threat_search.hpp": "e6c330c0eca092dec2837852d62487dbd9f014a8405587b08e9604ca4697064c",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/threat_search_tests.cpp": "fdab404fcd5092b6bb731052ace6ce42dbdc65075d0139806820f0b571d815ed",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/update.inc": "2291104de6925c149a3ccd3f8fd2cfedea371e5b69fa214c45ff7321c77982ab",
+    "results/sketch5-v6-paired-preference-2026-11-21-v1/brain": "21898f94c7b9246fbca1881bef1128f5ab4911d0cb4a86fd356fd8d200d7767f",
+    "results/sketch5-v6-learned-root-prior-2026-11-21-v1/match/control-2244202005-black/spec.json": "21921b8bde99647ba15b69b6cb34274ac7cea2607540ee9d5e2eb1b5e3a31956",
+    "results/sketch5-v6-learned-root-prior-2026-11-21-v1/match/control-2244202005-black/replay.json.gz": "6f09d298be0dc9ddf03256cb16b3d2995aeed770d95adb3eeb1fd515339b5d63",
+    "results/sketch5-v6-learned-root-prior-2026-11-21-v1/match/control-2244202005-black/white.jsonl.gz": "69f78f3636199eb065e85e76ce687feaeb01f5191fe6255a147b77b43a2dc116",
+    "results/sketch5-v6-learned-root-prior-2026-11-21-v1/match/control-2244202005-black/black.jsonl.gz": "5513ef9509caa378cd3bb6f4627908b965d123107a5dd3fe56da5f259bbd5025",
+    "results/sketch5-v6-learned-root-prior-2026-11-21-v1/match/control-2244202014-white/spec.json": "470f1198b2989b6a33ef95bc4c464e8c5f20ba3b0b9be7c47d53d1db957434a8",
+    "results/sketch5-v6-learned-root-prior-2026-11-21-v1/match/control-2244202014-white/replay.json.gz": "98fafea877a7427584e5a0e913977038de98015b0299c3782592a09622ee1656",
+    "results/sketch5-v6-learned-root-prior-2026-11-21-v1/match/control-2244202014-white/white.jsonl.gz": "ba3f0cb6f040f9800b37999a92979a691ce753c9ba750ce79489e98061b8882f",
+    "results/sketch5-v6-learned-root-prior-2026-11-21-v1/match/control-2244202014-white/black.jsonl.gz": "6b73307d61676e00ca3a6e321560e1c9ce4f769400a6f2f038ba1469ab0cde3b",
+    "results/sketch5-v6-learned-root-prior-2026-11-21-v1/match/control-2244202015-white/spec.json": "039ed2c0c52fe5e12c6fbdbed01cd35924a010831ccc74ec166c027a021a69f5",
+    "results/sketch5-v6-learned-root-prior-2026-11-21-v1/match/control-2244202015-white/replay.json.gz": "0a4e9e770d63fc3b03fe11310b76b64749a403ab0fa8aa54067e284f935cfb22",
+    "results/sketch5-v6-learned-root-prior-2026-11-21-v1/match/control-2244202015-white/white.jsonl.gz": "2876ba89061301c754ea662138ed01f9d5a908d78189350285045e5e8e506344",
+    "results/sketch5-v6-learned-root-prior-2026-11-21-v1/match/control-2244202015-white/black.jsonl.gz": "220727dc0d394030850b9e86a64a639a533d5bfd5f44a28f17c0881970841512",
+    "results/sketch5-v6-learned-root-prior-2026-11-21-v1/match/control-2244202021-black/spec.json": "5ffb7e5960a14f1388bd24beec078bd06c56aff1a6cb2cbbd2f62a9f51def516",
+    "results/sketch5-v6-learned-root-prior-2026-11-21-v1/match/control-2244202021-black/replay.json.gz": "5c1b98cc39fe497a0c252cc6ce9464e415f060be701ebc64efb2ad9a9ca86089",
+    "results/sketch5-v6-learned-root-prior-2026-11-21-v1/match/control-2244202021-black/white.jsonl.gz": "278651e4edb46279bdb11abd5db091dfaa9e14fe2446ae2f073302fee1c5b453",
+    "results/sketch5-v6-learned-root-prior-2026-11-21-v1/match/control-2244202021-black/black.jsonl.gz": "d3138edcdf7212acff7b73ad14e87853522257efb3fca3c57edc1e1fa27079c3"
+  },
+  "cases": [
+    {
+      "id": "control-2244202005-black",
+      "archive": "results/sketch5-v6-learned-root-prior-2026-11-21-v1/match/control-2244202005-black",
+      "seat": "black",
+      "ply": 69,
+      "original": "d8f7",
+      "alternative": "g7h8"
+    },
+    {
+      "id": "control-2244202014-white",
+      "archive": "results/sketch5-v6-learned-root-prior-2026-11-21-v1/match/control-2244202014-white",
+      "seat": "white",
+      "ply": 82,
+      "original": "a5a6",
+      "alternative": "e2e5"
+    },
+    {
+      "id": "control-2244202015-white",
+      "archive": "results/sketch5-v6-learned-root-prior-2026-11-21-v1/match/control-2244202015-white",
+      "seat": "white",
+      "ply": 46,
+      "original": "b4b1",
+      "alternative": "f3e1"
+    },
+    {
+      "id": "control-2244202021-black",
+      "archive": "results/sketch5-v6-learned-root-prior-2026-11-21-v1/match/control-2244202021-black",
+      "seat": "black",
+      "ply": 91,
+      "original": "d6e7",
+      "alternative": "b2d2"
+    }
+  ],
+  "jobs": [
+    {
+      "case": 0,
+      "seed": 2261220001
+    },
+    {
+      "case": 1,
+      "seed": 2261220011
+    },
+    {
+      "case": 2,
+      "seed": 2261220021
+    },
+    {
+      "case": 3,
+      "seed": 2261220031
+    },
+    {
+      "case": 0,
+      "seed": 2261220101
+    },
+    {
+      "case": 1,
+      "seed": 2261220111
+    },
+    {
+      "case": 2,
+      "seed": 2261220121
+    },
+    {
+      "case": 3,
+      "seed": 2261220131
+    },
+    {
+      "case": 0,
+      "seed": 2261220201
+    },
+    {
+      "case": 1,
+      "seed": 2261220211
+    },
+    {
+      "case": 2,
+      "seed": 2261220221
+    },
+    {
+      "case": 3,
+      "seed": 2261220231
+    },
+    {
+      "case": 0,
+      "seed": 2261220301
+    },
+    {
+      "case": 1,
+      "seed": 2261220311
+    },
+    {
+      "case": 2,
+      "seed": 2261220321
+    },
+    {
+      "case": 3,
+      "seed": 2261220331
+    },
+    {
+      "case": 0,
+      "seed": 2261220401
+    },
+    {
+      "case": 1,
+      "seed": 2261220411
+    },
+    {
+      "case": 2,
+      "seed": 2261220421
+    },
+    {
+      "case": 3,
+      "seed": 2261220431
+    },
+    {
+      "case": 0,
+      "seed": 2261220501
+    },
+    {
+      "case": 1,
+      "seed": 2261220511
+    },
+    {
+      "case": 2,
+      "seed": 2261220521
+    },
+    {
+      "case": 3,
+      "seed": 2261220531
+    },
+    {
+      "case": 0,
+      "seed": 2261220601
+    },
+    {
+      "case": 1,
+      "seed": 2261220611
+    },
+    {
+      "case": 2,
+      "seed": 2261220621
+    },
+    {
+      "case": 3,
+      "seed": 2261220631
+    },
+    {
+      "case": 0,
+      "seed": 2261220701
+    },
+    {
+      "case": 1,
+      "seed": 2261220711
+    },
+    {
+      "case": 2,
+      "seed": 2261220721
+    },
+    {
+      "case": 3,
+      "seed": 2261220731
+    }
+  ],
+  "design": "benchmarks/v6_risk_reconciliation/forks.md",
+  "dispatchNote": "Before any transfer or launch, replaced an inherited transport-script pin from the historical fork job with the tested November 21 transport. Cases, actions, endpoints and future seeds were already sealed."
+}

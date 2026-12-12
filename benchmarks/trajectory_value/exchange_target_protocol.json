@@ -1,0 +1,12 @@
+{
+  "name": "Do earlier exchange outcomes teach transferable move preferences?",
+  "scope": "Offline feasibility for training a private multi-horizon policy/value model. Earlier outcome and repeat reliability studies were known at registration.",
+  "sourceProtocol": "benchmarks/trajectory_value/protocol.json",
+  "output": "results/local-exchange-target-transfer-2026-11-16-v1",
+  "cases": "All registered origins in the five completed branch studies, independent of error, outcome or private feature availability. Keep the existing opening/seed connected-component split. Within each origin and opponent, pair consecutive repeats and score each direction separately.",
+  "primary": "Among the offered actions, choose uniformly among those with best material change after eight half-moves on one simulated repeat. On any branch terminal by that horizon use +100/0/-100 for win/draw/loss. Score that selection using the terminal points of a different repeat against the same defender. Average repeat directions within cases, cases within opening/seed components and components equally. Compare to the uniform distribution over offered actions.",
+  "controls": "Same rule using terminal points of the selection repeat. Also report 4 and 16 half-moves without selecting between horizons. At eight half-moves report a sensitivity subset in which all choices in both repeats were still playing. Every input here is offline teacher-label analysis; board and future moves cannot enter the deployed policy.",
+  "gate": "Proceed to a new private student on these labels only if the eight-ply gain has a positive grouped 95 percent bootstrap lower bound, is positive against both defenders separately, and remains positive on live-at-eight comparisons. At least twelve independently grouped held-out opening/seed components required. No post hoc mixing or repeat rerolls.",
+  "bootstrapSeed": 316081,
+  "bootstrapDraws": 10000
+}

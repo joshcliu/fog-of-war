@@ -1,0 +1,49 @@
+{
+ "registeredAt": "2026-12-05",
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-base11",
+ "id": "arena-route-v12-blind-attack-v11-2026-12-05-v1",
+ "question": "Against submitted v11 (rc12c), on fresh roots with the priced choice at lambda 0.3: does letting the tree's opponent answer an attack on its king that it cannot see as arena bots do (the fitted move model, which leaves the king about one time in five) make the candidate attack more often and score more, and is a share that rises with the game better than a flat one?",
+ "rationale": "Counted on the true board in the games of runs/v12-roots-priced-v11 and runs/v12-roots-clock-v11, an unseen attack on the enemy king (a move after which a man of ours could take the king and the opponent cannot see that man) is on offer on about five turns a game (B0 4.63, R 4.89, R64 5.11, RK100 4.76, RK30 5.44). The candidates make 0.49 to 0.79 of them a game (10 to 16% of the turns that offer one), and after those v11 leaves its king 14 to 22% of the time (arena bots 22.8% over 2,968 such positions). Greek Gift make 1.08 such attacks a game and take 50 kings per 100 games after them; we take 27. The search gives such a move no credit: every root board has our men where they stand, so the tree's opponent knows the attacker and parries. The model mix of fast62/63 was meant to supply the real chance and does not: the model at a node adds the engine terms on the children's values, a reply that leaves the king is a lost child (value -1, capped shortfall, not best), which takes about e^-5.6 off it on top of the table's own weight, so at mix 0.3 the tree sees the king left about 2% of the time; in six smoke games of the mix arms, 26 turns offered an attack and 1 was played. Worker fast65 repairs that at the nodes concerned and nowhere else. Earlier forced attack rules that replaced the search's move lost on v7 (attack share 24.5%, attack-v2 35.9%, layer attack 47.7%); here nothing is forced: the search weighs the attack's chance against what the move costs when it is parried.",
+ "intervention": "release/v12-base11: worker fast66 (fast64 plus FOW_MODEL_ATTACK and its ramp, off unless set; fast64 is fast63 plus a piece check that is off), submitted v11's settings. Every arm: FOW_POSTERIOR_ROOTS=warm and FOW_GADGET_KL=0.3 (the leading setting so far). K30: nothing else (control; the same setting as RK30 and as K30 of the queued seven-arm study, on new seeds and the new worker). K30A: FOW_MODEL_ATTACK=1. An opponent node in the tree counts as attacked blind when 40% or more of its moves leave its king capturable only by men the mover cannot see; there the opponent plays the fitted move model (table, and engine terms that read the king-leaving moves at the mean value of the node's other moves, since the mover's engine does not know the king is lost), and its own strategy everywhere else. K30AR: the same with FOW_MODEL_ATTACK_FROM=15 and FOW_MODEL_ATTACK_FULL=40: the share is 0 before our turn 15 and rises in a straight line to 1 at our turn 40 (0.2 at turn 20, 0.6 at turn 30).",
+ "arms": {
+  "K30": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_GADGET_KL": "0.3"
+   }
+  },
+  "K30A": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_GADGET_KL": "0.3",
+    "FOW_MODEL_ATTACK": "1"
+   }
+  },
+  "K30AR": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_GADGET_KL": "0.3",
+    "FOW_MODEL_ATTACK": "1",
+    "FOW_MODEL_ATTACK_FROM": "15",
+    "FOW_MODEL_ATTACK_FULL": "40"
+   }
+  }
+ },
+ "opponent": "Submitted v11: release candidate v11-rc12c (castling-repaired v11-rc12 settings).",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc12c",
+ "pairsPerArm": 100,
+ "firstSeed": 2776000001,
+ "stoppingRule": "Play all 600 games; arms interleaved by pair. One early stop is allowed and would be recorded: if the replay check on 64 attack turns (runs/v12-attack-replay) or the first games' metrics show the option does nothing (no attacked-blind nodes) or breaks the worker (errors, time forfeits), the study is stopped, the worker repaired and the study restarted on new seeds.",
+ "reading": "Per arm: points with a paired bootstrap interval, W-D-L, failures, clocks; K30A and K30AR minus K30 on shared seeds; from attack_opportunities.py the turns that offered an unseen attack, the attacks made a game and how often v11 left its king after them; from study_sides.py the kings lost by walking onto an attacked square and material lost to unseen takers (what the extra attacks cost); lead_conversion.py at ply 60. K30 here, RK30 and the seven-arm study's K30 are samples of one setting on different seeds, reported side by side.",
+ "selection": "The option goes into the v12 candidate if an attack arm beats K30 on shared seeds with the lower end of the paired interval above zero, or by five points or more. An arm goes to the 400-game confirmation against v11 on fresh seeds (and then to the checks against v10, v9 and v8) if it scores 60% or more with the lower end of its interval above 50%; if both attack arms do, the higher, unless they are within 3 points, in which case K30AR (its share follows what was measured in the arena and against v11). If the attacks made a game do not rise by half or more over K30 in either arm, the option is reported as not working as built, whatever the score.",
+ "limits": "200 games an arm resolve about seven points either way. The opponent is our own previous build, whose king check has the gap the attacks aim at (it parries what is among its roots); other teams leave the king at a similar average rate but not on the same boards, which is what the checks against v10, v9 and v8 and the arena are for. The 40% threshold and the model's rate are not tuned here.",
+ "amended": "2026-12-05, before any game was played (the start was held): arm K30A5 (a flat share of 0.5) is replaced by K30AR and the candidate package is v12-base11 (worker fast66; with the ramp unset it is fast65, one line of brain.cpp differs). Reason, measured after the plan was first written: how often a side leaves its king under an unseen attack depends on how far the game has gone. Arena, 20,200 such positions: 2.9% in the first 20 plies, 8.6% in plies 20 to 39, 23.0% in 40 to 59, 26% after. v11 in the games of the three studies so far, 1,133 unseen attacks made on it (analysis/attack_reply.py): 1% before ply 40, 9% in plies 40 to 79, 23% after; by v11's own belief at its reply, 9% when the belief was within the boards it searched, 22% up to four times that, 24% up to 20,000 boards, 37% above. A flat half share is wrong in both directions; the ramp is the informed alternative. The selection rule is otherwise unchanged."
+}

@@ -1,0 +1,45 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-ks2",
+ "arms": {
+  "R11": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0"
+   }
+  },
+  "KS1": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_KING_STEP": "1"
+   }
+  },
+  "KS2": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_KING_STEP": "2"
+   }
+  },
+  "KS4": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_KING_STEP": "4"
+   }
+  }
+ },
+ "registeredAt": "2026-12-10",
+ "id": "arena-route-v12-king-step-smoke-2026-12-10-v2",
+ "opponent": "release/v12-def",
+ "pairsPerArm": 1,
+ "firstSeed": 2899999951,
+ "question": "Smoke: whole games without failure on worker fast89 for the four arms of the king-step screen, and the share of moves the step rule replaces. Never scored.",
+ "stopping": "Eight games.",
+ "reading": "Failures, clocks; kingStepRule per 100 moves by arm (src/king_step_metric.py): the rule is meant to fire on a few king moves in a hundred, not on a sixth of all moves. No score is read.",
+ "decision": "A failure, or a step rule that replaces more than 5 moves in 100 in an arm, stops the screen for review."
+}

@@ -1,0 +1,50 @@
+{
+ "registeredAt": "2026-12-05",
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-lines2",
+ "id": "arena-route-v12-lines-screen-v11-2026-12-05-v1",
+ "question": "Which scripted opening lines win at once against packaged v11, how often, and what does a line cost in the games it does not win at once?",
+ "rationale": "The 12-game smoke of v12-rc2: line b (1.d4 d5 2.c4 e6 3.Qb3 4.Qe3 5.cxd5 exd5) won both its games in 10 plies; v11's own log shows it retakes on d5 knowing a 2.7 to 3.2% chance that the e-file is covered. Line e won one of three in 9 plies (v11 blocked the e-file and the check came from a5). The unseen checks from a4 and a5 alone were parried (lines a4 and d, no win in seven games). A v12 candidate that reaches 70% against v11 by these lines needs about 40% of its games won at once if the other games stay level, so the mix has to be chosen on measured rates.",
+ "intervention": "release/v12-lines2: submitted v11's worker, engine and model files with the wrapper's opening lines; each arm fixes one line for White and one for Black.",
+ "arms": {
+  "BE": {
+   "env": {
+    "FOW_LINE_WHITE": "b",
+    "FOW_LINE_BLACK": "e"
+   }
+  },
+  "QD": {
+   "env": {
+    "FOW_LINE_WHITE": "q",
+    "FOW_LINE_BLACK": "d"
+   }
+  },
+  "A4E": {
+   "env": {
+    "FOW_LINE_WHITE": "a4",
+    "FOW_LINE_BLACK": "e"
+   }
+  },
+  "A3D": {
+   "env": {
+    "FOW_LINE_WHITE": "a3",
+    "FOW_LINE_BLACK": "d"
+   }
+  }
+ },
+ "opponent": "Submitted v11: release candidate v11-rc12c.",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc12c",
+ "pairsPerArm": 40,
+ "firstSeed": 2794000001,
+ "stoppingRule": "Play all 320 games. Stop for review on any worker failure or forfeit by the candidate.",
+ "reading": "analysis/lines_report.py: per colour and line the games, score, short wins (candidate wins by king capture within 16 plies), short losses, and the score of the other games; lines e and d pooled over their two arms (80 games each as Black), the white lines 40 games each. Also where each line ended (the first twelve moves).",
+ "selection": "The next candidate's mix takes for each colour the line with the highest score; a second line of that colour is kept beside it if it is within 5 points. A line whose other games (20 or more) score under 40% is dropped unless it wins at least 40% of its games at once. Lines may be given a further branch only where this screen shows the position it would start from at least five times. No number of this screen counts toward the 70% bar: the candidate is judged in its own 400-game study on fresh seeds.",
+ "limits": "40 games a white line resolve about 15 points either way. The opponent is our own previous build and the mix is chosen against it, so the result against v11 will overstate what the lines are worth in the arena (there Farsight wins about a fifth of its games this way). Shared host."
+}

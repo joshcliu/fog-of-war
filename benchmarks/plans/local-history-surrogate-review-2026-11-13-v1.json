@@ -1,0 +1,18 @@
+{
+  "id": "local-history-surrogate-review-2026-11-13-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-13T23:21:27.844445+00:00",
+  "output": "results/local-history-surrogate-review-2026-11-13-v1",
+  "studyProtocol": "benchmarks/plans/sketch5-history-surrogate-2026-11-13-v3.json",
+  "closedStatus": "results/history-surrogate-v3-status-third.json",
+  "inputPreflight": "results/history-surrogate-v3-input-preflight.json",
+  "hypothesis": "Independent review of sealed model/data/split/metrics/cost evidence; no refitting, inference reruns or native library execution.",
+  "runner": "benchmarks/history_particles/surrogate_artifact_review.py",
+  "stoppingRule": "Stop on any discrepancy; preserve failures and original evidence; no source changes or fitting.",
+  "hashes": {
+    "benchmarks/history_particles/surrogate_artifact_review.py": "7e111c84fb907ee544c3653cc032386e2c60d96889edc87329932e7c1d80ed49",
+    "benchmarks/plans/sketch5-history-surrogate-2026-11-13-v3.json": "b245adbe0bae2ad5fbd3b8a6342706bf8d31b004ade41211bca1aa797c1b6869",
+    "results/history-surrogate-v3-status-third.json": "b7ec7df9c0061bea31923fd2a610c5657d1c9f96a1fa11a867caa41d922334b2",
+    "results/history-surrogate-v3-input-preflight.json": "fef8639064a5927e6c523a1fe2eed11c64b92b592e9734e398fedd3164e6b597"
+  }
+}

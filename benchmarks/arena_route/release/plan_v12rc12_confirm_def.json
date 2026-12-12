@@ -1,0 +1,34 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-08",
+ "id": "arena-route-v12-rc12-confirm-def-2026-12-08-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc12",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponent": "release/v12-def: v12-rc9's files with FOW_OPENING_LINES=0 by default, playing in the fog. The opponent of criterion 1 of TOP5_GOAL.md.",
+ "arms": {
+  "R11": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-mr2"
+  },
+  "RC12": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc12"
+  }
+ },
+ "pairsPerArm": 200,
+ "firstSeed": 2936000001,
+ "question": "As it would be uploaded, is v12-rc12 (rc11's settings with Greek Gift's root recipe and priced choice as launcher defaults) fit to hand over beside rc11: no worse against our own fog-bound build, safe on the clock, and carrying from its package the balance of sight that the recipe's arms showed in earlier studies?",
+ "rationale": "Read on 2026-12-08 from saved games: at level material, plies 20 to 79, the share of the opponent's men our bot sees minus the share of its own men the opponent sees is -0.3 (s.e. 0.3) with rc11's settings over 600 game sides and +1.7 to +2.7 with the recipe (GG +2.7 (0.6), GGU +1.7 (0.3), GGUM +1.6, GGUT +2.3); every arm with fresh roots or the priced choice in four earlier studies is positive (+0.4 to +1.4) and every baseline is at or below zero. In the arena the same measure is +3.0 for Foggy Fischer, +1.5 Magnus RLsen, +1.3 Greek Gift, +1.1 Farsight and -1.4 (0.6) for Fogitos: the recipe moves our bot from our own arena level to the top teams'. In points the recipe is level with rc11's settings against our own family (GG +2.5 [-6.0, +10.8] on 100 pairs; with our layers off +3.8 [-1.2, +8.9] on 300 pairs; sparring opponent -1.3), and on both benches. Our own builds do not reward the trait; whether the arena's teams do can only be seen there. So the candidate is built to be offered beside rc11, and this run checks that offering it costs nothing we can measure.",
+ "intervention": "Two packages on the same seeds, each as packaged (nothing set by the plan). R11: release/v12-mr2 (worker fast83 with rc11's launcher defaults; the reference arm of today's studies). RC12: release/v12-rc12 (zip sha256 3b9f69ee...3271): the same worker, engine and model files byte for byte, with FOW_POSTERIOR_ROOTS=warm, FOW_WEIGHT_TOP=0, FOW_ROOTS_EVEN=0.5 and FOW_GADGET_KL=0.15 added to the launcher defaults (settings file release/settings_v12_rc12.json, sha256 c4a5f1e5...cc89); the king check, the opening check and the no-repeat rule stay on as in rc11. These are arm GG's settings of runs/v12-undo-def.",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena. Runner: src/runner.py. 44 lanes (cores 0-79 and 84-91 with their sibling threads).",
+ "stoppingRule": "Play all 800 games; arms interleaved by pair. Stop for review on any worker failure or forfeit. Speed rule: the opponent bot's speed over the games started in the last ten minutes (expansions per search second in own moves 1 to 12; 2,344 on a quiet host) is read about every ten minutes; under 1,100 on two readings in a row the runner is stopped until the load falls. A stopped run resumes on the same plan and folder and plays only unplayed pairs. The whole run's speed is reported.",
+ "reading": "Per arm: points with a paired bootstrap interval, failures, lowest and median final clock, draws. RC12 minus R11 on this sample's 200 pairs, and pooled with the 100 pairs of GG minus R11 in runs/v12-undo-def (pool_pairs.py; same settings on the same worker, there set by the plan). Balance of sight per arm at level material over plies 20 to 79 (src/study_sight.py --level) and what the moves show (src/study_move_style.py). From the games (study_sides.py): king steps onto mines, how lost games ended. Search speed of the run.",
+ "selection": "rc12 is fit to hand to the owner beside rc11 if all of these hold: (1) no failure or forfeit and no final clock under 10 s in its 400 games; (2) over the pool of 300 pairs RC12 minus R11 is zero or more and the lower end of its paired interval is above -5 points; (3) from the package's own games its balance of sight is +1.0 or more and above R11's by more than twice the standard error of the difference; (4) the zip check passes (build.sh exit 0, whole games against the staff baseline in both colours). It then meets the sparring opponent on 100 fresh pairs beside R11 (registered then) and is withdrawn if it is below R11 there with an interval clear of zero. If (2) fails it is not offered. If (3) fails it is recorded that the trait did not come through the package and it is not offered on that ground. What is offered is fixed now: equal on our local yardsticks, closer to the top teams on a measured trait, not shown to be stronger; the owner chooses between rc11 and rc12.",
+ "limits": "One opponent of our own family, which has not rewarded the recipe in 3,000 games. 300 pairs resolve about five points. The balance of sight is associated with rank in the arena across teams with different bots; that it causes anything is not shown. Criterion 1 of TOP5_GOAL.md (65% against this opponent) is not what this run tests and is not met."
+}

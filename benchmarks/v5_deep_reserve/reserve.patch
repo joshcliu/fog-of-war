@@ -1,0 +1,141 @@
+--- a/belief.cpp
++++ b/belief.cpp
+@@ -249,7 +249,8 @@
+ struct Pool {
+     bool side,started=false,pending=false;size_t capacity;std::vector<State> states;
+     std::string error;uint64_t generated=0;
+-    size_t overflow_sample=0;
++    size_t overflow_sample=0,spare_limit=0;
++    std::vector<State> spare_boards;
+     U overflow_seed=0,overflow_updates=0;
+     Pool(bool side,size_t capacity):side(side),capacity(capacity) {
+         states.push_back(from_fen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"));
+@@ -297,7 +298,7 @@
+     try {
+         Evidence evidence(view,pool.side);bool enemy=pool.started&&!pool.pending;
+         std::unordered_set<State,Hash> next;next.reserve(std::min(pool.capacity,pool.states.size()*2));
+-        CompatibleSample sample{pool.overflow_sample,pool.overflow_seed+pool.overflow_updates*0x9e3779b97f4a7c15ULL,{}};
++        CompatibleSample sample{pool.overflow_sample+pool.spare_limit,pool.overflow_seed+pool.overflow_updates*0x9e3779b97f4a7c15ULL,{}};
+         bool sampling=false;
+         auto start=Clock::now();pool.generated=0;
+         auto add=[&](const State& child,bool check,bool mover) {
+@@ -319,8 +320,14 @@
+         }
+         std::vector<State> committed;
+         if(sampling){
+-            committed.reserve(sample.kept.size());
+-            for(const auto& entry:sample.kept)committed.push_back(entry.board);
++            committed.reserve(std::min(pool.overflow_sample,sample.kept.size()));
++            std::vector<State> extra;
++            extra.reserve(sample.kept.size()-std::min(pool.overflow_sample,sample.kept.size()));
++            for(const auto& entry:sample.kept){
++                if(committed.size()<pool.overflow_sample)committed.push_back(entry.board);
++                else extra.push_back(entry.board);
++            }
++            if(pool.spare_limit)pool.spare_boards.swap(extra);
+         }else{
+             if(next.empty())throw std::runtime_error("empty");
+             committed.reserve(next.size());for(const auto& s:next)committed.push_back(s);
+--- a/adaptive.hpp
++++ b/adaptive.hpp
+@@ -154,7 +154,10 @@
+     }
+     size_t size() const {size_t n=0;for(auto& c:checkpoints)n+=c.second->states.size();return n;}
+ };
++#include "deep.hpp"
++#include "reserve.hpp"
+ struct Options {
++    bool deep_reserve=false;
+     bool adaptive=false,parallel=true,diagnostics=false,paper_v2=false;
+     bool king_roots=false,king_retention=false;
+     bool queen_probe_opening=false;
+@@ -174,6 +177,7 @@
+     bool side;
+     Options options;
+     Pool belief;
++    std::unique_ptr<ReserveHistory> spare;
+     Recall recall;Hist history=0;
+     std::vector<std::unique_ptr<Evaluator>> evaluators;
+     RNG rng,sampling,safety,caution;
+@@ -197,6 +201,10 @@
+         recovery.limit=opt.recovery_checkpoints;
+         belief.overflow_sample=opt.overflow_sample;
+         belief.overflow_seed=opt.seed;
++        if(opt.deep_reserve){
++            belief.spare_limit=std::min(size_t(32768),opt.overflow_sample);
++            spare=std::make_unique<ReserveHistory>(side,opt.seed);
++        }
+         model.use_policy=!opt.model_uniform;
+         for(int i=0;i<2;i++){
+             evaluators.push_back(std::make_unique<Evaluator>(opt.engine,mock));
+@@ -234,14 +242,15 @@
+     void record_move(Move move) {
+         own_moves++;
+         if(options.adaptive){pending_move=move;fallback.record(move);}
+-        else move_pool(belief,uci(move));
++        else {move_pool(belief,uci(move));if(spare)spare->record(true,uci(move));}
+         history=recall.append(history,"a:"+uci(move));
+     }
++    #include "update.inc"
+     Move choose(double remaining) {
+         double started=now();
+         if(!options.adaptive){
+-            for(auto& view:observations){observe_pool(belief,view);peak=std::max(peak,belief.states.size());history=recall.append(history,"o:"+view);}
+-            observations.clear();double elapsed=now()-started;
++            update_reference_views(started,remaining);
++            double elapsed=now()-started;
+             auto [move,metrics]=search->solve(belief,history,std::min(options.seconds,std::max(.01,(remaining-elapsed-.5)/2)),options.rounds,options.parallel);
+             last_metrics=std::move(metrics);last_metrics.set("beliefSeconds",elapsed);add_metrics();return move;
+         }
+@@ -415,6 +424,12 @@
+         add_metrics();return move;
+     }
+     void add_metrics(){
++        if(spare){
++            last_metrics.set("reserveBoards",spare->anchor.states.size());
++            last_metrics.set("reserveAttempts",spare->attempts);
++            last_metrics.set("reserveSuccesses",spare->successes);
++            last_metrics.set("lastReserveBoards",spare->last_count);
++        }
+         if(options.overflow_sample){
+             last_metrics.set("overflowSampleLimit",options.overflow_sample);
+             last_metrics.set("overflowUpdates",belief.overflow_updates);
+--- a/obscuro.cpp
++++ b/obscuro.cpp
+@@ -9,6 +9,20 @@
+ namespace {
+ // Explicit, offline diagnostics. Never enabled by the arena protocol or launcher.
+ int probe(const std::string& kind,const std::string& engine,const Options* options=nullptr) {
++    if(kind=="reserve-stream"){
++        std::string line;std::getline(std::cin,line);
++        if(line!="white" && line!="black")throw std::runtime_error("Missing private side");
++        Agent actor(line=="white",*options,true);
++        while(std::getline(std::cin,line)){
++            if(line.rfind("move ",0)==0)actor.record_move(parse_move(line.substr(5)));
++            else if(line.rfind("update ",0)==0){
++                actor.update_reference_views(now(),std::stod(line.substr(7)));
++                Metrics m;m.set("positions",actor.belief.states.size());m.set("overflow",actor.belief.overflow_updates);
++                m.set("recovered",actor.spare?actor.spare->successes:0);std::cout<<m.json()<<std::endl;
++            }else actor.observe(line);
++        }
++        return 0;
++    }
+     if(kind=="overflow-replay"){
+         // Private observation and own-action stream. No opponent moves or true boards.
+         std::string line;
+@@ -207,6 +221,7 @@
+                 auto mode=arg();if(mode!="reference"&&mode!="research")throw std::runtime_error("Mode must be reference or research");
+                 options.adaptive=mode=="research";
+             }
++            else if(flag=="--deep-reserve")options.deep_reserve=true;
+             else if(flag=="--paper-v2")options.paper_v2=true;
+             else if(flag=="--seconds")options.seconds=std::stod(arg());
+             else if(flag=="--worlds")options.worlds=size_t(integer(arg()));
+@@ -255,6 +270,7 @@
+            !std::isfinite(options.continuation_risk_cap)||options.continuation_risk_cap>1||options.continuation_risk_cap< -1||
+            !std::isfinite(options.fog_blend)||options.fog_blend<0||options.fog_blend>.25)
+             throw std::runtime_error("Invalid budget or count");
++        if(options.deep_reserve && (!options.paper_v2||options.adaptive||!options.overflow_sample))throw std::runtime_error("--deep-reserve requires sampled paper reference");
+         if(options.paper_v2&&options.adaptive)throw std::runtime_error("--paper-v2 requires reference mode");
+         if(options.overflow_sample && (options.adaptive||options.overflow_sample>options.capacity))
+             throw std::runtime_error("--overflow-sample requires reference mode and a count at most capacity");

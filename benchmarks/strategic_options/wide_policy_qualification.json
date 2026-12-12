@@ -1,0 +1,13 @@
+{
+  "id": "sketch5-wide-policy-reuse-2026-11-17-v1",
+  "local": "local-wide-policy-qualification-2026-11-17-v1",
+  "purpose": "Independent CPU-clock and search-fidelity qualification for the frozen deep-first private policy. This does not select a playing checkpoint.",
+  "sources": [
+    "sketch5-wide-refine-608-2026-11-17-v1",
+    "sketch5-clocked-strata-128-2026-11-17-rc3"
+  ],
+  "panel": "Use both dated 24-game population archives. Apply previous 8-ply training/validation/traffic and 16-ply king-fit exclusions, all first-reply intervention openings/seeds, and all 58 prior wide-probe decisions' openings and seeds. In blind hash folder order admit at most one position per source seed and opening. Take the first ply 24–87 with 128 distinct roots, native guard-safe first move and finite next-best guard alternative. Use up to eight distinct positions per color, balanced; require four per color before build/launch. Compare three frozen computations on the same private roots and same .03 action margin: exhaustive all-group deep128, its first 32-board panel alone, and this panel's shared observation-contingent policy re-evaluated on all 128. Validate against an independently grouped reference on two fixtures. Test .75s as a separate decision allowance. Replay timing is distinct from complete-turn clock strength. Alternate order of timed and reference runs. Do not use real board positions, labels or game outcomes for choice or selection.",
+  "gate": "Require all value and move parity checks and completed 32-board checkpoint retention. Require >=80% of cases at full width within .75 seconds, median cost <=75% of exact deep128, strictly lower mean absolute error in the proposed move's advantage than deep32 and at least one more reference move correctly matched than deep32. A pass qualifies a separate same-clock strength challenge only. Close on failure without replacing seeds or altering thresholds.",
+  "resources": "Sketch5 only for Linux qualification. One process in a reserved two-physical-core lane, CPU Torch single-thread, identical frozen model weights, 8 GiB address-space limit if the Linux runtime fits. No overlapping source lock. Whole cohort takes under 20 minutes with a 60 second reference cap per case. Keep frozen v5 unchanged."
+}
+

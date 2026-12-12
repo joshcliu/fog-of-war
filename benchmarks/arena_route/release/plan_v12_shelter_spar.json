@@ -1,0 +1,59 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponentEnv": {
+  "FOW_POSTERIOR_ROOTS": "warm",
+  "FOW_TRUTH_SHARE": "0",
+  "FOW_TRUTH_LIFT": "1000000"
+ },
+ "opponent": "The sparring opponent of the earlier studies: release/v12-def told the true board at every root draw (FOW_POSTERIOR_ROOTS=warm, FOW_TRUTH_SHARE=0, FOW_TRUTH_LIFT=1000000; the runner keeps its truth file). It stands in for the arena's top teams.",
+ "registeredAt": "2026-12-10",
+ "id": "arena-route-v12-shelter-spar-2026-12-10-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-sh",
+ "arms": {
+  "R11": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-sh"
+  },
+  "SH12": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_LEAF_SHELTER": "0.12"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-sh"
+  },
+  "SH12T12": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_LEAF_SHELTER": "0.12",
+    "FOW_LEAF_SHELTER_THEIRS": "0.12"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-sh"
+  },
+  "SH24T12": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_LEAF_SHELTER": "0.24",
+    "FOW_LEAF_SHELTER_THEIRS": "0.12"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-sh"
+  }
+ },
+ "pairsPerArm": 50,
+ "firstSeed": 2984000001,
+ "question": "Does the fog-shelter term gain against an opponent that knows the board (the stand-in for the arena's top teams, whose beliefs are sharper than ours), where playing with less risk should pay most? And does the mirror credit at the opponent's king, which kept the wins in the first screen, add to the larger shelter dose?",
+ "rationale": "Written at 04:56 UTC on 2026-12-10 before any game; the king-step screen is playing and unread. The shelter screen against release/v12-def (500 games, results/arena-route/sketch5/v12-shelter-def) showed the mechanism in dose order (open lines after our moves 0.53, 0.36, 0.32, 0.21; games ended by leaving our king to unseen men 33, 30, 26, 21 in 100) and no drastic gain (SH12 +3.5 [-9.0, +16.0], SH6T +5.5 [-7.5, +18.5]); the shelter turns losses into draws by repetition (SH12 36-32-32 against R11's 40-17-43) and the mirror credit keeps the wins (SH6T 45-18-37). A later reading of the same games (analysis/walkin_cases.py): 55 of R11's 66 king steps onto unseen attackers, and 17 of SH12's 18, come when it is already three or more points of material behind, so most blind king losses are how lost games end; the shelter can only be worth what is left. Against the board-told opponent R11 scores about 28% (it takes whatever we leave), so this is the yardstick on which a real reduction of risk has the most room. Arms on release/v12-sh (fast87): R11; SH12 (the dose carried by the first screen's rule); SH12T12 (0.12 with the mirror credit 0.12); SH24T12 (0.24 with 0.12: the blind king losses were still falling with the dose at 0.12). Every arm with the truth observer.",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5. Runner: src/runner_spar.py, 62 lanes, started by src/queue-shelter2.sh when the king-step screen has ended; the speed rule applies.",
+ "stopping": "All pairs are played (400 games). The host script stops the runner if the opponent's speed over games started in the last ten minutes (at least 20) is under 1,100 expansions per search second twice in a row; that is recorded as an early stop.",
+ "reading": "In this order. (1) First moves by colour per arm. (2) Mechanism: open lines after our moves, games ended by leaving our king to unseen men, king moves, the opponent's such games (analysis/arena_blind_exposure.py --versus); material balance at plies 40, 60, 80. (3) Scores as paired differences from R11 with intervals, failures, clocks, by colour; draws.",
+ "decision": "Set now for the whole shelter line. A setting is packaged on rc10's base (opening line for Black, no-repeat rule) and offered to the owner if its pooled difference from R11 against release/v12-def is +3 or more and its difference here is not below -3; it is called better only if a pooled interval is clear of zero, otherwise it is offered as a change of style with its intervals stated. An arm at +8 or more here gets 100 fresh pairs here before it is called a gain against the top teams' stand-in. An arm at -8 or below here is closed whatever it does against release/v12-def. Nothing is uploaded by me.",
+ "limits": "The opponent is our own search told the board: it stands in for sharper beliefs, not for the top teams' other differences. 50 pairs resolve about twelve points; three arms against one reference."
+}

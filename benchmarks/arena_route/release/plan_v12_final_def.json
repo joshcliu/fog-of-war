@@ -1,0 +1,46 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-08",
+ "id": "arena-route-v12-final-rule-def-2026-12-08-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-mr2",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponent": "release/v12-def: v12-rc9's files with FOW_OPENING_LINES=0 by default, playing in the fog. It weights the boards it holds by a move model with an engine term, so it is an opponent that tries to place our men from our moves.",
+ "arms": {
+  "R11": {
+   "env": {}
+  },
+  "M": {
+   "env": {
+    "FOW_FINAL_RULE": "1"
+   }
+  },
+  "S35": {
+   "env": {
+    "FOW_FINAL_RULE": "2",
+    "FOW_FINAL_FLOOR": "0.35"
+   }
+  },
+  "S20": {
+   "env": {
+    "FOW_FINAL_RULE": "2",
+    "FOW_FINAL_FLOOR": "0.2"
+   }
+  }
+ },
+ "pairsPerArm": 150,
+ "firstSeed": 2934000001,
+ "question": "Our bot always plays the top move of the solver's last pass. Does playing from the strategy the solver averaged over the second half of the search (its top move, or a draw from it among the moves holding at least 35% or 20% of it) score differently against an opponent that models our moves, and does it make our men harder to place?",
+ "rationale": "Read on 2026-12-08: replayed from Greek Gift's seat, our own shipped belief holds our true board at 12.5 times an even share where ours about them holds theirs at 3.4; we are about three times as easy to place as they are for a model of our kind. The worker draws a move from its strategy only when Obscuro's safety test passes (pmax = 0), which in practice it never does, so every move is the top move of the last pass; that move holds a median 35 to 50% of the root strategy. FOW_FINAL_RULE has been in the worker since v9; its only registered study (2026-11-28, against v8, which had no move model) was never played. Obscuro purifies on purpose, and with about a hundred solver passes the average is far from converged, so the prior is against a gain; the reason to play it is that the opponents now carry move models, which no earlier test of ours had.",
+ "intervention": "Candidate release/v12-mr2 (worker fast83, rc11's settings; equal to rc11 in arm R11) in every arm. M: FOW_FINAL_RULE=1 (the move with the most weight in the strategy averaged over the second half of the search). S35 and S20: FOW_FINAL_RULE=2 with FOW_FINAL_FLOOR 0.35 and 0.2 (a move drawn from that average among the moves holding at least that share). The king check, the opening check and the no-repeat rule act on the chosen move as before.",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena. Runner: src/runner.py. 44 lanes (cores 0-79 and 84-91 with their sibling threads), which leaves 80 threads to the other users.",
+ "stoppingRule": "Play all 1,200 games; arms interleaved by pair. Stop for review on any worker failure or forfeit. First-rows check: if after the first 40 finished games no S20 turn shows a played move different from the last pass's top move, the setting is not taking effect and the run is stopped. Speed rule: the opponent bot's speed over the games started in the last ten minutes (expansions per search second in own moves 1 to 12; 2,344 on a quiet host) is read about every ten minutes; under 1,100 on two readings in a row the runner is stopped until the load falls. A stopped run resumes on the same plan and folder and plays only unplayed pairs. The whole run's speed is reported.",
+ "reading": "Per arm: points with a paired bootstrap interval against R11 on shared seeds, failures, lowest and median final clock, draws; how often the played move differed from the last pass's top move. Mechanism, read whatever the scores: the opponent's seat of the first 40 pairs of R11 and S20 replayed through the shipped belief (as src/seat-belief.sh does for arena games), giving the weight of our true board against an even share and how often it is among the 256 heaviest, by ply band.",
+ "selection": "A screen. An arm goes on to a second sample of 200 fresh pairs only if it is +5 points or more over R11 with a paired interval clear of zero. An arm at -5 or less with an interval clear of zero is closed as a loss. Anything else is closed as flat with no second sample. Nothing is packaged from this screen; an arm that passes a second sample is then read against the sparring opponent before any packaging. No final clock under 10 s and no failure in any case.",
+ "limits": "One opponent of our own family, whose model fits our bot better than any other team's does, so a gain here could overstate the gain against others and a loss could overstate the loss. 150 pairs resolve about seven points. The average strategy is that of a search with about a hundred solver passes; a draw from it is partly a draw from noise."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "local-defender-view-components-2026-11-18-v1",
+  "source": "results/local-defender-visibility-weights-2026-11-18-v1",
+  "model": "results/local-full-menu-search-fit-2026-11-16-v1/player.json",
+  "seed": 138544013,
+  "panel": "Retrospective diagnostic on all 219 primary live positions from the closed visibility-transfer study. Intentionally privileged features are allowed only for this offline ceiling comparison. No observed reply used to pick the worlds; never use either oracle in play.",
+  "arms": "Same live roots, movement policy and UCI menu. Half the original mass remains uniform. The other half goes to the nearest quarter of live root occurrences (rounded up), distributing ties at the distance boundary fractionally. Separate privileged filters use (a) which of the focal player's own pieces the defender actually saw after the move and (b) the actual locations and identities of the defender's own pieces after the move. Hamming distance in squares for each. Keep predicted terminal mass fixed, preserve duplicate occurrences. A zero-distance tie across every root returns uniform.",
+  "comparison": "Multiclass Brier error and tie-adjusted top-four accuracy for the actual v5 reply. Compare each arm with the original uniform mixture, and the two with each other, clustering positions and colors by original seed in 20000 95% percentile bootstrap draws. Positive lower bound for one signal versus uniform and versus the other prioritizes that signal for a future private predictor. This is a matched concentration diagnostic, not an achievable score, a mathematical upper bound, or a new strength evaluation."
+}

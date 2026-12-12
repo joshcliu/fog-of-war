@@ -1,0 +1,34 @@
+{
+  "id": "sketch5-rollout-survival-actor-2026-11-18-v1",
+  "output": "results/sketch5-rollout-survival-actor-2026-11-18-v1",
+  "inputs": "results/local-survival-actor-inputs-2026-11-18-v1",
+  "method": {
+    "id": "sketch5-rollout-survival-actor-2026-11-18-v1",
+    "trigger": "On two separate panels, 6-ply predictions from the frozen simulation policy ended early 24.5% and 27.5% of the time, compared to 7.5% and 4.0% for v5 and its recorded defenders.",
+    "hypothesis": "A simulated policy conditioned to reject provably losing moves can give more realistic survival forecasts, and thereby rank two actual proposals better. Diagnose how much of the mismatch persists when the initial hidden placement is supplied perfectly, without revealing that placement to either simulated actor.",
+    "selection": "Use every two-action exchange/full-menu origin from the existing paired follow-up archive excluding seeds or eight-ply openings in the earlier 63-case rollout budget panel. No outcome selection or refits. Actual terminal labels and four historical counterfactual repeats across two defenders are offline scoring only. Disclose the prior 7 ms internal commit overrun in one old exchange branch and any overlap of player training data with prior source games.",
+    "policy": "Compare the frozen learned policy to that same policy renormalized over actions for which an immediate king loss cannot be proved from the acting viewpoint. A move is provably fatal only when the opponent has a visible attacker and every intermediate square after our move is known clear. Include castling, en passant and promotion. Keep a move taking the opponent king. If all legal moves are proved fatal, keep the original distribution. Apply this rule only to simulated unforced actions for both players. Neither actor sees the referee board. Hidden attacks remain possible.",
+    "compute": "Fresh seed 936313891, up to 24 CPU workers, one thread each. Four arms, original/shielded actor crossed with logged private search roots/offline referee root. 64 paired six-ply simulations per arm, with the same quantiles per decision and common root slots across move proposals and policy arms. Alternate which proposal starts each pair. Use all pairs to diagnose mechanism. For usable decisions use only the complete paired prefix before 395ms out of 400ms, default to the native proposal when no pair completes or gain is at most 0.03. Seal private-root arms before loading the separate referee-root inputs. Oracle arms are research tools only.",
+    "controls": "All four arms start with the same genuine focal history and candidate actions. The hypothetical opponent starts with its private view of the specified root and its private castling rights. Ignore pre-root repetitions consistently. Verify complete menus against the course referee for all simulated moves. Independently test every positive private certificate against post-move referee truth on the actual rosters.",
+    "gate": "On both separate fresh panels require lower mean squared error predicting six-ply termination versus the ordinary actor using private roots, plus a positive pooled opening-paired 95% bootstrap lower bound. Require a reduction in excess terminations on actual roots as a mechanism check. To run strength games also require positive pooled lower bounds for the 400ms short-action choice versus both v5 and the original rollout choice, no negative point difference in either panel or any defender cell, and 90% timely private decisions. Completion counts, missed work, exclusions and differences between oracle and private forecasts must be published. No promotion or upload based on this test.",
+    "pairs": 64,
+    "workerSeed": 936313891,
+    "model": "results/local-full-menu-search-fit-2026-11-16-v1/player.json",
+    "source": "benchmarks/plans/sketch5-private-followup-rollout-2026-11-18-v1.json",
+    "priorOrigins": "results/local-paired-rollout-inputs-2026-11-18-v1/origins.json"
+  },
+  "hashes": {
+    "benchmarks/full_belief/survival_actor.py": "68432341916b947eaae40a7c72eb688ebcdccda906bb86b33a3411ae6b115628",
+    "benchmarks/full_belief/survival_actor_design.json": "8c4a75470979805b0d2785170d67ccde7c53b9e78eae8b91eaec0b92f1c45348",
+    "results/local-survival-actor-inputs-2026-11-18-v1/sources.json": "690cdcc8dbc63beec44997558f377c850ace4ea925b8bd69ba0deadd0dff2ddc",
+    "results/local-survival-actor-inputs-2026-11-18-v1/ordinary.json": "a900d2b8936ea7890e56141f8fc0737879c114d5b11b4f10dc80ba777e616845",
+    "results/local-survival-actor-inputs-2026-11-18-v1/oracle.json": "23caa85bc690304d6c0cc7fe5db951bed16b70a23dbb4773f11e4c01a7098e18",
+    "results/local-full-menu-search-fit-2026-11-16-v1/player.json": "9106a04d564381e3e876ea75429783dc1a79f6e710529260f991814b4cfb5bf1",
+    "benchmarks/full_belief/rollout_budget.py": "d4e3df7ddbe69ff0f4a255ec638301f716ce50a9d24eb4f1887133bd9a74c1a5",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "research/full_menu_player.py": "70713b2cc33565e81b0d408f34c6ce74a538715616e97147e048224b53c536f9",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "local-isolated-observation-evaluator-2026-11-17-v1",
+  "question": "Can independent searches share an already-loaded Stockfish binary while reproducing every cold decision and value?",
+  "cases": [4,5,6,7,8,9],
+  "repetition": 1,
+  "seedSource": "Reuse the exact sealed observations, conditional draws and solver seeds for previously unbenchmarked opening families and the second forecast repetition. Each action has an independent process for the shared arm and eight independent processes for the cold arm. Counterbalance arm order by opening and action.",
+  "implementation": "For each new private view restore MultiPV to one, send ucinewgame, synchronize with isready, and discard both Python position caches. All native search trees and CFR state are independently initialized in both arms. Time full evaluator construction and shutdown for each first move; exclude construction of modeled future histories in both arms.",
+  "pass": "Every cold result must match its immutable sealed receipt. Every isolated result must exactly equal cold on action, value, represented roots/states and tree nodes on every group. Every group must be solved cleanly and the median paired elapsed saving across first moves must exceed 20%. Otherwise do not use as an equivalent optimization. This is an engineering benchmark, not winning evidence.",
+  "resources": "One local fixed-work pair at a time under the research compute slot, one Stockfish thread; no submissions or changes to checkpoint."
+}

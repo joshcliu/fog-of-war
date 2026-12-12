@@ -1,0 +1,209 @@
+--- a/native/adaptive.hpp
++++ b/native/adaptive.hpp
+@@ -154,7 +154,9 @@
+     }
+     size_t size() const {size_t n=0;for(auto& c:checkpoints)n+=c.second->states.size();return n;}
+ };
++#include "suffix.hpp"
+ struct Options {
++    bool suffix_recovery=false, verify_replies=false;
+     bool adaptive=false,parallel=true,diagnostics=false,paper_v2=false;
+     bool king_roots=false,king_retention=false;
+     bool queen_probe_opening=false;
+@@ -173,6 +175,7 @@
+ public:
+     bool side;
+     Options options;
++    SuffixRecovery suffix_recovery;
+     Pool belief;
+     Recall recall;Hist history=0;
+     std::vector<std::unique_ptr<Evaluator>> evaluators;
+@@ -207,6 +210,7 @@
+     void reset_search(){
+         search=std::make_unique<Search>(side,recall,evaluators,rng,options.worlds);
+         search->paper_v2=options.paper_v2;
++        search->verify_replies=options.verify_replies;
+         search->king_sampling=options.king_roots;
+         search->threat_search=options.threat_search;
+         search->opponent_weights=options.opponent_model?&model.weights:nullptr;
+@@ -234,14 +238,47 @@
+     void record_move(Move move) {
+         own_moves++;
+         if(options.adaptive){pending_move=move;fallback.record(move);}
+-        else move_pool(belief,uci(move));
++        else {
++            move_pool(belief,uci(move));
++            if(options.suffix_recovery)suffix_recovery.suffix.push_back({move,{}});
++        }
+         history=recall.append(history,"a:"+uci(move));
++    }
++    void reference_update(double started,double remaining) {
++        bool empty=false;
++        for(const auto& view:observations){
++            if(options.suffix_recovery){
++                if(!empty)suffix_recovery.checkpoint(belief);
++                suffix_recovery.suffix.push_back({{},Evidence(view,side)});
++            }
++            if(!empty){
++                if(fb_observe(&belief,view.c_str(),0.)){
++                    if(belief.error!="empty" || !options.suffix_recovery || !belief.overflow_updates)
++                        throw std::runtime_error("Native belief: "+belief.error);
++                    empty=true;
++                }
++                peak=std::max(peak,belief.states.size());
++            }
++            history=recall.append(history,"o:"+view);
++        }
++        observations.clear();
++        if(empty){
++            const double bank=std::max(0.,remaining-(now()-started));
++            const double budget=std::max(0.,std::min({20.,bank/6.,bank-2.}));
++            bool ok=suffix_recovery.recover(belief,now()+budget,safety);
++            std::cerr<<"suffix-recovery endpoints="<<suffix_recovery.found
++                     <<" seconds="<<suffix_recovery.elapsed<<std::endl;
++            if(!ok)throw std::runtime_error("Native belief: empty after suffix recovery");
++            auto gen=search->generation;
++            reset_search();
++            search->generation=gen;
++        }
+     }
+     Move choose(double remaining) {
+         double started=now();
+         if(!options.adaptive){
+-            for(auto& view:observations){observe_pool(belief,view);peak=std::max(peak,belief.states.size());history=recall.append(history,"o:"+view);}
+-            observations.clear();double elapsed=now()-started;
++            reference_update(started,remaining);
++            double elapsed=now()-started;
+             auto [move,metrics]=search->solve(belief,history,std::min(options.seconds,std::max(.01,(remaining-elapsed-.5)/2)),options.rounds,options.parallel);
+             last_metrics=std::move(metrics);last_metrics.set("beliefSeconds",elapsed);add_metrics();return move;
+         }
+@@ -415,6 +452,12 @@
+         add_metrics();return move;
+     }
+     void add_metrics(){
++        if(options.suffix_recovery){
++            last_metrics.set("recoveryAttemptsTotal",suffix_recovery.attempts);
++            last_metrics.set("recoverySuccessTotal",suffix_recovery.successes);
++            last_metrics.set("lastRecoveryBoards",suffix_recovery.found);
++            last_metrics.set("lastRecoverySeconds",suffix_recovery.elapsed);
++        }
+         if(options.overflow_sample){
+             last_metrics.set("overflowSampleLimit",options.overflow_sample);
+             last_metrics.set("overflowUpdates",belief.overflow_updates);
+--- a/native/search.hpp
++++ b/native/search.hpp
+@@ -170,6 +170,7 @@
+     RNG& rng;
+     size_t min_worlds;
+     bool paper_v2=false;
++    #include "verification.hpp"
+     bool king_sampling=false;
+     bool threat_search=false;
+     const StateWeights* opponent_weights=nullptr;
+@@ -406,6 +407,23 @@
+     }
+     void expand_once(Evaluator& evaluator,RNG& random,std::optional<bool> explorer={}) {
+         NodePtr node;bool biased=false;
++        if(verify_replies){
++            {
++                std::lock_guard<std::mutex> guard(mutex);
++                if(step%4==0 && !reply_queue.empty()){
++                    node=reply_queue.back();
++                    reply_queue.pop_back();
++                    ++step;
++                }
++            }
++            if(node){
++                if(expand(node,evaluator)){
++                    std::lock_guard<std::mutex> guard(mutex);
++                    ++verified_replies;
++                }
++                return;
++            }
++        }
+         {
+             std::lock_guard<std::mutex> guard(mutex);
+             auto attempt=step++;bool exploring=explorer.value_or(attempt%2==0?me:!me);
+@@ -448,7 +466,13 @@
+         threat_root_ply=ply(belief.states.at(0));threat_max_depth=0;
+         construct(belief,history);phase="solve";double constructed=now();step=0;stop=false;worker_error=nullptr;
+         double loop_end=std::min(constructed+seconds,deadline),half=constructed+seconds/2;
+-        int completed=0;std::vector<bool> stable;bool seen=false;
++        int completed=0;
++        if(verify_replies){
++            iteration();
++            ++completed;
++            prepare_verification(belief,history,std::min(loop_end,now()+std::min(.05,seconds*.05)));
++        }
++        std::vector<bool> stable;bool seen=false;
+         auto record_support=[&](){
+             if(rounds?completed>=rounds/2.:now()>=half){
+                 if(!seen){stable.assign(actual->actions.size(),true);seen=true;}
+@@ -522,6 +546,12 @@
+         m.set("iterations",iterations-bi);m.set("expansions",expansions-be);
+         m.set("constructionSeconds",constructed-start);m.set("searchSeconds",now()-start);m.set("pmax",pmax);
+         m.set("recallEntries",recall.links.size());
++        if(verify_replies){
++            m.set("verificationBoards",scan_boards);m.set("verificationLeadLosses",lead_losses);
++            m.set("verificationAltLosses",alternative_losses);m.text("verificationLead",preliminary_move);
++            m.text("verificationAlternative",alternative_move);m.set("verificationQueued",queued_replies);
++            m.set("verificationExpanded",verified_replies);
++        }
+         if(king_sampling)m.text("rootSampling","king");
+         if(opponent_weights)m.text("rootSampling","opponent-mixture");
+         if(threat_search){
+--- a/native/obscuro.cpp
++++ b/native/obscuro.cpp
+@@ -9,6 +9,34 @@
+ namespace {
+ // Explicit, offline diagnostics. Never enabled by the arena protocol or launcher.
+ int probe(const std::string& kind,const std::string& engine,const Options* options=nullptr) {
++    if(kind=="transfer-replay"){
++        std::string side,line;
++        std::getline(std::cin,side);
++        if(side!="white"&&side!="black")throw std::runtime_error("Missing side");
++        Agent agent(side=="white",*options,true);
++        while(std::getline(std::cin,line)){
++            if(line.rfind("move ",0)==0) agent.record_move(parse_move(line.substr(5)));
++            else if(line.rfind("observe ",0)==0)agent.observe(line.substr(8));
++            else if(line.rfind("update ",0)==0){
++                agent.reference_update(now(),std::stod(line.substr(7)));
++                Metrics m; m.set("positions",agent.belief.states.size());
++                m.set("successes",agent.suffix_recovery.successes);
++                m.set("overflow",agent.belief.overflow_updates);
++                m.set("found",agent.suffix_recovery.found);m.set("seconds",agent.suffix_recovery.elapsed);
++                std::cout<<m.json()<<std::endl;
++            }else if(line=="risks"){
++                auto menu=actions(agent.belief.states.front());
++                Metrics m;
++                for(auto a:menu){
++                    size_t loss=0;
++                    for(const auto& s:agent.belief.states)loss+=Search::exposed(s,a);
++                    m.set(uci(a),loss);
++                }
++                std::cout<<m.json()<<std::endl;
++            }else throw std::runtime_error("Unknown private replay command");
++        }
++        return 0;
++    }
+     if(kind=="overflow-replay"){
+         // Private observation and own-action stream. No opponent moves or true boards.
+         std::string line;
+@@ -207,6 +235,8 @@
+                 auto mode=arg();if(mode!="reference"&&mode!="research")throw std::runtime_error("Mode must be reference or research");
+                 options.adaptive=mode=="research";
+             }
++            else if(flag=="--suffix-recovery")options.suffix_recovery=true;
++            else if(flag=="--verify-replies")options.verify_replies=true;
+             else if(flag=="--paper-v2")options.paper_v2=true;
+             else if(flag=="--seconds")options.seconds=std::stod(arg());
+             else if(flag=="--worlds")options.worlds=size_t(integer(arg()));
+@@ -255,6 +285,8 @@
+            !std::isfinite(options.continuation_risk_cap)||options.continuation_risk_cap>1||options.continuation_risk_cap< -1||
+            !std::isfinite(options.fog_blend)||options.fog_blend<0||options.fog_blend>.25)
+             throw std::runtime_error("Invalid budget or count");
++        if((options.suffix_recovery||options.verify_replies)&&(!options.paper_v2||!options.overflow_sample))
++            throw std::runtime_error("Transfer options require the reconstructed overflow engine");
+         if(options.paper_v2&&options.adaptive)throw std::runtime_error("--paper-v2 requires reference mode");
+         if(options.overflow_sample && (options.adaptive||options.overflow_sample>options.capacity))
+             throw std::runtime_error("--overflow-sample requires reference mode and a count at most capacity");

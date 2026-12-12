@@ -1,0 +1,37 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-11",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc18",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "id": "arena-route-rc18-board-told-2026-12-11-v1",
+ "opponent": "release/v12-def told the true board at every root draw (the stand-in for the top seven)",
+ "arms": {
+  "RC18": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc18"
+  },
+  "RC17": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc17"
+  }
+ },
+ "pairsPerArm": 75,
+ "firstSeed": 3022000001,
+ "question": "Does rc18's gain over rc17 hold against an opponent that is not rc17?",
+ "rationale": "Registered 07:57 UTC on 2026-12-11 before any game. rc18 beat rc17 57.7% [53.9, 61.5] over 600 fresh games and is in dist/ already. Every game behind it was against its own family; the board-told opponent is our stand-in for the top seven.",
+ "resources": "Up to 62 lanes on Sketch5; speed rule (src/queue-rc18.sh).",
+ "stopping": "All 300 games; review and speed rules of src/queue-rc18.sh.",
+ "reading": "First moves; the mechanism; then each arm's score and the paired difference RC18 minus RC17, by colour.",
+ "decision": "A check, not a gate: if RC18 minus RC17 reads -8 or lower the owner is told that the gain may be within the family only. Otherwise rc18 stands.",
+ "opponentEnv": {
+  "FOW_POSTERIOR_ROOTS": "warm",
+  "FOW_TRUTH_SHARE": "0",
+  "FOW_TRUTH_LIFT": "1000000"
+ }
+}

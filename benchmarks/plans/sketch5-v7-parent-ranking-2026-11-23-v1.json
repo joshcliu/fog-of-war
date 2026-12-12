@@ -1,0 +1,553 @@
+{
+  "id": "sketch5-v7-parent-ranking-2026-11-23-v1",
+  "output": "results/sketch5-v7-parent-ranking-2026-11-23-v1",
+  "prior": "results/sketch5-v7-parent-priority-2026-11-23-v1",
+  "native": "results/sketch5-v7-exact-belief-200-2026-11-23-v1/sources/belief.cpp",
+  "seed": 341798541,
+  "hashes": {
+    "benchmarks/v7_parent_priority/register_ranking.py": "6ccea92db61c172774690dbb8830bf6a5099db275aaf4fea05c6f84f406fff9b",
+    "benchmarks/v7_parent_priority/rank_probe.cpp": "fb34ed73b70f5bf322a27ad8cb8c018f7b6f94aaeca106544d6cb8db9eb9bbed",
+    "benchmarks/v7_parent_priority/ranking.py": "662918c8c36074caac9f6c860a3227f414a3379794b66740398cc0182ad52618",
+    "benchmarks/v7_parent_priority/study.py": "67d0bec30e66bf6ee794132112639dbdee47daa41b5a8117a00cd8ce90b214a5",
+    "benchmarks/v7_parent_priority/register.py": "a8a643ca9c75f8bd90ab805ea6ce2d75fcf7d3f45eea53b414cd1790a763eaa4",
+    "benchmarks/v7_parent_priority/probe.cpp": "373bdafab04a4afd27c83ed5ae648674803aba02a8bdd54f036f2f52d01a7f0f",
+    "benchmarks/v7_parent_priority/review.py": "acf40badd2d09952e600f4287ab356158558edc08612f5dcbb3681011ceb6d89",
+    "benchmarks/v7_belief_tail/engine_study.py": "7103da7c50465229e105659f223a9b1dea0a030fd7bfc51929c750b605ab8b58",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d"
+  },
+  "remoteHashes": {
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/protocol.json": "60210e68243621232048db6a3e1f7b1972f88ab6455a215091a7812de4d97b65",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/model.txt": "ba17144bd8abc568dd7c08903911dd0d594ff1229332e6321c0de7e2a28b8e3d",
+    "results/sketch5-v7-exact-belief-200-2026-11-23-v1/sources/belief.cpp": "57e41afe7b2320bb282c72fff09d53b5f07b4a139942f1fef260928d06ccbb97",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/0/output.txt": "648192af0ae7b406b25f4fde6b40f95912c6c800570f9839a8edaa39ce849d83",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/1/output.txt": "ebccb73d45fe436c973bb12af7e69934ba9ae0fe18f7b9ca1a3dfb05e1503e49",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/2/output.txt": "3a8b1defa54483d30fdf5719d4c6c81e59f1dd93b248f9d4a97fb4b5f89cb0ef",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/3/output.txt": "6ab6d43d5d9871181288e77ad3c0136bbeb929fe69e518019f64b8410f824d8b",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/4/output.txt": "986700c34487dbd1b71470572e91472a49bbd23e2051915301e956cba9f95af0",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/5/output.txt": "a3a0c16d3b4e632b0b751da4e361f104d8b3643ba9eb28878e5c628567a79044",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/6/output.txt": "392c8f3f03d19e0303508393fd9fc7dd9cda5df82dd08976ebea426732fb1bc5",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/7/output.txt": "42b640e1f2385d65c3c393c579e3237bdc94c5d02a73701573e79f59742ab7f0",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/8/output.txt": "ab3680e1a7d59c713abbe8e3d273569cd5548fce514ec82fdb2306043a21cd2a",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/9/output.txt": "dbcc2284a8065c66e736e0238c83c08903891118808c465047cc27f7cc859c21",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/10/output.txt": "99522880e13c4228842d2595e89ac349e08a53ceffeef8bc4a5f79ad7479bd2c",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/11/output.txt": "e3d0813c873933792b5757f46f15d73d837e75d9d8e47bafdef02aeacdecb71f",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/12/output.txt": "6c630cc30a4e92b2c80bcdd7d32c68d06e692070483bd684376193cfd242a952",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/13/output.txt": "d4fa851d6c6f4ced1306a29a919f73f87961c3f303ad875f257a33466bd33711",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/14/output.txt": "30da9080d4ade03e7d6c0ec8e87bd16ebdae505e11f110580789d927fc31fe3e",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/15/output.txt": "1f0329590dd6caed76e127f01e80f8fcd6d0578ca35b285b0be2557eab7bfcd4",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/16/output.txt": "7d8ac5e7f2df68147e771e511348ac5982b13c5c6f498591c9de363bb09ca378",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/17/output.txt": "e476eb5a8416c4c693a95461057eb7f34a941c749fb4822a6260e61a0507548e",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/18/output.txt": "37dbaaf7ef5d7e3c5921930234e8e41b1422f855c3fd6f6d0c1f58ba11d2dc69",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/19/output.txt": "9b085010e509e8446f816a68804bc012355b9e0998113d127777f93e8e0d526f",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/20/output.txt": "e7f312d4df573a4d631fb33c5980e0a2ed16bb9e139b09aae5013b61aeb99bb4",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/21/output.txt": "53f0a78a74d0ea358ca0e9cc1b37ecc96c53ffc8ec993d30cdc486f88236744f",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/22/output.txt": "4bcee37a741b7b022b4fae67ef4162794c37355e257875ef1cd203ef9fed493f",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/23/output.txt": "e1ab3e0b5b3824b95294ee4955e9c56a0af74e1dc49a336bd8470b9266339810",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/24/output.txt": "5921275a6bed1c49a61fc9162093c192ad6a7b1440f33d02e5a479a9d6485d51",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/25/output.txt": "05f4c3aa3875c75a13e127f45ac5bbb4f5503a2271fd8dde0c065e39dfe71506",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/26/output.txt": "af27c1e6358f3c7bbd843f2f9f5a481bbde3c2c1db934a6a7c2d8f475c009de3",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/27/output.txt": "d075684f6f3451f60b98991eabdf6d73438aaefc348c6b9999602be5ee1baf14",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/28/output.txt": "54d000e83d80f11a6d53b66a016f9b768ff515cdc230122fe9446476e3232ade",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/29/output.txt": "c29b6458ab0349a376118da0a5e784b61533e4ea900e05a029677db9164b17b3",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/30/output.txt": "fda8f083a3abcf0bd15bbeb7b9824c11fa20e21803b93116dc3fc25104aacf8e",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/31/output.txt": "060d99793df655080f02d3337db8def2be6c11566015f0c196d8dece3859f0db",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/32/output.txt": "a32b6ee121f969e6d40281c909baa3e98cd38e929cc5ff75dddbb32067922836",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/33/output.txt": "60cc38ede8bffe9363a45d719290efae63fb02f8019a2577b81800289624e3ac",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/34/output.txt": "2bac021b5bed5e81184d337c4bcd419fcf4602a499c29d775a3653e3990fd35a",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/35/output.txt": "68d1b8bfbc7dcdaa6ea007279db223fd0989719d258d8835775a805b21bd4cdd",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/36/output.txt": "df7b0d2248be7a263d2296f34c8b4b07466fa4626bf24572feb4cfaa5a814c9e",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/37/output.txt": "985eb0e350dfe303cba7ce4ad6d148e0851c8abea52e8003e8d655a974cc4bc1",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/38/output.txt": "77bb09a4fd7962d5deb8e1e2241212c523135a689b7718d133c66c034c6c8dc4",
+    "results/sketch5-v7-parent-priority-2026-11-23-v1/train/39/output.txt": "a67325a980d843e3dd7a3ce0aaae9aeb442fb3c2fa6d3be7c4af48130dc09eec"
+  },
+  "panels": {
+    "native": [
+      {
+        "folder": "results/sketch5-v7-exact-belief-200-2026-11-23-v1/match/v7-3210300044-challenger-black",
+        "side": "white",
+        "turn": 16,
+        "seed": 3210400044,
+        "opponent": "challenger",
+        "priorPositions": 463329,
+        "expected": 2985,
+        "expectedNext": 1713,
+        "historicalSeconds": 0.11032390780746937,
+        "replaySha": "e09bb51a5029aa4fff6f10f7d1ca11c4b4a488041f0c8dc8de0280ba4e6c9bda",
+        "specSha": "54068dcddafa45a7c8ce89caa0b489391289e020bb438b79c804d45b0f790918",
+        "traceSha": "4826f4c906ffe6c8f0d953d6384b7bf8457d6c1e050f26f6f9bec06eff1bff1c",
+        "opening": [
+          "g1f3",
+          "e7e5",
+          "g2g3",
+          "f8c5"
+        ]
+      },
+      {
+        "folder": "results/sketch5-v7-exact-belief-200-2026-11-23-v1/match/v7-3210300002-challenger-black",
+        "side": "white",
+        "turn": 24,
+        "seed": 3210400002,
+        "opponent": "challenger",
+        "priorPositions": 435670,
+        "expected": 5,
+        "expectedNext": 4,
+        "historicalSeconds": 0.013727091252803802,
+        "replaySha": "c4c13e6c957a38507275207b70ea5ad3ac5e8e4d2edc3b3ab0fd9f4a5c45f02e",
+        "specSha": "c6dea5f4922bcc33e09c5c2236b7d963597322652e700a534e342ce4cf4cb06b",
+        "traceSha": "e63e1b0ba4c6315674adbdd1a858e20fcfdb3a37e9bbdb2add24ace6d539270f",
+        "opening": [
+          "g1h3",
+          "f7f5",
+          "h3g1",
+          "b8a6"
+        ]
+      },
+      {
+        "folder": "results/sketch5-v7-exact-belief-200-2026-11-23-v1/match/v7-3210300052-challenger-white",
+        "side": "black",
+        "turn": 19,
+        "seed": 3210300052,
+        "opponent": "challenger",
+        "priorPositions": 2314246,
+        "expected": 262144,
+        "expectedNext": 262144,
+        "historicalSeconds": 37.87651758827269,
+        "replaySha": "63b791bcfb3ee9a4e15496f2d71c59b6db89ceee9f95c66ab1a48e571b99348e",
+        "specSha": "841e68c9564d389f6da30b4a6a7f8b613c81061f65ee7f7535b7b8aecc77d811",
+        "traceSha": "5a2d46d24cb23c667ff8ef40c3a1d8a868559b1a60a45ec64ffc786dfb465cca",
+        "opening": [
+          "d2d4",
+          "d7d6",
+          "g1h3",
+          "c7c5"
+        ]
+      },
+      {
+        "folder": "results/sketch5-v7-exact-belief-200-2026-11-23-v1/match/v7-3210300070-challenger-white",
+        "side": "black",
+        "turn": 18,
+        "seed": 3210300070,
+        "opponent": "challenger",
+        "priorPositions": 82856,
+        "expected": 6773,
+        "expectedNext": 368,
+        "historicalSeconds": 0.04707053676247597,
+        "replaySha": "a4ed2294531df43684134631094322ad1cdf0ba716ccc6439a31afc066a9809a",
+        "specSha": "0a6f4f608dcb80a014ee85a16fbb69dbedfc57be3d3dabc91a93db832d004c15",
+        "traceSha": "23ed38dc6dccf7b1ae87fba1b2b79914130b087f403fed61c28bde5534232372",
+        "opening": [
+          "c2c3",
+          "b8c6",
+          "e2e3",
+          "f7f5"
+        ]
+      },
+      {
+        "folder": "results/sketch5-v7-exact-belief-200-2026-11-23-v1/match/v7-3210300060-challenger-white",
+        "side": "black",
+        "turn": 20,
+        "seed": 3210300060,
+        "opponent": "challenger",
+        "priorPositions": 350077,
+        "expected": 222868,
+        "expectedNext": 42381,
+        "historicalSeconds": 2.665600409731269,
+        "replaySha": "600d90793e4da71ebfe8d2b08167aad75748e526d5c8014d7f6f6e21a22d459d",
+        "specSha": "0dac323e3b5c9526eb832eb2f4bde695a4694d402b95c6451a8f58059735256a",
+        "traceSha": "51f7e045c475feb296716b6238f8d4d0a6830e2faf046dc5a672203963d21b6a",
+        "opening": [
+          "e2e4",
+          "g8h6",
+          "c2c4",
+          "g7g6"
+        ]
+      },
+      {
+        "folder": "results/sketch5-v7-exact-belief-200-2026-11-23-v1/match/v7-3210300030-challenger-black",
+        "side": "white",
+        "turn": 18,
+        "seed": 3210400030,
+        "opponent": "challenger",
+        "priorPositions": 2305288,
+        "expected": 262144,
+        "expectedNext": 3015332,
+        "historicalSeconds": 40.858780870214105,
+        "replaySha": "602738d96e8df4516bdbdfb4df46c20fb49b199607679894d8d50b226ffa5ed3",
+        "specSha": "0e38e83f2b37362d581fdfc488e5a3f8476f9463c289b36428cd8f457dbb79d9",
+        "traceSha": "1695543bd783e4a4123a8020bafab439ec4d9e82979d4caabc95bf06e79da30b",
+        "opening": [
+          "g1h3",
+          "e7e6",
+          "b2b3",
+          "e6e5"
+        ]
+      },
+      {
+        "folder": "results/sketch5-v7-exact-belief-200-2026-11-23-v1/match/v7-3210300083-challenger-black",
+        "side": "white",
+        "turn": 22,
+        "seed": 3210300083,
+        "opponent": "challenger",
+        "priorPositions": 103211,
+        "expected": 9664,
+        "expectedNext": 171,
+        "historicalSeconds": 0.17298671416938305,
+        "replaySha": "bf69d16d70a54c0d96b2994c7e87dcdd63f2fff0bfca5d843493810c39fd9fa3",
+        "specSha": "8e777a92d155d1891aa0bfd76371d49f5f326487bcc0d51d5caa174a74072741",
+        "traceSha": "e7297cc834f5b926d6553dae09aea86b941662f2310f1d14c6c55d618ca65bba",
+        "opening": [
+          "b1c3",
+          "f7f6",
+          "g2g4",
+          "e7e5"
+        ]
+      },
+      {
+        "folder": "results/sketch5-v7-exact-belief-200-2026-11-23-v1/match/v7-3210300055-challenger-black",
+        "side": "white",
+        "turn": 17,
+        "seed": 3210300055,
+        "opponent": "challenger",
+        "priorPositions": 159001,
+        "expected": 23226,
+        "expectedNext": 2323,
+        "historicalSeconds": 0.09350818395614624,
+        "replaySha": "d5617c7c34ed60928b6a8de8caf958132c1255e6eccd13cd6ba3e8960e1334eb",
+        "specSha": "f8f2ae7446d14a53f0a358c7faec547e4aebd8643bfd69636e385ab6c198d5e7",
+        "traceSha": "f34f9d9b692c5e90b9619155a0c5a2ebf67fe4f2a3df814edb6300cffa2c029e",
+        "opening": [
+          "g2g4",
+          "g8h6",
+          "c2c4",
+          "c7c6"
+        ]
+      },
+      {
+        "folder": "results/sketch5-v7-exact-belief-200-2026-11-23-v1/match/v7-3210300084-challenger-black",
+        "side": "white",
+        "turn": 18,
+        "seed": 3210400084,
+        "opponent": "challenger",
+        "priorPositions": 1390679,
+        "expected": 262144,
+        "expectedNext": 842554,
+        "historicalSeconds": 25.384077329188585,
+        "replaySha": "05009633ce85e9fe8906a24474a5d877a80bf8687e000142a37bce75913576c9",
+        "specSha": "91a0c6e757f6eba717575736b4a2d2d7890b36f609526c0fce40349afa69e38c",
+        "traceSha": "04d6a24c87fb8568661da9cf7cf296557cee76b54774f6757a43d2a0b76f6acc",
+        "opening": [
+          "b2b4",
+          "c7c5",
+          "d2d4",
+          "f7f5"
+        ]
+      },
+      {
+        "folder": "results/sketch5-v7-exact-belief-200-2026-11-23-v1/match/v7-3210300013-challenger-black",
+        "side": "white",
+        "turn": 22,
+        "seed": 3210300013,
+        "opponent": "challenger",
+        "priorPositions": 2649583,
+        "expected": 1773631,
+        "expectedNext": 262144,
+        "historicalSeconds": 11.264077430590987,
+        "replaySha": "3b28bcf5f729e71e2204395e5c67b0a482278edb8c7cb74039128604abd13988",
+        "specSha": "6a6158400f7463ab623b9328a296939d14264ece3b5e8088fcb82ff69f117a05",
+        "traceSha": "3074d5ff65a8a3ea4c378a85d1f1e1215bd919b0ef4cb63a8cb0caaddfff4165",
+        "opening": [
+          "f2f3",
+          "b7b5",
+          "b2b4",
+          "g7g6"
+        ]
+      },
+      {
+        "folder": "results/sketch5-v7-cap16-search2-2026-11-23-v1/duel/v7-3470020011-wideLong16-white",
+        "side": "black",
+        "turn": 49,
+        "seed": 3470020011,
+        "opponent": "wideLong16",
+        "priorPositions": 3360873,
+        "expected": 262144,
+        "expectedNext": 3697619,
+        "historicalSeconds": 38.46379594504833,
+        "replaySha": "5666232029ce21b86031778a943c2a5c945a3c4924a2d0489489248c824bf268",
+        "specSha": "702b2da9e36fc74eab33ddea07f640c62e5567d84a17b2c2e5f46fa83f6d140d",
+        "traceSha": "ea30695742a825fd21a3850cbb8aa1226df7658dbe1ca35c45d6545b709b88c7",
+        "opening": [
+          "b1a3",
+          "b8c6",
+          "c2c3",
+          "g8f6"
+        ]
+      },
+      {
+        "folder": "results/sketch5-v7-cap16-search2-2026-11-23-v1/duel/v7-3470020006-long4-black",
+        "side": "white",
+        "turn": 17,
+        "seed": 3470020006,
+        "opponent": "long4",
+        "priorPositions": 2070608,
+        "expected": 262144,
+        "expectedNext": 262144,
+        "historicalSeconds": 41.21518140099943,
+        "replaySha": "9840d6be69821871696a09c8cb32baf433e299566ac2d4cce62d45ad98cf5e77",
+        "specSha": "cd6c9184a4ef013d420665d59b60019d276b401ea35c4e4c96a1554da2ce7868",
+        "traceSha": "0dadee60b3e861f5b909c4a26ab38b2cb6fd93731c4a7900bc2003a652585946",
+        "opening": [
+          "d2d3",
+          "c7c6",
+          "c1h6",
+          "g7g5"
+        ]
+      },
+      {
+        "folder": "results/sketch5-v7-cap16-search2-2026-11-23-v1/duel/v7-3470020016-fast4-black",
+        "side": "white",
+        "turn": 28,
+        "seed": 3470020016,
+        "opponent": "fast4",
+        "priorPositions": 1642907,
+        "expected": 262144,
+        "expectedNext": 19585,
+        "historicalSeconds": 41.944098526611924,
+        "replaySha": "0263577a42c2ab76f8b420f3c6c7b8101dac0fee9d4c7107afbbd8173fa65168",
+        "specSha": "4091419290a6beed92fe5f688eeb29ba57d4c482d8316470782cd52e8a3ce433",
+        "traceSha": "d99b4b7a8260393d2b73584798c63dc61745db40a7dcd98d5c1d37a35146a033",
+        "opening": [
+          "f2f4",
+          "d7d5",
+          "g2g4",
+          "d5d4"
+        ]
+      },
+      {
+        "folder": "results/sketch5-v7-cap16-search2-2026-11-23-v1/duel/v7-3470020012-long4-black",
+        "side": "white",
+        "turn": 21,
+        "seed": 3470020012,
+        "opponent": "long4",
+        "priorPositions": 125659,
+        "expected": 71119,
+        "expectedNext": 1504,
+        "historicalSeconds": 1.190702298656106,
+        "replaySha": "cbe42d407521eed8b016d64d78cf217e27a07fe38161ba9e86703fbf4be2f358",
+        "specSha": "4c14a4211a53177aece02cc79713078a8a48a733835febe8f7bf88c0b6820647",
+        "traceSha": "c7f8b953067b1aaaf8d4cc99edf3f82e026960c0392f43df7b226231c4c7d3ab",
+        "opening": [
+          "g2g4",
+          "b8c6",
+          "b1c3",
+          "e7e6"
+        ]
+      },
+      {
+        "folder": "results/sketch5-v7-cap16-search2-2026-11-23-v1/duel/v7-3470020014-wide16-white",
+        "side": "black",
+        "turn": 24,
+        "seed": 3470120014,
+        "opponent": "wide16",
+        "priorPositions": 81275,
+        "expected": 99,
+        "expectedNext": 8,
+        "historicalSeconds": 0.03246178478002548,
+        "replaySha": "aab05f3b247be84497a9069129337794f13ff5780643ca0cd1d7e90ec169d2c1",
+        "specSha": "86a8ad4ed0d805db4f7c3a51e681eb037e1a1628c5829ae8be993787e3fe898c",
+        "traceSha": "868f5f7849a3672cdfd3654859072a01edeb8375dc5f36d7bf295c9ea663e956",
+        "opening": [
+          "g2g3",
+          "c7c5",
+          "c2c3",
+          "e7e5"
+        ]
+      },
+      {
+        "folder": "results/sketch5-v7-cap16-search2-2026-11-23-v1/duel/v7-3470020009-wideLong16-white",
+        "side": "black",
+        "turn": 31,
+        "seed": 3470020009,
+        "opponent": "wideLong16",
+        "priorPositions": 324652,
+        "expected": 5356,
+        "expectedNext": 273,
+        "historicalSeconds": 0.08996065706014633,
+        "replaySha": "bf4cce8c143182ff902fcf3048d7f8ac58f26d67cee4a8875918b93d4c18644f",
+        "specSha": "8e07d98586cab19cb9fa1dabb864ac027a132ed678828cb8f3c8bb4921f05ba6",
+        "traceSha": "15f34ae2a5e2863e7758d424c799916356f056870c7f4650ad9ce81670419858",
+        "opening": [
+          "d2d3",
+          "b8c6",
+          "f2f3",
+          "f7f5"
+        ]
+      },
+      {
+        "folder": "results/sketch5-v7-cap16-search2-2026-11-23-v1/duel/v7-3470020021-long4-black",
+        "side": "white",
+        "turn": 36,
+        "seed": 3470120021,
+        "opponent": "long4",
+        "priorPositions": 324860,
+        "expected": 39437,
+        "expectedNext": 249821,
+        "historicalSeconds": 0.3118227496743202,
+        "replaySha": "d355761daf19bc8febc1dea88dd749c6951506dd6d3d809d6df95ec987801cdf",
+        "specSha": "212de8351ec27be8d12fec853a9cada39b823208f5dbfad2a00b422b2ee3b7df",
+        "traceSha": "c24fc6729c92920b73ef2f2eb9d731cc39bb64f5f1632eb271a5a51faf40a793",
+        "opening": [
+          "d2d4",
+          "g7g6",
+          "c2c4",
+          "d7d6"
+        ]
+      },
+      {
+        "folder": "results/sketch5-v7-cap16-search2-2026-11-23-v1/duel/v7-3470020019-wideLong16-white",
+        "side": "black",
+        "turn": 36,
+        "seed": 3470020019,
+        "opponent": "wideLong16",
+        "priorPositions": 3721391,
+        "expected": 843350,
+        "expectedNext": 1481473,
+        "historicalSeconds": 16.990351600572467,
+        "replaySha": "fd20601ed2e456b0af3a1473345c3c945a72f85f7ff03810340f8c493ff042ea",
+        "specSha": "d57c0419647689cb58665decdf478c9e39cef666f210cfafea116fcc32256a7b",
+        "traceSha": "5ca1a53ebff5f6eeff4142630380b5fba55efd8c507c78777fc0ba76a875c86b",
+        "opening": [
+          "e2e3",
+          "f7f6",
+          "f1d3",
+          "g7g5"
+        ]
+      }
+    ],
+    "otherFamilies": [
+      {
+        "folder": "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/match/misty-3200310010-ordinary-black",
+        "side": "black",
+        "turn": 27,
+        "seed": 3200310010,
+        "opponent": "misty",
+        "priorPositions": 498808,
+        "expected": 315321,
+        "expectedNext": 273391,
+        "historicalSeconds": 2.267222795635462,
+        "replaySha": "4eac05cc8fda6e2aaf28f7ff45615208ba07251a3e675f400104803a28055445",
+        "specSha": "3462245d243a1a0429419141a1379e4131a3874e403ba8e8329e62865e53779f",
+        "traceSha": "12d9c174a1b812b8d923d055940bdf43d1af69ee749cfc184be8c80a668ead43",
+        "opening": [
+          "b1c3",
+          "f7f6",
+          "d2d4",
+          "e7e5"
+        ]
+      },
+      {
+        "folder": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/misty-3200400010-ordinary-black",
+        "side": "black",
+        "turn": 55,
+        "seed": 3200400010,
+        "opponent": "misty",
+        "priorPositions": 391645,
+        "expected": 623274,
+        "expectedNext": 993652,
+        "historicalSeconds": 5.128515008836985,
+        "replaySha": "1a36d5e52762b1798d130d2dcbbf7fbad7862585152502d2df6ce1c7562066bf",
+        "specSha": "4e199ec7d1c68316e544a2166b6f615fb41c8d159144832d5cbd194815a6a1a0",
+        "traceSha": "42e0cd743dca57e720e5df7643e4bf2295ea1e613c0a6fe893fe7d82ff87f201",
+        "opening": [
+          "c2c3",
+          "d7d5",
+          "f2f3",
+          "f7f5"
+        ]
+      },
+      {
+        "folder": "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/match/misty-3200310001-ordinary-black",
+        "side": "black",
+        "turn": 16,
+        "seed": 3200410001,
+        "opponent": "misty",
+        "priorPositions": 886730,
+        "expected": 214507,
+        "expectedNext": 28770,
+        "historicalSeconds": 1.3686905913054943,
+        "replaySha": "12adbfe4faeae6d806388c9f9b428bd90d8f2ba852c41751665c239202f4202a",
+        "specSha": "684e44ca1e2ba28169fe095ae945880359ca94223e70f55cc3fd11cae9dd1957",
+        "traceSha": "2d6208ab894294d8eb538877ccaa2386226b73024da515c5a465c3363e5e32d2",
+        "opening": [
+          "f2f4",
+          "b8a6",
+          "b2b4",
+          "c7c6"
+        ]
+      },
+      {
+        "folder": "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/match/misty-3200310004-ordinary-black",
+        "side": "black",
+        "turn": 20,
+        "seed": 3200310004,
+        "opponent": "misty",
+        "priorPositions": 75009,
+        "expected": 3486,
+        "expectedNext": 6571,
+        "historicalSeconds": 0.07206578366458416,
+        "replaySha": "44e31ccc41d6ac411892ca5a55d3a644a93a2fb3f75f51c328d3bbb63b0ef093",
+        "specSha": "94de3bac6e0bbb8cb45dcbcb390b0cdd9075e193bd49f0fe3dad61de35837310",
+        "traceSha": "1c4eb7b4da6ad56b5bab83a567a54941a92336fb67d391adff6a63571776a759",
+        "opening": [
+          "b1a3",
+          "c7c6",
+          "e2e4",
+          "b7b6"
+        ]
+      },
+      {
+        "folder": "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/match/misty-3200310006-ordinary-white",
+        "side": "white",
+        "turn": 19,
+        "seed": 3200410006,
+        "opponent": "misty",
+        "priorPositions": 2688884,
+        "expected": 262144,
+        "expectedNext": 3923455,
+        "historicalSeconds": 40.18422061391175,
+        "replaySha": "8f5028c6630ffa28283b61be643a4e8c2cd8b0622774f0ad96d0089b0cf919ac",
+        "specSha": "ab56e44490ba593833ed525e781b13ed70738701d191ec2f3ef9b0e6e5a19a19",
+        "traceSha": "398350f2a990ecf65794e66d16251f39d10dc6d6df6a1ddad00f42e09edd2383",
+        "opening": [
+          "f2f3",
+          "f7f5",
+          "c2c3",
+          "f5f4"
+        ]
+      },
+      {
+        "folder": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/misty-3200400011-ordinary-white",
+        "side": "white",
+        "turn": 23,
+        "seed": 3200400011,
+        "opponent": "misty",
+        "priorPositions": 298084,
+        "expected": 67729,
+        "expectedNext": 4789,
+        "historicalSeconds": 0.7605052385479212,
+        "replaySha": "74ed96cb2d29881fdb9fd872f57408bd62587a2a07ce23efff45e84309d06af3",
+        "specSha": "fed960123e935fbdfd1da1fbdb4db5684733fc31eb34051ab67fe2c394479c59",
+        "traceSha": "19762e2efb5a734a764edf4ac2faf8eeb0fc70c8f6ec26d69d77bc464d1e4875",
+        "opening": [
+          "d2d3",
+          "b8c6",
+          "c1h6",
+          "b7b6"
+        ]
+      }
+    ]
+  },
+  "training": "Identical private 17 features and future-survival labels to prior study. From each of its 40 training positions with both outcomes, draw 512 positive-negative pairs with replacement within that position. Fit one linear pairwise logistic model with feature differences scaled by RMS, L2 coefficient 0.03, 200 full-batch Adam steps of 0.03. Freeze before computing any new labels.",
+  "evaluation": "Per fresh private history, randomly stratify up to 256 complete consecutive quartets of eligible parents. Score before using next-turn labels. Compute expected fraction of first-pass selected parents with at least one exact legal continuation through next sighting. Same quartet budget and 25 percent uniform exploration for every ranker. Use stable softmax for pairwise, normalized leaf survival for old tree. Group bootstrap 10000 equal-opening resamples. Compare uniform, old tree and one pairwise ranker. Report within-position AUC where both labels exist and the clairvoyant ceiling at this horizon and budget.",
+  "gate": "24 new disjoint four-ply openings. For a subsequent full native coverage test require >=10 informative positions; mean within-origin AUC >0.5 in both panels; expected survivor yield gain >=1 percentage point vs uniform with paired lower 95% >0, positive gain vs old tree and positive on independent opponents. Gate failure stops before games or adjustments. Yield measures future viability of parents, not support for the unique true placement.",
+  "resources": "16 separate physical CPUs maximum, one process per opening, 6 GiB per replay worker, 48 GiB host reserve. Single-threaded CPU fit. No live engine change."
+}

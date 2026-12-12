@@ -1,0 +1,5 @@
+# RC21 opponent reply proposal
+
+Recorded at 20:40 UTC on December 2 before either arm collected a prospective comparison or terminal outcome. The original control process exited during Python import before allocating a lane. Both arms use the same sealed native sampler.
+
+On a sampled root, first identify the legal replies with a resolvable depth mismatch. Restrict the available opponent policy to those replies and normalize its probabilities. Sample with 90% probability from this conditional policy and 10% uniformly from the same replies. If all retained policy probabilities are zero, use a uniform draw. The protocol JSON described a mixture over all legal replies followed by conditioning. This note corrects that ordering to match the implementation sealed before play. The order matters when most of the original probability lies outside the actionable replies. All gates, RNG assignments and completed-work comparisons still use the original protocol. [Native sampler](../rc21_candidate/paired_work.inc) · [Sealed protocol](protocol.json)

@@ -1,0 +1,32 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-09",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-mr2",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "arms": {
+  "R11": {
+   "env": {}
+  },
+  "H6": {
+   "env": {
+    "FOW_LEAF_HIDE": "0.06"
+   }
+  }
+ },
+ "pairsPerArm": 200,
+ "id": "arena-route-v12-h6-confirm-def-2026-12-09-v1",
+ "opponent": "release/v12-def: v12-rc9's files with FOW_OPENING_LINES=0 by default, playing in the fog.",
+ "firstSeed": 2952000001,
+ "question": "Confirmation of the hide term on fresh seeds: does FOW_LEAF_HIDE=0.06 under rc11's settings (H6) score above rc11's settings (R11) against release/v12-def, as it did in the screen (+8.8 [+1.7, +15.8] on 150 pairs)?",
+ "rationale": "Written at 08:26 UTC on 2026-12-09 before any game of either confirmation run. The screen (runs/v12-hide-def, 1,200 games, no failure) gave H6 56.3% against R11 47.5% (+8.8 [+1.7, +15.8]), with the opponent seeing 12.3, 16.2 and 15.4% of our men in plies 20-39, 40-59 and 60-79 against 15.5, 19.4 and 18.9%: both parts of its rule. Under rc12's recipe the same term gave +1.8 [-6.0, +9.7] (GH6 against GG), which closes it there. H6 was one of two arms tested, so the screen's figure is expected to shrink; the fresh pairs are the unbiased estimate. First run of two; the second is the same arms against the sparring opponent (plan_v12_h6_confirm_spar.json).",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5. Runner: src/runner.py, 62 lanes. The sparring run follows on the same lanes (src/queue-h6-confirm.sh).",
+ "stoppingRule": "Fixed 800 games a run; arms interleaved by pair. Stop for review on any worker failure or forfeit. Speed rule: the opponent's speed over games started in the last ten minutes under 1,100 expansions per search second on two readings in a row stops the runner until the load falls.",
+ "decision": "H6 is packaged as v12-rc13 (rc11's launcher defaults plus FOW_LEAF_HIDE=0.06 on worker fast83) only if all four hold. (1) Against release/v12-def the fresh 200 pairs give H6 minus R11 at +2 or more, and the pool with the screen's 150 pairs (350 pairs) is above zero with a 95% paired interval clear of zero. (2) Against the sparring opponent H6 minus R11 is -3 or better and not below zero with a clear interval; that run is not read unless R11 scores 10 to 45% in it. (3) No failure, forfeit or final clock under 10 s in any H6 game of either run. (4) The mechanism holds in both runs (src/study_sight.py --level): the share of our men the opponent sees over plies 20 to 79 is lower than R11's by a point or more. It is called stronger than rc11 locally, not merely equal, only if the fresh 200 pairs alone are above zero with a clear interval on one yardstick and not below zero on the other. If the fresh estimate against release/v12-def is zero or below, the hide term is closed. If it is positive but (1) is not met, the result is reported as unresolved and nothing is packaged. No pair is replayed and no arm is added. A packaged rc13 then meets the earlier builds (live v12, v11, v10; 100 pairs each beside rc11) under its own plan before it is offered, because rc12's local standing did not carry there (pool of five opponents -2.6 [-7.1, +1.8], against v11 -8.5 [-17.0, +0.0]).",
+ "limits": "Both yardsticks are our own family. 200 pairs resolve about six points. The term's charge is a fixed 0.06 a man whatever the man; no other dose is played."
+}

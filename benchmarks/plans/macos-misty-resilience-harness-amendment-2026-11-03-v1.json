@@ -1,0 +1,53 @@
+{
+  "id": "macos-misty-resilience-harness-amendment-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-03T18:49:42.433608+00:00",
+  "output": "results/macos-misty-resilience-harness-amendment-2026-11-03-v1",
+  "oldCohort": "benchmarks/plans/sketch5-misty-resilience-screens-2026-11-03-v1.json",
+  "newCohort": "benchmarks/plans/sketch5-misty-resilience-screens-2026-11-03-v2.json",
+  "originalGate": "results/macos-misty-resilience-harness-2026-11-03-v1/gate.json",
+  "originalProtocol": "benchmarks/plans/macos-misty-resilience-harness-2026-11-03-v1.json",
+  "originalProgress": "results/macos-misty-resilience-harness-2026-11-03-v1/progress.json",
+  "hypothesis": "A reviewed unrelated failed job should block only while live, not forever after its host-admission failure. The unexecuted cohort dependency update does not change gameplay, schedule or selection.",
+  "resources": {
+    "platform": "macOS",
+    "computeLock": "benchmarks/compute_slot.py",
+    "concurrency": 1,
+    "nice": 10,
+    "wallSeconds": 30,
+    "enginesExecuted": false
+  },
+  "allowedChangedFields": [
+    "id",
+    "registeredAt",
+    "output",
+    "afterJob",
+    "preflightGate",
+    "preflightProtocol",
+    "harnessGate",
+    "amendment",
+    "expectedFilesSha256"
+  ],
+  "allowedChangedPins": [
+    "benchmarks/misty_resilience/linux_preflight.py",
+    "benchmarks/misty_resilience/job_contract.py",
+    "benchmarks/plans/sketch5-misty-resilience-preflight-2026-11-03-v1.json",
+    "benchmarks/plans/sketch5-misty-resilience-preflight-2026-11-03-v2.json"
+  ],
+  "selectionRule": "All7 prior-worker cases behave correctly; exact cohort diff limited to declared dependency/provenance fields; original7attempts and6wire games complete; original tested gameplay inputs unchanged; schedule/failure/audit tests pass on revised cohort.",
+  "stoppingRule": "Stop and preserve any mismatch. No wire-game repetition, seed changes, relaxed host gate or remote launch.",
+  "strengthEvidence": false,
+  "expectedFilesSha256": {
+    "benchmarks/plans/sketch5-misty-resilience-screens-2026-11-03-v1.json": "550a23dbe4dac635269778baa4146a4b5d1223e06f8722b231fd949953157ef4",
+    "benchmarks/plans/sketch5-misty-resilience-screens-2026-11-03-v2.json": "e15adf85e1abc67b4cba357480ddba9844aa687288c094572b650a1c4cc66c23",
+    "results/macos-misty-resilience-harness-2026-11-03-v1/gate.json": "d63de207cdca92942cf089e4829f2b52e139bfbbdc5f9af0a69b32fc693baf9e",
+    "benchmarks/plans/macos-misty-resilience-harness-2026-11-03-v1.json": "baa3c6cb96a2fdb5f74db94d623e73ca2833b020b083f6b231da2667f7f11f0f",
+    "results/macos-misty-resilience-harness-2026-11-03-v1/progress.json": "03e1b2a9d9a42aeced9fdae91fe84df11b5cca3380b5b87dcaf9d49b895b3665",
+    "benchmarks/misty_resilience/job_contract.py": "b7d4ecf471a235238165db50dc0dbe1c4b9db76bb66dd0ffb87bcf5181068abb",
+    "benchmarks/misty_resilience/linux_preflight.py": "8b62ed948c1f8dc273b8fc62a66a7b296109ae42345347be7d8d81bf6185e1b2",
+    "benchmarks/misty_resilience/amendment_checks.py": "8b275f23d57cd61b907df9e3c5788929d3932333feb09e6e5ab1144dda8bcbf2",
+    "benchmarks/misty_resilience/harness_checks.py": "a27d9a7dd2c7e2f84726d5ab234f8b3c6794447150a1653193ff7e432dc60dc2",
+    "benchmarks/misty_resilience/study.py": "ce3b0f487857f3c574e43f57f9524ecdc5b6e6ed54211441f56d79856b07b870",
+    "benchmarks/misty_resilience/match.py": "673c26debe9bf4826ab98a214ff805b5b2b63c8d46887ce1dbb12ef85bea1c66"
+  }
+}

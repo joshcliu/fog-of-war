@@ -1,0 +1,6 @@
+{
+ "defaults": {
+  "FOW_LEAF_HIDE": "0.06"
+ },
+ "notes": "**Men in the opponent's view (v12-rc13).** In fog-of-war chess a side sees the squares its men can move to, so a man of ours the opponent sees is both known to it and open to capture. rc11 values a position at the leaves of its search with the engine's full-sight value alone. Here that value is lowered by 0.06 (about a third of a pawn) for each of our men standing on a square the opponent sees (FOW_LEAF_HIDE=0.06). The term has been in the worker since v8 and was only ever played at a sixth of this size. It was chosen because, in positions taken from the arena's leading team's games, their move lowers the number of their men in the opponent's view more than ours does with the same information. Everything else is rc11: the king check, the opening check, the no-repeat rule, the clock, the move model and its files. The worker binary is that of release/v12-mr2 (fast83); its mirror-board code is compiled in and off."
+}

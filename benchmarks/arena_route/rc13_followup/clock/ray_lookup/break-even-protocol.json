@@ -1,0 +1,5 @@
+{
+  "question": "On the known expensive trajectories, how much could cheaper belief work protect the clock if the player spends some of the savings on refinement?",
+  "scope": "Use the frozen calibration, 399 A3 and 190 RC12 stress trajectories with T2 and T3. Keep all positions, move choices, setup, external engine work and nonbelief costs fixed. Reduce the non-engine portion of belief wall time by the same fraction throughout a game and recompute search allowance and bank after every turn. Verify the 0% intervention against the original simulator.",
+  "endpoint": "For each trajectory that originally dips below five seconds before an increment, report the smallest uniform reduction in non-engine belief time that protects five seconds, or impossible even with free non-engine belief work. Also report the floor at 10%, chosen before observing the lookup's Linux replay result. These are fixed-history resource requirements. Algorithm speed on real production-clock games and competitive wins remain unmeasured."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "local-v7-live-escape-replies-2026-11-22-v1",
+  "source": "local-v7-live-terminal-roots-2026-11-22-v2",
+  "question": "Did any move certified immediately safe in the loser's private belief actually buy a playable decision, or could the winner force king capture on the following turn with one move identifiable from its own fog history?",
+  "panel": "Every tracked, genuinely played loss in the four-game live-tree qualification and every alternative with zero immediate king captures across its retained pool. The two live positions and their one-reply counts were already inspected.",
+  "test": "Apply each alternative only in the referee. Give the opponent just its historical observations, own actions and resulting new private observation. Verify prior exact pool sizes against its logged counts whenever an opponent log exists. Before querying any counterfactual, the logged peak in one prefix was 349117. Allow the released engine's four-million-board capacity during exact transcript reconstruction and a 250000-board limit for evaluating endpoints; disable all sampling. Find moves available on every board that win by geometry on the next reply against every legal defense. Separately use the actual game repetition history and official rules to verify the specific move on the actual continuation, including draws. A geometric guarantee alone does not certify unknown alternative repetition histories. Record alternatives with no common forcing move under this horizon as unresolved. No strength games or promotion from this test."
+}

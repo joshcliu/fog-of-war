@@ -1,0 +1,26 @@
+{
+  "id": "arena-route-vision-2026-11-28-v1",
+  "registeredAt": "2026-11-28",
+  "question": "On top of the own-king risk term, does preferring moves after which we see more squares score more points against submitted v7?",
+  "rationale": "In 1,139 games between v7 variants on Sketch5 with material level at ply 24, the side that saw at least three more squares than its opponent over plies 10-24 scored 64-66% and the side that saw at least three fewer about 39%; over plies 24-40 the gap was 58% against 50%. This is an association in games where neither side was trying to see more, so it may not be causal. v7's leaf values come from a perfect-information evaluator that gives no credit for information.",
+  "intervention": "Same binary in all arms (v7-combo3) with the own-king risk term. Treatments add see_scale times the mean number of squares we would see after the move, relative to the searched move, on own moves 1-25.",
+  "releaseSha256": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/v7-combo3",
+  "arms": {
+    "king": {"env": {"FOW_LAYER": "1", "FOW_LAYER_KING": "1", "FOW_LAYER_ATTACK": "0"}},
+    "kingsee01": {"env": {"FOW_LAYER": "1", "FOW_LAYER_KING": "1", "FOW_LAYER_ATTACK": "0", "FOW_LAYER_SEE": "0.01", "FOW_LAYER_SEE_TURNS": "25"}},
+    "kingsee03": {"env": {"FOW_LAYER": "1", "FOW_LAYER_KING": "1", "FOW_LAYER_ATTACK": "0", "FOW_LAYER_SEE": "0.03", "FOW_LAYER_SEE_TURNS": "25"}}
+  },
+  "opponent": "The unmodified frozen v7 archive, original binary, in every game.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/v7-stock",
+  "pairsPerArm": 100,
+  "firstSeed": 2711800001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "clock": [180, 2],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores on Sketch5 CPUs 0-63,128-191.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "stoppingRule": "Play all 600 games; arms interleaved by pair.",
+  "reading": "Compare each see arm with king on the same seed pairs. Also report squares seen by each side over plies 10-24, to confirm the term changes what it is meant to change, and material at ply 24 and 40 in case it trades material for vision.",
+  "limits": "No rebuild control; king is the reference. The association that motivates this came from the same opponent."
+}

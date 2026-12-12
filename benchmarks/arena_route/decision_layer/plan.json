@@ -1,0 +1,27 @@
+{
+  "id": "arena-route-decision-layer-2026-11-27-v1",
+  "registeredAt": "2026-11-27",
+  "question": "Does submitted Fogitos v7 score more points against itself when its final move choice combines the search's value for each move with own-king risk and unseen-attack chances measured over every compatible board?",
+  "rationale": "Two earlier attacker studies were stopped early for capacity and are interim only (arena-route-silent-attack-2026-11-27-v1 at 211 games; arena-route-attack-value-2026-11-27-v2 at about 115 games). Both replaced the searched move without knowing what it was worth: v2 scored about 31% at its two looser settings, losing material after replaced moves, and its board share overstated real attacks. Their logs supply the calibration used here. Over 3,656 logged turns the searched move lost the king at once on 0% of turns when no compatible board punished it and on 12%, 21% and 67% at shares of 5-15%, 15-40% and above 40%; turns at 5% or more were 7% of turns and 93% of immediate king losses. On 78 replayed arena positions with a real unseen king attack, the king term alone cut unsafe replies from 36% to 26%.",
+  "intervention": "Frozen v7 worker rebuilt so the search publishes its value for every root move, plus native/decision_layer.hpp. score = search value - 2*min(1, king_scale*own-king share) + attack_scale*phase*conversion*P(real | unseen-attack share) - hang penalty for attacking moves. The best-scored move replaces the searched one when ahead by at least 0.02. Search, belief, models, clock and standby move are unchanged.",
+  "releaseSha256": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/v7-layer2",
+  "arms": {
+    "off": {"env": {}},
+    "king": {"env": {"FOW_LAYER": "1", "FOW_LAYER_KING": "1", "FOW_LAYER_ATTACK": "0"}},
+    "attack": {"env": {"FOW_LAYER": "1", "FOW_LAYER_KING": "0", "FOW_LAYER_ATTACK": "1"}},
+    "both": {"env": {"FOW_LAYER": "1", "FOW_LAYER_KING": "1", "FOW_LAYER_ATTACK": "1"}}
+  },
+  "opponent": "The unmodified frozen v7 archive, original binary, in every game.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/v7-stock",
+  "pairsPerArm": 100,
+  "firstSeed": 2711310001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "clock": [180, 2],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores on Sketch5 CPUs 0-63,128-191. Runs outside the shared checkout and its locks.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play count as losses for the failing side. A bot that fails to start is an infrastructure failure: logged, not scored, replayed up to three attempts.",
+  "stoppingRule": "Play all 800 games; arms interleaved by pair.",
+  "reading": "off is the rebuild control. Report each arm's points with a paired bootstrap interval, how often the layer replaced the searched move, immediate king losses per game and unseen attacks delivered and converted. The owner's target is 80% against submitted v7; an arm that beats the control clearly goes to 400 fresh-seed games and a check against non-v7 opponents.",
+  "limits": "Calibrations were fitted on games against this same opponent. Sketch5 cores differ from the arena's."
+}

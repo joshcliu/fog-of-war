@@ -1,0 +1,56 @@
+{
+  "registeredAt": "2026-11-28",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "id": "arena-route-hybrid-vs-v9-2026-11-28-v1",
+  "question": "Against submitted v9 (v9-rc3): what do the two hybrid board sets that did best against v8 score?",
+  "rationale": "At 317 of 600 games against v8 (arena-route-hybrid-vs-v8-2026-11-28-v1) the hybrid arms stood at 74.8% (even, 105 games), 74.8% (few, 105) and 68.7% (light, 107), against 68.2% for v9-rc3 and 59.2% for v10-rc15 over 400 and 200 games; the true board was among their search boards on 86-88% of moves. King losses by moving into an attack fell from v10-rc15's 0.215 a game to 0.171, 0.086 and 0.121. Packaged v10-rc15 against v9-rc3 was stopped at 92 of 200 games on 51.6%, since it is no longer the candidate. The owner's target for a new checkpoint is 65% against v9-rc3.",
+  "intervention": "Same package in every arm (release/v10-rc17: worker fast45), each with the table, the book, 100,000 boards kept and the king check, and the hybrid board set: v9's carried boards (at most 256, by engine plausibility) stay, with v9's plausibility and reach shares of the prior; boards drawn from the belief by weight are added (those already carried keep their tree) and share a further part of the prior in proportion to the weight each stands for. even: 128 drawn (96 heaviest), prior 30% plausibility, 15% reach, 35% weight, 20% even. light: 128 drawn (96 heaviest), prior 40% plausibility, 20% reach, 20% weight, 20% even. few: 32 drawn (24 heaviest), prior 50% plausibility, 25% reach, 10% weight, 15% even (v9's search with a weighted top-up and trimmed belief).",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v10-rc17",
+  "arms": {
+    "even": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_POLICY_FILE": "model/policy.bin",
+        "FOW_BOOK_FILE": "model/book.bin",
+        "FOW_BELIEF_KEEP": "100000",
+        "FOW_WEIGHT_HYBRID": "1",
+        "FOW_KING_CHECK": "1",
+        "FOW_WEIGHT_ROOTS": "128",
+        "FOW_WEIGHT_TOP": "96",
+        "FOW_PRIOR_LIKE": "0.3",
+        "FOW_PRIOR_REACH": "0.15",
+        "FOW_PRIOR_WEIGHT": "0.35"
+      }
+    },
+    "few": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_POLICY_FILE": "model/policy.bin",
+        "FOW_BOOK_FILE": "model/book.bin",
+        "FOW_BELIEF_KEEP": "100000",
+        "FOW_WEIGHT_HYBRID": "1",
+        "FOW_KING_CHECK": "1",
+        "FOW_WEIGHT_ROOTS": "32",
+        "FOW_WEIGHT_TOP": "24",
+        "FOW_PRIOR_LIKE": "0.5",
+        "FOW_PRIOR_REACH": "0.25",
+        "FOW_PRIOR_WEIGHT": "0.1"
+      }
+    }
+  },
+  "opponent": "Release candidate v9-rc3 as submitted (arena v9).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v9-rc3",
+  "pairsPerArm": 100,
+  "firstSeed": 2718300001,
+  "stoppingRule": "Play all 400 games; arms interleaved by pair.",
+  "reading": "Each arm's points against v9-rc3 with a bootstrap interval over pairs; king losses a game by whether the king was attacked before the losing move; share of searches with the true board among the search boards; set-up and update seconds; clocks, failures, peak memory.",
+  "limits": "The opponent is our own bot. The two arms were picked at the halfway point of the v8 study.",
+  "selection": "The arm with the better combined record against v8 and v9-rc3 is packaged with its settings as launcher defaults and checked against v7, v8 and v9-rc3 as a package."
+}

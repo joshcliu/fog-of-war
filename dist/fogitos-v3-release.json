@@ -1,0 +1,42 @@
+{
+  "name": "Fogitos v3",
+  "candidate": "Misty Idle Budget + Combined Correctness Repair",
+  "archive": "dist/fogitos-v3.zip",
+  "sha256": "10e37f77963deda2309aa0220781aac594d98c3e9b221c6bd2c1a3d662b0e7ff",
+  "zipBytes": 94423980,
+  "features": [
+    "first-information-set initialization without resetting learned regrets",
+    "counterfactual opponent-reach weighting",
+    "private own-castling history"
+  ],
+  "retainedSettings": "Frozen Idle Budget clocks, evaluator, belief limits, search roots and guards",
+  "sourceStudy": "sketch5-misty-seed-once-v3 combined",
+  "strengthEvidence": {
+    "wins": 12,
+    "draws": 0,
+    "losses": 6,
+    "unplayed": 6,
+    "opponent": "frozen Linux Misty Idle Budget",
+    "complete": false
+  },
+  "validationGate": "results/sketch5-fogitos-v3-release-2026-11-05-v2/gate.json",
+  "sourcePackageParityCases": 2,
+  "bootstrapCases": 12,
+  "deploymentGames": 2,
+  "deploymentWins": 2,
+  "deploymentFailures": 0,
+  "arenaValidated": true,
+  "uploaded": true,
+  "activated": true,
+  "originalBinaryUnchanged": true,
+  "packagingRevision": "v2: Rust source archived outside installed tree; SHA-256 startup integrity verification",
+  "previousRejectedPackage": "results/sketch5-fogitos-v3-release-2026-11-05-v1",
+  "completedAt": "2026-11-05T05:36:58.972499+00:00",
+  "arenaVersion": 3,
+  "arenaRecord": "results/arena-fogitos-v3-submission-2026-11-05/submission.json",
+  "activationVerifiedAt": "2026-11-05T05:43:58.731788+00:00",
+  "arenaValidationWins": 2,
+  "arenaValidationWarnings": [
+    "THP controls unsupported; disabled state unverified."
+  ]
+}

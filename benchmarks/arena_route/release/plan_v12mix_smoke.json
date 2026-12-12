@@ -1,0 +1,39 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-10",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc15",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "id": "arena-route-v12mix-smoke-2026-12-10-v1",
+ "opponent": "release/v12-def (the twin); a smoke, never scored",
+ "arms": {
+  "MM30": {
+   "env": {
+    "FOW_MODEL_MIX": "0.30"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc15"
+  },
+  "MM30N": {
+   "env": {
+    "FOW_MODEL_MIX": "0.30",
+    "FOW_SLIP": "0",
+    "FOW_LEAF_SILENT": "0"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc15"
+  }
+ },
+ "pairsPerArm": 1,
+ "firstSeed": 2991999101,
+ "question": "Do the mix arms run without a failure, and is the model at work (modelNodes)?",
+ "rationale": "Written at 20:42 UTC on 2026-12-10 before any game. The search's opponent knows where all our men are; real teams do not. rc15's term patches one case of that (an unseen attack on the king). FOW_MODEL_MIX=m (worker fast62/63, 2026-12-05, still in fast91) is the general form: at each of its nodes the tree's opponent plays 1-m of its own strategy and m of the move model fitted on arena play. It was built, smoked and put in two plans (arms K30M, K30M6) and never played: the runs were stopped on 2026-12-05 to free the lanes. Farsight's talk of 2026-12-10 describes a search whose opponent replies from what it sees, and Greek Gift's mirror-partner solving serves the same end. Against it: FOW_MODEL_ATTACK (the model alone, at nodes attacked blind) lost 15.5 points against v11, and our mirror boards read -3.",
+ "resources": "Lanes of two physical cores shared by both bots on Sketch5, 62 lanes, after the other agent's run (rc15-submitted-v13-20261210) has ended; speed rule (src/queue-mix.sh).",
+ "stopping": "All games of both legs. The host script stops a runner under the speed rule (opponent under 1,100 expansions per search second twice in a row over at least 20 games started in ten minutes), recorded as an early stop.",
+ "reading": "First moves by arm and colour; the mechanism (modelNodes above zero in the mix arms, attacks from the fog given and left unanswered, search speed); then scores as paired differences from RC15, by leg and colour.",
+ "decision": "Read both legs together, as paired differences from RC15 over the 100 pairs an arm. An arm at +6 or more with neither leg below -3 goes to 100 fresh pairs against the twin; it is packaged as rc17 only if those read +4 or more and the pool of all 200 pairs is clear of zero. An arm at -6 or below is closed. Between: recorded, not packaged.",
+ "limits": "Our own family answers attacks from the fog about twice as often as arena teams, so this understates the term if anything; 100 pairs resolve about eight points."
+}

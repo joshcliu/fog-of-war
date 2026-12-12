@@ -1,0 +1,14 @@
+{
+  "id": "local-matched-opening-returns-2026-11-14-v1",
+  "registeredAt": "2026-11-14T22:41:45.066620+00:00",
+  "output": "results/local-matched-opening-returns-2026-11-14-v1",
+  "inputs": {
+    "data/public-top20-2026-11-12-v1/manifest.json": "16dae70f6a2512db6effc9b99c8dc6ac6724a84ab1ff18b562bde42ac9f42580",
+    "data/public-top20-2026-11-13-v1/manifest.json": "36ec81bdc4366378ba3449747ebc7981dce8b1e1ad378892eaad26c13c4e1149",
+    "data/public-top20-2026-11-13-v3/manifest.json": "12801c05a134a42e1d7c8c471682bca0d9cb3709fd3bb5426096f2e570d60c4a"
+  },
+  "code": "1f547b723a663f62b10e0688c284085869fd0fb3a729ced242b91dde693776de",
+  "design": "Outcome-ranked alternative to the most frequent move in a complete private opening history, plies 2 through 7 inclusive. Only cached contemporaneous top-20 vs top-20, 180+2 king-capturable or repetition games; report excluded reasons. Deduplicate full trajectories. Keep all games between an unordered pair of team IDs on the same side of the salted hash split (119203153, 25% test). Compare actions only within mover, mover version, opponent, opponent version and same seat/private history. Equal weight per training stratum. Need three overlapping strata with at least two distinct movers and opponents, shrink using two zero pseudo-strata and require +0.10. Select the highest supported gain per history. Lock the table before reading held-out outcomes for comparison. Compare only the common actions in held-out strata; equal weight per unordered test team pair. Report observational associations, not counterfactual advantage.",
+  "gate": "At least two held-out distinct histories, three held-out team pairs and positive lower bound of a 4,000-resample paired team-pair 95% interval. Stop with a support failure if these are unmet. Passing licenses randomized Sketch5 continuation tests of frozen moves against strong opponents; no arena release without full games.",
+  "resources": "Single locked local CPU for cached replay processing only. No network downloads, no GPU, no forced-replay rerolls."
+}

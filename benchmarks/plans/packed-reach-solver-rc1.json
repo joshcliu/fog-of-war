@@ -1,0 +1,21 @@
+{
+  "name": "Fogitos Packed Reach RC1",
+  "parent": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d",
+  "question": "Can we run more exact full-width reach-weighted regret updates inside the original wall clock, without changing a single fixed-work calculation?",
+  "change": "Use the first visited node's action order as the coordinate system for each information set within a pass. Accumulate per-action changes in contiguous memory. Remap menus with different ordering. Keep private information sets, world weights, tree expansion, scoring, allocation and move selection identical. No opponent slip.",
+  "correctness": "Both binaries must match all numerical snapshots after 1, 8 and 64 solver passes on the same eight recorded chess graphs, with both graph orders represented across cases; run existing independent exact-payoff tests for both colors, including reordered menus and transactional rejection. Compare both opening bot launches for legality and completion. Save immutable source, ELF, archive, replay and outcome hashes.",
+  "performance": "On each of the eight pinned recorded chess graphs, alternate original and candidate order in four timed repetitions for 300 exact full-width passes after warmup. Use per-graph median time and the median speed ratio across graphs. Require ratio >=1.20, at least six graphs faster, and no graph below 0.90. If parity or throughput fails stop before games. Reusing historical graphs for a systems benchmark gives no new playing-strength evidence.",
+  "strength": "Only after preflight passes play four short-clock safety games and 48 normal 180+2 games, with 12 balanced seed pairs per opponent. Require no forfeits, clean provenance and >=15/24 against both Auxiliary Recovery and opening-only Misty. A pass qualifies for fresh head-to-head confirmation against the exact release. Keep the public submission and all historical artifacts. No retry on a failed screen.",
+  "seeds": {
+    "preflight": 115500001,
+    "safety": [
+      115510001,
+      115510101
+    ],
+    "normal": [
+      115520001,
+      115520101
+    ]
+  },
+  "resources": "Remote locked build, fixed graph timings on a single pinned CPU, sequential interleaved measurements; 24 parallel game lanes subject to available resources. Native engine is CPU-only. Record clocks, exposure, iterations, and throughput separately."
+}

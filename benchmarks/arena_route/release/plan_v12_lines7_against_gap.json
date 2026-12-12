@@ -1,0 +1,36 @@
+{
+ "registeredAt": "2026-12-06",
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-lines7",
+ "id": "arena-route-v12-lines7-against-gap-2026-12-06-v1",
+ "question": "Against an opponent that plays ...d5, ...c6 and ...Qa5 in every game as Black: do lines ql and qm keep the king?",
+ "rationale": "release/v12-rc8's White line (qd: 2.Qd2, 3.Qe3, 4.c4, 5.cxd5) loses its king to ...d5, ...c6, ...Qa5, an order Magnus RLsen played in the arena (runs/v12lines4-against-gap: eleven White games of eleven lost at once at the time of writing). Shutting the diagonal with a piece on d2 before the c-pawn moves (lines qb and qn, runs/v12lines4-screen-v11, 407 of 600 games played at the time of writing) keeps the king but costs most of the line: White's games won at once fell from 67% (qd) to 15% (qb) and 29% (qn), because v11 plays ...e6 in answer to the pawn it sees on c4 (68 of rc8's 196 games had ...e6 at move four, right after 4.c4), and given a free move first it sets up with ...g6 and ...Bg7 instead (32 of 65 and 35 of 67 games). Lines ql and qm keep the visible pawn early and spend no extra move: the queen stays on d2, where it shuts the diagonal and sees a5, b4 and c3, until the pawns are exchanged on d5; then 5.Qe3, and if the king cannot be taken, 6.Bd2. ql: 2.Qd2 3.c4 4.cxd5 5.Qe3 6.Bd2. qm: 2.c4 3.Qd2 4.cxd5 5.Qe3 6.Bd2. No scripted move is played with the diagonal open and a queen possibly on it. What is given up against qd: the pawn on e6 is not seen before the exchange, and after ...exd5 the opponent has one move in which it may block the e-file by chance. release/v12-lines7 also sets FOW_LINE_GUARD=1 (a scripted move is proposed only while the squares our home pawns look at are seen empty: a knight on g4 against the queen on e3, a bishop on g5 behind which ...e6 would lose the queen; the veto reads the king's risk only).",
+ "intervention": "release/v12-lines7. Arm QL: FOW_LINE_WHITE=ql. Arm QM: FOW_LINE_WHITE=qm.",
+ "arms": {
+  "QL": {
+   "env": {
+    "FOW_LINE_WHITE": "ql"
+   }
+  },
+  "QM": {
+   "env": {
+    "FOW_LINE_WHITE": "qm"
+   }
+  }
+ },
+ "opponent": "release/v12-gap: v12-rc8's worker and settings with a wrapper that plays no line as White and, as Black, ...d5, ...c6 and the queen to a5 at move three (g3) or after ...e6 at move four (g4), half each, whatever White does, without the veto.",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-gap",
+ "pairsPerArm": 30,
+ "firstSeed": 2864000001,
+ "stoppingRule": "Play all 120 games; arms interleaved by pair. Stop for review on any worker failure or forfeit by the candidate.",
+ "reading": "Per arm, the 30 White games: lost at once (king capture within 16 plies), score, the first moves of every game; analysis/line_veto_report.py for the readings of the scripted moves; analysis/defence_triggers.py. The Black games (the opponent plays no line as White) are reported but are not the measure.",
+ "selection": "No bar from the goal. The hole is shut for an arm if it loses at once in under 10% of its White games (2 of 30 or fewer); it is not shut at 25% or more; between the two the lost positions are replayed before anything is concluded. The reference is arm QD of runs/v12lines4-against-gap (the same opponent, other seeds), which loses at once in every White game.",
+ "limits": "30 White games an arm against one scripted order of moves, played by our own worker. It shows whether this order still takes the king, not that no other order does."
+}

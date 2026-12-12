@@ -1,0 +1,9 @@
+{
+  "id": "local-v7-shared-response-distribution-2026-11-27-v1",
+  "source": "results/local-v7-sibling-rollouts-2026-11-27-v1/origins.json",
+  "inputs": "bbdd046d2193ab1e872620f676b936cc168afcbfaf16d5d9eab8a2fd80d4f446",
+  "code": "1261aafdbddefe379bff93b59e6ed3f3aec2a205d6e6f7331dcc70198cf07450",
+  "seed": 3628090001,
+  "design": "Use all 22 sibling action pairs from the prior audit that expose exactly identical observations and legal menus to a defender with identical parent state and bank. For each two-stream panel train on both first-stream replies, one to each focal action. In the four-stream panel train on the original action in stream zero and the alternative in stream one, with independent target streams. Predict both actions in the reserved remaining stream(s). Compare one private query per action with equal mixing of the same two queries for both actions. Score the full multiclass Brier loss; the comparison fixes the exact query budget. Group all actions and continuations at an origin. Resample opening clusters within each of the three panels and report each panel separately. Previous descriptive agreement inspected all streams. This is an offline mechanism diagnostic. No true defender identity, move or label may be supplied to a playing policy.",
+  "gate": "Average the two actions and reserved streams within each eligible origin, then give origins equal weight. Require an observed mean Brier reduction of at least .03, a positive stratified opening-cluster 95% lower bound and at least 12 eligible origins. Report how many distinct origins had different training replies, plus correct final-action probabilities. If it passes, test whether the savings can buy enough samples of critical rival replies on decision-changing choices. Never pool when defender histories differ."
+}

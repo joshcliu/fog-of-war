@@ -1,0 +1,8 @@
+{
+  "population": "benchmarks/plans/local-submission-material-history-2026-11-13-v1.json",
+  "output": "results/local-recorded-threat-support-2026-11-14-v1.json",
+  "question": "On release turns followed by a nonterminal opponent reply that attacks our king, can the same reply create that threat on the saved search roots? This postgame coverage measurement speaks to whether scoring the existing roots differently could represent the particular recorded tactic.",
+  "inclusion": "Every decision in the existing frozen 72-game population with a recorded reply, surviving own and opposing kings, at least one saved root, and an immediately attacked own king after the reply while the game continues. Deduplicate equal FENs per turn; keep the original different games and report counts by exact/partial native snapshot. No new public download, policy selection or replays generated.",
+  "metric": "Count distinct roots in which our played move and that opponent reply are both legal, neither move ends the test by its owner's king exposure, and the opponent attacks our king afterward. Threefold repetition is history-dependent and generally unavailable on saved roots. Two real positions with the same observable outcome may have different hidden causes. A zero marks absence of the specific reply mechanism on these sampled roots, not absence of all equivalent threats or an empty belief.",
+  "use": "Development diagnostic only. Record all ordinary threat events and whether the actual next defense lost the game immediately. A playing change would require a new protocol and held-out games."
+}

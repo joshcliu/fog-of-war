@@ -1,0 +1,14 @@
+{
+  "id": "four-turn-private-policy-2026-11-16-v1",
+  "output": "results/local-four-turn-private-policy-2026-11-16-v1",
+  "corpus": "results/local-public-dynamics-corpus-2026-11-16-v1",
+  "archive": "data/public-top20-2026-11-13-v3",
+  "prior": "results/local-full-menu-search-fit-2026-11-16-v1/player.json",
+  "priorSha256": "9106a04d564381e3e876ea75429783dc1a79f6e710529260f991814b4cfb5bf1",
+  "excludeOriginPlan": "benchmarks/plans/sketch5-elite-action-returns-2026-11-16-v1.json",
+  "seed": 156020237,
+  "design": "Learn four-move private plans from complete seat trajectories. At the beginning of a block a private player draws one of eight latent policies; its future moves react to each new private observation but share the latent. The model learns all eight and their private start-state mixture by maximizing the exact marginal likelihood of the observed sequence. Matched control has the identical eight policies, mixture, inputs, initialization, update order, cost and training corpus but redraws independently at each own turn from the initial block distribution. Both can generate unconditional actions without future views; posterior predictions on a logged prefix condition only on the private player's earlier own actions. Neither sees the true board, enemy moves, team identity, game result or future observations when acting. These options have no assigned chess meanings.",
+  "sample": "Use immutable top-20-both-seats train/validation family split; keep test sealed and exclude prior elite-diagnostic openings. Form consecutive, nonoverlapping blocks of up to four own moves from ply 8 onward. Include final partial blocks. Seed-select up to 3 blocks per seat per game, independently of moves or outcomes. Every nonselected observation and own move updates the private memory. No new replay downloads.",
+  "fit": "Fixed shared frozen embedding policy plus 64-unit learned residual scoring network, eight move-logit outputs and a private start-state mixture head. Two fits of 12 epochs, AdamW 0.001, 48 blocks per minibatch, equal training probability per opening family and per block within family. Four local CPU threads under parent lease. Save both weights and portable, causally generated held-out predictions. Compare frozen prior as third baseline.",
+  "gate": "On at least 100 held-out opening families, persistent vs matched redraw must reduce per-move log loss for decisions 2–4 by >=0.02 nats with an opening-family paired 95% interval entirely favoring it. Full-block per-move log loss must beat frozen prior; follow-up top-three cannot fall by more than 2 percentage points vs redraw. Report first-move and subsequent metrics, complete and partial block counts. A pass admits a new prospective matched multi-turn playing comparison; a failed prediction gate stops these exact weights. Performance against an intervened sequence or in a whole game requires separate validation."
+}

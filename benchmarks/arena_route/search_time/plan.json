@@ -1,0 +1,27 @@
+{
+  "id": "arena-route-search-time-2026-11-27-v1",
+  "registeredAt": "2026-11-27",
+  "question": "Does submitted Fogitos v7 score more points when its per-move search limit is raised or lowered from one second?",
+  "rationale": "v7's native worker passes min(1, (bank - elapsed - 0.5) / 2) seconds to its search, so it never searches longer than one second. In the saved top-30 arena corpus v7 kept a median 173 s of its 180 s at ply 40 and lost with a median 148 s unused, while Greek Gift kept 82 s at ply 40. Earlier clock studies changed other factors as well (a different controller on an older engine in 24 games, and solver-only extra passes on a 256-root tree). This study changes only the one-second limit.",
+  "intervention": "Rebuild the frozen v7 native worker from its packaged sources with the literal 1. in that expression replaced by the FOW_SEARCH_CAP environment variable (default 1). Nothing else changes: same sources, models, Stockfish, launcher, supervisor deadline and standby move.",
+  "releaseSha256": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258",
+  "arms": {
+    "cap025": {"env": {"FOW_SEARCH_CAP": "0.25"}},
+    "cap1": {"env": {"FOW_SEARCH_CAP": "1"}},
+    "cap2": {"env": {"FOW_SEARCH_CAP": "2"}},
+    "cap4": {"env": {"FOW_SEARCH_CAP": "4"}}
+  },
+  "opponent": "The unmodified frozen v7 archive, original binary, in every game.",
+  "pairsPerArm": 100,
+  "firstSeed": 2711270001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts, no forced openings.",
+  "clock": [180, 2],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/v7-cap",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/v7-stock",
+  "resources": "Up to 16 lanes on Sketch5. Each lane is two physical cores (four threads) shared by both bots of one game, as in the arena. Lanes are chosen at launch from cores that are idle and not in the affinity mask of any other pinned process of this account. Runs in /mnt/md0/jcliu/fow-arena-route, outside the shared checkout, its compute lock and its source lock.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Timeouts, crashes and illegal moves during play count as losses for the failing side and are reported. A game whose bot fails to start is an infrastructure failure: it is logged, not scored, and replayed with the same seeds up to three attempts.",
+  "stoppingRule": "Play all 800 games. Arms are interleaved by pair so an interruption leaves them balanced. No arm is added, dropped or retuned from interim results.",
+  "reading": "Primary comparison is each arm's points against the cap1 arm on the same seed pairs, with a paired bootstrap over pairs. cap1 against stock v7 is the control for the rebuild and should be near 50%. If cap4 and cap2 do not beat cap1, or cap025 matches cap1, the search is not turning time into strength and the next step is to find out why before spending more clock. If points rise with the limit, a clock schedule is a cheap strength gain to confirm on fresh seeds.",
+  "limits": "Sketch5 cores are faster than the arena's and the server is shared, so absolute strength does not transfer. Both bots in a game share one lane, so the comparison between arms is fair. The opponent is our own v7, not the arena field."
+}

@@ -1,0 +1,30 @@
+{
+  "id": "sketch5-learning-launcher-qualification-2026-11-12-v2",
+  "status": "registered",
+  "registeredAt": "2026-11-12T07:51:44.519264+00:00",
+  "runner": "benchmarks/belief_value/launcher_qualification.py",
+  "output": "results/sketch5-learning-launcher-qualification-2026-11-12-v2",
+  "protocol": "docs/belief-value-model-protocol-2026-11-12-v4.md",
+  "interpreters": [
+    "python3",
+    ".venv-attacker-v1/bin/python"
+  ],
+  "resources": {
+    "logicalCpus": 4,
+    "gpus": 0
+  },
+  "wallSeconds": 180,
+  "hashes": {
+    "benchmarks/belief_value/launcher_qualification.py": "1b7fd80b655b0efe5ea80cf438a4734348a912ac5b3be17b3531986c9234c4b8",
+    "benchmarks/belief_value/model_study_v2.py": "5eb1ab356dba677fff200ab1f4442c71ff14768d54a878bb48e7589bf899dbf7",
+    "scripts/remote_learning_v2.py": "c7fc3c5a27a0261b71f50ce8750add76bb8077d661930cee6183190e4c0163f8",
+    "scripts/learning/remote_worker_v2.py": "8d6bd74b3bae1cd6f6b6ef4ee8b0b2e43fcd93dc1e19a4f13ee3b791c554c0ef",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/belief_value/data.py": "29c91cc6d1fe788b2798f50a28368eb8ad40fb53f3b9dcfcd370a2f3d67df2f1",
+    "benchmarks/continuation_value/study_v3.py": "d265039dcf3edc0be1325fb77266920496fa392bef35dd802a44363c77b217df",
+    "docs/belief-value-model-protocol-2026-11-12-v4.md": "fcd36a9f61c7d773887381f5805e3e865c606b1e17ad4796ba01dae5b86d0357"
+  },
+  "fitsStarted": 0
+}

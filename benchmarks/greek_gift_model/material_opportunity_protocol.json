@@ -1,0 +1,9 @@
+{
+  "question": "Does Greek Gift have more opportunities to threaten the king while material is still level?",
+  "source": "data/public-top30-greek-gift-month-2026-11-21-v1",
+  "panels": "First use the existing 80 v30 hidden-check games. From the remaining v30 games, take the first 40 games of each Greek color by ascending SHA256 of material-opportunity-v1/ followed by the game ID. Include every result and check the replay hash. The second panel is new to this analysis but the version has previously been used for development.",
+  "unit": "Pair the two decisions in each completed full move of a single game. Both players must have had material within one pawn before their respective decisions. Piece values P1 N3 B3 R5 Q9. A forcing opportunity requires a legal immediate attack on the opposing king and a legal quiet alternative, each safe against an immediate capture of the acting king. Score geometry offline using the referee.",
+  "primary": "Opportunity rate for Greek Gift minus the opposing seat on these paired, level-material turns. Weight pairs equally and bootstrap whole games within Greek color, 2000 replicates. Report intervals separately by panel.",
+  "secondary": "Repeat only until either player first leads by two or more pawns at any pre-decision board, and report results by phase (full moves 1–6, 7–12, 13–24, 25+). Preserve the full pair denominator. A late advantage or superior private information may still explain an observed gap.",
+  "decision": "Pursue how attacks are created if the primary difference is positive with a 95% interval above zero in each panel. This only qualifies further investigation. A change to v7 must win points against varied opponents."
+}

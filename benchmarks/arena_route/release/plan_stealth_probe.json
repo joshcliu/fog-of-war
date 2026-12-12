@@ -1,0 +1,41 @@
+{
+  "registeredAt": "2026-11-29",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+  "id": "arena-route-stealth-probe-2026-11-29-v1",
+  "question": "Does a stealth opening (the least predictable move the opponent cannot see, for our first twelve moves) make v10 lose track of our position, and what does it score in a first 80 games?",
+  "rationale": "A probe of mechanism before a screen. Arena game cvw82a6r showed v9 and v10 losing the true board against a quiet, unusual opening played out of sight (the boards that fit pass two million; v10 keeps the 100,000 its move model rates highest and the true one drops out at ply 21), and v9 lost both its arena games to that bot (rank 44). Here our own first moves are chosen for that effect among the moves the search values within 0.04 of its choice. The reading that matters is v10's side of the games replayed through its belief update: how often and how early the true board is dropped, against the E2 arm of the unpredictability screen. The second arm asks whether twenty moves do more than twelve.",
+  "intervention": "Same package in both arms: release/v11-rc9 (worker fast51; launcher defaults as v11-rc2). S12: engine values with doubled terms and FOW_STEALTH_MOVES=12. S20: the same with FOW_STEALTH_MOVES=20 and FOW_UNPREDICT=0.5 afterwards.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc9",
+  "arms": {
+    "S12": {
+      "env": {
+        "FOW_ENGINE_TOP": "2000",
+        "FOW_ENGINE_TERMS": "2.816,-7.948,0.032,0.358",
+        "FOW_STEALTH_MOVES": "12"
+      }
+    },
+    "S20": {
+      "env": {
+        "FOW_ENGINE_TOP": "2000",
+        "FOW_ENGINE_TERMS": "2.816,-7.948,0.032,0.358",
+        "FOW_STEALTH_MOVES": "20",
+        "FOW_UNPREDICT": "0.5"
+      }
+    }
+  },
+  "opponent": "Release candidate v10-rc19 as uploaded by the owner (arena v10).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v10-rc19",
+  "pairsPerArm": 20,
+  "firstSeed": 2730000001,
+  "stoppingRule": "Play all 80 games.",
+  "reading": "v10's side replayed through its belief update (true board tracked, by ply); the candidate's score, failures and clocks; which moves the rule chose.",
+  "selection": "If v10 loses the true board clearly more often than against E2, a 200-game-per-arm screen follows.",
+  "limits": "40 games an arm say little about the score; the belief replay is the reading."
+}

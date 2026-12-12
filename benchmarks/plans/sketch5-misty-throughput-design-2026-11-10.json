@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "sketch5-misty-throughput-design-2026-11-10",
+  "status": "design only; no seed allocation, source freeze, dispatch, or authorization to change an active study",
+  "rationale": "User authorized greater Sketch5 compute for experimental throughput. Earlier native-only timed calibration failed equivalence despite near-ideal throughput; current host is much quieter, and current Misty workloads differ. Test scheduling on current workloads before enabling parallel timed matches.",
+  "priorEvidence": {
+    "path": "results/sketch5-parallel-2026-10-25/micro-summary.json",
+    "twoWorkerPassed": false,
+    "fourWorkerPassed": false,
+    "interpretation": "Aggregate speedup does not establish comparable per-bot search budgets; no prior failed result is superseded."
+  },
+  "afterJob": "sketch5-tactical-refresh-safety-2026-11-09-v3",
+  "resources": {
+    "preferredWorkerCounts": [
+      1,
+      2,
+      4
+    ],
+    "conditionalExtension": 8,
+    "physicalCoresPerLane": 2,
+    "hardwareThreadsPerLane": 4,
+    "gpus": 0,
+    "nice": 10,
+    "perChildAddressSpaceGiB": 8,
+    "perLaneRssCeilingGiB": 6,
+    "parentRssCeilingGiB": 1,
+    "aggregateRssCeilingGiBForFour": 25,
+    "aggregateRssCeilingGiBForEight": 49,
+    "minimumFreeMemoryGiBForFour": 48,
+    "minimumFreeMemoryGiBForEight": 80,
+    "requirements": [
+      "Parent owns existing source and compute locks for the entire calibration; no other study/build/training on our allocation.",
+      "Resolve disjoint SMT-sibling lane topology and record NUMA/affinity before registration; do not infer topology from CPU numbers.",
+      "Preserve existing host pressure and load gates. Admit full wave before launching any member. Stop all owned descendants on failure.",
+      "Do not use the GPU-pilot switch for CPU-only work or alter the live remote worker. New parent supervisor must enforce per-lane and aggregate limits explicitly."
+    ]
+  },
+  "phases": [
+    {
+      "name": "fixed-work scheduling diagnostic",
+      "profiles": [
+        "frozen native Adaptive",
+        "frozen combined-correctness Idle Budget parent",
+        "frozen tactical-refresh plus controlled-growth AB"
+      ],
+      "cases": "Eight authentic private-history contexts per profile, stratified by early/middle/late game and small/large retained support using outcome-blind chronological selection. Persist input hashes and all selections before first engine call; no referee boards as inputs.",
+      "conditions": "Identical input/seed/fixed-work on each assigned lane under serial, two and four workers. All six condition orders balanced within each profile. Same-lane serial baselines before/after blocks control drift.",
+      "gate": "Exact private inputs, roots and fixed-work output fingerprints match for a given seed; no failures. For each profile, paired geometric mean elapsed ratio parallel/serial and its clustered 95% interval <=1.10, p95 latency ratio <=1.10, throughput >=1.6x for2 and >=2.8x for4. Record startup/replay/decision time separately. Fixed-work gate alone does not permit timed matches."
+    },
+    {
+      "name": "equal-clock controller diagnostic",
+      "profiles": "Same frozen profiles, separately selected private histories and fresh seeds.",
+      "conditions": "Actual turn deadlines, same starting clock and increment, no forced root support or fixed iterations. Rotate condition order and lane assignments. Log belief phase, roots, tree expansions, equilibrium iterations, evaluator calls, final guards and completed-policy source.",
+      "gate": "No process/protocol/clock or lineage errors. Per-profile geometric mean search-iteration and evaluated-node ratios and their clustered95% intervals within[0.90,1.10]; no increased count of emergency/unfinished final checks relative to paired serial observations. Zero counters require an explicitly declared comparison rule before registration, never omitted after outcomes. Policy equality is not expected in timed search."
+    },
+    {
+      "name": "bounded full-game scheduling check",
+      "conditionalOn": "Both diagnostic gates pass for a worker count.",
+      "conditions": "At least four balanced color pairs for each permitted scheduling condition using frozen candidate and opponent, identical game/seed/lane assignments across modes. Repeated scheduling controls are excluded from strength and tuning evidence.",
+      "gate": "All declared games complete; zero forfeits on either side, verified actual affinity/memory/runtime hashes and clean referee clocks. Analyze fallback/latency differences without claiming matched causal trajectories after moves diverge."
+    },
+    {
+      "name": "eight-worker extension",
+      "conditionalOn": "Four-worker diagnostic and full-game gates pass, hardware permits disjoint lanes and sufficient memory.",
+      "conditions": "Separate fresh preregistered extension, with serial and four-worker anchors. No opportunistic change to earlier cases, thresholds, or active matches.",
+      "gate": "Same equivalence requirements; >=5.6x measured throughput versus serial, no failures. Outcome does not authorize arbitrary further scaling."
+    }
+  ],
+  "selectionRule": "Choose the largest count passing all predeclared gates. Freeze it for newly registered cohorts only. Keep existing studies sequential and their outputs separate. If no parallel count passes, use additional capacity only for separately validated fixed-work diagnostics.",
+  "stoppingRule": "Preserve every attempt. Stop and review infrastructure, provenance, clock, integrity or memory errors. No rerolls, omitted slow cases or relaxed thresholds after observing results.",
+  "pendingBeforeRegistration": [
+    "Implement lane supervisor, private-input exporter, end-to-end telemetry capture and independent paired review.",
+    "Resolve exact frozen runtimes after current safety result; define all work counters, equivalence units and sample size before measurement.",
+    "Register fresh seeds and immutable source/fixture hashes; retain old calibration and current sequential results."
+  ]
+}

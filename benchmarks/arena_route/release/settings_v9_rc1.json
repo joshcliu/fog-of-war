@@ -1,0 +1,9 @@
+{
+  "defaults": {
+    "FOW_PRIOR_LIKE": "0.8",
+    "FOW_PRIOR_REACH": "0.1",
+    "FOW_LIKE_MEMORY": "0.5",
+    "FOW_BELIEF_THREADS": "3"
+  },
+  "notes": "**Board weights.** Each search starts from a set of boards that fit what we have seen. v7 and v8 weigh\nthem by a prior that is half even and half the previous search's solution; in logged games that second\nhalf gave the true board under a tenth of an even share in more than half of the searches. Here each\nboard carried over from the previous search also remembers how plausible the opponent's last moves were\non that board, judged by the engine's own values for the positions those moves led to, and the prior is\n80% that plausibility, 10% the previous solution and 10% even.\n\n**Belief update.** After each opponent move the set of compatible boards is rebuilt. An exact pre-check\nnow skips moves the new observation rules out before the resulting board is built, and boards are\ngenerated on three threads while the main thread removes duplicates. The resulting set is the same;\nlarge updates take less than half the time."
+}

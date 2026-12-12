@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "id": "fogitos-top-five-research-design-2026-11-10",
+  "status": "active accepted research goal; individual experiments require their own frozen protocols",
+  "requestedByUser": "Use repository issues for more experiments, preserve historical bot population as checkpoints, and propose a Goal-mode prompt.",
+  "draftGoalPrompt": "Develop Fogitos toward a sustained top-five finish in the MIT Fog of War arena, using /Users/joshua/Documents/Homework/Fall-2026/6.7980/fog-of-war. Optimize reliable general tournament strength.\n\nBegin with AGENTS.md, current coordinator state, the Misty issue audit, existing protocols and negative results. Check live jobs and resources before acting; never duplicate a run or silently change a registered study. Preserve the five historical opponents and the current arena package as immutable checkpoints.\n\nUse Misty issues and the Obscuro paper to generate bounded hypotheses. Prioritize correctly carried search and useful blueprints, solver efficiency, belief support/recovery, tactical evaluation and endgame conversion according to replay evidence. Distinguish faithful implementations from approximations. Test components separately before combinations; a combination must beat its strongest component.\n\nFor each experiment, preregister its mechanism, flags, compute budget, fresh seeds, safety checks and selection rule. Analyze private-view losses, representative wins and matched decisions; use full-board truth only afterward for auditing. Count every failure and preserve negative results. Avoid repeated small screens as proof.\n\nUse Sketch5 with existing locks, host-admission limits and sequential timed games. Preserve arena-equivalent clocks and resource ceilings; measure throughput and sandbox differences rather than assuming hardware equivalence. Do not mix Mac and Linux evidence.\n\nStress-test eligible candidates against frozen Adaptive, auxiliary recovery, opening-only Misty, all-game Resolve, Idle Budget and the current arena checkpoint. Report each matchup separately and use diverse rules-based styles as additional diagnostics. Follow existing 24-game screening, fresh 100-game confirmation, paired uncertainty, independent replication and opponent-validation requirements. Keep validation seeds held out until the candidate is locked.\n\nVersion any verified improvement with exact sources, binaries, flags, logs and rollback artifacts. Give concise updates covering scores, failures, the mechanism learned and the next experiment. Continue authorized research without routine permission questions. Report access/resource blockers honestly.\n\nPrepare a verified submission for approval; do not upload or activate without authorization. After an approved upload, measure actual arena results and continue improving. Do not equate local wins with top-five strength. Verify the final target using the unchanged version's official top-five rank at two observations at least 24 hours apart with at least 100 completed rated games and no runtime forfeits in that evaluation window. If the event ends or access prevents verification, report the evidence and unmet target rather than declaring success.",
+  "checkpointInventory": {
+    "historicalRoster": {
+      "path": "benchmarks/plans/sketch5-catastrophe-goal-roster-2026-11-06-v1.json",
+      "locallyPresent": true,
+      "sha256": "45708487a9c411138735b27fa308799d2254e5eaf271baeae5abfed0e4dd0040"
+    },
+    "historicalOpponentArchive": {
+      "path": "benchmarks/misty_goal_roster/historical-opponents.tar.gz",
+      "locallyPresent": true,
+      "sha256": "3eafafbc75649c08c068752ca959c6d7a1681a23512aadbb0c9449baa00d0add"
+    },
+    "historicalOpponentArchiveExpectedSha256": "3eafafbc75649c08c068752ca959c6d7a1681a23512aadbb0c9449baa00d0add",
+    "opponents": [
+      {
+        "id": "adaptive",
+        "kind": "native-adaptive",
+        "label": "Frozen Linux Adaptive incumbent",
+        "binary": "results/sketch5-2026-10-25/incumbent/reference/assets/obscuro",
+        "flags": [
+          "--mode",
+          "research",
+          "--seconds",
+          "1",
+          "--worlds",
+          "256",
+          "--capacity",
+          "1000000",
+          "--retained-worlds",
+          "4096",
+          "--recovery-checkpoints",
+          "0"
+        ],
+        "sourceProtocol": "benchmarks/plans/sketch5-misty-idle-budget-games-2026-11-03-v1.json",
+        "sourceProtocolSha256": "5c307b6643e63dfe1d461bafbb09423b973b11d95827cf13587ff421b37b1ba4",
+        "binarySha256": "e074df967e2a45e01b5ae4ee5f2be96053aa36e1a6140a9191ecc900747f7e6f"
+      },
+      {
+        "id": "auxiliary",
+        "kind": "native-auxiliary",
+        "label": "Frozen auxiliary recovery (historical 58/100)",
+        "binary": "results/sketch5-aux-recovery-2026-10-27/candidate/reference/assets/obscuro",
+        "flags": [
+          "--mode",
+          "research",
+          "--seconds",
+          "1",
+          "--worlds",
+          "4096",
+          "--capacity",
+          "1000000",
+          "--retained-worlds",
+          "4096",
+          "--recovery-checkpoints",
+          "0",
+          "--budget-model",
+          "--model-particles",
+          "4096",
+          "--model-cap",
+          "0.25",
+          "--aux-recovery"
+        ],
+        "sourceProtocol": "benchmarks/plans/sketch5-misty-v1-opponents-2026-11-03-v1.json",
+        "sourceProtocolSha256": "051847034090d768165d67a9071297fa0e002dfc927402ca781c4a019d60754e",
+        "identity": "results/sketch5-aux-recovery-2026-10-27/locked-artifacts.json",
+        "identitySha256": "36615fe0b95c42c90bf5489366f1a501b2d7a1b3be4f4b6676f3b5232fe87163",
+        "binarySha256": "d8145559334a01c942b0bfe1d49e7b3b40608e0ba1be16c3adc893206f60140f"
+      },
+      {
+        "id": "misty-opening",
+        "kind": "bounded-misty",
+        "label": "Earlier bounded Misty (opening-only resolving)",
+        "adapter": "benchmarks/misty_system_allocator/adapter.py",
+        "flags": [
+          "--bounded",
+          "--king-guard",
+          "--deadline-contract",
+          "--coalesced-kluss",
+          "--system-allocator"
+        ],
+        "sourceProtocol": "benchmarks/plans/sketch5-misty-v1-opponents-2026-11-03-v1.json",
+        "sourceProtocolSha256": "051847034090d768165d67a9071297fa0e002dfc927402ca781c4a019d60754e",
+        "identity": "results/sketch5-misty-system-allocator-2026-11-02-v1/frozen-candidate.json",
+        "identitySha256": "e454d75f6304302f26683ebb2f16a9476ea5bb0cd91db8886600029c6bf8d919",
+        "runtimeManifest": "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json",
+        "runtimeManifestSha256": "d9fab6758897448d4436acc430f48dc1781f948111c488da1cc7b81cc40aa93f",
+        "adapterSha256": "8f41c75900772acc2837c7e8b584dd1fb4560fc8e5e9edefc59a2ad7dac78aa2",
+        "upstreamCommit": "5ba2c31e52868ba79e34e3eb2e042e14847ab4a9"
+      },
+      {
+        "id": "misty-resolve",
+        "kind": "bounded-misty",
+        "label": "All-game resolving Misty (provisional v1)",
+        "adapter": "benchmarks/misty_resolve_throughout/adapter.py",
+        "flags": [
+          "--bounded",
+          "--king-guard",
+          "--deadline-contract",
+          "--coalesced-kluss",
+          "--resolve-throughout"
+        ],
+        "sourceProtocol": "benchmarks/plans/sketch5-misty-v1-opponents-2026-11-03-v1.json",
+        "sourceProtocolSha256": "051847034090d768165d67a9071297fa0e002dfc927402ca781c4a019d60754e",
+        "identity": "results/sketch5-misty-resolve-throughout-games-2026-11-02-v1/frozen-candidate.json",
+        "identitySha256": "169e26b1aed26620754786989b3a119ccc98968c800df6a6a1512ca068b479b9",
+        "runtimeManifest": "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json",
+        "runtimeManifestSha256": "d9fab6758897448d4436acc430f48dc1781f948111c488da1cc7b81cc40aa93f",
+        "adapterSha256": "ca76e27191153645fe5402866ed5f30962955aa62a8dd6aa9412bf5ad9ad626b",
+        "upstreamCommit": "5ba2c31e52868ba79e34e3eb2e042e14847ab4a9"
+      },
+      {
+        "id": "misty-idle",
+        "kind": "bounded-misty",
+        "label": "All-game resolving Misty + idle belief budget",
+        "adapter": "benchmarks/misty_idle_budget/adapter.py",
+        "flags": [
+          "--bounded",
+          "--king-guard",
+          "--deadline-contract",
+          "--coalesced-kluss",
+          "--resolve-throughout",
+          "--idle-belief-budget"
+        ],
+        "sourceProtocol": "benchmarks/plans/sketch5-misty-idle-budget-games-2026-11-03-v1.json",
+        "sourceProtocolSha256": "5c307b6643e63dfe1d461bafbb09423b973b11d95827cf13587ff421b37b1ba4",
+        "identity": "results/sketch5-misty-idle-budget-games-2026-11-03-v1/frozen-candidate.json",
+        "identitySha256": "cf91f5eaa0df8fcbdf8beaf7d34c84cfd32665706f4618e052774f80f3a187df",
+        "runtimeManifest": "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json",
+        "runtimeManifestSha256": "d9fab6758897448d4436acc430f48dc1781f948111c488da1cc7b81cc40aa93f",
+        "adapterSha256": "5fbbb474910b391f7e9f391c51b3108cf5cd477f6a74198eca826041000a8d13",
+        "upstreamCommit": "5ba2c31e52868ba79e34e3eb2e042e14847ab4a9"
+      }
+    ],
+    "evidenceReferences": [
+      {
+        "path": "benchmarks/plans/sketch5-catastrophe-goal-roster-2026-11-06-v1.json",
+        "locallyPresent": true,
+        "sha256": "45708487a9c411138735b27fa308799d2254e5eaf271baeae5abfed0e4dd0040"
+      },
+      {
+        "path": "benchmarks/plans/sketch5-misty-validation-roster-2026-11-03-v1.json",
+        "locallyPresent": true,
+        "sha256": "04b137e2cfb98eb81be804fc9227c3f3f76969958a7a1c29aab14a61fc487592"
+      },
+      {
+        "path": "benchmarks/misty_goal_roster/historical-opponents.tar.gz",
+        "locallyPresent": true,
+        "sha256": "3eafafbc75649c08c068752ca959c6d7a1681a23512aadbb0c9449baa00d0add"
+      },
+      {
+        "path": "benchmarks/plans/sketch5-tactical-refresh-safety-2026-11-09-v3.json",
+        "locallyPresent": true,
+        "sha256": "08d56be0e195847c024a007f4e474d28531f46917866d153ed4972017518bcc4"
+      },
+      {
+        "path": "docs/misty-open-issues-audit-2026-11-09.md",
+        "locallyPresent": true,
+        "sha256": "3e049d4354cb980f9fdd1255ea2c020e0057be6eae7b57599f787e1620714387"
+      },
+      {
+        "path": "results/sketch5-catastrophe-goal-roster-2026-11-06-v1/gate.json",
+        "locallyPresent": true,
+        "sha256": "827b4917ee808170200bfe4b7a3b90d0fbad90d4a7e7de31c8a4c88b8fe64db0"
+      },
+      {
+        "path": "dist/fogitos-v5.zip",
+        "locallyPresent": true,
+        "sha256": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d"
+      },
+      {
+        "path": "dist/fogitos-v5-release.json",
+        "locallyPresent": true,
+        "sha256": "b0e3ad8104617a651753578d4acd21fe56e7606e409f10f8669e1fb8cca50f67"
+      },
+      {
+        "path": "results/arena-fogitos-v4-submission-2026-11-08/release.json",
+        "locallyPresent": true,
+        "sha256": "c903ea25c53df7b3396084764c9ddfd37e7702ec90e68c7e4b9446a787988fe6"
+      }
+    ],
+    "activeArenaCheckpoint": {
+      "localArchive": "dist/fogitos-v5.zip",
+      "arenaVersion": 4,
+      "expectedArchiveSha256": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d",
+      "activationLastVerified": "2026-11-10",
+      "currentArenaStatusVerified": true,
+      "snapshot": "results/arena-fogitos-baseline-2026-11-10/snapshot.json"
+    }
+  },
+  "validity": {
+    "localHashChecks": "Historical opponent source archive and last accepted arena package match recorded hashes; reference files exist.",
+    "remoteRuntimesVerifiedToday": false,
+    "sshStatus": "Authenticated existing master reused successfully; V3 safety worker running.",
+    "interactiveLogin": "ssh -F /dev/null -J jcliu@jump.csail.mit.edu -M -S /private/tmp/no-limit-sketch5-20261109.sock -o ControlPersist=4h -o ServerAliveInterval=60 jcliu@sketch5.csail.mit.edu",
+    "noNewGamesLaunched": false,
+    "noCandidateChanged": true,
+    "automationsRemainPaused": true,
+    "oldGoalWasCleared": true,
+    "registeredSafetyJob": "sketch5-tactical-refresh-safety-2026-11-09-v3",
+    "statusEvidence": "results/fogitos-goal-start-2026-11-10/status-after-launch.json"
+  },
+  "nextActions": [
+    "Let the existing registered V3 safety worker finish unchanged and preserve its terminal audit; do not launch the prepared A/B/AB strength cohort.",
+    "Prepare and remotely validate a clean simulator/private-history interface and measure rollout/inference throughput before preregistering the training pilot.",
+    "Freeze two-seed self-play pilot budgets, checkpoints and held-out evaluation before training; use authentic private histories and outcome reward.",
+    "Evaluate learning against diverse frozen rule styles and prior self-play checkpoints, then the historical population. Report every failure and each matchup.",
+    "Only after useful policy learning, independently test learned belief generation and policy-guided search with correct opponent private histories.",
+    "Retain faithful carried-tree Obscuro and Deep CFR/DREAM as distinct architecture alternatives rather than stacking unverified patches."
+  ],
+  "proposedArenaSuccessCriterion": {
+    "status": "Unadopted historical proposal, not a binding success criterion or upload authorization",
+    "rankAtMost": 5,
+    "observationsAtLeast": 2,
+    "observationSeparationHoursAtLeast": 24,
+    "unchangedVersionRatedGamesAtLeast": 100,
+    "runtimeForfeitsInEvaluationWindow": 0,
+    "localProxyDoesNotSatisfy": true
+  },
+  "constraints": {
+    "newSeedRangesAllocated": false,
+    "newResourceAllocation": false,
+    "goalActivated": true,
+    "uploadAuthorizedByThisDesign": false,
+    "defaultPromotion": false,
+    "publicEvidenceMustBeRefreshedBeforeArenaClaims": true
+  },
+  "acceptedGoalPrompt": "Build a Fogitos bot that reaches the top five on the Fog of War leaderboard. Autonomously research, implement, test and refine ideas using our accumulated evidence and historical bots. Preserve strong checkpoints, learn from failures, and ground improvements in experiments and actual gameplay.",
+  "draftGoalPromptStatus": "Superseded: user requested a short general objective; retained draft is historical only.",
+  "computeAuthorization": {
+    "userRequest": "Use as much Sketch5 compute as useful for experimental throughput.",
+    "implementation": "Available Sketch5 GPU and measured CPU worker scaling for new learning architecture; existing timed cohort remains unchanged. Prior multi-lane timed-match design is secondary.",
+    "design": "benchmarks/plans/sketch5-misty-throughput-design-2026-11-10.json",
+    "architectureDesign": "benchmarks/plans/fogitos-selfplay-architecture-design-2026-11-10.json"
+  },
+  "supersededNextActionsBeforeArchitectureSteering": [
+    "Monitor existing V3 worker; preserve locks, pinned sources and registered resources.",
+    "Finish and independently review all16 safety games before three-arm strength registration. Preserve V2 negative and stopped evidence.",
+    "Complete the existing controlled-growth / tactical-refresh safety gates before registering the prepared three-arm screens. Do not treat partial safety scores as candidate selection.",
+    "Prepare a separate issue-11 architecture diagnostic: valid carryover ancestry and information-set identity, useful blueprint coverage, reach/value consistency, bounded memory and same-budget replay comparisons. Fresh protocol required before engine execution.",
+    "Maintain a hypothesis ledger including issue-6 partial pruning, issue-10 full-history recovery, issue-9 endgames and issue-17 calibrated history weighting; choose one bounded next hypothesis using observed failures.",
+    "After a clean screen, lock one candidate before new confirmation and population validation. Keep historical wrappers isolated and immutable; separately name any repaired opponent."
+  ],
+  "architectureSteering": {
+    "updatedAt": "2026-11-10T20:56:55.909234+00:00",
+    "userDirection": "Prioritize a different core architecture: repository architecture ideas, Deep CFR or RL self-play, rather than more old-bot postmortems.",
+    "selectedFirstDirection": "Clean private-history recurrent policy/value trained through synchronous self-play; PPO baseline first, learned belief and decision-time search evaluated separately later.",
+    "status": "Research and design prepared; no new learner implemented or trained.",
+    "design": "benchmarks/plans/fogitos-selfplay-architecture-design-2026-11-10.json",
+    "report": "docs/fogitos-new-architecture-2026-11-10.md",
+    "currentSafetyMayFinishUnchanged": true,
+    "patchOnlyStrengthScreensOnHold": true,
+    "nextAction": "Prepare and remotely validate a clean simulator/private-history interface and measure rollout/inference throughput before preregistering the training pilot.",
+    "historicalBotsRole": "Preserved evaluation checkpoints; no fixed-incumbent training loop.",
+    "compute": "User authorized useful Sketch5 CPU/GPU scaling. Start with one available GPU and measured CPU worker scaling after the live timed study releases its locks.",
+    "noArenaUploadOrDefaultChange": true
+  }
+}

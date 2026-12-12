@@ -1,0 +1,50 @@
+# Which boards should Fogitos spend its 128 search roots on?
+
+**The clock-aware stratified bot earned 11.5/24 against its matched uniform control on Sketch5.** Nine wins, five draws and ten losses missed the 15-point advancement threshold. All four final safety games and all 24 normal games passed their replay and clock audits, with zero forfeits. [Closed review](../results/sketch5-clocked-strata-128-2026-11-17-rc3/independent-review.json)
+
+Fogitos Wide Refinement reached 608 solver passes on all 659 full-width turns of its [15/24 screen against v5](wide-refinement-screen-2026-11-17.md). Five of its six normal-clock losses ended with a legal escape on the real board, 128 nonempty search roots and no root matching the real piece placement.
+
+## Where the real position went
+
+We reconstructed each losing decision with the same native ledger source, capacity, seed, private observation sequence, recorded own moves and actual number of units of work in every recorded slice. After each turn we checked its private-history digest and eight native counters. The final piece-placement comparison uses the referee board only after reconstruction. On two streams the counters diverged, even though final sizes matched and the reconstruction contained all logged search roots. Interrupted native work can yield at different points on a different host. Those two results are inconclusive about the original pool. [Reconstruction and per-ply mismatch records](../results/wide-refinement-king-loss-reconstruction-v1.json)
+
+| Last losing decision | Current boards in original log | What the reconstruction supports |
+| --- | ---: | --- |
+| 620117105 White | 8,057 | All counters matched. The pool contained the true placement and the roots missed it. |
+| 620117105 Black | 2,269 | All counters matched. The pool contained the true placement and the roots missed it. |
+| 620117104 Black | 262,144 | All counters matched, including the partial endpoint. The reconstructed pool contained the true placement and the roots missed it. |
+| 620117106 White | 1 | Pool and root matched the true placement. Every legal move exposed the king. |
+| 620117106 Black | 75,880 | Counters diverged. The reconstructed pool contained the true placement. |
+| 620117108 Black | 7,837 | Counters diverged. The reconstructed pool lacked the true placement. |
+
+A bot can recognize the attack even if every search root differs from the real board somewhere else. Our intervention therefore represents how threats vary across a private sample. We group worlds by the squares on or next to our king that the opponent attacks with the king lifted off its original square. The square of the opponent's king within each hypothetical board breaks ties. This measures attacks around unilateral king moves. Other moves can open lines as well.
+
+## Candidate and test
+
+Fogitos Stratified Roots 128 RC1 draws up to 1,024 distinct boards from the parent’s existing, current-endpoint belief. It sorts the proposal by threat pattern and enemy king square. One uniformly offset systematic draw picks 128 representatives; a separate generator shuffles their search order. Each proposed board has inclusion probability 128 divided by the proposal size. Each selected board retains equal solver weight. When at most 128 are available the parent draw is used directly. When remaining time is short the original uniform draw is available. Both bots use the same belief update, 608-pass refinement, clock and guards. [Playing code](../benchmarks/compiled_reach/root_strata.py)
+
+On the five previously observed losing positions with enough reconstructed boards, we drew 64 new panels per position. Across the five cases, mean absolute error in the frequency that an adjacent or current king square was attacked fell from 2.48 to 0.90 percentage points. The reference was the full reconstruction or a uniform sample of 8,192 when larger. The quantity was chosen to match the sampler, on a loss-selected cohort. Tournament strength is measured separately. [Diagnostic results](../results/wide-refinement-strata-frequency-diagnostic-v1.json)
+
+The first experimental archive failed startup before any game. The inherited catastrophe guard pins the entire engine-file hash. The added sampler call changed that file. We preserved the failed package and required the repaired builder to verify that the original and edited engines differed only by that call and its import, then bind the guard to the new hash. The new run has its own output and fresh seeds. The Linux qualification checks inclusion probabilities, independent solver RNG advancement, clock-reserve and small-belief parity, a known rook-ray fixture and the ready/move handshake. [First protocol](../benchmarks/plans/sketch5-stratified-roots-128-2026-11-17-rc1.json) · [Repair and match protocol](../benchmarks/plans/sketch5-stratified-roots-128-2026-11-17-rc1-package-fix.json)
+
+## Short-clock failure and native implementation
+
+After the startup repair all four RC1 safety games finished as legal chess outcomes, with two wins, a draw and a loss. On ply 38 of the loss as White, its turn allowance was 718 ms. Belief upkeep took 215 ms and returned 2,585 worlds. The 1,024-board Python selection took another 43 ms. The first solver result missed its deadline and Fogitos used its emergency move. This happened before the eventual loss on ply 129. The safety protocol rejected the run, so this build played zero normal-clock games. [Failure trace](../results/sketch5-stratified-roots-128-2026-11-17-rc1-package-fix/wide/safety-631118001-white/game/candidate.jsonl) · [All four outcomes](../results/sketch5-stratified-roots-128-2026-11-17-rc1-package-fix/attempts.jsonl)
+
+RC2 moves the square-attack calculations into a compiled batch. Before drawing any extra boards, it checks whether at least one second of search time can be reserved. Outside that budget the engine uses its original 128-root draw. The rule applies on every turn. The native key matched the Python reference on 2,048 archived placements from both perspectives. The short-clock regression checks the forced return to ordinary sampling with 450 ms of search time left. The previous runs and seeds are preserved. [Native implementation](../benchmarks/compiled_reach/king_masks.c) · [RC2 protocol](../benchmarks/plans/sketch5-native-strata-128-2026-11-17-rc2.json)
+
+RC2 scored 2/4 at the short clock. All four games finished legally. Neither player used stratified sampling at this clock. The challenger had zero reported search errors, while the frozen Wide Refinement parent hit its internal search or Stockfish deadline six times in two games. The cohort therefore stopped before its normal-clock comparison. The challenger still made 28 emergency decisions, all with an empty belief. [RC2 attempts](../results/sketch5-native-strata-128-2026-11-17-rc2/attempts.jsonl) · [Linux qualification](../results/sketch5-native-strata-128-2026-11-17-rc2/qualification.json)
+
+## Matched, clock-aware 128-root players
+
+RC3 gives both players a maximum of 32 uniformly sampled search roots whenever less than one second of search time remains. At larger budgets both can use 128. The challenger compresses its proposal using the tactical strata, and its control samples uniformly. The two Linux packages differ only in the switch for stratification and their labels, as checked before the match. This changes the comparator from the original Wide Refinement archive. The original head-to-head safety outcomes above remain separate. [Clock-aware study](../benchmarks/plans/sketch5-clocked-strata-128-2026-11-17-rc3.json)
+
+## Normal-clock results and replays
+
+At 180+2 the challenger scored 4.5/12 as White and 7/12 as Black. Its 47.9% score has a color-paired bootstrap 95% interval of 31.3%–64.6% across 12 seeds. Neither side needed the low-clock 32-root branch in a normal game. Both completed at least 608 passes on every full-width turn, 739 for the challenger and 726 for the control. The challenger compressed its proposal on 737 turns for a median cost of 3.0 ms. The median number of distinct threat-pattern and enemy-king-square combinations in the draw went from 16 to 17. The two players had 17 and 59 emergency decisions respectively, on different trajectories. The final results do not establish a strength advantage. [Linux challenger](../results/sketch5-clocked-strata-128-2026-11-17-rc3/fogitos-clocked-strata-128-rc3.zip) · [Matched control](../results/sketch5-clocked-strata-128-2026-11-17-rc3/fogitos-clocked-uniform-128-rc3.zip)
+
+Eight of the challenger's ten losses ended with a searched move, including two when the true piece placement was among the roots. On seven of those eight turns it chose a move tied for the lowest immediate king danger in the 128-or-smaller search sample. In seed 631228105 as White, the king was on g1 and a hidden black queen was on e1. White played a5–a6. The true board was one of the 128 roots; on the referee board only Kh2 escaped. The independent guard scanned all 284 current boards and found danger on three after a5–a6 and 86 after Kh2. Representing those frequencies faithfully still made the losing move look safer. This motivates checking how often recent opponent choices predict dangerous hidden lines on held-out games. [White’s private trace](../results/sketch5-clocked-strata-128-2026-11-17-rc3/wide/population-631228105-white/game/candidate.jsonl) · [Replay](../results/sketch5-clocked-strata-128-2026-11-17-rc3/wide/population-631228105-white/game/replay.json)
+
+In seed 631228103 as Black, Fogitos promoted on a1 and moved the new queen to c3. White saw the queen, captured it with Kxc3, and exposed its king to the bishop on f6, hidden from White. Black searched all 60 boards on the queen move, so that win contains a concrete tactical example without demonstrating any benefit from stratification. [Replay](../results/sketch5-clocked-strata-128-2026-11-17-rc3/wide/population-631228103-black/game/replay.json)
+
+The frozen Wide Refinement 128 RC1 remains the stronger candidate for validation on existing evidence. Fogitos v5 remains the arena checkpoint.

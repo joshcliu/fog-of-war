@@ -1,0 +1,55 @@
+{
+  "id": "rc12c-white-belief-confirmation-20261201-v1",
+  "base": "v11-rc12c",
+  "parentSHA256": "e52e9c333c926f580224cb5f3aeebc6c40a16fb3120261575af5eca85b5497ad",
+  "checkpoint": "v11-rc16-white",
+  "opponentHashes": {
+    "v10-rc19": "66d5a0bff1896b72e1ae133add16dc5d975c4fcb5f8194386beae478d0fdf9d9"
+  },
+  "arms": {
+    "stock": {},
+    "white": {}
+  },
+  "whiteOverrides": {
+    "FOW_WEIGHT_TOP": "32",
+    "FOW_ENGINE_TERMS": "1.408,-3.974,0.016,0.179"
+  },
+  "lanes": 64,
+  "opponentSeedOffset": 1000000,
+  "safety": {
+    "v10-rc19": {
+      "pairs": 4,
+      "firstSeed": 4050000001,
+      "arms": [
+        "stock",
+        "white"
+      ]
+    }
+  },
+  "panels": {
+    "v10-rc19": {
+      "pairs": 384,
+      "firstSeed": 4053000001,
+      "arms": [
+        "stock",
+        "white"
+      ]
+    }
+  },
+  "dependencySHA256": {
+    "rc13-clock-validation-20261130-v1/run.py": "79b14c532d189cac648b0be65ef24d35bf5bbe3c11992db286276888f63e2103",
+    "rc13-clock-validation-20261130-v1/capacity/capacity.py": "41dc05d77931113dcf0977fc4b45f5134dd8001df7e213c2c8b9d5b5b23a36c1",
+    "rc13-clock-validation-20261130-v1/grade.py": "06c0e785578dbc06b103343224738ce0ff4303ffea6f9b1d5a5b51bedff320b2",
+    "rc13-clock-validation-20261130-v1/clock_audit.py": "2e58da11dbadd2674a2fb6c75fd5c6f80feba48a13c8a9af1404b1ba1de819d6",
+    "rc13-castling-leaf-repair-20261130-v1/lane_tools/field.py": "80a41197a99ae47f9d392f669c3bcf8358ee298f9f240fac6b985bff207789e2",
+    "rc13-castling-leaf-repair-20261130-v1/lane_tools/trap_study.py": "a1b4199a3d33ff805a92e1988ca2106fe28f5220c18fdf9b5e2e45556ffed9ab",
+    "rc12c-overnight-belief-20261201-v1/overnight.py": "77e81665eb4ef6ee3fbb084161e51b6218f73081d22e80810a89708377b51379",
+    "rc12c-overnight-belief-20261201-v1/diagnostics.py": "e5ded4ed15abf638359c04b046ba9999b9c22b45941df03c794f5141c107c9c0",
+    "rc12c-overnight-belief-20261201-v1/archived_recaptures.py": "5d8b0678d07375868552e8142643f21ad87928d8bef1af023556722c1c31d90d",
+    "rc12c-overnight-belief-20261201-v1/score.py": "872bac2c414543d2bfc3e0bfc3aaef66089588696da1bfdc47fbeb8296ebb862"
+  },
+  "question": "Does the prior exploratory White gain repeat with an actual seat-aware package versus v10? White uses 32 guaranteed and 96 weighted fresh draws instead of 96 and 32, and halves all four Stockfish move terms. Black plays ordinary RC12c. Same exact worker, evaluator, models, clock and other settings.",
+  "size": "384 fresh role seeds, both colors for each arm, 1536 independently played timed games. Prior discovery White paired difference 0.078125, standard deviation 0.54498 from 128 seeds. 384 pairs gives about 80% nominal power at that effect using two-sided 5%, and less for smaller gains. Analyze the fresh test alone. Start each game in the standard opening; a policy seed is not a forced opening line.",
+  "safetyNotes": "Verify parent and opponent archives and manifests, verify all package differences, replay the packaged color settings on both seats, 16 safety games 45+1 then complete the fixed cohort 180+2. Up to 64 idle leased two-core / four-logical-CPU lanes, 8 GiB process limit. No data-dependent early stopping. Stop new admissions on integrity/infrastructure/forfeit failure, drain outstanding slots, preserve receipts, no automatic retries.",
+  "decision": "Primary: mean of same-seed White candidate minus stock game points with paired two-sided 95% seed bootstrap CI. White gain holds if lower bound >0. Separately, the candidate beats v10 with confidence if the lower two-sided 95% bound for its average of White and Black points per seed exceeds 0.5 and the completed cohort and package are clean. Report the 60% research target separately. Black is a negative control with identical settings and independently played timed games. Report Black matched difference, overall matched difference, W/D/L, minimum clocks and pairing integrity. No pooling with discovery games, no rerolls or adjustments. Arena submission is assessed after final results and package checks."
+}

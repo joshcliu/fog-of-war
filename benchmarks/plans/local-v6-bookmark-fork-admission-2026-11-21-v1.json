@@ -1,0 +1,8 @@
+{
+  "id": "local-v6-bookmark-fork-admission-2026-11-21-v1",
+  "output": "results/local-v6-bookmark-fork-admission-2026-11-21-v1.json",
+  "archive": "results/sketch5-v6-white-opening-replication-2026-11-21-v1",
+  "claim": "A prospective eligibility test for quiescent live forks, following the paired replay gate. Measure recall and cost on the released opponent in all 100 games. The aggregate opening and terminal results of this archive are known; no seed is re-used for a future game.",
+  "trigger": "First clean pre-move boundary on the frozen side where the previous completed search had at least 262144 states (one live reserve), the current own bank is <=30 seconds and both players' last in-order decision receipts report backlog zero. Look only at information available before the new bot starts its turn. Keep the checkpoint enabled for the rest of this branch, even on turns when the ordinary move wins the race. One fork per game. Count missed and late admissions.",
+  "metric": "Post hoc, count games in which V6 reaches deadline standby, games caught at or before the first deadline, eligible games with no later deadline and budgeted referee continuations per fork. Admit a live points pilot only if >=3 games were caught and at least 50% of all deadline games were caught at or before their first deadline. Otherwise design a better eligibility mechanism or enroll all games. No bot strength claim."
+}

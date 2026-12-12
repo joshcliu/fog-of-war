@@ -1,0 +1,21 @@
+{
+  "id": "local-v7-private-exchange-nomination-2026-11-27-v1",
+  "pins": {
+    "benchmarks/v7_target_structure/exchange_nomination.py": "e355c68dc280f2ecede38850e4fc7d94418e9597343b87a906450ba3d45bd5ce",
+    "benchmarks/v7_target_structure/private_exchange_policy.py": "458ad4fe7222dd3555dac0d7adb9cc71aae11ff88da378100e60b8cd470b61d0",
+    "benchmarks/v7_target_structure/forcing_material.py": "f98af6eaccf1a34d29ae96f2f06687de1308c60cc3000107be5e1dea62b3c093",
+    "benchmarks/v7_target_structure/forcing_private_parity.py": "49b814f5110329de5d3150bc89e1ead714aaf78b1a24ddc58998578bf03c514e",
+    "benchmarks/v7_target_structure/concealed_material.py": "b480ef7904f2b3a17885eafabec735af3a44f0e9d2eb1505f716f591a05ee524",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "results/sketch5-private-danger-origins-2026-11-14-v1/population-misty-opening-114340108-white/game/replay.json": "588ccdebefa91d0ded9c74d1310caea9e53aa868eb09a6505bda15f16f7b482b",
+    "results/sketch5-private-danger-origins-2026-11-14-v1/population-misty-opening-114340108-white/game/candidate.jsonl": "05c0d2b0baddb2e0536683e88c6ce517390110869fbc4c12dffafffccd16ba41",
+    "benchmarks/plans/local-v7-joint-exchange-policy-2026-11-27-v1.json": "f9d7899fccf040ee142c3e7a0c8215a3291507fc9ed489fe1a90b559e5f09462",
+    "results/local-v7-joint-exchange-policy-2026-11-27-v1.json": "77fb6d499a07fb9d3bd0565650b71d9c96233c41987eef82059529ebe6427fa6",
+    "results/local-v7-forcing-material-2026-11-27-v1-full-private-case-parity.json": "5753606d51842e7e07fc599cf8b31eef7c9968cb163997f571ea6d54fa9fde7d",
+    "benchmarks/plans/local-v7-forcing-private-case-2026-11-27-v1.json": "86b138fa79105c8ab29b510021edae91351d107e80591cc7f5594cc2acbe48dd"
+  },
+  "inputs": "Known engineering fixture at White move 34. Reconstruct all 43 worlds using White's complete private history. The selector receives the reconstructed worlds and the archived ordinary move only. No candidate list, specific piece type, actual rival actions, true board, game outcome, or original fork label enters select().",
+  "rule": "Test every legal setup, including quiet moves, captures and promotions. Enumerate all replies, maximize private leximin values within each same-sight class and use the worst opposing reply per root. Exclude a move early only if its single-world best guaranteed value on a root falls below the ordinary private floor there, or below the incumbent's worst floor across roots. Among alternatives weakly improving every ordinary floor and strictly improving at least one, choose the largest leximin vector of scores, breaking exact ties by UCI order. Use the existing three-ply terminal and material evaluation with a charge for the largest immediate countercapture. Use a stored follow-up only for the matching setup and pair of private sights and when legal.",
+  "falsification": "Log every losing bound and every fully considered setup. Seal the decision, then replay each possible reply to its chosen setup on the true board solely for grading. Reconstruct the scheduled next move by sight, and check all continuing branches for legality and single-use. Nomination of a different move is a valid outcome. This is an in-sample engineering test. New v7 gameplay requires the separate census and a fresh, matched protocol.",
+  "resources": "One local retrospective observation-only readout; measure decision wall time for this Python reference. No training, build, or games."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "arena-route-rc3-confirmation-2026-11-28-v1",
+  "registeredAt": "2026-11-28",
+  "question": "Does the packaged release candidate v8-rc3 score against submitted v7 on fresh seeds as its settings did in the tree-growth study?",
+  "rationale": "Final, 800 games, arena-route-tree-growth-2026-11-28-v1: plain mirror 47.0% [40.2, 54.0]; lock fix 64.2% [58.2, 70.2]; lock fix plus one-pass evaluation 68.0% [61.8, 74.0] with the solver pausing three times its pass, and 72.2% [66.2, 78.0] pausing once its pass. The two settings differ by 4.2 points on the same seeds, within noise. v8-rc3 is v8-rc2 (compact history table, SSE2 engine, memory guard) with the one-pass pause as the launcher default.",
+  "intervention": "The candidate is launched from release/v8-rc1 exactly as the arena would launch it (launch.py with no extra environment).",
+  "arms": {
+    "rc3": {
+      "package": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc3",
+      "env": {}
+    }
+  },
+  "opponent": "The unmodified frozen v7 archive.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/v7-stock",
+  "pairsPerArm": 200,
+  "firstSeed": 2712800001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors. Natural starts. Fresh seeds.",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots, as in the arena, on Sketch5.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "stoppingRule": "Play all 400 games.",
+  "reading": "Report points with a paired bootstrap interval, colour split, forfeits, deadline fallbacks, how often the memory guard stopped growth and peak memory per bot. Compare with v8-rc2 in arena-route-rc-confirmation-2026-11-28-v2, which uses different seeds.",
+  "limits": "No mirror control in this study; the tree-growth study's plain arm is the reference. Sketch5 cores are faster than the arena's."
+}

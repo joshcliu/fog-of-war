@@ -1,0 +1,26 @@
+{
+  "id": "rc13-v9-400-20261130-v1",
+  "question": "How often does the submission-ready Fogitos v11-RC13 beat submitted Fogitos v9-RC3 at 180+2 over 400 new games?",
+  "candidate": {
+    "archive": "fogitos-v11-rc13-castling-fix.zip",
+    "sha256": "2752116c4b4a05bdd596a901d40079320cb4a211aa52091cdb989429a6b3e9de",
+    "environment": {},
+    "clock": "Original RC13 allowance, cap 8, reserve 30, share 20."
+  },
+  "opponent": {
+    "archive": "v9-rc3.zip",
+    "sha256": "2087562aedde03aea2b7232d6a5176d5c13faa213bc4f23e7c61a8873efa2a56"
+  },
+  "clock": [
+    180,
+    2
+  ],
+  "pairs": 200,
+  "firstSeed": 3387501001,
+  "opponentOffset": 1000000,
+  "limitLanes": 8,
+  "design": "Start from the normal board with the same independently assigned candidate and opponent seeds in both seatings of each pair. The two games in a pair share an opening seed; no opening moves are forced. Alternate which color is dispatched first across pairs. Use each seed and color slot once. Use the original ZIP launchers and defaults. Both builds and their manifests must verify, and the exact RC13 ZIP must have passed its arena-format Linux checker. No calibration games to add to the requested 400.",
+  "resources": "Run on available Sketch5 lanes in our assigned half only. Each game leases two physical cores (four logical threads), and each worker process inherits an 8 GiB address-space limit. New lanes are acquired only when idle. Keep earlier timing, solver, and outcome studies independently owned.",
+  "analysis": "Report RC13 W/D/L, outright win rate and total points (win=1, draw=0.5), overall and as each color. Bootstrap the 200 opening-seed pairs for a 95% interval on points and wins. Report actual game forfeits including the responsible side, worker/infrastructure errors, final clocks, and replay hashes. Compute a single fresh estimate; do not pool with earlier A3 53.5/100 or any timing study. Compare descriptively to v10's historical 64.2% points against v9. This match cannot establish the 70% outright-win objective against v10.",
+  "stopping": "Play all 400 irrespective of score. Preserve all completed and partial records. Game forfeits count against the failing bot. Stop new launches and drain running games for review on an infrastructure, clock-integrity, or provenance error. Do not rerun a seed or restart a completed slot. No candidate or arena changes."
+}

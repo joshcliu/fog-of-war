@@ -1,0 +1,72 @@
+{
+  "id": "sketch5-misty-idle-budget-parity-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-03T08:27:16.815758+00:00",
+  "output": "results/sketch5-misty-idle-budget-parity-2026-11-03-v1",
+  "afterJob": "sketch5-misty-idle-budget-preflight-v1",
+  "preflightSummary": "results/sketch5-misty-idle-budget-preflight-2026-11-03-v1/summary.json",
+  "manifest": "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json",
+  "frozenIdentity": "results/sketch5-misty-resolve-throughout-games-2026-11-02-v1/frozen-candidate.json",
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "physicalCPUs": 2,
+    "gpus": 0,
+    "addressSpaceLimitGiB": 8,
+    "measuredVASGateGiB": 6,
+    "concurrency": 1,
+    "locks": "remote source lock and parent compute_slot",
+    "nice": 10
+  },
+  "hostAdmission": {
+    "sampleSeconds": 20,
+    "consecutiveSamples": 3,
+    "maximumLoadPerLogicalCPU": 0.75,
+    "maximumCpuPressureAvg10": 10.0,
+    "maximumMemoryFullAvg10": 0.5,
+    "minimumPinnedIdleFraction": 0.0,
+    "maximumWaitPerGateSeconds": 900,
+    "maximumTotalWaitSeconds": 10800
+  },
+  "wallSeconds": 1200,
+  "seeds": [
+    1650101,
+    1650102
+  ],
+  "case": "benchmarks/misty_uci/private_cases/1151101-black-development.json",
+  "hypothesis": "On complete healthy support, conditional idle-budget continuation performs no extra native work and leaves the full controller/solver/guard result unchanged.",
+  "procedure": "Six isolated sequential THP-off frozen-runtime processes: parent,default-off target,on for first seed; reversed for second. Replay first4private events, complete multiworld belief, run the real Controller.play with8fixed search iterations and180+2. Compare action, complete sampled rootFENs, policy, RNG, tree nodes, risk counts/values, commit stage, history identity. Enabled arm must log0extraSlices, no interruption/error and ordinary guard completion.",
+  "selection": "Both3arm groups must match exactly, all6processes and startup/deadline/memory checks pass, manifests intact. No games launch from this runner. A separate fresh safety/screen protocol follows only after audit.",
+  "stopping": "Preserve all failures; no retry, seed replacement, relaxed comparison or default promotion. The original100staysstopped.",
+  "expectedFilesSha256": {
+    "benchmarks/misty_idle_budget/policy.py": "cdc9a172245ea334788165497fd0b9f3655bb62b62665fd88ddb978506535484",
+    "benchmarks/misty_idle_budget/adapter.py": "5fbbb474910b391f7e9f391c51b3108cf5cd477f6a74198eca826041000a8d13",
+    "benchmarks/misty_idle_budget/checks.py": "0a2ddf9fd01a5be10400a79cd6fbedb7d3fac30af6992624fcd8724d75990909",
+    "benchmarks/misty_belief_rules_audit/locate.py": "f5b713552dd1e5c6d11d718b821811b110f444fa7786bb8b2ff9abcd6c76405d",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "benchmarks/misty_deadline_contract/adapter.py": "f3f624014e7e28fb3f676210ba93797a91346d7f1f62abe3fae9beb456702d60",
+    "benchmarks/misty_bridge/adapter.py": "20eae2f1fd85493b54b1730cdd320b99ed4b3531d3aae91aed779c1d34355fec",
+    "benchmarks/misty_resolve_throughout/adapter.py": "ca76e27191153645fe5402866ed5f30962955aa62a8dd6aa9412bf5ad9ad626b",
+    "benchmarks/misty_resolve_throughout/configuration.py": "26ce922329b5a082466e6f2612a8ecaa9a3d7b205f6950c91fd7f6dc11e6dc6b",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json": "d9fab6758897448d4436acc430f48dc1781f948111c488da1cc7b81cc40aa93f",
+    "results/sketch5-misty-resolve-throughout-games-2026-11-02-v1/frozen-candidate.json": "169e26b1aed26620754786989b3a119ccc98968c800df6a6a1512ca068b479b9",
+    "results/sketch5-misty-idle-budget-probe-2026-11-03-v1/summary.json": "83f86cb1366a923709a2b9f6a1bc3ebe0fe824c0ee2f9b115a739339fe317d1b",
+    "benchmarks/misty_idle_budget/parity.py": "0ced9040012b138765a4b0a2fc6f237397d9bb0e95c085738553d52f4555e4e8",
+    "benchmarks/misty_idle_budget/parity_probe.py": "8210aa79224c20071c6f9054efdfe71669cd3ad75b5a232e1dab1b56dba80bf9",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/host_admission.py": "99ad7e527206e86f7747d424453b030547a227c784afb0d7fe679d80e8213e75",
+    "benchmarks/misty_thp/launch.py": "0b23eca5763ffe0f8e3f1cf2e25b925b3aa982a0a8e64998f00096789bb3e3b3",
+    "benchmarks/misty_v1_opponents/decision_contract.py": "c9fc04f19e6a78c7b6f5bb5e2c82102e0e45629e4961d0bd389637467931920c",
+    "benchmarks/misty_soft_selection/guard_contract.py": "d01cfd33de9b33be5d3a1ecf2e483ae36525eef93d1723dd9e4b2bb6649d7eda",
+    "benchmarks/misty_uci/private_cases/1151101-black-development.json": "2782d8060d90a94fb01cbcec4a75fd9feba13e096fb20c85d7f68fe696f33230",
+    "results/sketch5-misty-idle-budget-preflight-2026-11-03-v1/summary.json": "2c2e0b6192d1dcf69051e378887c5d1bfee8c57cbd47ea87042e21d84f52b62e"
+  }
+}

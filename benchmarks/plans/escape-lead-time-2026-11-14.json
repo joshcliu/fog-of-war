@@ -1,0 +1,5 @@
+{
+  "question": "How early does the frozen release's scan already flag possible king capture in the lead-up to a loss? Does this differ from matched turns in games it wins?",
+  "scope": "All normal-clock games in King Escape RC1's two 24-game screens, results counted once. Official postgame positions classify final losses with no legal one-move escape; observe the 1, 2 and 3 preceding own turns. For a descriptive comparison take precisely that same own-turn number in every same-color win against the same opponent which reached it; weight controls equally within each target. For each use only completed snapshot-matching native risk counts on the release's originally chosen move, including original move before candidate intervention. Report coverage, mean and proportion with any positive risk, expose incomplete cases. The true board and future outcome only define retrospective cases, never decision inputs. This is a localization audit. No threshold fitting, strength or causality claims. Exclude games in which opponent resigns or forfeits.",
+  "output": "results/king-escape-rc1-lead-time.json"
+}

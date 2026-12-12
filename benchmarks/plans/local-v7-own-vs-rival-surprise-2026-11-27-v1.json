@@ -1,0 +1,183 @@
+{
+  "reader": ".build/local-v7-shadow-reader-20261127-v2/brain",
+  "model": "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model",
+  "engine": "results/arena-openings-v1/reference/assets/stockfish14",
+  "id": "local-v7-own-vs-rival-surprise-2026-11-27-v1",
+  "output": "results/local-v7-own-vs-rival-surprise-2026-11-27-v1",
+  "origins": [
+    {
+      "seed": 3381000001,
+      "alternativeSeed": 3382000007,
+      "ply": 6
+    },
+    {
+      "seed": 3381000001,
+      "alternativeSeed": 3382001031,
+      "ply": 7
+    },
+    {
+      "seed": 3381001025,
+      "alternativeSeed": 3382002055,
+      "ply": 8
+    },
+    {
+      "seed": 3381001025,
+      "alternativeSeed": 3382003079,
+      "ply": 9
+    },
+    {
+      "seed": 3381002049,
+      "alternativeSeed": 3382004103,
+      "ply": 10
+    },
+    {
+      "seed": 3381002049,
+      "alternativeSeed": 3382005127,
+      "ply": 11
+    },
+    {
+      "seed": 3381003073,
+      "alternativeSeed": 3382006151,
+      "ply": 12
+    },
+    {
+      "seed": 3381003073,
+      "alternativeSeed": 3382007175,
+      "ply": 13
+    },
+    {
+      "seed": 3381004097,
+      "alternativeSeed": 3382008199,
+      "ply": 6
+    },
+    {
+      "seed": 3381004097,
+      "alternativeSeed": 3382009223,
+      "ply": 7
+    },
+    {
+      "seed": 3381005121,
+      "alternativeSeed": 3382010247,
+      "ply": 8
+    },
+    {
+      "seed": 3381005121,
+      "alternativeSeed": 3382011271,
+      "ply": 9
+    },
+    {
+      "seed": 3381006145,
+      "alternativeSeed": 3382012295,
+      "ply": 10
+    },
+    {
+      "seed": 3381006145,
+      "alternativeSeed": 3382013319,
+      "ply": 11
+    },
+    {
+      "seed": 3381007169,
+      "alternativeSeed": 3382014343,
+      "ply": 12
+    },
+    {
+      "seed": 3381007169,
+      "alternativeSeed": 3382015367,
+      "ply": 13
+    },
+    {
+      "seed": 3381008193,
+      "alternativeSeed": 3382016391,
+      "ply": 6
+    },
+    {
+      "seed": 3381008193,
+      "alternativeSeed": 3382017415,
+      "ply": 7
+    },
+    {
+      "seed": 3381009217,
+      "alternativeSeed": 3382018439,
+      "ply": 8
+    },
+    {
+      "seed": 3381009217,
+      "alternativeSeed": 3382019463,
+      "ply": 9
+    },
+    {
+      "seed": 3381010241,
+      "alternativeSeed": 3382020487,
+      "ply": 10
+    },
+    {
+      "seed": 3381010241,
+      "alternativeSeed": 3382021511,
+      "ply": 11
+    },
+    {
+      "seed": 3381011265,
+      "alternativeSeed": 3382022535,
+      "ply": 12
+    },
+    {
+      "seed": 3381011265,
+      "alternativeSeed": 3382023559,
+      "ply": 13
+    },
+    {
+      "seed": 3381012289,
+      "alternativeSeed": 3382024583,
+      "ply": 6
+    },
+    {
+      "seed": 3381012289,
+      "alternativeSeed": 3382025607,
+      "ply": 7
+    },
+    {
+      "seed": 3381013313,
+      "alternativeSeed": 3382026631,
+      "ply": 8
+    },
+    {
+      "seed": 3381013313,
+      "alternativeSeed": 3382027655,
+      "ply": 9
+    },
+    {
+      "seed": 3381014337,
+      "alternativeSeed": 3382028679,
+      "ply": 10
+    },
+    {
+      "seed": 3381014337,
+      "alternativeSeed": 3382029703,
+      "ply": 11
+    },
+    {
+      "seed": 3381015361,
+      "alternativeSeed": 3382030727,
+      "ply": 12
+    },
+    {
+      "seed": 3381015361,
+      "alternativeSeed": 3382031751,
+      "ply": 13
+    }
+  ],
+  "design": "Mechanism test, no game-point estimate. 16 natural-start seeds, two intervention colors each, rotating own turns 4 through 7. Both workers choose their own v7 moves from the initial board. Compare native versus one uniformly drawn, legal alternative with zero probability in the mover\u2019s final published strategy. Independently rebuild the common fixed-work prefix with the same seeds, own observations and synthetic bank and compare every native receipt before the intervention. Feed the action actually played back to the acting player. Measure weighted support on the next decision of the undisturbed opponent (one ply later) and on the next decision of the deviating seat (two plies later). This separates an opponent we might manipulate in a game from a worker forced off its own policy by an archived replay. Count early adjudications and absent readouts; never substitute outcomes. One paired observation per seat per origin. Measure the diagnostic root prior; this quantity alone does not establish that the v7 solver fails or that the move loses.",
+  "resources": "Local Mac release-source v7 with read-only, parity-qualified instrumentation. Both arms four fixed refinement rounds with equal 180s hypothetical bank. No match clocks or new games for strength. One compute lock.",
+  "gate": "At least 24 eligible primary opponent pairs and >=4 more new than removed zero-support decisions to justify a targeted defender-strength experiment. Exclude own-seat changes from that gate. A failure stops this zero-support attack rule; draw no conclusion about rarer targeted sequences. Stop on divergence of the common prefix, unexpected errors, or missing non-abstained support metadata.",
+  "pins": {
+    "benchmarks/plans/local-v7-private-shadow-forks-2026-11-27-v2.json": "f0729a9a7511307f07cf1b498a05cba976fd3d86f4436519041b57744280da7f",
+    "benchmarks/v7_shadow_reply/reach_probe.py": "fe4e73d309af1fe1f145050c37260578c7b75bc88118716caecd9c3c3704b090",
+    ".build/local-v7-shadow-reader-20261127-v2/brain": "6a6de5740b5ca54f062b6c1b2bc48141aa3fc39bdb305b6a8921e5dcd2160c17",
+    "results/arena-openings-v1/reference/assets/stockfish14": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/v7_shadow_reply/menu_support.hpp": "a5204c8b352564f40329019b18d66d69e9583f8e073d6ec786f53e17a95a7676",
+    "results/local-v7-shadow-reader-qualification-2026-11-27-v2/release-parity.json": "f3d097255a34e68fdcd2ade549305a5e08bd068d861ac32c4bf90d202b5868e6",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model/1.npz": "d10d54f560b08b2fd8f2a4b109b1ec9e7d9cb112caa8a30858b6d22ac2c46002",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model/0.npz": "430364bd44217dc6ec5fdbf24b6b7d2ce55b02c81c52b95ac90f0b66ff6d71a0"
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "base": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources",
+  "reserveBrain": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/brain",
+  "stockfish": "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14",
+  "clock": [
+    180,
+    2
+  ],
+  "safetyClock": [
+    15,
+    1
+  ],
+  "seedOffset": 1000000,
+  "resources": {
+    "maximumWorkers": 50,
+    "reserveGiB": 48,
+    "rssGateGiB": 12,
+    "placementSampleSeconds": 1
+  },
+  "id": "sketch5-v6-threat-refresh-2026-11-21-v1",
+  "output": "results/sketch5-v6-threat-refresh-2026-11-21-v1",
+  "firstSeed": 2243602001,
+  "safetySeed": 2243601001,
+  "pairs": 25,
+  "remoteHashes": {
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/brain": "d0742582b3f4021855864a2ec48d2d9a951aaed13e93f0d9f77f08db31de0843",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14": "165241d4bd9ba53b28a24b2469e329cd3eed5fdbda7abbb16856ab136f60db37",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/fog_evaluator.hpp": "7883fd18a9c7a5e96a77f6284529a8cf72fa47c7377f97c2070600ac9147eb7d",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/runtime.hpp": "ab1574882336c34f3b59a0e545779352367f2ac4b604deed4fbeeee7ce6ff30d",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/fog_evaluator_tests.cpp": "64b08334ca89d1757e027e5d028460e124a58e3f0499e9c2c8392581eb3a8e18",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/sampling.hpp": "632ff968bf4bcbc6aeaf8db2166b03e77795f7908d094b9b826758b27885c6e9",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/deep.hpp": "b97aa5ac94de00dd92a1cee34d2ff1546cf7b7259db8c4b1850363cba44a934e",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/knowledge.hpp": "1fbd73bbb525307567632ff83761c6179f63493004cd95e763c503ced65abf98",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/adaptive.hpp": "96dc71588b8be6b459dbfa258e041b1a8cbff3c1b312938fb5bab72ad461ac7f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/contracts.cpp": "600ebec640cdef372b237872144d72e8bc3f77cccba5db70d1c62dc200d956ef",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/threat_search.hpp": "e6c330c0eca092dec2837852d62487dbd9f014a8405587b08e9604ca4697064c",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/search.hpp": "f52c7bde012b5187ec2b22030ebeb7309c255fdf5a4447bd7fb548c42b4cb5a5",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/update.inc": "2291104de6925c149a3ccd3f8fd2cfedea371e5b69fa214c45ff7321c77982ab",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/belief.cpp": "87f9c4c4e4f82ec7fd057548e509f6cff49bf511e8003453df54595c0e2f7dfa",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/brain.cpp": "bfb31fc992d837a2e20b8478babc24434fd128c8d50fd4886f62f567e15d2b2f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/tests.cpp": "5915857f2f5bb1fd7642c7b765ba4d91e32979223625b35df5fa7a6238593ef8",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/obscuro.cpp": "85a9f855bf9aa0cf2b7f620b563df638aafe2b339e9314e425981f1a70a6800f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/threat_search_tests.cpp": "fdab404fcd5092b6bb731052ace6ce42dbdc65075d0139806820f0b571d815ed",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/reserve.hpp": "284b43fc024d4e0dfd0e587b85a71c37c73bc5f404e7c9b7c9a2c6d5c80c3f1f",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/overlap-2243502023-black/spec.json": "0e21de65f8d7b9de67c13dbaee14f2328e5db7a031574481cb1581db50adb5e3",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/overlap-2243502023-black/score.json": "a92cfd5896b9089e671cf523aaa07d8eac5c3a720236655dd31c43bdc9751154",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/overlap-2243502023-black/replay.json.gz": "496a408bff30aba3221dcb7c08742f317b6671a9c24f37ae5ce9adafeebc0c82",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/overlap-2243502023-black/black.jsonl.gz": "9a8cd19e213b58a300bb4d9885e2a86b14cd6ea59bf4a14d4894b140baeed6be",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502002-black/spec.json": "165eb0aafdd5db26d55e9c5e09dc770a8a7baec62bf30855551d9abd1ef14c4e",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502002-black/score.json": "1043d0d0a05a187873b013533306347f4e2d3ca7e83e45dce95fd1889d2308ef",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502002-black/replay.json.gz": "a9ab40b85b58b1cccffa241bf09414f1ac56fb0c71e1298d524955a64ae3ec37",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502002-black/white.jsonl.gz": "ab2c75683688598cab2478575ee4c625dc285b59eb4596114b33488ecf479243",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502003-white/spec.json": "50c054d09bdc34b6647e333b2f12c30ef21e268ef0700be280e11631a6532a4a",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502003-white/score.json": "fcebbcdc4b19f809b054b131bb75c5670dd5a6bfa04bede0c0ca3d38325cd525",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502003-white/replay.json.gz": "f1f8223e4669124e0e1d8bd923508f2207bd1efe799c6adeaabe1a2a5d84ffb5",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502003-white/black.jsonl.gz": "c0697c911c1c6c766e959a59d57b99598d0ea571513c3c4f0da854b3bdf92b7d",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502011-black/spec.json": "312a7ae5794ed15db5bb6261f7d9e88696ce834ff80ba436390e07d4066a34fe",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502011-black/score.json": "eff502a7f75546e72b612f75e389528ecc269d89e78c1b2cb72289e460cef3c0",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502011-black/replay.json.gz": "9b1105ab2a180d5ca8cf223565af938d1f011e357030bd05cc6f9b9c43326aad",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502011-black/white.jsonl.gz": "1275e82652134ce9e1773d84f63372e00b1ad178dcca060fb04b8bdb72b9e42d",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502013-white/spec.json": "4e5d9e6680aa62dde3a495e54c9868ed80f49aaffe3f73d5b67bc42907a567dc",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502013-white/score.json": "31072ef30d08865f2f5af8f8bf750a068fcbab8279dff7791c3b7cec5be91e3b",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502013-white/replay.json.gz": "9953538e750935674e7fe2162b0e3fdd8cbba902b2df48d64473df74890f39a5",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502013-white/black.jsonl.gz": "cbfa9da81ae4ad2479f7957f41cfac6c87de5b9056bf596d2c0f00c8b0bfdabd",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502016-black/spec.json": "8250c1694cf3a2924b6d35751639ec5f2ce8788b58e9b2a5399897b1b868c17c",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502016-black/score.json": "24215ee07184fee732375303ed1b9ef564ce26ab93686c8079da69f4e3d1d15f",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502016-black/replay.json.gz": "e1c9d3ec4b675fe218de720f4961bc34eafa7259dad77a2bf75264f0816284fc",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502016-black/white.jsonl.gz": "ba1b364c271edbf280ebd8ffccd7d4d9d0fbf4158f38fb1c34891376e3eb46c3",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502019-black/spec.json": "879396843b51e1349f29045cb993203227e1c58447c12409dc1a86705986597d",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502019-black/score.json": "b2a41b3d3ce2defe17f9985e9dac7eae28b1085fe81836e6048b0394547d07f6",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502019-black/replay.json.gz": "dfaaef8e5e7b358a0a06c5af4e711cbd78e74edeca02fbe9ded60c8fadcd67ce",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502019-black/white.jsonl.gz": "6a27f11113d0aa89ce338b607904f62bddcb48383644dfe14e0f1ec7bc3446be",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502020-white/spec.json": "664a37bc765e2d2e59f88d1fec0f95ea0b7699ed26201d665c4747ce5c79b91c",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502020-white/score.json": "231dc0593d000e781bc0e490a6f6ac9810c68a8d32ac268bc5762dc2142df072",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502020-white/replay.json.gz": "7f0b1f2d28dc8ab29d78218020daffff222a028a6d7f0ff986b3a20813959dc9",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502020-white/black.jsonl.gz": "10d1e485d06f63be902990955117f2bae5b8c313b8f39f2690c0d1af5692c5be",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502021-white/spec.json": "558ba1eb588951f0ceae639dd76845ba4033512a259c9c16acc601a24e1f0939",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502021-white/score.json": "653b1d11ee9716bf57cd62db5fd2877991e90780c0c54a55850a7a6b116a76e2",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502021-white/replay.json.gz": "6aafcfb152e5dfbd2421be565030c8dc9da110cecfec3dad33d2706d948eda8b",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502021-white/black.jsonl.gz": "74c67cafc2e5f1174dc9f1f2315a78204491d16f7a4f0a464853a1677bf14a1a",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502024-black/spec.json": "ad5d8cc772dbab9aed0da308a37da86ab57b76e8e2124d2caa64af749b11d7f3",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502024-black/score.json": "d64de4a0264aff60b61f1993e3f054bb82f021f8db1cf032ea69fd88d18f08b6",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502024-black/replay.json.gz": "531b4ea3e48827b468fab608a37482e807252a2599a656b186a0aaf53dc50cd7",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502024-black/white.jsonl.gz": "738edde49857cabb44388bd78d285a82f57ec9024075673df38771a8f02625f6",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502025-black/spec.json": "60c0c3db133bdbcdf229f4e3bbf9f69b4abf371428ac8ec6b969a9b3a987135a",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502025-black/score.json": "5b0b0c300c268fac53cc2f86cdf4a1dccd92a9ed07fca4baf673590848de325b",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502025-black/replay.json.gz": "d600442299a2760ee993762d5de55b686fba4638067d2ef7ccdf86f3bd7f0ad2",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502025-black/white.jsonl.gz": "59de952894bf518d34d6ee5ab1e24295a9b52eb6296615b8a7002ec288d7bc44",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/overlap-2243502007-black/spec.json": "6b2db6d65e3a6d438bd4956ea95e0c5593a963ffc4f978945e998136e7ad7468",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/overlap-2243502007-black/score.json": "dd6512be90b7ff60e4a624f39701be482ace4b15277c4a359a1e179c69c341c0",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/overlap-2243502007-black/replay.json.gz": "1012ec85b1d16907477cfa7bc38cddd421d2d6785d1d164a0e56da9f4be17dd9",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/overlap-2243502007-black/white.jsonl.gz": "b24f80040a61c1fc974aca3298ea585caf6690e87570c7041e43b5dfebdfb25b",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/overlap-2243502008-white/spec.json": "33f7d8835e5b411dd5217aaa38fedcd931c3ef1b71d65e12851e745635118ba8",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/overlap-2243502008-white/score.json": "98c3a83499bf8d089378d46506d398df364eb4896d2d24ddaf1aa8a71b9aa9ba",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/overlap-2243502008-white/replay.json.gz": "7436180386e15708db5d9cf19b2abcc52ea466f3ae6822d73534bf3f6dce6ca0",
+    "results/sketch5-v6-covered-solve-2026-11-21-v1/match/overlap-2243502008-white/black.jsonl.gz": "bac20b911459ebc219941ab97afa75eb1402c96c19f70daf3ead2a6f67340f33"
+  },
+  "hashes": {
+    "benchmarks/calibrate_parallel.py": "f07e137b219a6300d6d1626921531ee9b3a63f790deaf20a6c75b93658fd41ee",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/resources.py": "5170949181b74fc761a7790b0921b4359bdd6a5c826c7091d841c83bd5f7e334",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/guard_monotonic_games/run.py": "14720a68ffff88f40b0f199d10307cedf2fc679713774e86e626b91e0ca1b798",
+    "benchmarks/misty_bridge/install.py": "10580331435c9bacc5848f20a1ebdc0b0c698b7a055a7cad6ad182d72d044c78",
+    "benchmarks/misty_capacity_early/terminal_review.py": "7e1fae68e1e20c64255e5d885b1e46208466703b7d368ce49f3f5f5b9869bb8e",
+    "benchmarks/misty_coalesced_kluss/build.py": "015c2ab0bfdaabb20da98d10d523ae11a0304b867577e70eb77aa909b0a6ac4e",
+    "benchmarks/misty_descendant_search/macos_diagnostic.py": "69b2d61e50c09d3a556eb3a8852974c29694e9e6844259dfcd9f778e76a212e3",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "8cf05519572bfa83ee92d0f5526991dabeddbead821e38961ff578911f86df6a",
+    "benchmarks/misty_issue_combination/remainder.py": "5ea917f41bce35966feb1aee2b22ef450902f29edd363ffef3b4bd78be8775ae",
+    "benchmarks/misty_lazy_material/__init__.py": "22795ab42498b636c9af4672ebf8382a03ad4bbe787ac2174bb321ce8321cc4a",
+    "benchmarks/misty_lazy_material/local_screen.py": "20cdb2afc3ebe5a70c0d58b30a2b09cb2f823c060593e0f02fc6d6649e4facf1",
+    "benchmarks/misty_reachability/local.py": "89323368335bcf1273c0fe13c4d4cb6ad5764d7531ff2c4b84d068245634d58d",
+    "benchmarks/misty_rules_baselines/turn_isolation.py": "5b6493429af9657dd1d338585839aba6d187110a0b3f7fba1bf87709af4514c0",
+    "benchmarks/misty_system_allocator/build.py": "56d3a5f23aadcfea2821e46aead2a9a75477f8862d0bbc81cca2fd717e5c254e",
+    "benchmarks/misty_thp/launch.py": "0b23eca5763ffe0f8e3f1cf2e25b925b3aa982a0a8e64998f00096789bb3e3b3",
+    "benchmarks/misty_tree_capacity/safety.py": "1108ffa9185b23eed01a0683ed48355b923f9e8d65bb424cc4d5d9c9197236b9",
+    "benchmarks/misty_validation/contracts.py": "5d0412085076fd44de817fa47b4ac4ade96e10f22701d406b0a04e3d7bd21e4b",
+    "benchmarks/obscuro_factorial/study.py": "8633d4678b4bc2c71e484f5ed2265cf0518d5ea67f240a1087b1243b607d67df",
+    "benchmarks/obscuro_retention/study.py": "85f88d7cd93eee88ffbfc01b45264cf092e2687481b3de9da27ab0e024a47ffa",
+    "benchmarks/obscuro_transfer/study.py": "8a80bba987ef34c57c7994f7b9f8876e6667eed7099dc28903b2c4b773ddc196",
+    "benchmarks/overflow_fork/family.py": "2190327f9c7d1cddc5b21522c0c2fe0addd2cc5c35dd1a511f772419f3075aa0",
+    "benchmarks/paper_clock/package.py": "e9c8dac387ba090ca4d666f441e30289188bcef4c34117e9d9823d6cdbd0162e",
+    "benchmarks/paper_clock/study.py": "7eebd9cb237d2254278d79dbbb0d5fc6c22c298b74d34de71729311d693a19ff",
+    "benchmarks/rc1_population/study.py": "bcf174bcc198b11d2adc3985f03c4cbd539ef17c00ed2b8798f51fbccd62c7dc",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "benchmarks/v5_deadline_reserve/ablation.py": "4844493d966f332a7e320229c1080a64de72d9a8eacf9cba4e83685c1e0a3e23",
+    "benchmarks/v5_deadline_reserve/contracts.py": "0495aa0e0786c25fadb6f631c2b9f1743fec4e1127a3d4704c1489797f945470",
+    "benchmarks/v5_deadline_reserve/player.py": "75e573f90c495459b8f3d0c8bcaabb9b37b05aa8f2e89aaa6a8d1caa9b64fed0",
+    "benchmarks/v5_deadline_reserve/study.py": "f8f0405c26446e6b179c574d67219e468e46e1e991c6f8b2c983ddba7dafdda8",
+    "benchmarks/v6_belief_parallel/enumerate.inc": "6997af0cbca539e8c381565e6980776fe85aa31b44f14dfc3ed2f77942c1a804",
+    "benchmarks/v6_belief_parallel/playing.py": "1a4a344823350b17d89d62bee266ab4e9340f4ba0f3a0373ac04026c64e0d691",
+    "benchmarks/v6_belief_parallel/playing_build.py": "45e425be4503d5a2c6439bb7cea790bf1cddbd6dae5e708d0bc1b3625f4fa975",
+    "benchmarks/v6_belief_parallel/playing_checks.py": "ec22137353ac8ae5a62b93694653da5505089a16675f4245d4025b9eaed65e3e",
+    "benchmarks/v6_forced_pairs/build.py": "f5a3103df4557fa07da8dabb8446dfeea37f6b3d17907c482e85be605ce82c27",
+    "benchmarks/v6_forced_pairs/family.py": "ac83e83236da98dfe99535db0ae6953e8e497837ac15ed16fb82642b33f25e7f",
+    "benchmarks/v6_live_forks/build.py": "8f3153bb2be973bbd6ea0c9ba1a4cfc4286e70d9f60bd8995c2e1060b2e303d6",
+    "benchmarks/v6_live_forks/controller.py": "94419385acce326c232f0f91b189348133836e4baefd50056930384c57026564",
+    "benchmarks/v6_live_forks/family.py": "fc6a2d95be5974985a0212e44b68cc2d87379651b6f8e094edbc91e16d5703cf",
+    "benchmarks/v6_live_forks/study.py": "fdde8632eca0fddcda6ef7346644b19f73fe6f0d67e40fb3d0ea3a9c53b1b234",
+    "benchmarks/v6_misty_transfers/isolation.py": "6bcebf459b0e8f44d12b337b62d0c3c29c365ed50f836e6ba26caed5b72c0846",
+    "benchmarks/v6_phase_clock/build.py": "29b1d3197b44c54a2168c4fd9c545e218d6555f33c1afa7653773305a2b49b0c",
+    "benchmarks/v6_phase_clock/contracts.py": "b3e49b22e9e0246ee11c9557d61d4b92e187925ec3b3edcfa892418c2120007c",
+    "benchmarks/v6_phase_clock/matrix.py": "b69e6f790f88fc6d2473788d259e83f9a0a633b8b3074aa5740535a59b20d7a4",
+    "benchmarks/v6_phase_clock/player.py": "ea1df11641d9aae712d06928d3c9c3f32cb8775fb5f4cdee6c5787f660879387",
+    "benchmarks/v6_phase_clock/replication.py": "2ec0041b7648d20bbb399a65a9dda9ef3b46913c6616ab9e3abad10fb728e54e",
+    "benchmarks/v6_streamed_search/build.py": "0f928f71df0e4314c368b163c72d976b8c3f47f677c34aa803224d20f6302953",
+    "benchmarks/v6_streamed_search/design.md": "6911be09c0b672381adbe35370087d4e6c6bbaff13d851f9e28be1fe725d102e",
+    "benchmarks/v6_streamed_search/matches.py": "f198540646b439fcdf5cb837f2222ddb99d7361c4186b2878e7d56b4ff1bb03f",
+    "benchmarks/v6_streamed_search/prefetch.hpp": "65c15a37f662e3d6c4332a9b01b350ce442412d1992b2c0f6f2f8c91b7440c00",
+    "benchmarks/v6_streamed_search/study.py": "b9cd183ff356a47ca7d3cf912d6484069d62ef9c28e76ce14bd80389395c8225",
+    "results/local-v6-king-horizon-2026-11-21-v1/held-out.json": "0e9396d9a9cf176ffa0e34a658a69b05120d6d1bc94127ff6ee9fee4d46c5041",
+    "results/local-v6-king-horizon-2026-11-21-v1/inventory.json": "b64579a9c036e2e4111c52dc2b3e644a679426d2d9db6c53373d31e790e60f7a",
+    "results/local-v6-king-horizon-2026-11-21-v1/model.json": "d6a5951897b3bec30d04e6eb59eebd6aaa26e3611e73e99ec19e59ca56f0ba25",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/v6_carried_overlap/build.py": "8994dc1ca0dbbb45c2f5aaa377c6c14beb75f6bfc605407bf6d71f3fffb4b14f",
+    "benchmarks/v6_carried_overlap/contracts.cpp": "a577490ab3e764f1c1b21cb9189573228ad76867d86f9212733a538670df7299",
+    "benchmarks/v6_carried_overlap/design.md": "cee80ce7248a07dca25800a7785a15fceecc16b483d53f8b3d9298a7704d2bd0",
+    "benchmarks/v6_carried_overlap/draft.hpp": "41c289877b3eb77cbf5d5c9d57efb90713e3967fa22ff2fa11608fa13c692b74",
+    "benchmarks/v6_carried_overlap/study.py": "27fac51bd38e9fe1ec0f72c17e50250afe16d61808723831cbb6c425d2887366",
+    "benchmarks/v6_carried_overlap/profile.py": "4e149a537a60af19c59182abac9917dc0367c85ad212fd79cc5e336599a8007e",
+    "benchmarks/v6_carried_root_eval/build.py": "d5de939335d240d7ec211deeaec8e81bbc4cd16ed47a5bad62af97f765eaaf52",
+    "benchmarks/v6_carried_root_eval/contract.cpp": "5a7cc0514d8944bd366eba5686fb8f410660981a2eb25d36268d82ece1ee480e",
+    "benchmarks/v6_carried_root_eval/transaction.inc": "0803d725576c6b2ead506c1fe1d50b396246cfd3392a5e44c1b98ecf685883fe",
+    "benchmarks/v6_carried_root_eval/prefix.inc": "382453d73596bf84d2b6fe77ccac1066c6bbffbe525e5c6a4d45358055fbef90",
+    "benchmarks/v6_carried_root_eval/design.md": "171b64c82ef243cf9b70f1d64919acd2316535e12d623a07df7df80fced69cc0",
+    "benchmarks/v6_carried_root_eval/study.py": "b6bd76fe495ce819644ca16f3181f00369cc824ae6c4520ebb7c4b2056288c58",
+    "benchmarks/v6_witness_geometry/build.py": "06d439cc193584b98eba40da70c71bbad046c51f2576ebb231e6235b5bf0fc54",
+    "benchmarks/v6_witness_geometry/prepare.inc": "4cfbef3a940b671b9577bea1c2eaa1c65b930d682dfc90d3f44dac56e552f3ad",
+    "benchmarks/v6_witness_geometry/contract.cpp": "8fb0df9c0de0aac413dbfc408521ade76456686d5feba119f3494575f557b2ef",
+    "benchmarks/v6_witness_geometry/design.md": "39489dc2328683c406f1c01fe38206a8a17a6934316e5534e9ea01e98b47996c",
+    "benchmarks/v6_witness_geometry/geometry.hpp": "67b1a8c66c5cc25fdcae17d639d0039d486f51068a35f84a4aac48a535a019eb",
+    "benchmarks/v6_witness_geometry/study.py": "d9bcb1fe69f6c54b0ccd1f3740f7fa5059e6e0b00a2bc9859b05de1befde8dc5",
+    "benchmarks/v6_filter_witness/build.py": "908f2467f8ea7b639c7691a6718be572df4650bfa7d2589c545d98efafcbebae",
+    "benchmarks/v6_filter_witness/contract.cpp": "61fe06860872d55d6ba74b7ddf2b72713a139e8f39c4d953c30b5470ae7f0213",
+    "benchmarks/v6_covered_solve/build.py": "4362c6782077ccab3ab919f7342e30637a1a986f9816d9d536ec7848f203c98f",
+    "benchmarks/v6_covered_solve/early.hpp": "1f9a2be7251177f8d94259d1f24e9a5c6db86f710ed1960a1632e48bd6459011",
+    "benchmarks/v6_covered_solve/coverage.inc": "6acbfac9a36c389d1c9ff60ce88c0e237050ec732bd24d3963b8395fbcb04daf",
+    "benchmarks/v6_covered_solve/turn.inc": "5aa8f24d4112b0976400887dd55d58ce50b542533948ef46b57b8bb89ea2b25d",
+    "benchmarks/v6_covered_solve/design.md": "54fd2411e695d3e08d529e4ec9e68feefcbbc77ae5877a596ab4c5fede443313",
+    "benchmarks/v6_covered_solve/deadline.py": "506938d439879128d34bb0ec36350d99b83a027816a88f30abfc44eaafaa5e92",
+    "benchmarks/v6_covered_solve/study.py": "fc86b5bcb33ffa106177ea62eff722ed161237270689a7495fb92bf8764985d3",
+    "benchmarks/v6_live_forks/snapshot.hpp": "f3504df4611e7ffc28fcc784fa5e6c0af39ea07aa503d0d3daa72404c355dd11",
+    "benchmarks/v6_threat_refresh/audit.inc": "de3c6944dc93b812297069a3f1d5d5b8f0025d1364c3c924f06ea3575b3335ca",
+    "benchmarks/v6_threat_refresh/build.py": "6f34ddd6f88009f72dca443f6dafe4dd90157e46d5c2b4735a77c4a4f3bb7c62",
+    "benchmarks/v6_threat_refresh/contract.inc": "fc4bb97bc26b07e811f80ba2c1884630c425a6e4efb474da3052dcb3308d7f39",
+    "benchmarks/v6_threat_refresh/design.md": "5f78d14e8211b123a2d11e76456be65df3263ed527fbf88d450fb51945a50e1e",
+    "benchmarks/v6_threat_refresh/refresh.inc": "7bf773dc103a86bdbb635601c4b8c49fb8b7084f512439317ab295fa9d4816c3",
+    "benchmarks/v6_threat_refresh/study.py": "e67de71f909aa97535823d04037c1fc28aa4738a4e5a48d91ad28ff59221726a"
+  },
+  "cases": [
+    {
+      "folder": "results/sketch5-v6-covered-solve-2026-11-21-v1/match/overlap-2243502023-black",
+      "side": "black",
+      "turns": [
+        52
+      ]
+    },
+    {
+      "folder": "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502002-black",
+      "side": "white",
+      "turns": [
+        35,
+        48
+      ]
+    },
+    {
+      "folder": "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502003-white",
+      "side": "black",
+      "turns": [
+        38,
+        55
+      ]
+    },
+    {
+      "folder": "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502011-black",
+      "side": "white",
+      "turns": [
+        38,
+        45
+      ]
+    },
+    {
+      "folder": "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502013-white",
+      "side": "black",
+      "turns": [
+        49,
+        63
+      ]
+    },
+    {
+      "folder": "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502016-black",
+      "side": "white",
+      "turns": [
+        58,
+        64
+      ]
+    },
+    {
+      "folder": "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502019-black",
+      "side": "white",
+      "turns": [
+        46,
+        52
+      ]
+    },
+    {
+      "folder": "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502020-white",
+      "side": "black",
+      "turns": [
+        41,
+        58
+      ]
+    },
+    {
+      "folder": "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502021-white",
+      "side": "black",
+      "turns": [
+        48,
+        54
+      ]
+    },
+    {
+      "folder": "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502024-black",
+      "side": "white",
+      "turns": [
+        23,
+        29
+      ]
+    },
+    {
+      "folder": "results/sketch5-v6-covered-solve-2026-11-21-v1/match/control-2243502025-black",
+      "side": "white",
+      "turns": [
+        33,
+        39
+      ]
+    },
+    {
+      "folder": "results/sketch5-v6-covered-solve-2026-11-21-v1/match/overlap-2243502007-black",
+      "side": "white",
+      "turns": [
+        38,
+        44
+      ]
+    },
+    {
+      "folder": "results/sketch5-v6-covered-solve-2026-11-21-v1/match/overlap-2243502008-white",
+      "side": "black",
+      "turns": [
+        28,
+        34
+      ]
+    }
+  ],
+  "scope": "Passive private risk survey, optional uniform fresh roots, frozen v6. Gates and allocation in pinned design.md."
+}

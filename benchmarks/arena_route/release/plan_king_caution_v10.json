@@ -1,0 +1,32 @@
+{
+  "registeredAt": "2026-11-29",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors. Natural starts. Fresh seeds, used in no earlier study.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc13",
+  "id": "arena-route-king-caution-v10-2026-11-29-v1",
+  "question": "What does the stricter king check cost or gain against submitted v10, which does not hunt the king?",
+  "rationale": "The top-20 teams' games against each other at their live versions (results/arena-route/arena-2026-11-29/field/teams.txt, 1,128 games): Greek Gift's unattacked king stepped onto a square attacked only by unseen men in 2 of 864 king steps (0.2%), the next four teams in 1.3% to 2.4%, ours in 3.6%, and half of our losses were such walk-ins. In our games against the top ten the king check's chance of losing the king added up to 7.7 lost kings where 18 were lost; with engine values and the larger of the weight share and the plain share of boards it comes to 17.4. A king lost is the game, while a point of material is worth less than the search's value scale says (6 of our 18 losses to the top ten came while level or ahead), so the arm also counts that chance twice and lets the check act whenever a safer move then reads better, not only when the search understated the chance. An earlier root-level aversion cost 6.4 [-13.1, +0.5] points against v10 (v11 screen), on a belief without engine values.",
+  "intervention": "release/v11-rc13 (worker fast54) with FOW_KING_COUNT=1 and FOW_KING_AVERSION=1.",
+  "arms": {
+    "K2": {
+      "env": {
+        "FOW_KING_COUNT": "1",
+        "FOW_KING_AVERSION": "1"
+      }
+    }
+  },
+  "opponent": "Release candidate v10-rc19 as uploaded by the owner (arena v10).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v10-rc19",
+  "pairsPerArm": 100,
+  "firstSeed": 2748000001,
+  "stoppingRule": "Play all 200 games.",
+  "reading": "Points with a paired bootstrap interval, beside v11-rc13's own score against v10 (attack-confirm-v10 arm A3 and rc13-confirm-v10).",
+  "selection": "See the companion study.",
+  "limits": "200 games: about seven points either way."
+}

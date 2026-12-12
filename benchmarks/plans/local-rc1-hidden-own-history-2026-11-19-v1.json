@@ -1,0 +1,28 @@
+{
+  "id": "local-rc1-hidden-own-history-2026-11-19-v1",
+  "output": "results/local-rc1-hidden-own-history-2026-11-19-v1",
+  "parent": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1",
+  "stockfish": "reference/assets/stockfish14",
+  "focalRounds": 48,
+  "workers": 4,
+  "panels": {
+    "escape": "results/sketch5-rc1-exact-escape-2026-11-19-v1",
+    "weight": "results/sketch5-rc1-reply-weighted-search-2026-11-19-v1"
+  },
+  "design": {
+    "mechanism": "A modeled opponent with identical private observations can still face several distinct histories of our own private play. Native conditional chance follows the historical solver reach. Allocate one eighth of group chance uniformly over those distinct histories, retaining native relative weights within each positive-mass history and uniform weights within a zero-mass history. All histories must already be in the retained tree. Keep group priors, gifts and all frozen selection rules upstream fixed; resolving may subsequently react. No referee information or data fitting.",
+    "selection": "First independent 8 White and 8 Black original seeds per panel by prespecified SHA order, one position per game and seed; eligible candidate sees only its own historical stream. Select from previously logged ordinary RC1 turns 5\u201325 with past ordinary play, at least one off-path root, 8..8192 possible states and >=12s bank. Previously reported overall off-path frequency is development evidence. No game outcomes used.",
+    "controls": "Fixed 4 rounds and the historically accepted own actions before the selected decision. Identical local native build, Stockfish, inputs, seeds and 48 rounds + standard 10 settling rounds at target. Paired private tree summaries, policy and counts must match throughout prefix. Focal roots and pre-solve unreachable mass must match. Native search can expand different nodes at target. Linux and Mac outcomes are not pooled. Each pair is run once. Stop on integrity errors; paper artifact and other experiments immutable.",
+    "decision": "Mechanism gate only: at least 4 of 32 published actions change with at least one in each panel, and at least 12/32 have a pre-solve group-prior-weighted total variation >=0.01. A pass justifies independent normal-clock Linux games; a fail closes this fixed mixing rule. No strength conclusions from changed moves."
+  },
+  "hashes": {
+    "benchmarks/rc1_hidden_own_history/chance.hpp": "6df51cf0f0e9fe90a7340e1d2992f65be08106c6da325e11121dfcda67edf94f",
+    "benchmarks/rc1_hidden_own_history/contracts.cpp": "821b256c745ba64c67d26a9cf0d65398a8e712ee1dbbe26068ae0860e6d92cfd",
+    "benchmarks/rc1_hidden_own_history/build.py": "20d9408833753c359172a5dfb930ba185d9977fce96b304985f834e61e8f8602",
+    "benchmarks/rc1_hidden_own_history/replay.py": "30c043ae19f8770ba11a23b6900cc7d2b4d9718a36b8954989ecefc1cd9da304",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/build.json": "44eebda731d6e9dbcbf925d595c453e4038882e2ccb9cd6c249a972da052e413",
+    "reference/assets/stockfish14": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7",
+    "benchmarks/v5_deadline_reserve/player.py": "75e573f90c495459b8f3d0c8bcaabb9b37b05aa8f2e89aaa6a8d1caa9b64fed0",
+    "benchmarks/rc1_reply_posterior/integration.py": "75dd4a4517b7d2719e5101cda396e3288af5090ee73fbee24d5a7e1a0fa9f7f1"
+  }
+}

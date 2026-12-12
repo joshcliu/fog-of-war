@@ -1,0 +1,28 @@
+{
+  "registeredAt": "2026-11-29",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors. Natural starts. Fresh seeds, used in no earlier study.",
+  "id": "arena-route-v10-rc19-vs-rules-fallback-2026-11-29-v1",
+  "question": "Does packaged v10-rc19 lose games to a simple rule-based opponent (our own fallback rules player), and how?",
+  "rationale": "The owner pointed at an arena game (cvw82a6r) that v9 lost as Black to TA Baseline A (rank 45): a queen ahead after 25...Kxg7, it answered 26. Rg1, a rook check from a square it could not see, with 26...Rxf3 and lost its king; 6 of its 32 moves kept the king. Staff baseline bots are not available to us, so two rule-based stand-ins are used. Weak opponents can only win this way, so every loss is read move by move.",
+  "intervention": "The packaged release candidate v10-rc19 exactly as uploaded: its launcher's own defaults, no environment overrides.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v10-rc19",
+  "arms": {
+    "v10": {
+      "env": {}
+    }
+  },
+  "opponent": "The standby move chooser that ships inside every Fogitos package, playing on its own: it sees only its own view, takes the most valuable capture, steps off squares it can see are attacked, likes centre and development, adds a bonus for attacking the enemy king, and never searches.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/opponents/rules-fallback",
+  "pairsPerArm": 50,
+  "firstSeed": 2718800001,
+  "stoppingRule": "Play all 100 games.",
+  "reading": "Points; for every game not won: how it ended, the material balance at the end, whether the king was under attack before the losing move and whether an attacker was visible, and the bot's own estimate of the king risk of the move it played; lowest clocks; failures.",
+  "limits": "Neither stand-in is the bot from the arena game. 100 games bound a loss rate of a few percent only loosely."
+}

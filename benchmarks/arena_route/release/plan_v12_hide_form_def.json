@@ -1,0 +1,46 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-09",
+ "id": "arena-route-v12-hide-form-def-2026-12-09-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-hf",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponent": "release/v12-def: v12-rc9's files with FOW_OPENING_LINES=0 by default, playing in the fog.",
+ "arms": {
+  "R11": {
+   "env": {}
+  },
+  "A10": {
+   "env": {
+    "FOW_LEAF_HIDE": "0.06",
+    "FOW_LEAF_HIDE_AFTER": "10"
+   }
+  },
+  "P6": {
+   "env": {
+    "FOW_LEAF_HIDE": "0.06",
+    "FOW_LEAF_HIDE_PAWNS": "0"
+   }
+  },
+  "P12": {
+   "env": {
+    "FOW_LEAF_HIDE": "0.12",
+    "FOW_LEAF_HIDE_PAWNS": "0"
+   }
+  }
+ },
+ "pairsPerArm": 150,
+ "firstSeed": 2962000001,
+ "question": "Is the hide term worth points once it no longer picks the opening? Three forms on worker fast84 against rc11's settings: applied from our move 11 on (A10), counting pieces and the king but not pawns at 0.06 (P6) and at 0.12 (P12).",
+ "rationale": "Written at 10:44 UTC on 2026-12-09 before any game of the screen. FOW_LEAF_HIDE=0.06 as it stood scored +8.8 [+1.7, +15.8] over 150 pairs and then +0.5 [-6.0, +6.8] over 200 fresh pairs (pool +4.1 [-0.7, +8.8]); by its rule nothing was packaged. The games of both runs show the term replacing the first moves (1.c4 in 350 of 350 games as White, 1...c5 in 99% as Black, where rc11's settings play 1.d4 in 71% and 1...d5 in 99%), and after 1...c5 losing 25 of 315 Black games in under 60 plies (rc11's settings: 9 of 700 over both colours). Past the opening it does what was wanted in both runs: three points fewer of our men in view, ahead by three or more at ply 80 in 18 to 24% of games against 11 to 16%, 52.4% against 49.4% in the fresh run's games that reach ply 60. The 36-game smoke of fast84 (runs/v12-hf-smoke, never scored, no failure) shows the switches at work: A10, P6 and P12 all answer 1.d4 with 1...d5 (9 of 9 games) where the plain term plays 1...c5 (6 of 6). Our what-if runs put knowing the opponent's pieces at four times knowing its pawns, which is the reason for the pieces-only form; it is played at two doses because leaving the pawns out removes about three quarters of the men counted.",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5. Runner: src/runner.py, 62 lanes.",
+ "stoppingRule": "Play all 1,200 games; arms interleaved by pair. Stop for review on any worker failure or forfeit. Speed rule: the opponent's speed over games started in the last ten minutes under 1,100 expansions per search second on two readings in a row stops the runner until the load falls.",
+ "reading": "Per arm: points with an interval, failures, clocks, by colour. Each arm minus R11 on shared pairs with a paired interval. Read whatever the scores: the first moves by colour; lost games under 60 plies per 100 games; the share of our men the opponent sees over plies 20 to 79 (src/study_sight.py --level); material on the way and the kings table (src/study_long_record.py, src/study_profile.py).",
+ "selection": "A filter, not a verdict. An arm goes on to 200 fresh pairs against release/v12-def and 200 against the sparring opponent if its estimate is +4 or more over R11, its lost games under 60 plies are no more than 2 per 100 games above R11's, and the opponent sees a point or more fewer of our men over plies 20 to 79. If more than one arm passes, the one with the highest estimate goes on; within a point of each other, A10, which leaves rc11's opening untouched. In that confirmation the arm is packaged as rc13 only if the fresh pairs against release/v12-def give +2 or more and the pool with this screen (350 pairs) is clear of zero, the sparring estimate is -3 or better and not below zero with a clear interval, and there is no failure or final clock under 10 s; rc13 then meets v11, live v12 and v10 beside rc11 under the plans written at 08:48 UTC. If no arm passes the filter the hide term is closed in every form and no further form or dose is played.",
+ "limits": "One opponent of our own family. 150 pairs resolve about seven points, so the filter passes on noise about one time in eight per arm with no true effect; the fresh pairs are the judge. A10 changes behaviour at one fixed move, P6 and P12 through the whole game."
+}

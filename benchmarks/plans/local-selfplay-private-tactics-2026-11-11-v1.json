@@ -1,0 +1,87 @@
+{
+  "review": "results/selfplay-control-check-terminal-review-2026-11-11.json",
+  "chessVersion": "1.11.2",
+  "sources": [
+    {
+      "id": "warm-uniform",
+      "path": "results/sketch5-selfplay-control-check-2026-11-11-v1/warm-uniform.json",
+      "sideKey": "candidateWhite",
+      "pointsKey": "candidatePoints",
+      "decisionsKey": "candidateDecisions"
+    },
+    {
+      "id": "warm-capture",
+      "path": "results/sketch5-selfplay-control-check-2026-11-11-v1/warm-capture.json",
+      "sideKey": "candidateWhite",
+      "pointsKey": "candidatePoints",
+      "decisionsKey": "candidateDecisions"
+    },
+    {
+      "id": "continued-uniform",
+      "path": "results/sketch5-selfplay-control-check-2026-11-11-v1/continued-uniform.json",
+      "sideKey": "candidateWhite",
+      "pointsKey": "candidatePoints",
+      "decisionsKey": "candidateDecisions"
+    },
+    {
+      "id": "continued-capture",
+      "path": "results/sketch5-selfplay-control-check-2026-11-11-v1/continued-capture.json",
+      "sideKey": "candidateWhite",
+      "pointsKey": "candidatePoints",
+      "decisionsKey": "candidateDecisions"
+    },
+    {
+      "id": "continued-head-0",
+      "path": "results/sketch5-selfplay-control-check-2026-11-11-v1/head-to-head-0/collection.json",
+      "sideKey": "learnerWhite",
+      "pointsKey": "learnerPoints",
+      "decisionsKey": "learnerDecisions"
+    },
+    {
+      "id": "continued-head-1",
+      "path": "results/sketch5-selfplay-control-check-2026-11-11-v1/head-to-head-1/collection.json",
+      "sideKey": "learnerWhite",
+      "pointsKey": "learnerPoints",
+      "decisionsKey": "learnerDecisions"
+    }
+  ],
+  "expectedGames": 384,
+  "expectedPrivateDecisions": 6730,
+  "policyCalls": 0,
+  "newGames": 0,
+  "modelUpdates": 0,
+  "strengthEvidence": false,
+  "id": "local-selfplay-private-tactics-2026-11-11-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-11T08:26:35.220131+00:00",
+  "compute": "local-passive-replay",
+  "output": "results/local-selfplay-private-tactics-2026-11-11-v1",
+  "runner": "benchmarks/selfplay_foundation/private_tactics_probe.py",
+  "maximumWallSeconds": 240,
+  "question": "How many recorded neural king losses can be certified from the current private view alone, and is each certificate sound against the independent referee?",
+  "gate": "All384existing games and6730private decisions; identical privately derived legal actions; every certified attacker belongs to the independent referee attack set; all known post-move contents match; zero false certificates, no input mutation, within240seconds. Descriptive counts do not qualify any playing policy.",
+  "stoppingRule": "Stop and preserve evidence on the first source, integrity, transition or deadline failure. No replay selection, policy change, fitting or new games.",
+  "limitations": "Previously inspected development histories; absence of a certificate is not safety. Counts cannot prove full-game improvement. Any policy filter requires a separate fresh-game protocol.",
+  "authorization": "User-authorized local diagnostics and hybrid research; passive replay under the local compute lock while the unchanged Sketch5 cohort runs.",
+  "preliminaryContracts": {
+    "passed": 9,
+    "path": "results/selfplay-private-tactics-contracts-2026-11-11.log"
+  },
+  "hashes": {
+    "results/sketch5-selfplay-control-check-2026-11-11-v1/warm-uniform.json": "835dd53196bcf418eb6a24640127e5d6116f9e25a9b63affa4ff3bc87ad455be",
+    "results/sketch5-selfplay-control-check-2026-11-11-v1/warm-capture.json": "5c07cfa850da569ac117019d32cea858420babdd4602a000eb61f48507009427",
+    "results/sketch5-selfplay-control-check-2026-11-11-v1/continued-uniform.json": "2c8ba5e2b056201ecb4c7591e7d45806abea71b3276fcce044788630cad3bdb8",
+    "results/sketch5-selfplay-control-check-2026-11-11-v1/continued-capture.json": "904271aa562c7959cd792fc2205dc655db67c2da518d8177857dcf0c4a239897",
+    "results/sketch5-selfplay-control-check-2026-11-11-v1/head-to-head-0/collection.json": "145129098bb4528f35d7590869250e95b630b274a89e65be3a89743e712c3d90",
+    "results/sketch5-selfplay-control-check-2026-11-11-v1/head-to-head-1/collection.json": "b299e22f2fe1b1a647af314af0360324bf69e50cfa9e0bc867abfd0ba8470e65",
+    "results/selfplay-control-check-terminal-review-2026-11-11.json": "187d97f084573336a4e35edc983bb993bc2a02b9803dd3393ed4e201d8cfdc8e",
+    "benchmarks/selfplay_foundation/private_tactics_probe.py": "5b4e60b347a597a0683ccb23950f67e9549de02028ebb44cbdfb8558ce99097a",
+    "research/selfplay/private_tactics.py": "817bc51848ea6a2218687ab6e4c813be61c66023d875c4ddd1d4f11d447c7f6f",
+    "research/selfplay/private.py": "72896c5219fc228ce8d7e9841f5ae1b05ec2ce5c1abe463002881f5ff46518fb",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a",
+    "tests/test_selfplay_private_tactics.py": "66c8b7a9ec643b82910d32d58d56a03671cb30f91740dd15e8c39f17f8912d12",
+    "results/selfplay-private-tactics-contracts-2026-11-11.log": "2c1be2cb1454edfab3b91e0047472bff588aaa24d1b0b966585549bab20bad9d",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d"
+  }
+}

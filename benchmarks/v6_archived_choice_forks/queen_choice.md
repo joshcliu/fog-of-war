@@ -1,0 +1,7 @@
+# Does the opening queen recapture change the outcome?
+
+In the archived game control-2243702014-black, White committed to 7.Qxd4. Its exact private belief comprised 21 boards. An immediate queen capture was possible on two. The hidden knight on c6 captured on the board that actually occurred. White could also take the pawn with its f3 knight, leaving the queen safe on the next reply in every board.
+
+Compare 7.Qxd4 and 7.Nxd4 at that archived origin. The origin was identified after inspecting the game and its true-board evaluation. An eventual gain would show the value of this particular intervention against frozen v6. A separate panel selected solely from private observations would be needed to test a policy.
+
+Reconstruct eight private prefixes independently with ordinary timed searches and carry the original observed own moves into both players' histories. Check both endpoints against the archived private board counts. For each future seed, clone the players, their search trees, the referee and the clocks before committing either action. Charge the same measured decision time in each arm. Set matching future RNG streams within each pair and randomize arm order. Give both seats ordinary v6 decisions to terminal results at 180+2. Use eight pinned two-core lanes on Sketch5. Count all forfeits and preserve all eight paired outcomes. Stop after the eight pairs, including a failure or an unfavorable result. Report points, pairwise direction, clocks and verified terminal outcomes. No candidate is promoted from this diagnostic.

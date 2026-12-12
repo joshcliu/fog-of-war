@@ -1,0 +1,52 @@
+{
+  "id": "local-joint-belief-foundation-2026-11-13-v1",
+  "registeredAt": "2026-11-13T02:04:19.303188+00:00",
+  "runner": "benchmarks/joint_belief/foundation.py",
+  "output": "results/local-joint-belief-foundation-2026-11-13-v1",
+  "wallSeconds": 600,
+  "seed": 101130001,
+  "hypothesis": "An autoregressive private-history placement decoder can express correlated hidden configurations that matched prefix-independent logits cannot. This study qualifies mechanics, not realistic prediction.",
+  "architecture": "23 private planes plus nine deterministic sighting planes; CNN16/16,64-dimensional recurrent history; GRU64 board decoder conditioned on previous proposed token versus constant START. Identical parameterization and initialization.",
+  "privateConstraints": [
+    "Known pieces and empty squares fixed",
+    "Enemy unit count from own captures from initial position; promotions preserve count",
+    "One enemy king, no backrank enemy pawns",
+    "Pawn visibility supplies hidden forward occupancy and hidden diagonal emptiness",
+    "Private inventory feasibility at each prefix; final official observation reconstruction audit"
+  ],
+  "synthetic": {
+    "steps": 300,
+    "learningRate": 0.01,
+    "optimizer": "Adam with gradient norm cap 1",
+    "distribution": "Equal probability of (knight,knight) and (rook,rook) on two adjacent hidden squares, with one known enemy king elsewhere",
+    "selection": "Fixed final update, one seed, both arms; no tuning or early stopping"
+  },
+  "gates": {
+    "mechanics": "Causal history/prefix, prefix-independent control logits, teacher/sampler log probabilities agree, invalid private input rejected, legal observations/inventory audited through 11 private streams including EP/castling/promotion",
+    "syntheticJointMassAtLeast": 0.9,
+    "controlJointMassRange": [
+      0.4,
+      0.6
+    ],
+    "exactNormalizationTolerance": 1e-05,
+    "realisticAccuracyClaim": false
+  },
+  "resources": {
+    "platform": "deliberate local qualification",
+    "torchThreads": 1,
+    "gpu": false,
+    "computeLock": "results/.compute-slot.lock",
+    "wallEnforcement": "SIGALRM"
+  },
+  "stoppingRule": "Any failed assertion or deadline stops; retain output. No real-data training, full games, integration, promotion or upload follows automatically. Separate fresh grouped protocol required.",
+  "hashes": {
+    "research/selfplay/joint_belief.py": "0ed56331fbc61ae0505793f18ad13876da28f990a8fbf95d619e91a907d5aaf8",
+    "research/selfplay/private.py": "72896c5219fc228ce8d7e9841f5ae1b05ec2ce5c1abe463002881f5ff46518fb",
+    "research/selfplay/sighting_belief.py": "a58017401b11386bcd4a5fa14ea40d1aecce3afeb8b082ce076e8b410274bf7c",
+    "research/selfplay/belief_model.py": "7cf8b4b47b93ff20c05f9ad1ca03c6ce060f48fd3d37820e25bf4fc3519ab893",
+    "benchmarks/joint_belief/foundation.py": "1a5b69892266291788f7b3a6ebd66e41a4f8a9e6dc943efdbf5ba31330af2ea2",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "cohort": "Apprentice world-search v1 frozen prior to retrospective replay",
+  "sources": "Use native apprentice test split only. Within each eight-ply opening family choose at most one teacher decision in each window [8,32),[32,64),[64,infinity). Break ties by SHA256 of 'world-search-private-review-v1' plus game id/side/ply. Include changed guards, emergency and book. No selection by outcome or alternative move.",
+  "question": "Does giving the neural player native search evidence reduce immediate king exposure on private histories, and does the simulated player receive any legal menu it could not reconstruct from its own modeled observations and castling rights?",
+  "metrics": "Compare chosen, pure learner and native one-turn king exposure, changes from both parents and activation. Report per window. Selection uses no referee board; seal moves before joining the true board. Verify every simulation menu from that seat's private trace, including EP and castling. Any integrity error blocks interpretation and triggers review of the live trial.",
+  "scope": "Descriptive cross-check conditional on historical native trajectories; not a new strength screen or a checkpoint selector."
+}

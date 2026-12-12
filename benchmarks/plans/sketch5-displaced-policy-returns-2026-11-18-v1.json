@@ -1,0 +1,1675 @@
+{
+  "python": ".venv-attacker-v1/bin/python",
+  "nativePython": ".build/misty-system-allocator-v1/venv/bin/python",
+  "payload": "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated",
+  "rosterPlan": "benchmarks/plans/sketch5-catastrophe-goal-roster-2026-11-06-v1.json",
+  "opponents": [
+    "release",
+    "misty-resolve"
+  ],
+  "branchWallSeconds": 950,
+  "maxSuffixPlies": 800,
+  "id": "sketch5-displaced-policy-returns-2026-11-18-v1",
+  "output": "results/sketch5-displaced-policy-returns-2026-11-18-v1",
+  "discovery": "results/local-displaced-policy-inputs-2026-11-18-v1",
+  "resources": {
+    "maximumWorkers": 24
+  },
+  "method": {
+    "id": "sketch5-displaced-policy-returns-2026-11-18-v1",
+    "seedBase": 1837142000,
+    "resources": {
+      "maximumWorkers": 24
+    },
+    "panels": {
+      "development": "sketch5-fast-material-games-2026-11-18-v1",
+      "transfer": "sketch5-early-solve-games-2026-11-18-v1"
+    },
+    "selection": "Read only the original RC4 private decision stream in all 48 development and 24 subsequent transfer games. Find a completed material check whose changed proposal was then displaced when a downstream check did not finish, and the current saved decision was published. Seal the first such event per game plus the first that passes the risk policy if different. Include the known Kc7/Ka7 example as explicitly exploratory. Log all other events and all games without one. Never select by factual loss or material balance.",
+    "policy": "For the bounded conditional policy, publish the material proposal only when both actions are fully supported on the same current completed nonempty independent king scan, the new move has strictly fewer exposed boards, and its search value is within 0.20 of the saved move. Other policies always retain the saved move or always publish the completed material proposal. A positive risk fraction is allowed. Ignore later referee truth in choosing actions.",
+    "outcomes": "Run both privately legal actions with two fresh paired seeds and the same reconstructed prefix and original first-move time charge. Continue with the archived RC4 focal actor and either frozen v5 or Misty Resolve at 180+2 to a natural outcome; cap at 800 suffix plies and 950 seconds. Use the actors' complete private histories and the prefix's real repetition counts. These are off-policy interventions on one move, not a rerun of the entire original game. If integrity fails stop new admissions, record partial results and forbid rerolls.",
+    "analysis": "Primary comparison on the transfer panel uses first disagreement in each game, counting no-change cases as zero gain. Summarize both per trigger and per source game; average repeated seeds within position, colors/games within original seed, report clustered paired percentile intervals with 10000 draws. Exploratory extra cases and the motivating game do not count toward the primary sample. Require at least eight independent transfer seed families with eligible primary interventions, positive lower 95% paired gain for the conditional rule over retaining the saved move for each defender, nonnegative mean versus unconditional publication, and clean clocks, restores and provenance before beginning any separate candidate screen. Otherwise the study is diagnostic. Do not promote based on these continuations.",
+    "audit": "Before bulk play run both arms on the first hash-ordered two positions, one per defender if available. Require equal restoration receipts within a pair, correct RC4 launch identity and feature traces, privately legal root move, exact terminal replay and charged clocks. Serial engine startup and up to 24 disjoint four-logical-CPU lanes, zero GPUs. Count every incomplete or failed branch."
+  },
+  "runner": "benchmarks/compiled_reach/displaced_returns.py",
+  "focalPayload": "results/sketch5-fast-material-games-2026-11-18-v1/memory/package",
+  "cases": {
+    "0": {
+      "panel": "development",
+      "originSeed": 131820405,
+      "originGame": "population-frozen-131820405-black",
+      "side": "black",
+      "folder": "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820405-black/game",
+      "ply": 95,
+      "actions": [
+        "c6e5",
+        "e7e8"
+      ],
+      "switch": true,
+      "fullSupport": true,
+      "boards": 1000,
+      "exposure": [
+        [
+          1000,
+          38
+        ],
+        [
+          1000,
+          24
+        ]
+      ],
+      "values": [
+        0.30332296929311564,
+        0.2470960876632734
+      ],
+      "primary": true,
+      "motivating": false,
+      "index": 0,
+      "id": "decision-000",
+      "rootSeconds": 3.332107999999991
+    },
+    "1": {
+      "panel": "development",
+      "originSeed": 131820409,
+      "originGame": "population-frozen-131820409-black",
+      "side": "black",
+      "folder": "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820409-black/game",
+      "ply": 83,
+      "actions": [
+        "e7d6",
+        "e7f8"
+      ],
+      "switch": true,
+      "fullSupport": true,
+      "boards": 1000,
+      "exposure": [
+        [
+          1000,
+          124
+        ],
+        [
+          1000,
+          55
+        ]
+      ],
+      "values": [
+        -0.9121165276553863,
+        -0.9214562416188227
+      ],
+      "primary": true,
+      "motivating": false,
+      "index": 1,
+      "id": "decision-001",
+      "rootSeconds": 3.3860859999999917
+    },
+    "2": {
+      "panel": "development",
+      "originSeed": 131820409,
+      "originGame": "population-frozen-131820409-black",
+      "side": "black",
+      "folder": "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820409-black/game",
+      "ply": 105,
+      "actions": [
+        "b6c7",
+        "b6a7"
+      ],
+      "switch": true,
+      "fullSupport": true,
+      "boards": 1000,
+      "exposure": [
+        [
+          1000,
+          322
+        ],
+        [
+          1000,
+          32
+        ]
+      ],
+      "values": [
+        -0.9053328874834948,
+        -0.9384953350798836
+      ],
+      "primary": false,
+      "motivating": true,
+      "index": 2,
+      "id": "decision-002",
+      "rootSeconds": 3.1104210000000023
+    },
+    "3": {
+      "panel": "development",
+      "originSeed": 131820409,
+      "originGame": "population-frozen-131820409-white",
+      "side": "white",
+      "folder": "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820409-white/game",
+      "ply": 48,
+      "actions": [
+        "g2g4",
+        "g1h2"
+      ],
+      "switch": true,
+      "fullSupport": true,
+      "boards": 370,
+      "exposure": [
+        [
+          370,
+          30
+        ],
+        [
+          370,
+          10
+        ]
+      ],
+      "values": [
+        -0.6550909774108556,
+        -0.7116268057861084
+      ],
+      "primary": true,
+      "motivating": false,
+      "index": 3,
+      "id": "decision-003",
+      "rootSeconds": 3.980782000000005
+    },
+    "4": {
+      "panel": "development",
+      "originSeed": 131820412,
+      "originGame": "population-frozen-131820412-black",
+      "side": "black",
+      "folder": "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820412-black/game",
+      "ply": 91,
+      "actions": [
+        "c7c6",
+        "g4g3"
+      ],
+      "switch": true,
+      "fullSupport": true,
+      "boards": 932,
+      "exposure": [
+        [
+          932,
+          222
+        ],
+        [
+          932,
+          130
+        ]
+      ],
+      "values": [
+        -0.7728762863860937,
+        -0.680283379262696
+      ],
+      "primary": true,
+      "motivating": false,
+      "index": 4,
+      "id": "decision-004",
+      "rootSeconds": 3.419515000000004
+    },
+    "5": {
+      "panel": "development",
+      "originSeed": 131820403,
+      "originGame": "population-parent-131820403-black",
+      "side": "black",
+      "folder": "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820403-black/game",
+      "ply": 87,
+      "actions": [
+        "h4e4",
+        "h4g5"
+      ],
+      "switch": false,
+      "fullSupport": true,
+      "boards": 408,
+      "exposure": [
+        [
+          408,
+          0
+        ],
+        [
+          408,
+          0
+        ]
+      ],
+      "values": [
+        0.8433125548094187,
+        0.8481345966468669
+      ],
+      "primary": true,
+      "motivating": false,
+      "index": 5,
+      "id": "decision-005",
+      "rootSeconds": 3.4169119999999964
+    },
+    "6": {
+      "panel": "development",
+      "originSeed": 131820406,
+      "originGame": "population-parent-131820406-black",
+      "side": "black",
+      "folder": "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820406-black/game",
+      "ply": 57,
+      "actions": [
+        "d7c7",
+        "f6e5"
+      ],
+      "switch": true,
+      "fullSupport": true,
+      "boards": 418,
+      "exposure": [
+        [
+          418,
+          30
+        ],
+        [
+          418,
+          16
+        ]
+      ],
+      "values": [
+        -0.9231628022508379,
+        -0.9271991377165526
+      ],
+      "primary": true,
+      "motivating": false,
+      "index": 6,
+      "id": "decision-006",
+      "rootSeconds": 3.8435449999999918
+    },
+    "7": {
+      "panel": "transfer",
+      "originSeed": 132492401,
+      "originGame": "population-parent-132492401-white",
+      "side": "black",
+      "folder": "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492401-white/game",
+      "ply": 141,
+      "actions": [
+        "g5h4",
+        "f5f4"
+      ],
+      "switch": true,
+      "fullSupport": true,
+      "boards": 1000,
+      "exposure": [
+        [
+          1000,
+          85
+        ],
+        [
+          1000,
+          50
+        ]
+      ],
+      "values": [
+        -0.7439237468975053,
+        -0.7297444051631848
+      ],
+      "primary": true,
+      "motivating": false,
+      "index": 7,
+      "id": "decision-007",
+      "rootSeconds": 2.9322110000000094
+    },
+    "8": {
+      "panel": "transfer",
+      "originSeed": 132492403,
+      "originGame": "population-parent-132492403-black",
+      "side": "white",
+      "folder": "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492403-black/game",
+      "ply": 62,
+      "actions": [
+        "f4c7",
+        "f4e3"
+      ],
+      "switch": true,
+      "fullSupport": true,
+      "boards": 264,
+      "exposure": [
+        [
+          264,
+          38
+        ],
+        [
+          264,
+          19
+        ]
+      ],
+      "values": [
+        -0.9165223523565833,
+        -0.9264885087716802
+      ],
+      "primary": true,
+      "motivating": false,
+      "index": 8,
+      "id": "decision-008",
+      "rootSeconds": 3.7446820000000116
+    },
+    "9": {
+      "panel": "transfer",
+      "originSeed": 132492403,
+      "originGame": "population-parent-132492403-white",
+      "side": "black",
+      "folder": "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492403-white/game",
+      "ply": 73,
+      "actions": [
+        "h7h6",
+        "h4h3"
+      ],
+      "switch": true,
+      "fullSupport": true,
+      "boards": 1000,
+      "exposure": [
+        [
+          1000,
+          78
+        ],
+        [
+          1000,
+          22
+        ]
+      ],
+      "values": [
+        -0.6803984163115089,
+        -0.6437676471649214
+      ],
+      "primary": true,
+      "motivating": false,
+      "index": 9,
+      "id": "decision-009",
+      "rootSeconds": 3.6064229999999924
+    },
+    "10": {
+      "panel": "transfer",
+      "originSeed": 132492408,
+      "originGame": "population-parent-132492408-black",
+      "side": "white",
+      "folder": "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492408-black/game",
+      "ply": 94,
+      "actions": [
+        "g2h1",
+        "g2h2"
+      ],
+      "switch": true,
+      "fullSupport": true,
+      "boards": 1000,
+      "exposure": [
+        [
+          1000,
+          182
+        ],
+        [
+          1000,
+          95
+        ]
+      ],
+      "values": [
+        -0.8385077039599784,
+        -0.833730368725631
+      ],
+      "primary": true,
+      "motivating": false,
+      "index": 10,
+      "id": "decision-010",
+      "rootSeconds": 3.256732999999997
+    },
+    "11": {
+      "panel": "transfer",
+      "originSeed": 132492408,
+      "originGame": "population-parent-132492408-white",
+      "side": "black",
+      "folder": "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492408-white/game",
+      "ply": 71,
+      "actions": [
+        "h7h6",
+        "f5f4"
+      ],
+      "switch": true,
+      "fullSupport": true,
+      "boards": 1000,
+      "exposure": [
+        [
+          1000,
+          67
+        ],
+        [
+          1000,
+          31
+        ]
+      ],
+      "values": [
+        -0.8877552208619759,
+        -0.8731917001727676
+      ],
+      "primary": true,
+      "motivating": false,
+      "index": 11,
+      "id": "decision-011",
+      "rootSeconds": 3.572981999999996
+    },
+    "12": {
+      "panel": "transfer",
+      "originSeed": 132492410,
+      "originGame": "population-parent-132492410-black",
+      "side": "white",
+      "folder": "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492410-black/game",
+      "ply": 84,
+      "actions": [
+        "g1h2",
+        "g1f2"
+      ],
+      "switch": false,
+      "fullSupport": true,
+      "boards": 1000,
+      "exposure": [
+        [
+          1000,
+          0
+        ],
+        [
+          1000,
+          41
+        ]
+      ],
+      "values": [
+        -0.8094657841902261,
+        -0.533561061733643
+      ],
+      "primary": true,
+      "motivating": false,
+      "index": 12,
+      "id": "decision-012",
+      "rootSeconds": 3.369878
+    },
+    "13": {
+      "panel": "transfer",
+      "originSeed": 132492412,
+      "originGame": "population-parent-132492412-white",
+      "side": "black",
+      "folder": "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492412-white/game",
+      "ply": 73,
+      "actions": [
+        "g8h7",
+        "f6f8"
+      ],
+      "switch": false,
+      "fullSupport": true,
+      "boards": 1000,
+      "exposure": [
+        [
+          1000,
+          39
+        ],
+        [
+          1000,
+          0
+        ]
+      ],
+      "values": [
+        0.1061300845734329,
+        -0.11641761967341141
+      ],
+      "primary": true,
+      "motivating": false,
+      "index": 13,
+      "id": "decision-013",
+      "rootSeconds": 3.503903000000008
+    }
+  },
+  "jobs": [
+    {
+      "index": 0,
+      "parent": 2,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142064
+    },
+    {
+      "index": 1,
+      "parent": 2,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142064
+    },
+    {
+      "index": 2,
+      "parent": 6,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142192
+    },
+    {
+      "index": 3,
+      "parent": 6,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142192
+    },
+    {
+      "index": 4,
+      "parent": 4,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142128
+    },
+    {
+      "index": 5,
+      "parent": 3,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142100
+    },
+    {
+      "index": 6,
+      "parent": 11,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142352
+    },
+    {
+      "index": 7,
+      "parent": 9,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142288
+    },
+    {
+      "index": 8,
+      "parent": 7,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142224
+    },
+    {
+      "index": 9,
+      "parent": 12,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142388
+    },
+    {
+      "index": 10,
+      "parent": 2,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142068
+    },
+    {
+      "index": 11,
+      "parent": 7,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142228
+    },
+    {
+      "index": 12,
+      "parent": 7,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142224
+    },
+    {
+      "index": 13,
+      "parent": 3,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142100
+    },
+    {
+      "index": 14,
+      "parent": 6,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142196
+    },
+    {
+      "index": 15,
+      "parent": 10,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142320
+    },
+    {
+      "index": 16,
+      "parent": 11,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142352
+    },
+    {
+      "index": 17,
+      "parent": 13,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142416
+    },
+    {
+      "index": 18,
+      "parent": 2,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142068
+    },
+    {
+      "index": 19,
+      "parent": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142004
+    },
+    {
+      "index": 20,
+      "parent": 0,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142004
+    },
+    {
+      "index": 21,
+      "parent": 10,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142320
+    },
+    {
+      "index": 22,
+      "parent": 9,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142292
+    },
+    {
+      "index": 23,
+      "parent": 3,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142096
+    },
+    {
+      "index": 24,
+      "parent": 4,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142132
+    },
+    {
+      "index": 25,
+      "parent": 2,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142068
+    },
+    {
+      "index": 26,
+      "parent": 8,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142260
+    },
+    {
+      "index": 27,
+      "parent": 1,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142032
+    },
+    {
+      "index": 28,
+      "parent": 4,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142128
+    },
+    {
+      "index": 29,
+      "parent": 9,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142288
+    },
+    {
+      "index": 30,
+      "parent": 12,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142388
+    },
+    {
+      "index": 31,
+      "parent": 11,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142352
+    },
+    {
+      "index": 32,
+      "parent": 8,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142256
+    },
+    {
+      "index": 33,
+      "parent": 10,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142324
+    },
+    {
+      "index": 34,
+      "parent": 0,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142000
+    },
+    {
+      "index": 35,
+      "parent": 10,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142320
+    },
+    {
+      "index": 36,
+      "parent": 13,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142420
+    },
+    {
+      "index": 37,
+      "parent": 5,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142164
+    },
+    {
+      "index": 38,
+      "parent": 5,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142164
+    },
+    {
+      "index": 39,
+      "parent": 4,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142128
+    },
+    {
+      "index": 40,
+      "parent": 5,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142164
+    },
+    {
+      "index": 41,
+      "parent": 7,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142228
+    },
+    {
+      "index": 42,
+      "parent": 6,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142196
+    },
+    {
+      "index": 43,
+      "parent": 0,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142000
+    },
+    {
+      "index": 44,
+      "parent": 9,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142288
+    },
+    {
+      "index": 45,
+      "parent": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142032
+    },
+    {
+      "index": 46,
+      "parent": 13,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142420
+    },
+    {
+      "index": 47,
+      "parent": 8,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142256
+    },
+    {
+      "index": 48,
+      "parent": 5,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142164
+    },
+    {
+      "index": 49,
+      "parent": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142004
+    },
+    {
+      "index": 50,
+      "parent": 10,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142324
+    },
+    {
+      "index": 51,
+      "parent": 11,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142356
+    },
+    {
+      "index": 52,
+      "parent": 7,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142228
+    },
+    {
+      "index": 53,
+      "parent": 6,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142196
+    },
+    {
+      "index": 54,
+      "parent": 8,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142256
+    },
+    {
+      "index": 55,
+      "parent": 10,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142320
+    },
+    {
+      "index": 56,
+      "parent": 4,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142132
+    },
+    {
+      "index": 57,
+      "parent": 12,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142384
+    },
+    {
+      "index": 58,
+      "parent": 8,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142260
+    },
+    {
+      "index": 59,
+      "parent": 3,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142100
+    },
+    {
+      "index": 60,
+      "parent": 10,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142324
+    },
+    {
+      "index": 61,
+      "parent": 2,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142064
+    },
+    {
+      "index": 62,
+      "parent": 1,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142036
+    },
+    {
+      "index": 63,
+      "parent": 7,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142224
+    },
+    {
+      "index": 64,
+      "parent": 3,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142096
+    },
+    {
+      "index": 65,
+      "parent": 13,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142416
+    },
+    {
+      "index": 66,
+      "parent": 12,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142384
+    },
+    {
+      "index": 67,
+      "parent": 9,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142292
+    },
+    {
+      "index": 68,
+      "parent": 2,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142068
+    },
+    {
+      "index": 69,
+      "parent": 11,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142356
+    },
+    {
+      "index": 70,
+      "parent": 5,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142160
+    },
+    {
+      "index": 71,
+      "parent": 0,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142000
+    },
+    {
+      "index": 72,
+      "parent": 13,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142416
+    },
+    {
+      "index": 73,
+      "parent": 6,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142192
+    },
+    {
+      "index": 74,
+      "parent": 12,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142384
+    },
+    {
+      "index": 75,
+      "parent": 9,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142292
+    },
+    {
+      "index": 76,
+      "parent": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142036
+    },
+    {
+      "index": 77,
+      "parent": 1,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142036
+    },
+    {
+      "index": 78,
+      "parent": 13,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142416
+    },
+    {
+      "index": 79,
+      "parent": 11,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142356
+    },
+    {
+      "index": 80,
+      "parent": 11,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142356
+    },
+    {
+      "index": 81,
+      "parent": 12,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142388
+    },
+    {
+      "index": 82,
+      "parent": 5,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142160
+    },
+    {
+      "index": 83,
+      "parent": 0,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142000
+    },
+    {
+      "index": 84,
+      "parent": 8,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142256
+    },
+    {
+      "index": 85,
+      "parent": 4,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142132
+    },
+    {
+      "index": 86,
+      "parent": 1,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142032
+    },
+    {
+      "index": 87,
+      "parent": 6,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142192
+    },
+    {
+      "index": 88,
+      "parent": 3,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142096
+    },
+    {
+      "index": 89,
+      "parent": 11,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142352
+    },
+    {
+      "index": 90,
+      "parent": 0,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142004
+    },
+    {
+      "index": 91,
+      "parent": 8,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142260
+    },
+    {
+      "index": 92,
+      "parent": 2,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142064
+    },
+    {
+      "index": 93,
+      "parent": 1,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142032
+    },
+    {
+      "index": 94,
+      "parent": 13,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142420
+    },
+    {
+      "index": 95,
+      "parent": 8,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142260
+    },
+    {
+      "index": 96,
+      "parent": 5,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142160
+    },
+    {
+      "index": 97,
+      "parent": 12,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142384
+    },
+    {
+      "index": 98,
+      "parent": 5,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142160
+    },
+    {
+      "index": 99,
+      "parent": 7,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142228
+    },
+    {
+      "index": 100,
+      "parent": 6,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142196
+    },
+    {
+      "index": 101,
+      "parent": 3,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142100
+    },
+    {
+      "index": 102,
+      "parent": 7,
+      "opponent": "misty-resolve",
+      "action": 1,
+      "repeat": 0,
+      "seed": 1837142224
+    },
+    {
+      "index": 103,
+      "parent": 4,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142128
+    },
+    {
+      "index": 104,
+      "parent": 4,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142132
+    },
+    {
+      "index": 105,
+      "parent": 12,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142388
+    },
+    {
+      "index": 106,
+      "parent": 9,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142288
+    },
+    {
+      "index": 107,
+      "parent": 13,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142420
+    },
+    {
+      "index": 108,
+      "parent": 1,
+      "opponent": "release",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142036
+    },
+    {
+      "index": 109,
+      "parent": 9,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 1,
+      "seed": 1837142292
+    },
+    {
+      "index": 110,
+      "parent": 10,
+      "opponent": "release",
+      "action": 1,
+      "repeat": 1,
+      "seed": 1837142324
+    },
+    {
+      "index": 111,
+      "parent": 3,
+      "opponent": "misty-resolve",
+      "action": 0,
+      "repeat": 0,
+      "seed": 1837142096
+    }
+  ],
+  "pilots": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "hashes": {
+    "benchmarks/branch_iteration/planner_returns.py": "296002578dd2110c398dbfce4a7ed2fc49d22af777c721a400a0bb88aaf05d9a",
+    "benchmarks/branch_iteration/register_planner_returns.py": "d0172a97a5bfbb730820a8d7e5f5a11a9f2f23bd945a2121d856f45e4452a50b",
+    "benchmarks/branch_iteration/register_population_returns.py": "71176ae7436dc4e3be4407cec5b658564070bb3dd2db04eec255678b73d1c1b7",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/continuation_value/actor_v3.py": "236eebc3f465c8505db9d60353f5310b7060fa0ec81656e13844026c2865c9a2",
+    "benchmarks/continuation_value/study_v3.py": "d265039dcf3edc0be1325fb77266920496fa392bef35dd802a44363c77b217df",
+    "benchmarks/continuation_value/worker_v3.py": "42318400086e2e6f3407645c5df5d019a9a467ed5ae0f377d9af27ecbce36b80",
+    "benchmarks/correction_returns/branch.py": "12c8789822f6e35688e02f638ef06803d90e9a9521406cf72a28840800ca09be",
+    "benchmarks/correction_returns/resolve_actor.py": "6fa793a4e89d47430af2af775303a869276be75ca563c6fa48d1e2847a4a999e",
+    "benchmarks/correction_returns/study.py": "19c4095e75b0d4b74dae993282885ec01764328a9090175ea6479847950ed80e",
+    "benchmarks/guard_monotonic_games/run.py": "14720a68ffff88f40b0f199d10307cedf2fc679713774e86e626b91e0ca1b798",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "8cf05519572bfa83ee92d0f5526991dabeddbead821e38961ff578911f86df6a",
+    "benchmarks/misty_validation/contracts.py": "5d0412085076fd44de817fa47b4ac4ade96e10f22701d406b0a04e3d7bd21e4b",
+    "benchmarks/plans/local-population-advantage-2026-11-16-v1.json": "b3cc4e7ade22f110df7ff076f20827dad348942960323c9db57099c6f16acced",
+    "benchmarks/plans/sketch5-catastrophe-goal-roster-2026-11-06-v1.json": "45708487a9c411138735b27fa308799d2254e5eaf271baeae5abfed0e4dd0040",
+    "benchmarks/search_corrections/study.py": "c53e50ce4daf492518dd38660958540b6ed823e4f85800440ca988c81e87ef90",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "scripts/learning/planner_returns_worker.py": "a32c74d2fc8da5a4eea03a02e397567640a0c654d6e488d2a12f4bc73a65d654",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/remote_planner_returns.py": "d428298aebd18ea12535ec37d20a30ae7a9e4fc596a78b07fbf3972b9037e6d5",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "benchmarks/plan_returns/native_ensemble_returns.py": "16001ee39c67503e173a7fa5fdd41bf2c0da0c4e7d0f73618914e3e16cbbf80a",
+    "benchmarks/plans/native-ensemble-forced-origins-2026-11-16-v1.json": "ed36d611d0868fff86294c65d6600d46e640dfa2805bf1218d62416eddd89e5a",
+    "benchmarks/plan_returns/native_ensemble_origins.py": "4d26caf107df8d92ea0c26062155bcd8ebf9c473782a5cca46f10310fcfb1e39",
+    "benchmarks/plan_returns/register_native_ensemble.py": "125878916be14abe9517106fb095f929be3b0e5c88b9b416f7165f3ad51e132b",
+    "benchmarks/plan_returns/native_ensemble_replication.py": "7ef366e94ead9460b688ca43ae9f7931b6845381eda86bc8c24df4ec19d4ea26",
+    "benchmarks/branch_iteration/audit_planner_returns.py": "16d6c96e542f32efa086a71541ba93b779a43c87f2ef4629faa52318a15435ac",
+    "benchmarks/opponent_portfolio/review.py": "036f7052772f0a410911be66f62c9d814c25210b25c0c457d9f8e080d33b4eee",
+    "benchmarks/plans/native-ensemble-replication-2026-11-16-v1.json": "9af30703a0d9775787b059bc69d450558455e7d1f50d08bb1581f874418a8b23",
+    "benchmarks/plans/paired-observation-forks-2026-11-16-v1.json": "389f7f1050bc51d3ecc437cdb96709176a339ea7a0ec2167571ab81ce595f6c1",
+    "benchmarks/contextual_search/fork_origins.py": "0f49b9ee890da9e1a075267621ff9fb2167e2d843b80083a380e08346946fef2",
+    "benchmarks/contextual_search/fork_returns.py": "0efd2ca704bf154f50729b0d2168ab907d823ff1a5626887b7c6df0d489a3d90",
+    "benchmarks/plans/native-hidden-history-twins-2026-11-16-v1.json": "2e5dee163871e7c3d0b7859c772bf6027df83f9b01fc75828c48d3e836b81931",
+    "benchmarks/contextual_search/hidden_twins.py": "3ff23943467b853676411d3d9edbfca41d5a774159469ab04663b7a9da24cb84",
+    "benchmarks/contextual_search/hidden_twin_returns.py": "ce6f53bea2f8b8f793f437b7d7cc7faddc0da947b40326a0e6a0844b0ecb2cd9",
+    "benchmarks/full_belief/twin_advantage_design.json": "091bae15daeefd81665b5f3e86010124cc622a10ae1331a6474182dc1de1410e",
+    "benchmarks/full_belief/register_twin_advantages.py": "200667f606363fc9c0919a2c5af5ffc3cf96b685f398320b35ab75374d62aee0",
+    "benchmarks/plans/sketch5-native-hidden-history-twins-2026-11-16-v1.json": "7c0db5c0995c336baf8ce0c8ba89f5121a1f89468b031c468a86a53197201f75",
+    "benchmarks/full_belief/inventory_twins.py": "724131d0fd5d97cf4b5b4abdf68dd9fb037fa98b458569890fb5cfce50a26452",
+    "benchmarks/plans/sketch5-twin-action-advantages-2026-11-18-v1.json": "1b23b125d5352e2d99924284475084c0fc703953a7db1256c10e8748c1a08c97",
+    "benchmarks/full_belief/twin_remainder.py": "dfb491e40cdbe78c0231e9e799e6b6e00d4fa2e2f0f1a78fb5756a60fae8f89a",
+    "benchmarks/full_belief/twin_ranker_design.json": "f01621a62674405092332871179e41eedbd5cb4e3f0229e01f3a70668730961a",
+    "benchmarks/compiled_reach/displaced_design.json": "40719d64a16c468e1bff7754c5b0b0fab8f54ffb66b5a9dc64ad18805fbf4003",
+    "benchmarks/compiled_reach/register_displaced.py": "d52867efa4b55858d548da17066d942712f6d142ab3aa43c7542f49f24b39ea7",
+    "benchmarks/compiled_reach/displaced_returns.py": "8d26c2c486f59c77e54c0e95fdc4c339c69c13b39ec9cde529589ac3a74818c1",
+    "benchmarks/compiled_reach/displaced_policy.py": "6f2eb23d8a2d1fff3ee9e576e595d82a916baab7151345d7108a79ed981ab6b0",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/private-selection.json": "6253c4c49bfcbca8019d5a0406b6aa8fafbe876654ad92fc38e21395cfcb1298",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/chosen.json": "ec51ecc68c3b3383940f4ba741a778ed6ba29a804ce7d3becaa9b99dd07cef49",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-010/black-private.json": "a72a3c7bdce73b037a89a9e4b162436567408422725b325dce4c107dea8021a2",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-010/white-private.json": "2c88877ae504654d6c6c50418bf0f646c7d3f5f2a50dcf17231ef0aca7f6f0dc",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-010/prefix.json": "a6fec29d4c35b47e84452807e580474dd496122c4ffc10538bc578f8db0c90e0",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-011/black-private.json": "131b6d72e195308fb64d35688b48299e430106c8caf8e51a10f5e0b63162e8a2",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-011/white-private.json": "48aafe4bb0fbae88cc23d7189fc64fc149519a8dc4673975cf855e6208908179",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-011/prefix.json": "3de0adbdb992594e887edc3bac9e12d935f36242b6c76bfe8dbf4bb5e7c63628",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-005/black-private.json": "911417633aed23f5f3bb974413766d37d6a077d655f8386c1ec150aca94d1523",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-005/white-private.json": "64626a02b1b9a1c3a5b47fe336f7196b23e99d1e4e6dcb3a4e32896788742355",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-005/prefix.json": "c29b3cfb62697a3207b8312cb47dc37b1d8c388971b42d8537ccce3e2f16d9a9",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-002/black-private.json": "0ba29e4b30e73c0b3b4ec875c34c8971f5b63d698c24b992b6381b971720e80a",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-002/white-private.json": "3a268560c9e605558caa59874d4298706d1675dcec5f25efd858085ee02b9654",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-002/prefix.json": "26a4910e82dabcde50a36a6c25b4611440fbf82710f7fae03ac393f35b9e599b",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-003/black-private.json": "b1646e65a953da96fb578d9463c4e5f7cc5a49d39a96f393938d0629aee0e918",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-003/white-private.json": "9ddd1f40d88a775dacb23985eca6eebfda77ea464684c1c3bb861e6abb2764ee",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-003/prefix.json": "1405c31c6b9dd377ac5c2c0ba81dd97e047bab513be840a0e3a4057912ec62ce",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-004/black-private.json": "64da8b2c9119b2d56fa068ada1c952bf1ead4a2a20f0faa11c4b445cd217cd89",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-004/white-private.json": "c3346a554fbca939b1c5bce42aaf480d7721111845674f3b51e89345a4c0e631",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-004/prefix.json": "18d2fd28ee8b52b537a7b2a321220de4943ae5578c0345cbaf1808e62e6aa818",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-013/black-private.json": "e684ab8b8ce7fbe9b1b796dc2defe98b63d2cac9be9c0165a5e9021aae8ec349",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-013/white-private.json": "c48b3848ca890c0e21e30f90718ba94c90ae2f699de07c3eb0a5a5a05e4935b6",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-013/prefix.json": "af359e7447cfd137a9a2fd477a58d008a4264f3c002ff104e1f5f4be70b955d4",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-012/black-private.json": "e50b73af9c077ac40432cb5bf5e0f1ad4d0f16a34e6b93a9f724e567bc01d5d4",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-012/white-private.json": "ba542938eeab96f626616a94d780277fc7029217d0ab339df026e3fd916a145b",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-012/prefix.json": "0cdca9b78166c83f616ceac025698a64a6ee76bdbec0020f812d69eca21b3903",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-008/black-private.json": "fa494b314b6d248ca9c9b8f1d1020ea758851265746f1784ef876be23212198d",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-008/white-private.json": "71628d305d14a3abe41485cecd14d17c2b55862cbc9821b21f47a22d651d3feb",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-008/prefix.json": "0e33f18eb44878726798d89f42f18bcbb9c6fc235dfb5cadf7bfe4d8f4f2467a",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-001/black-private.json": "ff9fa26e45c4477a0a7e84bdd37addca578ab5ce7c2af9b8872dbdb18ea02717",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-001/white-private.json": "ccf83d434087c6de23e475638a36d0c00b9e68d68e6484db7a5bd7e22da30bda",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-001/prefix.json": "db3c07f4a0441e518d21da6dcd3508771058c4bf956705e551dc2a37da48034c",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-006/black-private.json": "4c32ed017745ddaf61ad19cbc9f04e8e3a0d6fc7174835f810254303998afbb0",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-006/white-private.json": "60157454cfa88d9ba66b670c4eb932cbf7fd558c44cfe544e3482fbc5c18b34a",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-006/prefix.json": "f569c9c236cb95adbcbd0f86022f6d704fc8a16d93666966ab70f57ad0e272ba",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-007/black-private.json": "03708451dd58c4782af924fcb540c9917a59275f3065e3d0727ddca7ee95ee1a",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-007/white-private.json": "d733a963721cc55ec43b2ea486933bf887ce74b520710c80809c84bbadd928f8",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-007/prefix.json": "ac006a48ac91c4918829f681790906346189156bec08fb02b47cc12c960f5534",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-000/black-private.json": "422bd32d9bfc8bfc032cec9578cf477f13d7c2c1bff39139c2bf3d520028b545",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-000/white-private.json": "1b9c055223935bd2a0b6b6e4bd36ffb7d1a46954703a23075c204ad8d0b4d0c5",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-000/prefix.json": "d84951d7188de0ffac56b526dbe05ad5f110022c56bedacd075177c148f6fe49",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-009/black-private.json": "1999b366eafdad2cbf2186d5180043ebb7b2b7be351fbdc65c6709635a01a58c",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-009/white-private.json": "58c68b5a7e53f8e824dead260ef85435846a46c9ae9f03dccddcf3403740cb5b",
+    "results/local-displaced-policy-inputs-2026-11-18-v1/decision-009/prefix.json": "9ab477dc4a33a5964b88abbb67651db9e623bbc85e8e0e76eb101dcfebbdf9a8"
+  },
+  "remoteHashes": {
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated/package-manifest.json": "bd87858cf8fe679730386c4d90d2f8c2115d6d1bf76d483fd6a0190351709c8d",
+    "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json": "d9fab6758897448d4436acc430f48dc1781f948111c488da1cc7b81cc40aa93f",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/package/package-manifest.json": "3461d03a344088e41bd890375f9bdd4061bc6a875274a1855cdba8b66b7ab68c",
+    "results/sketch5-fast-material-games-2026-11-18-v1/protocol.json": "596fbf8014a6f423edffe39acf2844e383ac1693c65475c154187807b1a173c9",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820401-black/game/candidate.jsonl": "3436d54ea8569c79565c8cf09f8064ed419c4a61601481d7e04851d803857e94",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820401-black/game/candidate.launch.json": "6d52e737799c60bcc489820fddaeba259cb4a82d3365f580af958adbb5b2c285",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820401-white/game/candidate.jsonl": "55afc988a224aeda72cf06f4a8b85f146ef6c853fb2683750b3dae3682c3139a",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820401-white/game/candidate.launch.json": "6d52e737799c60bcc489820fddaeba259cb4a82d3365f580af958adbb5b2c285",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820402-black/game/candidate.jsonl": "f8fd58017d8bd5b28cf375bf55905070fb056d631067cb2f5ef836a45d2bdaae",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820402-black/game/candidate.launch.json": "1f17a668d94409bdd2a7d1258752abaf466de3ec48cf79fcbda74d1ffa861be2",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820402-white/game/candidate.jsonl": "ad8f5580a167fe8a718e07815f4f7ea49a32db99a4428159fb2fb45d061f424b",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820402-white/game/candidate.launch.json": "1f17a668d94409bdd2a7d1258752abaf466de3ec48cf79fcbda74d1ffa861be2",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820403-black/game/candidate.jsonl": "860a027cd3a01b15acf8369ac66117d1175fd7789beaafcf56b920dc76b9ce0f",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820403-black/game/candidate.launch.json": "1f30a25767a78c0f06f80ffcbdcfcec70e6a68af0dbbbbaa72e48357e2a0fc9e",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820403-white/game/candidate.jsonl": "8067675dad07438c1c7e785730b0e14b597a0f6c52acfd0f6b89a80e84b1f4ed",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820403-white/game/candidate.launch.json": "1f30a25767a78c0f06f80ffcbdcfcec70e6a68af0dbbbbaa72e48357e2a0fc9e",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820404-black/game/candidate.jsonl": "d127dd896500da62d79d2cbb7c53998323016c1e32b4e4fe4da6c319dd563fb6",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820404-black/game/candidate.launch.json": "e430bea6e79afdcc13296575c2177d61eec1f7f0a71de22d61f5e59ab1052266",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820404-white/game/candidate.jsonl": "4c6dcccc44c302c868196bf92c6da4b0c3d0d22b057ff5b5a317ae6fafbff9ef",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820404-white/game/candidate.launch.json": "e430bea6e79afdcc13296575c2177d61eec1f7f0a71de22d61f5e59ab1052266",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820405-black/game/candidate.jsonl": "fa0b7a2bec0da0b411461911e42f91b8e1987fd8d4d8ec179bc7fe70c242d501",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820405-black/game/candidate.launch.json": "3d47317c4c6b2c22c72097a258d9a9cc8ff433dd7ec64f0679eed8f4a79d274c",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820405-white/game/candidate.jsonl": "f37731379188bcba8e6c6672a20cd295d99b1a743d75c9135a31469aac0c3899",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820405-white/game/candidate.launch.json": "3d47317c4c6b2c22c72097a258d9a9cc8ff433dd7ec64f0679eed8f4a79d274c",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820406-black/game/candidate.jsonl": "e54ed3d3abbe85e9a9327edc12e045320e9da13ad60785daeaf369b9e31138ce",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820406-black/game/candidate.launch.json": "581bd349ddcf1f91d004a5d9645e10a517e1f44c6672cd288544a9765e904d55",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820406-white/game/candidate.jsonl": "f19949052df3afd6bbf1aee7ad27e2c2ce51480fda360a8bdc9ea8143c6c8cf2",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820406-white/game/candidate.launch.json": "581bd349ddcf1f91d004a5d9645e10a517e1f44c6672cd288544a9765e904d55",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820407-black/game/candidate.jsonl": "6f687025c765479e60e58730c832732aa5706cfefc79038418b312cef28e4cee",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820407-black/game/candidate.launch.json": "3c7415dbfecc8bc7dd3523f55e54b143dd2af2cbba23fb60a33d01b2897f6fbc",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820407-white/game/candidate.jsonl": "829a5e299bd4e070d9aecab62ee9716b753edb163c5898aba982a92b417589fd",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820407-white/game/candidate.launch.json": "3c7415dbfecc8bc7dd3523f55e54b143dd2af2cbba23fb60a33d01b2897f6fbc",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820408-black/game/candidate.jsonl": "d552912f5c2b7529d7430073f7832d1efe333a4b939959dcbcc934af612bfe10",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820408-black/game/candidate.launch.json": "16a0209a5a160e2151fd1255c1c8ad4f46ab339818e24bf24fbf21ad01bd6284",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820408-white/game/candidate.jsonl": "a36f3b7e0646d18069a6460794d9772ce0cb9e917b22fb30487732fa97f64d73",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820408-white/game/candidate.launch.json": "16a0209a5a160e2151fd1255c1c8ad4f46ab339818e24bf24fbf21ad01bd6284",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820409-black/game/candidate.jsonl": "6c1958590d03a6d917604349cd5d06d489abffc0b5bcdcd82af47a71d308c219",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820409-black/game/candidate.launch.json": "f1b52cf253f3934a602d2fa34b65a0bd6ae515f62892f9b760c16ee78f59f53c",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820409-white/game/candidate.jsonl": "59bb0c43a1dfbbc2a3d440a251fa8dd086bff3278a28cb4c72de16471e59d945",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820409-white/game/candidate.launch.json": "f1b52cf253f3934a602d2fa34b65a0bd6ae515f62892f9b760c16ee78f59f53c",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820410-black/game/candidate.jsonl": "6d48dfbabbf0a355ed752afd2723d09280b83f85463e9996794e1b279b76b149",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820410-black/game/candidate.launch.json": "3798e464a72fd8b10195fe69e2ad6138d32b6d6253f5173c40c3b17fff484fa1",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820410-white/game/candidate.jsonl": "99c9a21003a7dfb892ecf4ed16fa3248da967925742d3e50c4093ec7ecf0bcb6",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820410-white/game/candidate.launch.json": "3798e464a72fd8b10195fe69e2ad6138d32b6d6253f5173c40c3b17fff484fa1",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820411-black/game/candidate.jsonl": "f3a23cfd6c7531ab1236d3d90b97cca9c5587032623428744a3172d626a5fce0",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820411-black/game/candidate.launch.json": "79d125e7569f58cfe391a453fd98d9936fef00451965e1dd2bcf5384ac380227",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820411-white/game/candidate.jsonl": "7fd94399b3475ff1cf602e214843e8278042b8bedc80951912a8c1d46117f442",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820411-white/game/candidate.launch.json": "79d125e7569f58cfe391a453fd98d9936fef00451965e1dd2bcf5384ac380227",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820412-black/game/candidate.jsonl": "35c551aab916890bc67f8d05b498c22c223741ea5837e1b728f431da0ec14993",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820412-black/game/candidate.launch.json": "7eafd733a074525007fe104960952da332a862d070843eb0ab96d5a62de4f14a",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820412-white/game/candidate.jsonl": "3eef8c0625fb4b30224f3a1db056dccfc49ffef90ad846611b3b50a95418f5b6",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820412-white/game/candidate.launch.json": "7eafd733a074525007fe104960952da332a862d070843eb0ab96d5a62de4f14a",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820401-black/game/candidate.jsonl": "b5b9cc83456db571d8fab54ed69b469ba5a9b1eb90a731c61203036872304a5c",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820401-black/game/candidate.launch.json": "6d52e737799c60bcc489820fddaeba259cb4a82d3365f580af958adbb5b2c285",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820401-white/game/candidate.jsonl": "45a8f5321262f2a215b6315e8516271ba3f20b62fa3d7d6174401b273c632368",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820401-white/game/candidate.launch.json": "6d52e737799c60bcc489820fddaeba259cb4a82d3365f580af958adbb5b2c285",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820402-black/game/candidate.jsonl": "32c1d6589e9b3bfb4e16fb72eaa49713f50217b77db54043f4133ae90ba89f50",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820402-black/game/candidate.launch.json": "1f17a668d94409bdd2a7d1258752abaf466de3ec48cf79fcbda74d1ffa861be2",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820402-white/game/candidate.jsonl": "834cf0aa18b5fc08f2663cdfd8416ad80458c896aefcea43eca402c2c58d1c52",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820402-white/game/candidate.launch.json": "1f17a668d94409bdd2a7d1258752abaf466de3ec48cf79fcbda74d1ffa861be2",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820403-black/game/candidate.jsonl": "57e04f3bb9e2fa5b0cea95897d93fb90e45372e30a161f5680f605f2885b6ba3",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820403-black/game/candidate.launch.json": "1f30a25767a78c0f06f80ffcbdcfcec70e6a68af0dbbbbaa72e48357e2a0fc9e",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820403-white/game/candidate.jsonl": "16b78162862e9910cd4318b15ff6420ff27fe5f5c7297ed6d47b894481ffd956",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820403-white/game/candidate.launch.json": "1f30a25767a78c0f06f80ffcbdcfcec70e6a68af0dbbbbaa72e48357e2a0fc9e",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820404-black/game/candidate.jsonl": "9d76276fa12794b573c5a5c7b9b95b1b4766ad2906e70244646d83bff49daf55",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820404-black/game/candidate.launch.json": "e430bea6e79afdcc13296575c2177d61eec1f7f0a71de22d61f5e59ab1052266",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820404-white/game/candidate.jsonl": "f394c64dec678989c6cc0d4fe50faa11cfa72346759d948867dc621213b50032",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820404-white/game/candidate.launch.json": "e430bea6e79afdcc13296575c2177d61eec1f7f0a71de22d61f5e59ab1052266",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820405-black/game/candidate.jsonl": "bf10009f2c2562cd3aede4c01e903acabd59ea211bb1eced3ea395010222006d",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820405-black/game/candidate.launch.json": "3d47317c4c6b2c22c72097a258d9a9cc8ff433dd7ec64f0679eed8f4a79d274c",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820405-white/game/candidate.jsonl": "a64265520cf0ca3c39c9527ccc8145bb5057cef84c46abe35453385a1d4c31de",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820405-white/game/candidate.launch.json": "3d47317c4c6b2c22c72097a258d9a9cc8ff433dd7ec64f0679eed8f4a79d274c",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820406-black/game/candidate.jsonl": "fd8addf7391677e1d9f6d3b518e11a2c1a0a1a4e6466a1fb057da9ae397aa01b",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820406-black/game/candidate.launch.json": "581bd349ddcf1f91d004a5d9645e10a517e1f44c6672cd288544a9765e904d55",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820406-white/game/candidate.jsonl": "bee2d8332d4c23da60edde56fe67a735d73ef171aecab531ed6b43bdaa4d6629",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820406-white/game/candidate.launch.json": "581bd349ddcf1f91d004a5d9645e10a517e1f44c6672cd288544a9765e904d55",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820407-black/game/candidate.jsonl": "3fcb5b8979ce510edf0a4703a2673c7017b1dfb68fcacb41ad0ca0ea3ba9c8e2",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820407-black/game/candidate.launch.json": "3c7415dbfecc8bc7dd3523f55e54b143dd2af2cbba23fb60a33d01b2897f6fbc",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820407-white/game/candidate.jsonl": "43a20356840774f9b66e23ff7d844851be31b04f8e759f28de12641e885685ab",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820407-white/game/candidate.launch.json": "3c7415dbfecc8bc7dd3523f55e54b143dd2af2cbba23fb60a33d01b2897f6fbc",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820408-black/game/candidate.jsonl": "65fbccab47deb680d6ca0701c075e67760ae9c822d86921a768a1af3d9d68f19",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820408-black/game/candidate.launch.json": "16a0209a5a160e2151fd1255c1c8ad4f46ab339818e24bf24fbf21ad01bd6284",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820408-white/game/candidate.jsonl": "0b4118eb83f8735ef1c2d8bf61c38a78aac934900783abcfefaa215e501c9485",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820408-white/game/candidate.launch.json": "16a0209a5a160e2151fd1255c1c8ad4f46ab339818e24bf24fbf21ad01bd6284",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820409-black/game/candidate.jsonl": "e641ce33239ffb91a2aff1895a83947922d0bee341ed7518ac19d6b27d45f4de",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820409-black/game/candidate.launch.json": "f1b52cf253f3934a602d2fa34b65a0bd6ae515f62892f9b760c16ee78f59f53c",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820409-white/game/candidate.jsonl": "0de769e0e00f89b61eac0f11b0113b6a87e58ecfa09449c04dc80e59bc7b17d0",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820409-white/game/candidate.launch.json": "f1b52cf253f3934a602d2fa34b65a0bd6ae515f62892f9b760c16ee78f59f53c",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820410-black/game/candidate.jsonl": "a207553b8bdbbaa5952dec5426887abf9b4fa9778258c8b177d5146468b504d1",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820410-black/game/candidate.launch.json": "3798e464a72fd8b10195fe69e2ad6138d32b6d6253f5173c40c3b17fff484fa1",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820410-white/game/candidate.jsonl": "a058b5293dce8d6346da32ba5895e53e64c90ce44ed1d1c9bf6de08c9c9d5f7d",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820410-white/game/candidate.launch.json": "3798e464a72fd8b10195fe69e2ad6138d32b6d6253f5173c40c3b17fff484fa1",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820411-black/game/candidate.jsonl": "299efb37de78ceee513132751875fc78e32f29cc017d166b34cf7f498759464a",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820411-black/game/candidate.launch.json": "79d125e7569f58cfe391a453fd98d9936fef00451965e1dd2bcf5384ac380227",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820411-white/game/candidate.jsonl": "a7f969759ef96d7c25a6dac9d5a86044b4140965eb1e61d1c24e2875967bc8c9",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820411-white/game/candidate.launch.json": "79d125e7569f58cfe391a453fd98d9936fef00451965e1dd2bcf5384ac380227",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820412-black/game/candidate.jsonl": "7ab7ba87fd90ebd7dbee7de83d58dc3a9734dbde5489501a81d3a94add9a3f5e",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820412-black/game/candidate.launch.json": "7eafd733a074525007fe104960952da332a862d070843eb0ab96d5a62de4f14a",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820412-white/game/candidate.jsonl": "f68b0203716494c70676245037d51dc0a21171c3abadf94b3e6cf996d2a0db17",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820412-white/game/candidate.launch.json": "7eafd733a074525007fe104960952da332a862d070843eb0ab96d5a62de4f14a",
+    "results/sketch5-early-solve-games-2026-11-18-v1/protocol.json": "991718e29ed12b2eb7a3042b7bfeeaedd06dc9081e3eff728303de840ed9ef26",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492401-black/game/opponent.jsonl": "ea23e2414f6d517e61945f102f506149c3be5dff58a1e100f037fb7631b8f49a",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492401-black/game/opponent.launch.json": "b154ed1ec06f2b9323655088a86da2a71aa05cd533a6a9cc58d2e0501699745a",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492401-white/game/opponent.jsonl": "38ea81284112c17df81ccd6314e6ff499a5dbef9879b10364a79a1eb1d612f69",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492401-white/game/opponent.launch.json": "b154ed1ec06f2b9323655088a86da2a71aa05cd533a6a9cc58d2e0501699745a",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492402-black/game/opponent.jsonl": "96149a420ec04b348a5790d197f3990bf713312b3a4e30e23fee226830f97d29",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492402-black/game/opponent.launch.json": "3782a88ca68f8da9c8f6946ad342d6940a62b507b2450105793776bf585328c7",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492402-white/game/opponent.jsonl": "833fef4ffd8c908dec5be40de41f6461a34ab383ef1ed994253cc74cc03c0980",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492402-white/game/opponent.launch.json": "3782a88ca68f8da9c8f6946ad342d6940a62b507b2450105793776bf585328c7",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492403-black/game/opponent.jsonl": "c16a4ff36e4f918eff676155c49db144b520fafd7d675e4539692307f2101ead",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492403-black/game/opponent.launch.json": "3c10f8efffc28946e624ec54ae6112effddc85342f4750797c255eb368a72799",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492403-white/game/opponent.jsonl": "6840c535387068bbb14bbb4cb9b502f501283007a797d90e6ae916906fda18ee",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492403-white/game/opponent.launch.json": "3c10f8efffc28946e624ec54ae6112effddc85342f4750797c255eb368a72799",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492404-black/game/opponent.jsonl": "2c804ce3ab6071fbbca13ec2ce1c51fc43939fd60e4bfbea093eaf2e76a4ce63",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492404-black/game/opponent.launch.json": "c23e13515346740b8b208ab90329c6804e7a660566bf78175e645eac0c523d2c",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492404-white/game/opponent.jsonl": "5b0032b5792471375d206ac75d784dcfdefefae150dd9d6e9db6375c773bc329",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492404-white/game/opponent.launch.json": "c23e13515346740b8b208ab90329c6804e7a660566bf78175e645eac0c523d2c",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492405-black/game/opponent.jsonl": "c51e463db9c54d9ba2660ad17636cae5ba873c642e7e0a5c95ed85ad105f89d3",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492405-black/game/opponent.launch.json": "f2ba40211b65ec5737055c5e9f776347b1d0e4bbe1a00f7e3fcdbe80f0b801a5",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492405-white/game/opponent.jsonl": "9640fd41714be4244859cbbd8919f34184915c78d5776eaa86a9e2aaac6c4356",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492405-white/game/opponent.launch.json": "f2ba40211b65ec5737055c5e9f776347b1d0e4bbe1a00f7e3fcdbe80f0b801a5",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492406-black/game/opponent.jsonl": "19515d8bc21e73b5c581dd8096ec6f3cbd7936507d5b9392792562bfe32d6ce3",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492406-black/game/opponent.launch.json": "017dddd923693ab0d5dd875198a111f3cb6b4c4fb409c7aba37f52045aaaecea",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492406-white/game/opponent.jsonl": "b44b8f320a6e5dd436ca36f4545e17f4d2343bd062842bcc0b7886ae479e3ad1",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492406-white/game/opponent.launch.json": "017dddd923693ab0d5dd875198a111f3cb6b4c4fb409c7aba37f52045aaaecea",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492407-black/game/opponent.jsonl": "e70feb2ac1701dd63fd90b07e9c36f92643602030f8ee4c143b6d29aefc64af9",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492407-black/game/opponent.launch.json": "84e5adae52d8adbfa707945f19a209cab4cf3f7934d291137f041ca7bafd2825",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492407-white/game/opponent.jsonl": "4406747f5125e13535393912b61adfd73bb2654e01cb7071b1628bd7e87f0fba",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492407-white/game/opponent.launch.json": "84e5adae52d8adbfa707945f19a209cab4cf3f7934d291137f041ca7bafd2825",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492408-black/game/opponent.jsonl": "706ee6f56848ef456b61f38e9af5f61daa0f5b2ec219e09936bcb01f0706ef54",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492408-black/game/opponent.launch.json": "4db631caf58e2876a606fa1d5251ffa927f83cb498b25590bef9bf1056e1bd36",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492408-white/game/opponent.jsonl": "b59666615f7ecdb4a235dae8abac407641dcc8c9547e8328b53efe202366fb66",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492408-white/game/opponent.launch.json": "4db631caf58e2876a606fa1d5251ffa927f83cb498b25590bef9bf1056e1bd36",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492409-black/game/opponent.jsonl": "ff9e24eabf7d7f54db8044e477bd1370412c3204b55b2321ddf5aaca14e132dc",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492409-black/game/opponent.launch.json": "333cac79bc6d4c36d2959021786bbcccab4b206796f8e784386a6d849184ed8e",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492409-white/game/opponent.jsonl": "0d80fd70c129d2d34d60dee99bc4fe7f491c7861552a3cb76ae7ef61c973d878",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492409-white/game/opponent.launch.json": "333cac79bc6d4c36d2959021786bbcccab4b206796f8e784386a6d849184ed8e",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492410-black/game/opponent.jsonl": "6c5874f12da19ec8403ea81dcbf8abd5ef2d9c95775aacfdc38b84977c7d8c0c",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492410-black/game/opponent.launch.json": "654a8afca64aff95a67cd1daa1474cb78cf86d2e23f113c39f6a91e27cd91570",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492410-white/game/opponent.jsonl": "7af8cd89475f7ca8cf733d6795b8773410bc0934d72b25b32f44b50a3cd276a2",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492410-white/game/opponent.launch.json": "654a8afca64aff95a67cd1daa1474cb78cf86d2e23f113c39f6a91e27cd91570",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492411-black/game/opponent.jsonl": "f418577fcf0571d33d044e437bd1aed459e3d4cb618b76bebafc5956458535bc",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492411-black/game/opponent.launch.json": "335d9e7c4d7ceccb5d31cfdb50c403be3065cb4c36a2c6fe0d054c53dcd22fbd",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492411-white/game/opponent.jsonl": "94fd0e5655766de3a5b81d4c5fc1de4daeaf9a279c051c5e1e35592f3a7d3719",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492411-white/game/opponent.launch.json": "335d9e7c4d7ceccb5d31cfdb50c403be3065cb4c36a2c6fe0d054c53dcd22fbd",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492412-black/game/opponent.jsonl": "9c889bc4042d1d6bbd67b97310ef029a97cc15420462f19221179fa0c061d68e",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492412-black/game/opponent.launch.json": "0c5f171bb323a3fd72a2f243ce82dac5c9cc061b1e8d378b3aad6a8417010741",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492412-white/game/opponent.jsonl": "c9311ace4c05e9920d36a9657b38c340f6855fa1475e670972751d36c0aba096",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492412-white/game/opponent.launch.json": "0c5f171bb323a3fd72a2f243ce82dac5c9cc061b1e8d378b3aad6a8417010741",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820405-black/game/replay.json": "f07bad8a1f80177874b2077c7e0248eda55a55c015dbf683cfcd056892fbcc53",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820409-black/game/replay.json": "2da8baf3ed58d81d753f8af1276a928d81f8bab8411437427dc38f687b9587d1",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820409-white/game/replay.json": "f7b9ffc2b1c38224dc6e77c227ef388afe39d4393ba5e7df348aeab27c775e72",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-frozen-131820412-black/game/replay.json": "93cd476f80dad8004434b0dbdf21a27efba6341c1ac71c614049b96ab73ebab7",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820403-black/game/replay.json": "2834d378c1970d69aaf3226f76500e573b3e9a5402c99a3975309924e4bb24c9",
+    "results/sketch5-fast-material-games-2026-11-18-v1/memory/population-parent-131820406-black/game/replay.json": "4589839ce451bcb8fd93682d1a6e233d1828e8391fc52e40e28e4f1522006f19",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492401-white/game/replay.json": "3b522928118892c96daff643a7d3eaf0f464e29012e0e4303189d538bea34bdd",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492403-black/game/replay.json": "418942611d1281b10ec4509c6d366038f14b53f4cf27526fe7d38e29f63b3753",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492403-white/game/replay.json": "4bc20cdbcfd13914856e76015f20eee416d63d508ff1ab09952380e9d9bdf678",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492408-black/game/replay.json": "9edc5b35bc0fd280cb60e631d2d2c79d4688e760e3fc9376cdc266efcd3006b2",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492408-white/game/replay.json": "1197e7984b57ae93903a1c84b7da34983e33c02f701ad253c8cf0f4a212f51ea",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492410-black/game/replay.json": "89fb58eeae04d8735782d94a26be0af185538411702747fc3f2af8ff0cf968ae",
+    "results/sketch5-early-solve-games-2026-11-18-v1/memory/population-parent-132492412-white/game/replay.json": "96b20d632199589e351ce458d0fc617dd9cdf8fc8f26b0ed8f709ee55fff186b"
+  }
+}

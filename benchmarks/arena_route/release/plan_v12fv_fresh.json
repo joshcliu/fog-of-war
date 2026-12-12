@@ -1,0 +1,35 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-11",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-fv",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "id": "arena-route-v12fv-fresh-def-2026-12-11-v1",
+ "opponent": "release/v12-def (rc9 with the lines off, the fog-bound twin)",
+ "arms": {
+  "RC15": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-fv"
+  },
+  "FVP": {
+   "env": {
+    "FOW_FOG_VALUE": "1",
+    "FOW_FOG_FORM": "2"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-fv"
+  }
+ },
+ "pairsPerArm": 100,
+ "firstSeed": 3012000001,
+ "question": "On fresh pairs, do the learned leaf values without fog terms (FVP) beat rc15 against the twin?",
+ "rationale": "Registered 02:15 UTC on 2026-12-11 before any game. In the screen (runs/v12fv-def and runs/v12fv-spar, 50 pairs an arm a leg) FVP read +11.0 and +3.0 over RC15, pooled +7.0 [-1.0, +14.8], so it meets the rule that sends an arm here; FV (+10.0, +1.0, pooled +5.5) and FVH (+1.5) do not.",
+ "resources": "12 lanes of two physical cores on Sketch5 (cores 100-123 and their siblings) while the other agent plays v13-kl-cold-20261210 on 48, 60 lanes after it has ended; speed rule (src/queue-fvp.sh).",
+ "stopping": "All 400 games. The host script stops the runner under the speed rule (opponent under 1,100 expansions per search second twice in a row over at least 20 games started in ten minutes), recorded as an early stop.",
+ "reading": "First moves by arm and colour; the mechanism (fogLeaves, search speed); then the score as a paired difference from RC15, by colour; then the pool with the two screen legs.",
+ "decision": "FVP is packaged as rc17 only if these 100 pairs read +4 or more over RC15 and the pool of all 200 pairs (both screen legs and these) is clear of zero. Otherwise recorded, not packaged."
+}

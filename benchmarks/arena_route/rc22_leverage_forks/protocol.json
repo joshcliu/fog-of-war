@@ -1,0 +1,60 @@
+{
+  "id": "rc22-leverage-forks-20261202-v1",
+  "base": "v11-rc12c",
+  "baseSHA256": "e52e9c333c926f580224cb5f3aeebc6c40a16fb3120261575af5eca85b5497ad",
+  "opponent": "v10-rc19",
+  "opponentSHA256": "66d5a0bff1896b72e1ae133add16dc5d975c4fcb5f8194386beae478d0fdf9d9",
+  "stockAudit": "rc21-stock-paired-coverage-20261202-v1",
+  "auditDecisionSHA256": "900c3a6399bbc5f6ad25c9435a27e5e74aab02b7dd28fdbf65ec72653c7f940a",
+  "auditLedgerSHA256": "eaff1462962664f2a94ac2b29fd593cc14f5405986e0cf681eb2146fb0e5f4e6",
+  "maxLanes": 40,
+  "menus": 2,
+  "updates": 8,
+  "hypothesis": "Direct the marginal search to a missing opponent reply with enough current probability and potential utility swing to change the root move order. RC21 resolved 712/712 selected replies without changing any choices versus equally expensive ordinary work. Targeting replies by their possible influence could change the chosen move and improve terminal points.",
+  "origins": {
+    "familyCount": 32,
+    "firstSeed": 4231000001,
+    "colors": [
+      "white",
+      "black"
+    ],
+    "opponentOffset": 1000000,
+    "initialSeconds": 180,
+    "incrementSeconds": 2,
+    "maxPlies": 1000
+  },
+  "repeats": {
+    "perChangedDecision": 4,
+    "firstSeed": 4234000001,
+    "assignment": "Add 4000*(2*zero-based family + colorIndex) + 4*(one-based own decision - 1) + zero-based repeat. Target color White=0, Black=1. Opponent adds 1000000. All unique actions on a decision share the assigned streams."
+  },
+  "fixture": {
+    "firstSeed": 4238000001,
+    "description": "Separate reserved origin/suffix fixture streams. Both-color single-evaluator repeatability diagnosis only for fixed-work qualification. Duplicate both modes from unchanged stock snapshots at ordinary 180+2 settings for live qualification."
+  },
+  "proposal": {
+    "ties": "For equal leverage prefer higher w*q, then a directly observed shallow leaf over the parent proxy, then stable reply UCI, root FEN and history, group and slot.",
+    "contenders": "Rank all legal moves by pre-extension solver own utilities. Select the top two, descending utility with exact-tie lexical UCI ordering. Preserve the actual original submitted action even if different from either contender.",
+    "integrity": "Restrict to an actual-information-set sampled board with verified private history. The two candidate moves must produce the same simulated opposing private view, history and legal menu. Compare the same legal opponent reply only if one side has resolved it and the other has a nonterminal shallow leaf or unopened menu.",
+    "boardWeight": "Current group solver reach times within-group chance divided by the sum for all roots in the actual own information set. This includes all such roots when normalizing, including roots that cannot furnish an actionable witness. With zero total reach, do ordinary work.",
+    "replyProbability": "Raw current native opponent policy probability of the reply on the full legal menu. Read the shared opponent infoset strategy from the expanded counterpart when one menu is unopened. No renormalization over the eligible replies.",
+    "gap": "Pre-extension utility of first-ranked action minus second-ranked action, on the solver's native [-1,1] utility scale.",
+    "headroom": "v is the frozen shallow reply value in our perspective. If its menu is unopened, use its parent's static value as a proxy. If the leading action's branch is shallow, headroom=1+v. If the second action's branch is shallow, headroom=1-v. This is a local, optimistic sensitivity estimate with a fixed policy. A later solver update can change other reaches and strategies.",
+    "select": "Rank by w*q*headroom. Choose the greatest with deterministic tie breaking. Spend targeted work only if the maximum exceeds 1e-12 and maximum + 1e-12 >= gap. Otherwise use the exact same ordinary leaf-selector work as the control on this opportunity. Structural no-witness decisions retain stock; retain incomplete attempts, clocks and fallback usage."
+  },
+  "comparison": {
+    "arms": [
+      "targeted",
+      "independent",
+      "stock"
+    ],
+    "description": "Start from the same completed stock tree. Targeted and independent may each publish two whole legal move menus and finish eight two-player solver iterations. Ordinary expansion can hit the target by chance. Equalize clock debit at the observed larger work time among the two completed allocations for every forked action, including stock. Log CPU and wall time, evaluator calls, descendants, probabilities, utility gap, pre/post utility, partial/completed work and original/returned moves. After an incomplete comparison use the ordinary stock action."
+  },
+  "forks": "Continue each reference trajectory using the original stock action. At every completed decision with two or three distinct choices among stock, targeted and independent, clone the full parent and play each unique action in each of four matched repeats to its terminal result. Preserve the private histories and clocks for both seats. Deduplicate identical actions on a repeat. Fork scoring uses ordinary RC12c/v10 continuations, no referee truth in decisions. Treat repeated decisions in one game as dependent.",
+  "grading": {
+    "primary": "For each of 64 parent games, take the difference in terminal points of targeted vs independent at their FIRST disagreement averaged over the four matched repeats. All other parents contribute zero. Report the unconditional mean over all parents, with a 95% interval from resampling the 32 paired-color families 20000 times using random seed 222202.",
+    "secondary": "Analogously evaluate targeted vs original stock at their first disagreement. Report independent vs original stock descriptively, and report every distinct intervention's raw terminal gains, losses and ties. Separate parents, decisions and repeated continuations. Additional changes within a game do not enter its primary gain twice.",
+    "decision": "Treat targeting as promising only if all 64 games and required continuations finish cleanly with no forfeits, and the lower 2.5% bound on the targeted-vs-independent primary paired points contrast exceeds zero. Report the targeted-vs-stock estimate and interval as a distinct check. Freeze evidence even if negative. A pass justifies a fresh whole-game strength test; this protocol authorizes the matched study and package validation."
+  },
+  "package": "Frozen RC12c native sources plus isolated optional RC22 scheduler. For live use, the RC21 production time reserve remains min(0.50 s, 20% of ordinary solver allotment) inside the same bank with deadline protection. No other research flags are newly enabled. Freeze production and lab source maps, run Linux fixtures, parity and both-color package and snapshot qualification. Smoke and laboratory results are reported separately."
+}

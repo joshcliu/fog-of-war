@@ -1,0 +1,189 @@
+{
+  "id": "misty-issue-combination-2026-11-09-design",
+  "status": "design; not executable or registered",
+  "sourceAudit": "docs/misty-open-issues-audit-2026-11-09.md",
+  "publicEvidence": "results/misty-issue-audit-2026-11-09/public-issues.json",
+  "question": "Do cost-controlled soft expansion and a complete-batch depth-4 tactical refresh improve the frozen combined-correctness/Idle-Budget Linux parent, individually or together?",
+  "issues": {
+    "A": [
+      5
+    ],
+    "B": [
+      16
+    ],
+    "passiveTelemetry": [
+      8
+    ]
+  },
+  "parent": {
+    "release": "results/sketch5-fogitos-ep-repair-2026-11-05-v1/fogitos-v4.zip",
+    "description": "Combined correctness and Idle Budget with fog en-passant repair; exact command and hashes required at registration",
+    "queueAdmissionShortcut": false,
+    "elasticReserve": false,
+    "likelihoodPrior": false,
+    "rootReuse": false
+  },
+  "arms": [
+    {
+      "name": "parent",
+      "A": false,
+      "B": false
+    },
+    {
+      "name": "A-controlled-growth",
+      "A": true,
+      "B": false
+    },
+    {
+      "name": "B-tactical-refresh",
+      "A": false,
+      "B": true
+    },
+    {
+      "name": "AB-combined",
+      "A": true,
+      "B": true
+    }
+  ],
+  "controlledGrowth": {
+    "preparedPatch": "benchmarks/misty_issue_combination/controlled_growth.py",
+    "patchStatus": "V2preflight and independent auditpassed;8safetycompleted3/4short and0.5/4normal,zero forfeits,493pinclosedauditpassed. No strength screen.",
+    "successfulExpansionCap": 100,
+    "capIncludesRootBootstrap": true,
+    "softFallbackOnlyOnEmptyRestrictedSelection": true,
+    "refineCompletedTreeAfterExpansionCap": true,
+    "retainExistingNodeAndTimeCeilings": true,
+    "successfulExpansionsAreNotLeafEvaluationCount": true,
+    "safetyProtocol": "benchmarks/plans/sketch5-controlled-growth-safety-2026-11-09-v1.json"
+  },
+  "tacticalRefresh": {
+    "depth": 4,
+    "sameStockfishBinary": true,
+    "privateExistingRootsOnly": true,
+    "equalRootBatchForComparedActions": true,
+    "atomicCompletedBatchCommit": true,
+    "cacheKeyIncludesDepthAndSettings": true,
+    "deadlineRetainsPriorCompletedPolicy": true,
+    "resolveInformationSetPolicyAfterRefresh": true,
+    "directMoveOverride": false,
+    "unresolvedBeforeRegistration": [],
+    "primitiveStudy": "benchmarks/plans/sketch5-tactical-refresh-primitives-2026-11-09-v1.json",
+    "implementationStatus": "All42integrationprocesses and506pinindependent inspectionpassed. B/ABeligible; safetyV1harnessfailedbeforegames, V2fixesfixtureonly andusesfreshseeds.",
+    "proposedPlacement": "after the first completed policy checkpoint; only actions whose corresponding children are unexpanded nonterminal leaves in every sampled root",
+    "proposedSelection": "two highest-policy eligible actions plus up to two additional highest expected captured-piece-value actions, equal averaging over the same roots",
+    "proposedReservation": {
+      "maximumRefreshSeconds": 0.5,
+      "fractionOfRemainingSearch": 0.2,
+      "minimumRemainingSolveSeconds": 0.35,
+      "minimumFurtherIterations": 32
+    },
+    "proposedCommit": "atomic native leaf-value replacement with exact old-value and leaf checks; never reseed regrets; preserve prior policy until at least32further passes",
+    "integrationProtocol": "benchmarks/plans/sketch5-tactical-refresh-integration-2026-11-09-v1.json",
+    "remainingValidation": [
+      "Eight ordinary-history safety games per B/AB arm and independent review",
+      "Complete separate24-game screens for all eligible A/B/AB candidates",
+      "Fresh five-opponent goal roster and separate confirmation/replication before default proposal"
+    ],
+    "safetyProtocol": "benchmarks/plans/sketch5-tactical-refresh-safety-2026-11-09-v2.json"
+  },
+  "telemetry": [
+    "successfulExpansions",
+    "leafEvaluations",
+    "emptyRestrictedSelections",
+    "solverIterations",
+    "phaseWallSeconds",
+    "checkpointRootPolicyL1",
+    "completeRefreshBatches",
+    "emergencies"
+  ],
+  "preflight": {
+    "defaultOffParity": true,
+    "contractTestsRequired": true,
+    "publicIssue16IsDevelopmentOnly": true,
+    "heldOutPrivateHistoriesMustBeFrozenBeforeTesting": true,
+    "regressionAndMechanismGatesMustBeFrozenBeforeTesting": true
+  },
+  "screenDesign": {
+    "eligibleCandidateArms": 3,
+    "safetyGamesPerCandidate": 8,
+    "normalClockGamesPerCandidate": 24,
+    "balancedColors": true,
+    "screenOpponent": "frozen parent",
+    "initialSeconds": 180,
+    "incrementSeconds": 2,
+    "freshSeeds": "must be allocated and duplicate-checked at registration; none used",
+    "finishAllEligibleScreensBeforeSelection": true,
+    "minimumPoints": 15,
+    "maximumForfeitsEitherSide": 0,
+    "maximumSelectedCandidates": 1,
+    "screenDoesNotMeetBroaderGoalOrPromoteDefault": true
+  },
+  "resources": {
+    "compute": "Sketch5",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "physicalCores": 2,
+    "hardwareThreads": 4,
+    "gpu": false,
+    "timedGamesSequential": true,
+    "sourceAndComputeLocksRequired": true,
+    "addressSpaceGiB": 8,
+    "sampledProcessTreeRssGiB": 6,
+    "hostAdmission": "copy exact policy into registered protocol; never relax after failure"
+  },
+  "stoppingRule": "Stop for integrity, infrastructure, clock or provenance failure; preserve all attempts, no rerolls or outcome-dependent parameter changes.",
+  "prerequisitesBeforeDispatch": [
+    "Prior source/compute worker terminal",
+    "Implementation and regression contracts complete",
+    "Frozen parent and candidate source/binary manifests",
+    "Exact flags, budgets, fresh seeds and prospective gates registered"
+  ],
+  "automaticDispatch": false,
+  "automaticGameLaunch": false,
+  "defaultChanged": false,
+  "arenaUpload": false,
+  "screenPreparation": {
+    "status": "prepared source only; unregistered, untested and undispatched",
+    "runner": "benchmarks/misty_issue_combination/cohort_study.py",
+    "selection": "benchmarks/misty_issue_combination/cohort_selection.py",
+    "candidates": [
+      "a",
+      "b",
+      "ab"
+    ],
+    "gamesPerCandidate": 24,
+    "plannedTotalGames": 72,
+    "clock": {
+      "base": 180,
+      "increment": 2
+    },
+    "reuseExactSafetyCandidateFlagsAndBuilds": true,
+    "completeAllBeforeSelection": true,
+    "minimumPoints": 15,
+    "tieOrder": [
+      "a",
+      "b",
+      "ab"
+    ],
+    "tieRule": "Most points, then declared order. Tie order is deterministic and has no strength interpretation.",
+    "gameSeedBlock": "Not allocated; reserve and collision-check only with separate signed-off protocol after complete safety audits.",
+    "requirementsBeforeRegistration": [
+      "A independent8-game safety review present",
+      "B/AB independent16-game safety review and private losses/wins inspected",
+      "Current worker terminal, source/compute locks free",
+      "Source/actual runtime identity and unchanged flag order checked",
+      "Fresh paired schedule and resource/host admission budget frozen"
+    ],
+    "goalSeparation": "This parent screen cannot satisfy the>=18/24 requirement against each of5frozen goal opponents. Selected unchangedcandidate gets fresh fullroster validation; confirmation/replication separate.",
+    "independentReview": "benchmarks/misty_issue_combination/cohort_review.py",
+    "validation": "Only AST/source review; no engine execution, registration, seed allocation, upload or dispatch.",
+    "registrationHelper": "benchmarks/misty_issue_combination/register_cohort.py",
+    "registrationExecuted": false,
+    "proposedTotalHostWaitSeconds": 10800,
+    "proposedWallSeconds": 43200
+  }
+}

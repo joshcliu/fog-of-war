@@ -1,0 +1,158 @@
+{
+  "id": "macos-misty-forcing-streams-2026-11-04-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-04T22:55:23.744308+00:00",
+  "manifest": "results/macos-misty-descendant-diagnostic-2026-11-03-v1/runtime-manifest.json",
+  "output": "results/macos-misty-forcing-streams-2026-11-04-v1",
+  "sourceProtocol": "benchmarks/plans/sketch5-misty-time-allocation-2026-11-04-v2.json",
+  "sourceTerminalAudit": "results/macos-misty-timing-terminal-review-2026-11-04-v1/audit.json",
+  "developmentFixture": "results/misty-forcing-proof-inputs-2026-11-04-v1/private-development.json",
+  "priorDevelopmentGate": "results/macos-misty-forcing-proof-2026-11-04-v2/audit.json",
+  "hypothesis": "An automatic shared-budget scan of irreversible legal actions finds missed short forced wins across complete exact private support beyond the hand-selected development example.",
+  "caseSelection": "Parent Idle Budget only, first two balanced screen seed pairs from each of the three completed timing arms, irrespective of outcome. These twelve streams are disjoint from forcing-proof development, not claimed globally unreviewed historical games.",
+  "cases": [
+    {
+      "id": "conservative-2123101-white-parent",
+      "side": "black",
+      "replay": "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-conservative-2123101-white/game/2123101-white.json",
+      "metrics": "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-conservative-2123101-white/game/2123101-white-opponent-metrics.jsonl"
+    },
+    {
+      "id": "conservative-2123101-black-parent",
+      "side": "white",
+      "replay": "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-conservative-2123101-black/game/2123101-black.json",
+      "metrics": "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-conservative-2123101-black/game/2123101-black-opponent-metrics.jsonl"
+    },
+    {
+      "id": "conservative-2123102-white-parent",
+      "side": "black",
+      "replay": "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-conservative-2123102-white/game/2123102-white.json",
+      "metrics": "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-conservative-2123102-white/game/2123102-white-opponent-metrics.jsonl"
+    },
+    {
+      "id": "conservative-2123102-black-parent",
+      "side": "white",
+      "replay": "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-conservative-2123102-black/game/2123102-black.json",
+      "metrics": "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-conservative-2123102-black/game/2123102-black-opponent-metrics.jsonl"
+    },
+    {
+      "id": "moderate-2123201-white-parent",
+      "side": "black",
+      "replay": "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-moderate-2123201-white/game/2123201-white.json",
+      "metrics": "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-moderate-2123201-white/game/2123201-white-opponent-metrics.jsonl"
+    },
+    {
+      "id": "moderate-2123201-black-parent",
+      "side": "white",
+      "replay": "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-moderate-2123201-black/game/2123201-black.json",
+      "metrics": "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-moderate-2123201-black/game/2123201-black-opponent-metrics.jsonl"
+    },
+    {
+      "id": "moderate-2123202-white-parent",
+      "side": "black",
+      "replay": "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-moderate-2123202-white/game/2123202-white.json",
+      "metrics": "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-moderate-2123202-white/game/2123202-white-opponent-metrics.jsonl"
+    },
+    {
+      "id": "moderate-2123202-black-parent",
+      "side": "white",
+      "replay": "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-moderate-2123202-black/game/2123202-black.json",
+      "metrics": "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-moderate-2123202-black/game/2123202-black-opponent-metrics.jsonl"
+    },
+    {
+      "id": "aggressive-2123301-white-parent",
+      "side": "black",
+      "replay": "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-aggressive-2123301-white/game/2123301-white.json",
+      "metrics": "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-aggressive-2123301-white/game/2123301-white-opponent-metrics.jsonl"
+    },
+    {
+      "id": "aggressive-2123301-black-parent",
+      "side": "white",
+      "replay": "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-aggressive-2123301-black/game/2123301-black.json",
+      "metrics": "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-aggressive-2123301-black/game/2123301-black-opponent-metrics.jsonl"
+    },
+    {
+      "id": "aggressive-2123302-white-parent",
+      "side": "black",
+      "replay": "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-aggressive-2123302-white/game/2123302-white.json",
+      "metrics": "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-aggressive-2123302-white/game/2123302-white-opponent-metrics.jsonl"
+    },
+    {
+      "id": "aggressive-2123302-black-parent",
+      "side": "white",
+      "replay": "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-aggressive-2123302-black/game/2123302-black.json",
+      "metrics": "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-aggressive-2123302-black/game/2123302-black-opponent-metrics.jsonl"
+    }
+  ],
+  "caseSeconds": 0.25,
+  "turnBudgetFraction": 0.1,
+  "maxNodes": 50000,
+  "maxWorlds": 32,
+  "elapsedSlackSeconds": 0.025,
+  "minimumMissedGames": 2,
+  "prepareSeconds": 60,
+  "scanSeconds": 360,
+  "auditSeconds": 120,
+  "wallSeconds": 600,
+  "resources": {
+    "compute": "local explicitly selected",
+    "lock": "benchmarks.compute_slot via locked_job",
+    "nice": 10,
+    "maxRssGiB": 6,
+    "gpus": 0,
+    "concurrency": 1,
+    "nativeBuilds": 0,
+    "botGames": 0
+  },
+  "selectionAlgorithm": "UCI-sorted private legal pawn moves/captures. One shared 250ms or 10% recorded-turn-budget ceiling and 50000-successor-node cap. First fully certified action only; no hints, action scores, referee truth, or retries. Default-off and unchanged original if no certificate.",
+  "gate": "All scanner contracts and input/snapshot/digest/legality/elapsed checks clean. Seal every selection before full-board post-audit. Every certificate must cover every root and legal reply and survive separate actual-history terminal/repetition checks. At least two distinct held-out games with changed certified moves and a private-world escape refuting the historical move.",
+  "stoppingRule": "Integrity failure stops all stages and preserves outputs. Failed usefulness means no playing integration or games, no expanded seeds, cap tuning or rescanning these streams as validation. Any repair requires a new version and preserved failure; semantic changes need fresh validation streams.",
+  "continuation": "A passing mechanism gate only admits separately registered equal-turn-budget integration and safety checks after the current frozen repair cohort. It never selects a candidate or launches strength games.",
+  "seeds": "No new stochastic games. Fixed twelve named historical streams and deterministic action/reply order; no trace rerolls.",
+  "strengthEvidence": false,
+  "defaultChanged": false,
+  "uploadAuthorized": false,
+  "hashes": {
+    ".build/misty-macos-descendant-diagnostic-v1/source/src/fow_chess/p_enum/enumerator.py": "cbd17f42597c1b99a9682b0370839e687d8a56f41184044c139c74ab09bbc9ea",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/misty_bridge/adapter.py": "20eae2f1fd85493b54b1730cdd320b99ed4b3531d3aae91aed779c1d34355fec",
+    "benchmarks/misty_bridge/install.py": "10580331435c9bacc5848f20a1ebdc0b0c698b7a055a7cad6ad182d72d044c78",
+    "benchmarks/misty_checkpoint_replay/recovery.py": "fa60f47e55e66f2ce2690bf3175a5c62dca0c7e8c644cdd859b0a16f98897268",
+    "benchmarks/misty_descendant_search/macos_diagnostic.py": "69b2d61e50c09d3a556eb3a8852974c29694e9e6844259dfcd9f778e76a212e3",
+    "benchmarks/misty_forcing_proof/proof.py": "66b3a19409eb6fd43d5b2938ab346825082624f733fac991498fd500a32653fd",
+    "benchmarks/misty_forcing_proof/search.py": "1be43ef3901111636a59d0304614b6bdce53b93982a487c25bc2a66cee0d1972",
+    "benchmarks/misty_forcing_proof/streams.py": "59378bf3fa97c85e1de495fc207892738cb36eb8f478eb2302a478cc1052d391",
+    "benchmarks/misty_reachability/local.py": "89323368335bcf1273c0fe13c4d4cb6ad5764d7531ff2c4b84d068245634d58d",
+    "benchmarks/misty_system_allocator/build.py": "56d3a5f23aadcfea2821e46aead2a9a75477f8862d0bbc81cca2fd717e5c254e",
+    "benchmarks/plans/sketch5-misty-time-allocation-2026-11-04-v2.json": "785fe7624715ef26d4a8ea7a91a1570d69d8b59a216d5af4324de80716a7247a",
+    "results/macos-misty-descendant-diagnostic-2026-11-03-v1/runtime-manifest.json": "cfdcdcf4e14702cfb031c75cd703acd563222b5e58f831b830739314eb7a13b2",
+    "results/macos-misty-forcing-proof-2026-11-04-v2/audit.json": "e8b8849665083774ea13b365ec9bd3b1db9b1bac3507517d59039719eb0add9f",
+    "results/macos-misty-timing-terminal-review-2026-11-04-v1/audit.json": "f700ce18e0b2815321f6ae94bd2c481bbc861610edb174a1e296c600ff29c1cf",
+    "results/misty-forcing-proof-inputs-2026-11-04-v1/private-development.json": "6cc152a30759c6542a97891a2c53808dea5a9723caf8a9624be3bf3adb1aea39",
+    "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-aggressive-2123301-black/game/2123301-black-opponent-metrics.jsonl": "8abf5071394d731a41bb9dc5f8c4d0c1029f922c2e995e0e2d2ad1637fdcf427",
+    "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-aggressive-2123301-black/game/2123301-black.json": "f0a28e54119b6a8e8571162ae633cf34a38c840900a994ca88d1ed26044584cc",
+    "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-aggressive-2123301-white/game/2123301-white-opponent-metrics.jsonl": "1b30d47ec63a47d8dbe37a95d4cad71b52ea65d427541ba46b87553fdfb9197d",
+    "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-aggressive-2123301-white/game/2123301-white.json": "c01cb5b26c898c804c5a323c76940bc757c3b4bed060ed1b5e180ea01c156022",
+    "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-aggressive-2123302-black/game/2123302-black-opponent-metrics.jsonl": "c2e1ae23a929cc9b422ef5195fd4b5917163ef0ef8164abac6877a4af9d52a55",
+    "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-aggressive-2123302-black/game/2123302-black.json": "38385a5523eab2907e872674dc981b90ab296ec710d73889d8b8273e2ae92138",
+    "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-aggressive-2123302-white/game/2123302-white-opponent-metrics.jsonl": "3abfc047da9da8e34fe44d04e248a91c628308161c4b8634d73c57427ede42b6",
+    "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-aggressive-2123302-white/game/2123302-white.json": "49e27c87fb91e2ac6187d83778edf7a12b7838bffe0c75cb17f317dc821bd501",
+    "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-conservative-2123101-black/game/2123101-black-opponent-metrics.jsonl": "a98ff45358f7e2609b853195ef847a6f2706b4df981f226d4b48f60ba5250fb1",
+    "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-conservative-2123101-black/game/2123101-black.json": "916e655c07a6faaa921d7966f33c544af5ede818777d936f85116d155e9bf2c8",
+    "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-conservative-2123101-white/game/2123101-white-opponent-metrics.jsonl": "8a685bf70e41298085ae9ffa73754d97bb4bf7fa0abaf989eef1ba5a799c83a6",
+    "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-conservative-2123101-white/game/2123101-white.json": "aa97040e3f548f3f688f1ddd967ba912f2dd23e0afdbe47c661351c8f45dfb58",
+    "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-conservative-2123102-black/game/2123102-black-opponent-metrics.jsonl": "98d0891cfca73b0a1e26472265782c6a89042d93086423f43ba2d4915acbd655",
+    "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-conservative-2123102-black/game/2123102-black.json": "6c70ad2ceaa356c2391e07f220624ff651a1a29a22a0d907eab9b413e0dc59f8",
+    "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-conservative-2123102-white/game/2123102-white-opponent-metrics.jsonl": "9c4bf62f973f24d549147e97bec3747d46618cc2a0de321b1e8b25778ab8876a",
+    "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-conservative-2123102-white/game/2123102-white.json": "0df79d84269f7eef74dbea75d5068aa0be6bcb8d5ae712561497bd82c35c1298",
+    "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-moderate-2123201-black/game/2123201-black-opponent-metrics.jsonl": "fbfbe19fbc7ceec7a449b39966abf6cec0a360bc92b2f3d8fa3730dd4e347be4",
+    "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-moderate-2123201-black/game/2123201-black.json": "13d72a3b0ed877d66c6d24f90db35ce948d2bd808f928f825039634f3c4fc44d",
+    "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-moderate-2123201-white/game/2123201-white-opponent-metrics.jsonl": "e60f80e0ce38fd6fce136224d431f7fa9d43105c4f7a8aae74cee1562e39680d",
+    "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-moderate-2123201-white/game/2123201-white.json": "9f20f82f87836c87eea81a13c1a60592abd0688e7b900180f8af8046be4076fc",
+    "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-moderate-2123202-black/game/2123202-black-opponent-metrics.jsonl": "76599bb4923f93f90135a6ded67bc5c0705a9544645220fce36fc4011d3e4bfb",
+    "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-moderate-2123202-black/game/2123202-black.json": "76655ab22bdb503e4bd6f954ecf5a7be3c5a5d4a9420aae15fa9c9b0c5a9ea69",
+    "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-moderate-2123202-white/game/2123202-white-opponent-metrics.jsonl": "d55da0683d87d3b31d5f83359b0532584628eaf4ea42cdf87ee09e9d96ad191e",
+    "results/sketch5-misty-time-allocation-2026-11-04-v2/matches/screen-moderate-2123202-white/game/2123202-white.json": "e247391bba872280e03ccf890be58f2398971f5cebc5f0ed6ad055a972fc29ca",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "purpose": "Independent mechanism replication of frozen full-history sighting search against identical unguided replay. Initial qualification had only eleven uncensored games. No change to weights, rules, selection width or budget.",
+  "prior": "benchmarks/plans/sketch5-full-history-sightings-2026-11-17-v1.json",
+  "binary": "results/sketch5-full-history-sightings-2026-11-17-v1/recover",
+  "binarySha256": "33682955ff0d2f8248f8a1e8c44f8e290ce5bdfcea55d10f1b9da62a9cd9a679",
+  "frozenManifest": "bd87858cf8fe679730386c4d90d2f8c2115d6d1bf76d483fd6a0190351709c8d",
+  "cohorts": [
+    "sketch5-contextual-replies-2026-11-16-v1",
+    "sketch5-king-posterior-games-2026-11-17-rc1",
+    "sketch5-king-support-games-2026-11-17-rc1-package2",
+    "sketch5-learned-search-value-2026-11-16-v1",
+    "sketch5-live-belief-checkpoint-2026-11-16-rc1-package2",
+    "sketch5-search-value-checkpoint-2026-11-16-rc1",
+    "sketch5-strategic-options-fast-2026-11-17-rc1-audit2",
+    "sketch5-tactical-frontier-2026-11-16-rc1",
+    "sketch5-threat-reply-2026-11-16-rc1"
+  ],
+  "eligibility": "All closed 180+2 release-arm games against Auxiliary Recovery and Misty Opening in the nine completed studies with the exact v5 release package manifest. Confirm candidate startup identifies the frozen v5 and its command runs the release archive. Seal only first actual zero-board move per game. Exclude every game seed and eight-ply opening in the previous rollback supply and in the previous cold study's entire inspected 385-game pool. Deduplicate across cohorts by opening and (seed,color). Include terminal censoring, excluded counts and all opponent strata. No selection by outcome or algorithmic success.",
+  "supply": "Aim for at least 12 distinct uncensored games. If the fixed archive supplies fewer, seal private cases and report the shortfall without scoring these arms until a separately collected prospective cohort is available. Each game remains a separate origin; never pool this comparison with the prior result for its threshold.",
+  "gate": "Keep the prior mechanism gate: strictly more initial recoveries and at least three additional two-turn persistent recoveries in the complete fixed eligible replication, at least twelve distinct games with two future player turns, all legal histories replay-verified, zero budget overruns. Verify candidate and input hashes. On a pass target live packaging and a separate fresh match protocol. This is an offline mechanism trial."
+}

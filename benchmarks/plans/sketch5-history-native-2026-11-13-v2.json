@@ -1,0 +1,770 @@
+{
+  "python": ".venv-attacker-v1/bin/python",
+  "resourceProfile": "learning-rss-v1",
+  "workers": 16,
+  "cpus": [
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+  ],
+  "truthReplays": {
+    "population-auxiliary-101220002-white": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220002-white/game/replay.json",
+    "population-auxiliary-101220002-black": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220002-black/game/replay.json",
+    "population-auxiliary-101220003-white": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220003-white/game/replay.json",
+    "population-auxiliary-101220003-black": "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220003-black/game/replay.json",
+    "population-misty-resolve-101220102-white": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220102-white/game/replay.json",
+    "population-misty-resolve-101220102-black": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220102-black/game/replay.json",
+    "population-misty-resolve-101220103-white": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220103-white/game/replay.json",
+    "population-misty-resolve-101220103-black": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220103-black/game/replay.json",
+    "population-misty-idle-101220202-white": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220202-white/game/replay.json",
+    "population-misty-idle-101220202-black": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220202-black/game/replay.json",
+    "population-misty-idle-101220203-white": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220203-white/game/replay.json",
+    "population-misty-idle-101220203-black": "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220203-black/game/replay.json"
+  },
+  "id": "sketch5-history-native-2026-11-13-v2",
+  "status": "registered",
+  "registeredAt": "2026-11-13T21:43:19.498194+00:00",
+  "runner": "benchmarks/history_particles/native_study_v2.py",
+  "output": "results/sketch5-history-native-2026-11-13-v2",
+  "wallSeconds": 1200,
+  "contractSeed": 2111143101,
+  "jobs": [
+    {
+      "id": "population-auxiliary-101220002-white-ply8",
+      "case": "population-auxiliary-101220002-white",
+      "ply": 8,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-auxiliary-101220002-white.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143201,
+      "fixedWork": 200000,
+      "order": [
+        "baseline",
+        "lookahead",
+        "native"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-auxiliary-101220002-white-ply8",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-auxiliary-101220002-white-ply16",
+      "case": "population-auxiliary-101220002-white",
+      "ply": 16,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-auxiliary-101220002-white.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143202,
+      "fixedWork": 200000,
+      "order": [
+        "baseline",
+        "native",
+        "lookahead"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-auxiliary-101220002-white-ply16",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-auxiliary-101220002-white-ply24",
+      "case": "population-auxiliary-101220002-white",
+      "ply": 24,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-auxiliary-101220002-white.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143203,
+      "fixedWork": 200000,
+      "order": [
+        "lookahead",
+        "baseline",
+        "native"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-auxiliary-101220002-white-ply24",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-auxiliary-101220002-black-ply8",
+      "case": "population-auxiliary-101220002-black",
+      "ply": 8,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-auxiliary-101220002-black.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143204,
+      "fixedWork": 200000,
+      "order": [
+        "lookahead",
+        "native",
+        "baseline"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-auxiliary-101220002-black-ply8",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-auxiliary-101220002-black-ply16",
+      "case": "population-auxiliary-101220002-black",
+      "ply": 16,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-auxiliary-101220002-black.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143205,
+      "fixedWork": 200000,
+      "order": [
+        "native",
+        "baseline",
+        "lookahead"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-auxiliary-101220002-black-ply16",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-auxiliary-101220002-black-ply24",
+      "case": "population-auxiliary-101220002-black",
+      "ply": 24,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-auxiliary-101220002-black.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143206,
+      "fixedWork": 200000,
+      "order": [
+        "native",
+        "lookahead",
+        "baseline"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-auxiliary-101220002-black-ply24",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-auxiliary-101220003-white-ply8",
+      "case": "population-auxiliary-101220003-white",
+      "ply": 8,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-auxiliary-101220003-white.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143207,
+      "fixedWork": 200000,
+      "order": [
+        "baseline",
+        "lookahead",
+        "native"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-auxiliary-101220003-white-ply8",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-auxiliary-101220003-white-ply16",
+      "case": "population-auxiliary-101220003-white",
+      "ply": 16,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-auxiliary-101220003-white.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143208,
+      "fixedWork": 200000,
+      "order": [
+        "baseline",
+        "native",
+        "lookahead"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-auxiliary-101220003-white-ply16",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-auxiliary-101220003-white-ply24",
+      "case": "population-auxiliary-101220003-white",
+      "ply": 24,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-auxiliary-101220003-white.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143209,
+      "fixedWork": 200000,
+      "order": [
+        "lookahead",
+        "baseline",
+        "native"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-auxiliary-101220003-white-ply24",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-auxiliary-101220003-black-ply8",
+      "case": "population-auxiliary-101220003-black",
+      "ply": 8,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-auxiliary-101220003-black.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143210,
+      "fixedWork": 200000,
+      "order": [
+        "lookahead",
+        "native",
+        "baseline"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-auxiliary-101220003-black-ply8",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-auxiliary-101220003-black-ply16",
+      "case": "population-auxiliary-101220003-black",
+      "ply": 16,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-auxiliary-101220003-black.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143211,
+      "fixedWork": 200000,
+      "order": [
+        "native",
+        "baseline",
+        "lookahead"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-auxiliary-101220003-black-ply16",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-auxiliary-101220003-black-ply24",
+      "case": "population-auxiliary-101220003-black",
+      "ply": 24,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-auxiliary-101220003-black.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143212,
+      "fixedWork": 200000,
+      "order": [
+        "native",
+        "lookahead",
+        "baseline"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-auxiliary-101220003-black-ply24",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-misty-resolve-101220102-white-ply8",
+      "case": "population-misty-resolve-101220102-white",
+      "ply": 8,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-misty-resolve-101220102-white.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143213,
+      "fixedWork": 200000,
+      "order": [
+        "baseline",
+        "lookahead",
+        "native"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-misty-resolve-101220102-white-ply8",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-misty-resolve-101220102-white-ply16",
+      "case": "population-misty-resolve-101220102-white",
+      "ply": 16,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-misty-resolve-101220102-white.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143214,
+      "fixedWork": 200000,
+      "order": [
+        "baseline",
+        "native",
+        "lookahead"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-misty-resolve-101220102-white-ply16",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-misty-resolve-101220102-white-ply24",
+      "case": "population-misty-resolve-101220102-white",
+      "ply": 24,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-misty-resolve-101220102-white.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143215,
+      "fixedWork": 200000,
+      "order": [
+        "lookahead",
+        "baseline",
+        "native"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-misty-resolve-101220102-white-ply24",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-misty-resolve-101220102-black-ply8",
+      "case": "population-misty-resolve-101220102-black",
+      "ply": 8,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-misty-resolve-101220102-black.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143216,
+      "fixedWork": 200000,
+      "order": [
+        "lookahead",
+        "native",
+        "baseline"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-misty-resolve-101220102-black-ply8",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-misty-resolve-101220102-black-ply16",
+      "case": "population-misty-resolve-101220102-black",
+      "ply": 16,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-misty-resolve-101220102-black.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143217,
+      "fixedWork": 200000,
+      "order": [
+        "native",
+        "baseline",
+        "lookahead"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-misty-resolve-101220102-black-ply16",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-misty-resolve-101220102-black-ply24",
+      "case": "population-misty-resolve-101220102-black",
+      "ply": 24,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-misty-resolve-101220102-black.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143218,
+      "fixedWork": 200000,
+      "order": [
+        "native",
+        "lookahead",
+        "baseline"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-misty-resolve-101220102-black-ply24",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-misty-resolve-101220103-white-ply8",
+      "case": "population-misty-resolve-101220103-white",
+      "ply": 8,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-misty-resolve-101220103-white.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143219,
+      "fixedWork": 200000,
+      "order": [
+        "baseline",
+        "lookahead",
+        "native"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-misty-resolve-101220103-white-ply8",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-misty-resolve-101220103-white-ply16",
+      "case": "population-misty-resolve-101220103-white",
+      "ply": 16,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-misty-resolve-101220103-white.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143220,
+      "fixedWork": 200000,
+      "order": [
+        "baseline",
+        "native",
+        "lookahead"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-misty-resolve-101220103-white-ply16",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-misty-resolve-101220103-white-ply24",
+      "case": "population-misty-resolve-101220103-white",
+      "ply": 24,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-misty-resolve-101220103-white.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143221,
+      "fixedWork": 200000,
+      "order": [
+        "lookahead",
+        "baseline",
+        "native"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-misty-resolve-101220103-white-ply24",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-misty-resolve-101220103-black-ply8",
+      "case": "population-misty-resolve-101220103-black",
+      "ply": 8,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-misty-resolve-101220103-black.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143222,
+      "fixedWork": 200000,
+      "order": [
+        "lookahead",
+        "native",
+        "baseline"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-misty-resolve-101220103-black-ply8",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-misty-resolve-101220103-black-ply16",
+      "case": "population-misty-resolve-101220103-black",
+      "ply": 16,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-misty-resolve-101220103-black.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143223,
+      "fixedWork": 200000,
+      "order": [
+        "native",
+        "baseline",
+        "lookahead"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-misty-resolve-101220103-black-ply16",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-misty-resolve-101220103-black-ply24",
+      "case": "population-misty-resolve-101220103-black",
+      "ply": 24,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-misty-resolve-101220103-black.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143224,
+      "fixedWork": 200000,
+      "order": [
+        "native",
+        "lookahead",
+        "baseline"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-misty-resolve-101220103-black-ply24",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-misty-idle-101220202-white-ply8",
+      "case": "population-misty-idle-101220202-white",
+      "ply": 8,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-misty-idle-101220202-white.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143225,
+      "fixedWork": 200000,
+      "order": [
+        "baseline",
+        "lookahead",
+        "native"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-misty-idle-101220202-white-ply8",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-misty-idle-101220202-white-ply16",
+      "case": "population-misty-idle-101220202-white",
+      "ply": 16,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-misty-idle-101220202-white.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143226,
+      "fixedWork": 200000,
+      "order": [
+        "baseline",
+        "native",
+        "lookahead"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-misty-idle-101220202-white-ply16",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-misty-idle-101220202-white-ply24",
+      "case": "population-misty-idle-101220202-white",
+      "ply": 24,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-misty-idle-101220202-white.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143227,
+      "fixedWork": 200000,
+      "order": [
+        "lookahead",
+        "baseline",
+        "native"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-misty-idle-101220202-white-ply24",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-misty-idle-101220202-black-ply8",
+      "case": "population-misty-idle-101220202-black",
+      "ply": 8,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-misty-idle-101220202-black.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143228,
+      "fixedWork": 200000,
+      "order": [
+        "lookahead",
+        "native",
+        "baseline"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-misty-idle-101220202-black-ply8",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-misty-idle-101220202-black-ply16",
+      "case": "population-misty-idle-101220202-black",
+      "ply": 16,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-misty-idle-101220202-black.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143229,
+      "fixedWork": 200000,
+      "order": [
+        "native",
+        "baseline",
+        "lookahead"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-misty-idle-101220202-black-ply16",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-misty-idle-101220202-black-ply24",
+      "case": "population-misty-idle-101220202-black",
+      "ply": 24,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-misty-idle-101220202-black.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143230,
+      "fixedWork": 200000,
+      "order": [
+        "native",
+        "lookahead",
+        "baseline"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-misty-idle-101220202-black-ply24",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-misty-idle-101220203-white-ply8",
+      "case": "population-misty-idle-101220203-white",
+      "ply": 8,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-misty-idle-101220203-white.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143231,
+      "fixedWork": 200000,
+      "order": [
+        "baseline",
+        "lookahead",
+        "native"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-misty-idle-101220203-white-ply8",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-misty-idle-101220203-white-ply16",
+      "case": "population-misty-idle-101220203-white",
+      "ply": 16,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-misty-idle-101220203-white.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143232,
+      "fixedWork": 200000,
+      "order": [
+        "baseline",
+        "native",
+        "lookahead"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-misty-idle-101220203-white-ply16",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-misty-idle-101220203-white-ply24",
+      "case": "population-misty-idle-101220203-white",
+      "ply": 24,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-misty-idle-101220203-white.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143233,
+      "fixedWork": 200000,
+      "order": [
+        "lookahead",
+        "baseline",
+        "native"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-misty-idle-101220203-white-ply24",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-misty-idle-101220203-black-ply8",
+      "case": "population-misty-idle-101220203-black",
+      "ply": 8,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-misty-idle-101220203-black.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143234,
+      "fixedWork": 200000,
+      "order": [
+        "lookahead",
+        "native",
+        "baseline"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-misty-idle-101220203-black-ply8",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-misty-idle-101220203-black-ply16",
+      "case": "population-misty-idle-101220203-black",
+      "ply": 16,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-misty-idle-101220203-black.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143235,
+      "fixedWork": 200000,
+      "order": [
+        "native",
+        "baseline",
+        "lookahead"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-misty-idle-101220203-black-ply16",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    },
+    {
+      "id": "population-misty-idle-101220203-black-ply24",
+      "case": "population-misty-idle-101220203-black",
+      "ply": 24,
+      "private": "benchmarks/suffix_witness/streaming_inputs/population-misty-idle-101220203-black.json",
+      "particles": 64,
+      "seconds": 3.0,
+      "sliceSeconds": 0.05,
+      "seed": 2111143236,
+      "fixedWork": 200000,
+      "order": [
+        "native",
+        "lookahead",
+        "baseline"
+      ],
+      "folder": "results/sketch5-history-native-2026-11-13-v2/paired/population-misty-idle-101220203-black-ply24",
+      "library": "results/sketch5-history-native-2026-11-13-v2/history_rules.so"
+    }
+  ],
+  "rationale": "The exact private-transcript lookahead preserves valid support but spent too much time in Python rule operations. Accelerate only deterministic per-parent transition/visibility and recorded-own-action work in an isolated native batch. Same paths, weights, RNG, resampling and proposal target.",
+  "scope": "36 consumed-development query comparisons, fresh seeds. Three arms: frozen ordinary Python, frozen exact-lookahead Python, native exact-lookahead. Not new games, calibrated beliefs or strength. No cache, model, policy change, default integration or submission.",
+  "target": "Same uniform-legal-opponent prior with own actions treated as interventions and full observed transcript constraints. A removed move has zero support at the full target endpoint. Proposal is uniform over the remaining feasible children. Log target remains1/legalCount, proposal1/feasibleCount. The next own observation contributes an idempotent indicator, not a second likelihood weight.",
+  "resources": "16 pinned CPU workers, no GPU, source/compute locks, 64GiB aggregate RSS watchdog, 1200s parent limit. Native C++17 O3 shared library built under lock with compiler/source/binary hashes.",
+  "gates": {
+    "mechanics": "Native all-child/follow-up rules must match referee on 251 fixed/random boards; full samplers equal at every 103 logical operations on rules/history fixtures. All36 fixed-work native exports exactly equal Python lookahead including paths, weights, private views, generations and p/q. Replay and elapsed checks must all pass.",
+    "speed": "Median fixed-work Python lookahead/native elapsed ratio >=2.0.",
+    "completion": "At least4 more complete native queries than Python lookahead within3s, and native complete count no smaller than ordinary Python.",
+    "admission": "All mechanics, parity, speed, completion, source, private redaction and elapsed checks; component only. No strength games follow automatically.",
+    "truth": "Parent-only post-seal actual-board audit after all private workers exit. Truth never guides decisions."
+  },
+  "stoppingRule": "Preserve and stop on infrastructure, integrity, source or elapsed errors. No same-seed reroll or relaxation. Failure means no integration/games; new repair protocol and seeds required.",
+  "hashes": {
+    "benchmarks/belief_value/data.py": "29c91cc6d1fe788b2798f50a28368eb8ad40fb53f3b9dcfcd370a2f3d67df2f1",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/history_particles/contracts.py": "3c8c288db08e597471ff18a1e362096a7bfa4476a389adfdf67a8632d5977475",
+    "benchmarks/history_particles/lookahead_contracts.py": "0b53a0910099fba764b6b10ea1c33b8e18a14c07b6e92228ca64b8265ef5e18f",
+    "benchmarks/history_particles/lookahead_study.py": "7782c8d4e5cd3017b292186b952890684d07467d115d603bc295955d9a21788d",
+    "benchmarks/history_particles/native_contracts.py": "7b9591243f5f9428f39707e93585ecdb298266993c2f8f3ddf8e8fd93dcaf4de",
+    "benchmarks/history_particles/native_kernel.cpp": "83213c76612ee21c053a1d6e54d932f219de5d91e68fc81027c510c3f6440406",
+    "benchmarks/history_particles/native_kernel_v2.cpp": "84c8d343117c72e878f00117766500976c2303241601bf0e815c7718a47ce61e",
+    "benchmarks/history_particles/native_study.py": "28d9c6da7eea3f4a52af06cb5fb617db2385673530422660232bbe337d2919fc",
+    "benchmarks/history_particles/native_study_v2.py": "889e35a6366a7182b7cd464e4c0b6b4e95f4267a01152f1452aab69f2517de08",
+    "benchmarks/history_particles/review.py": "2edd5d6bdfaedceffc421a8ea8859a6215df4f10203f9936d351170c9d4bf9d5",
+    "benchmarks/history_particles/study.py": "cd5946f5f1f5f45019c5b46427d61522d8a8bddf090a78fb7340944313e00f1a",
+    "benchmarks/history_particles/study_v2.py": "86e83ebce6d137d6f486795b26373aabf909eeb1019b1d1cfac86f8ef0a7d4f0",
+    "benchmarks/suffix_witness/streaming_inputs/cases.json": "316d58b7c391f0dc09e3052cf43fb70e0902827430dfec5e0fdc12957552b341",
+    "benchmarks/suffix_witness/streaming_inputs/population-auxiliary-101220002-black.json": "a0bb1d06e77fe7540171450a8b9d432fab0bf87dcde68ac1ea1ba908c8de8b3c",
+    "benchmarks/suffix_witness/streaming_inputs/population-auxiliary-101220002-white.json": "3826d2ffd4ea2d409ebe3e177223027636ef9656c14917c0321b6519b42d1d44",
+    "benchmarks/suffix_witness/streaming_inputs/population-auxiliary-101220003-black.json": "c7e1e3fa56bd7d6c64987003b50f05b2279b931e2d3b16a7c3ada62374d1788c",
+    "benchmarks/suffix_witness/streaming_inputs/population-auxiliary-101220003-white.json": "5a213a21a8c3c7227aeeee4c774803984f0919f701ac56d97cc8761f929397d8",
+    "benchmarks/suffix_witness/streaming_inputs/population-misty-idle-101220202-black.json": "bb966820b8bd59c7c109b5769a5b87aa46bffbae63d38f1be6ce5f4a4fa0ad19",
+    "benchmarks/suffix_witness/streaming_inputs/population-misty-idle-101220202-white.json": "c106811ba7791f15b2c6770c5e7063aa7c3b9451167e362349aca25f346ccdc3",
+    "benchmarks/suffix_witness/streaming_inputs/population-misty-idle-101220203-black.json": "399562a49453a341257310e1d2aa4088b525f3feaa5a0cfacacfa63619ecf8ef",
+    "benchmarks/suffix_witness/streaming_inputs/population-misty-idle-101220203-white.json": "0bba4bbe690f8c96a90ac1b7fb24fedd895237909709b857cb59b4f76ec81f35",
+    "benchmarks/suffix_witness/streaming_inputs/population-misty-resolve-101220102-black.json": "0387d9a88de4293f003eb99ed8ebaad7ed14c9d5850ae466943fd143fd70b0b2",
+    "benchmarks/suffix_witness/streaming_inputs/population-misty-resolve-101220102-white.json": "a9013e0801790bc5c1350083833bb4019929bf7fe650d75323522e0593e715fe",
+    "benchmarks/suffix_witness/streaming_inputs/population-misty-resolve-101220103-black.json": "cc345c12ac3d0319ad51909c2d2370ea4928d6fa86961871bb1d8473fde2e2ae",
+    "benchmarks/suffix_witness/streaming_inputs/population-misty-resolve-101220103-white.json": "d313b1dc4905fc20e8df46a344759eae4171b30d295ed06ce15f3fc02dce62df",
+    "native/belief.cpp": "d789935cbb2547f8891666b8b1a7577d0209d31287ae6c4ae13e1ffb66f5ede0",
+    "research/history_particles.py": "6770d58cde43bb2dfc3a9ac7ff8e29d0e067abb654ff15f80ab0f0227a515b72",
+    "research/history_particles_lookahead.py": "64978cc2855caa9e1329655e5ced0d577435d995eb25a16d9f6e6a463facc961",
+    "research/history_particles_native.py": "83c53493482d7677a2448a9abfe0be28e172a908ad7612803ebe5159b0058b5f",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220002-black/game/replay.json": "bee7903bc18c4fe46bf8802ab994438dc16e9c2bce694e73776975d94457868b",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220002-white/game/replay.json": "394b5b55d1d4accce66a2c7bf40881f2349dca0e1dd622055f804933696e0b18",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220003-black/game/replay.json": "c15330e5bb9983245e8a15c14de9488b5569f99374cde502e374f52692db8823",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-auxiliary-101220003-white/game/replay.json": "8ee47daf4f55c40a94e448c97f278931713c3924e488b8b569a007846f4c499d",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220202-black/game/replay.json": "9d32d85e4ffd8d1cb2f47ee540bae8bfbb550db498f26b39e4f7806b4b17e22d",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220202-white/game/replay.json": "186afe50e62c28203b2e35299ffd234d65f26bc7607b42bcb56469eb2af9bbfc",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220203-black/game/replay.json": "db065abcd8aafee8d94d2e3e95bba663f6dfd5c4728f077f49b98fbd58468cd5",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-misty-idle-101220203-white/game/replay.json": "5fa7ad85a4a98a081001b329a691229d311fa80605c1fc1c8adcd19655dd6bf1",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220102-black/game/replay.json": "4f0a9f583ea54384514a134264005ac15e9e6a4702654cd7f83d1e0d630c813f",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220102-white/game/replay.json": "15ca54cdf059e4b34d00d5d6f85515df7d5423d951c313904f708f9bdfb8809e",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220103-black/game/replay.json": "3892e88bed4b18d240276c228a6df99c86630c77e5dc61cc7f142ce9ac173b64",
+    "results/sketch5-submission-composition-2026-11-13-v1/population-misty-resolve-101220103-white/game/replay.json": "51c3b579640035764e4581dec61ed205d3f0156a556f1af9c584e8a828847ab5",
+    "scripts/learning/history_lookahead_worker.py": "76e65b57bbf481ba374233ba58621891112bbfb861dae4cab6d563672fe6b301",
+    "scripts/learning/history_native_worker.py": "b6ced8bb3896ee2cfafa47e77757c371e71ac5cccf3733e075c18bec2750b983",
+    "scripts/learning/history_native_worker_v2.py": "1be6c7626e36c1127ef4fc818b93518a653cd531528291327e7913c39b6c4e57",
+    "scripts/learning/history_particles_worker.py": "9bc7f603e776e75526bedb527a13b4c1cf52f972023f6aa6d3d17ccdb2878d22",
+    "scripts/learning/history_particles_worker_v2.py": "77085128bfc411773e460beaafe29d1192881fd36eeba616dff2437a62e0ffba",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/remote_compute.py": "112bd791485553e156bcf5163007792442579292b33de94cf2461e6d7b9a113d",
+    "scripts/remote_history_lookahead.py": "ba051f9aa674af8c7c212095513933dd9116708f212da59563383c42bf1dd875",
+    "scripts/remote_history_lookahead_status.py": "3db790c4117cb76f003c1783816c669d9734ab9ce4ee8d8f27ff7bd113f155fc",
+    "scripts/remote_history_native.py": "952ffdc60a0023cd3dfcb8cbee9c61c0e08c7a9f4e6061163fe46e4589317a64",
+    "scripts/remote_history_native_status.py": "c43c86481357e767bc01dc8ec546df6bf879cd48ea755368fd4e4913e26d98b5",
+    "scripts/remote_history_native_status_v2.py": "29bf550a50b2f5a341051a3fd4855e1ec9f8080de582ce4413604b43aab799f8",
+    "scripts/remote_history_native_v2.py": "1e87853593e8ea4431da0b07047e5af11419f6979fb0b9e34e48c433a6f994e2",
+    "scripts/remote_history_particles.py": "fee748ecbee41289e412c016b372b0322d6f202a874dd1b3aae02b6dfe8fef8e",
+    "scripts/remote_history_particles_status.py": "3eec741510b2aa48b2f0230d4316471a9d3f88344cdaa7dcbd4502313461d198",
+    "scripts/remote_history_particles_status_v2.py": "50923d725b4a072c24d4339c70cef765b6918f0cfcf489bbe2129abbcbcaaefa",
+    "scripts/remote_history_particles_v2.py": "67ffdd93e73b171539f306ee3502853310393924e96acf4d0bc275b316f56d8e",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be"
+  },
+  "repair": "V1 stopped before all paired queries on synthetic promoted-rook explicit castling rights mismatch. V2 preserves referee rights/visibility/legal moves for this case in isolated native wrappers. No algorithm or gate change; V1 artifacts retained; all random seeds fresh."
+}

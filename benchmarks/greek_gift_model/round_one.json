@@ -1,0 +1,20 @@
+{
+  "data": "data/public-top30-greek-gift-month-2026-11-21-v1",
+  "rankBasis": "At the snapshot timestamp. Both colors, all finished outcomes and played versions.",
+  "historicalPilot": {
+    "archive": "results/local-v7-greek-gift-opening-clocks-2026-11-21-v1/observations.json",
+    "fit": [27, 28],
+    "developmentEvaluation": [30],
+    "knownPriorUse": "Opening clocks and first moves were previously studied; these games are development evidence."
+  },
+  "fullMonth": {
+    "fit": [25, 27, 28, 29],
+    "developmentEvaluation": [30],
+    "sealedEvaluation": [33],
+    "unit": "Complete game. No v33 move labels may be used in this pilot or to select the response."
+  },
+  "predictors": "Fit the same smoothed count model once on Greek Gift moves and once on opponents in the same training games. Back off from an exact private history to legal move identity within color and turn, then to piece and capture type within color and phase. Include a legal-uniform baseline.",
+  "diagnosis": "Report per-game top-one accuracy and negative log likelihood for turns 1, 2-6, 7-12 and 13+, alongside exact private-history support, both colors separately. Report legal reconstruction errors and truncations.",
+  "qualifyMidgameProxy": "In each color separately, require lower game-mean negative log likelihood than the field predictor for turns 7-12 and 13+, with both game-bootstrap 95% intervals below zero. This is a prediction gate only. A proxy used to select new Fogitos candidates needs an independent gameplay check.",
+  "firstResponse": "If overlap is confined to openings, use a stochastic opening prefix only on supported private histories, then hand off to a frozen search opponent with its own full private history. Test candidates against a second independent continuation and the general field."
+}

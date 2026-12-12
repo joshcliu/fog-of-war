@@ -1,0 +1,17 @@
+{
+  "id": "blocked-private-training-resets-2026-11-16-v1",
+  "manifest": "results/local-contingent-return-policy-2026-11-16-v1/manifest.json",
+  "output": "results/local-blocked-private-training-resets-2026-11-16-v1",
+  "excludeOrigins": [
+    "results/local-private-history-training-resets-2026-11-16-v1/origins.json",
+    "results/local-private-history-gibbs-training-2026-11-16-v1/origins.json"
+  ],
+  "exclude": [
+    "benchmarks/plans/sketch5-paired-observation-forks-2026-11-16-v1.json",
+    "benchmarks/plans/sketch5-native-hidden-history-twins-2026-11-16-v1.json"
+  ],
+  "purpose": "Combine posterior trajectory updates over the whole game with exact conditional resampling of the recent hidden moves. A whole-history single-site chain revisited old moves but generated fewer distinct endpoints in the previous independent test. Sample entire recent suffixes for many compatible prefixes learned by the chain. This is a training simulator, initialized from a known full history.",
+  "selection": "Use still-unused ordinary population games in frozen manifest train and test, excluding all previous two reset studies, the visible-fork and natural-twin studies by opening and source seed. Hash-sort, at most one per seed and eight-ply opening, first 24 with normal clocks and nonterminal own turn at plies 24 through 80; require 16. One case per game by hash. Do not read final outcomes in selection. Stop for errors or sparse coverage.",
+  "arms": "64 draws per arm. A: exact conditional sampling of last three plies from the recorded earlier prefix. B: two full-history single-site chains, two shuffled sweeps each, 32 evenly spaced outputs per chain. C: same two chains as B, take four evenly spaced states per chain, enumerate the entire conditional last-three-ply distribution from each state's earlier trajectory; draw eight suffixes per occurrence, caching exact repeated prefix calculations. All kernels target the same reference uniform-legal-opponent path law given private observations and own fixed actions. Report wall time and distinct inputs, avoid claiming the reference-started chains have mixed. Draws across arms need not coincide.",
+  "gate": "Verify each of 64 composed draws per family by independent from-start referee, including every private observation, own move, legal menu, repetition terminal rule and unchanged actor clock. Use distinct piece placements, ignoring counter-only and hidden-rights-only differences. Count origins with >=8 such endpoints per arm. Require combined at least matching the better standalone arm on that measure and producing piece placements outside exact recent-window support on at least one-third of held-out origins. In addition measure how often a new placement changes immediate exposure of the archived move compared with the range seen in all recent-window cases. This experiment qualifies a training data generator only; its effect on action ranking and game points needs distinct tests."
+}

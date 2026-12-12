@@ -1,0 +1,40 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-09",
+ "id": "arena-route-v12-rc14-spar-2026-12-09-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc14",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponentEnv": {
+  "FOW_POSTERIOR_ROOTS": "warm",
+  "FOW_TRUTH_SHARE": "0",
+  "FOW_TRUTH_LIFT": "1000000"
+ },
+ "opponent": "The sparring opponent of the earlier studies: release/v12-def told the true board at every root draw (FOW_POSTERIOR_ROOTS=warm, FOW_TRUTH_SHARE=0, FOW_TRUTH_LIFT=1000000; the runner keeps its truth file). It stands in for the arena's top teams.",
+ "arms": {
+  "L10": {
+   "env": {
+    "FOW_OPENING_LINES": "1"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-mr2"
+  },
+  "RC14": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc14"
+  }
+ },
+ "pairsPerArm": 150,
+ "firstSeed": 2970000001,
+ "question": "With the live bot's opening lines on, does Greek Gift's root recipe cost or gain against the board-told opponent, the stand-in for the arena's top seven?",
+ "rationale": "Written at 20:42 UTC on 2026-12-09 before any game. Both zips on offer (rc11, rc12) play without the live bot's scripted opening lines. They were dropped on 2026-12-07 by a rule fixed before the confirmation run: rc9's Black games against ranks 1 to 25 against what v11's rates by band give; 10 points or more below: rc11 (no lines); under 5: rc10 (lines kept). It read 19.1 below on 27 games then. On the 304 rc9 games saved by 20:36 UTC today it reads 3.5 below on 74 games (White 4.5 below on 74), and rc9's last 200 games have a performance rating of 1942 [1887, 2003] against v11's 1930 [1881, 1980] (analysis/arena_record_split.py; results/arena-route/arena-2026-12-09/record_v12_v11_2036utc.json). By the rule's own wording the build without the recipe to recommend is now rc10, and the recipe has never been played on top of the lines: every recipe arm so far had them off. Locally rc10 was +2.2 [-6.0, +10.2] over rc11 against release/v12-def, and the recipe's measured cost against earlier builds was on the Black side, where the lines script the first moves. v12-rc14 is rc10's settings plus the recipe on the worker of rc12 (release/v12-mr2 repackaged with release/settings_v12_rc14.json; only launch.py and README.md change). The reference arm L10 is release/v12-mr2 with FOW_OPENING_LINES=1: rc10's settings on the same worker binary as the candidate, so the paired difference is the recipe's four settings and nothing else (rc10's own zip is on worker fast72).",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5. Runner: src/runner_spar.py, 62 lanes; first leg of src/queue-rc14.sh.",
+ "stopping": "All pairs are played. The host script (src/queue-rc14.sh) stops a leg if the opponent's speed over games started in the last ten minutes (at least 20) is under 1,100 expansions per search second twice in a row, and starts the next leg only if the leg before ended complete with no failure; either is recorded as an early stop.",
+ "reading": "First moves by colour before any score, and per arm the share of games in which the candidate played a scripted move and how many; if the two arms differ by more than 10 points in that share the recipe has changed how the lines run, and that is reported before any score. Then per arm: points with an interval, failures, clocks, by colour, and RC14 minus L10 on shared pairs with a paired interval. Beside the scores: kings taken from standing attacks, exchanges lost, behind by 3 or more at ply 80, score from within 2 at ply 60. Not read unless L10 scores 10 to 45%.",
+ "decision": "One rule over the three legs (plan_v12rc14_spar.json, plan_v12rc14_def.json, plan_v12rc14_v11.json). rc14 is copied to dist/ and offered to the owner as the build that carries Greek Gift's root recipe on top of the live bot's openings if all hold: (1) no failure or forfeit and no final clock under 10 s in RC14's games on any leg; (2) the zip check passes; (3) on no leg is RC14 minus L10 clearly below zero (95% paired interval wholly below zero); (4) against the board-told opponent the estimate is zero or above. What is offered is fixed now: level with rc10 locally unless an interval clears zero, not shown to be stronger. A leg whose interval clears zero on the positive side is reported and does not change a recommendation without a second sample (the hide term, the king aversion and the recipe itself each lost such an interval on their next sample). If (3) or (4) fails rc14 is not offered, the result is recorded as negative and no other mix of lines and recipe is played.",
+ "limits": "Opponents of our own family; 100 to 150 pairs resolve seven to nine points between two arms, so this run can show a loss or the absence of one, not a gain of the recipe's size (0 to +4 on earlier samples)."
+}

@@ -1,0 +1,8 @@
+{
+  "id": "local-private-observation-workers-2026-11-17-v1",
+  "hypothesis": "When the opponent replies, two hypothetical private observation histories can be solved independently. Schedule these histories across two cores while keeping every board, history weight, legal follow-up and arithmetic order within each history. This may finish full-width plans faster without sampling away a threat.",
+  "source": "results/local-parallel-reserve-2026-11-17-v1/private.json",
+  "sample": "First 32 chronological panel indices in sealed file order. No filtering for timing or selected moves. This is a closed engineering panel.",
+  "timing": "Use the same native compiler optimization on the same Mac. One worker process, sequential positions, two paired runs with reversed arm order, no other local benchmarks. Measure the full move selection, after restoring the identical private history and weights. Thread creation and all merging and copy costs count.",
+  "gate": "Identical first move, conditional follow-ups, probability masses, and candidate values on every run, independent expiration check, and median paired elapsed ratio <=0.80. Report total conditional moves, median and p90. A pass is evidence for exact throughput. Only the separate paired terminal interventions can support spending more resources on this particular objective."
+}

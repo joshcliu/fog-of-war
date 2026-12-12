@@ -1,0 +1,43 @@
+{
+  "registeredAt": "2026-11-30",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in both arms. Natural starts. Fresh seeds, used in no earlier study.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc13c",
+  "id": "arena-route-candidate-t2-v9-2026-11-30-v1",
+  "question": "Do the castling-repaired v11-rc13 and v11-rc12 settings with the stage-shift clock reach the owner's marks against v9-rc3?",
+  "rationale": "The stage-shift clock T2 (3.5 s a move for ten moves, then cap 6 and share 12) scored 55.0% [49.5, 60.2] over 200 games against the same build with the shipped clock (arena-route-clock-phase-h2h-2026-11-29-v2; one forfeit, from the castling evaluation crash since repaired; lowest final clock 22 s). It is the only change since v11-rc12 with a positive result at that size. Stock v11-rc13 stands at 332/587 (56.6%) against v10, 349.5/597 (58.5%) against v9-rc3 and 158.5/221 (71.7%) against v8-rc2; packaged v11-rc12 at 54.2% (200), 59.5% (100) and 80.5% (100). The owner's goal is 60% comfortably against v10 and better than v10's own 64.2% against v9 and 73.2% against v8. If the clock gain carries over, rc13 with T2 should land near 61 / 63 / 76 and rc12 with T2 near 59 / 64 / 83: neither is certain to clear all three, so both are played. All arms run the castling-repaired worker (FOW_CASTLE_NO_PV=1, copied unchanged from runs/rc13-castling-package-20261130-v1/extracted to release/v11-rc13c).",
+  "intervention": "release/v11-rc13c (castling-repaired v11-rc13). Arm T2: with the stage-shift clock. Arm R12T2: the same with FOW_LEAF_SILENT=0, i.e. v11-rc12's settings with the repair and the clock.",
+  "arms": {
+    "T2": {
+      "env": {
+        "FOW_SEARCH_EARLY_TURNS": "10",
+        "FOW_SEARCH_CAP_EARLY": "3.5",
+        "FOW_SEARCH_CAP": "6",
+        "FOW_CLOCK_SHARE": "12"
+      }
+    },
+    "R12T2": {
+      "env": {
+        "FOW_SEARCH_EARLY_TURNS": "10",
+        "FOW_SEARCH_CAP_EARLY": "3.5",
+        "FOW_SEARCH_CAP": "6",
+        "FOW_CLOCK_SHARE": "12",
+        "FOW_LEAF_SILENT": "0"
+      }
+    }
+  },
+  "opponent": "Release candidate v9-rc3 as uploaded by the owner (arena v9).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v9-rc3",
+  "pairsPerArm": 50,
+  "firstSeed": 2762000001,
+  "stoppingRule": "Play all 200 games; arms interleaved by pair.",
+  "reading": "Per arm: points and outright wins with a paired bootstrap interval, failures, time forfeits, lowest and median final clock; beside the stock castling-repaired v11-rc13 of runs/rc13-clock-validation-20261130-v1 (400 / 200 / 200 games, its own seeds) and v10's marks.",
+  "selection": "An arm is the candidate if it scores 60% or more against v10 here with no time forfeit and a lowest final clock above 10 s, and is above 64.2% against v9 and 73.2% against v8. It then plays a second 200 games against v10 and 100 more against each of v9 and v8 on fresh seeds before it is called a release candidate. If neither arm clears all three, the better one is reported as it stands.",
+  "limits": "200 games an arm against v10 resolve about seven points either way, 100 against v9 and v8 about ten; the host is shared and was heavily loaded on 2026-11-30, which slows both sides alike."
+}

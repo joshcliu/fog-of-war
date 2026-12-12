@@ -1,0 +1,45 @@
+# What submitted Fogitos v5 could see in its arena losses
+
+On November 19 at 16:35 UTC the official standings placed Fogitos twentieth at 1775.9 Elo. Fifth place was 2009.5. Submitted v5 had played 94 games, scoring 42 wins, ten draws and 42 losses. Of the losses, 35 ended with a capturable king, six when the bot stopped responding and one on the clock. V5 scored two points in eight games against the five highest-ranked teams. These records refer to the reconstructed Obscuro submission. [Standings snapshot and all 94 game outcomes](../results/arena-submitted-v5-field-2026-11-19-v2/report.json)
+
+Both teams ranked in the top twenty and both versions were current in 50 games. Fogitos scored 22 points, with 19 wins, six draws and 25 losses. All 19 wins and 21 losses ended on the board. We archived all 50 eligible replays before inspecting the moves, and rebuilt both players’ observations, moves, clocks and the game result using the course referee. The final position used for a forfeit is the request that went unanswered. For other endings we use the last move Fogitos actually played. In a win that move can come before the opponent's final mistake. [Download manifest](../data/public-top20-submitted-v5-2026-11-19-v1/manifest.json) · [Study design](../benchmarks/plans/local-submitted-v5-field-belief-2026-11-19-v1.json)
+
+## How kings became exposed
+
+In all 21 on-board losses, all pieces that could take the king after Fogitos moved had been hidden on their squares in its preceding observation. In 18 games at least one other move would have protected the king for the next reply on the actual board. We counted all available moves for both teams over all 5,055 decisions to distinguish walking into an attack from missing an existing threat.
+
+| Actual play on these 50 boards | Fogitos v5 | Opponents |
+| --- | ---: | ---: |
+| Moves played | 2,527 | 2,528 |
+| Turns with a legal move that could safely attack the opposing king from outside its view | 307 | 196 |
+| Times the player chose such a move | 33 | 26 |
+| Turns under attack exclusively from hidden pieces | 26 | 33 |
+| Times at least one move could escape that attack | 26 | 30 |
+| Times the player escaped that attack | 19 | 26 |
+| On-board losses where the player's king was safe before its own move | 13 | 9 |
+
+Hidden refers to the defender's view at the relevant turn. Safe means the mover’s own king survives the immediate reply. Opportunities and escapes in this table use the actual board retrospectively. The opponents varied, the positions differed, and some attacking moves sacrifice valuable pieces. A higher opportunity count does not establish that a side should have attacked more. One Fogitos loss started with a visible attack but its final move exposed the king to a previously hidden piece. [Both seats, every game and individual incidents](../results/local-submitted-v5-field-belief-2026-11-19-v1/pressure.json)
+
+## Decisions with an exact belief
+
+Against first-ranked Greek Gift, Fogitos had 142.9 seconds left. White played 59.d7, leaving its king on g1 exposed to the unseen queen on d4. The attack existed on 24 of the 399 compatible boards. Qe3 was the only legal move that protected its king on all 399 for the next turn. The board count comes from replaying the submitted enumerator from move one without ever reaching its compression threshold. Each compatible position counts once. Estimating its probability would also require a model of how both players chose their moves. [Official replay](https://www.mit.edu/~6.7980/fow/?tab=arena&game=7fdo59pu)
+
+Against Team 319, White played Kc3, moving next to Black's hidden king on d3. The private history admitted 1,846 boards. Moving there exposed its king on 164 of them. Every one of the 164 positions where this move attacked the opposing king also exposed White's king immediately. Several bishop moves kept White safe for the next reply on every board. A counterattack on both kings loses under this referee because the opponent moves next. [Official replay](https://www.mit.edu/~6.7980/fow/?tab=arena&game=397nh04n)
+
+The prior experiment that forced an escape whenever one existed earned 20 points across 54 matched continuations. Letting native search play its original move earned 26.5. An analysis of lost positions finds missed escapes by construction. A playing change needs to recover points in games where caution helps and preserve the attacking wins that caution can cost. [Matched continuation results](rc1-escape-action-forks.md)
+
+## What a forfeit fix alone can buy
+
+On these same recorded outcomes, converting all four forfeits to wins and holding every other result fixed raises the score from 22/50 to 26/50. Across v5's full 94 games the same optimistic calculation raises 47/94 to 54/94. These bounds assume every previously completed game ends the same way. At the eleven reproduced historical failure positions, RC1 actually earned 3.5/11 points. Against three historical opponents, its original lead disappeared on independent replication despite its zero forfeits. [Reliability checkpoint and replication](submitted-v5-hard-deadline-reserve.md)
+
+## Belief recovery and on-board losses call for different experiments
+
+Eighteen of 21 on-board losses reached the last decision without ever pruning a board and with the actual board still represented. All three remaining losses retained the true board under each of three independently specified replay seeds. The arena seed is private, so these nine reconstructions cannot establish which boards survived the original three games. Across the eighteen unpruned losses, nine had an alternative with zero immediate risk on every board. Fogitos had a median 183.3 seconds remaining before its final move across the 21 losses. The study's threshold for investigating choices on represented boards was eleven unpruned losses. [Private-input protocol](../benchmarks/plans/sketch5-submitted-v5-field-belief-2026-11-19-v2.json) · [Private traces and independent membership audit](../results/local-submitted-v5-field-belief-2026-11-19-v1/review.json)
+
+The three process exits behaved differently. All had hit the cap and all nine replay samples omitted the actual state at the unanswered request. Against IAmAVirus the three samples retained six, seven and one positions respectively, all different from the full actual state. Against HYPOTHERMIA two samples emptied, as did two against Greek Gift. A different game that v5 drew produced empty samples under all three seeds. This illustrates why a replay failure cannot identify a live process’s exit cause. Exact state equality includes castling, en passant, promoted markers and move counters. A missing exact state can still share piece placement with a survivor. [IAmAVirus game](https://www.mit.edu/~6.7980/fow/?tab=arena&game=j49x004w) · [HYPOTHERMIA game](https://www.mit.edu/~6.7980/fow/?tab=arena&game=favb9ciu)
+
+In the clock loss to Decent Chess Bot, v5 had 5.35 seconds to reply. Replaying that last private update alone took 6.99, 8.21 and 8.33 seconds on Sketch5, before move search. All three samples still contained the actual board among 1.25–1.29 million positions. Hardware and sampling seeds differed from the arena; the times establish a mechanism that can overrun that bank. A supervisor with a ready legal move can prevent the flag while still leaving a difficult position to play. [Official game](https://www.mit.edu/~6.7980/fow/?tab=arena&game=gwnvv9lh) · [Three reconstructed turns](../results/sketch5-submitted-v5-field-belief-2026-11-19-v2/games/gwnvv9lh)
+
+All 50 games and 78 reconstructions completed under one Sketch5 compute lock with 32 disjoint CPU lanes. Maximum observed worker process-tree RSS was 1.06 GiB. The independent audit checked the Linux build source byte-for-byte against the submitted ZIP, the saved private traces, action menus, memberships, resources and seeds. The first dispatch stopped before building or replaying any game because the ZIP was absent on Sketch5. The corrected dispatch supplied the identical native source, with its digest verified against that ZIP. [Remote completion](../results/sketch5-submitted-v5-field-belief-2026-11-19-v2/summary.json) · [Audit](../results/local-submitted-v5-field-belief-2026-11-19-v1/review.json)
+
+The next playing experiment should target decisions where early search has already identified a credible attack on our king and another move survives on all compatible boards. Give both moves equal continuation-search work where they disagree, including the opponent's reply and our own next turn. An intervening queen move can defend while creating a counterthreat, as in the Greek Gift replay. Include favorable and adverse middlegames chosen from private information before knowing the outcome. The comparison to beat is native RC1 choosing freely, with the same total clock. Keep the previously tested forced-escape rule as a diagnostic control. The evidence supports investigating this decision, but scoring an extra turn of survival as a win would overstate its value.

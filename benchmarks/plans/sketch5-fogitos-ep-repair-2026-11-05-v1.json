@@ -1,0 +1,70 @@
+{
+  "id": "sketch5-fogitos-ep-repair-v1",
+  "status": "registered",
+  "createdAt": "2026-11-05T07:07:22.765954+00:00",
+  "rationale": "Repair the reproduced fog-legal EP omission at the search boundary, shared across Misty-derived bots; contain only the observed information-set exception without clearing private belief. Preserve frozen prior artifacts.",
+  "localOutput": "results/macos-fogitos-ep-repair-2026-11-05-v1",
+  "output": "results/sketch5-fogitos-ep-repair-2026-11-05-v1",
+  "parentArchive": "results/sketch5-fogitos-v3-release-2026-11-05-v2/fogitos-v3.zip",
+  "parentSha256": "10e37f77963deda2309aa0220781aac594d98c3e9b221c6bd2c1a3d662b0e7ff",
+  "manifest": "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json",
+  "flags": [
+    "--bounded",
+    "--king-guard",
+    "--deadline-contract",
+    "--coalesced-kluss",
+    "--resolve-throughout",
+    "--idle-belief-budget"
+  ],
+  "cases": [
+    "results/misty-seed-state-design-2026-11-04/private-six.json",
+    "results/misty-seed-state-design-2026-11-04/private-three.json"
+  ],
+  "seeds": [
+    71105301,
+    71105302
+  ],
+  "smokeSeed": 71105401,
+  "resourceBudget": {
+    "local": "one locked process, no build, existing frozen Mac native module; 180 second check ceiling",
+    "remote": "source and compute locks, CPUs126/127/254/255,8GiB,one job; two sequential deployment games180+2, max3000s each"
+  },
+  "gates": [
+    "Preserve private observations and exact legal actions in two hidden-pin EP fixtures; identical no-EP FEN",
+    "All six shared configure routes install fog rule; original bridge installs it before strategy creation",
+    "Real controllers survive injected known solver error in both colors, retain belief, return legal action, and play following turn; unrelated exceptions still propagate",
+    "Frozen package integrity, archive safety and hashes; native binary and algorithm flags unchanged",
+    "Two fresh-seed no-EP fixed-work before/after package policy parity cases",
+    "Both-color180+2 deployment games with zero forfeit/clock/consistency errors; all telemetry failures counted"
+  ],
+  "stoppingRule": "Stop on first unexpected test/provenance/infrastructure failure, preserve evidence, repair under a new version if needed. No silent retries or scored-game rerolls.",
+  "selectionRule": "Correctness and release readiness only; no strength selection/promotion, no changes to old scores. Arena activation remains separate.",
+  "expectedFilesSha256": {
+    "benchmarks/misty_fog_rules/repair.py": "e03e662c2889fb1cb1698bf434939c6a4e0190539cce8f5e6ce8f41b441cf9ff",
+    "benchmarks/fogitos_v4_release/export.py": "f82c3ac3cdc72f5a87eb8b355e17b55521ebaa6f713184c9ed868b10a52cbd52",
+    "benchmarks/fogitos_v4_release/checks.py": "ebb0357b7b5a0c38db56f9e32f8b4f48e0c7721094cb36cae41918de8a8e86f9",
+    "benchmarks/misty_bridge/adapter.py": "48658ebcca06de6ca01cd1a07667ef599e74b61b37d6262556a6a18ef7032b74",
+    "benchmarks/fogitos_v3_release/probe.py": "749f82e052d245c8c14169658caa21b114c1fdc427339470071c3d953d4daf35",
+    "benchmarks/fogitos_v3_release/smoke.py": "f5e62376b0e775a5c6de6debd918a7bab2a767dd85a1f4531680c3f369fe8577",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/misty_bounded/adapter.py": "ddf07444b07318c080f68bfc1de409be84ed632ad2dad9562d4001653a33329b",
+    "benchmarks/misty_guarded/adapter.py": "e3100df23a17d937c753e922a9f3366a4a8cb9088ed57b1663439c054d735978",
+    "benchmarks/misty_scheduled/adapter.py": "ea1bc064fab8ec5cd4383b5feeadffee42f92ee245eef088bbb02592334a8e69",
+    "benchmarks/misty_uci/adapter.py": "258c8a1b486301515e32638668075c019a3cea66cc9c02ce14969ba4c953b99e",
+    "benchmarks/misty_king_guard/adapter.py": "d0a72ac100a649970a13a437fe7002fcc0fda92ae459a7226c1fb8d993ddf558",
+    "benchmarks/misty_deadline_contract/adapter.py": "9e7f3b708e4d79962587faae7320a3a447f47f60e596b3ac21e772d97ab371d9",
+    "benchmarks/fogitos_v4_release/study.py": "31e75ebf445f0073a812b0bea1ca79ba586c8c7f8df7b5b87e7dcb3f08a1953d",
+    "benchmarks/fogitos_v4_release/smoke.py": "2a13f15df7363f1b5762f4a65850ca998a8602712edcf95f9a88c72c79087451"
+  },
+  "localRegression": "results/macos-fogitos-ep-repair-2026-11-05-v1-checks.json",
+  "hostAdmission": {
+    "sampleSeconds": 20,
+    "consecutiveSamples": 3,
+    "maximumLoadPerLogicalCPU": 0.75,
+    "maximumCpuPressureAvg10": 10.0,
+    "maximumMemoryFullAvg10": 0.5,
+    "minimumPinnedIdleFraction": 0.0,
+    "maximumWaitPerGateSeconds": 900,
+    "maximumTotalWaitSeconds": 10800
+  }
+}

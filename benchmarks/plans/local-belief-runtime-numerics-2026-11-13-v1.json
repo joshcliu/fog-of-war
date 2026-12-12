@@ -1,0 +1,55 @@
+{
+  "id": "local-belief-runtime-numerics-2026-11-13-v1",
+  "registeredAt": "2026-11-13T12:29:54.919490+00:00",
+  "runner": "benchmarks/belief_runtime/numerics.py",
+  "output": "results/local-belief-runtime-numerics-2026-11-13-v1",
+  "hypothesis": "Determine whether the local BLAS warnings can occur for finite bounded matrix products without Torch. Compare every result to independent float64 scalar-contraction sums. This is runtime diagnosis, not a rerun of model or strength experiments.",
+  "seed": 101190101,
+  "repeats": 10,
+  "shapes": [
+    [
+      64,
+      288,
+      16
+    ],
+    [
+      64,
+      144,
+      16
+    ],
+    [
+      1,
+      1024,
+      64
+    ],
+    [
+      256,
+      96,
+      192
+    ],
+    [
+      256,
+      64,
+      192
+    ],
+    [
+      256,
+      64,
+      7
+    ]
+  ],
+  "tolerance": 0.0002,
+  "resources": {
+    "host": "local",
+    "threads": 1,
+    "device": "cpu",
+    "computeLock": "results/.compute-slot.lock"
+  },
+  "gate": "All bounded products finite and within2e-4ofindependentfloat64reference. Record every warning by implementation and memory layout. Do not suppress warning categories or change runtime from this diagnostic.",
+  "stoppingRule": "Preserve outputs; no trained weights, fixtures, model accuracy or playing policy used.",
+  "hashes": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/belief_runtime/numerics.py": "25a5d1c75fc1da559bf34a9321465b57fbe1b01144196c7fd8163b8aecc5aeae",
+    "research/belief_runtime.py": "6be531321f84acb624a5abe6f16e44b96de59883fa93fdc2424fa3538b05f22a"
+  }
+}

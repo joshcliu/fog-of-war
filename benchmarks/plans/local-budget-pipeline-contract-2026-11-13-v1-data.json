@@ -1,0 +1,231 @@
+{
+  "scope": "development-only-original-training-families",
+  "source": "results/sketch5-inventory-learning-2026-11-13-v1/data-index.json",
+  "sourceSha256": "dd9161e94a608dd019fc7b2c05ada69be924e748b0bfa2f68a15a20e926b43ae",
+  "games": [
+    {
+      "id": "3d02fobv",
+      "group": "3d02fobv",
+      "split": "fit",
+      "source": "data/public-top20-2026-11-12-v1/replays/3d02fobv.json",
+      "sourceSha256": "96aa7add4041ee1537d1c9cb3061fd50d5780ef61647dbf2d6a33945ee7ef895",
+      "streams": [
+        {
+          "side": "white",
+          "path": "results/sketch5-inventory-learning-2026-11-13-v1/data/3d02fobv-white.npz",
+          "sha256": "668822912a1d4e449c26f6eaf451521a472af5bff4b156edc6944cf61f2618e7",
+          "events": 88,
+          "rules": {
+            "plies": 88,
+            "termination": "natural",
+            "reason": "King capturable",
+            "summedChargedSeconds": 380.6403260000001,
+            "maximumMoveSeconds": 6.331322
+          },
+          "decisions": 44,
+          "privateRedactionPassed": true,
+          "futurePrefixPassed": true,
+          "refereeUsedOnlyForAuditAndTargets": true,
+          "typedCaptureRedactionPassed": true,
+          "typedCapturePrefixPassed": true,
+          "independentCaptureLedgerPassed": true,
+          "allActualTargetsAdmitted": true,
+          "maskedChoicesRemoved": 621
+        },
+        {
+          "side": "black",
+          "path": "results/sketch5-inventory-learning-2026-11-13-v1/data/3d02fobv-black.npz",
+          "sha256": "d8b0f6a1d283d072b2848cfc89dea78f964fa0d738472119b9a13613984c0225",
+          "events": 88,
+          "rules": {
+            "plies": 88,
+            "termination": "natural",
+            "reason": "King capturable",
+            "summedChargedSeconds": 380.6403260000001,
+            "maximumMoveSeconds": 6.331322
+          },
+          "decisions": 44,
+          "privateRedactionPassed": true,
+          "futurePrefixPassed": true,
+          "refereeUsedOnlyForAuditAndTargets": true,
+          "typedCaptureRedactionPassed": true,
+          "typedCapturePrefixPassed": true,
+          "independentCaptureLedgerPassed": true,
+          "allActualTargetsAdmitted": true,
+          "maskedChoicesRemoved": 564
+        }
+      ],
+      "usable": true,
+      "postOpeningEligible": true,
+      "originalSplit": "train"
+    },
+    {
+      "id": "4jeva7dj",
+      "group": "4jeva7dj",
+      "split": "fit",
+      "source": "data/public-top20-2026-11-12-v1/replays/4jeva7dj.json",
+      "sourceSha256": "c953b1014b12f6cef3de6e2d6f85605a74a71a59dd3df89115fb0740ae46b6ed",
+      "streams": [
+        {
+          "side": "white",
+          "path": "results/sketch5-inventory-learning-2026-11-13-v1/data/4jeva7dj-white.npz",
+          "sha256": "b8e393d5f4d60697d43dfbb2270fb9c6000296010514a903c220c9481ce80ce3",
+          "events": 47,
+          "rules": {
+            "plies": 47,
+            "termination": "natural",
+            "reason": "King capturable",
+            "summedChargedSeconds": 221.80868500000003,
+            "maximumMoveSeconds": 10.002017999999993
+          },
+          "decisions": 24,
+          "privateRedactionPassed": true,
+          "futurePrefixPassed": true,
+          "refereeUsedOnlyForAuditAndTargets": true,
+          "typedCaptureRedactionPassed": true,
+          "typedCapturePrefixPassed": true,
+          "independentCaptureLedgerPassed": true,
+          "allActualTargetsAdmitted": true,
+          "maskedChoicesRemoved": 359
+        },
+        {
+          "side": "black",
+          "path": "results/sketch5-inventory-learning-2026-11-13-v1/data/4jeva7dj-black.npz",
+          "sha256": "1d1c46db9f7a2f06b39209b952a5d55279ab54d0f6e09697e03a8ed6226a52a0",
+          "events": 47,
+          "rules": {
+            "plies": 47,
+            "termination": "natural",
+            "reason": "King capturable",
+            "summedChargedSeconds": 221.80868500000003,
+            "maximumMoveSeconds": 10.002017999999993
+          },
+          "decisions": 23,
+          "privateRedactionPassed": true,
+          "futurePrefixPassed": true,
+          "refereeUsedOnlyForAuditAndTargets": true,
+          "typedCaptureRedactionPassed": true,
+          "typedCapturePrefixPassed": true,
+          "independentCaptureLedgerPassed": true,
+          "allActualTargetsAdmitted": true,
+          "maskedChoicesRemoved": 502
+        }
+      ],
+      "usable": true,
+      "postOpeningEligible": true,
+      "originalSplit": "train"
+    },
+    {
+      "id": "8f7h2cmf",
+      "group": "8f7h2cmf",
+      "split": "development",
+      "source": "data/public-top20-2026-11-12-v1/replays/8f7h2cmf.json",
+      "sourceSha256": "2e0d366bfa5974290459dcb39186bb53b439173a86d963e8a79a767c56524dd5",
+      "streams": [
+        {
+          "side": "white",
+          "path": "results/sketch5-inventory-learning-2026-11-13-v1/data/8f7h2cmf-white.npz",
+          "sha256": "97ced4881cdbcdaf56e219f8cc2213053dcffe81d181d3175f2b11f39180f1a4",
+          "events": 105,
+          "rules": {
+            "plies": 105,
+            "termination": "natural",
+            "reason": "Threefold repetition",
+            "summedChargedSeconds": 494.1185599999999,
+            "maximumMoveSeconds": 8.00791700000002
+          },
+          "decisions": 53,
+          "privateRedactionPassed": true,
+          "futurePrefixPassed": true,
+          "refereeUsedOnlyForAuditAndTargets": true,
+          "typedCaptureRedactionPassed": true,
+          "typedCapturePrefixPassed": true,
+          "independentCaptureLedgerPassed": true,
+          "allActualTargetsAdmitted": true,
+          "maskedChoicesRemoved": 752
+        },
+        {
+          "side": "black",
+          "path": "results/sketch5-inventory-learning-2026-11-13-v1/data/8f7h2cmf-black.npz",
+          "sha256": "102ef05f44371aeac9d9dc15ad2e250a366824fe99f698d2bf0aa5fcf73548c3",
+          "events": 105,
+          "rules": {
+            "plies": 105,
+            "termination": "natural",
+            "reason": "Threefold repetition",
+            "summedChargedSeconds": 494.1185599999999,
+            "maximumMoveSeconds": 8.00791700000002
+          },
+          "decisions": 52,
+          "privateRedactionPassed": true,
+          "futurePrefixPassed": true,
+          "refereeUsedOnlyForAuditAndTargets": true,
+          "typedCaptureRedactionPassed": true,
+          "typedCapturePrefixPassed": true,
+          "independentCaptureLedgerPassed": true,
+          "allActualTargetsAdmitted": true,
+          "maskedChoicesRemoved": 842
+        }
+      ],
+      "usable": true,
+      "postOpeningEligible": true,
+      "originalSplit": "train"
+    },
+    {
+      "id": "9dc1vj9u",
+      "group": "9dc1vj9u",
+      "split": "development",
+      "source": "data/public-top20-2026-11-12-v1/replays/9dc1vj9u.json",
+      "sourceSha256": "8a8d28da6228f845a81fa2af094c338ff2605cee0afa4905970994a45c414d8d",
+      "streams": [
+        {
+          "side": "white",
+          "path": "results/sketch5-inventory-learning-2026-11-13-v1/data/9dc1vj9u-white.npz",
+          "sha256": "4bd616157b13f0ca8773c792162735337d688a512fefbe3451a3fe81cad21d49",
+          "events": 104,
+          "rules": {
+            "plies": 104,
+            "termination": "natural",
+            "reason": "King capturable",
+            "summedChargedSeconds": 439.65898699999985,
+            "maximumMoveSeconds": 8.107891999999993
+          },
+          "decisions": 52,
+          "privateRedactionPassed": true,
+          "futurePrefixPassed": true,
+          "refereeUsedOnlyForAuditAndTargets": true,
+          "typedCaptureRedactionPassed": true,
+          "typedCapturePrefixPassed": true,
+          "independentCaptureLedgerPassed": true,
+          "allActualTargetsAdmitted": true,
+          "maskedChoicesRemoved": 373
+        },
+        {
+          "side": "black",
+          "path": "results/sketch5-inventory-learning-2026-11-13-v1/data/9dc1vj9u-black.npz",
+          "sha256": "51f8ea69e8a755f25221b65676d1de352698f7c06aecfa1e196f76d445dd8d06",
+          "events": 104,
+          "rules": {
+            "plies": 104,
+            "termination": "natural",
+            "reason": "King capturable",
+            "summedChargedSeconds": 439.65898699999985,
+            "maximumMoveSeconds": 8.107891999999993
+          },
+          "decisions": 52,
+          "privateRedactionPassed": true,
+          "futurePrefixPassed": true,
+          "refereeUsedOnlyForAuditAndTargets": true,
+          "typedCaptureRedactionPassed": true,
+          "typedCapturePrefixPassed": true,
+          "independentCaptureLedgerPassed": true,
+          "allActualTargetsAdmitted": true,
+          "maskedChoicesRemoved": 802
+        }
+      ],
+      "usable": true,
+      "postOpeningEligible": true,
+      "originalSplit": "train"
+    }
+  ]
+}

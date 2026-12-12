@@ -1,0 +1,188 @@
+{
+  "id": "sketch5-v5-belief-replay-cost-2026-11-19-v1",
+  "output": "results/sketch5-v5-belief-replay-cost-2026-11-19-v1",
+  "resources": {
+    "maximumWorkers": 11,
+    "reserveGiB": 32,
+    "rssGateGiB": 8,
+    "placementSampleSeconds": 1
+  },
+  "cases": [
+    {
+      "seed": 1798511020,
+      "side": "white",
+      "path": "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511020/branch-1.json.gz",
+      "expectedSuffix": 24,
+      "reason": "Native belief: empty",
+      "mode": "recover",
+      "nativeSeed": 1798511020,
+      "order": [
+        "original"
+      ]
+    },
+    {
+      "seed": 1798511041,
+      "side": "black",
+      "path": "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511041/branch-1.json.gz",
+      "expectedSuffix": 12,
+      "reason": "Native belief: empty",
+      "mode": "recover",
+      "nativeSeed": 1799511041,
+      "order": [
+        "original"
+      ]
+    },
+    {
+      "seed": 1798511078,
+      "side": "white",
+      "path": "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511078/branch-1.json.gz",
+      "expectedSuffix": 18,
+      "reason": "Native belief: empty",
+      "mode": "recover",
+      "nativeSeed": 1798511078,
+      "order": [
+        "original"
+      ]
+    },
+    {
+      "seed": 1798531050,
+      "side": "black",
+      "path": "results/sketch5-v5-deep-reserve-2026-11-19-v1/match/1798531050-black/replay.json.gz",
+      "trace": "results/sketch5-v5-deep-reserve-2026-11-19-v1/match/1798531050-black/black.jsonl.gz",
+      "expectedSuffix": 21,
+      "reason": "Bot exited",
+      "mode": "recover",
+      "nativeSeed": 1798531050,
+      "order": [
+        "original"
+      ]
+    },
+    {
+      "seed": 1798511008,
+      "side": "black",
+      "path": "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511008/branch-0.json.gz",
+      "nativeSeed": 1799511008,
+      "reason": "Time forfeit",
+      "mode": "clock",
+      "order": [
+        "original",
+        "cheap-first"
+      ]
+    },
+    {
+      "seed": 1798511018,
+      "side": "black",
+      "path": "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511018/branch-0.json.gz",
+      "nativeSeed": 1799511018,
+      "reason": "Time forfeit",
+      "mode": "clock",
+      "order": [
+        "cheap-first",
+        "original"
+      ]
+    },
+    {
+      "seed": 1798511019,
+      "side": "white",
+      "path": "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511019/branch-0.json.gz",
+      "nativeSeed": 1798511019,
+      "reason": "Time forfeit",
+      "mode": "clock",
+      "order": [
+        "original",
+        "cheap-first"
+      ]
+    },
+    {
+      "seed": 1798511039,
+      "side": "black",
+      "path": "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511039/branch-0.json.gz",
+      "nativeSeed": 1799511039,
+      "reason": "Time forfeit",
+      "mode": "clock",
+      "order": [
+        "cheap-first",
+        "original"
+      ]
+    },
+    {
+      "seed": 1798511072,
+      "side": "white",
+      "path": "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511072/branch-1.json.gz",
+      "nativeSeed": 1798511072,
+      "reason": "Time forfeit",
+      "mode": "clock",
+      "order": [
+        "original",
+        "cheap-first"
+      ]
+    },
+    {
+      "seed": 1798511076,
+      "side": "white",
+      "path": "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511076/branch-1.json.gz",
+      "nativeSeed": 1798511076,
+      "reason": "Time forfeit",
+      "mode": "clock",
+      "order": [
+        "cheap-first",
+        "original"
+      ]
+    },
+    {
+      "seed": 1798511093,
+      "side": "black",
+      "path": "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511093/branch-0.json.gz",
+      "nativeSeed": 1799511093,
+      "reason": "Time forfeit",
+      "mode": "clock",
+      "order": [
+        "original",
+        "cheap-first"
+      ]
+    }
+  ],
+  "hashes": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/resources.py": "5170949181b74fc761a7790b0921b4359bdd6a5c826c7091d841c83bd5f7e334",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/guard_monotonic_games/run.py": "14720a68ffff88f40b0f199d10307cedf2fc679713774e86e626b91e0ca1b798",
+    "benchmarks/misty_capacity_early/terminal_review.py": "7e1fae68e1e20c64255e5d885b1e46208466703b7d368ce49f3f5f5b9869bb8e",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "8cf05519572bfa83ee92d0f5526991dabeddbead821e38961ff578911f86df6a",
+    "benchmarks/misty_rules_baselines/turn_isolation.py": "5b6493429af9657dd1d338585839aba6d187110a0b3f7fba1bf87709af4514c0",
+    "benchmarks/paper_clock/package.py": "e9c8dac387ba090ca4d666f441e30289188bcef4c34117e9d9823d6cdbd0162e",
+    "benchmarks/paper_clock/study.py": "7eebd9cb237d2254278d79dbbb0d5fc6c22c298b74d34de71729311d693a19ff",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/misty_thp/launch.py": "0b23eca5763ffe0f8e3f1cf2e25b925b3aa982a0a8e64998f00096789bb3e3b3",
+    "benchmarks/obscuro_factorial/study.py": "8633d4678b4bc2c71e484f5ed2265cf0518d5ea67f240a1087b1243b607d67df",
+    "vendor/mit-starter/baseline.py": "b2b9bfcde789a7c8bd86badd2c0c34d7cc243a8df1a1d75276acabd569498c3d",
+    "benchmarks/obscuro_transfer/study.py": "8a80bba987ef34c57c7994f7b9f8876e6667eed7099dc28903b2c4b773ddc196",
+    "benchmarks/obscuro_retention/study.py": "85f88d7cd93eee88ffbfc01b45264cf092e2687481b3de9da27ab0e024a47ffa",
+    "benchmarks/deep_clocked_overflow/deep.hpp": "2c6b08c8851bc457ac9b41640a6bd1f0e034207dcf1e549da9fdccac9bce382d",
+    "native/belief.cpp": "e86f193d5a10ea86e1bc485b932da3024df7881a9ee074ad6749c188959b21a4",
+    "benchmarks/belief_replay_cost/probe.cpp": "24e68932c9502c7d0cd831c49820ff234e4ced55a2b3c15ef6f0ad50cdba4f31",
+    "benchmarks/belief_replay_cost/study.py": "f398a67fcf36df926b2b46244588bd75f7ea8152537005e351d9ccc78d861335"
+  },
+  "remoteHashes": {
+    "results/sketch5-v5-deep-reserve-2026-11-19-v1/match/1798531050-black/black.jsonl.gz": "cc5b24ef5fe27ce7ecad636bee0915cbb13e1d16481e58e1c340e6160a8e229a",
+    "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511020/branch-1.json.gz": "39bbd70daf67031e951b1afad74a2e33430fc36ccfb38fb490ff1328b7ea04f9",
+    "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511041/branch-1.json.gz": "4222d54561311649ef7f3346aa61eda2ac1c06c6f2df31dcfe554c5c5d461ed8",
+    "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511078/branch-1.json.gz": "f9ad719ef7291ca20859b89cc4fef26d4a00a465f8357cf53badb7c26d172094",
+    "results/sketch5-v5-deep-reserve-2026-11-19-v1/match/1798531050-black/replay.json.gz": "43d8dcd0a6c4e98a2510fff8aa7f5b780620ccf7b51b426d00f0a0fbbe65a117",
+    "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511008/branch-0.json.gz": "bb2e242b7eede9d6e666195516eff52bfa4a7343ddce797dcb07f7c9e9739476",
+    "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511018/branch-0.json.gz": "e712b00d7f71af4cccf52b52ab29558f66ab3fe5e8cdd5a2a8ed1055b810cfa4",
+    "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511019/branch-0.json.gz": "db4582a6d83119d8d3c03286ca3285eccbb27cbde9a15810db00a5674c7ca265",
+    "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511039/branch-0.json.gz": "3a2404bf26ee8bf23ab8248bd1b861e399a74905e705e70c9ef2c42ecbc41c7e",
+    "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511072/branch-1.json.gz": "aefc3f2080f3f8c73247c47b96d5dc3ff24cadb18ecdbe05280c5e86aaa6d008",
+    "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511076/branch-1.json.gz": "597eedfce79f7aae323048be260941a4064d3aede7de61a4d33f600d5ff9f0db",
+    "results/sketch5-obscuro-overflow-fork-2026-11-19-v2/origins/1798511093/branch-0.json.gz": "ff1fc347c9c767a2255c7b6dbbf90ffe238027740538c78d4def882c2b40eebc"
+  },
+  "design": {
+    "recovery": "All four recorded actual empty decisions previously failed after testing 32768 spare parents. Save the input to the most recent overflow and its exact observation, phase and salt. Regenerate the first 524288 and verify the original ordered 262144 digest. Split only the following 262144 across four disjoint shards. Each follows the entire private suffix with qualified depth-first rules, 90s diagnostic cutoff, up to 16 endpoints per shard. Record refill CPU cost separately. No retries, public boards, search or playing games.",
+    "clock": "All seven original submitted-width time forfeits from the 96-origin census. On private recorded histories compare frozen belief predicates to cheap piece-mask rejection before the king-safety and visibility checks. Same compiler flags and lane within case, alternating execution order. Compare counts, overflow history, generated children, terminal error and final ordered board digest. Report final-turn update time, bank and ratio. No Stockfish, move publication or new games; elapsed below bank is necessary but insufficient to save a move. Shared timing and single runs are exploratory. No promotion."
+  }
+}

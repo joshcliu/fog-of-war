@@ -1,0 +1,9 @@
+{
+  "id": "private-context-opponent-2026-11-16-v1",
+  "parent": "results/local-native-persistent-opponent-2026-11-16-v1/odds.json",
+  "families": "results/local-population-rollout-policies-2026-11-16-v1/families.json",
+  "hypothesis": "A deployable response model must know what position the simulated defender actually sees. Learn a single shared action-scoring head from only the acting seat's observations and legal menu. Compare with identical frozen from/to odds. No opponent identity, referee truth, search scores, game results or candidate moves are inputs.",
+  "model": "One additive logit for each category in a 3x3 patch around departure and arrival. Categories use moving own piece, source/target anchor, offset, and relative visible piece or fog, empty or offboard. Canonicalize black ranks and colors. Freeze from/to logits as an offset. L2 penalty 4 per coefficient in summed legal-menu log loss, full-batch L-BFGS max 100. Normalize over the legal menu with the same 5% uniform floor. One fit, no grid. Cache a single probability vector per unique defender information set when porting.",
+  "development": "Same 346 archival training and 88 disjoint test games as the small endpoint-only model. Count all post-opening actions with authentic protocol/legal reconstruction. The 88 games are reused as development evidence. Before examining any measured gains require lower mean game-balanced log loss on every style and at least 0.2 nats lower on average across styles. Require invariant probabilities for an identical private observation and menu. Zero-strength claim. Save the parameter and code hashes for a future independent playing validation. A subsequent fixed-work search-context integration requires a separate protocol and stage.",
+  "output": "results/local-private-context-opponent-2026-11-16-v1"
+}

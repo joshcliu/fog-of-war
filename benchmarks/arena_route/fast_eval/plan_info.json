@@ -1,0 +1,27 @@
+{
+  "id": "arena-route-asymmetric-info-2026-11-28-v1",
+  "registeredAt": "2026-11-28",
+  "question": "Does preferring moves that let us see more squares, or that show the opponent fewer of our pieces, score more points against submitted v7?",
+  "rationale": "Owner's direction: seek positions with asymmetric information, giving us information and denying it to the opponent, which should also strain the board tracking of Obscuro-based bots. Evidence from today's games: with material level at ply 24, the side that saw at least three more squares over plies 10-24 scored 64-66% and the side that saw three fewer about 39% (1,139 games). Plain v7 lost at once to 15% of unseen king attacks while tracking under 100 boards and 52% at 10k-1M; it tracked five to eight times more boards when it saw none of our pieces than when it saw two or more. Both are associations and the term sizes are guesses.",
+  "intervention": "Same binary in all arms (v7-fast2). Base: one-pass engine evaluation and the own-king risk term. see adds 0.02 per square we would see after the move; hide subtracts 0.03 per piece of ours the opponent would see after the move; both are measured over compatible boards, relative to the searched move, on own moves 1-40.",
+  "releaseSha256": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/v7-fast2",
+  "arms": {
+    "base": {"env": {"FOW_EVAL_COMMAND": "evalmoves", "FOW_LAYER": "1", "FOW_LAYER_KING": "1", "FOW_LAYER_ATTACK": "0"}},
+    "see": {"env": {"FOW_EVAL_COMMAND": "evalmoves", "FOW_LAYER": "1", "FOW_LAYER_KING": "1", "FOW_LAYER_ATTACK": "0", "FOW_LAYER_SEE": "0.02", "FOW_LAYER_SEE_TURNS": "40"}},
+    "hide": {"env": {"FOW_EVAL_COMMAND": "evalmoves", "FOW_LAYER": "1", "FOW_LAYER_KING": "1", "FOW_LAYER_ATTACK": "0", "FOW_LAYER_HIDE": "0.03", "FOW_LAYER_HIDE_TURNS": "40"}},
+    "seehide": {"env": {"FOW_EVAL_COMMAND": "evalmoves", "FOW_LAYER": "1", "FOW_LAYER_KING": "1", "FOW_LAYER_ATTACK": "0", "FOW_LAYER_SEE": "0.02", "FOW_LAYER_SEE_TURNS": "40", "FOW_LAYER_HIDE": "0.03", "FOW_LAYER_HIDE_TURNS": "40"}}
+  },
+  "opponent": "The unmodified frozen v7 archive, original binary and engine, in every game.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/v7-stock",
+  "pairsPerArm": 100,
+  "firstSeed": 2712000001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "clock": [180, 2],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores on Sketch5, whole machine when idle.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "stoppingRule": "Play all 800 games; arms interleaved by pair.",
+  "reading": "Compare each arm with base on the same seed pairs. To confirm the terms do what they are meant to, report squares seen by each side over plies 10-40, our pieces visible to the opponent, the opponent's tracked board count by move and how often it overflowed or lost track, and material at plies 24 and 40.",
+  "limits": "No untouched control in this study; base is the reference. This replaces the vision study registered as arena-route-vision-2026-11-28-v1, which was never started."
+}

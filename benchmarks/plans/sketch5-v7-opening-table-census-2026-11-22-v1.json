@@ -1,0 +1,19 @@
+{
+  "id": "sketch5-v7-opening-table-census-2026-11-22-v1",
+  "output": "results/sketch5-v7-opening-table-census-2026-11-22-v1",
+  "release": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258",
+  "compressedV7": 98984307,
+  "expandedV7": 98979449,
+  "native": "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/sources/belief.cpp",
+  "hashes": {
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/sources/belief.cpp": "87f9c4c4e4f82ec7fd057548e509f6cff49bf511e8003453df54595c0e2f7dfa",
+    "benchmarks/v7_opening_tables/census.cpp": "0e30dc22dd6cdbea5972e1facd492eac5e380820dd883b26a4bd184b32f48f13",
+    "benchmarks/v7_opening_tables/study.py": "b67968ec1bd87065873e4006decc70b12aec55f855fabc0072731567c3260cf6",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d"
+  },
+  "start": "After the running open-clock study including its fork experiment. Do not interrupt its job or upload through its source lock.",
+  "question": "How many exact private opening entries, boards and ordered-by-ID memberships fit through the third decision of each seat?",
+  "method": "Enumerate complete legal opening lines through five plies with the submitted v7 rules. Intern complete own moves and private views. Deduplicate full states and sort all memberships. Encode the view and transcript dictionaries, full piece placement, rights, counters, EP, promoted flags and board memberships into a gzipped stream per layer. The group order is a storage format; restoring live ordered native pools is a separate experiment.",
+  "resources": "Three CPU workers within parent compute lock, native C++, no Stockfish, model, GPU or games. No modifications to the incumbent. Separate workspace for table blobs. Local depth-3 contract permitted; Linux produces all six levels. Retain all failed runs.",
+  "admission": "Reproduce independent referee counts and maximum pool sizes at plies 0\u20133, valid gzip, decoded byte counts and complete levels. Compare package budget against 32 MiB incremental compressed and existing 128/512 MiB course limits. This is a storage census. A live bot will also require full archive, corruption tests, ordered transitions, timing and search parity."
+}

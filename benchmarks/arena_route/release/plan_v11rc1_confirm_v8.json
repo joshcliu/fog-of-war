@@ -1,0 +1,28 @@
+{
+  "registeredAt": "2026-11-29",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors. Natural starts. Fresh seeds, used in no earlier study.",
+  "id": "arena-route-v11-rc1-confirmation-vs-v8-2026-11-29-v1",
+  "question": "Fresh-seed check: how does packaged v11-rc1 score against release candidate v8-rc2 at the arena clock?",
+  "rationale": "The owner's v11 milestone: a packaged build that scores at least 60% against submitted v10 with the interval above 50%, and does no worse than v10 against v9-rc3, v8 and v7. In the v11 screen against v10-rc19 (800 games in 16 arms, no failures) the main effects were +5.4 [+1.1, +9.8] points for the attack credit and +4.1 [-2.1, +10.5] for the faster clock; more boards by weight (-7.6), king-risk aversion (-6.4) and a million boards kept (-2.6, with belief updates of up to 145 s a game) stay off. Both gains came from arms that also had aversion or the larger belief on: without those the arm with both changes scored 55% and the arm with neither 55% (50 games each), so against v10 itself this build may be no stronger than v10. Belief repair was not a screen factor; it is added on replay evidence. Here: no worse than v10-rc19, which scored 73.2% [67.5, 78.8] over 200 games with the same settings through the environment.",
+  "intervention": "The packaged release candidate v11-rc1 exactly as it would be uploaded: its launcher's own defaults, no environment overrides. v10-rc19's worker, tables and settings plus: credit for our own unseen king attacks (0.15), the faster clock schedule ((clock - 20) / 14), belief repair when no tracked board fits (FOW_BELIEF_REPAIR=1).",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc1",
+  "arms": {
+    "v11": {
+      "env": {}
+    }
+  },
+  "opponent": "Release candidate v8-rc2 as uploaded by the owner (arena v8).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+  "pairsPerArm": 100,
+  "firstSeed": 2720200001,
+  "stoppingRule": "Play all 200 games.",
+  "reading": "Points with a paired bootstrap interval; wins, draws, losses; failures by side; lowest and final clocks; peak memory; belief-update seconds.",
+  "limits": "The opponent is our own older bot. 200 games resolve about seven points either way."
+}

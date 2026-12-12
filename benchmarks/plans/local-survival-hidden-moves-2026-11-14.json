@@ -1,0 +1,7 @@
+{
+  "input": "results/local-survival-actor-replay-2026-11-14-v1/private-choices.json",
+  "output": "results/survival-last-hidden-move-audit-2026-11-14.json",
+  "question": "On each of the 77 previously sealed two-move choices, how would varying just the last hidden opposing move affect immediate survival?",
+  "method": "Hold the complete preceding game fixed. Enumerate every legal last opposing move including the one played. Keep distinct live referee positions with exactly the same actor private observations and legal menu. Score both sealed choices with the original repetition prefix and official draw rules. Report whether risk ranking can reverse, whether the alternative weakly dominates on this restricted set, and how often any disagreement occurs. Separate the 148-game discovery pool from the 72-game other roster. Retain every qualified parent including singleton sets.",
+  "interpretation": "An incidence and ambiguity check for future simulation data, with no selection from terminal returns. Compatible moves do not have equal likelihood. The opposing player's view, pieces and policy can differ. All earlier hidden moves are held fixed, and continuation after the next move is unevaluated. No scoring hidden positions or assigning posterior weights inside the playing bot."
+}

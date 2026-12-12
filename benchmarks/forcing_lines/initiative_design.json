@@ -1,0 +1,26 @@
+{
+  "id": "sketch5-private-attacking-plans-2026-11-17-v2",
+  "seed": 453117601,
+  "parentPlan": "benchmarks/plans/sketch5-two-check-search-2026-11-17-v1.json",
+  "panels": [
+    [
+      "development",
+      "sketch5-threat-reply-2026-11-16-rc1",
+      "threat"
+    ],
+    [
+      "transfer",
+      "sketch5-live-belief-checkpoint-2026-11-16-rc1-package2",
+      "release"
+    ],
+    [
+      "transfer",
+      "sketch5-search-value-checkpoint-2026-11-16-rc1",
+      "release"
+    ]
+  ],
+  "rationale": "A defensive forecast must guess where an opponent's hidden attackers start. In two replay boards with a real short win we forecasted the correct landing square both times and the exact origin neither time. When Fogitos moves its own attackers it knows their source squares. Test a winning-plan generator that sees only its own observations, legal moves and private worlds. Compare to the move Fogitos played and an independently computed best forcing script beginning with that move.",
+  "method": "Scan all normal-clock population games for each named playing arm, both colors. Examine every logged search/checkpoint decision with a nonempty native root sample and an offered move. At every such turn enumerate all legal first checks and any fixed second check defeating every response in each of the logged boards. Pick script by most supporting worlds, shorter and UCI tie-breaks. Examine the best script beginning with the incumbent move on the identical sample. If the first move differs and the candidate has strictly more discovery witnesses than native, reconstruct the private history at that endpoint and independently draw up to 512 uniform live worlds using the game/ply seed. Score world-specific forced wins even granting the defender full information, and immediate king exposure. Use a new move only if it forces wins on a strict majority of validation worlds, exceeds the best frozen native script's validation count, and immediately exposes our king in no more validation worlds. The candidate may use the second move if legal as a committed script. This audit evaluates that commitment; observed subsequent play is available only for original moves.",
+  "evaluation": "Freeze decisions before loading referee boards or results in postgame scoring. Compare private proposed and actual original first moves against full-information existence of any allowed two-check script starting with each and against the exact script chosen from private inputs. Count missed true opportunities across all eligible turns, including losses and quiet middle positions; separate repeated observations from distinct opening families. Count abstentions and incomplete support. No training. Commission real clocked games if in the separate transfer panel >=4 distinct opening families change a decision, >=2/3 of changed decisions have a fully certified selected script on the replay board, the net change in first moves admitting a forced win is positive, and no newly exposed king. Stop on an integrity failure. Otherwise retain results and do not promote. No counterfactual match points inferred from a certificate. Check all candidate script fields, sample membership, current menus, consistency of observed moves and king-capture/50-move precedence. Unknown pre-root repetition limits full game certainty.",
+  "resourcePolicy": "Sketch5 32 lanes under the compute/source lock; immutable native extension, shadow evaluation from preserved historical private telemetry. Independent Mac parity check; no timed public games, new default or upload."
+}

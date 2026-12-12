@@ -1,0 +1,452 @@
+{
+  "id": "sketch5-public-prior-games-2026-11-12-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-12T09:56:16.385072+00:00",
+  "runner": "benchmarks/public_prior_games/study.py",
+  "output": "results/sketch5-public-prior-games-2026-11-12-v1",
+  "protocol": "docs/public-prior-games-2026-11-12-v1.md",
+  "resourceProfile": "learning-rss-v1",
+  "python": ".build/misty-system-allocator-v1/venv/bin/python",
+  "build": ".build/public-prior-linux-20261112-v2",
+  "buildManifest": "results/sketch5-public-prior-foundation-2026-11-12-v2/build-manifest.json",
+  "qualificationReview": "results/public-prior-foundation-review-2026-11-12-v2.json",
+  "model": "results/sketch5-public-prior-foundation-2026-11-12-v2/current-95110001.json",
+  "modelSha256": "3e8a0d59cc47ea4a7132f7cb8a3ff0a02b849549348e0170285cdc503de06589",
+  "qualifiedNativeSha256": "f56c4d594942e426ad460284a5f6c55c598f7c2c3b48a83cae1d09f6c3dadce9",
+  "mixture": 0.25,
+  "opponent": {
+    "root": "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated",
+    "manifestSha256": "bd87858cf8fe679730386c4d90d2f8c2115d6d1bf76d483fd6a0190351709c8d"
+  },
+  "resources": {
+    "maximumWorkers": 24,
+    "logicalCpusPerLane": 4,
+    "reserveGiB": 32,
+    "rssGateGiB": 8,
+    "aggregateRssGiB": 64,
+    "placementSampleSeconds": 2,
+    "startupSlots": 2,
+    "startupQueueSeconds": 300
+  },
+  "timeControls": {
+    "safety": {
+      "baseSeconds": 30.0,
+      "incrementSeconds": 0.5
+    },
+    "screen": {
+      "baseSeconds": 180.0,
+      "incrementSeconds": 2.0
+    }
+  },
+  "safety": [
+    {
+      "id": "safety-95300001-white",
+      "seed": 95300001,
+      "white": true,
+      "opponent": "uniform"
+    },
+    {
+      "id": "safety-95300001-black",
+      "seed": 95300001,
+      "white": false,
+      "opponent": "uniform"
+    },
+    {
+      "id": "safety-95300002-white",
+      "seed": 95300002,
+      "white": true,
+      "opponent": "uniform"
+    },
+    {
+      "id": "safety-95300002-black",
+      "seed": 95300002,
+      "white": false,
+      "opponent": "uniform"
+    },
+    {
+      "id": "safety-95300003-white",
+      "seed": 95300003,
+      "white": true,
+      "opponent": "uniform"
+    },
+    {
+      "id": "safety-95300003-black",
+      "seed": 95300003,
+      "white": false,
+      "opponent": "uniform"
+    },
+    {
+      "id": "safety-95300004-white",
+      "seed": 95300004,
+      "white": true,
+      "opponent": "uniform"
+    },
+    {
+      "id": "safety-95300004-black",
+      "seed": 95300004,
+      "white": false,
+      "opponent": "uniform"
+    }
+  ],
+  "screen": [
+    {
+      "id": "screen-95310001-white",
+      "seed": 95310001,
+      "white": true,
+      "opponent": "uniform"
+    },
+    {
+      "id": "screen-95310001-black",
+      "seed": 95310001,
+      "white": false,
+      "opponent": "uniform"
+    },
+    {
+      "id": "screen-95320001-white",
+      "seed": 95320001,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95320001-black",
+      "seed": 95320001,
+      "white": false,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95310002-white",
+      "seed": 95310002,
+      "white": true,
+      "opponent": "uniform"
+    },
+    {
+      "id": "screen-95310002-black",
+      "seed": 95310002,
+      "white": false,
+      "opponent": "uniform"
+    },
+    {
+      "id": "screen-95320002-white",
+      "seed": 95320002,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95320002-black",
+      "seed": 95320002,
+      "white": false,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95310003-white",
+      "seed": 95310003,
+      "white": true,
+      "opponent": "uniform"
+    },
+    {
+      "id": "screen-95310003-black",
+      "seed": 95310003,
+      "white": false,
+      "opponent": "uniform"
+    },
+    {
+      "id": "screen-95320003-white",
+      "seed": 95320003,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95320003-black",
+      "seed": 95320003,
+      "white": false,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95310004-white",
+      "seed": 95310004,
+      "white": true,
+      "opponent": "uniform"
+    },
+    {
+      "id": "screen-95310004-black",
+      "seed": 95310004,
+      "white": false,
+      "opponent": "uniform"
+    },
+    {
+      "id": "screen-95320004-white",
+      "seed": 95320004,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95320004-black",
+      "seed": 95320004,
+      "white": false,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95310005-white",
+      "seed": 95310005,
+      "white": true,
+      "opponent": "uniform"
+    },
+    {
+      "id": "screen-95310005-black",
+      "seed": 95310005,
+      "white": false,
+      "opponent": "uniform"
+    },
+    {
+      "id": "screen-95320005-white",
+      "seed": 95320005,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95320005-black",
+      "seed": 95320005,
+      "white": false,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95310006-white",
+      "seed": 95310006,
+      "white": true,
+      "opponent": "uniform"
+    },
+    {
+      "id": "screen-95310006-black",
+      "seed": 95310006,
+      "white": false,
+      "opponent": "uniform"
+    },
+    {
+      "id": "screen-95320006-white",
+      "seed": 95320006,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95320006-black",
+      "seed": 95320006,
+      "white": false,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95310007-white",
+      "seed": 95310007,
+      "white": true,
+      "opponent": "uniform"
+    },
+    {
+      "id": "screen-95310007-black",
+      "seed": 95310007,
+      "white": false,
+      "opponent": "uniform"
+    },
+    {
+      "id": "screen-95320007-white",
+      "seed": 95320007,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95320007-black",
+      "seed": 95320007,
+      "white": false,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95310008-white",
+      "seed": 95310008,
+      "white": true,
+      "opponent": "uniform"
+    },
+    {
+      "id": "screen-95310008-black",
+      "seed": 95310008,
+      "white": false,
+      "opponent": "uniform"
+    },
+    {
+      "id": "screen-95320008-white",
+      "seed": 95320008,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95320008-black",
+      "seed": 95320008,
+      "white": false,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95310009-white",
+      "seed": 95310009,
+      "white": true,
+      "opponent": "uniform"
+    },
+    {
+      "id": "screen-95310009-black",
+      "seed": 95310009,
+      "white": false,
+      "opponent": "uniform"
+    },
+    {
+      "id": "screen-95320009-white",
+      "seed": 95320009,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95320009-black",
+      "seed": 95320009,
+      "white": false,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95310010-white",
+      "seed": 95310010,
+      "white": true,
+      "opponent": "uniform"
+    },
+    {
+      "id": "screen-95310010-black",
+      "seed": 95310010,
+      "white": false,
+      "opponent": "uniform"
+    },
+    {
+      "id": "screen-95320010-white",
+      "seed": 95320010,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95320010-black",
+      "seed": 95320010,
+      "white": false,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95310011-white",
+      "seed": 95310011,
+      "white": true,
+      "opponent": "uniform"
+    },
+    {
+      "id": "screen-95310011-black",
+      "seed": 95310011,
+      "white": false,
+      "opponent": "uniform"
+    },
+    {
+      "id": "screen-95320011-white",
+      "seed": 95320011,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95320011-black",
+      "seed": 95320011,
+      "white": false,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95310012-white",
+      "seed": 95310012,
+      "white": true,
+      "opponent": "uniform"
+    },
+    {
+      "id": "screen-95310012-black",
+      "seed": 95310012,
+      "white": false,
+      "opponent": "uniform"
+    },
+    {
+      "id": "screen-95320012-white",
+      "seed": 95320012,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95320012-black",
+      "seed": 95320012,
+      "white": false,
+      "opponent": "fogitos-v5"
+    }
+  ],
+  "maxPlies": 800,
+  "maxOvershootSeconds": 0.15,
+  "maxTransportGapSeconds": 2.0,
+  "maxGameSeconds": 3600,
+  "wallSeconds": 14400,
+  "minimumPoints": 15,
+  "hashes": {
+    "benchmarks/belief_value/data.py": "29c91cc6d1fe788b2798f50a28368eb8ad40fb53f3b9dcfcd370a2f3d67df2f1",
+    "benchmarks/belief_value/features.py": "59a1945bff21cc2ade67ee5861a207a59a76b107a3ca849bb79a90aeb3c33633",
+    "benchmarks/calibrate_parallel.py": "f07e137b219a6300d6d1626921531ee9b3a63f790deaf20a6c75b93658fd41ee",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/resources.py": "5170949181b74fc761a7790b0921b4359bdd6a5c826c7091d841c83bd5f7e334",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/host_admission.py": "99ad7e527206e86f7747d424453b030547a227c784afb0d7fe679d80e8213e75",
+    "benchmarks/misty_bridge/adapter.py": "48658ebcca06de6ca01cd1a07667ef599e74b61b37d6262556a6a18ef7032b74",
+    "benchmarks/misty_catastrophe_shortcircuit/patch.py": "60ad00438e724e591c7cf916f7eb956433af892d60d6f52166ccef561f0c6de8",
+    "benchmarks/misty_catastrophe_shortcircuit/policy.py": "36ee61493f9404115028dc1426306d427dc0ce2adf889cc7501810dddf76e52d",
+    "benchmarks/misty_deadline_contract/adapter.py": "9e7f3b708e4d79962587faae7320a3a447f47f60e596b3ac21e772d97ab371d9",
+    "benchmarks/misty_fog_rules/repair.py": "e03e662c2889fb1cb1698bf434939c6a4e0190539cce8f5e6ce8f41b441cf9ff",
+    "benchmarks/misty_idle_budget/policy.py": "cdc9a172245ea334788165497fd0b9f3655bb62b62665fd88ddb978506535484",
+    "benchmarks/misty_issue_combination/closed_review.py": "6701526106d7e4e8544855f2330fc67278c71db52de7b59b878bd307eec08f4d",
+    "benchmarks/misty_issue_combination/cohort_selection.py": "038ea74837fcd4454b2a977282875ed6d432c66d251195f5a57075a5d2295dd8",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "a12f21af3cf37c078805480ecddc091e772288074c226f54f41b3b8a2375d747",
+    "benchmarks/misty_issue_combination/remainder.py": "5ea917f41bce35966feb1aee2b22ef450902f29edd363ffef3b4bd78be8775ae",
+    "benchmarks/misty_resolve_throughout/configuration.py": "26ce922329b5a082466e6f2612a8ecaa9a3d7b205f6950c91fd7f6dc11e6dc6b",
+    "benchmarks/misty_rules_baselines/turn_isolation.py": "5b6493429af9657dd1d338585839aba6d187110a0b3f7fba1bf87709af4514c0",
+    "benchmarks/misty_soft_selection/guard_contract.py": "d01cfd33de9b33be5d3a1ecf2e483ae36525eef93d1723dd9e4b2bb6649d7eda",
+    "benchmarks/misty_soft_selection/startup_contract.py": "086b79d8c3b1d5881995d9de5f5f159e6c2cde61e891f156116547b1939d1425",
+    "benchmarks/misty_tactical_refresh/decision_review.py": "4df7a772250837691b321d946199ded779f8d8213e4437f666934df06474ae31",
+    "benchmarks/misty_tactical_refresh/game_review.py": "f26111e53678c5b2124cd17e69c315fbada92cb18e73e819aae43cf7b612ed78",
+    "benchmarks/misty_tactical_refresh/private_safety_review.py": "da510e45e395194dccfaa1ccd1b19a10fa594db4fcf2cbf2bc861c7e182930fd",
+    "benchmarks/misty_thp/launch.py": "0b23eca5763ffe0f8e3f1cf2e25b925b3aa982a0a8e64998f00096789bb3e3b3",
+    "benchmarks/misty_v1_opponents/decision_contract.py": "c9fc04f19e6a78c7b6f5bb5e2c82102e0e45629e4961d0bd389637467931920c",
+    "benchmarks/misty_v1_opponents/match.py": "bc7f23cbf5838e3e9bdfc054b4d232232827424fb380d606def66dc8135dfef6",
+    "benchmarks/misty_v1_opponents/preflight.py": "2bb0c78dfae6ed8ecdce08f8d71155167f49f340216d5ff7866c62097380286b",
+    "benchmarks/misty_v1_opponents/study.py": "e4b7c42fc0197d3ac28bb61c8cf810301ebb3a7002eee65449d51c50781d60be",
+    "benchmarks/misty_validation/contracts.py": "5d0412085076fd44de817fa47b4ac4ade96e10f22701d406b0a04e3d7bd21e4b",
+    "benchmarks/public_policy/learning_data.py": "841c33f58548c1939b2444981b4eadd215af433e82dede768eb52a21c538742c",
+    "benchmarks/public_policy/private_stream.py": "7095cbb3627f91dbcc5ab57d6c30085cd85d4a4604115b8efd82baea659b1a8c",
+    "benchmarks/public_prior/inference.py": "0a71cbe0e43cdd3bccdee6e7eb6a786f06e471cf21ece938b331816e8e963ba5",
+    "benchmarks/public_prior_games/audit.py": "77fc3b0b5432fbca40de2c417a0db12694846c3fdc1f087c13bd7be1aa5f2333",
+    "benchmarks/public_prior_games/controller.py": "443939b3de4955a3d3a711e1c4229e5b6ab9f6ebe44c5236ff8ad1633e812e29",
+    "benchmarks/public_prior_games/match.py": "98560652191c30f605aa1c43d206b5afd78d89fb6eb59fb6679b0753b1a8d64f",
+    "benchmarks/public_prior_games/register.py": "2f36da29d000dc0774116823a158f0de83b0a5fe4f2bc9a5337e2b7fad394e2d",
+    "benchmarks/public_prior_games/run.py": "14720a68ffff88f40b0f199d10307cedf2fc679713774e86e626b91e0ca1b798",
+    "benchmarks/public_prior_games/study.py": "8b7f8c0ab1d61386744d720363ec63d3a5c5637c11cab5a2cd66885d34d5259a",
+    "benchmarks/public_prior_games/wire.py": "765f812bf3303a260ad8c49df109a9194ad653f4b4bd85d0c19d963847d98e9c",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "benchmarks/run_misty_resolve_confirmation_thp.py": "7b85262df3c31c220e477ebf107e34efaccbb15e8a07098d318d647fbe388e34",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/sketch5_tree_reuse.py": "ab6d08439600861b30e3013492122011a4e9ffd655deb32735eb284771aec357",
+    "benchmarks/three_bot_comparison/match.py": "7adaf33d78546f1d56cd988e7d14108dc7fb6986f17ef2cb76dd6351c35330f8",
+    "docs/public-prior-games-2026-11-12-v1.md": "b49a93bbccbfb3c4d41b13de8d163b6bc7373e06a358e79f43c192d34392a2a9",
+    "results/public-prior-foundation-review-2026-11-12-v2.json": "6cf4abcb981d854287b87bad265f419e8efa3de49edb0de74ed070e5aef18fdb",
+    "results/sketch5-public-prior-foundation-2026-11-12-v2/build-manifest.json": "40ea7beec8cbb3483dc19f5de4cb158ee7c066cce584ea25860339991b0af2de",
+    "results/sketch5-public-prior-foundation-2026-11-12-v2/conversion.json": "6671d87f1f4c13b3d753c852751a632f0f5181b22f50b1c07b20a18e01193706",
+    "results/sketch5-public-prior-foundation-2026-11-12-v2/gate.json": "3255902647b39448574806b33ea3524de8aa3834edde4aa90ef6e7b385ded894",
+    "scripts/learning/prior_games_worker.py": "a6aa027e23963cba3cf4bcd90c18f68cdc8209f4f82623cb0eee7ad617cede22",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/remote_prior_games.py": "631f3d18343034ae21a5a5dc5c753040720bb5949c16114a53e9d2b3d917db71",
+    "scripts/remote_prior_games_status.py": "f8aeb041925645add72b4b6a2fd8af4ce05e8b3875df7fb6e6c2d4ab26e4459c",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a"
+  },
+  "remoteHashes": {
+    "results/sketch5-public-prior-foundation-2026-11-12-v2/current-95110001.json": "3e8a0d59cc47ea4a7132f7cb8a3ff0a02b849549348e0170285cdc503de06589",
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated/package-manifest.json": "bd87858cf8fe679730386c4d90d2f8c2115d6d1bf76d483fd6a0190351709c8d"
+  },
+  "automaticConfirmation": false,
+  "defaultChanged": false,
+  "arenaUpload": false
+}

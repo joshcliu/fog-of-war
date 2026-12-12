@@ -1,0 +1,11 @@
+{
+  "id": "local-packed-world-attacks-2026-11-18-v1",
+  "crate": "results/sketch5-fast-material-games-2026-11-18-v1/release/package/sources/misty/fow_rust",
+  "bounded": "b2c040e7a8fdab0dd5afba4b3b71a04fc29edf06ab8a15f79802f37f38e36401",
+  "lib": "e0c4d6e0a58e8f4ca093039a72344e63e952e0bceaf5f8fcbcf86d65548e0d69",
+  "parent": "results/local-all-world-attacks-2026-11-18-v1",
+  "source": "results/sketch5-full-belief-tactical-coverage-2026-11-18-v1",
+  "hypothesis": "Transposing the current retained Rust output directly avoids the time to serialize every possible board. Preserve board identity, all input state, and the already verified queries. No game policy changes.",
+  "selection": "All 94 nonempty saved pools and their full private legal menus. Reconstruct a BoundedBelief once outside both timed paths. Verify its native cardinality against input. Compare against get_by_index over that same object, including full FEN export and parsing; alternate method order. Report cold index creation and all queries by size. Check stale generation, endpoint, transfer, empty and expired time. Deadline returns no partial index.",
+  "gate": "Require byte-equivalent bit planes, own pieces and side, exact attack count equivalence for every move, unchanged native state, and median end-to-end speedup >=2 on the 8192..65536 group, with p95 direct total <=250 ms there. Time both paths on Mac. Linux deployment and action-value improvement would each require a separate test."
+}

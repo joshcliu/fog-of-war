@@ -1,0 +1,48 @@
+{
+  "registeredAt": "2026-11-29",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+  "id": "arena-route-unpredict-screen-2026-11-29-v1",
+  "question": "Against submitted v10 (v10-rc19): does playing the least predictable of the moves the search mixes over add points, at two strengths, on top of engine values in the belief with doubled terms?",
+  "rationale": "The owner's goal is a v11 candidate that scores 60% comfortably against v10 and beats v10's results against v9 and v8. Engine values alone did not get there: v11-rc7 stood at 50.0% [44.0, 56.2] against v10 after 148 of 400 games when its confirmation was stopped (62.0% of 54 against v9-rc3, 74.1% of 81 against v8), after 60.0% over 95 games in two screens. Belief failures decide games between these bots: a candidate that has no compatible board left loses (0 of 39 before repair), and v10 keeps the true board among its 256 heaviest on only 69% of turns against its own kind. v10 weighs boards by how likely our moves were under the move table and book, and v8 to v10 by the engine's plausibility of them; our own moves are predicted 1.6 to 1.9 times better than even by that model. U plays, among the moves that hold at least half (or a quarter) of the largest share of the search's own averaged strategy and are valued within 0.02 (0.03), the one the same public model finds least likely on our eight heaviest boards, when it is at most 0.7 (0.8) times as likely as the chosen move and no likelier to lose the king at once. The search already treats those moves as interchangeable, so the cost should be small; the gain is the opponent's belief losing the true board more often. The engine terms are doubled in every arm: against our own bots that puts the true board among the 256 heaviest on 80.3% of turns instead of 77.4%, and on held-out arena games it changes nothing (82.6% against 82.4%).",
+  "intervention": "Same package in every arm: release/v11-rc8 (worker fast50; launcher defaults as v11-rc2, that is v10-rc19 plus belief repair). E2: FOW_ENGINE_TOP=2000 with the engine terms doubled. E2U: E2 plus FOW_UNPREDICT=0.5. E2Uw: E2 plus FOW_UNPREDICT=0.25, FOW_UNPREDICT_SLACK=0.03, FOW_UNPREDICT_RATIO=0.8.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc8",
+  "arms": {
+    "E2": {
+      "env": {
+        "FOW_ENGINE_TOP": "2000",
+        "FOW_ENGINE_TERMS": "2.816,-7.948,0.032,0.358"
+      }
+    },
+    "E2U": {
+      "env": {
+        "FOW_ENGINE_TOP": "2000",
+        "FOW_ENGINE_TERMS": "2.816,-7.948,0.032,0.358",
+        "FOW_UNPREDICT": "0.5"
+      }
+    },
+    "E2Uw": {
+      "env": {
+        "FOW_ENGINE_TOP": "2000",
+        "FOW_ENGINE_TERMS": "2.816,-7.948,0.032,0.358",
+        "FOW_UNPREDICT": "0.25",
+        "FOW_UNPREDICT_SLACK": "0.03",
+        "FOW_UNPREDICT_RATIO": "0.8"
+      }
+    }
+  },
+  "opponent": "Release candidate v10-rc19 as uploaded by the owner (arena v10).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v10-rc19",
+  "pairsPerArm": 100,
+  "firstSeed": 2728000001,
+  "stoppingRule": "Play all 600 games; arms interleaved by pair.",
+  "reading": "Per arm: points with a paired bootstrap interval, failures by side, clocks, memory, how often the move was switched. Afterwards the opponent's side of the games is replayed through v10's belief update to see how often it lost the true board in each arm.",
+  "selection": "An arm at 58% or more is packaged with those defaults and confirmed from the zip against v10 (400 games), v9-rc3 and v8 (200 each).",
+  "limits": "The opponent is our own bot, whose belief the rule is aimed at; other teams' bots may weigh boards differently or not at all. 200 games an arm resolve about seven points either way."
+}

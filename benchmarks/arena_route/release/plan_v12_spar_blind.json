@@ -1,0 +1,44 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-07",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-lb",
+ "arms": {
+  "OFF": {
+   "env": {}
+  },
+  "LB25": {
+   "env": {
+    "FOW_LEAF_BLIND": "0.25"
+   }
+  },
+  "LB50": {
+   "env": {
+    "FOW_LEAF_BLIND": "0.5"
+   }
+  }
+ },
+ "pairsPerArm": 100,
+ "rationale": "The owner's goal of 2026-12-07 is a bot that beats Greek Gift or comes close with Greek Gift's own methods. Greek Gift's talk reports a fog correction to the leaf value as worth +27 Elo at 0.5 s a move and nothing at 2 s, where their search is deep enough to see the danger itself; our search is about two plies deep, the shallow case. In 22 saved arena games against Greek Gift we face an attack on our king from an unseen man 3.0 times per 100 turns (1.26 over all our games) and lose the king to 18% of them; six of 20 lost games end that way. Against the sparring opponent half of our lost games end to such an attack (70 of 140 and 74 of 139 in runs/v12-spar-deep), 1.2 to 1.4 unseen attacks faced a game with 78 to 82% survived. The king check and the trap exposure price this at the root for the move about to be played; inside the tree the engine values the position after the reply with the whole board in sight, where a check is only a check. The deep check on small beliefs, the other repair tried today, gained +1.3 [-5.8, +8.5] here and did not change how games are lost.",
+ "intervention": "Candidate release/v12-lb (worker fast77 = fast76 plus fast_eval/leaf_blind_install.py; rc9's settings, opening lines off, no-repeat rule off; zip sha256 1b05cef9...ee29). Arm OFF: nothing set (plays as v12-def). Arms LB25 and LB50: FOW_LEAF_BLIND=0.25 and 0.5. When the opponent's node is expanded, every reply after which our king is attacked only by men standing on squares we do not see has its value, read from our side, moved that share of the way to a lost game (value - d * (1 + value)); terminal positions are untouched. 0.25 is the rate at which the defender loses at once to such an attack in arena games; 0.5 doubles it.",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena. Runner: src/runner_spar.py.",
+ "id": "arena-route-v12-spar-blind-2026-12-07-v1",
+ "question": "Against an opponent that takes what is left for it as the arena's top teams do, does a charge inside the search for replies that attack our king from a square we cannot see keep more games than rc9's own settings?",
+ "opponent": "The sparring opponent of the earlier studies: release/v12-def (rc9 with the opening lines off) told the true board at every root draw (FOW_POSTERIOR_ROOTS=warm, FOW_TRUTH_SHARE=0, FOW_TRUTH_LIFT=1000000; the runner keeps its truth file). It stands in for the arena's top teams.",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponentEnv": {
+  "FOW_POSTERIOR_ROOTS": "warm",
+  "FOW_TRUTH_SHARE": "0",
+  "FOW_TRUTH_LIFT": "1000000"
+ },
+ "firstSeed": 2914000001,
+ "stoppingRule": "Play all 600 games; arms interleaved by pair. Stop for review on any worker failure or forfeit.",
+ "reading": "Per arm: points with a paired bootstrap interval, failures, lowest and median final clock, draws. Each arm minus OFF on shared seeds (study_pairs.py). From the games (study_sides.py): unseen king attacks faced a game and the share survived, king steps onto mines, and how the lost games ended (walked in or attacked).",
+ "selection": "Not read unless OFF scores between 10% and 45%. An arm at +8 points or more over OFF with a paired interval clear of zero goes into the next release candidate (rc11's settings plus that arm), which is then confirmed from its zip; if both do, the higher. At +4 to +8: a second sample of 100 pairs on fresh seeds for that arm and OFF, pooled. Below +4: the leaf charge is closed. In every case no final clock under 10 s and no failure. Functional check before the first game: arm LB25 replayed on the turn bench (runs/turn-bench/LB25) must run without error and choose differently from arm OFF on some positions.",
+ "limits": "The opponent is told the board, which is more than any arena team knows, and it is our own search. 200 games an arm resolve about eight points either way. The host is shared; both bots of a game share a lane. The charge has had no test before this."
+}

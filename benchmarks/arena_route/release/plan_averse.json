@@ -1,0 +1,70 @@
+{
+  "registeredAt": "2026-11-28",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "id": "arena-route-king-aversion-2026-11-28-v1",
+  "question": "Against submitted v9 (v9-rc3), with the move-model belief: does the bot win more when a move's chance of losing the king at once counts for more than the search's own values give it?",
+  "rationale": "Version 2 of the move-model study was stopped for lanes at 281 of 900 games with its arms level: book 52.6% (96), king check 54.8% (93), 512 boards 50.5% (92). All 982 decisive games of the last three studies ended with a king left capturable (median ply 98; 4% before ply 50). In the 173 games of the two arms that never replace a move, 71 of the 72 king losses with a log came on a move to which the bot's own weighted belief gave some chance of losing the king at once, and 62 on the 320 turns (3.7% of all turns, 1.85 a game) where that chance was at least 1%; the king was lost on 21% of those turns. The whole-belief estimate ran at about half the true rate (estimate 1.8% - lost 8.8%; 4.7% - 11.8%; 10.4% - 20.0%; 20.6% - 48.8%; 43.9% - 45.0%), while the share on the search's own boards was close (11.9%, 14.6%, 28.6%, 36.7%, 47.9% for the same bands), and the safest legal move's estimate was about half that of the move played (0.9%, 2.1%, 5.3%, 8.5%, 16.6%). So the search plays these moves knowing the risk. Its value mapping for material is not the reason on average (points by material lead in 1,500 of our own games fit tanh(centipawns/scale) best at scale 700 overall against the 600 used; 400-500 from ply 60, where the games are decided, and 900-2700 at plies 20-40). Whether those gambles pay can only be settled by playing without them.",
+  "intervention": "Same package in every arm (release/v10-rc16: worker fast44); every arm uses the table, the book, 100,000 boards kept, 256 search boards with the 192 heaviest for certain, a prior of 75% weight and 25% even, and the king check with a move's chance of losing the king read as the larger of the whole-belief share and the share on the search boards. A move is replaced when it carries a chance of at least 0.02 and a safer move compares better by at least 0.02, moves being compared by (chance * -1 + rest * value where the king survives) - aversion * chance. pess: aversion 0. averse1: aversion 1 (a king loss counts double). averse3: aversion 3.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v10-rc16",
+  "arms": {
+    "pess": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_POLICY_FILE": "model/policy.bin",
+        "FOW_BOOK_FILE": "model/book.bin",
+        "FOW_BELIEF_KEEP": "100000",
+        "FOW_PRIOR_LIKE": "0.75",
+        "FOW_PRIOR_REACH": "0",
+        "FOW_WEIGHT_ROOTS": "256",
+        "FOW_WEIGHT_TOP": "192",
+        "FOW_KING_CHECK": "1",
+        "FOW_KING_PESSIMIST": "1"
+      }
+    },
+    "averse1": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_POLICY_FILE": "model/policy.bin",
+        "FOW_BOOK_FILE": "model/book.bin",
+        "FOW_BELIEF_KEEP": "100000",
+        "FOW_PRIOR_LIKE": "0.75",
+        "FOW_PRIOR_REACH": "0",
+        "FOW_WEIGHT_ROOTS": "256",
+        "FOW_WEIGHT_TOP": "192",
+        "FOW_KING_CHECK": "1",
+        "FOW_KING_PESSIMIST": "1",
+        "FOW_KING_AVERSION": "1"
+      }
+    },
+    "averse3": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_POLICY_FILE": "model/policy.bin",
+        "FOW_BOOK_FILE": "model/book.bin",
+        "FOW_BELIEF_KEEP": "100000",
+        "FOW_PRIOR_LIKE": "0.75",
+        "FOW_PRIOR_REACH": "0",
+        "FOW_WEIGHT_ROOTS": "256",
+        "FOW_WEIGHT_TOP": "192",
+        "FOW_KING_CHECK": "1",
+        "FOW_KING_PESSIMIST": "1",
+        "FOW_KING_AVERSION": "3"
+      }
+    }
+  },
+  "opponent": "Release candidate v9-rc3 as submitted (arena v9).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v9-rc3",
+  "pairsPerArm": 150,
+  "firstSeed": 2717800001,
+  "stoppingRule": "Play all 900 games; arms interleaved by pair.",
+  "reading": "Each arm's points against v9-rc3 with a bootstrap interval over pairs, next to 52.6% and 54.8% for the same settings without aversion in version 2; differences between arms on the same pairs; how often a move was replaced, the chance carried by the searched and the replacing move, and what became of those games (king lost within two turns, material at the end); king losses per game; clocks, failures, peak memory.",
+  "limits": "The opponent is our own bot, which takes the same gambles; a field that punishes passive play more than v9 does could reward aversion less. Estimated chances come from a belief that understates them.",
+  "selection": "An arm that beats the no-aversion arms of version 2 and scores above 55% becomes the v10 candidate and is confirmed on fresh seeds against v9-rc3, v8 and v7 and on the king-attack replay set."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "local-history-reply-throughput-2026-11-17-v1",
+  "question": "Can material after the modeled defense be evaluated substantially faster while preserving the entire action distribution and all contingent follow-ups?",
+  "engineeringData": "Use the 11 existing fast-options development histories and their frozen proposed first moves. Exclude both the 26 Linux qualification cases and the new tournament positions from the engineering test. Assign unequal, strictly positive deterministic masses to the same 32 roots.",
+  "changes": "Reuse the defender's already generated legal moves to construct visibility, tokenize the private view once, precompute neighborhood indices and reuse unchanged material values. Keep moves, probabilities, float summation order, terminal tests, original board order and clock identical.",
+  "gate": "Require every contingent action identical, all branch masses and aggregate values within 1e-11, and a paired median fixed-work time ratio of at most 0.80. Alternate old/new execution order and take two readings per implementation. Failure ends this optimization with no games. A pass permits a separately registered Linux test on fresh positions before any games."
+}

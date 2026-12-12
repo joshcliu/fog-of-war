@@ -1,0 +1,15 @@
+{
+  "id": "sketch5-durable-defense-choices-2026-11-15-rc2",
+  "study": "benchmarks/plans/sketch5-durable-defense-returns-2026-11-15-v1.json",
+  "hashes": {
+    "benchmarks/durable_defense/resume_choices.py": "26a59bac55166396b90738eea31ad5da2c00213c4b6080650177cf9a84e77cbe",
+    "benchmarks/plans/sketch5-durable-defense-returns-2026-11-15-v1.json": "865da34c9942452d77d31c466047a43631333a7c6095942f1a88c7629260aef3"
+  },
+  "prior": {
+    "results/sketch5-durable-defense-choices-2026-11-15-v1/choice-000.json": "0be7ca8e962028d7e5428f016ad7cea2371d548182accd8460c9c4be1af9e160",
+    "results/sketch5-durable-defense-choices-2026-11-15-v1/choice-001.json": "faac520ad9fd8473178d0a1b879adb766038b6401ba09c0fa384d3bdb0dc2e3c",
+    "results/sketch5-durable-defense-choices-2026-11-15-v1/choice-002.json": "2ec6219c2eeed7a1c586b2f3d5053be41405e0c48ef93c1fff124c62ad32a33c",
+    "results/sketch5-durable-defense-choices-2026-11-15-v1/choice-003.json": "b78a3b0087aa864eb05a08210646e16fca6be7e4f6c1d93d46e876cb602627a2"
+  },
+  "amendment": "Retain four sealed choices. A reused worker invoked the package's one-time configurator twice. Run the remaining eight identical inputs in fresh processes, without changing seeds, thresholds or policy. No continuations had started."
+}

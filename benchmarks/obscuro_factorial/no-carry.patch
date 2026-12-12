@@ -1,0 +1,55 @@
+--- a/native/adaptive.hpp
++++ b/native/adaptive.hpp
+@@ -155,7 +155,7 @@
+     size_t size() const {size_t n=0;for(auto& c:checkpoints)n+=c.second->states.size();return n;}
+ };
+ struct Options {
+-    bool adaptive=false,parallel=true,diagnostics=false,paper_v2=false;
++    bool adaptive=false,parallel=true,diagnostics=false,paper_v2=false,no_search_carry=false;
+     bool king_roots=false,king_retention=false;
+     bool queen_probe_opening=false;
+     // Optional one-move experiments motivated by public arena replays.
+@@ -241,7 +241,15 @@
+         double started=now();
+         if(!options.adaptive){
+             for(auto& view:observations){observe_pool(belief,view);peak=std::max(peak,belief.states.size());history=recall.append(history,"o:"+view);}
+-            observations.clear();double elapsed=now()-started;
++            observations.clear();
++            if(options.no_search_carry && own_moves){
++                // Clear the old tree, strategies and gadget values. Real recall,
++                // belief, RNG stream and evaluator processes belong to Agent.
++                const auto generation=search->generation;
++                reset_search();
++                search->generation=generation;
++            }
++            double elapsed=now()-started;
+             auto [move,metrics]=search->solve(belief,history,std::min(options.seconds,std::max(.01,(remaining-elapsed-.5)/2)),options.rounds,options.parallel);
+             last_metrics=std::move(metrics);last_metrics.set("beliefSeconds",elapsed);add_metrics();return move;
+         }
+--- a/native/obscuro.cpp
++++ b/native/obscuro.cpp
+@@ -173,7 +173,7 @@
+         // see the same private history in the performance comparison.
+         int side,rounds;size_t worlds;uint64_t seed;
+         std::cin>>side>>rounds>>worlds>>seed;
+-        Options opt;opt.engine=engine;opt.rounds=rounds;opt.worlds=worlds;opt.seed=seed;opt.parallel=false;
++        Options opt=*options;opt.engine=engine;opt.rounds=rounds;opt.worlds=worlds;opt.seed=seed;opt.parallel=false;
+         Agent agent(side,opt);
+         std::string command,text;std::getline(std::cin,text);
+         while(std::getline(std::cin,text)){
+@@ -208,6 +208,7 @@
+                 options.adaptive=mode=="research";
+             }
+             else if(flag=="--paper-v2")options.paper_v2=true;
++            else if(flag=="--no-search-carry")options.no_search_carry=true;
+             else if(flag=="--seconds")options.seconds=std::stod(arg());
+             else if(flag=="--worlds")options.worlds=size_t(integer(arg()));
+             else if(flag=="--capacity")options.capacity=size_t(integer(arg()));
+@@ -255,6 +256,7 @@
+            !std::isfinite(options.continuation_risk_cap)||options.continuation_risk_cap>1||options.continuation_risk_cap< -1||
+            !std::isfinite(options.fog_blend)||options.fog_blend<0||options.fog_blend>.25)
+             throw std::runtime_error("Invalid budget or count");
++        if(options.no_search_carry&&!options.paper_v2)throw std::runtime_error("--no-search-carry requires --paper-v2");
+         if(options.paper_v2&&options.adaptive)throw std::runtime_error("--paper-v2 requires reference mode");
+         if(options.overflow_sample && (options.adaptive||options.overflow_sample>options.capacity))
+             throw std::runtime_error("--overflow-sample requires reference mode and a count at most capacity");

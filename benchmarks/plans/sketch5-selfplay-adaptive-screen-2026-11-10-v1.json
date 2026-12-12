@@ -1,0 +1,255 @@
+{
+  "id": "sketch5-selfplay-adaptive-screen-2026-11-10-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-10T22:47:19.542944+00:00",
+  "runner": "benchmarks/selfplay_foundation/screen_study.py",
+  "output": "results/sketch5-selfplay-adaptive-screen-2026-11-10-v1",
+  "hypothesis": "A standalone outcome-trained recurrent private-history policy generalizes beyond simple rule opponents to frozen Linux Adaptive. This first historical-bot screen quantifies the gap; no search or old heuristic is inserted into the candidate.",
+  "model": "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010001/final.pt",
+  "modelSha256": "1b292620b860b6d479b4f2581069ad4be544a4a9bd464f1eef996b3827afd4bf",
+  "learningReview": "results/selfplay-pilot-terminal-review-2026-11-10.json",
+  "wireReview": "results/selfplay-cpu-wire-terminal-review-2026-11-10.json",
+  "auditFixture": "results/sketch5-selfplay-cpu-wire-2026-11-10-v1/normal-75710201-white",
+  "checkpointSelection": "First training seed final, chosen before held-out results; unchanged weights and inference policy.",
+  "opponent": {
+    "id": "adaptive",
+    "kind": "native-adaptive",
+    "label": "Frozen Linux Adaptive incumbent",
+    "binary": "results/sketch5-2026-10-25/incumbent/reference/assets/obscuro",
+    "flags": [
+      "--mode",
+      "research",
+      "--seconds",
+      "1",
+      "--worlds",
+      "256",
+      "--capacity",
+      "1000000",
+      "--retained-worlds",
+      "4096",
+      "--recovery-checkpoints",
+      "0"
+    ],
+    "sourceProtocol": "benchmarks/plans/sketch5-misty-idle-budget-games-2026-11-03-v1.json",
+    "sourceProtocolSha256": "5c307b6643e63dfe1d461bafbb09423b973b11d95827cf13587ff421b37b1ba4",
+    "binarySha256": "e074df967e2a45e01b5ae4ee5f2be96053aa36e1a6140a9191ecc900747f7e6f"
+  },
+  "resources": {
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "physicalCores": 2,
+    "hardwareThreads": 4,
+    "gpu": false,
+    "nice": 10,
+    "parentAddressSpaceGiB": 8,
+    "sampledRssGateGiB": 4,
+    "parallelTimedGames": 1,
+    "locks": [
+      "source",
+      "compute"
+    ],
+    "turnIsolation": "Owned process groups stopped between turns; not a gVisor sandbox or per-bot arena quota"
+  },
+  "runtimeFreezeSha256": "caa38ee57f806fdf793b1e72ce449b951786371757fc897cf8e920c7075cf24a",
+  "runtime": {
+    "python": ".venv-attacker-v1/bin/python",
+    "freezeFile": "results/sketch5-attacker-v2-2026-10-26/environment.txt",
+    "freezeSha256": "caa38ee57f806fdf793b1e72ce449b951786371757fc897cf8e920c7075cf24a",
+    "installOrModifyEnvironment": false
+  },
+  "hostAdmission": {
+    "sampleSeconds": 20,
+    "consecutiveSamples": 3,
+    "maximumLoadPerLogicalCPU": 0.75,
+    "maximumCpuPressureAvg10": 10.0,
+    "maximumMemoryFullAvg10": 0.5,
+    "minimumPinnedIdleFraction": 0.0,
+    "maximumWaitPerGateSeconds": 300,
+    "maximumTotalWaitSeconds": 2400
+  },
+  "baseSeconds": 180,
+  "incrementSeconds": 2,
+  "wallSeconds": 10800,
+  "outerWallSeconds": 10920,
+  "maxGameSeconds": 1200,
+  "games": [
+    {
+      "id": "screen-75810101-white",
+      "seed": 75810101,
+      "white": true
+    },
+    {
+      "id": "screen-75810101-black",
+      "seed": 75810101,
+      "white": false
+    },
+    {
+      "id": "screen-75810102-white",
+      "seed": 75810102,
+      "white": true
+    },
+    {
+      "id": "screen-75810102-black",
+      "seed": 75810102,
+      "white": false
+    },
+    {
+      "id": "screen-75810103-white",
+      "seed": 75810103,
+      "white": true
+    },
+    {
+      "id": "screen-75810103-black",
+      "seed": 75810103,
+      "white": false
+    },
+    {
+      "id": "screen-75810104-white",
+      "seed": 75810104,
+      "white": true
+    },
+    {
+      "id": "screen-75810104-black",
+      "seed": 75810104,
+      "white": false
+    },
+    {
+      "id": "screen-75810105-white",
+      "seed": 75810105,
+      "white": true
+    },
+    {
+      "id": "screen-75810105-black",
+      "seed": 75810105,
+      "white": false
+    },
+    {
+      "id": "screen-75810106-white",
+      "seed": 75810106,
+      "white": true
+    },
+    {
+      "id": "screen-75810106-black",
+      "seed": 75810106,
+      "white": false
+    },
+    {
+      "id": "screen-75810107-white",
+      "seed": 75810107,
+      "white": true
+    },
+    {
+      "id": "screen-75810107-black",
+      "seed": 75810107,
+      "white": false
+    },
+    {
+      "id": "screen-75810108-white",
+      "seed": 75810108,
+      "white": true
+    },
+    {
+      "id": "screen-75810108-black",
+      "seed": 75810108,
+      "white": false
+    },
+    {
+      "id": "screen-75810109-white",
+      "seed": 75810109,
+      "white": true
+    },
+    {
+      "id": "screen-75810109-black",
+      "seed": 75810109,
+      "white": false
+    },
+    {
+      "id": "screen-75810110-white",
+      "seed": 75810110,
+      "white": true
+    },
+    {
+      "id": "screen-75810110-black",
+      "seed": 75810110,
+      "white": false
+    },
+    {
+      "id": "screen-75810111-white",
+      "seed": 75810111,
+      "white": true
+    },
+    {
+      "id": "screen-75810111-black",
+      "seed": 75810111,
+      "white": false
+    },
+    {
+      "id": "screen-75810112-white",
+      "seed": 75810112,
+      "white": true
+    },
+    {
+      "id": "screen-75810112-black",
+      "seed": 75810112,
+      "white": false
+    }
+  ],
+  "contracts": "Before games, passive auditor must accept its fixed wire fixture and reject independent legal-move, clock, private-observation, source, model and isolation corruptions.",
+  "selectionRule": "Complete all 24 games unchanged. Advance only at >=15/24 points, no forfeits on either side, and clean protocol/clock/provenance audits. No automatic confirmation; a passing result requires fresh confirmation and other-opponent replication before a default proposal.",
+  "stoppingRule": "Stop and preserve all attempts on first infrastructure, admission, timeout, illegal move, forfeit, provenance, resource, protocol or audit failure. Never reroll seeds, replace the model or silently count a length cutoff as a draw.",
+  "analysis": "Review first win/loss/draw by registered seed order and all recurring private-threat failures. Full board is for post-decision labels only. Never feed historical opponent observations or decisions into the neural policy.",
+  "confirmationLaunched": false,
+  "arenaUpload": false,
+  "defaultChanged": false,
+  "hashes": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/selfplay_foundation/evaluate_pilot.py": "7640fa5e11fe32bb10cb6b8286da345ff4d155cd061ffb121ff02fd0a32c5705",
+    "benchmarks/selfplay_foundation/preflight.py": "6e468dc059ec531419839752d2799042595166db354b25e3f8ba3a7f2cdcb583",
+    "benchmarks/selfplay_foundation/run_pilot.py": "629205ad9d97ac1f6d40b83e362d0796fb0d9c6a0801e9c21a531489e3110881",
+    "benchmarks/selfplay_foundation/sim_probe.py": "80af215022c27feda3b0e7d7cfd282251d2b1903fdebb816e43138dc0ee91087",
+    "benchmarks/selfplay_foundation/train_pilot.py": "55ac07f430894bc9300992cc014469737183325c265c0f84d2b652da40b83485",
+    "research/selfplay/__init__.py": "1b18956dcd32ce5c03b9ff25bc10a268b630829038104b889711b41e0897cb36",
+    "research/selfplay/bot.py": "1badafbe07af31eac9c2f3e511f2253988a44331c9541a6541344f5476da8bdf",
+    "research/selfplay/collect.py": "a3f5cc91a1ce7b62fbb98254fe0300ef05528e7b82dfd7bc5fbc1cd89ec22f4b",
+    "research/selfplay/environment.py": "39fb98268027e3ca5788a5f9641e7e671962c8722fccca9301395d9f9c3cd783",
+    "research/selfplay/episodes.py": "ab0a9d3babbe4394769cbb4c8d20884ecad5f93bd50879a7e18fe3bd3af55a46",
+    "research/selfplay/evaluation.py": "64779f40739e77865c42da43b910742de7b936360e52d39d07f2196caf455508",
+    "research/selfplay/learner.py": "b27157e5feeae0973bc5f31ec6445085bee073746e3574d12f43d646e3b5bb7c",
+    "research/selfplay/model.py": "dffeae7614d6c70e8defb20ce7cc1f3f132bea07742b4f6ec187811d7c0bc590",
+    "research/selfplay/optimization.py": "8cebe0be47c77e60e16f3595651c786487cccacb858b5278574133b907ce8016",
+    "research/selfplay/private.py": "72896c5219fc228ce8d7e9841f5ae1b05ec2ce5c1abe463002881f5ff46518fb",
+    "research/selfplay/returns.py": "348730fb4e3b70d97de4bdd35868790e8d7a18695c0f22c2c5dd3cebbf7468fd",
+    "scripts/remote_compute.py": "c9801993c8c40286cfde37a7c4f820953a2d80e8f28b44a4da76e9ad6f9f8e53",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "tests/test_selfplay_foundation.py": "dd236cdd6e3c680a8ac8410264df594ed740dc5d5661213b2ea955538ad60cbc",
+    "tests/test_selfplay_learning.py": "42a14968669ae04b411f6415bf50aa6c2d293529fa920e7a7e2879835a639864",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a",
+    "benchmarks/selfplay_foundation/wire_study.py": "e522393813af8d4d974619b967685f365f384a807932da698bc535448a972798",
+    "benchmarks/misty_rules_baselines/turn_isolation.py": "5b6493429af9657dd1d338585839aba6d187110a0b3f7fba1bf87709af4514c0",
+    "results/selfplay-pilot-terminal-review-2026-11-10.json": "c9f97e98796b60038c7c70f282aa15a93a657588e47095dcde7b7dbd40d54d3c",
+    "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010001/final.pt": "1b292620b860b6d479b4f2581069ad4be544a4a9bd464f1eef996b3827afd4bf",
+    "results/sketch5-selfplay-pilot-2026-11-10-v1-evaluation/seed-75010001-final-uniform.json": "9efa4890fec7b7c3943e3a8dac6c8aa713dad2560aefe368b7144b0cf9a9f9f6",
+    "benchmarks/selfplay_foundation/screen_study.py": "aba938ee109575b3ac149fb78d70a12d00ca179f52ca61892df7c8ad72bf9c74",
+    "benchmarks/selfplay_foundation/audit_wire.py": "7fb0ce19953f3057ded84debcfb6d446c4bd38f9b5b4ef793bb82af93954e3e1",
+    "benchmarks/selfplay_foundation/audit_training.py": "539f5669ff9fbf3a2be29a1ce9ccc8d82f548e7d107fcdbd602f0179940137c8",
+    "benchmarks/host_admission.py": "99ad7e527206e86f7747d424453b030547a227c784afb0d7fe679d80e8213e75",
+    "results/selfplay-cpu-wire-terminal-review-2026-11-10.json": "b7c4ef5bf4705e9daf3de6db3f072d21145387f30bff7720611f36ac884e79dd",
+    "results/sketch5-selfplay-cpu-wire-2026-11-10-v1/normal-75710201-white/replay.json": "4580a2348c6f10126944789e9ce48c1680ff9feb0008556a1f96ad418fa50e68",
+    "results/sketch5-selfplay-cpu-wire-2026-11-10-v1/normal-75710201-white/isolation.json": "2e4cc82d81362370a898c939737375ef3d45794b8eb4f02e34aac1fdb6a0d7f1",
+    "results/sketch5-2026-10-25/incumbent/linux-build.json": "2d2bdeb9f4d4c6a1ed14c596e0d785d30495d53b845e0acd032cfbf6ef89e50d"
+  },
+  "remoteArtifacts": {
+    "results/sketch5-2026-10-25/incumbent/reference/assets/obscuro": "e074df967e2a45e01b5ae4ee5f2be96053aa36e1a6140a9191ecc900747f7e6f",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/libfogbelief.so": "b3895e7e1d397b1ddf165b9ba1cd3a612aeadd31071d5d68e2c3034e7d5e60f7",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14": "165241d4bd9ba53b28a24b2469e329cd3eed5fdbda7abbb16856ab136f60db37",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/manifest.json": "bc368431dda65ef49e618ec57bb7e8189666c44469a00736d8275a01b5b667e0",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/Stockfish-COPYING.txt": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/native-manifest.json": "af88f39e8b44dbd20d464352a0d1f7b499b7f53efe87027cce02d0664d8f0d24",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/obscuro-manifest.json": "c982fa25418d460c5548830386f2b70a9ad2cb8defd0b40d926e2eed6f8e8c8a"
+  }
+}

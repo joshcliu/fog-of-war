@@ -1,0 +1,19 @@
+{
+  "id": "private-exchange-choice-2026-11-18-v1",
+  "job": "sketch5-exchange-choice-2026-11-18-v1",
+  "seedBase": 138518400,
+  "maximumCases": 32,
+  "origins": "results/local-exchange-choice-2026-11-18-v1/origins",
+  "sources": [
+    "sketch5-anytime-growth-games-2026-11-17-v4",
+    "sketch5-early-solve-games-2026-11-18-v1",
+    "sketch5-native-policy-games-2026-11-17-v2",
+    "sketch5-sighting-recovery-fixed-host-2026-11-17-v1",
+    "sketch5-wide-refine-608-2026-11-17-v1"
+  ],
+  "supply": "Read frozen v5 private decision traces only. For each archived normal game in the named cohorts with v5 as opponent, screen plies 16 through 64 in order, stop at its first qualifying turn. Report supply over every game. Interleave colors in digest order, taking 16 per color from distinct origin seeds and distinct first-eight-ply openings, excluding earlier registered terminal branch origins. Stop if fewer than 32, with no relabeling or additional origin sources. Archive names, version, clocks and color verified before adjudication.",
+  "trigger": "Original searched move is a capture on a root or allows an opponent to capture a rook/queen on any surviving root. Require fully supported native guard output, private legal menu, at least one sampled root, no logged error. Include repetitions of sampled FENs. Consider all native-scored fully supported legal alternatives within 0.2 of top native value, with no higher guard king exposure than the played move. Select the first in descending native value, then UCI, that weakly improves the shared-reply two-ply material result on every sampled board with at least one strict improvement. No minimum probability or top-k filter.",
+  "exchange": "Use 1/3/3/5/9 material, en passant and promotions, signed king payoff +/-40. After the focal action, group by what the opponent can see. On each group choose the legal capture or promotion with best mean material result for the opponent, including an option estimating a quiet reply at current material, ties preferring quiet then UCI. A reply that exposes its own king earns -40. The opponent must take the same action on indistinguishable views of this ply. No own recapture ply, no postgame board, no hidden history passed to either player. This is a cheap proposal, not an evaluation of final points.",
+  "assay": "Restore both seats only from private observations and their own moves. Same initial clocks, fixed recorded charge for both first moves, same subsequent v5 player. Two fresh paired RNG seeds per position per opponent, frozen v5 and Memory Growth 128 RC4. 256 terminal continuations. This experiment measures first-move interventions; selector cost is independently measured and is not charged on every future move. Run normal package/RPC parity, first four paired pilot branches, then remaining branches. Preserve failures and withhold inference if a required branch fails. 180+2, suffix cap 800 plies with censoring a failed integrity gate. Up to 48 disjoint 4-CPU lanes.",
+  "selection": "Use paired score differences averaged over repeats and opponents for each original family. Require 32 families, lower 95% of a 20,000-draw family bootstrap above zero, a nonnegative point estimate against each opponent, and clean terminal/clock/private-input provenance audits before a playing screen. Preserve frozen v5."
+}

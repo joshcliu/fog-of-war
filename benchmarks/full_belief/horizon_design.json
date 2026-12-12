@@ -1,0 +1,7 @@
+{
+  "id": "local-cross-repeat-material-horizon-2026-11-18-v1",
+  "sources": ["sketch5-exchange-choice-2026-11-18-v1", "sketch5-full-menu-release-2026-11-17-v1"],
+  "horizons": [2, 8, 16],
+  "primary": 8,
+  "description": "Developmental value-target diagnostic on all 336 previously played branches. At each origin, defender and repeat choose between the same two forced first moves using the OTHER repeat's realized material at the specified horizon, mapped to 0.5+0.45*tanh(signed material/7), or its actual points if it has already terminated. Select the alternative only if the gap exceeds 0.03. Seal all choices before reading target-repeat returns. Compare with always retaining native, with the prior short fitted selector, and 2 vs 8. Report all cases and the restricted panel where both arms in both repeats remained nonterminal at that horizon. Resample 42 original families, 20,000 draws. Report how often actions actually diverge between independent randomness in each pair. No outcome-based choice of horizon or thresholds, no playing checkpoint and no inference that a bot has access to another repeat or the true material. An eight-ply private prediction target merits development only if score improves over both two plies and native with a positive paired lower bound, and the continuing-position comparison is nonnegative."
+}

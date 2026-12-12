@@ -1,0 +1,61 @@
+{
+  "status": "draft; baseline timing choice pending; not launchable",
+  "requestedComparisons": [
+    {
+      "candidate": "Misty + checked backup recovery",
+      "baseline": "same Misty without recovery",
+      "searchRootCap": 32,
+      "backupParticles": 4096,
+      "backupAllowanceSeconds": 0.25,
+      "safetySeedPairs": [
+        1010101,
+        1010104
+      ],
+      "screenSeedPairs": [
+        1010201,
+        1010212
+      ]
+    },
+    {
+      "candidate": "Misty with up to256initialsearchworlds",
+      "baseline": "same Misty with up to32initialsearchworlds",
+      "searchRootCap": 256,
+      "backupRecovery": false,
+      "safetySeedPairs": [
+        1010301,
+        1010304
+      ],
+      "screenSeedPairs": [
+        1010401,
+        1010412
+      ]
+    }
+  ],
+  "clock": {
+    "baseSeconds": 180,
+    "incrementSeconds": 2
+  },
+  "safetyGamesPerArm": 8,
+  "strengthGamesPerArm": 24,
+  "advancement": "Finish both eligible24-game screens;at least15points;zero forfeits either side;clean provenance and clock audits;no automatic promotion.",
+  "resources": {
+    "perMatchPhysicalCPUs": 2,
+    "perMatchLogicalCPUs": 4,
+    "gpus": 0,
+    "strengthConcurrency": 1,
+    "parallelOption": "A fresh representative timed calibration must pass before using two lanes for strength; fixed-work throughput alone is insufficient."
+  },
+  "backupRequirements": [
+    "Independently evolved private-history tracker,not a fresh sample after main loss.",
+    "Current complete endpoint and legal-set validation before atomic transfer;approximate provenance retained.",
+    "Private observations and own moves only;no referee truth.",
+    "Charge update and validation against existing decision time;stale or incomplete tracker cannot restore."
+  ],
+  "requiredBeforeLaunch": [
+    "Resolve upstream-vs-shared-clock-safe baseline choice.",
+    "Implement isolated recovery port;pin code,model/rules,artifacts and flags.",
+    "Review and test observed belief-update timeout;no silent repair of original cohort.",
+    "Freeze regression/private-history diagnostic cases,resource bounds and runnable protocol hashes."
+  ],
+  "originalStudy": "Preserve11games,7points,oneMistytimeforfeit;no rerolls/resume."
+}

@@ -1,0 +1,183 @@
+{
+  "id": "local-v6-private-reply-coupling-2026-11-20-v2",
+  "output": "results/local-v6-private-reply-coupling-2026-11-20-v2",
+  "brain": "results/local-v6-extra-time-forks-2026-11-20-v2/brain",
+  "engine": "reference/assets/stockfish14",
+  "clock": [
+    180,
+    2
+  ],
+  "pins": {
+    "results/local-v6-extra-time-forks-2026-11-20-v2/brain": "dc13fcbf328fb12dc68cf206837b8e2ae84435b7c25ab7fa9b449facd095bb58",
+    "reference/assets/stockfish14": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7",
+    "benchmarks/v6_search_allocation/shared_reply_contract.py": "87791bf405d8068eb8ce7642664b3b533a9be3d0419a96060e5ea5080f0c29fb",
+    "benchmarks/v6_search_allocation/shared_reply.py": "58b7b4de58ae708245dccac2d5a2d8d29e20dff3a316cb7225c646d41358e5f0",
+    "benchmarks/v6_search_allocation/local_clone_cleanup.py": "2382b9eebb7bd8f71a86bb8164b2bf9346834b57840f0955d4502f5f977448a6",
+    "benchmarks/v6_forced_pairs/family.py": "ac83e83236da98dfe99535db0ae6953e8e497837ac15ed16fb82642b33f25e7f",
+    "benchmarks/v6_live_forks/family.py": "fc6a2d95be5974985a0212e44b68cc2d87379651b6f8e094edbc91e16d5703cf",
+    "benchmarks/v6_live_forks/controller.py": "94419385acce326c232f0f91b189348133836e4baefd50056930384c57026564",
+    "benchmarks/overflow_fork/family.py": "2190327f9c7d1cddc5b21522c0c2fe0addd2cc5c35dd1a511f772419f3075aa0",
+    "benchmarks/v5_deadline_reserve/player.py": "75e573f90c495459b8f3d0c8bcaabb9b37b05aa8f2e89aaa6a8d1caa9b64fed0",
+    "benchmarks/obscuro_transfer/study.py": "8a80bba987ef34c57c7994f7b9f8876e6667eed7099dc28903b2c4b773ddc196",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d"
+  },
+  "cases": [
+    {
+      "id": "fixed-white",
+      "stage": "fixed",
+      "prefix": [],
+      "rounds": 12,
+      "seed": 1867501000,
+      "arms": [
+        [
+          "ordinary-a",
+          "e2e4",
+          1867551000,
+          false
+        ],
+        [
+          "ordinary-b",
+          "g1f3",
+          1867551000,
+          false
+        ],
+        [
+          "shared-a",
+          "e2e4",
+          1867551000,
+          true
+        ],
+        [
+          "shared-b",
+          "g1f3",
+          1867551000,
+          true
+        ],
+        [
+          "new-stream",
+          "g1f3",
+          1867551005,
+          true
+        ]
+      ],
+      "expectedHits": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": "fixed-black",
+      "stage": "fixed",
+      "prefix": [
+        "e2e4"
+      ],
+      "rounds": 12,
+      "seed": 1867501010,
+      "arms": [
+        [
+          "ordinary-a",
+          "g8f6",
+          1867551010,
+          false
+        ],
+        [
+          "ordinary-b",
+          "c7c5",
+          1867551010,
+          false
+        ],
+        [
+          "shared-a",
+          "g8f6",
+          1867551010,
+          true
+        ],
+        [
+          "shared-b",
+          "c7c5",
+          1867551010,
+          true
+        ],
+        [
+          "new-stream",
+          "c7c5",
+          1867551015,
+          true
+        ],
+        [
+          "visible",
+          "d7d5",
+          1867551010,
+          true
+        ]
+      ],
+      "expectedHits": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "timed-white",
+      "stage": "timed",
+      "prefix": [],
+      "rounds": 0,
+      "seed": 1867502000,
+      "arms": [
+        [
+          "shared-a",
+          "e2e4",
+          1867552000,
+          true
+        ],
+        [
+          "shared-b",
+          "g1f3",
+          1867552000,
+          true
+        ]
+      ],
+      "expectedHits": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "timed-black",
+      "stage": "timed",
+      "prefix": [
+        "e2e4"
+      ],
+      "rounds": 0,
+      "seed": 1867502010,
+      "arms": [
+        [
+          "shared-a",
+          "g8f6",
+          1867552010,
+          true
+        ],
+        [
+          "shared-b",
+          "c7c5",
+          1867552010,
+          true
+        ]
+      ],
+      "expectedHits": [
+        false,
+        true
+      ]
+    }
+  ],
+  "design": "Engineering study motivated by inspection of all 258 forced-action/control pairs. For two fixed-work opening positions compare independent opponent computation to a shared reply, holding both private seat snapshots, future RNG stream, wire input and exact rival bank equal. Include a different-stream control for both colors and a visibly different Black move. Require equality of subsequent fixed-work actions, policies, discoveries and search counters across each coupled and independent path through six plies. Then run two fresh positions to four full terminal game outcomes under the normal clock. Preserve both original clocks and the exact ordinary post-reply seat after each cache hit. Only one reply is eligible for sharing. This does not select moves, train weights or compare strength. Record any error, forfeit or incomplete trial.",
+  "previousAttempt": "results/local-v6-private-reply-coupling-2026-11-20-v1/failure.json",
+  "change": "The local macOS sandbox refused to create the Unix socket before the first fork. Run with socket access and fresh seeds."
+}

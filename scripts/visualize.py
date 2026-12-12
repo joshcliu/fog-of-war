@@ -424,7 +424,12 @@ class ExperimentLedger:
 
 
 def handler_for(library):
+    try:
+        from scripts.live_runs import LiveRuns
+    except ModuleNotFoundError:
+        from live_runs import LiveRuns
     ledger = ExperimentLedger(library)
+    live = LiveRuns(library.root)
     class Handler(BaseHTTPRequestHandler):
         def respond(self, body, kind='application/json; charset=utf-8', status=200):
             self.send_response(status)
@@ -443,12 +448,15 @@ def handler_for(library):
                     data = {'games': library.catalog()}
                 elif url.path == '/api/replay':
                     data = library.replay(parse_qs(url.query).get('path', [''])[0])
+                elif url.path == '/api/live':
+                    data = live.report()
                 elif url.path == '/api/experiments':
                     data = ledger.report()
                 elif url.path == '/api/note':
                     data = ledger.note(parse_qs(url.query).get('name', [''])[0])
                 else:
                     name = {'/': 'index.html', '/app.js': 'app.js', '/style.css': 'style.css',
+                            '/live': 'live.html', '/live/': 'live.html', '/live.js': 'live.js', '/live.css': 'live.css',
                             '/experiments': 'experiments.html', '/experiments/': 'experiments.html',
                             '/experiments.js': 'experiments.js', '/experiments.css': 'experiments.css'}.get(url.path)
                     if not name:

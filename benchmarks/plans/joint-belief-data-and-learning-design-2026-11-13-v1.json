@@ -1,0 +1,57 @@
+{
+  "id": "joint-belief-data-and-learning-design-2026-11-13-v1",
+  "status": "design-not-dispatched",
+  "createdAt": "2026-11-13T02:14:32.521091+00:00",
+  "hypothesis": "Private-history autoregressive hidden placement proposals predict coherent unseen arrangements better than an otherwise identical inventory-constrained prefix-independent decoder.",
+  "data": {
+    "trainingInventory": "results/sketch5-public-policy-foundation-2026-11-12-v1/inventory.json",
+    "trainingRestriction": "Only existing train-split games; both private perspectives",
+    "freshCollection": "data/public-top20-2026-11-13-v1",
+    "splitSeed": 101140000,
+    "groupingCode": "benchmarks/joint_belief/freeze.py",
+    "exclude": "Every prior ID or family from fresh evaluation, including full-move/first24 duplicates and same team-version matchup linked within30minutes; preserve all old holdouts",
+    "freshSplit": "Seeded SHA256 group parity, validation/test; no outcome or model-based selection",
+    "minimumGroupsEach": 50,
+    "labels": "Referee placement labels after private-only export; no outcome-value or physical opponent-action inputs"
+  },
+  "fit": {
+    "seeds": [
+      101140001,
+      101140002
+    ],
+    "arms": [
+      "joint",
+      "inventory_control"
+    ],
+    "epochs": 8,
+    "optimizer": "Adam learningRate0.0003, gradient norm1",
+    "batchGames": 4,
+    "loss": "Mean negative full-placement conditional log probability divided by hidden-square count, then decisions within perspective, then perspectives within game. Zero-hidden decisions excluded.",
+    "sameInitializationAndMinibatches": true,
+    "selection": "Minimum validation post-opening joint NLL, earliest epoch on exact tie; test sealed until all four checkpoints selected"
+  },
+  "evaluation": {
+    "primary": "Post-opening ply>=24 joint negative log probability per hidden square, game means, both private perspectives",
+    "sampling": "64 independent proposal draws per fixed selected private context; report marginal type Brier on all hidden/occupied/recently seen/king squares. Evaluate current observation consistency, unit count and one king.",
+    "interval": "10000 game-family paired bootstrap draws; two seed fits must each pass",
+    "minimumRelativeNllImprovement": 0.05,
+    "nllGain95LowerMustBePositive": true,
+    "sampledOverallAndOccupiedBrierMustNotWorsen": true,
+    "allCurrentObservationChecksMustPass": true,
+    "cpuPrefixPlus64SamplesP95SecondsMaximum": 0.25
+  },
+  "resources": {
+    "backend": "Sketch5",
+    "strategy": "Use available GPUs for independent fits with disjoint CPU lanes; parent compute/source locks and RSS/wall watchdogs. Exact placement/resources must be frozen in executable protocol before launch."
+  },
+  "stoppingRule": "Any integrity/implementation error stops for review. Preserve failures. No rerolling splits or changing hyperparameters after outcomes. A passing offline gate only permits a separately registered integration diagnostic; it does not certify full-history compatibility or playing strength.",
+  "limitations": [
+    "Samples are piece placements, not full legal history certificates",
+    "Hidden enemy castling rights/en-passant histories are not reconstructed",
+    "Public opponent mixture differs from on-policy selfplay",
+    "No automatic insertion into exact Misty belief, default, strength games or upload"
+  ],
+  "foundationPlan": "benchmarks/plans/local-joint-belief-foundation-2026-11-13-v1.json",
+  "privateExportPlan": "benchmarks/plans/local-joint-belief-export-2026-11-13-v1.json",
+  "groupingSha256": "6f8d97944ed2d4cfbab01eac31710683aa33c1e989390e3d070669ca739aa579"
+}

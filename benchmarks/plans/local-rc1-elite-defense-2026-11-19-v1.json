@@ -1,0 +1,17 @@
+{
+  "id": "local-rc1-elite-defense-2026-11-19-v1",
+  "purpose": "Compare immediate king survival of the frozen RC1 worker and the historical action of a leading team given the same private history. One-reply diagnostic only.",
+  "package": "dist/fogitos-deadline-reserve-rc1.zip",
+  "packageSha256": "a105fa03ba34c20e0fd9fa4b7e10ed48fdc1fcd636730af2133b5fa4f1267dd8",
+  "ranking": "results/arena-rank-rc1-paired-hidden-replies-2026-11-19.json",
+  "examples": "results/local-rc1-defense-hazard-2026-11-19-v1/examples.jsonl",
+  "manifest": "data/public-top20-2026-11-13-v3/manifest.json",
+  "sampling": "Public test split only, both participants top 20 in collection. Defender from ranking snapshot top five, historical version retained. Use only positions with at least one safe and one unsafe action against a current immediate king threat. Divide by whether any attacker is visible. Rank each case by SHA256(study ID/game ID/ply), choose least represented available team first within stratum, alternating strata. One case per game and eight-ply opening globally. Selection cannot read played action or its survival label.",
+  "plies": [8,32],
+  "casesPerStratum": 6,
+  "lanes": 2,
+  "caseTimeoutSeconds": 110,
+  "workerMemoryMiB": 1536,
+  "timing": "Mac build from native ZIP sources, same normal one-second search, previous actual decisions fed back each turn, arena's recorded own bank and RC1 hard deadline. Native choice and private-view standby both recorded. Censor missed hard deadline, worker failure or diagnostic resource ceiling, including on prefix turns; no replacement.",
+  "interpretation": "Count safe moves for each player and paired disagreements by visibility. This small enriched sample measures immediate survival on archived positions. Use disagreements for inspection, never as a strength gate or as a leaderboard estimate."
+}

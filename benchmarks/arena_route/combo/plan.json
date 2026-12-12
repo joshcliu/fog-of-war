@@ -1,0 +1,26 @@
+{
+  "id": "arena-route-combo-2026-11-28-v1",
+  "registeredAt": "2026-11-28",
+  "question": "Does submitted Fogitos v7 score more points against itself with longer searches on its early moves combined with the own-king risk term at the final move choice?",
+  "rationale": "Interim, not final: at 226 of 600 games the two early-time settings scored 56.6% and 57.3% against 44.0% for their rebuild control (arena-route-search-schedule-2026-11-27-v1), and at 228 of 800 games the king-risk term alone scored 55.1% against 45.8% for its control (arena-route-decision-layer-2026-11-27-v1). The attack term showed no gain and is left out. This study measures the two together, and whether continuing at 3 seconds through move 40 adds anything.",
+  "intervention": "Frozen v7 worker rebuilt with the decision layer and a three-phase search limit. Arms differ only by environment variables.",
+  "releaseSha256": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/v7-combo",
+  "arms": {
+    "off": {"env": {}},
+    "early6king": {"env": {"FOW_SEARCH_CAP_EARLY": "6", "FOW_SEARCH_EARLY_TURNS": "20", "FOW_LAYER": "1", "FOW_LAYER_KING": "1", "FOW_LAYER_ATTACK": "0"}},
+    "early6mid3king": {"env": {"FOW_SEARCH_CAP_EARLY": "6", "FOW_SEARCH_EARLY_TURNS": "20", "FOW_SEARCH_CAP_MID": "3", "FOW_SEARCH_MID_TURNS": "40", "FOW_LAYER": "1", "FOW_LAYER_KING": "1", "FOW_LAYER_ATTACK": "0"}}
+  },
+  "opponent": "The unmodified frozen v7 archive, original binary, in every game.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/v7-stock",
+  "pairsPerArm": 100,
+  "firstSeed": 2711500001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "clock": [180, 2],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores on Sketch5 CPUs 0-63,128-191. Runs outside the shared checkout and its locks.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play count as losses for the failing side, including time forfeits. A bot that fails to start is an infrastructure failure: logged, not scored, replayed up to three attempts.",
+  "stoppingRule": "Play all 600 games; arms interleaved by pair.",
+  "reading": "off is the rebuild control. Report points with paired bootstrap intervals, forfeits, and the candidate's clock at the end. The owner's target is 80% against submitted v7. The better arm goes to 400 fresh-seed games and the checks against v6, v5 and v4.",
+  "limits": "Sketch5 cores are faster than the arena's, so the same seconds buy more search here and the clock is less tight than it will be in the arena. The opponent is our own v7."
+}

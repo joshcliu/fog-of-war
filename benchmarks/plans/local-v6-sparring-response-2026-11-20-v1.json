@@ -1,0 +1,12 @@
+{
+  "training": "results/sketch5-rc1-historical-population-2026-11-19-v1/match",
+  "evaluation": "results/sketch5-rc1-historical-replication-2026-11-19-v1/match",
+  "output": "results/local-v6-sparring-response-2026-11-20-v1.json",
+  "fitOpponents": ["adaptive", "auxiliary"],
+  "withheldOpponent": "arena-v4",
+  "question": "Given a hypothetical world where our move attacks the defending v6 king, does the defender leave its king capturable on its actual next move? This is a sparring-opponent training component. The game referee supplies states and responses for development. A future attacker could evaluate only its own sampled worlds. No online bot comparison is licensed.",
+  "rows": "All predecision threats to v6 after the first eight plies. Freeze split by source cohort, exclude evaluation openings with an identical first eight plies in the fitting games. No evaluation labels in fitting. Report all zero-evasion positions and draws. A zero-evasion position has exact probability one for every model. Opponent v4 is entirely held out as an attacking style.",
+  "baselines": ["observed training failure frequency", "uniform legal moves", "logistic calibration of the fraction of legal moves that expose the king"],
+  "candidate": "Logistic ridge (unit penalty on standardized slopes) using that fraction, fraction of king moves safe, count of legal moves, king position on edge, count of attacking pieces, fraction of attacking squares hidden in the projected defender observation, distance of nearest attacker, fraction of board visible. Fit gives each opening equal weight.",
+  "criterion": "Exploratory retrospective gate on the held-out style only. Require 30 non-forced exposures and 12 distinct openings, >=0.01 absolute Brier reduction versus every baseline and positive one-sided 95% family bootstrap lower bound versus each. Replicate any positive signal on fresh search-generated games. Prior aggregate results have already been reviewed. Count early terminals and openings without a threat. No model is used by v6."
+}

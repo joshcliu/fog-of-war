@@ -1,0 +1,31 @@
+{
+  "id": "sketch5-v6-sibling-scores-matches-2026-11-21-v1",
+  "output": "results/sketch5-v6-sibling-scores-matches-2026-11-21-v1",
+  "originalProtocol": "benchmarks/plans/sketch5-v6-sibling-scores-2026-11-21-v1.json",
+  "reason": "The safety scheduler expected a worker success envelope. All 8 safety workers completed, but the controller raised KeyError before publishing summaries or starting normal games. Audit the eight immutable results; run only the unchanged, previously unplayed 100 normal fixtures. No new bot binaries or game rules.",
+  "hashes": {
+    "benchmarks/plans/sketch5-v6-sibling-scores-2026-11-21-v1.json": "404c7ff4bfe0afe31fb5eb50d8e83d3143debf9c1e85ee945bfec19a93cf48df",
+    "benchmarks/v6_sibling_scores/continue_matches.py": "42d021a85f6e9107d807e1ee34cc39ea3cb67793998688900ab9ce409403f693"
+  },
+  "safetyPins": {
+    "results/sketch5-v6-sibling-scores-2026-11-21-v1/binaries.json": "d05424d70116ace4b8dc9718b34c664ba402c1c7767f27eea6842e1287c306c2",
+    "results/sketch5-v6-sibling-scores-2026-11-21-v1/fog-rules.json": "c542abef290ef1f632e22cc2971073f3b91c1ae8bace94cbbe17feb3edf31583",
+    "results/sketch5-v6-sibling-scores-2026-11-21-v1/linux-gate.json": "42fd1bb9bd83c490d7d0853968a7fab3dc0d77aacf19150f082b50beb64cdf8e",
+    "results/sketch5-v6-sibling-scores-2026-11-21-v1/safety/control-2221744001-black/replay.json.gz": "def5bfb4ae5800755185a6cc3a34ce2ed48f0dd48e56238cb2e64e5cdb02f4c4",
+    "results/sketch5-v6-sibling-scores-2026-11-21-v1/safety/control-2221744001-black/score.json": "5fb47dced3c25f5347249c78380f634f4d94a0f9476eda3c4f961116cf0c8ef7",
+    "results/sketch5-v6-sibling-scores-2026-11-21-v1/safety/control-2221744001-white/replay.json.gz": "bde49a506e6408bc5b7060bf7cee6460fe8d0088f4bdd2d2264587af0a3f541a",
+    "results/sketch5-v6-sibling-scores-2026-11-21-v1/safety/control-2221744001-white/score.json": "fdf6152e7b47fd9f553dea1f8bcc601b8ca9933d6cccbb04e4ed553b17d17414",
+    "results/sketch5-v6-sibling-scores-2026-11-21-v1/safety/control-2221744002-black/replay.json.gz": "fdc273660c00b69cb99a703f01bfc69ef411e888eca57bc0e6a50cf0e45cffea",
+    "results/sketch5-v6-sibling-scores-2026-11-21-v1/safety/control-2221744002-black/score.json": "9d29bc6627bcd823b14ceb2e9e888b9da211359ba827932cfcc1ca3a38dc225d",
+    "results/sketch5-v6-sibling-scores-2026-11-21-v1/safety/control-2221744002-white/replay.json.gz": "b8c7c0fc4568acf93abeac8db6f446cfd655f127b86571a7e8afd4a1a1bdd79b",
+    "results/sketch5-v6-sibling-scores-2026-11-21-v1/safety/control-2221744002-white/score.json": "509d1a3560b034590ec7239bb87d32e1aa8dd530ddc49ac70d0f354cc749985c",
+    "results/sketch5-v6-sibling-scores-2026-11-21-v1/safety/singleton-2221744001-black/replay.json.gz": "8122538be1d14b7e0fab2c510234cd87bde1e480dde5769b8ff4cf37e38c9a33",
+    "results/sketch5-v6-sibling-scores-2026-11-21-v1/safety/singleton-2221744001-black/score.json": "3d23737d169d986ca8c5293fc090506c5e20c738c54bfa3b79e5acec38f8cc21",
+    "results/sketch5-v6-sibling-scores-2026-11-21-v1/safety/singleton-2221744001-white/replay.json.gz": "35caf178fc2de6f3cf2f2f91c5d6b578978315216b978584819bfdbceaf75018",
+    "results/sketch5-v6-sibling-scores-2026-11-21-v1/safety/singleton-2221744001-white/score.json": "28a1b1c3fc159e217ad2c38b706c8c56f940f09a7736d84755f830953a4827ef",
+    "results/sketch5-v6-sibling-scores-2026-11-21-v1/safety/singleton-2221744002-black/replay.json.gz": "1db50a5a0790a567b5e8074dfdab6b2ebdbc73287776a1885983f6f0a028847e",
+    "results/sketch5-v6-sibling-scores-2026-11-21-v1/safety/singleton-2221744002-black/score.json": "2a899f2d52012272b79fccea0b1404f83c9a444ca68c287103565f94409a4a2d",
+    "results/sketch5-v6-sibling-scores-2026-11-21-v1/safety/singleton-2221744002-white/replay.json.gz": "52e94c940cec65283900d04dc15deaa964b97aa43112cc64d17d23c95c823d4b",
+    "results/sketch5-v6-sibling-scores-2026-11-21-v1/safety/singleton-2221744002-white/score.json": "c0426eaad4d56352cc099448c7f417e879ce01016093da6cfe19aeb5a7579eb0"
+  }
+}

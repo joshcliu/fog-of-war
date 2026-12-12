@@ -1,0 +1,21 @@
+{
+  "id": "local-tied-defense-2026-11-17-v1",
+  "panels": {
+    "development": [
+      "sketch5-threat-reply-2026-11-16-rc1",
+      "threat"
+    ],
+    "transferA": [
+      "sketch5-live-belief-checkpoint-2026-11-16-rc1-package2",
+      "release"
+    ],
+    "transferB": [
+      "sketch5-search-value-checkpoint-2026-11-16-rc1",
+      "release"
+    ]
+  },
+  "selection": "Use all normal-clock games in the specified seat. In each game take the first eligible search decision from ply 8 onward, without using future moves or results. In live compatible roots the played action must tie at least one other legal move for minimum, strictly positive immediate loss count. Require a completed separate exposure table with positive and complete support for the entire tied menu. Freeze at most four candidates: played then three others ordered by lower separate immediate-exposure estimate, higher native value, then UCI. Report the known pawn example separately even if a prior position was selected in that game.",
+  "forecast": "Each root uses its recorded multiplicity; discard terminal roots and roots inconsistent with the private view or legal menu. Replay each first action, all legal opposing replies under the frozen context model on the simulated opponent view, and all legal responses. The same pair of own observations must use a common defense. Maximize probability of remaining alive through that response; draw or already won counts as surviving. Ties favor the smallest packed move key. Multiply conditional survival given survival of the first move by the independent guard estimate of immediate survival. Independent-scan baseline uses its immediate estimate alone. Exact ties prefer the played move then native value and UCI. Save predictions before referee scoring.",
+  "evaluation": "On the actual board, adjudicate both moves with the official referee. For the next two plies, test under both the frozen model and a uniform opponent, using the fixed sampled-world follow-up; if the actual response observation is new, use the most probable legal move under the same private context model. Opponent probability is a testing model, not a claim about the actual opponent. Repetition histories of simulated boards are unavailable. Report real immediate losses, modeled three-ply survival, available response coverage, changes and group-by-color-swapped-seed uncertainty against both comparators; short-horizon survival is not a game result. Confirm interpreter with independent Python referee trees. Advance a variant to real matched continuations only if it improves on the played move under both response models on both transfer panels, the pooled seed-paired 95% interval against the played move is above zero for the frozen response model, and the additional horizon also beats the scan baseline on both transfer panels before crediting search. Gates are separate for immediate-scan and search. Stop without changing defaults after a failure.",
+  "budget": "Four local CPU workers under the compute slot, one kernel call per considered action on the original capped search roots; native menus enumerated. No fitted parameters, suffix game launches or uploads inside this diagnostic."
+}

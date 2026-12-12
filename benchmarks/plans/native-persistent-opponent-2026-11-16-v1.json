@@ -1,0 +1,23 @@
+{
+  "id": "native-persistent-opponent-2026-11-16-v1",
+  "parent": "results/sketch5-fogitos-v5-release-2026-11-07-v1/fogitos-v5.zip",
+  "parentSha256": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d",
+  "families": "results/local-population-rollout-policies-2026-11-16-v1/families.json",
+  "model": "Conditional legal-menu logit on side-canonical from square, to square, and from/to pair. Fit all historical defender turns from ply 8 in the frozen 346 training and 88 test games; verify each move from its private protocol. L2 unit penalty on each coefficient in summed negative log likelihood, zero initialization, L-BFGS <=100 iterations, full training set, one model. At inference normalize model weights over represented legal actions, mixed with 5% uniform. Promotions with identical endpoints get equal weights. No piece identity, ply, board or referee features at runtime. Advance only if lower mean game-balanced log loss than uniform on each opponent separately, all probabilities finite, input hashes and disjoint opening/seed audit clean.",
+  "mechanism": "Nature chooses once per search trajectory a strategic opponent or a fixed learned response policy, at equal probability. Our shared information-set strategy never sees the type. In native reach-weighted CFR, sum our two type-specific counterfactual regret contributions. The strategic type has its own regret update; the fixed type has no decision variable. Own reach and opponent reach are propagated separately on each entire path. Keep one structural visit per legal move and averaged unweighted value moments over types. Read root and root-child utilities by averaging type-conditional full-trajectory values. Frozen belief representation, budget, final guards, expansions and application interface. This changes search around opponent policy; match results compare the whole composition and do not isolate the 50% choice.",
+  "qualification": "Local fitted prior must pass. Build on Sketch5 in a separate working tree; default-off complete native oracle and parent functional equivalence. For enabled mode compare direct terminal-path sums and action regrets to Rust for both colors over nested opponent decisions, merged private information sets, nonuniform root weights and independent native seed. Check source/package hashes and normal protocol move/exit with finite work and live activation. Build failures are preserved. No games before all these checks.",
+  "resources": "Local one-thread logistic regression, one fit. Sketch5 locked pinned Rust build, four cargo threads, native evaluation single-threaded per game, parallel 24 game lanes. No GPU needed.",
+  "strength": "Four safety games then 24 balanced-color games each against archived Auxiliary Recovery and opening-only Misty, 180+2. Require at least 15/24 against each and zero forfeits/integrity errors to earn 24 fresh direct games against the frozen Fogitos release and independent confirmation. No automatic promotion. Compare other native-family results descriptively, not as matched arms.",
+  "seeds": {
+    "preflight": 217116001,
+    "safety": [
+      217116101,
+      217116201
+    ],
+    "normal": [
+      217116301,
+      217116401
+    ]
+  },
+  "motivation": "Accurate learned reply models improved likelihood but a shallow planner lost games; preserve the native strategic continuation. An earlier independently resampled uniform slip scored 15.5 and 13/24. Here the statistical opponent is consistent across decisions and is allowed to coexist with a strategic opponent. Related concept: restricted response in Johanson and Bowling (2009)."
+}

@@ -1,0 +1,52 @@
+{
+  "registeredAt": "2026-11-29",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+  "id": "arena-route-stealth-attack-screen-2026-11-29-v1",
+  "question": "Against submitted v10 (v10-rc19): once the stealth opening has put our true position outside v10's kept boards, does credit for our own unseen king attacks turn that into points?",
+  "rationale": "arena-route-stealth-fresh-screen-2026-11-29-v1 stood at 53.3% in both arms after 91 games when it was stopped for this. v10's side replayed: it had dropped our true position in 77 of 91 games, but ran out of boards in only 28 (where we scored 77%); in the 49 games where it kept some boards we scored 45%, and 36% in the 14 where it tracked us throughout, so the odd opening costs about ten points whenever it does not blind. A wrong belief should show most in king safety: v10 measures the chance that a move loses its king over its own boards, and ours is no longer among them. The search can be told to look for that: FOW_LEAF_SILENT adds a share of the remaining distance to a win to positions in which the enemy king is attacked by pieces the opponent cannot see. Against a v10 that tracked us it was worth nothing (v11-rc1); here it meets a v10 that does not.",
+  "intervention": "Same package in every arm: release/v11-rc11 (worker fast53; launcher defaults as v11-rc2). All arms: engine values with doubled terms and the develop-once stealth opening (16 moves, slack 0.04). F: nothing more. FA: FOW_LEAF_SILENT=0.15. FA3: FOW_LEAF_SILENT=0.3.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc11",
+  "arms": {
+    "F": {
+      "env": {
+        "FOW_ENGINE_TOP": "2000",
+        "FOW_ENGINE_TERMS": "2.816,-7.948,0.032,0.358",
+        "FOW_STEALTH_MOVES": "16",
+        "FOW_STEALTH_FRESH": "1"
+      }
+    },
+    "FA": {
+      "env": {
+        "FOW_ENGINE_TOP": "2000",
+        "FOW_ENGINE_TERMS": "2.816,-7.948,0.032,0.358",
+        "FOW_STEALTH_MOVES": "16",
+        "FOW_STEALTH_FRESH": "1",
+        "FOW_LEAF_SILENT": "0.15"
+      }
+    },
+    "FA3": {
+      "env": {
+        "FOW_ENGINE_TOP": "2000",
+        "FOW_ENGINE_TERMS": "2.816,-7.948,0.032,0.358",
+        "FOW_STEALTH_MOVES": "16",
+        "FOW_STEALTH_FRESH": "1",
+        "FOW_LEAF_SILENT": "0.3"
+      }
+    }
+  },
+  "opponent": "Release candidate v10-rc19 as uploaded by the owner (arena v10).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v10-rc19",
+  "pairsPerArm": 60,
+  "firstSeed": 2738000001,
+  "stoppingRule": "Play all 360 games; arms interleaved by pair.",
+  "reading": "Per arm: points with a paired bootstrap interval, failures, clocks; v10's side replayed through its belief update, and our score by whether it tracked us, kept other boards, or ran out.",
+  "selection": "An arm at 60% or more goes to a packaged candidate and its confirmation.",
+  "limits": "120 games an arm resolve about nine points either way; the opponent is our own bot."
+}

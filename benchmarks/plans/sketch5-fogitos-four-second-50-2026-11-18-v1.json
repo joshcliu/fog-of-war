@@ -1,0 +1,76 @@
+{
+  "id": "sketch5-fogitos-four-second-50-2026-11-18-v1",
+  "output": "results/sketch5-fogitos-four-second-50-2026-11-18-v1",
+  "python": ".build/misty-system-allocator-v1/venv/bin/python",
+  "release": "results/sketch5-fogitos-v5-release-2026-11-07-v1/fogitos-v5.zip",
+  "clockArchive": "results/sketch5-fast-material-qualify-2026-11-18-v1/memory/fogitos-memory-growth-128-rc4.zip",
+  "candidateManifest": "791bb6b6bf25493c8812d2b1fc6dd41c0830cef091ea27c0bb68da0c074fa8d7",
+  "v5Manifest": "bd87858cf8fe679730386c4d90d2f8c2115d6d1bf76d483fd6a0190351709c8d",
+  "expectedManifests": {
+    "clock32": "791bb6b6bf25493c8812d2b1fc6dd41c0830cef091ea27c0bb68da0c074fa8d7",
+    "clock64": "4951e711b73ddf40c52f2cf25503c7495cfba2e89c9dfae47f1b8c0feac02417",
+    "settle32": "73cc176c05a335f057ee0145d2b8ae953a39f231ffdbe7f521eff530f3fa2adf",
+    "settle64": "7ad9c823fcdbaa15976851aabd92bdde4315cbde1b482389319f431114d2cb9b"
+  },
+  "arms": {
+    "clock32": {
+      "roots": 32,
+      "settle": false,
+      "games": 50
+    },
+    "clock64": {
+      "roots": 64,
+      "settle": false,
+      "games": 24
+    },
+    "settle32": {
+      "roots": 32,
+      "settle": true,
+      "games": 24
+    },
+    "settle64": {
+      "roots": 64,
+      "settle": true,
+      "games": 24
+    }
+  },
+  "matchSeed": 1757921000,
+  "safetySeed": 1757920990,
+  "orderingSeed": 61239,
+  "resources": {
+    "maximumWorkers": 48,
+    "reserveGiB": 32,
+    "rssGateGiB": 8,
+    "placementSampleSeconds": 1
+  },
+  "hashes": {
+    "benchmarks/clock_followup/study.py": "11583df887ab92c6f731275a80a016b3a7c6d2582c7eaac0775be8ad3f7d02ad",
+    "benchmarks/clock_followup/variants.py": "2876f794f634b12c6c2da0f6ba72f247553a60af351fc885d472cf7f2e248f2d",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/resources.py": "5170949181b74fc761a7790b0921b4359bdd6a5c826c7091d841c83bd5f7e334",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/guard_monotonic_games/run.py": "14720a68ffff88f40b0f199d10307cedf2fc679713774e86e626b91e0ca1b798",
+    "benchmarks/misty_capacity_early/terminal_review.py": "7e1fae68e1e20c64255e5d885b1e46208466703b7d368ce49f3f5f5b9869bb8e",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "8cf05519572bfa83ee92d0f5526991dabeddbead821e38961ff578911f86df6a",
+    "benchmarks/misty_rules_baselines/turn_isolation.py": "5b6493429af9657dd1d338585839aba6d187110a0b3f7fba1bf87709af4514c0",
+    "benchmarks/misty_thp/launch.py": "0b23eca5763ffe0f8e3f1cf2e25b925b3aa982a0a8e64998f00096789bb3e3b3",
+    "benchmarks/paper_clock/package.py": "e9c8dac387ba090ca4d666f441e30289188bcef4c34117e9d9823d6cdbd0162e",
+    "benchmarks/paper_clock/study.py": "715ef230c171c268f5fb9ca0536bff1ec7aff1a28397610e3b98466cbcc81f0c",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be"
+  },
+  "remoteHashes": {
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/fogitos-v5.zip": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d",
+    "results/sketch5-fast-material-qualify-2026-11-18-v1/memory/fogitos-memory-growth-128-rc4.zip": "0525b2369a6fa6199463718dd725b76c9f26c71e423dcc46b6409c33ddc356da"
+  },
+  "design": {
+    "clock": "180+2, frozen v5 is the opponent in all arms. Color swap each seed. Four-second maximum after root construction, exact prior candidate on both colors in primary. Run each game once.",
+    "comparison": "25 unique seed pairs in the primary; the first 12 pairs shared across all 3 ablations. Same seed by role for candidate and opponent in every arm. Randomize admission order, bind each game to two physical CPU cores and their SMT siblings, dynamically reduce parallelism with available RAM. Four serialized startup slots. Two 12-ply preflights per arm, excluded from scores.",
+    "variants": "64 replaces only the 32 starting-root limit. Settle stops admitting new leaf expansions after 80% of the effective refinement window and continues the unchanged solver on the current tree until the original deadline. The combined arm applies both. Capture actual root counts, entries, settle passes, growth and terminal outcomes.",
+    "rules": "Primary replication signal: 30/50 or greater, zero forfeits and audit failures, paired bootstrap lower 95% bound above 50%. Original 14.5/24 reported separately. For an exploratory variant require all 24, 15 points or more, positive matched change versus the primary on the same 12 pairs, both mechanisms as applicable measured in games, zero forfeits and clean audits. Do not pool panels or promote an arm from this study. Multiple screens require independent confirmation.",
+    "failures": "Count every referee-adjudicated bot failure. Preserve replay and score on audit error, halt new admission on an infrastructure or provenance error and drain launched games. Keep absent or unscored games explicit."
+  }
+}

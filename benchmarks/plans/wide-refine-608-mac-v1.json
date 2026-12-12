@@ -1,0 +1,13 @@
+{
+  "id": "wide-refine-608-mac-v1",
+  "question": "Can 128 real roots complete a median of at least 608 full iterations under the existing turn clock?",
+  "parentArchive": "dist/fogitos-compiled-reach-rc2.zip",
+  "archiveSha256": "08b311424541e7e8d50c5aee02fb4be6ce73e705e95a6ba376cf5b373c0c4015",
+  "inputs": "results/sketch5-compiled-width-private-2026-11-14-rc2",
+  "cases": "All 16 previously saved private histories; pair each arm on the same input. Report all outcomes, with the target computed over positions whose reconstructed belief has at least 128 worlds. No replacements.",
+  "arms": ["compiled128", "refine128", "fastRefine128"],
+  "limits": "Existing per-case clock and two-second increment, 8192 nodes, 128 requested search roots. Refinement spends spare time only after capacity binds, stopping at 608 completed passes or 400ms before the search deadline, whichever comes first.",
+  "mechanics": "One process per arm and case, rotate execution order. Identical sorted legal menu, endpoint and ordered root boards in all three arms; check timer, legal selected move, errors, Stockfish restarts, hard kills, and guard completion. Report how often each arm hits 608.",
+  "native": "Two builds of Compiled Reach RC2. The fast build skips leaf edges in the forward reach pass and computes the same strategy in the reusable action scratch. Compare snapshots on the eight previously registered RC2 graphs and tree-mutation oracle before live use. Measure paired median fixed-work speed; never equate it with end-to-end speed.",
+  "scope": "Sequential Mac development diagnostic with local Stockfish. Timing feasibility only; no promotion, strength claim, or match launch."
+}

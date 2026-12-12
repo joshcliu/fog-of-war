@@ -1,0 +1,40 @@
+{
+  "id": "local-v6-sibling-decisions-2026-11-20-v1",
+  "output": "results/local-v6-sibling-decisions-2026-11-20-v1",
+  "brain": "results/local-v6-sibling-recovery-2026-11-20-v1/brain",
+  "stockfish": "reference/assets/stockfish14",
+  "cases": [
+    {
+      "side": "white",
+      "nativeSeed": 1799651017,
+      "decision": 37,
+      "receipt": "results/sketch5-rc1-paired-hidden-replies-2026-11-19-v1/match/reserve-1798651017-black/receipt.json",
+      "id": "case-02",
+      "order": [
+        "ordinary",
+        "siblings"
+      ]
+    },
+    {
+      "side": "white",
+      "nativeSeed": 1799613019,
+      "decision": 28,
+      "receipt": "results/sketch5-rc1-exact-escape-2026-11-19-v1/match/reserve-1798613019-black/receipt.json",
+      "id": "case-04",
+      "order": [
+        "siblings",
+        "ordinary"
+      ]
+    }
+  ],
+  "scope": "Development-only at two known contrasting cases. Qualified fixed-work opening, historical actual private prefixes and clocks. Use the live playing worker, four solve rounds for forced prefix, timed production search at two consecutive actual decisions. After the first poll feed back the historic own move. Compare current boards, root worlds, choices, terminal exposure with true board after all branches frozen. No scoring, no promotion; if either fails freeze its error.",
+  "pins": {
+    "benchmarks/plans/local-v6-sibling-recovery-2026-11-20-v1.json": "6d0082cdc87a53912d2ecff8165db9e7ba48866f5b6d3642ad2d08b9295dce70",
+    "results/local-v6-sibling-recovery-2026-11-20-v1/brain": "fe3eb5db399fa898b73a142036b5d3beaed4657158bfc9074e134b583a521361",
+    "reference/assets/stockfish14": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7",
+    "benchmarks/v6_compact_reserve/sibling_decisions.py": "ff11fe4e5cc869617fca8b51ea7b38ecd52c47c0eee42a3f2beeb11cef002dfa",
+    "benchmarks/v5_deadline_reserve/player.py": "75e573f90c495459b8f3d0c8bcaabb9b37b05aa8f2e89aaa6a8d1caa9b64fed0",
+    "results/sketch5-rc1-paired-hidden-replies-2026-11-19-v1/match/reserve-1798651017-black/replay.json.gz": "0b961feeecc6b0a847f3c8b94b02c453864afcbd009fdebbb2135b26b53a7bb5",
+    "results/sketch5-rc1-exact-escape-2026-11-19-v1/match/reserve-1798613019-black/replay.json.gz": "6e009389b678ef17fbbadedd8ee61ec17dc588732180ec8337ab8ab78aa7af66"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "fused-opponent-types-2026-11-16-v1",
+  "scope": "Computational diagnostic for the existing two-type solver. No new playing arm in the current 52 games.",
+  "hypothesis": "Propagate two reach vectors in a single traversal of the same tree. Both simulated opponents receive the same type-conditioned policy and utilities as in the qualified checkpoint. Sharing graph traversal may recover enough iterations to compare modeling choices at similar cost.",
+  "parent": "results/local-persistent-opponent-rust-2026-11-16-v1/review.json",
+  "cases": "Same eight archived chess graphs as the original paired timing. Report every graph and compare unchanged typed traversal to fused typed traversal on the same machine, with three runs per mode per graph alternating order, 12 warmup and 100 measured iterations.",
+  "validation": "All original default-off and typed terminal-path oracle checks. At 1, 8, 32 and 64 passes on each graph compare every per-information-set action statistic, visit and readout of every root and child. Require identical keys, coverage, visit counts and agreement of all finite real values to relative and absolute 1e-8. Report failures; floating-point drift outside tolerance ends the study before timing.",
+  "timeGate": "Require median gain of at least 20% in solver passes per CPU second on all eight graphs collectively, no slowdown on any one graph, and all numerical gates clean to justify a separate Linux qualification. This diagnostic alone cannot change the selected checkpoint.",
+  "execution": "Separate local native library. No writes to Sketch5 source or current job. No match scores used to tune this implementation."
+}

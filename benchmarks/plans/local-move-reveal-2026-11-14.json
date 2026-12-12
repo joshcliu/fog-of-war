@@ -1,0 +1,9 @@
+{
+  "panel": "benchmarks/plans/sketch5-opponent-portfolio-2026-11-14-v1.json",
+  "scoring": "results/sketch5-opponent-portfolio-2026-11-14-v1/comparison.json",
+  "output": "results/local-move-reveal-2026-11-14-v1",
+  "method": "Retrospective development only. Use all 16 pre-existing two-action families with complete matched terminal branches. For each move push it in every distinct archived hypothetical world, verify the starting private observation and legal menu, group by the complete private observation immediately after our own move. Count unordered pairs of distinct boards giving different observations. This is the expected ability to distinguish two uniformly drawn distinct roots. Preserve the submitted move on a tie. Use the same roots and guarded candidate pair for both actions. No new world generation. Deal/order and future trajectories are unavailable to the chooser.",
+  "transfer": "Reconnaissance Blind Chess uses a separate sensing action, selecting an area that can eliminate possible boards. MIT has no separate sensing phase; map the observation-splitting criterion to otherwise credible legal moves. Our diagnostic uses uniform weights and no separate probe turn. It tests whether free information is a useful tie-break given the cost of making that move.",
+  "gate": "Fix picks before joining terminal results. At least four switches, positive pooled paired terminal gain and no negative repeat against frozen search, and strictly positive gains in at least two distinct families. Meeting this exploratory gate licenses only fresh testing. A flat weaker opponent is reported separately. No parameter search or checkpoint promotion.",
+  "familyUnit": "One original parent per game, two matched repeats per opponent; all original terminal scores have previously been inspected for unrelated hypotheses. Never count the repeats as independent openings."
+}

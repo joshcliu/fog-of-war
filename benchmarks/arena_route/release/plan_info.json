@@ -1,0 +1,57 @@
+{
+  "id": "arena-route-asymmetric-info-2026-11-28-v2",
+  "registeredAt": "2026-11-28",
+  "question": "On top of the tree-growth fix, does preferring moves that let us see more squares, or that show the opponent fewer of our pieces, score more points against submitted v7?",
+  "rationale": "Owner's direction: seek positions with asymmetric information, giving us information and denying it to the opponent, which should also strain the board tracking of Obscuro-based bots. With material level at ply 24, the side that saw at least three more squares over plies 10-24 scored 64-66% and the side that saw three fewer about 39% (1,139 games on the old search; an association). Plain v7 lost at once to 15% of unseen king attacks while tracking under 100 boards and 52% at 10k-1M, and tracked five to eight times more boards when it saw none of our pieces. The first version of this study (v1) was withdrawn before playing because its base lacked the tree-growth fix.",
+  "intervention": "Same package in every arm (release/v8-rc4). see adds 0.02 per square we would see after the move; hide subtracts 0.03 per piece of ours the opponent would see after the move. Both are measured over compatible boards relative to the searched move, on own moves 1-40, and can replace the searched move when the total is ahead by 0.02 in the search's units. The own-king and attack terms are off.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc4",
+  "arms": {
+    "base": {
+      "env": {}
+    },
+    "see": {
+      "env": {
+        "FOW_LAYER": "1",
+        "FOW_LAYER_KING": "0",
+        "FOW_LAYER_ATTACK": "0",
+        "FOW_LAYER_SEE": "0.02",
+        "FOW_LAYER_SEE_TURNS": "40"
+      }
+    },
+    "hide": {
+      "env": {
+        "FOW_LAYER": "1",
+        "FOW_LAYER_KING": "0",
+        "FOW_LAYER_ATTACK": "0",
+        "FOW_LAYER_HIDE": "0.03",
+        "FOW_LAYER_HIDE_TURNS": "40"
+      }
+    },
+    "seehide": {
+      "env": {
+        "FOW_LAYER": "1",
+        "FOW_LAYER_KING": "0",
+        "FOW_LAYER_ATTACK": "0",
+        "FOW_LAYER_SEE": "0.02",
+        "FOW_LAYER_SEE_TURNS": "40",
+        "FOW_LAYER_HIDE": "0.03",
+        "FOW_LAYER_HIDE_TURNS": "40"
+      }
+    }
+  },
+  "opponent": "The unmodified frozen v7 archive.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/v7-stock",
+  "pairsPerArm": 100,
+  "firstSeed": 2713100001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "stoppingRule": "Play all 800 games; arms interleaved by pair.",
+  "reading": "Compare each arm with base on the same seed pairs. To confirm the terms do what they are meant to, report squares seen by each side over plies 10-40, our pieces visible to the opponent, how often the layer replaced the searched move, the opponent's tracked board count by move and how often it overflowed or lost track, and material at plies 24 and 40.",
+  "limits": "Term sizes are guesses. Against a reference near 70%, effects under about eight points will not be resolved in 200 games per arm."
+}

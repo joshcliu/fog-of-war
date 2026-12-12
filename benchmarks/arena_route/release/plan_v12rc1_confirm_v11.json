@@ -1,0 +1,29 @@
+{
+ "registeredAt": "2026-12-05",
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc1",
+ "id": "arena-route-v12-rc1-confirm-v11-2026-12-05-v1",
+ "question": "Does v12-rc1 score 70% or more against submitted v11 (rc12c) over 400 games?",
+ "rationale": "Priced choice at lambda 0.3 on fresh roots is the one v12 setting that has been above submitted v11 in two independent 200-game samples on Sketch5 (arm RK30 of runs/v12-roots-priced-v11: 53.5% [47.8, 59.5]; arm K30 of runs/v12-blind-attack-v11: 55.8% [49.0, 62.3]; together 218.5 of 400), with fresh roots alone at 49.4% over 400 games. It has not met the 60% bar of a screen and is far from the 70% goal; these plans size it and check that it is safe against older versions before the owner decides on an upload.",
+ "intervention": "release/v12-rc1 as packaged: submitted v11's settings plus FOW_POSTERIOR_ROOTS=warm, FOW_GADGET_KL=0.3. One arm, RC, with no setting from the environment.",
+ "arms": {
+  "RC": {
+   "env": {}
+  }
+ },
+ "opponent": "Submitted v11: release candidate v11-rc12c.",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc12c",
+ "pairsPerArm": 200,
+ "firstSeed": 2782000001,
+ "stoppingRule": "Play all 400 games.",
+ "reading": "Points with a paired bootstrap interval, W-D-L, failures and time forfeits, final clocks, peak memory; both sides with study_sides.py.",
+ "selection": "The goal's bar: 70% or more of the points, no failure of the candidate. Whatever the score, it is reported as measured; the screen that chose this candidate is not pooled into it.",
+ "limits": "400 games resolve about five points either way. The opponent is our own previous build; the checks against v10, v9 and v8 say whether the gain is general."
+}

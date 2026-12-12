@@ -1,0 +1,1675 @@
+{
+  "developmentOnly": true,
+  "engineReplay": false,
+  "selection": "First row of every (source, error) category across all fourteen closed games, both roles, in registered order.",
+  "cases": {
+    "search:normal": {
+      "sourceFile": "results/sketch5-tactical-refresh-safety-2026-11-09-v2/b-smoke-73630101-white/game/73630101-white-metrics.jsonl",
+      "sourceSha256": "dabf25fd3c6af9aaeadbaa83feda81530afbadd82eadd8077a7cff4ce290ebe4",
+      "role": "candidate",
+      "row": {
+        "move": "e2e4",
+        "ply": 0,
+        "decisionSeconds": 0.5066341729834676,
+        "beliefSeconds": 0.00031219981610774994,
+        "inputClockSeconds": 30.0,
+        "budgetSeconds": 0.56,
+        "endpoint": 0,
+        "digest": "9b964b6462f5d29a555c3a2a045b463acb2bf888007b78548c894ba823cde559",
+        "snapshot": {
+          "endpoint": 0,
+          "digest": "9b964b6462f5d29a555c3a2a045b463acb2bf888007b78548c894ba823cde559",
+          "generation": 1,
+          "size": 1,
+          "coverage": "exact"
+        },
+        "inputWorlds": 0,
+        "currentWorlds": 1,
+        "cursorDepth": 0,
+        "enumerationComplete": true,
+        "batchStats": [
+          0,
+          0,
+          0
+        ],
+        "schedulerServices": 0,
+        "oldestServices": 0,
+        "droppedContinuations": 0,
+        "truncated": false,
+        "transitions": 0,
+        "completedEndpoints": 0,
+        "source": "search",
+        "error": null,
+        "searchInterrupted": true,
+        "completedPolicyRetained": true,
+        "iterations": 18432,
+        "treeNodes": 159,
+        "roots": [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+        ],
+        "commits": [
+          [
+            "prefer_immediate_royal_capture",
+            "e2e4"
+          ],
+          [
+            "catastrophe_prune",
+            "e2e4"
+          ]
+        ],
+        "guards": [
+          {
+            "name": "_commit_material_check",
+            "completed": true,
+            "input": "e2e4",
+            "output": "e2e4",
+            "seconds": 0.001189068891108036
+          },
+          {
+            "name": "_catastrophe_prune",
+            "completed": true,
+            "input": "e2e4",
+            "output": "e2e4",
+            "seconds": 0.0010164501145482063
+          }
+        ],
+        "guardIncomplete": false,
+        "uci": {
+          "pid": 2436939,
+          "restarts": 0,
+          "stops": 0,
+          "drains": 0,
+          "pending": false,
+          "hardKills": 0
+        },
+        "kingGuard": {
+          "completed": true,
+          "changed": false,
+          "reason": "complete independent sample",
+          "worlds": 1,
+          "seconds": 0.00012648850679397583,
+          "counts": {
+            "g1h3": [
+              1,
+              0
+            ],
+            "g1f3": [
+              1,
+              0
+            ],
+            "b1c3": [
+              1,
+              0
+            ],
+            "b1a3": [
+              1,
+              0
+            ],
+            "h2h3": [
+              1,
+              0
+            ],
+            "g2g3": [
+              1,
+              0
+            ],
+            "f2f3": [
+              1,
+              0
+            ],
+            "e2e3": [
+              1,
+              0
+            ],
+            "d2d3": [
+              1,
+              0
+            ],
+            "c2c3": [
+              1,
+              0
+            ],
+            "b2b3": [
+              1,
+              0
+            ],
+            "a2a3": [
+              1,
+              0
+            ],
+            "h2h4": [
+              1,
+              0
+            ],
+            "g2g4": [
+              1,
+              0
+            ],
+            "f2f4": [
+              1,
+              0
+            ],
+            "e2e4": [
+              1,
+              0
+            ],
+            "d2d4": [
+              1,
+              0
+            ],
+            "c2c4": [
+              1,
+              0
+            ],
+            "b2b4": [
+              1,
+              0
+            ],
+            "a2a4": [
+              1,
+              0
+            ]
+          },
+          "values": {
+            "g1h3": -0.06192067929463799,
+            "g1f3": -0.02199645135368627,
+            "b1c3": -0.057935050061917064,
+            "b1a3": -0.08181670364478551,
+            "h2h3": -0.05394757314982074,
+            "g2g3": -0.019997333759931714,
+            "f2f3": -0.10955847021438114,
+            "e2e3": -0.019997333759931714,
+            "d2d3": -0.03997868031115347,
+            "c2c3": -0.0039999786668034765,
+            "b2b3": -0.051953181305095165,
+            "a2a3": 0.017995344276099154,
+            "h2h4": -0.06789538282897084,
+            "g2g4": -0.1115340285852958,
+            "f2f4": -0.07585401194819397,
+            "e2e4": 0.0758444049348101,
+            "d2d4": -0.0039999786668034765,
+            "c2c4": -0.03398690472189095,
+            "b2b4": -0.09174131310835448,
+            "a2a4": -0.03798236966696301
+          },
+          "endpoint": 0,
+          "digest": "9b964b6462f5d29a555c3a2a045b463acb2bf888007b78548c894ba823cde559",
+          "input": "e2e4",
+          "output": "e2e4"
+        },
+        "retainedCommitStage": "catastrophe_prune",
+        "retainedCommitUsed": false,
+        "policyAction": null,
+        "slices": [],
+        "virtualBytes": 186097664,
+        "idleBeliefBudget": {
+          "initialWorlds": 1,
+          "initialComplete": true,
+          "extraSlices": 0,
+          "extraSeconds": 0.0,
+          "recovered": false,
+          "finalWorlds": 1,
+          "finalComplete": true,
+          "searchReserveSeconds": 1.0
+        },
+        "tacticalRefresh": {
+          "enabled": true,
+          "attempted": true,
+          "committed": true,
+          "endpoint": 0,
+          "digest": "9b964b6462f5d29a555c3a2a045b463acb2bf888007b78548c894ba823cde559",
+          "beforePolicySha256": "e9f877a26d6dac8f1a64dc74c0a6f1359a39d58c05bc4649733846c66a2b9cd1",
+          "oldIterations": 1,
+          "rootCount": 1,
+          "selectedActions": [
+            "a2a3",
+            "a2a4"
+          ],
+          "queries": [
+            {
+              "fen": "rnbqkbnr/pppppppp/8/8/8/P7/1PPPPPPP/RNBQKBNR b KQkq - 0 1",
+              "completedDepth4": true,
+              "depth": 4,
+              "kind": "cp",
+              "rawScore": -9,
+              "perspective": true,
+              "value": 0.017998056251909363,
+              "seconds": 0.0007559116929769516
+            },
+            {
+              "fen": "rnbqkbnr/pppppppp/8/8/P7/8/1PPPPPPP/RNBQKBNR b KQkq - 0 1",
+              "completedDepth4": true,
+              "depth": 4,
+              "kind": "cp",
+              "rawScore": 19,
+              "perspective": true,
+              "value": -0.0379817198918512,
+              "seconds": 0.0010886015370488167
+            }
+          ],
+          "changedLeaves": 2,
+          "reason": "atomic update; awaiting re-solve",
+          "seconds": 0.00469296146184206,
+          "selectedCaptureValues": {
+            "a2a3": 0.0,
+            "a2a4": 0.0
+          },
+          "eligibleActions": 19,
+          "commitAttempted": true,
+          "requiredIterations": 33,
+          "updatedLeaves": 2,
+          "retainedPreviousPolicy": true,
+          "resolvedIterations": 18431,
+          "refreshedPolicyPublished": true,
+          "afterPolicySha256": "e9f877a26d6dac8f1a64dc74c0a6f1359a39d58c05bc4649733846c66a2b9cd1"
+        }
+      }
+    },
+    "emergency:normal": {
+      "sourceFile": "results/sketch5-tactical-refresh-safety-2026-11-09-v2/b-smoke-73630101-white/game/73630101-white-metrics.jsonl",
+      "sourceSha256": "dabf25fd3c6af9aaeadbaa83feda81530afbadd82eadd8077a7cff4ce290ebe4",
+      "role": "candidate",
+      "row": {
+        "move": "a1a2",
+        "ply": 42,
+        "decisionSeconds": 0.13302484899759293,
+        "beliefSeconds": 0.13294281903654337,
+        "inputClockSeconds": 24.153459432,
+        "budgetSeconds": 0.44306918864,
+        "endpoint": 42,
+        "digest": "346e3bcf04c15ec43925535ddb79e251c3283089d39f0153cbcabed4e302e819",
+        "snapshot": {
+          "endpoint": 42,
+          "digest": "346e3bcf04c15ec43925535ddb79e251c3283089d39f0153cbcabed4e302e819",
+          "generation": 205963,
+          "size": 0,
+          "coverage": "partial"
+        },
+        "inputWorlds": 37812,
+        "currentWorlds": 0,
+        "cursorDepth": 0,
+        "enumerationComplete": false,
+        "batchStats": [
+          448849,
+          32,
+          9
+        ],
+        "schedulerServices": 448849,
+        "oldestServices": 56106,
+        "droppedContinuations": 0,
+        "truncated": false,
+        "transitions": 2655738,
+        "completedEndpoints": 521915,
+        "source": "emergency",
+        "error": null,
+        "searchInterrupted": false,
+        "completedPolicyRetained": false,
+        "iterations": 0,
+        "treeNodes": 0,
+        "roots": [],
+        "commits": [],
+        "guards": [],
+        "guardIncomplete": false,
+        "uci": {
+          "pid": 2436939,
+          "restarts": 0,
+          "stops": 5,
+          "drains": 4,
+          "pending": true,
+          "hardKills": 0
+        },
+        "kingGuard": null,
+        "retainedCommitStage": null,
+        "retainedCommitUsed": false,
+        "policyAction": null,
+        "slices": [
+          {
+            "seconds": 0.005005240440368652,
+            "allowance": 0.005,
+            "steps": 3347
+          },
+          {
+            "seconds": 0.00500441063195467,
+            "allowance": 0.005,
+            "steps": 4040
+          },
+          {
+            "seconds": 0.005003269761800766,
+            "allowance": 0.005,
+            "steps": 3426
+          },
+          {
+            "seconds": 0.005003201775252819,
+            "allowance": 0.005,
+            "steps": 3467
+          },
+          {
+            "seconds": 0.001920551061630249,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0013188300654292107,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001284959726035595,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0013058297336101532,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0013032108545303345,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0013103298842906952,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0013225497677922249,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0014755697920918465,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0014095697551965714,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0015366002917289734,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0016831010580062866,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001906740479171276,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0015309303998947144,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0014864997938275337,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0015260297805070877,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0012896200641989708,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0012869704514741898,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0013178102672100067,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0012880396097898483,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0012640999630093575,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001279040239751339,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0012861406430602074,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0013026203960180283,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0013052094727754593,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0013029100373387337,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0013368995860219002,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001356390304863453,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0012387093156576157,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001234099268913269,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0012335898354649544,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011990303173661232,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011993711814284325,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001269770786166191,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001257571391761303,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001304839737713337,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011071199551224709,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001119920052587986,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0012440606951713562,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0012278007343411446,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001203710213303566,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001383839175105095,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0012321695685386658,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011094100773334503,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001089080236852169,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010934807360172272,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010828012600541115,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001102370209991932,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010908693075180054,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010897396132349968,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010793497785925865,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010895803570747375,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010498305782675743,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010800901800394058,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010704202577471733,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.00109172984957695,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010835099965333939,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001066260039806366,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001106051728129387,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011223303154110909,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0013241395354270935,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0014433404430747032,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0015741102397441864,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0012932000681757927,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001295190304517746,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011328700929880142,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010220594704151154,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0009978804737329483,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010392898693680763,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.000985969789326191,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.000993780791759491,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010072309523820877,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001005520112812519,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0009692404419183731,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0009808698669075966,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010199202224612236,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010343100875616074,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0009830305352807045,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001001410186290741,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0009849295020103455,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010331198573112488,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010938504710793495,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010238802060484886,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0009739100933074951,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010003605857491493,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010719411075115204,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0009677913039922714,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010741399601101875,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0009775590151548386,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0009791404008865356,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0009593116119503975,
+            "allowance": 0.00468048918992281,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010195504873991013,
+            "allowance": 0.003720148466527462,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0009694704785943031,
+            "allowance": 0.0026994487270712852,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011622905731201172,
+            "allowance": 0.001728978008031845,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0005659693852066994,
+            "allowance": 0.0005648275837302208,
+            "steps": 2338
+          }
+        ],
+        "virtualBytes": 259055616,
+        "idleBeliefBudget": {
+          "initialWorlds": 0,
+          "initialComplete": false,
+          "extraSlices": 0,
+          "extraSeconds": 0.0,
+          "recovered": false,
+          "finalWorlds": 0,
+          "finalComplete": false,
+          "searchReserveSeconds": 1.0
+        },
+        "tacticalRefresh": {
+          "enabled": true,
+          "attempted": false,
+          "committed": false,
+          "reason": "no completed search checkpoint",
+          "queries": [],
+          "changedLeaves": 0
+        }
+      }
+    },
+    "search_checkpoint:whole-turn commit deadline": {
+      "sourceFile": "results/sketch5-tactical-refresh-safety-2026-11-09-v2/b-smoke-73630101-white/game/73630101-white-opponent-metrics.jsonl",
+      "sourceSha256": "b734fc8949ea5a81403548c0dc2268a4b3fbff05d1f31d5661b750f02f9133d9",
+      "role": "parent",
+      "row": {
+        "move": "e8f7",
+        "ply": 111,
+        "decisionSeconds": 0.3268648609519005,
+        "beliefSeconds": 0.0009791497141122818,
+        "inputClockSeconds": 18.792466449,
+        "budgetSeconds": 0.33584932898,
+        "endpoint": 111,
+        "digest": "85191ad2715d578816eafec7a683588b88117e1656d0dfa3f9d0bd126bed71a6",
+        "snapshot": {
+          "endpoint": 111,
+          "digest": "85191ad2715d578816eafec7a683588b88117e1656d0dfa3f9d0bd126bed71a6",
+          "generation": 73303,
+          "size": 384,
+          "coverage": "exact"
+        },
+        "inputWorlds": 0,
+        "currentWorlds": 384,
+        "cursorDepth": 0,
+        "enumerationComplete": true,
+        "batchStats": [
+          135646,
+          32,
+          0
+        ],
+        "schedulerServices": 135646,
+        "oldestServices": 16955,
+        "droppedContinuations": 0,
+        "truncated": false,
+        "transitions": 1383606,
+        "completedEndpoints": 234674,
+        "source": "search_checkpoint",
+        "error": "whole-turn commit deadline",
+        "searchInterrupted": true,
+        "completedPolicyRetained": true,
+        "iterations": 320,
+        "treeNodes": 2836,
+        "roots": [
+          "4k3/8/2P5/8/P5Pp/7P/6P1/K7 b - - 0 56",
+          "4k3/K7/2P5/8/6Pp/P6P/6P1/8 b - - 4 56",
+          "4k3/8/2P5/8/K5Pp/P6P/6P1/8 b - - 4 56",
+          "4k3/8/2PK4/8/6Pp/P6P/6P1/8 b - - 4 56",
+          "4k3/8/2P5/8/P5Pp/2K4P/6P1/8 b - - 2 56",
+          "4k3/8/2P5/P5P1/7p/1K5P/6P1/8 b - - 0 56",
+          "4k3/8/2P5/8/P5Pp/7P/6P1/3K4 b - - 4 56",
+          "4k3/8/1KP5/6P1/7p/P6P/6P1/8 b - - 0 56",
+          "4k3/8/2P5/6P1/P6p/7P/1K4P1/8 b - - 2 56",
+          "4k3/8/2P5/2K5/P5Pp/7P/6P1/8 b - - 0 56",
+          "4k3/8/2P5/6P1/K6p/P6P/6P1/8 b - - 2 56",
+          "4k3/8/2P5/6P1/7p/P1K4P/6P1/8 b - - 2 56",
+          "4k3/2P5/8/6P1/P6p/1K5P/6P1/8 b - - 0 56",
+          "2R1k3/8/8/K7/P5Pp/7P/6P1/8 b - - 0 56",
+          "4k3/2P5/8/8/P5Pp/7P/K5P1/8 b - - 0 56",
+          "2R1k3/8/8/1K6/6Pp/P6P/6P1/8 b - - 0 56",
+          "4k3/8/2P5/8/P5Pp/7P/6P1/K7 b - - 2 56",
+          "4k3/8/1KP5/8/P5Pp/7P/6P1/8 b - - 0 56",
+          "4k3/8/P1P5/1K6/6Pp/7P/6P1/8 b - - 0 56",
+          "2N1k3/8/8/K7/P5Pp/7P/6P1/8 b - - 0 56",
+          "4k3/2P5/8/8/6Pp/P6P/2K3P1/8 b - - 0 56",
+          "4k3/2P5/8/8/6Pp/P6P/3K2P1/8 b - - 2 56",
+          "4k3/2P5/8/3K4/6Pp/P6P/6P1/8 b - - 0 56",
+          "2N1k3/8/8/1K6/P5Pp/7P/6P1/8 b - - 0 56",
+          "4k3/1K6/2P5/8/P5Pp/7P/6P1/8 b - - 0 56",
+          "4k3/1K6/2P5/6P1/7p/P6P/6P1/8 b - - 0 56",
+          "4k3/8/1KP5/P7/6Pp/7P/6P1/8 b - - 0 56",
+          "4k3/8/2P3P1/8/7p/P6P/1K4P1/8 b - - 0 56",
+          "4k3/2P5/8/1K6/P5Pp/7P/6P1/8 b - - 2 56",
+          "2N1k3/8/8/8/K5Pp/P6P/6P1/8 b - - 0 56",
+          "4k3/8/2P5/1K6/P5Pp/7P/6P1/8 b - - 2 56",
+          "4k3/8/2P5/6P1/3K3p/P6P/6P1/8 b - - 2 56"
+        ],
+        "commits": [
+          [
+            "prefer_immediate_royal_capture",
+            "e8f7"
+          ]
+        ],
+        "guards": [
+          {
+            "name": "_commit_material_check",
+            "completed": false,
+            "input": "e8f7",
+            "output": "e8f7",
+            "seconds": 0.01410727109760046
+          }
+        ],
+        "guardIncomplete": true,
+        "uci": {
+          "pid": 2436952,
+          "restarts": 0,
+          "stops": 11,
+          "drains": 11,
+          "pending": false,
+          "hardKills": 0
+        },
+        "kingGuard": {
+          "completed": true,
+          "changed": false,
+          "reason": "complete independent sample",
+          "worlds": 384,
+          "seconds": 0.0008912906050682068,
+          "counts": {
+            "e8f8": [
+              384,
+              32
+            ],
+            "e8d8": [
+              384,
+              132
+            ],
+            "e8f7": [
+              384,
+              17
+            ],
+            "e8e7": [
+              384,
+              19
+            ],
+            "e8d7": [
+              384,
+              261
+            ]
+          },
+          "values": {
+            "e8f8": -0.8262539279420501,
+            "e8d8": -0.8047375036331766,
+            "e8f7": -0.8052921467920273,
+            "e8e7": -0.8022615899937566,
+            "e8d7": -0.9161082994283843
+          },
+          "endpoint": 111,
+          "digest": "85191ad2715d578816eafec7a683588b88117e1656d0dfa3f9d0bd126bed71a6",
+          "input": "e8f7",
+          "output": "e8f7"
+        },
+        "retainedCommitStage": "prefer_immediate_royal_capture",
+        "retainedCommitUsed": true,
+        "policyAction": null,
+        "slices": [
+          {
+            "seconds": 0.0005590897053480148,
+            "allowance": 0.005,
+            "steps": 1088
+          }
+        ],
+        "virtualBytes": 223248384,
+        "idleBeliefBudget": {
+          "initialWorlds": 384,
+          "initialComplete": true,
+          "extraSlices": 0,
+          "extraSeconds": 0.0,
+          "recovered": false,
+          "finalWorlds": 384,
+          "finalComplete": true,
+          "searchReserveSeconds": 1.0
+        }
+      }
+    },
+    "book:normal": {
+      "sourceFile": "results/sketch5-tactical-refresh-safety-2026-11-09-v2/b-smoke-73630102-black/game/73630102-black-opponent-metrics.jsonl",
+      "sourceSha256": "fbdc56153f6cd1f627c7c9527111a9f2398ed16385d6abca4fe00bd970858467",
+      "role": "parent",
+      "row": {
+        "move": "g1f3",
+        "ply": 4,
+        "decisionSeconds": 0.0009115301072597504,
+        "beliefSeconds": 0.0007953206077218056,
+        "inputClockSeconds": 29.418178698,
+        "budgetSeconds": 0.54836357396,
+        "endpoint": 4,
+        "digest": "29e97f7230220e3ee5b9be3275cb8927f1f6134de20b57db6cfc5a1d4b63c2b2",
+        "snapshot": {
+          "endpoint": 4,
+          "digest": "29e97f7230220e3ee5b9be3275cb8927f1f6134de20b57db6cfc5a1d4b63c2b2",
+          "generation": 150,
+          "size": 132,
+          "coverage": "exact"
+        },
+        "inputWorlds": 0,
+        "currentWorlds": 132,
+        "cursorDepth": 0,
+        "enumerationComplete": true,
+        "batchStats": [
+          28,
+          30,
+          0
+        ],
+        "schedulerServices": 28,
+        "oldestServices": 3,
+        "droppedContinuations": 0,
+        "truncated": false,
+        "transitions": 320,
+        "completedEndpoints": 192,
+        "source": "book",
+        "error": null,
+        "searchInterrupted": false,
+        "completedPolicyRetained": false,
+        "iterations": 0,
+        "treeNodes": 0,
+        "roots": [],
+        "commits": [],
+        "guards": [],
+        "guardIncomplete": false,
+        "uci": {
+          "pid": 2527691,
+          "restarts": 0,
+          "stops": 0,
+          "drains": 0,
+          "pending": false,
+          "hardKills": 0
+        },
+        "kingGuard": null,
+        "retainedCommitStage": null,
+        "retainedCommitUsed": false,
+        "policyAction": "opening_book:pre",
+        "slices": [
+          {
+            "seconds": 0.0001509394496679306,
+            "allowance": 0.005,
+            "steps": 312
+          }
+        ],
+        "virtualBytes": 189726720,
+        "idleBeliefBudget": {
+          "initialWorlds": 132,
+          "initialComplete": true,
+          "extraSlices": 0,
+          "extraSeconds": 0.0,
+          "recovered": false,
+          "finalWorlds": 132,
+          "finalComplete": true,
+          "searchReserveSeconds": 1.0
+        }
+      }
+    },
+    "emergency:whole-turn search deadline": {
+      "sourceFile": "results/sketch5-tactical-refresh-safety-2026-11-09-v2/ab-smoke-73630102-white/game/73630102-white-opponent-metrics.jsonl",
+      "sourceSha256": "4e832dc1c3d9f570049d1d02a36a4f009353c185f183f3853aabf58116e245f3",
+      "role": "parent",
+      "row": {
+        "move": "a5a4",
+        "ply": 73,
+        "decisionSeconds": 0.3509021885693073,
+        "beliefSeconds": 0.11690076533704996,
+        "inputClockSeconds": 21.480007497,
+        "budgetSeconds": 0.38960014994000003,
+        "endpoint": 73,
+        "digest": "1d34885a825e09dd8c80becf2fbcfc53b3137a73133ad373f01b53e876543bd8",
+        "snapshot": {
+          "endpoint": 73,
+          "digest": "1d34885a825e09dd8c80becf2fbcfc53b3137a73133ad373f01b53e876543bd8",
+          "generation": 342167,
+          "size": 869,
+          "coverage": "partial"
+        },
+        "inputWorlds": 217359,
+        "currentWorlds": 869,
+        "cursorDepth": 0,
+        "enumerationComplete": false,
+        "batchStats": [
+          497747,
+          32,
+          15
+        ],
+        "schedulerServices": 497747,
+        "oldestServices": 62218,
+        "droppedContinuations": 29630,
+        "truncated": true,
+        "transitions": 4829744,
+        "completedEndpoints": 712645,
+        "source": "emergency",
+        "error": "whole-turn search deadline",
+        "searchInterrupted": true,
+        "completedPolicyRetained": false,
+        "iterations": 0,
+        "treeNodes": 0,
+        "roots": [],
+        "commits": [],
+        "guards": [],
+        "guardIncomplete": false,
+        "uci": {
+          "pid": 2580670,
+          "restarts": 0,
+          "stops": 11,
+          "drains": 11,
+          "pending": false,
+          "hardKills": 0
+        },
+        "kingGuard": null,
+        "retainedCommitStage": null,
+        "retainedCommitUsed": false,
+        "policyAction": null,
+        "slices": [
+          {
+            "seconds": 0.0020130304619669914,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0013428404927253723,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011363998055458069,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010995399206876755,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010882699862122536,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011294204741716385,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001177229918539524,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010664397850632668,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011038798838853836,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011096503585577011,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011441698297858238,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010866699740290642,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010837698355317116,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010937610641121864,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010102996602654457,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001050279475748539,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010444996878504753,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010468903928995132,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010408498346805573,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001044420525431633,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0009615402668714523,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010414691641926765,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0009104404598474503,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0008810404688119888,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.000871710479259491,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0009863898158073425,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0009144609794020653,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0009517194703221321,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0009269900619983673,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0009553199633955956,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0009316997602581978,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0008795000612735748,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0008815601468086243,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011571086943149567,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001022149808704853,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0009170295670628548,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0008903099223971367,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0009960802271962166,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010510506108403206,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011312300339341164,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011074496433138847,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010716300457715988,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011114999651908875,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010910499840974808,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010624602437019348,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010825805366039276,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010658111423254013,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011108806356787682,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010950714349746704,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001094689592719078,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010779602453112602,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010768091306090355,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010667908936738968,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010742498561739922,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001133199781179428,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.000910470262169838,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0009032199159264565,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0009395498782396317,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001074870117008686,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001079559326171875,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.00115984957665205,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010905694216489792,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010872799903154373,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001122480258345604,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0013571297749876976,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011197300627827644,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011265911161899567,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011850707232952118,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011038007214665413,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0012168297544121742,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010950202122330666,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0009514288976788521,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.000980110839009285,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011127805337309837,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010916003957390785,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011568795889616013,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011305101215839386,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011079497635364532,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.00112869031727314,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0012101195752620697,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001171930693089962,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010896697640419006,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010912297293543816,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010505495592951775,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0012347912415862083,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011599306017160416,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011704005300998688,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0012142900377511978,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010900795459747314,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001071430742740631,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0011054202914237976,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010557398200035095,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0010633701458573341,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0012559695169329643,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0014172103255987167,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0014649499207735062,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0014879200607538223,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0014795893803238869,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0014712298288941383,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0013593602925539017,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0014956006780266762,
+            "allowance": 0.005,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.001447930932044983,
+            "allowance": 0.004426499828696251,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0014257794246077538,
+            "allowance": 0.0029771486297249794,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.0014207595959305763,
+            "allowance": 0.0015501398593187332,
+            "steps": 4096
+          },
+          {
+            "seconds": 0.00012973975390195847,
+            "allowance": 0.00012814905494451523,
+            "steps": 338
+          }
+        ],
+        "virtualBytes": 348717056,
+        "idleBeliefBudget": {
+          "initialWorlds": 869,
+          "initialComplete": false,
+          "extraSlices": 0,
+          "extraSeconds": 0.0,
+          "recovered": false,
+          "finalWorlds": 869,
+          "finalComplete": false,
+          "searchReserveSeconds": 1.0
+        }
+      }
+    }
+  }
+}

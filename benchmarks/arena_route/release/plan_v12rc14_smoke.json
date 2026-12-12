@@ -1,0 +1,32 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-09",
+ "id": "arena-route-v12-rc14-smoke-2026-12-09-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc14",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc12c",
+ "opponent": "release/v11-rc12c",
+ "arms": {
+  "L10": {
+   "env": {
+    "FOW_OPENING_LINES": "1"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-mr2"
+  },
+  "RC14": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc14"
+  }
+ },
+ "pairsPerArm": 2,
+ "firstSeed": 2899999501,
+ "question": "Smoke: whole games without failure for the two arms of the rc14 legs, and from the metrics that the scripted lines run in both arms and the recipe's roots only in RC14. Never scored.",
+ "stopping": "Eight games.",
+ "reading": "Failures, clocks, scripted moves and root metrics by arm. No score is read.",
+ "decision": "None; a failure stops the legs for review."
+}

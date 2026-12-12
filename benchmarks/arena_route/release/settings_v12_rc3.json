@@ -1,0 +1,9 @@
+{
+ "defaults": {
+  "FOW_OPENING_LINES": "1"
+ },
+ "notes": "**Opening lines.** `player.py` plays a few scripted first moves (`FOW_OPENING_LINES=1`; 0 gives submitted v11's play exactly). As White 1.d4 and then, half the games each, 2.c3 and 3.Qa4 (a check on the diagonal Black's d-pawn has left), or 2.Qd2, 3.Qe3, 4.c4 and 5.cxd5 (if Black retakes with the e-pawn the e-file is open to its king). As Black 1...c5 and, if a white pawn was seen on d4, 2...e6, 3...exd5 and 4...Qa5 (after 1.d4 c5 2.d5 e6 3.e4 exd5 4.exd5 the king can be checked from a5 and on the e-file and no move parries both). The queen moves from a square the opponent usually cannot see; if the reply leaves the king capturable the game is over, otherwise the search takes over. Every scripted move is checked against the bot's own view and a line is dropped the first time a condition fails. `FOW_LINE_WHITE` and `FOW_LINE_BLACK` choose other lines or shares (a3, a4, b, q; e, d). The mix was chosen in a 320-game screen against v11 (`runs/v12-lines-screen-v11`): at once, a3 won 17 of 40 games, q 22 of 40, e 50 of 80.",
+ "files": {
+  "player.py": "/mnt/md0/jcliu/fow-arena-route/src/release/v12_lines/player.py"
+ }
+}

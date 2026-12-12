@@ -1,0 +1,14 @@
+{
+  "id": "sketch5-v7-d4-search-allocation-2026-11-22-v1",
+  "primary": "Does concentrating extra online search below a committed 1.d4, before Black plays, outperform spending the same nominal refinement time after White receives Black's reply?",
+  "arms": {"early": [5, 1], "late": [1, 5]},
+  "implementation": "Both White arms remove the other 19 moves at the initial search root and preserve v7's ordinary carried search, belief update, settle pass, clock reserve and tactical sampler. On White moves one and two give 5+1 or 1+5 seconds of refinement with the ordinary settle allowance; from turn three use the released 1-second cap. Record actual clock use and useful carried children and grandchildren matched to White's actual private history before new node expansion. Black uses a fixed, legal first move and then the selected frozen v6 or v7. The forced Black response is hidden from the White process.",
+  "replies": ["d7d5", "c7c5", "e7e5", "g8f6", "b8c6", "c7c6", "d7d6", "e7e6", "f7f5"],
+  "mechanism": "Linux preflight compares dormant settings to frozen v7 at deterministic fixed rounds on both colors. Then run both White arms against each of the nine recorded Black replies on two identical seeds at 180+2. Require legal d4 and next replies, healthy search, nominal 6 seconds total per arm, and greater mean useful carried descendants for early in at least two distinct White views including an unchanged view. Give each of the four observed views equal weight. Mean observed combined turn latency must differ by at most 0.75s. Otherwise stop after diagnosis.",
+  "screen": "If the mechanism passes, use four short safety games across arms and opponents, then 54 matched pairs (108 normal-clock games). Use three fresh seeds per reply per opponent. Black's first move is fixed by fixture in every arm. Report pooled, per-opponent and unchanged-view results; a common reply counts once per fixture. Bootstrap over paired seeds within reply and opponent, 4000 samples. To advance early require both per-opponent gains positive, pooled gain >= 0.08, 95% lower bound > 0, zero forfeits on either seat and observed mean first-two-turn latency gap <=0.75s. Otherwise keep v7 and retain the negative evidence. The two Black continuations are related; general strength needs genuinely different opponents and a separate comparison to submitted v7 with natural openings.",
+  "probeSeed": 2431081000,
+  "safetySeed": 2431082000,
+  "firstSeed": 2431083000,
+  "clock": [180, 2],
+  "safetyClock": [30, 2]
+}

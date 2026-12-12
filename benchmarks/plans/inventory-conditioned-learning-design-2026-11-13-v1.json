@@ -1,0 +1,49 @@
+{
+  "id": "inventory-conditioned-learning-design-2026-11-13-v1",
+  "status": "design; not executable or a launched fit",
+  "createdAt": "2026-11-13T03:50:59.660814+00:00",
+  "hypothesis": "Training within private-inventory constraints improves calibrated hidden-placement prediction relative to applying those constraints only after training.",
+  "data": {
+    "oldInventory": "results/joint-belief-data-inventory-2026-11-13-v1.json",
+    "freshCollection": "data/public-top20-2026-11-13-v2",
+    "training": "Exactly the previous1204train games; no old validation/test labels enter fitting",
+    "grouping": "Same full-transcript/shared24plyprefix/adjacent30minute team-version grouping over entire old+new universe. New evaluation families must be disjoint from every prior family.",
+    "splitSeed": 101170000,
+    "minimumPostOpeningFamiliesPerSplit": 50,
+    "selection": "Fresh eligible families by frozen hash parity; no outcome/prediction selection; exclude all prior evaluation and diagnostic families"
+  },
+  "arms": {
+    "raw_train": "Original teacher prefix masks during training; evaluate both original and inventory-constrained sampling",
+    "inventory_train": "Historical inventory completion masks during both training and inference"
+  },
+  "model": "Same JointBelief architecture, private23+sighting9planes, autoregressive decoder; no truth/capture outcomes beyond private ledger inputs",
+  "fit": {
+    "seeds": [
+      101170001,
+      101170002
+    ],
+    "epochs": 8,
+    "learningRate": 0.0003,
+    "gradientCap": 1,
+    "batchGames": 4,
+    "initialization": "Identical paired seed and batch ordering; fresh initialization, no finetuning",
+    "selection": "Lowest validation inventory-constrained post-opening NLL; earliest tie; seal all four selections before test"
+  },
+  "evaluation": {
+    "samplingSeed": 101170003,
+    "bootstrapSeed": 101170004,
+    "bootstrapDraws": 10000,
+    "maximumCpuP95Seconds": 0.25,
+    "primary": "Both seeds:>=5% lower test post-opening NLL than raw_train evaluated under the same inventory decoder; paired family95%gain lower>0",
+    "secondary": "Both seeds: sampled all/occupied-square Brier no worse than raw_train with inventory decoder AND raw_train original sampling; all validity/latency/provenance checks pass",
+    "reporting": "Report every arm including unmasked reference, all dropped/short games, calibration/diversity and errors; no changed threshold after test"
+  },
+  "preflight": "Qualify inventory-mask data export, private redaction/prefix invariance, batched conditional likelihood and paired finite-gradient optimization before registration/execution",
+  "resources": "Sketch5: up to4availableGPUs with separateCPUlanes, otherwise4parallelCPUfits. Parent source/compute locks,64private-export lanes if useful,16GiBperworker,160GiBaggregate,4hour supervisor. Inspect current resources first.",
+  "stoppingRule": "Stop on integrity/infrastructure errors. Failed gates remain failed; no rerolls or extending epochs after seeing outcomes. No automatic playing integration, games, default change or upload.",
+  "limitations": [
+    "Necessary inventory feasibility is not complete history compatibility",
+    "Prediction improvement is not playing strength",
+    "Original failed neural models and all consumed holdouts stay preserved"
+  ]
+}

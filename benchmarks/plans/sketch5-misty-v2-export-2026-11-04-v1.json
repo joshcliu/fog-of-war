@@ -1,0 +1,87 @@
+{
+  "id": "sketch5-misty-v2-export-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-04T17:43:41.273952+00:00",
+  "output": "results/sketch5-misty-v2-export-2026-11-04-v1",
+  "scope": "Prepare exact frozen Idle Budget as v2 RC1; no additional policy features, default change or upload",
+  "authorization": "User requested combining tested ideas into a v2 submission candidate on November4",
+  "packageInventory": "results/submission-v2-rc1/package-plan.json",
+  "dependencySupplement": "results/submission-v1/dependency-supplement-2026-11-03.json",
+  "runtimeInventory": "results/submission-v1/export-runtime-inventory-2026-11-03.json",
+  "additionalNotices": {
+    "submission/misty_v2/README.md": "README.md",
+    "submission/misty_v2/NOTICES.md": "NOTICES.md"
+  },
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "addressSpaceLimitGiB": 8,
+    "gpus": 0,
+    "concurrency": 1,
+    "locks": "remote source lock and compute_slot",
+    "maximumRuntimeSeconds": 600
+  },
+  "limits": {
+    "entries": 10000,
+    "expandedMiB": 512,
+    "zipMiB": 128
+  },
+  "prerequisites": [
+    "Current timing worker completed and absent; source lock acquired by remote worker",
+    "Idle Budget completed both24-game screens >=15points, clean",
+    "All frozen engine/runtime/controller inventory hashes match"
+  ],
+  "steps": [
+    "Export allowlisted source, binaries and tested dependencies",
+    "Create deterministic archive and verify every member",
+    "Separate runner executes compatibility and deployment checks"
+  ],
+  "acceptance": "Packaging integrity only, not strength or arena validation",
+  "stopping": "Any mismatch fails; preserve partial output; do not reroll or upload",
+  "runtimeValidationPending": true,
+  "uploadAuthorized": false,
+  "defaultChangeAuthorized": false,
+  "expectedFilesSha256": {
+    "benchmarks/misty_submission/export.py": "7cb3a03f343fe694b74ecdf1a2706598a0c3bfe1cadedee3bbd40256bc14194e",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "submission/misty_v1/launch.py": "84900b68a54c00a386e66ff1e1da263eac66045ca41572048055e0c23729a062",
+    "submission/misty_v1/run.sh": "d79d13093f0d49d03e6114a29de4dfc397b8a4368ee2465d72670fd8377fcb8d",
+    "submission/misty_v1/README.md": "b0899a88397c13093041d43463572f2f14a90fb0c20e25bc3c54505202841a22",
+    "submission/misty_v1/NOTICES.md": "4309ed05fd688dd2547e03383dc7c0f1fb99bd96f17f1c797748a4b8fc1e8b8b",
+    "results/submission-v1/package-plan.json": "1d9c86ce60583aa5d85d470a641c2d20f725129603d4ba0a26e95fadcb0ee8c2",
+    "results/submission-v1/dependency-supplement-2026-11-03.json": "bb861c4fd2caae0cef7d073a0b45c4decd056d629a0685d8130e9901bbb4c910",
+    "results/submission-v1/export-runtime-inventory-2026-11-03.json": "596d18cbcbb19be4aba5333ab62137cde0764fa4963c7fe619b406fdec43cd0d",
+    "results/sketch5-misty-resolve-throughout-games-2026-11-02-v1/frozen-candidate.json": "169e26b1aed26620754786989b3a119ccc98968c800df6a6a1512ca068b479b9",
+    "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json": "d9fab6758897448d4436acc430f48dc1781f948111c488da1cc7b81cc40aa93f",
+    "benchmarks/plans/sketch5-misty-v1-opponents-2026-11-03-v1.json": "051847034090d768165d67a9071297fa0e002dfc927402ca781c4a019d60754e",
+    "results/submission-v2-rc1/official-starter-receipt.json": "29f7210e2fd228842b1e25b441ddfcb85821d96e185f06d45c8a3e51c130dee2",
+    "results/submission-v2-rc1/package-plan.json": "50f1701b3ec1d28664baed369605ec7262c996c3b908f62e253d5761d76366a2",
+    "results/submission-v2-rc1/official-starter-README.md": "8f61c44e2eb6f4cc3dd41262d58f0925d6cd914e7857d078ca111a0bea429b71",
+    "results/submission-v2-rc1/frozen-candidate.json": "e93b31de9bf0a7031d7be410c5e6983a20985ef7f3027cf578da0e153e9e8aee",
+    "submission/misty_v2/thp_policy.py": "5ae75c8e568d88d7ee4fc63049b35eb56dd3b2328d9ac64b53b1b247c1ce4a29",
+    "submission/misty_v2/NOTICES.md": "4309ed05fd688dd2547e03383dc7c0f1fb99bd96f17f1c797748a4b8fc1e8b8b",
+    "submission/misty_v2/run.sh": "cf79fd46f4a8ad47c758d76fede64a7576aa48bdacf2c4ee098aae85d5f1699f",
+    "submission/misty_v2/README.md": "62f8e439dc7c505fd2223686b77a1d023937b265f6ecbd1c9e370414dcfae8ae",
+    "submission/misty_v2/launch.py": "4c3cbe24c206c68c12aad8cfd425a0ae802ff7a2e865c94d9c9fdbb7286dbf70",
+    "benchmarks/misty_v2_release/export.py": "737c25a4261eb0508922523f9a0c9082dbdc8a12c4a6152a189c5ae510d2cdcf",
+    "benchmarks/misty_v2_release/probe.py": "6c6e5a1dfe41412e1a947c2630e923003a9255c41cd89e737d9015ddfd72d99b",
+    "benchmarks/misty_v2_release/study.py": "0dbfc9e72cba32d200430f3230c49fa6f20862c9d19e06fce9cf3d57ec1add31",
+    "benchmarks/misty_v2_release/smoke.py": "4a243b14f2632fa0ce33bc069406fad3a85a4a44c501ee37759a5e5c7b20c5d2",
+    "benchmarks/misty_idle_budget/adapter.py": "5fbbb474910b391f7e9f391c51b3108cf5cd477f6a74198eca826041000a8d13",
+    "benchmarks/misty_idle_budget/policy.py": "cdc9a172245ea334788165497fd0b9f3655bb62b62665fd88ddb978506535484",
+    "results/sketch5-misty-idle-budget-games-2026-11-03-v1/frozen-candidate.json": "cf91f5eaa0df8fcbdf8beaf7d34c84cfd32665706f4618e052774f80f3a187df",
+    "benchmarks/misty_submission/bootstrap_checks.py": "6e3c66bcd6499d1e5fa32792ae469d1d4d2d8e7a71fcb4964d3d310e4ddf3585",
+    "submission/misty_v1_compatible/thp_policy.py": "5ae75c8e568d88d7ee4fc63049b35eb56dd3b2328d9ac64b53b1b247c1ce4a29"
+  },
+  "afterJob": "sketch5-misty-time-allocation-v2",
+  "idleIdentity": "results/sketch5-misty-idle-budget-games-2026-11-03-v1/frozen-candidate.json",
+  "releaseIdentity": "results/submission-v2-rc1/frozen-candidate.json",
+  "idleOutput": "results/sketch5-misty-idle-budget-games-2026-11-03-v1"
+}

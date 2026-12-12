@@ -1,0 +1,14 @@
+{
+  "job": "sketch5-king-privacy-returns-2026-11-15-v1",
+  "sourcesFrom": "results/local-hidden-defenses-2026-11-14-v1/protocol.json",
+  "discovery": "results/local-king-privacy-controls-2026-11-15-v1",
+  "template": "benchmarks/plans/sketch5-hidden-defense-returns-2026-11-14-v1.json",
+  "registeredAt": "2026-11-15T00:14:04.877532+00:00",
+  "hashes": {
+    "benchmarks/position_leverage/king_location_privacy.py": "91baaece06590056aece3d552e3f66955fb6502d41ee2cb2c4e5d23f0aaabcad",
+    "benchmarks/position_leverage/register_king_privacy.py": "06c03ed12e9e414a95e3c86fb0c233c13078a977c1a706d621ec1f960f9b7e52",
+    "benchmarks/position_leverage/review_king_privacy.py": "17ce8d6bf3aabb7cad80a0e2433258ae8ee30790f44f55d1a4a31843a267557d",
+    "results/local-king-location-privacy-2026-11-15-v1/result.json": "7487208713b27cd1f3dbdb86f9ec17ede3f2256c42c9c4186784525d96e88062"
+  },
+  "selectionRule": "From each game use at most the FIRST eligible non-king native move versus quiet king alternative irrespective of privacy advantage, on the frozen two original cohorts. Split by gain >= 0.5 mean log2 compatible king-square count or lower, matched on originating cohort and color. Select at most two per cell by predeclared salted hash and unique seed/opponent family. Minimum one per cell and 12 independent families overall or stop. Two repeat seeds per intervention per frozen defender. The original private history, original clock charge for both interventions, and genuine terminal return are required. Score the triggered policy versus frozen original and versus always taking the quiet king alternative; weight the eight cells by their frequencies among audited first offers. Positive lower stratified family-bootstrap 95% bounds against BOTH controls for BOTH defenders required to justify a playing checkpoint. These are position-level continuation estimates only. No censoring, no rerolls or causal interpretation of between-position scores. Same 32-worker CPU/RSS limits and 384-ply suffix cap as the prior archived method."
+}

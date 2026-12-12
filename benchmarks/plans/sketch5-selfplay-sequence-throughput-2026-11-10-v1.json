@@ -1,0 +1,158 @@
+{
+  "id": "sketch5-selfplay-sequence-throughput-2026-11-10-v1",
+  "status": "registered",
+  "output": "results/sketch5-selfplay-sequence-throughput-2026-11-10-v1",
+  "runner": "benchmarks/selfplay_foundation/sequence_probe.py",
+  "hypothesis": "Batching independent spatial encoding across private-history time steps preserves recurrent learning calculations and improves update throughput.",
+  "precedingStudy": {
+    "jobId": "sketch5-selfplay-pilot-2026-11-10-v1",
+    "output": "results/sketch5-selfplay-pilot-2026-11-10-v1",
+    "rule": "Require terminal worker and documented pilot review before registration/upload. Do not alter ongoing training or reroll a failed learning gate.",
+    "review": "results/selfplay-pilot-terminal-review-2026-11-10.json"
+  },
+  "resources": {
+    "profile": "Existing remote_worker --gpu-pilot; new authorized study, no historical attacker runner",
+    "gpuUuid": "GPU-f0b57ac4-0f17-b0ce-950e-bbcc657db849",
+    "gpuAllocatorGiB": 8,
+    "aggregateRssWatchdogGiB": 32,
+    "cpuAffinity": [
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255
+    ],
+    "gpuAdmission": "Registered GPU must have no compute process, <=256 MiB used and <=5% utilization; no alternate device or process eviction.",
+    "locks": [
+      "source",
+      "compute",
+      "gpu"
+    ],
+    "nice": 10
+  },
+  "runtime": {
+    "python": ".venv-attacker-v1/bin/python",
+    "freezeFile": "results/sketch5-attacker-v2-2026-10-26/environment.txt",
+    "freezeSha256": "caa38ee57f806fdf793b1e72ce449b951786371757fc897cf8e920c7075cf24a",
+    "installOrModifyEnvironment": false
+  },
+  "wallSeconds": 600,
+  "outerWallSeconds": 900,
+  "batchPlayers": 4,
+  "optimizerSeed": 75610301,
+  "cases": [
+    {
+      "name": "initial",
+      "checkpoint": "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010001/initial.pt",
+      "privateArchive": "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010001/batch-00001/private-histories.npz",
+      "collection": "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010001/batch-00001/collection.json",
+      "behaviorDigest": "9ce593dfcf0c79cc1bf21b2127d5f6f76f932cb4f787e17fc0beece75eacc104",
+      "batch": 1
+    },
+    {
+      "name": "after25k",
+      "checkpoint": "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010001/checkpoint-000025095.pt",
+      "privateArchive": "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010001/batch-00016/private-histories.npz",
+      "collection": "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010001/batch-00016/collection.json",
+      "behaviorDigest": "666ed7bdb34fdd25a4e497d81b6cfe0a875c209432159d8179404eb289e7b9db",
+      "batch": 16
+    },
+    {
+      "name": "after100k",
+      "checkpoint": "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010001/checkpoint-000101357.pt",
+      "privateArchive": "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010001/batch-00062/private-histories.npz",
+      "collection": "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010001/batch-00062/collection.json",
+      "behaviorDigest": "c3ef11b3165152695876c8d252d28a627a6c32c0c1cd09ccfedfc48ecc1d0e8c",
+      "batch": 62
+    }
+  ],
+  "selectionRule": "First training seed initial weights and first scheduled 25k/100k checkpoints, each with its immediately following complete batch. Chosen by fixed update schedule, never game outcome. These are training histories, not held-out evaluation games.",
+  "orders": [
+    [
+      "baseline",
+      "batched"
+    ],
+    [
+      "batched",
+      "baseline"
+    ]
+  ],
+  "update": {
+    "epochs": 4,
+    "learningRate": 0.0003,
+    "lambda": 0.95,
+    "clip": 0.2,
+    "entropyWeight": 0.01,
+    "maxKl": 0.03
+  },
+  "gates": {
+    "maxForwardError": 3e-05,
+    "maxGradientRelativeL2Error": 0.0001,
+    "maxPostUpdateLogprobError": 0.001,
+    "identicalOptimizerStepsAndKlStops": true,
+    "minimumSpeedupEachOrder": 1.5
+  },
+  "controls": "Fresh identical checkpoint, Adam state and fresh fixed optimizer RNG for each arm. Equal warmup without parameter updates. Explicit strict-float32 CUDA. Exact matching minibatch schedule, all private behavior probabilities, gradients, final predictions and both timing orders reported. No reuse of diagnostic weights.",
+  "contracts": {
+    "suite": "tests/test_selfplay_sequence_batched.py",
+    "count": 3,
+    "seed": 75610001,
+    "timeoutSeconds": 180
+  },
+  "stoppingRule": "Any contract, private replay, runtime, provenance, numerical parity, work-count, resource or wall-limit failure stops the diagnostic and preserves evidence. Failure of speedup is retained as a negative result. No relaxed tolerances, cherry-picked cases, rerolls or automatic new training.",
+  "afterGate": "Use a passing result only to design a fresh faster training study; retain the original pilot and all outcomes. No strength/default/arena claim from this diagnostic.",
+  "strengthEvidence": false,
+  "livePilotChanged": false,
+  "defaultChanged": false,
+  "hashes": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/selfplay_foundation/evaluate_pilot.py": "7640fa5e11fe32bb10cb6b8286da345ff4d155cd061ffb121ff02fd0a32c5705",
+    "benchmarks/selfplay_foundation/preflight.py": "6e468dc059ec531419839752d2799042595166db354b25e3f8ba3a7f2cdcb583",
+    "benchmarks/selfplay_foundation/run_pilot.py": "629205ad9d97ac1f6d40b83e362d0796fb0d9c6a0801e9c21a531489e3110881",
+    "benchmarks/selfplay_foundation/sim_probe.py": "80af215022c27feda3b0e7d7cfd282251d2b1903fdebb816e43138dc0ee91087",
+    "benchmarks/selfplay_foundation/train_pilot.py": "55ac07f430894bc9300992cc014469737183325c265c0f84d2b652da40b83485",
+    "research/selfplay/__init__.py": "1b18956dcd32ce5c03b9ff25bc10a268b630829038104b889711b41e0897cb36",
+    "research/selfplay/bot.py": "1badafbe07af31eac9c2f3e511f2253988a44331c9541a6541344f5476da8bdf",
+    "research/selfplay/collect.py": "a3f5cc91a1ce7b62fbb98254fe0300ef05528e7b82dfd7bc5fbc1cd89ec22f4b",
+    "research/selfplay/environment.py": "39fb98268027e3ca5788a5f9641e7e671962c8722fccca9301395d9f9c3cd783",
+    "research/selfplay/episodes.py": "ab0a9d3babbe4394769cbb4c8d20884ecad5f93bd50879a7e18fe3bd3af55a46",
+    "research/selfplay/evaluation.py": "64779f40739e77865c42da43b910742de7b936360e52d39d07f2196caf455508",
+    "research/selfplay/learner.py": "b27157e5feeae0973bc5f31ec6445085bee073746e3574d12f43d646e3b5bb7c",
+    "research/selfplay/model.py": "dffeae7614d6c70e8defb20ce7cc1f3f132bea07742b4f6ec187811d7c0bc590",
+    "research/selfplay/optimization.py": "8cebe0be47c77e60e16f3595651c786487cccacb858b5278574133b907ce8016",
+    "research/selfplay/private.py": "72896c5219fc228ce8d7e9841f5ae1b05ec2ce5c1abe463002881f5ff46518fb",
+    "research/selfplay/returns.py": "348730fb4e3b70d97de4bdd35868790e8d7a18695c0f22c2c5dd3cebbf7468fd",
+    "scripts/remote_compute.py": "c9801993c8c40286cfde37a7c4f820953a2d80e8f28b44a4da76e9ad6f9f8e53",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "tests/test_selfplay_foundation.py": "dd236cdd6e3c680a8ac8410264df594ed740dc5d5661213b2ea955538ad60cbc",
+    "tests/test_selfplay_learning.py": "42a14968669ae04b411f6415bf50aa6c2d293529fa920e7a7e2879835a639864",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a",
+    "benchmarks/plans/sketch5-selfplay-pilot-2026-11-10-v1.json": "a1370aba82ee854ab2646dbdd75e0f7d9dffd70d8c22567b9226514faa2c57a3",
+    "research/selfplay/sequence_batched.py": "6acb7e8ae037f42be2caf2310b130e2b682abe58d130d445194bd5fefa3bded5",
+    "tests/test_selfplay_sequence_batched.py": "041065d9b2c8b7dc832a50ea3624538b71d44cd688bc4a9fe40c2fb4791e0742",
+    "benchmarks/selfplay_foundation/sequence_probe.py": "b7dbe3392c2a55e1ff64b1605bd2305de26caf5bd02bef3345ea2a26466ed58a",
+    "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010001/initial.pt": "344e8cbf2b37cc6577d67d378a09c1660cdbc1bbcaf4cfac5463fec525e4cb32",
+    "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010001/batch-00001/private-histories.npz": "cc235acc453f25818434973d2c43060dcb867e716e712214243c41c3494844d2",
+    "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010001/batch-00001/collection.json": "26141293c8d087cc0d641d3884429013f1a7a150d3f7bf823c17fed749ffabb6",
+    "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010001/checkpoint-000025095.pt": "bc87a05ce52c9cf8966ae14477c5d0126a22b4d3e596a6a411bd16007e02cb96",
+    "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010001/batch-00016/private-histories.npz": "65cab0bccfd46e00ad96ad02b1cf367c7a69d7bfb2943644359a3a125c6a44f4",
+    "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010001/batch-00016/collection.json": "53c3601accc2b01af17be94e72d5c368adf9cbb430f1cf3d612df226d15a6eb0",
+    "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010001/checkpoint-000101357.pt": "9ae237df423595fda20582e4edadfcc84021afa891f73a0bc17e11db478ac217",
+    "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010001/batch-00062/private-histories.npz": "8e2771621fb87a87fbbc9f163802f47690c30741666f4a4576cc8fb2d66d07e6",
+    "results/sketch5-selfplay-pilot-2026-11-10-v1/seed-75010001/batch-00062/collection.json": "abe9680db39a14cf60b9b9345369b75608a013c042e1eb93da5bcd7a787325e2",
+    "results/selfplay-pilot-terminal-review-2026-11-10.json": "c9f97e98796b60038c7c70f282aa15a93a657588e47095dcde7b7dbd40d54d3c"
+  },
+  "registeredAt": "2026-11-10T22:30:31.546833+00:00"
+}

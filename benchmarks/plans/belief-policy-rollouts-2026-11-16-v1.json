@@ -1,0 +1,14 @@
+{
+  "id": "belief-policy-rollouts-2026-11-16-v1",
+  "output": "results/local-belief-policy-rollouts-2026-11-16-v1",
+  "seed": 155650133,
+  "reference": "results/sketch5-elite-action-reference-2026-11-16-v1",
+  "historyStudy": "benchmarks/plans/sketch5-elite-action-returns-2026-11-16-v1.json",
+  "privateModel": "benchmarks/plans/private-action-returns-2026-11-16-v1.json",
+  "qualification": "Evaluate a new search architecture: use complete fast private players as models for both sides of a sampled hidden world. Search past the first reply to the terminal objective. This is an offline ranking test and does not override the failed standalone strength gate.",
+  "actors": "Own continuation uses frozen factored player throughout. Half the hypothetical opponents use that same deterministic policy, half sample from the frozen behavioral policy. Actor uses full true private transcript up to the recorded turn and thereafter simulated private views only. Simulated opponent initializes cold from its view and own castling rights in each *sampled* world. Neither actor receives a referee board. Unknown prior repetitions start a new ledger at the hypothetical root. Use shared root samples and shared random uniforms across alternatives.",
+  "resources": "Local development using up to four outer CPU workers under one compute lease. No changes to Sketch5 match. At each of the 60 archived origins use up to eight randomly selected entries without replacement from the first restored search root list. Preserve empirical duplicates. Use both opposing policies for every draw. Score branches to terminal or 96 plies, using frozen private value for remaining live states. Also score same first move immediately after it and at eight plies. Record played plies, truncation and actual latency. No new official matches.",
+  "menu": "Primary comparison limited to two deployable proposals previously played against real search opponents: frozen native and the old Current neural prior. Identical moves share returns. Exclude the historical expert action unless the native or prior independently proposed it. The 60 previously inspected source families and terminal outcomes support a retrospective diagnostic only.",
+  "gate": "Seal scores and picks without reading terminal labels, ties favor native. Use existing paired terminal outcome receipts, two repeats per defender, and origin-family bootstrap. For a fresh prospective panel require at least four distinct changes and terminal-rollout choices that exceed both native and the immediate value choice on both real opponents, no integrity errors. Do not qualify a release from this retrospective audit. Record failures and every initiable origin.",
+  "rolloutSeedProtocol": "RNG derived from origin ID, draw index and defender via SHA256, independent of candidate move. Same root and random draws across first moves; do not resample based on outcome."
+}

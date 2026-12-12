@@ -1,0 +1,26 @@
+{
+  "id": "arena-route-local-priced-choice-screen-2026-12-04-v1",
+  "registeredAt": "2026-12-04",
+  "compute": "This Mac (Apple silicon, 12 cores), two games at a time, course referee from the main checkout. A separate platform: never pooled with Sketch5 results.",
+  "clock": [
+    60,
+    1
+  ],
+  "question": "Does pricing the opponent's choice among its root information sets (Greek Gift's KL soft gadget, lambda 0.15) beat the unchanged v11 settings?",
+  "rationale": "Greek Gift's talk of 2026-12-03 reports -115 Elo for Obscuro's free choice at the root, which our worker inherits, against their priced choice at lambda 0.15, and 15% draws against 6%; our v11 builds draw 27% of their games against v10. The compute host is unreachable (its SSH control connection ended with a restart), so the first look is local. A short clock is used to get 100 games in about two hours; Greek Gift measure +22 Elo for doubling the thinking time, and our own clock studies found no effect, so a search-rule effect of the reported size should show at this clock. At 60+1 the shipped clock rule searches about one second a move after the first few moves.",
+  "intervention": "Local package v12-local: v11-rc12 settings on worker fast56 built on this Mac (no castling repair, Linux-only start-up step skipped). Arm KL15: FOW_GADGET_KL=0.15. Opponent: the same package unchanged.",
+  "arms": {
+    "KL15": {
+      "env": {
+        "FOW_GADGET_KL": "0.15"
+      }
+    }
+  },
+  "pairsPerArm": 50,
+  "firstSeed": 2900000001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colours. Natural starts.",
+  "stoppingRule": "Play all 100 games.",
+  "reading": "Points with a paired bootstrap interval, draws, failures and time forfeits, final clocks; both sides read with analysis/study_sides.py.",
+  "selection": "At 60% or more with no failures the change is built on Sketch5 and played against packaged v11 (rc12c) at 180+2 over 200 games. Between 53% and 60% lambda 0.3 and 0.08 are screened the same way. Below that the change is set aside and the own-family expert goes first.",
+  "limits": "100 games resolve about nine points either way; the clock is a third of the arena's; the opponent is our own build, which is the comparison the owner asked for (v12 against v11)."
+}

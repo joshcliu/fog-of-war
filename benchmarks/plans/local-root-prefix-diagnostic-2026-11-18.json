@@ -1,0 +1,10 @@
+{
+  "study": "Provisional shared move from a prefix of current private roots",
+  "source": "results/sketch5-fast-material-games-2026-11-18-v1/memory",
+  "archiveScope": "One position per normal-clock game in the closed 48-game RC4 cohort. Eligible records are searched decisions with 128 logged root draws. Choose lowest SHA-256 of prefix-v1|game-id|ply. Missing eligible games remain missing. No replacement.",
+  "selection": "Only game id, ply, decision source and logged root count are used in selection. Do not use outcomes or the referee board in evaluating or choosing a move.",
+  "policy": "For each complete root, score every Fog-legal action in [-1,1] for the mover. Immediate king capture scores +1, exposing own king to immediate capture scores -1, otherwise use tanh(material difference in pawn units / 5), with P,N,B,R,Q = 1,3,3,5,9. Choose one common move maximizing the equally weighted mean on the first 1, 8, or 32 logged draws; break ties by UCI. Also score the first legal UCI as a comparator.",
+  "heldOut": "Use the last 64 logged draws only as the evaluation set, preserving repeated draws. Check every used world agrees with the recorded private view and the same legal menu. Treat unequal menus or invalid records as failures.",
+  "endpoints": "Per game report held-out mean opportunity loss against the best shared move for this same surrogate, and estimated immediate king exposure. Summarize each method equally across eligible games. Count cases where the eight-root choice improves or worsens estimated exposure vs first legal.",
+  "interpretation": "Exploratory closed-archive development only. Existing positions come from successful searches and cannot measure timing or actual strength on failed turns. Propose an online implementation only if all 48 games have a valid case, eight roots improve average opportunity loss over first legal, and mean held-out exposure does not rise. Separate actual interrupted private replays, operational safety and fresh matches are required before adoption."
+}

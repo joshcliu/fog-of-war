@@ -1,0 +1,156 @@
+{
+  "id": "local-v6-filter-history-paths-2026-11-20-v1",
+  "output": "results/local-v6-filter-history-paths-2026-11-20-v1",
+  "source": "results/local-v6-survival-private-audit-2026-11-20-v1/sources",
+  "reference": "results/local-v6-survival-private-audit-2026-11-20-v1",
+  "engine": "reference/assets/stockfish14",
+  "turn": 10,
+  "rounds": 8,
+  "settlingPasses": 10,
+  "workers": 2,
+  "maxColdBoards": 8192,
+  "cases": [
+    {
+      "id": "1811241001-black-1",
+      "seed": 1867470008,
+      "color": "black",
+      "replay": "results/sketch5-v6-misty-transfers-2026-11-20-v1/match/reserve-relaxed-1811241001-black/replay.json.gz",
+      "panel": "development"
+    },
+    {
+      "id": "1811241010-black-1",
+      "seed": 1867470044,
+      "color": "black",
+      "replay": "results/sketch5-v6-misty-transfers-2026-11-20-v1/match/reserve-relaxed-1811241010-black/replay.json.gz",
+      "panel": "development"
+    },
+    {
+      "id": "1798595000-white-candidate",
+      "seed": 1798595000,
+      "color": "white",
+      "replay": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/match/1798595000-white-candidate/replay.json.gz",
+      "panel": "heldout"
+    },
+    {
+      "id": "1798595000-black-candidate",
+      "seed": 1798595000,
+      "color": "black",
+      "replay": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/match/1798595000-black-candidate/replay.json.gz",
+      "panel": "heldout"
+    },
+    {
+      "id": "1798595001-white-candidate",
+      "seed": 1798595001,
+      "color": "white",
+      "replay": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/match/1798595001-white-candidate/replay.json.gz",
+      "panel": "heldout"
+    },
+    {
+      "id": "1798595001-black-candidate",
+      "seed": 1798595001,
+      "color": "black",
+      "replay": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/match/1798595001-black-candidate/replay.json.gz",
+      "panel": "heldout"
+    },
+    {
+      "id": "1798595002-white-candidate",
+      "seed": 1798595002,
+      "color": "white",
+      "replay": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/match/1798595002-white-candidate/replay.json.gz",
+      "panel": "heldout"
+    },
+    {
+      "id": "1798595002-black-candidate",
+      "seed": 1798595002,
+      "color": "black",
+      "replay": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/match/1798595002-black-candidate/replay.json.gz",
+      "panel": "heldout"
+    },
+    {
+      "id": "1798595003-white-candidate",
+      "seed": 1798595003,
+      "color": "white",
+      "replay": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/match/1798595003-white-candidate/replay.json.gz",
+      "panel": "heldout"
+    },
+    {
+      "id": "1798595003-black-candidate",
+      "seed": 1798595003,
+      "color": "black",
+      "replay": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/match/1798595003-black-candidate/replay.json.gz",
+      "panel": "heldout"
+    },
+    {
+      "id": "1798595004-white-candidate",
+      "seed": 1798595004,
+      "color": "white",
+      "replay": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/match/1798595004-white-candidate/replay.json.gz",
+      "panel": "heldout"
+    },
+    {
+      "id": "1798595004-black-candidate",
+      "seed": 1798595004,
+      "color": "black",
+      "replay": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/match/1798595004-black-candidate/replay.json.gz",
+      "panel": "heldout"
+    },
+    {
+      "id": "1798595005-white-candidate",
+      "seed": 1798595005,
+      "color": "white",
+      "replay": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/match/1798595005-white-candidate/replay.json.gz",
+      "panel": "heldout"
+    },
+    {
+      "id": "1798595005-black-candidate",
+      "seed": 1798595005,
+      "color": "black",
+      "replay": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/match/1798595005-black-candidate/replay.json.gz",
+      "panel": "heldout"
+    }
+  ],
+  "pins": {
+    "benchmarks/v6_misty_transfers/filter_paths.py": "187771c0199cc13b86f52dca5198c64721a4a2dee477edd8aaa57e128a57f45e",
+    "benchmarks/v6_misty_transfers/filter_paths.inc": "a2233c3dc5091ce672bf61b68a4a3b9628d501751def4e84dd57a9109f8416ab",
+    "results/local-v6-survival-private-audit-2026-11-20-v1/off.sh": "9d58bf5597d477179a511295a491fd876d64a596723ecef930acda09e8a4ba53",
+    "results/local-v6-survival-private-audit-2026-11-20-v1/relaxed.sh": "629d423c72b11674de8b91c237639006f4bad8febd2419ee19e515f90db7ced1",
+    "results/local-v6-survival-private-audit-2026-11-20-v1/brain": "1f186b36d17445868dabee7d1958abe8ab121f6af492ba5ed59f647a96b13033",
+    "reference/assets/stockfish14": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7",
+    "benchmarks/v6_search_allocation/boundary_probe.py": "b4532cbf073161089d54df64115e83e54f6f434cf5b231bde3711850d34a171c",
+    "results/local-v6-survival-private-audit-2026-11-20-v1/sources/adaptive.hpp": "96dc71588b8be6b459dbfa258e041b1a8cbff3c1b312938fb5bab72ad461ac7f",
+    "results/local-v6-survival-private-audit-2026-11-20-v1/sources/belief.cpp": "9a933f91ab84f80c67d2eef94a4e5bd02e48c7dc44fad4a15067f95faefe05fc",
+    "results/local-v6-survival-private-audit-2026-11-20-v1/sources/brain.cpp": "53ab7baeb7344fe7639b87e63a8cb51c71ec4704256f9c90066f39550994a0e7",
+    "results/local-v6-survival-private-audit-2026-11-20-v1/sources/contracts.cpp": "600ebec640cdef372b237872144d72e8bc3f77cccba5db70d1c62dc200d956ef",
+    "results/local-v6-survival-private-audit-2026-11-20-v1/sources/deep.hpp": "1e7bfd7400dc97f7737e656d35bc386b6b1bc88c38df9a6878be430c33b07ba1",
+    "results/local-v6-survival-private-audit-2026-11-20-v1/sources/fog_evaluator.hpp": "7883fd18a9c7a5e96a77f6284529a8cf72fa47c7377f97c2070600ac9147eb7d",
+    "results/local-v6-survival-private-audit-2026-11-20-v1/sources/fog_evaluator_tests.cpp": "64b08334ca89d1757e027e5d028460e124a58e3f0499e9c2c8392581eb3a8e18",
+    "results/local-v6-survival-private-audit-2026-11-20-v1/sources/frontier.hpp": "465d3f544e13742bf586de68437f88f53d31e7620848adde39cdb8656530d722",
+    "results/local-v6-survival-private-audit-2026-11-20-v1/sources/knowledge.hpp": "1fbd73bbb525307567632ff83761c6179f63493004cd95e763c503ced65abf98",
+    "results/local-v6-survival-private-audit-2026-11-20-v1/sources/obscuro.cpp": "85a9f855bf9aa0cf2b7f620b563df638aafe2b339e9314e425981f1a70a6800f",
+    "results/local-v6-survival-private-audit-2026-11-20-v1/sources/reserve.hpp": "f0acb8929002a6570547a0dac9ef94bd5aa9bca099557ee975c9fce9dfc4cb6b",
+    "results/local-v6-survival-private-audit-2026-11-20-v1/sources/runtime.hpp": "ab1574882336c34f3b59a0e545779352367f2ac4b604deed4fbeeee7ce6ff30d",
+    "results/local-v6-survival-private-audit-2026-11-20-v1/sources/sampling.hpp": "632ff968bf4bcbc6aeaf8db2166b03e77795f7908d094b9b826758b27885c6e9",
+    "results/local-v6-survival-private-audit-2026-11-20-v1/sources/search.hpp": "7517a11a8946b82a7a29d00c088f20b16867019c8e09a243679d33fdbbc3f566",
+    "results/local-v6-survival-private-audit-2026-11-20-v1/sources/tests.cpp": "5915857f2f5bb1fd7642c7b765ba4d91e32979223625b35df5fa7a6238593ef8",
+    "results/local-v6-survival-private-audit-2026-11-20-v1/sources/threat_search.hpp": "e6c330c0eca092dec2837852d62487dbd9f014a8405587b08e9604ca4697064c",
+    "results/local-v6-survival-private-audit-2026-11-20-v1/sources/threat_search_tests.cpp": "fdab404fcd5092b6bb731052ace6ce42dbdc65075d0139806820f0b571d815ed",
+    "results/local-v6-survival-private-audit-2026-11-20-v1/sources/update.inc": "2291104de6925c149a3ccd3f8fd2cfedea371e5b69fa214c45ff7321c77982ab",
+    "results/sketch5-v6-misty-transfers-2026-11-20-v1/match/reserve-relaxed-1811241001-black/replay.json.gz": "6c60a01cd608aa7d3285a5fc7d105e51deb8d82bc3e504dbc3e76f5684d613f5",
+    "results/sketch5-v6-misty-transfers-2026-11-20-v1/match/reserve-relaxed-1811241010-black/replay.json.gz": "4db2645747f95cc8a2db0ab06269eee879f89472778136538e82d0ffd0cf1467",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/match/1798595000-white-candidate/replay.json.gz": "27abb80d525ee423a6751637f6cd15d16fed44dbfc7e18b2a784dfd46f0c995f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/match/1798595000-black-candidate/replay.json.gz": "bdc0533cebc74087eed29e086aeeb81fc0928a049a927df2c3a10a1df21a8893",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/match/1798595001-white-candidate/replay.json.gz": "d0e7a16febaeb2b1e7514c4d910be5b95dd8dcd3dc2599772d2739cb03cb7e77",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/match/1798595001-black-candidate/replay.json.gz": "d315917dcc6d25a4cf080d6408cc417f2804da853df850264055eb4d2b66be51",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/match/1798595002-white-candidate/replay.json.gz": "8718fc58263e35127bdaa8316fb82f763e2e4be4a42dfe827ab284d50ac8c659",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/match/1798595002-black-candidate/replay.json.gz": "1815398902224df2264d097414ecd5dfce8f648ab5333712d413c10c105f4849",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/match/1798595003-white-candidate/replay.json.gz": "c31e1063c981c27f1064bdf0b16b983dc48d2454a6c6b4117769ceba8e3acd02",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/match/1798595003-black-candidate/replay.json.gz": "4fb34f0fa5291ea7c61a275a323a2ae57be0102343113f3684c49f954e688b1f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/match/1798595004-white-candidate/replay.json.gz": "8e237bb3cfffd4f3882abc8c5dff4914ae9498ee3f0f3b2bce8479341df89393",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/match/1798595004-black-candidate/replay.json.gz": "6aa3607c0a54cb91b617678f9dfb178fa0070d7f1f0144d09d0c859527ad2c47",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/match/1798595005-white-candidate/replay.json.gz": "0b67a4452491b180eedbfc9c043910870e1ae8e595114ca61f923ac10a57e201",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/match/1798595005-black-candidate/replay.json.gz": "168278bdf540294cf874dce53edb91c35f6f0f3cdfabae9d261c74faf0f2a92f"
+  },
+  "hypothesis": "Differences with equal final boards arise from earlier beliefs and search history. Cross strict and relaxed observation filtering in the forced prefix and final observations independently, then compare the warm policy with fresh original-order and canonical-order cold policies at the same fixed work.",
+  "validation": "Require same-flag warm decisions to reproduce prior binary for every eligible transcript and identical full exported board sets to produce identical canonical cold policies. Analyze two discovery examples separately from first six color-swapped v6 benchmark seeds fixed irrespective of outcome. Report gate below twelve if games already ended. No substitutes.",
+  "decisionRule": "If at least two held-out warm move changes disappear with canonical cold search, investigate path dependence. If at least two remain, investigate current-state composition. Otherwise no prospective intervention on these data. Diagnostic only. No timing or game strength claim."
+}

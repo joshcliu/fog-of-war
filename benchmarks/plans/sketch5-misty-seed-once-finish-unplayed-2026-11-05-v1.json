@@ -1,0 +1,116 @@
+{
+  "id": "sketch5-misty-seed-once-finish-unplayed-v1",
+  "status": "prepared; requires explicit user amendment",
+  "registeredAt": "2026-11-05T04:23:16.282257+00:00",
+  "originalProtocol": "benchmarks/plans/sketch5-misty-seed-once-2026-11-04-v3.json",
+  "terminalFailureAudit": "results/macos-misty-seed-host-stop-review-2026-11-05-v3/review/audit.json",
+  "output": "results/sketch5-misty-seed-once-finish-unplayed-2026-11-05-v1",
+  "runner": "benchmarks/misty_seed_once/finish_unplayed.py",
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "physicalCPUs": 2,
+    "gpus": 0,
+    "addressSpaceLimitGiB": 8,
+    "measuredVASGateGiB": 6,
+    "concurrency": 1,
+    "locks": "remote source lock and parent compute_slot",
+    "nice": 10,
+    "aggregateRssGateGiB": 6,
+    "maximumRuntimeSeconds": 86400
+  },
+  "hostAdmission": {
+    "sampleSeconds": 20,
+    "consecutiveSamples": 3,
+    "maximumLoadPerLogicalCPU": 0.75,
+    "maximumCpuPressureAvg10": 10.0,
+    "maximumMemoryFullAvg10": 0.5,
+    "minimumPinnedIdleFraction": 0.0,
+    "maximumWaitPerGateSeconds": 900,
+    "maximumTotalWaitSeconds": 10800
+  },
+  "games": [
+    {
+      "arm": "combined",
+      "phase": "screen",
+      "seed": 2406110,
+      "color": "white"
+    },
+    {
+      "arm": "combined",
+      "phase": "screen",
+      "seed": 2406110,
+      "color": "black"
+    },
+    {
+      "arm": "combined",
+      "phase": "screen",
+      "seed": 2406111,
+      "color": "white"
+    },
+    {
+      "arm": "combined",
+      "phase": "screen",
+      "seed": 2406111,
+      "color": "black"
+    },
+    {
+      "arm": "combined",
+      "phase": "screen",
+      "seed": 2406112,
+      "color": "white"
+    },
+    {
+      "arm": "combined",
+      "phase": "screen",
+      "seed": 2406112,
+      "color": "black"
+    }
+  ],
+  "retain": {
+    "allPlayedGames": 58,
+    "seedScreen": {
+      "games": 24,
+      "points": 14.5
+    },
+    "combinedScreen": {
+      "games": 18,
+      "points": 12.0
+    },
+    "infrastructureFailures": 1,
+    "playedGameFailures": 0
+  },
+  "scope": "finish-only-original-six-unplayed-games",
+  "clock": {
+    "base": 180.0,
+    "increment": 2.0,
+    "maxPlies": 1000,
+    "maxGameSeconds": 3000
+  },
+  "rationale": "Stop happened before launching game19. Preserve all outcomes, exact binaries/flags and six original unplayed games; no outcome-selected replacements.",
+  "admissionAccounting": "Carry original total wait allowance forward conservatively: ceil(last sample elapsed)+1s per successful prior gate and900s for failed gate; prior debit7878s leaves2922s, with unchanged900s per-gate and allpressure limits.",
+  "approval": "A separate explicit user record with approved=true, exactprotocolSHA256 and matching scope is required. No file exists and no remote upload/launch occurs before approval.",
+  "stoppingRule": "Any new infrastructure/provenance/clock/resource or game failure stops immediately. Never rerun played or launched games. Never overwrite the failed original cohort or auto-promote. All64closed games require an independent amended-cohort audit before selecting at most one eligible arm.",
+  "selection": "Original >=15/24 and zero played failures, same combined-preferred tie break, only after both complete screens and independent audit. This runner defers selection.",
+  "notStrengthConfirmation": true,
+  "defaultChanged": false,
+  "expectedFilesSha256": {
+    "benchmarks/plans/sketch5-misty-seed-once-2026-11-04-v3.json": "560c30f7446fe2bd92508bb28fed2ea28a6b350930820e4af1e664192c66d10e",
+    "results/macos-misty-seed-host-stop-review-2026-11-05-v3/review/audit.json": "286ee70739b7b882be3e40230702031222acdf190be49a2e7a81d3ec4d35241a",
+    "benchmarks/misty_seed_once/finish_unplayed.py": "865d6152306aedc50bbd8c528c25379f3d0bd7f019d01e3137b5024bec1c181f",
+    "benchmarks/misty_seed_once/validation.py": "7029018c9a4cf5c25332a36c20d6bcceaa16004958bc879cf5def45fe7d21c82",
+    "benchmarks/host_admission.py": "99ad7e527206e86f7747d424453b030547a227c784afb0d7fe679d80e8213e75",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "results/sketch5-misty-seed-once-2026-11-04-v3/progress.json": "d8251f475708a151c1e903fedc0c3c20fe0bdd6b6ad35a6ce5faeeb70bd31b31",
+    "results/sketch5-misty-seed-once-2026-11-04-v3/combined-matches.json": "45c4f0832100a6f778f5d5c4c75dc929ca9a91ca1d70224eace92d0a31b2fc42",
+    "results/sketch5-misty-seed-once-2026-11-04-v3/combined-manifest.json": "1319caeae6e46b538bb90719d2eb81f1ecf2221da9a7849ab04cea634a2d346f",
+    "results/sketch5-misty-seed-once-2026-11-04-v3/seed-manifest.json": "5929b7bea31bcf9039f23cef30cd548dffd9e3616fb954a5c6e48262ce159634"
+  }
+}

@@ -1,0 +1,29 @@
+{
+ "registeredAt": "2026-12-06",
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc9",
+ "id": "arena-route-v12-rc9-against-gap-2026-12-06-v1",
+ "question": "Goal criterion 4: does v12-rc9, as packaged, keep its king (and its queen) in the first 16 plies against v12-gap?",
+ "rationale": "The owner added robustness to the goal on 2026-12-06: against every test opponent that plays a known unseen-queen order the candidate, as packaged, loses its king within 16 plies in under 10% of the games in which the order is played. v12-rc9 plays White line qh (2.Qd3 3.Bd2 4.c4 5.Qe3 6.cxd5, only after 1...d5) and Black line eb (1...c5 2...e6 3...exd5, 4...Qa5 only after a pawn has retaken) with FOW_LINE_GUARD=1. v12-rc8's White line lost at once in 30 White games of 30 against it (runs/v12lines4-against-gap).",
+ "intervention": "release/v12-rc9. Arm RC: as packaged.",
+ "arms": {
+  "RC": {
+   "env": {}
+  }
+ },
+ "opponent": "release/v12-gap: no line as White; as Black ...d5, ...c6 and the queen to a5 at move three (g3) or after ...e6 at move four (g4), half each, whatever White does.",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-gap",
+ "pairsPerArm": 30,
+ "firstSeed": 2880000001,
+ "stoppingRule": "Play all 60 games. Stop for review on any worker failure or forfeit by the candidate.",
+ "reading": "Per arm and colour: games lost at once (king capture within 16 plies) and won at once (analysis/lines_report.py), by the opponent's order where it has several; analysis/early_queen.py (our queen gone after 16 plies without the opponent's); analysis/line_veto_report.py; analysis/defence_triggers.py; points with a paired bootstrap interval, W-D-L, failures.",
+ "selection": "Criterion 4 holds against this opponent if arm RC loses at once in under 10% of the games of each colour in which the opponent plays an order; it fails at 25% or more; between the two the lost positions are replayed before anything is concluded. A queen lost early is reported and read game by game; it is not part of the bar.",
+ "limits": "60 games an arm, 30 a colour, against scripted orders played by our own worker, which does nothing clever after them. It shows whether these orders take the king, not that no other order does."
+}

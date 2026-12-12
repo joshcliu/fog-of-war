@@ -1,0 +1,10 @@
+{
+  "id": "king-escape-verified-rc2",
+  "architecture": "Fit a private contingent escape plan on one sample, then evaluate its fixed next moves on disjoint unseen roots within the same turn. Parent is the frozen release. Compare only its chosen action and the lower-risk alternative. Stage one uses the complete original eight-root proposal; never commit an incomplete validation.",
+  "rationale": "Across eight development switches training advantage averaged +0.1875, held-root fixed-plan advantage +0.02865, with four positive, two tied, two negative. These cases informed the architecture. They cannot establish its strength.",
+  "source": "benchmarks/plans/king-escape-checkpoint-rc1.json",
+  "parentSha256": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d",
+  "selection": "Independent uniform root permutation, at most 8 discovery roots and exactly 8 disjoint validation roots required, original 0.125 survival margin at discovery. For common private next histories use the same planned action; unseen groups use the existing private capture-priority convention with UCI tie. Compute per-root paired gains averaging both reply styles. Require strictly positive mean in validation and at least two separate roots with positive gain. Any shortage, mismatch or timeout retains the release choice. The proposed plan is solely used to evaluate the current root move. The next real turn uses the normal solver.",
+  "timing": "At most 220 ms of the same remaining turn slack, 15 ms end margin; no paid compute, no GPU work. No duplicated or compatible-root substitutions. Source, clock, model and actions locked before fresh games.",
+  "screen": "4 short-clock safety games, then 24 fresh balanced games against release. Advance to fresh auxiliary and Misty Resolve tests only for >=15/24, all clean clocks and provenance, zero forfeits and at least one actual change. Zero changes retires this implementation. No automatic upload. Safety 114240001, normal 114250001. See direct RC1 screen for earlier comparison; scores never pooled."
+}

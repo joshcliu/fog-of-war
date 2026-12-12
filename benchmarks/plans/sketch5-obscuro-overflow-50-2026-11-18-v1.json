@@ -1,0 +1,100 @@
+{
+  "id": "sketch5-obscuro-overflow-50-2026-11-18-v1",
+  "output": "results/sketch5-obscuro-overflow-50-2026-11-18-v1",
+  "paperOutput": "results/sketch5-obscuro-overflow-paper-50-2026-11-18-v1",
+  "paper": "https://arxiv.org/html/2506.01242v2",
+  "release": "results/sketch5-fogitos-v5-release-2026-11-07-v1/fogitos-v5.zip",
+  "clockArchive": "results/sketch5-fast-material-qualify-2026-11-18-v1/memory/fogitos-memory-growth-128-rc4.zip",
+  "stockfish": "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14",
+  "python": ".build/misty-system-allocator-v1/venv/bin/python",
+  "panels": {
+    "paper-v5": {
+      "candidate": "paper",
+      "opponent": "v5",
+      "clock": [
+        180,
+        2
+      ],
+      "pairs": 25,
+      "firstSeed": 1747051000,
+      "safetySeed": 1747050100
+    }
+  },
+  "resources": {
+    "maximumWorkers": 25,
+    "reserveGiB": 32,
+    "rssGateGiB": 8,
+    "placementSampleSeconds": 1
+  },
+  "design": {
+    "hypothesis": "The reference can continue after it enumerates more than four million distinct current compatible boards, retaining enough support for search and avoiding the earlier capacity forfeits.",
+    "sampling": "Keep every distinct compatible successor up to 4,000,000. On overflow, give each full board identity a seeded pseudo-random priority and retain the 262,144 lowest priorities over the complete update, irrespective of duplicate paths or encounter order. Give each subsequent overflow a fresh salt. Resume ordinary expansion from retained parents and label the belief approximate for all later turns. True-board retention and later nonempty beliefs are not guaranteed.",
+    "implementation": "--mode reference --paper-v2 --worlds 256 --capacity 4000000 --overflow-sample 262144 --seconds 1. Otherwise use the same source lineage, evaluator, THP-off launcher, referee and frozen v5 package as the 18/24 study.",
+    "development": "Linux structural tests check exact support and ordering below cap, stream order, duplicate histories, new-seed variation, valid samples, failed-update atomicity and the next own move. Replay the two historical private streams and recorded own moves. Strict mode must reproduce capacity. Sampled mode must match strict size records until that instant and reach the most recent observation with positive support. These two known examples are diagnostics only.",
+    "safety": "Two unused color-swapped 12-ply clock and protocol games at 180+2 precede scored games. Require both to pass all inherited referee, trace and search checks with zero forfeits.",
+    "match": "50 fresh tournament-clock games at 180+2 against the frozen Linux v5 package, 25 color-reversed seeds with the same candidate seed and opponent offset as before. Preserve every failure and score valid forfeits. Stop new admissions on an integrity error. No seed replacement.",
+    "interpretation": "Report points/WDL, color split, both sides\u2019 forfeits, exact/approximate decisions and actual overflow games. A candidate with at least 30/50, lower paired 95% bootstrap bound above .50 and zero forfeits is eligible for independent replication and other opponents. Report zero exposure if this sample never crosses the cap. This is a comparison with frozen v5 and does not isolate Elo gained from sampling versus strict Obscuro."
+  },
+  "hashes": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/resources.py": "5170949181b74fc761a7790b0921b4359bdd6a5c826c7091d841c83bd5f7e334",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/guard_monotonic_games/run.py": "14720a68ffff88f40b0f199d10307cedf2fc679713774e86e626b91e0ca1b798",
+    "benchmarks/misty_capacity_early/terminal_review.py": "7e1fae68e1e20c64255e5d885b1e46208466703b7d368ce49f3f5f5b9869bb8e",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "8cf05519572bfa83ee92d0f5526991dabeddbead821e38961ff578911f86df6a",
+    "benchmarks/misty_rules_baselines/turn_isolation.py": "5b6493429af9657dd1d338585839aba6d187110a0b3f7fba1bf87709af4514c0",
+    "benchmarks/paper_clock/package.py": "e9c8dac387ba090ca4d666f441e30289188bcef4c34117e9d9823d6cdbd0162e",
+    "benchmarks/paper_clock/study.py": "7eebd9cb237d2254278d79dbbb0d5fc6c22c298b74d34de71729311d693a19ff",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "native/adaptive.hpp": "0db5070d9c6c3946a6a0744ae3009c2af8aea438c3c5976d113993f56faa51bb",
+    "native/belief.cpp": "e86f193d5a10ea86e1bc485b932da3024df7881a9ee074ad6749c188959b21a4",
+    "native/fog_evaluator.hpp": "7883fd18a9c7a5e96a77f6284529a8cf72fa47c7377f97c2070600ac9147eb7d",
+    "native/fog_evaluator_tests.cpp": "64b08334ca89d1757e027e5d028460e124a58e3f0499e9c2c8392581eb3a8e18",
+    "native/knowledge.hpp": "1fbd73bbb525307567632ff83761c6179f63493004cd95e763c503ced65abf98",
+    "native/obscuro.cpp": "16132cdf4bcc27641f9adc1ddabb837626e9372f85280c31711a9f0d0d53d90a",
+    "native/runtime.hpp": "ab1574882336c34f3b59a0e545779352367f2ac4b604deed4fbeeee7ce6ff30d",
+    "native/sampling.hpp": "632ff968bf4bcbc6aeaf8db2166b03e77795f7908d094b9b826758b27885c6e9",
+    "native/search.hpp": "f52c7bde012b5187ec2b22030ebeb7309c255fdf5a4447bd7fb548c42b4cb5a5",
+    "native/tests.cpp": "5915857f2f5bb1fd7642c7b765ba4d91e32979223625b35df5fa7a6238593ef8",
+    "native/threat_search.hpp": "e6c330c0eca092dec2837852d62487dbd9f014a8405587b08e9604ca4697064c",
+    "native/threat_search_tests.cpp": "fdab404fcd5092b6bb731052ace6ce42dbdc65075d0139806820f0b571d815ed",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/misty_thp/launch.py": "0b23eca5763ffe0f8e3f1cf2e25b925b3aa982a0a8e64998f00096789bb3e3b3",
+    "benchmarks/paper_clock/overflow_replay.py": "6a56a566b12e0f7677a8c1c6a86663e8454302902dcf34455c58248acdaf53b2"
+  },
+  "remoteHashes": {
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/fogitos-v5.zip": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d",
+    "results/sketch5-fast-material-qualify-2026-11-18-v1/memory/fogitos-memory-growth-128-rc4.zip": "0525b2369a6fa6199463718dd725b76c9f26c71e423dcc46b6409c33ddc356da",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14": "165241d4bd9ba53b28a24b2469e329cd3eed5fdbda7abbb16856ab136f60db37",
+    "results/sketch5-obscuro-paper-thp-2026-11-18-v1/match/paper-v5-1746894011-white/replay.json.gz": "c88f1a70e0a38f315de52c364e8174573428f1c241b96a9da21bc5eaa978bc1e",
+    "results/sketch5-obscuro-paper-thp-2026-11-18-v1/match/paper-v5-1746894002-black/replay.json.gz": "de518d86fce3aecf94d468c277c6028f596d15ccb1157002067b007851b96f2c"
+  },
+  "entry": [
+    "benchmarks/misty_thp/launch.py",
+    "--mode",
+    "off",
+    "--",
+    ".build/misty-system-allocator-v1/venv/bin/python",
+    "-B",
+    "-u",
+    "benchmarks/paper_clock/study.py",
+    "benchmarks/plans/sketch5-obscuro-overflow-50-2026-11-18-v1.json"
+  ],
+  "parentProtocol": "benchmarks/plans/sketch5-obscuro-reference-thp-2026-11-18-v1.json",
+  "overflowSample": 262144,
+  "capacityReplays": [
+    {
+      "color": "white",
+      "seed": 1746894011,
+      "replay": "results/sketch5-obscuro-paper-thp-2026-11-18-v1/match/paper-v5-1746894011-white/replay.json.gz"
+    },
+    {
+      "color": "black",
+      "seed": 1746894002,
+      "replay": "results/sketch5-obscuro-paper-thp-2026-11-18-v1/match/paper-v5-1746894002-black/replay.json.gz"
+    }
+  ]
+}

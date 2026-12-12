@@ -1,0 +1,156 @@
+{
+  "id": "sketch5-v6-provisional-search-replays-2026-11-21-v2",
+  "output": "results/sketch5-v6-provisional-search-replays-2026-11-21-v2",
+  "sources": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources",
+  "engine": "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14",
+  "cases": [
+    {
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515114-black",
+      "side": "black",
+      "kind": "deadline",
+      "first": 71,
+      "last": 71
+    },
+    {
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515125-black",
+      "side": "black",
+      "kind": "deadline",
+      "first": 37,
+      "last": 52
+    },
+    {
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515109-black",
+      "side": "black",
+      "kind": "deadline",
+      "first": 54,
+      "last": 57
+    },
+    {
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515117-white",
+      "side": "white",
+      "kind": "deadline",
+      "first": 45,
+      "last": 52
+    },
+    {
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515119-white",
+      "side": "white",
+      "kind": "deadline",
+      "first": 73,
+      "last": 76
+    },
+    {
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515123-white",
+      "side": "white",
+      "kind": "deadline",
+      "first": 60,
+      "last": 63
+    },
+    {
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515124-white",
+      "side": "white",
+      "kind": "deadline",
+      "first": 31,
+      "last": 36
+    },
+    {
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515101-black",
+      "side": "black",
+      "kind": "fast",
+      "first": 3,
+      "last": 3
+    },
+    {
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515101-white",
+      "side": "white",
+      "kind": "fast",
+      "first": 3,
+      "last": 3
+    },
+    {
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515102-black",
+      "side": "black",
+      "kind": "fast",
+      "first": 3,
+      "last": 3
+    },
+    {
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515102-white",
+      "side": "white",
+      "kind": "fast",
+      "first": 3,
+      "last": 3
+    }
+  ],
+  "resources": {
+    "reserveGiB": 48,
+    "rssGateGiB": 8,
+    "placementSampleSeconds": 1
+  },
+  "design": "All first deadline episodes, consecutive affected decisions, in all 100 prior games. Four turn-three controls (first two other folders per color). From the last logged complete belief, sample at most 1024 distinct parents without replacement, advance the actual own moves and private observations, resample to 1024 each turn, no backfill. Cold tree 32 search roots and 0.35 seconds ordinary refinement, one warm one-thread Stockfish 14. Two physical cores, concurrent full update and provisional decision. Rebuild prior private history offline. Use the recorded bank minus the release margin and 50ms transfer allowance. First ready before full on at least 5 of 7 episodes, usable on >=75% affected turns, at least as many immediate king exposures avoided as introduced, with all private and legal action checks passing, qualifies for playing integration. No wins imputed from counterfactual escapes. Diverged trajectories and off-clock prefix rebuilding mean this is a replay diagnostic. No reroll or default changes.",
+  "hashes": {
+    "benchmarks/v6_provisional_search/preview.hpp": "64ad48f99156332d091bbf1e1c9bdd513f3e097dca06fab1cb344a14eb3b10c1",
+    "benchmarks/v6_provisional_search/replay.cpp": "a117a5c882facf738c2e16f232a270e1c44178fbe1207143f968a1d05a7c9d35",
+    "benchmarks/v6_provisional_search/study.py": "2318080436a6fdfdf26531d5cc65622019e768c3fcb7242dfbfaed19ade34f65",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/resources.py": "5170949181b74fc761a7790b0921b4359bdd6a5c826c7091d841c83bd5f7e334",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "8cf05519572bfa83ee92d0f5526991dabeddbead821e38961ff578911f86df6a",
+    "benchmarks/v6_provisional_search/study_v2.py": "736b54f2ddb825d114325023df08d30f733f1015b0d8114503e222cba8cb87c4",
+    "benchmarks/misty_thp/launch.py": "0b23eca5763ffe0f8e3f1cf2e25b925b3aa982a0a8e64998f00096789bb3e3b3"
+  },
+  "remoteHashes": {
+    "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14": "165241d4bd9ba53b28a24b2469e329cd3eed5fdbda7abbb16856ab136f60db37",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/fog_evaluator.hpp": "7883fd18a9c7a5e96a77f6284529a8cf72fa47c7377f97c2070600ac9147eb7d",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/runtime.hpp": "ab1574882336c34f3b59a0e545779352367f2ac4b604deed4fbeeee7ce6ff30d",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/fog_evaluator_tests.cpp": "64b08334ca89d1757e027e5d028460e124a58e3f0499e9c2c8392581eb3a8e18",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/sampling.hpp": "632ff968bf4bcbc6aeaf8db2166b03e77795f7908d094b9b826758b27885c6e9",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/deep.hpp": "b97aa5ac94de00dd92a1cee34d2ff1546cf7b7259db8c4b1850363cba44a934e",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/knowledge.hpp": "1fbd73bbb525307567632ff83761c6179f63493004cd95e763c503ced65abf98",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/adaptive.hpp": "96dc71588b8be6b459dbfa258e041b1a8cbff3c1b312938fb5bab72ad461ac7f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/contracts.cpp": "600ebec640cdef372b237872144d72e8bc3f77cccba5db70d1c62dc200d956ef",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/threat_search.hpp": "e6c330c0eca092dec2837852d62487dbd9f014a8405587b08e9604ca4697064c",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/search.hpp": "f52c7bde012b5187ec2b22030ebeb7309c255fdf5a4447bd7fb548c42b4cb5a5",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/update.inc": "2291104de6925c149a3ccd3f8fd2cfedea371e5b69fa214c45ff7321c77982ab",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/belief.cpp": "87f9c4c4e4f82ec7fd057548e509f6cff49bf511e8003453df54595c0e2f7dfa",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/brain.cpp": "bfb31fc992d837a2e20b8478babc24434fd128c8d50fd4886f62f567e15d2b2f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/tests.cpp": "5915857f2f5bb1fd7642c7b765ba4d91e32979223625b35df5fa7a6238593ef8",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/obscuro.cpp": "85a9f855bf9aa0cf2b7f620b563df638aafe2b339e9314e425981f1a70a6800f",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/threat_search_tests.cpp": "fdab404fcd5092b6bb731052ace6ce42dbdc65075d0139806820f0b571d815ed",
+    "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1/sources/reserve.hpp": "284b43fc024d4e0dfd0e587b85a71c37c73bc5f404e7c9b7c9a2c6d5c80c3f1f",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515114-black/replay.json.gz": "00f7dd18e29766427a23562abd5da24674db3b0031c98a9ee7a23ba4eddcdcc9",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515114-black/spec.json": "97098cd711f34b19bd8f457d59520eff639083da68d39385d2f79dd5e28af209",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515114-black/black.jsonl.gz": "46d2bfdad6a1e8405353cb9251bd758d3abeafb84fefde10e0256b82b2dd5055",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515125-black/replay.json.gz": "e560df233dc33d6eb84594750873769b0e2d87ee71aa0e4c6e8b3bfa90ce7a52",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515125-black/spec.json": "e53166caa72c1db8bbf70a231f2faa55db30cf57041c60e922cbe047a9a37003",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515125-black/black.jsonl.gz": "a8c769ec9202f44fc26936ea4cab036a9be52c29bc486a4e4ba9723d978b54f5",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515109-black/replay.json.gz": "d67b487b360f552dee77af602c3092585ba44a3c0209de038c758f10b4670c62",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515109-black/spec.json": "c75281382f670d3ac76a7c174a98dc0f36e80a2ced4db1cb10f1317c3759e704",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515109-black/black.jsonl.gz": "f183aee90da4a7b86ff35efe5bf8c8ec84c4c27672fff69ecc2c5fe70279ee56",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515117-white/replay.json.gz": "09bc84fd13244e2f04745a1949d70ac95368c0b75976d976d337561494ff83a5",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515117-white/spec.json": "e07c73433858cb585d69df0117a257ea6fc9a768680cc6e5462cfe693eabbf59",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515117-white/white.jsonl.gz": "03141219a805144debf94bfa63cefddecd7d31dbf9a11038a72d98232033a8fe",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515119-white/replay.json.gz": "d2f0ab4c954f6f722a472d1f400165fc2d9f348f9b45b2da0f9e183c049dab51",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515119-white/spec.json": "54006419e61613409cdcd4c77682c1251a2336a2cbae3023cf14b69074bf4712",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515119-white/white.jsonl.gz": "6389e60b7bb66df103c04492a24504f692d3c194c76304ebab24fb2cbf47948b",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515123-white/replay.json.gz": "1dc83da11249a92297e5b2e268cdc39b9658cffd565da68b435289c2ddd283a1",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515123-white/spec.json": "d3145d662f94e29ce2743baaacda629a757180948910bab7fa730cad07568947",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515123-white/white.jsonl.gz": "44ccfa9396d6baa11c4d473f30eb7fce67bc0293e19f7f8d37b4238d9ddc3ceb",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515124-white/replay.json.gz": "81339017a127a1a0cdb43a05b9dd41f90faf3e406100caae075e2d5820a46e3a",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515124-white/spec.json": "5be927ef99dde08a24fbffd7d1b67b82fa2df0f1f7baa9de4ffa0869b0bb2b24",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515124-white/white.jsonl.gz": "3719af61b1aaac68c81f10a38901db919b1dff7984e7b4f47b2cd35c3bc6100f",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515101-black/replay.json.gz": "df44632db999a39815186cae501feddb6aaf62ea5cf10f98c0540871a5b1816e",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515101-black/spec.json": "459f75b563008ad0b6bae2c67965baeeba7fc372f26631b6b90f6c52f71d3fe1",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515101-black/black.jsonl.gz": "cfc53538a89251d0f88111cb2be60b39064fa3d14120ccfa2a081901486d0eb8",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515101-white/replay.json.gz": "34393aa8e3916968b9833e3e7affe02863d1a7d6a29935d3193c926829c63ea4",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515101-white/spec.json": "520e79af09f9d9bf4c7d1a5bb7f74daf0d6fdac96763076cbe9acbc9e4fd81a2",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515101-white/white.jsonl.gz": "274bb07f69bf4956bea4667e10b7695100bda6273948a17defd9612c1aa12f3f",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515102-black/replay.json.gz": "812180ebb6b2532e8ddc1925f5cd2f18c5bf1c5aca70fc64fbb1813bc56e4707",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515102-black/spec.json": "ea61cbf87c4ccfdd2c44e15e20ffb1520f1c15ab61b40c42004a7435cf5ba814",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515102-black/black.jsonl.gz": "41e377064301d57ee2002cac9bd8c974fe63ef750290cc1740ef53577662bca1",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515102-white/replay.json.gz": "d659b0d41f54a795ab20371dc0da081a0af4cc3c3b588c9efdb1d714ff94035d",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515102-white/spec.json": "a68ccc510b995bc209938649ea26bbe34905d42a2c8624620ceec8993219e9fa",
+    "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515102-white/white.jsonl.gz": "4b8a612065d36d5639c341b18dc56bb612a1002adc7e439f0bb8a8aa6860145a"
+  },
+  "amendment": "V1 returned Stockfish deadline before scoring any position on all 11 lanes. Use process-local THP disabled as in the verified playing experiments and serialize only engine startup; retain all original private cases, seeds, search time, admission gate and score rules. No prior scored case is repeated."
+}

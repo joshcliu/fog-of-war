@@ -1,0 +1,29 @@
+{
+  "registeredAt": "2026-11-29",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors. Natural starts. Fresh seeds, used in no earlier study.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc13",
+  "id": "arena-route-rc13-confirm-v10-2026-11-29-v1",
+  "question": "Does packaged v11-rc13 hold 60% against submitted v10 over a second 200 games?",
+  "rationale": "Arm A3 of arena-route-attack-credit-confirm-v10-2026-11-29-v1 (the same settings from the environment on worker fast53) stood at 63.8% [56.5, 70.8] after 116 of its 200 games. The owner asks for 60% comfortably; 200 games leave the lower bound below it.",
+  "intervention": "release/v11-rc13 as packaged: v11-rc2 with engine values in the belief (doubled terms) and attack credit 0.3, on worker fast54.",
+  "arms": {
+    "rc13": {
+      "env": {}
+    }
+  },
+  "opponent": "Release candidate v10-rc19 as uploaded by the owner (arena v10).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v10-rc19",
+  "pairsPerArm": 100,
+  "firstSeed": 2750000001,
+  "stoppingRule": "Play all 200 games.",
+  "reading": "Points with a paired bootstrap interval, alone and pooled with arm A3; failures, clocks.",
+  "selection": "Read with the checks against v9-rc3 and v8-rc2.",
+  "limits": "The opponent is our own bot."
+}

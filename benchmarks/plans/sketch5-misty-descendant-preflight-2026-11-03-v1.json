@@ -1,0 +1,141 @@
+{
+  "id": "sketch5-misty-descendant-preflight-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-03T12:54:12.902738+00:00",
+  "output": "results/sketch5-misty-descendant-preflight-2026-11-03-v1",
+  "afterJobs": [
+    "sketch5-misty-idle-budget-games-v1",
+    "sketch5-misty-knowledge-scope-v1"
+  ],
+  "manifest": "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json",
+  "frozenIdentities": [
+    "results/sketch5-misty-idle-budget-games-2026-11-03-v1/frozen-candidate.json",
+    "results/sketch5-misty-resolve-throughout-games-2026-11-02-v1/frozen-candidate.json"
+  ],
+  "parentProgress": "results/sketch5-misty-idle-budget-games-2026-11-03-v1/progress.json",
+  "semanticGate": "results/sketch5-misty-knowledge-scope-2026-11-02-v1/gate.json",
+  "hypothesis": "Removing the move-depth knowledge mask lets the unchanged solver expand forward descendants of the same private root sample. This is a sampled-root ablation, not full off-infoset KLUSS reconstruction.",
+  "candidate": {
+    "adapter": "benchmarks/misty_descendant_search/adapter.py",
+    "flag": "--root-descendant-search",
+    "parentFlags": [
+      "--bounded",
+      "--king-guard",
+      "--deadline-contract",
+      "--coalesced-kluss",
+      "--resolve-throughout",
+      "--idle-belief-budget"
+    ],
+    "profileDelta": {
+      "kluss_k": [
+        2,
+        null
+      ]
+    },
+    "nativeChanged": false,
+    "defaultEnabled": false,
+    "rootWorlds": 32,
+    "beliefCap": 262144,
+    "nodeCap": 8192,
+    "productionTurnBudget": "Unchanged adaptive maximum 5 seconds, same clock and reserves",
+    "guardsChanged": false,
+    "evaluatorChanged": false
+  },
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "physicalCPUs": 2,
+    "gpus": 0,
+    "addressSpaceLimitGiB": 8,
+    "measuredVASGateGiB": 6,
+    "concurrency": 1,
+    "locks": "remote source lock and parent compute_slot",
+    "nice": 10,
+    "aggregateRssGateGiB": 6
+  },
+  "hostAdmission": {
+    "sampleSeconds": 20,
+    "consecutiveSamples": 3,
+    "maximumLoadPerLogicalCPU": 0.75,
+    "maximumCpuPressureAvg10": 10.0,
+    "maximumMemoryFullAvg10": 0.5,
+    "minimumPinnedIdleFraction": 0.0,
+    "maximumWaitPerGateSeconds": 900,
+    "maximumTotalWaitSeconds": 900
+  },
+  "wallSeconds": 1800,
+  "case": "benchmarks/misty_uci/private_cases/1151101-black-development.json",
+  "controllerSeeds": [
+    1660101,
+    1660102
+  ],
+  "solverSeeds": [
+    1660201,
+    1660202
+  ],
+  "procedure": [
+    "Six entrypoint/profile tests in an isolated remote process.",
+    "Four whole-controller runs: parent/default-off for two fresh seeds, first four private-history events, complete untruncated belief, eight iterations within ordinary 180+2 turn allowance. Compare exact action, roots, policy, RNG, guards and commit stage.",
+    "Six sequential solver probes: parent/default-off/on for two fresh seeds, reversed arm order for second. Use identical complete private-history input and 32 sampled roots; compare full input/RNG identity and root FEN list. Fixed 128 iterations, unchanged 8192 node cap, diagnostic-only 60-second deadline; no games. Every arm has identical observation-only depth instrumentation.",
+    "Enabled production path changes only the profile field. Whole-game clock behavior requires separate fresh safety games after this diagnostic."
+  ],
+  "selectionRule": "All 11 processes pass; two default-off controller pairs and two default-off solver pairs match exactly; enabled roots and starting RNG match parent; all runs produce legal normalized policies with completed guards, no interruption or memory overflow. At least one of the two enabled solver cases must expand a node at depth >=4, while both parent cases select no deeper than3. This gate establishes execution semantics only, not stronger play.",
+  "stoppingRule": "Stop and preserve every error, timeout, mismatch or failed mechanism gate. No retries, alternative seeds, changed iteration limit or additional case search in this protocol. No games automatically follow. Original100 stays stopped.",
+  "gamesAuthorized": false,
+  "strengthEvidence": false,
+  "expectedFilesSha256": {
+    "benchmarks/misty_idle_budget/policy.py": "cdc9a172245ea334788165497fd0b9f3655bb62b62665fd88ddb978506535484",
+    "benchmarks/misty_idle_budget/adapter.py": "5fbbb474910b391f7e9f391c51b3108cf5cd477f6a74198eca826041000a8d13",
+    "benchmarks/misty_idle_budget/checks.py": "0a2ddf9fd01a5be10400a79cd6fbedb7d3fac30af6992624fcd8724d75990909",
+    "benchmarks/misty_belief_rules_audit/locate.py": "f5b713552dd1e5c6d11d718b821811b110f444fa7786bb8b2ff9abcd6c76405d",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "benchmarks/misty_deadline_contract/adapter.py": "f3f624014e7e28fb3f676210ba93797a91346d7f1f62abe3fae9beb456702d60",
+    "benchmarks/misty_bridge/adapter.py": "20eae2f1fd85493b54b1730cdd320b99ed4b3531d3aae91aed779c1d34355fec",
+    "benchmarks/misty_resolve_throughout/adapter.py": "ca76e27191153645fe5402866ed5f30962955aa62a8dd6aa9412bf5ad9ad626b",
+    "benchmarks/misty_resolve_throughout/configuration.py": "26ce922329b5a082466e6f2612a8ecaa9a3d7b205f6950c91fd7f6dc11e6dc6b",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json": "d9fab6758897448d4436acc430f48dc1781f948111c488da1cc7b81cc40aa93f",
+    "results/sketch5-misty-resolve-throughout-games-2026-11-02-v1/frozen-candidate.json": "169e26b1aed26620754786989b3a119ccc98968c800df6a6a1512ca068b479b9",
+    "results/sketch5-misty-idle-budget-probe-2026-11-03-v1/summary.json": "83f86cb1366a923709a2b9f6a1bc3ebe0fe824c0ee2f9b115a739339fe317d1b",
+    "benchmarks/misty_idle_budget/parity.py": "0ced9040012b138765a4b0a2fc6f237397d9bb0e95c085738553d52f4555e4e8",
+    "benchmarks/misty_idle_budget/parity_probe.py": "8210aa79224c20071c6f9054efdfe71669cd3ad75b5a232e1dab1b56dba80bf9",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/host_admission.py": "99ad7e527206e86f7747d424453b030547a227c784afb0d7fe679d80e8213e75",
+    "benchmarks/misty_thp/launch.py": "0b23eca5763ffe0f8e3f1cf2e25b925b3aa982a0a8e64998f00096789bb3e3b3",
+    "benchmarks/misty_v1_opponents/decision_contract.py": "c9fc04f19e6a78c7b6f5bb5e2c82102e0e45629e4961d0bd389637467931920c",
+    "benchmarks/misty_soft_selection/guard_contract.py": "d01cfd33de9b33be5d3a1ecf2e483ae36525eef93d1723dd9e4b2bb6649d7eda",
+    "benchmarks/misty_uci/private_cases/1151101-black-development.json": "2782d8060d90a94fb01cbcec4a75fd9feba13e096fb20c85d7f68fe696f33230",
+    "results/sketch5-misty-idle-budget-preflight-2026-11-03-v1/summary.json": "2c2e0b6192d1dcf69051e378887c5d1bfee8c57cbd47ea87042e21d84f52b62e",
+    "benchmarks/misty_idle_budget/study.py": "2a87a6389a91c2d0e691d154ddccb1834138bb7440f16d38f9fbd1a93cef2fd8",
+    "benchmarks/misty_idle_budget/match.py": "e05c2ecd2a35087f0274b3a7f402079d9e23cd3b65e0cea7ed0fd35d97898586",
+    "benchmarks/misty_v1_opponents/study.py": "e4b7c42fc0197d3ac28bb61c8cf810301ebb3a7002eee65449d51c50781d60be",
+    "benchmarks/misty_v1_opponents/match.py": "bc7f23cbf5838e3e9bdfc054b4d232232827424fb380d606def66dc8135dfef6",
+    "benchmarks/misty_soft_selection/startup_contract.py": "086b79d8c3b1d5881995d9de5f5f159e6c2cde61e891f156116547b1939d1425",
+    "benchmarks/three_bot_comparison/match.py": "7adaf33d78546f1d56cd988e7d14108dc7fb6986f17ef2cb76dd6351c35330f8",
+    "benchmarks/run_misty_resolve_confirmation_thp.py": "7b85262df3c31c220e477ebf107e34efaccbb15e8a07098d318d647fbe388e34",
+    "results/sketch5-misty-idle-budget-parity-2026-11-03-v1/gate.json": "f949ea7cc92848644b4082b8b25989934934a43e6e57b437fb5b18393ba78901",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/libfogbelief.so": "b3895e7e1d397b1ddf165b9ba1cd3a612aeadd31071d5d68e2c3034e7d5e60f7",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14": "165241d4bd9ba53b28a24b2469e329cd3eed5fdbda7abbb16856ab136f60db37",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/manifest.json": "bc368431dda65ef49e618ec57bb7e8189666c44469a00736d8275a01b5b667e0",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/Stockfish-COPYING.txt": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/native-manifest.json": "af88f39e8b44dbd20d464352a0d1f7b499b7f53efe87027cce02d0664d8f0d24",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/obscuro-manifest.json": "c982fa25418d460c5548830386f2b70a9ad2cb8defd0b40d926e2eed6f8e8c8a",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/obscuro": "e074df967e2a45e01b5ae4ee5f2be96053aa36e1a6140a9191ecc900747f7e6f",
+    "benchmarks/misty_descendant_search/configuration.py": "4adf1ad8e06282bd4c6400409b7f3af525265325e8758faba3b08f4ba7be69fc",
+    "benchmarks/misty_descendant_search/adapter.py": "64cb6ee7fd0c01037cfd9144b25c554c167c95d9021f8643fd07ca12c20e49a3",
+    "benchmarks/misty_descendant_search/checks.py": "b90df2b649ed744d816bc64b16364c45bbd1192bf701ad9b0c9d974c5d414c38",
+    "benchmarks/misty_descendant_search/probe.py": "7f9ad07829d21ce01050ff9ac4e78af1cfefbccfce296820b64e0d97a3033191",
+    "benchmarks/misty_descendant_search/preflight.py": "db75d5567ea3cb8f5b34d860106889c4e9268606eaf9cc0a97c0fcb6da78d6d3",
+    "results/sketch5-misty-idle-budget-games-2026-11-03-v1/frozen-candidate.json": "cf91f5eaa0df8fcbdf8beaf7d34c84cfd32665706f4618e052774f80f3a187df",
+    "results/sketch5-misty-idle-budget-games-2026-11-03-v1/progress.json": "0a7a0fd681e19d75a1e8445a3daa46b96a25f78d2bfd196261a64a32c21e6970",
+    "results/sketch5-misty-knowledge-scope-2026-11-02-v1/gate.json": "361937a3e9739e48d59f37c14a7eb5085b3fcf25c9b8442e68e2a476c1f03101",
+    "benchmarks/misty_knowledge_scope/diagnostic.py": "66f930a1c31b44fa4dd5fccc658aad0150911e40ce54bd97cf985013058f5de1"
+  }
+}

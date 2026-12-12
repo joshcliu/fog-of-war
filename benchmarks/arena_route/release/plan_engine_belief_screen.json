@@ -1,0 +1,46 @@
+{
+  "registeredAt": "2026-11-29",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+  "id": "arena-route-engine-belief-screen-2026-11-29-v1",
+  "question": "Against submitted v10 (v10-rc19): does weighing the heaviest tracked boards by the engine's value of each opponent move, on top of the move table, add points, alone, with half of the prior on the belief weights, or with twice as many boards drawn by weight?",
+  "rationale": "The owner's goal is a v11 candidate that scores 60% comfortably against v10 and beats v10's results against v9 and v8. Settings are exhausted (v11 screen; v11-rc1 54.9%, v11-rc2 52.6% against v10 over 400 games each), so the gain has to come from a sharper belief, the lever behind v10 itself. On other teams' labelled histories v10 puts 13.8% of its search prior on the true board (5.6% when 101 to 10,000 boards fit, 1.5% above). Adding the engine's value of every legal move to the move table predicts held-out arena moves 1.70 times better than even among indistinguishable moves, against 1.51 for the table alone, and 1.34 against 1.18 from the mover's move 21 on (move_policy/train_engine.py). Used on the 2,000 heaviest boards of each belief update (worker fast46), on 80 held-out arena game sides the true board is tracked on 97.7% of turns instead of 96.3%, is among the 256 heaviest on 82.4% instead of 79.2% (49.0% instead of 41.6% above 10,000 boards), and its median rank above 10,000 boards falls from 368 to 191, for about 4 s of engine time a game side. Arm EW asks whether the search should now lean more on those weights (the same shift cost 7.6 points with table-only weights and 256 boards); arm EB whether more boards by weight pay once their ranking is better.",
+  "intervention": "Same package in every arm: release/v11-rc3 (worker fast46; launcher defaults as v11-rc2, that is v10-rc19 plus belief repair). E: FOW_ENGINE_TOP=2000 (engine terms as fitted, at most 0.8 s an update). EW: E plus prior 20% plausibility, 10% reach, 50% belief weight, 20% even. EB: E plus 256 boards drawn by weight, the 192 heaviest for certain.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc3",
+  "arms": {
+    "E": {
+      "env": {
+        "FOW_ENGINE_TOP": "2000"
+      }
+    },
+    "EW": {
+      "env": {
+        "FOW_ENGINE_TOP": "2000",
+        "FOW_PRIOR_LIKE": "0.2",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_PRIOR_WEIGHT": "0.5"
+      }
+    },
+    "EB": {
+      "env": {
+        "FOW_ENGINE_TOP": "2000",
+        "FOW_WEIGHT_ROOTS": "256",
+        "FOW_WEIGHT_TOP": "192"
+      }
+    }
+  },
+  "opponent": "Release candidate v10-rc19 as uploaded by the owner (arena v10).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v10-rc19",
+  "pairsPerArm": 100,
+  "firstSeed": 2722000001,
+  "stoppingRule": "Play all 600 games; arms interleaved by pair.",
+  "reading": "Per arm: points with a paired bootstrap interval, failures by side, lowest and final clocks, peak memory, belief-update and engine seconds, games with a repaired belief. The reference is v11-rc2 (the same settings without engine values): 52.6% [48.5, 56.6] over 400 games.",
+  "selection": "The best arm, if at least 56%, is packaged with those defaults and confirmed from the zip against v10 (400 games), v9-rc3 and v8 (200 each). Arms within noise of 52.6% are dropped.",
+  "limits": "The opponent is our own bot, whose moves the engine terms fit better than other teams' moves; 200 games an arm resolve about seven points either way."
+}

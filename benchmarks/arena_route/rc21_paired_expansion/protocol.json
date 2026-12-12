@@ -1,0 +1,86 @@
+{
+  "id": "rc21-stock-paired-coverage-20261202-v1",
+  "base": "v11-rc12c",
+  "baseSHA256": "e52e9c333c926f580224cb5f3aeebc6c40a16fb3120261575af5eca85b5497ad",
+  "opponentHashes": {
+    "v10-rc19": "66d5a0bff1896b72e1ae133add16dc5d975c4fcb5f8194386beae478d0fdf9d9"
+  },
+  "opponentSeedOffset": 1000000,
+  "lanes": 40,
+  "arms": {
+    "audit": {
+      "FOW_RC21_AUDIT": "1"
+    }
+  },
+  "safety": {
+    "v10-rc19": {
+      "pairs": 1,
+      "firstSeed": 4208000001,
+      "arms": [
+        "audit"
+      ]
+    }
+  },
+  "panels": {
+    "v10-rc19": {
+      "pairs": 64,
+      "firstSeed": 4211000001,
+      "arms": [
+        "audit"
+      ]
+    }
+  },
+  "dependencySHA256": {
+    "runs/rc13-clock-validation-20261130-v1/run.py": "79b14c532d189cac648b0be65ef24d35bf5bbe3c11992db286276888f63e2103",
+    "runs/rc13-clock-validation-20261130-v1/capacity/capacity.py": "41dc05d77931113dcf0977fc4b45f5134dd8001df7e213c2c8b9d5b5b23a36c1",
+    "runs/rc13-clock-validation-20261130-v1/grade.py": "06c0e785578dbc06b103343224738ce0ff4303ffea6f9b1d5a5b51bedff320b2",
+    "runs/rc13-clock-validation-20261130-v1/clock_audit.py": "2e58da11dbadd2674a2fb6c75fd5c6f80feba48a13c8a9af1404b1ba1de819d6",
+    "runs/rc13-castling-leaf-repair-20261130-v1/lane_tools/field.py": "80a41197a99ae47f9d392f669c3bcf8358ee298f9f240fac6b985bff207789e2",
+    "runs/rc13-castling-leaf-repair-20261130-v1/lane_tools/trap_study.py": "a1b4199a3d33ff805a92e1988ca2106fe28f5220c18fdf9b5e2e45556ffed9ab",
+    "runs/rc12c-overnight-belief-20261201-v1/overnight.py": "77e81665eb4ef6ee3fbb084161e51b6218f73081d22e80810a89708377b51379",
+    "runs/rc12c-overnight-belief-20261201-v1/diagnostics.py": "e5ded4ed15abf638359c04b046ba9999b9c22b45941df03c794f5141c107c9c0",
+    "runs/rc12c-overnight-belief-20261201-v1/archived_recaptures.py": "5d8b0678d07375868552e8142643f21ad87928d8bef1af023556722c1c31d90d",
+    "runs/rc12c-overnight-belief-20261201-v1/score.py": "872bac2c414543d2bfc3e0bfc3aaef66089588696da1bfdc47fbeb8296ebb862",
+    "src/zip_check.py": "d973b8ced23bf7ba453352de4a1713e5aa516a0ed877910bd25a020a2a5857fd",
+    "runs/rc13-castling-leaf-repair-20261130-v1/parity.py": "086b1e6a7b243825a38fd19b798fa6d56e8537086ffff8e3f8f9860d5ce4ec9b",
+    "runs/rc17-private-reply-20261201-v2/estimate.py": "ba4ce8883bda72aad65ac0c55cd4b4bcede3e0d156d72de473c9576dac9fbe61"
+  },
+  "question": "How often does stock RC12c search a particular opponent reply more deeply after one of its two strongest candidate moves than after the other when both give the opponent identical private information?",
+  "unit": "64 fresh paired random seed streams at the standard opening, each as White and Black against frozen submitted v10. 128 candidate games. Fold player score, color, and terminal result only after eligibility has been sealed.",
+  "budget": "Normal arena 180 seconds + 2 per move. Up to 40 available leased four-logical-CPU lanes. 8 GiB per game. Separate two 45+1 package and telemetry qualification games. All work on Sketch5. Read the finished search without changing policy, tree, or search RNG; time the telemetry overhead.",
+  "eligibility": "For each completed ordinary stock search compare the actual chosen move with the highest final own utility among distinct legal alternatives (stable lexical UCI tie-break). Examine actual-information-set own roots with positive belief weight. Both actions must be nonterminal in the hypothetical world. Require a complete legal witness of the sampled opponent history from the opening, same hypothetical opponent observations and same entire legal-action menu after both actions on this one world. A fresh-prefix ID alone is insufficient. Exclude fallback, incomplete or unverifiable paths; log exclusions.",
+  "sampling": "Freeze root visitation, bounds if any, and tie-breaks in the sealed instrumented binary. Report inspected and excluded mass. No selection by game outcome, actual hidden board, actual v10 reply, disagreement, or whether a reply was already searched.",
+  "primary": "At the FIRST eligible stock decision in each of 128 games record whether any common legal reply is resolved under exactly one action: terminal or ordinary follow-up children present, while a nonterminal leaf or missing reply menu remains under the other. Both-terminal and both-shallow common replies cannot count. The numerator is a count of games. Include games entirely without eligible positions as zero in the 128 denominator. Never advance at an interim look.",
+  "gate": {
+    "denominator": 128,
+    "minimumGamesWithMismatch": 13,
+    "minimumFraction": 0.1,
+    "requireCompletedGames": 128,
+    "requireClean": true,
+    "onPass": "Build RC21 and test at equal work against unpaired expansion before playing full strength games.",
+    "onFail": "Stop this candidate, preserve results."
+  },
+  "secondary": "Report eligible and mismatch games, later/ever hits where observable, color and decision number, distinct mover private histories represented, weighted mass with eligible and mismatched roots at the first eligible decision, high-support vs rare replies if available, stock WDL, errors, forfeits, clocks, CPU lanes. Cluster uncertainty by paired role seeds. The exact roots are alternatives sampled by stock, never referee truth.",
+  "qualification": "Check frozen archive fingerprints, stock fixed-work action and policy parity, repeat with audit enabled, native fixtures exercising matched/unequal history and menus and both directions of imbalance, measured telemetry overhead and both-color short-clock safety. Log all failures; stop on integrity, clock or provenance failures. No rerolls.",
+  "followup": "Only on passing 13/128 clean games. Independent seed assignments reserved below. Seal exact equal-work work allocation, reply proposal, implementation and package before collecting comparative outcomes. Compare matching to the same work spent independently, with the same tree, root choices, reply proposal, number of expansions and solver updates. Count zero-trigger and unchanged games as zero point difference, four role-matched seed streams in changed-move forks. Cluster by opening; positive lower 95% bound on terminal point gain and improved paired reply coverage required. Same 180+2 clock. Follow passing diagnostic with contemporaneous stock controls, 200 games per arm against v10, at least 110/200 and >=3 percentage points over control. Confirm unchanged on fresh 400 games per arm, strictly more than 240/400 against v10, positive matched control gain, paired 95% lower bound above 50%, clean provenance and no forfeits. Follow earlier replication and field requirements before any submission.",
+  "reservedFollowupSeedBases": {
+    "equalWorkProspective": 4214000001,
+    "matchedContinuation": 4217000001,
+    "candidateSafety": 4220000001,
+    "scoreScreen": 4223000001,
+    "scoreConfirmation": 4226000001,
+    "reservedReplication": 4229000001
+  },
+  "qualificationAuditLatencyMaxMsPerFixedWorkFixtureDecision": 150,
+  "coverageStates": {
+    "raw": [
+      "unopened reply menu",
+      "nonterminal static evaluation",
+      "expanded nonterminal with follow-up moves",
+      "terminal"
+    ],
+    "actionable": "One side resolved through terminal or ordinary children, partner nonterminal and shallow. If a missing reply is already terminal under the exact rule and reconstructed repetition history, exclude that discrepancy from the primary gate and retain the raw coverage cell. Count each root once for masses.",
+    "historicalAnchor": "Complete legal ancestry to starting board, or uniquely reconstructed legal first ply and the complete remaining trail. Identical prefix for both contemplated moves on this world. No actual opponent history needed or given."
+  },
+  "additionalAudit": "Report separate counts by ply/side and unique private information keys on the first eligible turn, if emitted. Match colors at each role seed; standard-start RNG replications can reuse the same opening information set."
+}

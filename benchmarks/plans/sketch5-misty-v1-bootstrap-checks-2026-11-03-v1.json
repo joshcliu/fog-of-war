@@ -1,0 +1,51 @@
+{
+  "id": "sketch5-misty-v1-bootstrap-checks-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-03T02:47:50.527171+00:00",
+  "output": "results/sketch5-misty-v1-bootstrap-checks-2026-11-03-v1",
+  "afterJob": "sketch5-misty-v1-opponents-v1",
+  "frozenIdentity": "results/sketch5-misty-resolve-throughout-games-2026-11-02-v1/frozen-candidate.json",
+  "rationale": "Upstream gVisor does not implement the THP-control query. An explicit deployment-only compatibility profile must never misreport an unsupported control as disabled or mask other errors.",
+  "authorization": "Prepare and validate the selected provisionalv1 deployment without changing the user-requested timed opponent evaluation or uploading to the arena.",
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "addressSpaceLimitGiB": 8,
+    "gpus": 0,
+    "concurrency": 1,
+    "locks": "remote source and parent compute_slot",
+    "maximumRuntimeSeconds": 120
+  },
+  "checks": [
+    "Twelve injected supported/unsupported/error/verification branches with explicit opt-in; strict profile rejects unsupported query.",
+    "Unchanged five policy flags in both bootstrap templates.",
+    "Owned Linux child disables its process policy, exec child observes inheritance, runner policy remains unchanged.",
+    "Verify frozen files before and after."
+  ],
+  "seeds": null,
+  "engineWork": false,
+  "strengthGames": 0,
+  "actualGvisorTest": false,
+  "selection": "All checks pass before preparing the compatible export variant. Passing is neither native-extension import validation nor actual gVisor compatibility or strength evidence.",
+  "stopping": "Any failure preserves its output and stops. No automatic test reroll, engine job, package substitution, source overwrite, global setting change or upload.",
+  "nextRequired": "Actual sandbox-capability probe and isolated package startup/private-input parity/resource/smoke validation after artifact export.",
+  "expectedFilesSha256": {
+    "benchmarks/misty_submission/bootstrap_checks.py": "6e3c66bcd6499d1e5fa32792ae469d1d4d2d8e7a71fcb4964d3d310e4ddf3585",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "submission/misty_v1/launch.py": "84900b68a54c00a386e66ff1e1da263eac66045ca41572048055e0c23729a062",
+    "submission/misty_v1_compatible/launch.py": "1e53d805eea99316577adf746a172dbbe6fb9710bc0dccafb41fb94ac7512406",
+    "submission/misty_v1_compatible/thp_policy.py": "5ae75c8e568d88d7ee4fc63049b35eb56dd3b2328d9ac64b53b1b247c1ce4a29",
+    "submission/misty_v1_compatible/run.sh": "cf79fd46f4a8ad47c758d76fede64a7576aa48bdacf2c4ee098aae85d5f1699f",
+    "submission/misty_v1_compatible/README.md": "a1fbc2b333948b8f5322a6786c158ea4cc14e5f37932f9d61591436555d2bb3c",
+    "benchmarks/misty_thp/launch.py": "0b23eca5763ffe0f8e3f1cf2e25b925b3aa982a0a8e64998f00096789bb3e3b3",
+    "results/sketch5-misty-resolve-throughout-games-2026-11-02-v1/frozen-candidate.json": "169e26b1aed26620754786989b3a119ccc98968c800df6a6a1512ca068b479b9",
+    "results/submission-v1/gvisor-thp-source-review-2026-11-03.json": "ea7b42ed6d482db9d724ac52ad52f56b67fa100c1f9790b388b77428b8f0f981"
+  }
+}

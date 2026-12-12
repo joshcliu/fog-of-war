@@ -1,0 +1,243 @@
+{
+  "reader": ".build/local-v7-shadow-reader-20261127-v2/brain",
+  "brain": "results/local-v7-alias-attack-private-replay-2026-11-27-v1/parent/brain",
+  "engine": "results/arena-openings-v1/reference/assets/stockfish14",
+  "model": "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model",
+  "id": "local-v7-concealed-sequence-forks-2026-11-27-v1",
+  "output": "results/local-v7-concealed-sequence-forks-2026-11-27-v1",
+  "pins": {
+    ".build/local-v7-shadow-reader-20261127-v2/brain": "6a6de5740b5ca54f062b6c1b2bc48141aa3fc39bdb305b6a8921e5dcd2160c17",
+    "benchmarks/greek_gift_model/expert_choice_study.py": "9d12e0c58ec735e5436c74d93060a2342c8687925b2c19322bfeac2e3faf485f",
+    "benchmarks/overflow_fork/family.py": "2190327f9c7d1cddc5b21522c0c2fe0addd2cc5c35dd1a511f772419f3075aa0",
+    "benchmarks/plans/local-v7-white-hidden-knight-continuations-2026-11-27-v1.json": "a4101575a04597caa7d7543f24745c6736f98769cf7cba5468b2e8c939f3e259",
+    "benchmarks/v5_deadline_reserve/player.py": "75e573f90c495459b8f3d0c8bcaabb9b37b05aa8f2e89aaa6a8d1caa9b64fed0",
+    "benchmarks/v6_live_forks/controller.py": "94419385acce326c232f0f91b189348133836e4baefd50056930384c57026564",
+    "benchmarks/v6_live_forks/family.py": "fc6a2d95be5974985a0212e44b68cc2d87379651b6f8e094edbc91e16d5703cf",
+    "benchmarks/v7_alias_attack/local_check.py": "736ec31f90045eb503e7dc39c6b5c8fdd1ee6bbe8730c80e1299ea0efe895b7c",
+    "benchmarks/v7_opening_best_response/attack_line_study.py": "3762c87f9f4de6fe1ec2a7d0eb94c9078492cef0199a364ff9a65b896e99fbd0",
+    "benchmarks/v7_opening_best_response/attack_lines.py": "8e86b4db9adcd760a8e456b6b6513877a7a12e56a128753cebc8e7c957f3a81d",
+    "benchmarks/v7_opening_best_response/build_player.py": "728969f27df78c582fa76b3f9e358c44a45f3f238a1e83340286dc8ecc5b2d13",
+    "benchmarks/v7_opening_best_response/policy.py": "23a624d8eb12b44719431cc482fd6fe8e0b55e786e46b9b8ca59a32f10a87da2",
+    "benchmarks/v7_opening_best_response/review.py": "3d5a3a3f51f2ca594cc850042eda61e84d689db6e8d1fbc09510988cc0bf1cfa",
+    "benchmarks/v7_opening_best_response/study.py": "7ac4d2ac4109119ed1ecb5bedf8fca3c41f6d31253ef7417b3da1c1116cf6a8d",
+    "benchmarks/v7_opening_best_response/verify_player.py": "96098518573bb4bdab283ddd3baece3107b84c87ca47a22873918352947894f2",
+    "dist/fogitos-v7-tactical32.zip": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258",
+    "results/arena-openings-v1/reference/assets/stockfish14": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7",
+    "results/local-v7-alias-attack-private-replay-2026-11-27-v1/parent/brain": "14b4db3dc4ff3a2b1d6ba3872724433476f9f7086de17b5b10d5e67424d8a8d8",
+    "results/local-v7-same-seed-private-history-reproducibility-2026-11-27.json": "4b6ddf3e2077b9d502bf2b9c1501a399f2e71bc0ac3137ea1cbdef3f6a87436a",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model/0.npz": "430364bd44217dc6ec5fdbf24b6b7d2ce55b02c81c52b95ac90f0b66ff6d71a0",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model/1.npz": "d10d54f560b08b2fd8f2a4b109b1ec9e7d9cb112caa8a30858b6d22ac2c46002",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "results/local-v7-concealed-two-move-sequences-2026-11-27-v1/result.json": "2567ef986d734037098c3013c5ee14cf5148807c1fa5e48e903bdbe89dd8cc5f",
+    "benchmarks/v7_target_structure/concealed_pair_games.py": "5fbf34abbce6ba64d3b19a4f48aa4f28953239b51d96f943fdfe5fa167a87772",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400001-ordinary-black/replay.json.gz": "c7e22cdfee5c24c0fee01d1bf3b87414e3973e550f9517686ad25d16203c24c8",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400002-ordinary-white/replay.json.gz": "3215d0bed1021ce508f30c2793270907a0767bc82f3abcb0cbc61837fb112927",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400003-ordinary-white/replay.json.gz": "d99820ebfb1be8a4e6c74da173c64cf28c4de6c18dfc01748c417ab42c6a0f0e",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400004-ordinary-black/replay.json.gz": "42515a1f3e40c08b933bfc968a380d81b4c55f9d78fd73ffd449da9edd2b8bec",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400004-ordinary-white/replay.json.gz": "59e98ea3d14ad310650fb06768208b0fb185d09ad40b7f6054f7b11eb5a5e567",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400005-ordinary-white/replay.json.gz": "bf3f3d152c3d96a304da768976f9169a569455bfdaa0a4c794e4616d291b2bcd",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400006-ordinary-white/replay.json.gz": "ec3d6f44d59319c2f720619b7204db56fd9236476b2c070492c4fabb69a358c3",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400007-ordinary-white/replay.json.gz": "c856c6b82a0cd92eea042b69e5a2c7a5af900e8cfc45ef028932529cafa688ca",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400008-ordinary-white/replay.json.gz": "4913173b86de2a14e024c5e64db39f1c04e2930d1cec7e15bc8307e9e47c795e",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400009-ordinary-white/replay.json.gz": "b9873b06a7cbf07a2593b71e788db37ef7e4ae14c9ca95bbb77327ec8affe60b"
+  },
+  "cases": [
+    {
+      "origin": "v7-3200400001-ordinary-black",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400001-ordinary-black/replay.json.gz",
+      "side": 1,
+      "ply": 42,
+      "historicalPoints": 0,
+      "recorded": [
+        "a8a7",
+        "a7b7"
+      ],
+      "hidden": [
+        "e7f8",
+        "f8h6"
+      ],
+      "replies": [
+        "d1d3",
+        "h2h4"
+      ]
+    },
+    {
+      "origin": "v7-3200400002-ordinary-white",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400002-ordinary-white/replay.json.gz",
+      "side": 0,
+      "ply": 59,
+      "historicalPoints": 0,
+      "recorded": [
+        "e1h1",
+        "b2b3"
+      ],
+      "hidden": [
+        "e3e2",
+        "e2g4"
+      ],
+      "replies": [
+        "f7e7",
+        "e7f7"
+      ]
+    },
+    {
+      "origin": "v7-3200400003-ordinary-white",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400003-ordinary-white/replay.json.gz",
+      "side": 0,
+      "ply": 49,
+      "historicalPoints": 0,
+      "recorded": [
+        "g2f4",
+        "h8h7"
+      ],
+      "hidden": [
+        "b2d4",
+        "d4d6"
+      ],
+      "replies": [
+        "e7d8",
+        "d7f6"
+      ]
+    },
+    {
+      "origin": "v7-3200400004-ordinary-black",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400004-ordinary-black/replay.json.gz",
+      "side": 1,
+      "ply": 80,
+      "historicalPoints": 0.5,
+      "recorded": [
+        "f7g7",
+        "g7g8"
+      ],
+      "hidden": [
+        "d7b5",
+        "b5f1"
+      ],
+      "replies": [
+        "g2h3",
+        "f2f4"
+      ]
+    },
+    {
+      "origin": "v7-3200400004-ordinary-white",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400004-ordinary-white/replay.json.gz",
+      "side": 0,
+      "ply": 5,
+      "historicalPoints": 0,
+      "recorded": [
+        "g2g3",
+        "b2a3"
+      ],
+      "hidden": [
+        "d1a4",
+        "b2a3"
+      ],
+      "replies": [
+        "f8a3",
+        "d7d6"
+      ]
+    },
+    {
+      "origin": "v7-3200400005-ordinary-white",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400005-ordinary-white/replay.json.gz",
+      "side": 0,
+      "ply": 57,
+      "historicalPoints": 1,
+      "recorded": [
+        "c7d8n",
+        "d8c6"
+      ],
+      "hidden": [
+        "c7d8q",
+        "d8e7"
+      ],
+      "replies": [
+        "h8g7",
+        "h7h5"
+      ]
+    },
+    {
+      "origin": "v7-3200400006-ordinary-white",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400006-ordinary-white/replay.json.gz",
+      "side": 0,
+      "ply": 51,
+      "historicalPoints": 1,
+      "recorded": [
+        "d3b3",
+        "f2f4"
+      ],
+      "hidden": [
+        "b1h1",
+        "h1h8"
+      ],
+      "replies": [
+        "d8d7",
+        "c8b8"
+      ]
+    },
+    {
+      "origin": "v7-3200400007-ordinary-white",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400007-ordinary-white/replay.json.gz",
+      "side": 0,
+      "ply": 57,
+      "historicalPoints": 1,
+      "recorded": [
+        "d3d6",
+        "h1g1"
+      ],
+      "hidden": [
+        "b3b4",
+        "d3b3"
+      ],
+      "replies": [
+        "h5h4",
+        "f7f6"
+      ]
+    },
+    {
+      "origin": "v7-3200400008-ordinary-white",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400008-ordinary-white/replay.json.gz",
+      "side": 0,
+      "ply": 53,
+      "historicalPoints": 0.5,
+      "recorded": [
+        "c3e4",
+        "d1d2"
+      ],
+      "hidden": [
+        "b2b3",
+        "d1e1"
+      ],
+      "replies": [
+        "a7a5",
+        "f8e8"
+      ]
+    },
+    {
+      "origin": "v7-3200400009-ordinary-white",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400009-ordinary-white/replay.json.gz",
+      "side": 0,
+      "ply": 7,
+      "historicalPoints": 1,
+      "recorded": [
+        "g5f4",
+        "b1c3"
+      ],
+      "hidden": [
+        "c2c3",
+        "d1a4"
+      ],
+      "replies": [
+        "h6f5",
+        "f5d6"
+      ]
+    }
+  ],
+  "perOrigin": 3,
+  "start": 3427000001,
+  "orderSeed": 387123,
+  "bootstrapSeed": 387124,
+  "hypothesis": "A second concealed move can preserve a threat across an opponent decision and beat its recurring defense. The preceding hindsight census reached its four-additional-point gate. Test whether the advantage survives fresh v7 responses and the attacker\u2019s own fog.",
+  "design": "Use the earliest eligible origin in each of the ten hit games, and the lexical first of its verified hidden sequences. Three disjoint future seed streams per origin. Three branches per seed: ordinary v7 from the origin, the recorded pair of attacker moves, and the hidden pair. Compile the two-move prescription into keys derived only from the attacking player\u2019s whole sight and own action history. Use the second move only on a matching private key, otherwise ordinary v7. Defender plays freely from the origin in every branch. Replay the authentic archived prefix, feeding each side only its views and own actions at the archived clocks; independently rebuild the v7 private state with four fixed rounds on the Mac. Match private native choices, root sizes, strategies and completed rounds through the prefix across all three arms. Charge time and increments normally from the origin. Play all games to their referee outcome. Verify every prefix board, action, receipt and clock. Two local lanes, no retries, stop on any forfeit, failed private state or provenance mismatch.",
+  "gate": "Primary unit is the origin, averaging its three matched streams. Require positive mean point gain and strictly positive origin-bootstrap 95% lower bound against each control, with at least three origins containing a hidden-arm early king win and no operational failures. Include unchanged moves, new losses and every selected origin. This is validation on known tactical opportunities and cannot qualify a release."
+}

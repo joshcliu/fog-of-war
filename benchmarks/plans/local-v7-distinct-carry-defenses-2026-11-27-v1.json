@@ -1,0 +1,442 @@
+{
+  "id": "local-v7-distinct-carry-defenses-2026-11-27-v1",
+  "pins": {
+    "benchmarks/v7_opening_best_response/certified_queen_prefix.py": "d3723c2c242d1f5d6234c9923a070d81bc249d1ba7aa662903e1505a92698696",
+    "dist/fogitos-v7-tactical32.zip": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258",
+    "benchmarks/plans/local-v7-timed-queen-prefix-2026-11-27-v1.json": "fe3fc784ff3ccb67ece9eb081c1e60b69663a38de283ae2c347533cf8098342c",
+    "results/local-v7-short-attack-best-response-2026-11-27-v1/result.json": "afc00aeb411bcdec59220f6d90546740b12377fd122e359b54d6a28ec09fc2d8",
+    "results/local-v7-short-attack-best-response-2026-11-27-v1/policy.json": "9406e7a3cfee653f503464494a6116dc6c6fe0b088a96ce986db7f7c3810ed84",
+    "results/local-v7-alias-attack-private-replay-2026-11-27-v1/parent/brain": "14b4db3dc4ff3a2b1d6ba3872724433476f9f7086de17b5b10d5e67424d8a8d8",
+    "results/arena-openings-v1/reference/assets/stockfish14": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7",
+    "benchmarks/v6_live_forks/family.py": "fc6a2d95be5974985a0212e44b68cc2d87379651b6f8e094edbc91e16d5703cf",
+    "benchmarks/v6_live_forks/controller.py": "94419385acce326c232f0f91b189348133836e4baefd50056930384c57026564",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model/1.npz": "d10d54f560b08b2fd8f2a4b109b1ec9e7d9cb112caa8a30858b6d22ac2c46002",
+    "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model/0.npz": "430364bd44217dc6ec5fdbf24b6b7d2ce55b02c81c52b95ac90f0b66ff6d71a0",
+    "benchmarks/plans/local-v7-certified-queen-prefix-2026-11-27-v2.json": "404c94ac6df02320af1b1ad85e372ecb0fdabdfab09a7811b986b3ad5271a564",
+    "results/local-v7-short-attack-best-response-2026-11-27-v1/queen-diagonal-review.json": "552ca66ec6c21308dc632081bf592f7661448af7c3bd7ea1ae362ea05610a589",
+    "benchmarks/v7_target_structure/queen_root_probe.py": "0561c202689f0fd8dd50432ea24aa665f1a014329a3a27ac9c5654b600ea6500",
+    "benchmarks/v5_deadline_reserve/player.py": "75e573f90c495459b8f3d0c8bcaabb9b37b05aa8f2e89aaa6a8d1caa9b64fed0",
+    "results/local-v7-observation-equivalent-attacks-2026-11-27-v1/recorded-defenses.json": "5f19d983c57aa8435343e4d9620c08b9aa39bf8abbf915e20d7e774ba5ab9829",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400001-ordinary-black/white.jsonl.gz": "379a6c3629b427e6c4e597eba06a044344abb320792fdef80de33b97e5e245c0",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400001-ordinary-black/spec.json": "56d5e8fb3e1aa962fd4149567c602e0a6ee2747a510a732a82f04dfa377a7c2a",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400001-ordinary-black/replay.json.gz": "c7e22cdfee5c24c0fee01d1bf3b87414e3973e550f9517686ad25d16203c24c8",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400001-ordinary-white/black.jsonl.gz": "38f30f1676f53a5a19b90d5f50c67c492ec27d64d6a610e21a4756f2d5f26171",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400001-ordinary-white/spec.json": "0b296e015b20599a34c3c3c805e000d6e188857479ab18183999cb91e7322fbe",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400001-ordinary-white/replay.json.gz": "15289ae1ff4fc5b1d26a08c016703bed03ba9ec95845bea7af257392d07905b5",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400002-ordinary-black/white.jsonl.gz": "bdad1e145d4c1fb404c824692d84465c0ab452922f4f4255f792f1bd81a45006",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400002-ordinary-black/spec.json": "1ede021656a221856a74b5e9319f868d0391d2864ac40acfaba0bbb86b3e58c3",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400002-ordinary-black/replay.json.gz": "5ded517130cfd70fcece2949c1b9943d1eaca32a10c414efb107d8a4ee6cd5e1",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400002-ordinary-white/black.jsonl.gz": "55bd5c7bb518477857534290ceb34b530996ce2fd5d08f477f69e5f4187dda78",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400002-ordinary-white/spec.json": "0a27bd3890c86e31e1319a19ac0226c96012dc2f1598abbb94fd56ea7fc673b8",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400002-ordinary-white/replay.json.gz": "3215d0bed1021ce508f30c2793270907a0767bc82f3abcb0cbc61837fb112927",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400003-ordinary-black/white.jsonl.gz": "aa714b9e9143bdd59352cd71612457d0b10c4891869b1054628c88e17e83a7f1",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400003-ordinary-black/spec.json": "5817cfacf4be5304b58e38a755aba3b6c6b2f344dda8721a140b1fe9372264e6",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400003-ordinary-black/replay.json.gz": "69c8ce918493a5e819fb064108fda29ff59a80ee7c43d28f45c92c019111f525",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400003-ordinary-white/black.jsonl.gz": "039e83e80d7c11ded0685b85eaa8ceba1c71ef5c7af3eb9624d02039bdd4408f",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400003-ordinary-white/spec.json": "9cc72e8ee662c0f28df4f94c54a697fa4411113aa253bb340cae8998d9224ffb",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400003-ordinary-white/replay.json.gz": "d99820ebfb1be8a4e6c74da173c64cf28c4de6c18dfc01748c417ab42c6a0f0e",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400004-ordinary-black/white.jsonl.gz": "709f1b51bdc3cf44b6181ebeab6da44eb54e074963ec5c423029f0185d64f9ab",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400004-ordinary-black/spec.json": "78f56ef9344d8a96d9c4daa6a0be471bcc53913511e9039e60fc7df7c7eaa2cc",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400004-ordinary-black/replay.json.gz": "42515a1f3e40c08b933bfc968a380d81b4c55f9d78fd73ffd449da9edd2b8bec",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400004-ordinary-white/black.jsonl.gz": "9a0b33ed92c6363f1a9310c5b405890b1a083ae9b711fbf8fdb46b929cb8f139",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400004-ordinary-white/spec.json": "3c23daee6a9b01a700cce6153479911c8e7dd54d1460f601b9d165b819ed1d1b",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400004-ordinary-white/replay.json.gz": "59e98ea3d14ad310650fb06768208b0fb185d09ad40b7f6054f7b11eb5a5e567",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400005-ordinary-black/white.jsonl.gz": "3edd3a8b375e1edabc04d3870a824899cdb540c8bcc2b87885e8dc284d787ef4",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400005-ordinary-black/spec.json": "ddd6e48f8478c9a798a618e90e522ea34463d59f27f996a44462ad80d9ab6f87",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400005-ordinary-black/replay.json.gz": "fe82da8d0df6fd75e3fbe89789957b8790b69d590f5786078141433ce4d27986",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400005-ordinary-white/black.jsonl.gz": "8049c76b9843d5370919580990edfdb790ee4c8a558f8a9311c53d2ef5ae01c0",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400005-ordinary-white/spec.json": "0f0c1d026df7b2c16eeca3699cfd3c4ee0d72a826bda18d0653cb38af80f29ff",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400005-ordinary-white/replay.json.gz": "bf3f3d152c3d96a304da768976f9169a569455bfdaa0a4c794e4616d291b2bcd",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400006-ordinary-black/white.jsonl.gz": "9c8beb5791ee0f3ae47d96244659faf2e3a54b73a5a27d994e2fc707763bec11",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400006-ordinary-black/spec.json": "20c8a8d61ffdd42af4bc9934dd6188974f03fa1f547601902ce2b0fa880e3e66",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400006-ordinary-black/replay.json.gz": "d34d46ed4140aba3b03271628db37b1fef2da9146e88a8137b9e12a2b7618bb4",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400006-ordinary-white/black.jsonl.gz": "7ab3c8ae0e1503fe43f4813bbc29b2718ff65f6bc37015cf78fc6135f09a4934",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400006-ordinary-white/spec.json": "01fdd2fb9c82264039d477c9128ecf9b1cf92a974d1e90548378e17059759182",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400006-ordinary-white/replay.json.gz": "ec3d6f44d59319c2f720619b7204db56fd9236476b2c070492c4fabb69a358c3",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400007-ordinary-black/white.jsonl.gz": "bf7dcc24291f123566c6f83fb055e456f3695ff90dff8f45caeee66a328b905b",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400007-ordinary-black/spec.json": "89f5948584b268f2ecfd03a0023bd3f645b05e5d78dc4d1d56f56cd6d57538d2",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400007-ordinary-black/replay.json.gz": "dbb4c058aeed3253370b4c700a3b44bd364a62819b999e77d6848a5da233e7e0",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400007-ordinary-white/black.jsonl.gz": "d007a7115b40fe3dafcf8a677d3ee09e813b526d566f39801b6e0ba5edb38b57",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400007-ordinary-white/spec.json": "2b41fec0416ef3876851756f49116a8bb205a5ea2a895e821f560f612fd184e8",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400007-ordinary-white/replay.json.gz": "c856c6b82a0cd92eea042b69e5a2c7a5af900e8cfc45ef028932529cafa688ca",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400008-ordinary-black/white.jsonl.gz": "c328161479d4a058ccd24a9509c337ad482b4c23eb30806d0d349580699970ca",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400008-ordinary-black/spec.json": "4ffb1a47ce3fe87e52cce66860bdbf1185c435aac3ba4f477009e82d1dfe48c4",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400008-ordinary-black/replay.json.gz": "114edb14e090c55a7938c1948ae42d7ec0ff400c38deb0a239a0856675e0e0ba",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400008-ordinary-white/black.jsonl.gz": "d0b4417af849dbcd05e8d89b8fb4d3b970c7de07337269ebde3e475cf3b60eb8",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400008-ordinary-white/spec.json": "b755725219ff978d0671eabbcf3dc01ff2ec9fca027b4a82be33a5a09e2754f0",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400008-ordinary-white/replay.json.gz": "4913173b86de2a14e024c5e64db39f1c04e2930d1cec7e15bc8307e9e47c795e",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400009-ordinary-black/white.jsonl.gz": "c0a38a91e24318f4216894092ef6b1589ca0dcd05434f0e45e0a3e59f7af1796",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400009-ordinary-black/spec.json": "cb79d97c37ea96a91e50466601523fb74e8eae2ab29fe678cd5575d5497ada83",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400009-ordinary-black/replay.json.gz": "0907544e11262f44805a873ae881ed8b0615c5d0307c3ff7e146ff39d300d155",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400009-ordinary-white/black.jsonl.gz": "160764a27fc8416b2d6a7b50f8a5a890567c82f861eee8c75ee7f52e5c3775e4",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400009-ordinary-white/spec.json": "765694cbe939c23def7d686a4fd06748c25750572357f844a8969dd35af2980b",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400009-ordinary-white/replay.json.gz": "b9873b06a7cbf07a2593b71e788db37ef7e4ae14c9ca95bbb77327ec8affe60b",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400010-ordinary-black/white.jsonl.gz": "47723d3168bc65703988758ee11067650aa88bdc0761bb73bd197e49109de552",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400010-ordinary-black/spec.json": "88410ec694ab84bbaff9e930f0d6ef0b3b92be6a0348abac5db95803d83b45b5",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400010-ordinary-black/replay.json.gz": "3042f88aec7953cd969917271c79f569a6818f49dfb03b1bb32c3c1a4973f5f3",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400010-ordinary-white/black.jsonl.gz": "a6159465321332c25ae0b95b0826029b7fc47937b4274e8e7f2592d9969a8f1d",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400010-ordinary-white/spec.json": "359043886b5a52774d01dfe5f17ea884c1e6eea4aeeafde40b06c3c0b32fdb3e",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400010-ordinary-white/replay.json.gz": "c6548f2ad9ce534f5db5749515ed9b6b9f700d7e470ea7afdcf8e911cac57496",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400011-ordinary-black/white.jsonl.gz": "777d3d846824b5fed90c07d610649dd94c586f9eb4dc5d3bcec67e9b25ec3b7c",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400011-ordinary-black/spec.json": "cc146488a17d3a79f83ee521c7d9c72d486a05c13ecdd1c209912accb080d0f1",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400011-ordinary-black/replay.json.gz": "12e2ad0aab1018242dbdd9637f5257d88dfaa88fdb554d3fb56f157fe8c30dba",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400011-ordinary-white/black.jsonl.gz": "d4deefce90e346af1b806a527be42f09aa913fe20c8a3134eb42989655a93893",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400011-ordinary-white/spec.json": "0f0df0baf4c081ebf7f037b2960422a489f5826b4d25f6f56f4fc060063a3874",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400011-ordinary-white/replay.json.gz": "6f7976c2db5b66163e6b144f4a9e3523a7c16816e1291e71eb97da13dfeb8f62",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400012-ordinary-black/white.jsonl.gz": "e1ed9cea01416f44879f0c4f98b73fcaad51b6f8259e63643b618250029dd617",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400012-ordinary-black/spec.json": "e0974fd5d918777b85754f3f15d98099aa952e0f87e11acf7e74b9e412d83162",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400012-ordinary-black/replay.json.gz": "ee67e9083d01bad73792b18677b94c1e628024669d734ac1090e70b9ca67674d",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400012-ordinary-white/black.jsonl.gz": "b0625d1a028e27227428db64d86c24c9a482e806c3076c9ee96442bab4df6046",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400012-ordinary-white/spec.json": "72d6d8ab5585e9547875a4f8332f41fb93cfe1cf5f8d8f6430b20b71e5d0fa03",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400012-ordinary-white/replay.json.gz": "6034773417732fa2519ac6534b85d172de99c4495b8951136d0b7f74d00aceea",
+    "benchmarks/v7_target_structure/carry_defense.py": "5c76058de40c301b0e156c525b73dc908c822d596653b97c43c771d2369cd8c2",
+    "results/local-v7-hidden-attack-response-roots-2026-11-27.json": "3e3b3d99979c1584053289d3e8473ddc015a4901b1048298a0e045798b226501",
+    "benchmarks/plans/local-v7-black-queen-root-probe-2026-11-27-v1.json": "e05179e4877a2a7feab879786677d7992f2a43a207f401f43423b64ff7b5e31e",
+    "benchmarks/v7_alias_attack/local_check.py": "736ec31f90045eb503e7dc39c6b5c8fdd1ee6bbe8730c80e1299ea0efe895b7c"
+  },
+  "cases": [
+    {
+      "game": "v7-3200400003-ordinary-black",
+      "ply": 74,
+      "played": "f6e4",
+      "defense": "h2h8",
+      "winningAlternatives": [
+        "g3g1"
+      ],
+      "defender": "white",
+      "searched": true,
+      "closed": true,
+      "roots": 44,
+      "positions": 6388,
+      "fresh": 0,
+      "bank": 196.827218361
+    },
+    {
+      "game": "v7-3200400004-ordinary-black",
+      "ply": 108,
+      "played": "f7f6",
+      "defense": "h3g3",
+      "winningAlternatives": [
+        "f7c7",
+        "f7f2"
+      ],
+      "defender": "white",
+      "searched": true,
+      "closed": false,
+      "roots": 36,
+      "positions": 12,
+      "fresh": 0,
+      "bank": 84.744013373
+    },
+    {
+      "game": "v7-3200400004-ordinary-black",
+      "ply": 110,
+      "played": "f6f7",
+      "defense": "g3h3",
+      "winningAlternatives": [
+        "f6f1"
+      ],
+      "defender": "white",
+      "searched": true,
+      "closed": false,
+      "roots": 99,
+      "positions": 78,
+      "fresh": 0,
+      "bank": 85.52864413
+    },
+    {
+      "game": "v7-3200400004-ordinary-black",
+      "ply": 112,
+      "played": "f7f6",
+      "defense": "a4a5",
+      "winningAlternatives": [
+        "f7f1"
+      ],
+      "defender": "white",
+      "searched": true,
+      "closed": false,
+      "roots": 469,
+      "positions": 336,
+      "fresh": 0,
+      "bank": 85.939612584
+    },
+    {
+      "game": "v7-3200400004-ordinary-black",
+      "ply": 114,
+      "played": "f6f7",
+      "defense": "h3g3",
+      "winningAlternatives": [
+        "f6d6",
+        "f6f2"
+      ],
+      "defender": "white",
+      "searched": true,
+      "closed": false,
+      "roots": 996,
+      "positions": 174,
+      "fresh": 0,
+      "bank": 85.502913412
+    },
+    {
+      "game": "v7-3200400004-ordinary-black",
+      "ply": 118,
+      "played": "f7f6",
+      "defense": "g3h3",
+      "winningAlternatives": [
+        "f7f1"
+      ],
+      "defender": "white",
+      "searched": true,
+      "closed": false,
+      "roots": 1167,
+      "positions": 162,
+      "fresh": 0,
+      "bank": 86.634802677
+    },
+    {
+      "game": "v7-3200400004-ordinary-black",
+      "ply": 120,
+      "played": "f6f7",
+      "defense": "h3g3",
+      "winningAlternatives": [
+        "f6d6",
+        "f6f2"
+      ],
+      "defender": "white",
+      "searched": true,
+      "closed": false,
+      "roots": 3798,
+      "positions": 168,
+      "fresh": 0,
+      "bank": 87.191522077
+    },
+    {
+      "game": "v7-3200400004-ordinary-black",
+      "ply": 122,
+      "played": "f7f6",
+      "defense": "g3h3",
+      "winningAlternatives": [
+        "f7f1"
+      ],
+      "defender": "white",
+      "searched": true,
+      "closed": false,
+      "roots": 1235,
+      "positions": 162,
+      "fresh": 0,
+      "bank": 87.225970466
+    },
+    {
+      "game": "v7-3200400004-ordinary-black",
+      "ply": 124,
+      "played": "f6f7",
+      "defense": "h3g3",
+      "winningAlternatives": [
+        "f6d6",
+        "f6f2"
+      ],
+      "defender": "white",
+      "searched": true,
+      "closed": false,
+      "roots": 6144,
+      "positions": 168,
+      "fresh": 0,
+      "bank": 87.590467811
+    },
+    {
+      "game": "v7-3200400005-ordinary-white",
+      "ply": 63,
+      "played": "d1d6",
+      "defense": "g6g5",
+      "winningAlternatives": [
+        "d1d7",
+        "d8d7"
+      ],
+      "defender": "black",
+      "searched": true,
+      "closed": true,
+      "roots": 3451,
+      "positions": 17693,
+      "fresh": 0,
+      "bank": 198.87141503
+    },
+    {
+      "game": "v7-3200400005-ordinary-white",
+      "ply": 67,
+      "played": "b4d5",
+      "defense": "g6h6",
+      "winningAlternatives": [
+        "d8h8",
+        "e6c4",
+        "e6c8",
+        "e6d5",
+        "e6d7",
+        "e6g8"
+      ],
+      "defender": "black",
+      "searched": true,
+      "closed": true,
+      "roots": 1446,
+      "positions": 34792,
+      "fresh": 0,
+      "bank": 199.511294071
+    },
+    {
+      "game": "v7-3200400005-ordinary-white",
+      "ply": 69,
+      "played": "b3b4",
+      "defense": "h4h3",
+      "winningAlternatives": [
+        "d8h8",
+        "e6c8",
+        "e6d7",
+        "e6f5",
+        "e6f7",
+        "e6g8"
+      ],
+      "defender": "black",
+      "searched": true,
+      "closed": true,
+      "roots": 2036,
+      "positions": 551279,
+      "fresh": 0,
+      "bank": 199.367202736
+    },
+    {
+      "game": "v7-3200400006-ordinary-black",
+      "ply": 48,
+      "played": "a7a5",
+      "defense": "b3b4",
+      "winningAlternatives": [
+        "f5h4"
+      ],
+      "defender": "white",
+      "searched": true,
+      "closed": true,
+      "roots": 504,
+      "positions": 5257,
+      "fresh": 0,
+      "bank": 193.773900798
+    },
+    {
+      "game": "v7-3200400008-ordinary-white",
+      "ply": 65,
+      "played": "d1d2",
+      "defense": "f8f7",
+      "winningAlternatives": [
+        "d1d7"
+      ],
+      "defender": "black",
+      "searched": true,
+      "closed": true,
+      "roots": 1375,
+      "positions": 489487,
+      "fresh": 0,
+      "bank": 136.864891177
+    },
+    {
+      "game": "v7-3200400008-ordinary-white",
+      "ply": 67,
+      "played": "d2d3",
+      "defense": "e8d8",
+      "winningAlternatives": [
+        "d2d7"
+      ],
+      "defender": "black",
+      "searched": true,
+      "closed": true,
+      "roots": 3484,
+      "positions": 716546,
+      "fresh": 0,
+      "bank": 132.994114609
+    },
+    {
+      "game": "v7-3200400009-ordinary-white",
+      "ply": 107,
+      "played": "e3f3",
+      "defense": "f8e8",
+      "winningAlternatives": [
+        "c4d6"
+      ],
+      "defender": "black",
+      "searched": true,
+      "closed": true,
+      "roots": 12024,
+      "positions": 262144,
+      "fresh": 0,
+      "bank": 94.928672379
+    },
+    {
+      "game": "v7-3200400011-ordinary-black",
+      "ply": 62,
+      "played": "h7h5",
+      "defense": "h3h4",
+      "winningAlternatives": [
+        "g5c1"
+      ],
+      "defender": "white",
+      "searched": true,
+      "closed": true,
+      "roots": 979,
+      "positions": 13547,
+      "fresh": 0,
+      "bank": 167.735884033
+    },
+    {
+      "game": "v7-3200400012-ordinary-black",
+      "ply": 86,
+      "played": "h7g6",
+      "defense": "f3e4",
+      "winningAlternatives": [
+        "c4d2"
+      ],
+      "defender": "white",
+      "searched": true,
+      "closed": false,
+      "roots": 444,
+      "positions": 386,
+      "fresh": 0,
+      "bank": 195.492341723
+    },
+    {
+      "game": "v7-3200400012-ordinary-black",
+      "ply": 88,
+      "played": "g6f7",
+      "defense": "e2d4",
+      "winningAlternatives": [
+        "c4d2"
+      ],
+      "defender": "white",
+      "searched": true,
+      "closed": true,
+      "roots": 609,
+      "positions": 1466,
+      "fresh": 0,
+      "bank": 195.715369264
+    },
+    {
+      "game": "v7-3200400012-ordinary-black",
+      "ply": 128,
+      "played": "g1g4",
+      "defense": "c4b5",
+      "winningAlternatives": [
+        "g1b6",
+        "g1f1",
+        "g1g5"
+      ],
+      "defender": "white",
+      "searched": true,
+      "closed": true,
+      "roots": 159,
+      "positions": 359,
+      "fresh": 0,
+      "bank": 209.390442157
+    }
+  ],
+  "seed": 3492900137,
+  "bootstrapSeed": 3493900137,
+  "clock": "Historical own bank as input. Offline four deterministic search rounds with the same settle passes in both arms and 180 seconds wall safety per update. Serial paired workers on the Mac under the shared compute slot. Log actual expansions. This reconstructs a fresh fixed-work defender, not its historical timed tree.",
+  "design": "Use all 20 previously identified hindsight opportunities in eight Linux games. Freeze the first lexical winning alternative at each origin. Replay the defending private transcript including actual own actions twice at one fresh paired seed per origin. On the final decision only, count distinct carried on-history boards instead of paths toward the ordinary root target. Keep the native sampler, all carried paths, weights, rounds, beliefs and evaluations. Verify the same pre-decision trace, incoming path and distinct counts, and both branches giving the defender identical private observations and legal actions. Once moves are sealed grade each against both the historical attacking move and its hidden alternative.",
+  "gate": "Use the change in immediate king-loss excess (hidden minus original) between ordinary and distinct. Positive means the correction removes susceptibility specific to the hidden move. Include inactive and mutually unavailable cases as zero. Equal weight each origin within each source game and each game across the eight. Require changed admission on at least four origins, at least three net removed excess losses across all origins and a strictly positive lower 95% game-cluster bootstrap bound. Any operational error or one-sided missing search stops for review. A pass motivates a playable attacker and fresh full-game test. This selected panel cannot estimate points or incidence."
+}

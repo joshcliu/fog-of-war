@@ -1,0 +1,39 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-07",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-lb",
+ "arms": {
+  "OFF": {
+   "env": {}
+  },
+  "LB50": {
+   "env": {
+    "FOW_LEAF_BLIND": "0.5"
+   }
+  },
+  "LB100": {
+   "env": {
+    "FOW_LEAF_BLIND": "1"
+   }
+  }
+ },
+ "pairsPerArm": 100,
+ "rationale": "Second yardstick for the leaf charge of arena-route-v12-spar-blind-2026-12-07-v1, registered after the deep check was read on both: against the sparring opponent, which is told the board, it scored +1.3 [-5.8, +8.5]; against release/v12-def, which plays in the fog, -16.0 [-24.0, -7.8], with king steps onto unseen attackers at 4.3% against 2.2%. A rule that plays as if both sides saw everything costs nothing against an opponent that does see everything and a great deal against one that does not, so the sparring opponent alone cannot clear a change, and a change that makes the search more aware of the fog (this one) should be read against a fog-bound opponent too. Greek Gift's talk has a fog correction of the leaf value at +27 Elo at 0.5 s a move and -3 at 2 s. On the turn bench the charge at 0.25 changed our choices no more than a second search does, so this study takes the two larger doses: 0.5, also in the sparring study, and 1 (an unseen check after the reply counts as a lost game), the upper end, to see the direction.",
+ "intervention": "Candidate release/v12-lb (worker fast77 = fast76 plus fast_eval/leaf_blind_install.py; rc9's settings, opening lines off, no-repeat rule off; zip sha256 1b05cef9...ee29). Arm OFF: nothing set (plays as v12-def). Arms LB50 and LB100: FOW_LEAF_BLIND=0.5 and 1. When the opponent's node is expanded, every reply after which our king is attacked only by men standing on squares we do not see has its value, read from our side, moved that share of the way to a lost game (value - d * (1 + value), not below -0.999); terminal positions are untouched.",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena. Runner: src/runner.py.",
+ "id": "arena-route-v12-blind-def-2026-12-07-v1",
+ "question": "Against an opponent that plays in the fog as the arena's teams do (release/v12-def), does a charge inside the search for replies that attack our king from a square we cannot see gain points, and in which direction does a larger charge move them?",
+ "opponent": "release/v12-def: v12-rc9's files with FOW_OPENING_LINES=0 by default. The opponent of criterion 1 of TOP5_GOAL.md (65% with the lines off).",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "firstSeed": 2916000001,
+ "stoppingRule": "Play all 600 games; arms interleaved by pair. Stop for review on any worker failure or forfeit.",
+ "reading": "Per arm: points with a paired bootstrap interval, failures, lowest and median final clock, draws. Each arm minus OFF on shared seeds (study_pairs.py). From the games (study_sides.py): unseen king attacks faced a game and the share survived, king steps onto mines, and how the lost games ended.",
+ "selection": "Read with the sparring study. The leaf charge goes into the next release candidate (rc11's settings plus the arm) only at a dose that is +5 or more over OFF here with a paired interval clear of zero and not below -3 with a clear interval against the sparring opponent, or +8 or more with a clear interval against the sparring opponent and not below -3 with a clear interval here; LB50 is the one dose in both. An arm below -3 with a clear interval on either is not shipped. Anything else: closed, with the dose-response written down. No final clock under 10 s and no failure in any case.",
+ "limits": "The opponent is our own search and attacks a king from the fog less than half as often as the arena's top teams (0.57 unseen attacks faced a game against 1.2 to 1.4 from the sparring opponent and about as many from Greek Gift). 200 games an arm resolve about eight points either way. The host is shared; both bots of a game share a lane."
+}

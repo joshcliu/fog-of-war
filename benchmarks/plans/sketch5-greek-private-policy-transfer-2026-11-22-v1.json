@@ -1,0 +1,39 @@
+{
+  "hashes": {
+    "benchmarks/greek_gift_model/adapt_policy_protocol.json": "cfb09513db9a2c3eac6e18992bc6907811d5a520cf5b5670070144c62066000e",
+    "benchmarks/greek_gift_model/register_transfer.py": "effac03eeb41eaf117fc46ff52ae0633d14ec77549891a2b9a282c70828883f3",
+    "benchmarks/greek_gift_model/transfer_data.py": "0191833f1a0df4ddfe317e507a26abe895b1bfc985ff03b8a34cfa01cfa4b252",
+    "benchmarks/greek_gift_model/transfer_fit.py": "3c65edee6dc07b982c8fc313777caabdd00dad90ec690e3175eda3fa76060455",
+    "benchmarks/plans/sketch5-public-prior-foundation-2026-11-12-v2.json": "e2ec7827e061fc35639ac3d273f5e3c955d727ee1bbe654df4c3bafbf4922e14",
+    "benchmarks/public_policy/learning_data.py": "841c33f58548c1939b2444981b4eadd215af433e82dede768eb52a21c538742c",
+    "benchmarks/public_policy/learning_fit.py": "e80beea1f6ed8cc5138fa07bc5bb99c9c16cad6fa42ef2f5db6fcc40033b397f",
+    "benchmarks/public_policy/learning_metrics.py": "752e248c99d562ced4fcf644eea9f1d1e81c7ddaa00e49d125d95cc767f3d379",
+    "benchmarks/public_policy/learning_model.py": "cfb2fd1a5d86e86c7a0df9899f6680993473f93f70c070d720645fed5f8441a2",
+    "results/greek-gift-private-policy-transfer-input-2026-11-22-v1/data.json": "4daa716c43c2db642a87e2f01ff5f4db5927c996677d69fe3f29e17e27c53262",
+    "results/greek-gift-private-policy-transfer-input-2026-11-22-v1/evaluation.jsonl": "baf529f9efdb06f22b717690145280d03a780f6fc9b6392c15b3e85b69118c82",
+    "results/greek-gift-private-policy-transfer-input-2026-11-22-v1/field.jsonl": "7a4633bf6f69b72ca5e4ba8cbdd55a68e364a37ae90c8ffd3af8397c1de4d898",
+    "results/greek-gift-private-policy-transfer-input-2026-11-22-v1/greek.jsonl": "26311a34f8cb33f5ad014f1ced3710274807c76af6f712531113b0b4c4313f58",
+    "scripts/remote_compute.py": "b8fb00a3e65d39467a48567b60265a03003b919e752de4120ce5ea42af59ed07",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c"
+  },
+  "id": "sketch5-greek-private-policy-transfer-2026-11-22-v1",
+  "input": "results/greek-gift-private-policy-transfer-input-2026-11-22-v1",
+  "models": [
+    {
+      "path": "results/sketch5-public-policy-model-2026-11-12-v1/current-95110001/epoch-36.pt",
+      "seed": 95110001,
+      "sha256": "9f8d82607d6be464f19a183c181adc70f5c3282a5aa1a501e61ed625c59f763b"
+    },
+    {
+      "path": "results/sketch5-public-policy-model-2026-11-12-v1/current-95110002/epoch-38.pt",
+      "seed": 95110002,
+      "sha256": "19beb90e8c53f7b751e4752c04c8edc2afe8d63f2dd40685cd4e1caa296827a1"
+    }
+  ],
+  "output": "results/sketch5-greek-private-policy-transfer-2026-11-22-v1",
+  "remoteHashes": {
+    "results/sketch5-public-policy-model-2026-11-12-v1/current-95110001/epoch-36.pt": "9f8d82607d6be464f19a183c181adc70f5c3282a5aa1a501e61ed625c59f763b",
+    "results/sketch5-public-policy-model-2026-11-12-v1/current-95110002/epoch-38.pt": "19beb90e8c53f7b751e4752c04c8edc2afe8d63f2dd40685cd4e1caa296827a1"
+  },
+  "resources": "One 8-GiB-capped GPU under the existing 32-GiB aggregate RSS supervisor; reuse the same encoded training set for both seeds before switching seats. Four equal-update fits."
+}

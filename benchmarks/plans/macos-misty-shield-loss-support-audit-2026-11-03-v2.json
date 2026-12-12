@@ -1,0 +1,33 @@
+{
+  "id": "macos-misty-shield-loss-support-audit-2026-11-03-v2",
+  "createdAt": "2026-11-03T23:30:58.883168+00:00",
+  "manifest": "results/macos-misty-descendant-diagnostic-2026-11-03-v1/runtime-manifest.json",
+  "output": "results/macos-misty-shield-loss-support-audit-2026-11-03-v2",
+  "replay": "results/macos-misty-fallback-live-2026-11-03-v1/shield-black/1801001-black.json",
+  "metrics": "results/macos-misty-fallback-live-2026-11-03-v1/shield-black/1801001-black-metrics.jsonl",
+  "plies": [
+    95,
+    97
+  ],
+  "color": "black",
+  "analysisSeconds": 30,
+  "wallSeconds": 90,
+  "hashes": {
+    "benchmarks/misty_fallback_knowledge/support_audit.py": "7caf7b71941698251c91dd629a52dd63d5d056d035d2ac82f83e1bbd439de6ce",
+    "benchmarks/misty_reachability/local.py": "89323368335bcf1273c0fe13c4d4cb6ad5764d7531ff2c4b84d068245634d58d",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/misty_descendant_search/macos_diagnostic.py": "69b2d61e50c09d3a556eb3a8852974c29694e9e6844259dfcd9f778e76a212e3",
+    "benchmarks/misty_belief_rules_audit/redundancy.py": "05151381aa1aeba467439b9c94cc7bf37fccd82c27705cd4daae03b5ec776e15",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "results/macos-misty-fallback-live-2026-11-03-v1/shield-black/1801001-black.json": "9de15578fcea64ad729079d2c69e12c1950fde1fb7fdedbfa68eea718e2573e4",
+    "results/macos-misty-fallback-live-2026-11-03-v1/shield-black/1801001-black-metrics.jsonl": "1c1606ac41c65cd98e899e396ef5ff8746c6ab16213e47d21e08afd3f06eb7be",
+    "results/macos-misty-descendant-diagnostic-2026-11-03-v1/runtime-manifest.json": "cfdcdcf4e14702cfb031c75cd703acd563222b5e58f831b830739314eb7a13b2"
+  },
+  "hypothesis": "Determine whether the shield loss at ply97 lost actual support or selected an exposed action despite retaining the actual state.",
+  "method": "Propagate all22 logged complete roots at95 through own recorded move and both own observations; enumerate every opponent move with the official referee. Freeze states and all action risk counts before inspecting truth.",
+  "resources": "Sequential local compute lock, nice10, 6GiB process-tree RSS watchdog; no engine, training, new games or policy.",
+  "selectionRule": "No candidate selection. Reconstruction is corroborated only if endpoint cardinality, every logged endpoint root and every recorded risk count match; otherwise inconclusive. Truth is post-decision audit only.",
+  "stoppingRule": "One deterministic exhaustive pass; no seeds, sampling, rerolls or parameters. Integrity error preserves failure; table mismatch forbids causal support claims.",
+  "strengthEvidence": false,
+  "amendment": "V1 child never executed: macOS sandbox denied nice/setpriority. Preserve failed output; V2 runs the identical deterministic audit with authorized process controls outside sandbox. No policy, input, budget or criterion change; no stochastic seeds."
+}

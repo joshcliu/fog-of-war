@@ -1,0 +1,24 @@
+# Finding the enemy king with a move
+
+Fogitos King Information RC1 compares the submitted bot’s selected move with its highest-valued eligible alternative. Both must have zero immediate king exposure on the completed native scan, and the alternative must lie within 0.10 native utility of the chosen move. For up to 32 private search roots it computes the mover’s next observation after each move and the remaining uncertainty about the enemy king square conditional on that observation. Once per game from ply 24, it can select the alternative if it gains at least a quarter bit. The package reserves at most 50 ms and retains the native decision if the comparison runs out of time. [Controller](../benchmarks/king_information/controller.py) · [Research package](../dist/fogitos-king-information-rc1.zip)
+
+The frozen Linux archive SHA-256 is `2c90debd884e7590bf6b75447b75d22b3be7e3d608d69e79719deb9ab63575d8`. Its parent SHA-256 is `55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d`, the local v5 release deployed as arena v4. The official November 14 snapshot put Fogitos at rank 25 of 39 rated teams, 1616.79, with fifth place at 1981.03. [Build](../benchmarks/king_information/package.py) · [Leaderboard receipt](../results/arena-leaderboard-check-20261114T224926/receipt.json)
+
+## Information and points
+
+In a separate archived experiment on 68 moves proposed by a public-game policy, a model including this feature changed zero of 17 validation choices. The fixed entropy rule changed one and lost a little value against both opponents. The reserved test scores were left unopened. The native alternative gave far more opportunities. Among 72 different frozen-release games it produced 67 unique qualifying private decisions covering all 36 seed/opponent families. [Archived comparison and native supply](../results/local-king-information-2026-11-14-v1/result.json)
+
+A separate diagnostic reconstructed the factual board after sealing each comparison. On 65 qualifying histories in a distinct 72-game cohort, the private next view after the alternative assigned greater probability to the true king square in 47 positions and less in 18, using the preregistered smoothing. The mean improvement was 0.59 bits, with a paired 95% interval of 0.19–1.04. Only four alternatives showed the enemy king directly. The development cohort gained 0.87 bits. These are immediate observation scores; the enemy may move before our next decision. [Calibration and counts](../results/local-king-information-calibration-2026-11-14-v1/result.json)
+
+Sketch5 played 128 intervention continuations from eight independent historical game families, four from each color. Both actions faced each of two policies, with the original clocks, two repeated seeds, the actual board and an alternate hidden last move indistinguishable to the acting player. The test forces exactly one move, then lets both bots play. All 128 branches finished, including 102 king-capturable endings and 26 repetitions. The independent reviewer replayed 9,113 legal plies with the original clocks and repetition history. Up to 32 parallel CPU lanes took 1,041 seconds. [Protocol](../benchmarks/plans/sketch5-king-information-returns-2026-11-14-v1.json) · [Replay audit](../results/sketch5-king-information-returns-2026-11-14-v1/independent-review.json)
+
+| Hidden world and opponent | Native move, points / 16 | Information move, points / 16 | Paired 95% interval for score gain |
+|---|---:|---:|---:|
+| Actual board, frozen Fogitos | 5.5 | 8.5 | −12.5 to +50.0 percentage points |
+| Actual board, Misty Resolve | 7.5 | 9 | −12.5 to +28.1 |
+| Alternate board, frozen Fogitos | 6 | 9.5 | −3.1 to +50.0 |
+| Alternate board, Misty Resolve | 8 | 9 | −21.9 to +31.3 |
+
+The gate required both actual-board lower bounds above zero and both alternate-board average gains at least zero. Both lower bounds include zero. The package remains experimental. At ply 36 of one factual White history, changing Ra1–e1 to Nf3–g5 reversed a loss into a win against frozen Fogitos in one repeat. Against Resolve on exactly that hidden board, another pair reversed a win into a loss. The tested positions do not establish general strength. [Stratified results and paired branch IDs](../results/sketch5-king-information-returns-2026-11-14-v1/king-information-review.json)
+
+Linux rebuilt the archive byte-for-byte, played its four normal moves in each protocol seat, and restored two late-game private histories. Replaying the archived native decision activated each switch and preserved both the pending own move and snapshot action. Expiry and once-only checks passed. Two fresh searches from the same private positions returned legal moves inside their allowances; neither fresh search activated the information override. [Linux qualification receipts](../results/sketch5-king-information-wire-2026-11-14-v1/qualification.json)

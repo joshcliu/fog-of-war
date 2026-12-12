@@ -1,0 +1,22 @@
+{
+  "id": "local-v7-visible-setup-replies-2026-11-27-v1",
+  "inputs": {
+    "benchmarks/v7_target_structure/divergent_setups.py": "25e12052a4ba16e77afd743fbd68e56f57fd113c7304f5c8e6a2a0cacecc9fd1",
+    "benchmarks/v7_target_structure/concealed_material.py": "b480ef7904f2b3a17885eafabec735af3a44f0e9d2eb1505f716f591a05ee524",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/v7_target_structure/twin_histories.py": "52dadf3a99498d437516178000af26fe5459e10de73486d060bd867a45ef1b29",
+    "results/local-v7-same-seed-private-history-reproducibility-2026-11-27.json": "4b6ddf3e2077b9d502bf2b9c1501a399f2e71bc0ac3137ea1cbdef3f6a87436a",
+    "dist/fogitos-v7-tactical32.zip": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258"
+  },
+  "train": [
+    "sketch5-v8-white-sighting-rc2-2026-11-24-v1",
+    "sketch5-v8-sighting-refinement-rc3-2026-11-25-v1"
+  ],
+  "assessment": "sketch5-v8-sighting-both-seats-2026-11-25-v2",
+  "bootstrapSeed": 371590001,
+  "release": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258",
+  "blocks": 300,
+  "question": "At the first naturally differing setup in matched timed v7 games, does seeing the changed board alter the reply? Can either setup punish a defense the target actually repeats?",
+  "method": "Read all 300 same-seed game pairs once. Use the first different post-opening move only. Both runs start this move on the same true board with the same preceding private histories and own moves. Include every pair, including pairs without two replies. Count common and changed defender observations separately, and report legal-menu agreement. On the final independent archive predict each of its two actual replies with its twin and compare to a simple modal reply from the other two archives, conditioned on opening type, defending color, turn and legality. Also count illegal twin predictions as errors. Resample seed pairs for the prediction difference; natural-start estimates are conditional on the same standard opening. At positions with different observations and exactly repeated replies, grade whether one setup yields an immediate king win or a net three material points more than the other via a clean piece capture, allowing the strongest immediate material counter. Check whether that setup had a legal defense which survives the king threat and holds the material gain below three. Preserve colors, terminal results, all misses and the two actual replies. Full states are postgame grades. Neither archive supplied a learned model.",
+  "gate": "The assessment must include at least 12 different-view pairs, a strictly positive seed-paired lower 95% bound for twin prediction over the independent frequency control, and at least three separate seeds where the repeated move actually allowed an avoidable tactical loss on only one branch. Passing justifies testing a private candidate generator against fresh v7 replies. This archive cannot estimate prospective strength."
+}

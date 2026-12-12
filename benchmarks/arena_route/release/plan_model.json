@@ -1,0 +1,58 @@
+{
+  "registeredAt": "2026-11-28",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "id": "arena-route-board-model-2026-11-28-v1",
+  "question": "Against submitted v9 (v9-rc3): does a fitted model of which compatible board is the true one, used to weight the search boards and to bring in the best-ranked boards from the rest of the belief, beat v9's weighting?",
+  "rationale": "Board logs from replays of other teams' arena histories (5,373 searches with the true board in the belief, 165 histories) show the true board is among the search boards in 94% of searches when at most 100 boards are compatible, 53% at 100 to 10,000 and 15% above 10,000, and that v9's prior gives it about 1.3 times an even share. A conditional logit over the whole belief, fitted on four fifths of the histories, gives the true board 4.9 times an even share on the held-out fifth (6.2 at 100 to 10,000, 18.5 above 10,000) and ranks it in the top 64 of the boards outside the search 53% of the time (8% at random). Its main term is the board's value for us (weight -13.0: a board better for us by 0.1 is about 3.7 times less likely), then undeveloped enemy pieces (-4.4) and an enemy king still at home (-2.1). In a what-if, multiplying the true board's weight by 10 scored 75% against v8 (14 games).",
+  "intervention": "Same package in every arm (release/v10-rc5: v9-rc3's settings on the newer worker); every arm reports the true board's weight without using it. base: the package defaults. model: the prior over search boards is 90% the fitted model and 10% even. scan: the same, and each move up to 20% of the search time values compatible boards outside the search (at most 4,000) and adds the 64 best-scored. scan2: the same with two independent searches sharing the move's time.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v10-rc5",
+  "arms": {
+    "base": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0"
+      }
+    },
+    "model": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_BOARD_MODEL": "0.5424,0.1293,-13.0404,-1.3597,0.1131,-0.4490,-0.5039,-4.3710,-2.1107,0.5028,1.0272",
+        "FOW_PRIOR_LIKE": "0.9",
+        "FOW_PRIOR_REACH": "0"
+      }
+    },
+    "scan": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_BOARD_MODEL": "0.5424,0.1293,-13.0404,-1.3597,0.1131,-0.4490,-0.5039,-4.3710,-2.1107,0.5028,1.0272",
+        "FOW_PRIOR_LIKE": "0.9",
+        "FOW_PRIOR_REACH": "0",
+        "FOW_SCAN_SHARE": "0.2"
+      }
+    },
+    "scan2": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_BOARD_MODEL": "0.5424,0.1293,-13.0404,-1.3597,0.1131,-0.4490,-0.5039,-4.3710,-2.1107,0.5028,1.0272",
+        "FOW_PRIOR_LIKE": "0.9",
+        "FOW_PRIOR_REACH": "0",
+        "FOW_SCAN_SHARE": "0.2",
+        "FOW_ENSEMBLE": "2"
+      }
+    }
+  },
+  "opponent": "Release candidate v9-rc3 as submitted (arena v9).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v9-rc3",
+  "pairsPerArm": 120,
+  "firstSeed": 2717400001,
+  "stoppingRule": "Play all 960 games; arms interleaved by pair.",
+  "reading": "Each arm against base on the same pairs with paired bootstrap intervals; share of searches with the true board among the search boards and its weight relative to an even share, by belief size; boards valued and added per search; set-up seconds; clocks, failures, peak memory; pawns lost to unseen capturers.",
+  "limits": "The opponent is our own bot, while the model was fitted on other teams' arena play; a model fitted to rational opponents may misjudge one that blunders.",
+  "selection": "The best arm becomes the v10 candidate if it beats base with an interval above zero; it is then confirmed on fresh seeds against v9-rc3 (target 65%), v8 and v7."
+}

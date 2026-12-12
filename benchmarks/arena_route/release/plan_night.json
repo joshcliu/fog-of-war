@@ -1,0 +1,48 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-11",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-mm",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc17",
+ "id": "arena-route-night-screen-2026-12-11-v1",
+ "opponent": "release/v12-rc17, the live arena build (v14), as packaged",
+ "arms": {
+  "MM30": {
+   "env": {
+    "FOW_MODEL_MIX": "0.3"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-mm"
+  },
+  "KL08": {
+   "env": {
+    "FOW_GADGET_KL": "0.08"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-mm"
+  },
+  "FV1": {
+   "env": {
+    "FOW_FOG_FORM": "1"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-mm"
+  },
+  "NL": {
+   "env": {
+    "FOW_OPENING_LINES": "0"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-mm"
+  }
+ },
+ "pairsPerArm": 100,
+ "firstSeed": 3018000001,
+ "question": "Does any of four changes add to the live build rc17?",
+ "rationale": "Registered 05:01 UTC on 2026-12-11 before any game. runs/mm (400 games) gave MM30 52.8% [46.2, 59.2] and MM15 46.8% against rc17, so no rc18. Arms, all rc17's settings on worker fast93: MM30 (the modelled opponent at 0.30 again, on fresh seeds); KL08 (FOW_GADGET_KL 0.08: the learned values are about half the engine's early, so 0.15 ties the opponent's choice between root positions about twice as tightly as it was set to); FV1 (the learned values with the fog terms, the better fit on 737 arena games, never played on fresh roots); NL (no scripted line as Black: rc17 plays 1...c5 in every Black game, a line chosen before the learned values).",
+ "resources": "Up to 62 lanes on Sketch5; speed rule (src/queue-night.sh).",
+ "stopping": "All 800 games. The host script stops for review if any of the first 12 games failed or the roots are not cold or no leaf is learned, and under the speed rule (under 1,100 expansions per search second over at least 20 games, six readings in a row).",
+ "reading": "First moves by arm and colour; the mechanism (cold roots, fogLeaves, modelNodes in MM30 only, clocks, memory); then scores against the live build by arm and colour with paired 95% intervals.",
+ "decision": "A screen only: the best arm of this run, if it scores 52% or more, goes to 300 fresh pairs against rc17 (release/plan_night2_ARM.json, seeds 3020000001 on). Nothing is packaged from this run alone."
+}

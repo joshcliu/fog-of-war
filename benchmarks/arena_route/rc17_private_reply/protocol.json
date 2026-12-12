@@ -1,0 +1,85 @@
+{
+  "id": "rc17-private-reply-20261201-v2",
+  "base": "v11-rc12c",
+  "baseSHA256": "e52e9c333c926f580224cb5f3aeebc6c40a16fb3120261575af5eca85b5497ad",
+  "opponentHashes": {
+    "v10-rc19": "66d5a0bff1896b72e1ae133add16dc5d975c4fcb5f8194386beae478d0fdf9d9",
+    "v9-rc3": "2087562aedde03aea2b7232d6a5176d5c13faa213bc4f23e7c61a8873efa2a56",
+    "v8-rc2": "8fee449a4e142900e64a89a330d42280c55298253c64438e41ca2d2c7d7c5f61"
+  },
+  "lanes": 40,
+  "opponentSeedOffset": 1000000,
+  "arms": {
+    "candidate": {},
+    "stock": {},
+    "v10control": {}
+  },
+  "question": "Can a limited, private-view historical reply policy inside the solver improve over the same unrestricted search? Does the locked candidate clear 60% against frozen v10?",
+  "change": "Both colors. At every genuine simulated opponent infoset with multiple actions, play 80% strategic CFR policy plus 20% frozen arena table scored on its own visible board and legal menu (no move-memory coefficients). Renormalize the top four model replies including ties. No restrictions on strategic replies. The mixture also applies to simulated reach and value. Root safety gadget, own policy, search clock and belief management keep RC12c settings.",
+  "diagnostics": "Synthetic best-response change, same-view hidden-square invariance on both seats, default-off parity for both colors, live telemetry on both, extracted ZIP, 16 safety games, no forfeits. No label from the actual referee board enters the policy.",
+  "safetyRule": "Count and stop on infrastructure, receipt, clock or forfeit failure; drain active games, never reroll. Same 180+2 clock, standard position, color reversal and role-fixed streams within each stage. 45+1 separate safety. Idle leased lanes only, four logical CPUs per lane and 8 GiB limit per game.",
+  "gate": "Complete the 200-game RC17 and 200-game RC12c screen vs v10; advance only at >=55% candidate points and >=3 percentage point matched advantage. No screening peeks for selection. Freeze the unchanged artifact. On 400 fresh games per arm require candidate >60% vs v10 and paired two-sided 95% score lower bound >50%. Report separately whether the lower bound itself exceeds 60%; only that supports a true rate above 60%. Require positive matched gain over stock. Winners proceed to transfer on shared seeds against v9 and v8 with submitted v10 as the concurrent reference; 200 games per arm/opponent, report each difference and paired interval separately, withhold recommendation for a credible regression. Independent replication needed before promotion. No auto-upload.",
+  "safety": {
+    "v10-rc19": {
+      "pairs": 4,
+      "firstSeed": 4088000001,
+      "arms": [
+        "candidate",
+        "stock"
+      ]
+    }
+  },
+  "screen": {
+    "v10-rc19": {
+      "pairs": 100,
+      "firstSeed": 4091000001,
+      "arms": [
+        "candidate",
+        "stock"
+      ]
+    }
+  },
+  "confirmation": {
+    "v10-rc19": {
+      "pairs": 200,
+      "firstSeed": 4094000001,
+      "arms": [
+        "candidate",
+        "stock"
+      ]
+    }
+  },
+  "transfer": {
+    "v9-rc3": {
+      "pairs": 100,
+      "firstSeed": 4097000001,
+      "arms": [
+        "candidate",
+        "v10control"
+      ]
+    },
+    "v8-rc2": {
+      "pairs": 100,
+      "firstSeed": 4100000001,
+      "arms": [
+        "candidate",
+        "v10control"
+      ]
+    }
+  },
+  "dependencySHA256": {
+    "runs/rc13-clock-validation-20261130-v1/run.py": "79b14c532d189cac648b0be65ef24d35bf5bbe3c11992db286276888f63e2103",
+    "runs/rc13-clock-validation-20261130-v1/capacity/capacity.py": "41dc05d77931113dcf0977fc4b45f5134dd8001df7e213c2c8b9d5b5b23a36c1",
+    "runs/rc13-clock-validation-20261130-v1/grade.py": "06c0e785578dbc06b103343224738ce0ff4303ffea6f9b1d5a5b51bedff320b2",
+    "runs/rc13-clock-validation-20261130-v1/clock_audit.py": "2e58da11dbadd2674a2fb6c75fd5c6f80feba48a13c8a9af1404b1ba1de819d6",
+    "runs/rc13-castling-leaf-repair-20261130-v1/lane_tools/field.py": "80a41197a99ae47f9d392f669c3bcf8358ee298f9f240fac6b985bff207789e2",
+    "runs/rc13-castling-leaf-repair-20261130-v1/lane_tools/trap_study.py": "a1b4199a3d33ff805a92e1988ca2106fe28f5220c18fdf9b5e2e45556ffed9ab",
+    "runs/rc12c-overnight-belief-20261201-v1/overnight.py": "77e81665eb4ef6ee3fbb084161e51b6218f73081d22e80810a89708377b51379",
+    "runs/rc12c-overnight-belief-20261201-v1/diagnostics.py": "e5ded4ed15abf638359c04b046ba9999b9c22b45941df03c794f5141c107c9c0",
+    "runs/rc12c-overnight-belief-20261201-v1/archived_recaptures.py": "5d8b0678d07375868552e8142643f21ad87928d8bef1af023556722c1c31d90d",
+    "runs/rc12c-overnight-belief-20261201-v1/score.py": "872bac2c414543d2bfc3e0bfc3aaef66089588696da1bfdc47fbeb8296ebb862",
+    "src/zip_check.py": "d973b8ced23bf7ba453352de4a1713e5aa516a0ed877910bd25a020a2a5857fd",
+    "runs/rc13-castling-leaf-repair-20261130-v1/parity.py": "086b1e6a7b243825a38fd19b798fa6d56e8537086ffff8e3f8f9860d5ce4ec9b"
+  },
+  "revision": "V1 candidate compiled; a fixture expected seeded pure regret matching to remain pure with all positive regrets zero. Stock PRM normalizes that case to uniform. V2 checks realized mixtures after that update and the following strict-preference update. No change to worker patch, packages, model share or strength gates. V1 played no games. V2 uses untouched seeds."
+}

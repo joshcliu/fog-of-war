@@ -1,0 +1,62 @@
+{
+  "id": "arena-route-early-lead-2026-11-28-v1",
+  "registeredAt": "2026-11-28",
+  "question": "Against the baseline v8-rc2, does spending much more clock on the first 25 moves produce an early material lead and more points, and which form works best: a fixed four seconds, the same with a solve-only finish, or thinking until the preferred move is stable with a six-second ceiling?",
+  "rationale": "Owner's central idea: win a material or positional lead early, even at a large cost in clock, because a lead needs little time to convert. Across about 2,500 fixed-search games the side three or more points up at ply 40 scored 91% (96% at ply 60), one or two up 66%, level 53%, three down 25%. In 213 four-second searches on the first 30 moves, the preferred move was settled only after the one-second mark in 31% of searches, after two seconds in 22% and after three in 13%, so a one-second search plays a different move in about a third of early positions. The earlier time study against v8 (arena-route-v8-baseline-time-2026-11-28-v1 and v1b) was stopped at about 95 games per arm when its logs showed the first release's 5 ms cap on the solver's stay-off time was throttling long searches: four seconds bought only 2.5 times the positions of one second. Its arms were within noise of each other (four-second early 56.0%, two seconds throughout 47.3%, base 52.5%).",
+  "intervention": "Same package in every arm (release/v8-rc7). Long-search arms lift the stay-off cap to 0.25 s, count set-up time against the limit, and guard the clock: a limit above one second is reduced to (bank - 60) / 12 seconds. early4 searches four seconds on own moves 1-25; early4tail spends the last quarter of each such search solving only; stable6 allows six seconds but stops growing once the preferred move has been unchanged for half the time so far (not before 1.5 s), then solves for a fifth of the elapsed time.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc7",
+  "arms": {
+    "t1": {
+      "env": {}
+    },
+    "early4": {
+      "env": {
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_CLOCK_RESERVE": "60",
+        "FOW_CLOCK_SHARE": "12",
+        "FOW_SEARCH_CAP_EARLY": "4",
+        "FOW_SEARCH_EARLY_TURNS": "25"
+      }
+    },
+    "early4tail": {
+      "env": {
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_CLOCK_RESERVE": "60",
+        "FOW_CLOCK_SHARE": "12",
+        "FOW_SEARCH_CAP_EARLY": "4",
+        "FOW_SEARCH_EARLY_TURNS": "25",
+        "FOW_SOLVE_TAIL": "0.25"
+      }
+    },
+    "stable6": {
+      "env": {
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_CLOCK_RESERVE": "60",
+        "FOW_CLOCK_SHARE": "12",
+        "FOW_SEARCH_CAP_EARLY": "6",
+        "FOW_SEARCH_EARLY_TURNS": "25",
+        "FOW_ADAPTIVE_BASE": "1.5",
+        "FOW_ADAPTIVE_HOLD": "0.5",
+        "FOW_SOLVE_TAIL": "0.2"
+      }
+    }
+  },
+  "opponent": "Release candidate v8-rc2, the package submitted as the arena checkpoint and the owner's baseline.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+  "pairsPerArm": 200,
+  "firstSeed": 2714100001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots, as in the arena, on Sketch5.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits and memory, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "stoppingRule": "Play all 1,600 games; arms interleaved by pair.",
+  "reading": "Compare each long-search arm with t1 on the same seed pairs, for points and for the candidate's material lead at plies 20, 30 and 40 and the share of games it is three or more points up at ply 40. t1 differs from the opponent only in the solver pause and should be near 50%. Report seconds per early move, positions expanded, the clock at ply 50 and at the end, deadline fallbacks and peak memory.",
+  "limits": "Sketch5 cores are faster than the arena's, so the same seconds buy more search here and the clock guard has more room than it will in the arena. Effects under about six points will not be resolved even at 400 games per arm."
+}

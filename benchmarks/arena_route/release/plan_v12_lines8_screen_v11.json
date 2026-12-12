@@ -1,0 +1,42 @@
+{
+ "registeredAt": "2026-12-06",
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-lines8",
+ "id": "arena-route-v12-lines8-screen-v11-2026-12-06-v1",
+ "question": "Do White lines that keep the queen on d2 until the pawns are exchanged (ql, qm) hold v12-rc8's score against submitted v11?",
+ "rationale": "release/v12-rc8's White line (qd: 2.Qd2, 3.Qe3, 4.c4, 5.cxd5) loses its king to ...d5, ...c6, ...Qa5, an order Magnus RLsen played in the arena (runs/v12lines4-against-gap: eleven White games of eleven lost at once at the time of writing). Shutting the diagonal with a piece on d2 before the c-pawn moves (lines qb and qn, runs/v12lines4-screen-v11, 407 of 600 games played at the time of writing) keeps the king but costs most of the line: White's games won at once fell from 67% (qd) to 15% (qb) and 29% (qn), because v11 plays ...e6 in answer to the pawn it sees on c4 (68 of rc8's 196 games had ...e6 at move four, right after 4.c4), and given a free move first it sets up with ...g6 and ...Bg7 instead (32 of 65 and 35 of 67 games). Lines ql and qm keep the visible pawn early and spend no extra move: the queen stays on d2, where it shuts the diagonal and sees a5, b4 and c3, until the pawns are exchanged on d5; then 5.Qe3, and if the king cannot be taken, 6.Bd2. ql: 2.Qd2 3.c4 4.cxd5 5.Qe3 6.Bd2. qm: 2.c4 3.Qd2 4.cxd5 5.Qe3 6.Bd2. No scripted move is played with the diagonal open and a queen possibly on it. What is given up against qd: the pawn on e6 is not seen before the exchange, and after ...exd5 the opponent has one move in which it may block the e-file by chance. release/v12-lines7 also sets FOW_LINE_GUARD=1 (a scripted move is proposed only while the squares our home pawns look at are seen empty: a knight on g4 against the queen on e3, a bishop on g5 behind which ...e6 would lose the queen; the veto reads the king's risk only). runs/v12lines7-screen-v11, the first screen of these lines, was stopped by me at 10:34 UTC after about 100 of 600 games and is not scored: reading the line again I found that 5.Qe3 was played without knowing what had retaken on d5, and a knight there (...Nf6xd5) takes the queen. In release/v12-lines8 the queen goes to e3 only if a black pawn was seen on e6 from our pawn on d5 before it was taken, and a man on e4 (a knight hitting the queen on d2) ends the line. One interim table of that run (95 rows, queen losses) had been looked at; no score of it was used.",
+ "intervention": "release/v12-lines8 (worker, engine, model, defence, veto and Black line of v12-rc8; FOW_LINE_GUARD=1). Arm QD: FOW_LINE_WHITE=qd and FOW_LINE_GUARD=0, which is v12-rc8's play. Arm QL: FOW_LINE_WHITE=ql. Arm QM: FOW_LINE_WHITE=qm.",
+ "arms": {
+  "QD": {
+   "env": {
+    "FOW_LINE_WHITE": "qd",
+    "FOW_LINE_GUARD": "0"
+   }
+  },
+  "QL": {
+   "env": {
+    "FOW_LINE_WHITE": "ql"
+   }
+  },
+  "QM": {
+   "env": {
+    "FOW_LINE_WHITE": "qm"
+   }
+  }
+ },
+ "opponent": "Submitted v11: release candidate v11-rc12c.",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc12c",
+ "pairsPerArm": 100,
+ "firstSeed": 2866000001,
+ "stoppingRule": "Play all 600 games; arms interleaved by pair. Stop for review on any worker failure or forfeit by the candidate.",
+ "reading": "Per arm: points with a paired bootstrap interval, W-D-L, failures; QL minus QD and QM minus QD on shared seeds (study_pairs.py); analysis/lines_report.py: games won at once and lost at once (king capture within 16 plies) by colour and line, and where the White line went (pawn taken on c4, who retook on d5, Black's move after 5.Qe3); analysis/line_veto_report.py; analysis/early_queen.py.",
+ "selection": "A screen, not a confirmation. The arm of QL and QM with the higher score becomes the White line of v12-rc9 (within one point of each other: QL, whose first two moves are those of the tested qd), provided 70% is not above its 95% interval. If 70% is above both intervals no candidate is built from this screen. Whatever is chosen is then played over 400 registered games against v11 on fresh seeds, with the checks against v10, v9 and v8 and the three test opponents; this screen is not pooled into them. Arm QD is the reference.",
+ "limits": "200 games an arm resolve about seven points either way, and only the 100 White games of an arm differ between arms. The opponent is our own previous build; the cost of the extra move against other teams is not measured here."
+}

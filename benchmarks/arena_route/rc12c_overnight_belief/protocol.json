@@ -1,0 +1,82 @@
+{
+  "id": "rc12c-overnight-belief-20261201-v1",
+  "base": "v11-rc12c",
+  "candidateSHA256": "e52e9c333c926f580224cb5f3aeebc6c40a16fb3120261575af5eca85b5497ad",
+  "opponentHashes": {
+    "v10-rc19": "66d5a0bff1896b72e1ae133add16dc5d975c4fcb5f8194386beae478d0fdf9d9",
+    "v9-rc3": "2087562aedde03aea2b7232d6a5176d5c13faa213bc4f23e7c61a8873efa2a56",
+    "v8-rc2": "8fee449a4e142900e64a89a330d42280c55298253c64438e41ca2d2c7d7c5f61"
+  },
+  "lanes": 28,
+  "opponentSeedOffset": 1000000,
+  "arms": {
+    "stock": {},
+    "diverse": {
+      "FOW_WEIGHT_TOP": "32"
+    },
+    "softer": {
+      "FOW_ENGINE_TERMS": "1.408,-3.974,0.016,0.179"
+    },
+    "both": {
+      "FOW_WEIGHT_TOP": "32",
+      "FOW_ENGINE_TERMS": "1.408,-3.974,0.016,0.179"
+    }
+  },
+  "safety": {
+    "v10-rc19": {
+      "pairs": 4,
+      "firstSeed": 3990000001,
+      "arms": [
+        "stock",
+        "diverse",
+        "softer",
+        "both"
+      ]
+    }
+  },
+  "panels": {
+    "v10-rc19": {
+      "pairs": 128,
+      "firstSeed": 3993000001,
+      "arms": [
+        "stock",
+        "diverse",
+        "softer",
+        "both"
+      ]
+    },
+    "v9-rc3": {
+      "pairs": 64,
+      "firstSeed": 3996000001,
+      "arms": [
+        "stock",
+        "diverse",
+        "softer",
+        "both"
+      ]
+    },
+    "v8-rc2": {
+      "pairs": 64,
+      "firstSeed": 3999000001,
+      "arms": [
+        "stock",
+        "diverse",
+        "softer",
+        "both"
+      ]
+    }
+  },
+  "dependencySHA256": {
+    "rc13-clock-validation-20261130-v1/run.py": "79b14c532d189cac648b0be65ef24d35bf5bbe3c11992db286276888f63e2103",
+    "rc13-clock-validation-20261130-v1/capacity/capacity.py": "41dc05d77931113dcf0977fc4b45f5134dd8001df7e213c2c8b9d5b5b23a36c1",
+    "rc13-clock-validation-20261130-v1/grade.py": "06c0e785578dbc06b103343224738ce0ff4303ffea6f9b1d5a5b51bedff320b2",
+    "rc13-clock-validation-20261130-v1/clock_audit.py": "2e58da11dbadd2674a2fb6c75fd5c6f80feba48a13c8a9af1404b1ba1de819d6",
+    "rc13-castling-leaf-repair-20261130-v1/lane_tools/field.py": "80a41197a99ae47f9d392f669c3bcf8358ee298f9f240fac6b985bff207789e2",
+    "rc13-castling-leaf-repair-20261130-v1/lane_tools/trap_study.py": "a1b4199a3d33ff805a92e1988ca2106fe28f5220c18fdf9b5e2e45556ffed9ab"
+  },
+  "hypothesis": "RC12c lost material after hidden recaptures in 30/200 prior v10 games. Surprising moves may be downweighted at belief update, and their positions may rarely reach search even if retained. Compare these two mechanisms independently and together. Capture-review RC15 has its own fixed protocol and is excluded here.",
+  "interventions": "In all arms keep the frozen RC12c executable, ordinary clock, up to 256 carried roots and 128 requested fresh weighted boards. Stock guarantees the heaviest 96 and uses weighted priority sampling for 32. Diverse guarantees 32 and samples the remaining 96. Softer halves only the four Stockfish terms in the opponent-move logits, retaining the learned move table, book, cap, carry and root settings. Both combines the two. Neither arm adds seconds or roots. Start from the regular initial position with fresh paired policy seeds, preserve each role seed across colors and arms. Interleave and randomize arm order within seat blocks.",
+  "budget": "32 safety games at 45+1 then 2048 at 180+2. Use up to 28 leased two-core/four-thread lanes with availability and memory checks. Recent matched controls took a mean 458/439/309 seconds vs v10/v9/v8. Roughly 8.4 full-lane hours plus safety, admission and tail, no wall-time cutoff. Complete the fixed panel if clean, regardless of interim scores. Never modify other jobs or rerun slots.",
+  "diagnostics": "Verify both seat settings, package hashes, seeds, clocks, outcomes and replay hashes; count expensive hidden recaptures after the next own reply by player-private visibility, plus plies, final clocks, incidents with true board absent from sampled roots when tracing supports it. Referee truth only for postgame labels. Report all color splits, net points and seed-paired uncertainty.",
+  "decision": "Registration is an exploratory high-powered screen. Equal-average main effects and interaction of the 2x2 are reported. For each challenger vs stock, compute matched color-pair differences and independent panel-stratified bootstrap, weighting 50/25/25. Use lower 0.05/3 one-sided bootstrap quantile for the three comparisons. Advance at most one to a new independent confirmation only if adjusted weighted gain lower bound >0, raw v10 points >=60%, positive v10 difference, losses of no more than 5pp against each older build, zero forfeits/errors on both sides and minimum candidate final bank >=10 seconds. Tie by highest weighted gain then less intervention. Failed gates keep the existing checkpoint. Stop new admissions on infrastructure/provenance/clock failure, count failures, drain in-flight games. Record causal limitations of private-coverage diagnostics. No submission."
+}

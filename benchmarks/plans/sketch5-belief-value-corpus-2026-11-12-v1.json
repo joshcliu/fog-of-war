@@ -1,0 +1,3317 @@
+{
+  "id": "sketch5-belief-value-corpus-2026-11-12-v1",
+  "status": "registered",
+  "runner": "benchmarks/belief_value/study.py",
+  "output": "results/sketch5-belief-value-corpus-2026-11-12-v1",
+  "python": ".build/misty-system-allocator-v1/venv/bin/python",
+  "payload": "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated",
+  "protocol": "docs/belief-value-corpus-protocol-2026-11-12-v1.md",
+  "resources": {
+    "maximumWorkers": 32,
+    "physicalCoresPerLane": 2,
+    "logicalCpusPerLane": 4,
+    "gpus": 0,
+    "reserveGiB": 32,
+    "gameMemoryAdmissionGiB": 12,
+    "processAddressSpaceGiB": 6,
+    "startupSlots": 2
+  },
+  "qualificationSeconds": 900,
+  "gameSeconds": 2400,
+  "maximumAbsolutePly": 256,
+  "smokeMaxPlies": 32,
+  "baseSeconds": 180.0,
+  "incrementSeconds": 2.0,
+  "bots": {
+    "incumbent": {
+      "label": "Frozen Linux Adaptive",
+      "root": "results/sketch5-2026-10-25/incumbent",
+      "flags": [
+        "--mode",
+        "research",
+        "--seconds",
+        "1",
+        "--worlds",
+        "256",
+        "--capacity",
+        "1000000",
+        "--retained-worlds",
+        "4096",
+        "--recovery-checkpoints",
+        "0"
+      ],
+      "unchanged": true
+    },
+    "auxiliary": {
+      "label": "Frozen auxiliary recovery (58/100)",
+      "root": "results/sketch5-aux-recovery-2026-10-27/candidate",
+      "flags": [
+        "--mode",
+        "research",
+        "--seconds",
+        "1",
+        "--worlds",
+        "4096",
+        "--capacity",
+        "1000000",
+        "--retained-worlds",
+        "4096",
+        "--recovery-checkpoints",
+        "0",
+        "--budget-model",
+        "--model-particles",
+        "4096",
+        "--model-cap",
+        "0.25",
+        "--aux-recovery"
+      ],
+      "binarySha256": "d8145559334a01c942b0bfe1d49e7b3b40608e0ba1be16c3adc893206f60140f",
+      "unchanged": true,
+      "note": "4096 modeled particles and clock-scaled up-to4096 roots, original one-second search-loop ceiling. Not the upward adaptive-time or later anytime variant."
+    }
+  },
+  "qualification": [
+    {
+      "id": "pair01-white",
+      "side": "white",
+      "replay": "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-01-white/game/replay.json",
+      "ply": 24,
+      "seed": 90100001
+    },
+    {
+      "id": "pair01-black",
+      "side": "black",
+      "replay": "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-01-black/game/replay.json",
+      "ply": 25,
+      "seed": 90100002
+    },
+    {
+      "id": "pair02-white",
+      "side": "white",
+      "replay": "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-02-white/game/replay.json",
+      "ply": 24,
+      "seed": 90100003
+    },
+    {
+      "id": "pair02-black",
+      "side": "black",
+      "replay": "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-02-black/game/replay.json",
+      "ply": 25,
+      "seed": 90100004
+    },
+    {
+      "id": "pair03-white",
+      "side": "white",
+      "replay": "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-03-white/game/replay.json",
+      "ply": 24,
+      "seed": 90100005
+    },
+    {
+      "id": "pair03-black",
+      "side": "black",
+      "replay": "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-03-black/game/replay.json",
+      "ply": 25,
+      "seed": 90100006
+    },
+    {
+      "id": "pair04-white",
+      "side": "white",
+      "replay": "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-04-white/game/replay.json",
+      "ply": 24,
+      "seed": 90100007
+    },
+    {
+      "id": "pair04-black",
+      "side": "black",
+      "replay": "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-04-black/game/replay.json",
+      "ply": 25,
+      "seed": 90100008
+    }
+  ],
+  "smoke": [
+    {
+      "id": "v5-white",
+      "family": "smoke",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90110001,
+      "split": "excluded"
+    },
+    {
+      "id": "v5-black",
+      "family": "smoke",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90110002,
+      "split": "excluded"
+    },
+    {
+      "id": "incumbent-white",
+      "family": "smoke",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90110003,
+      "split": "excluded"
+    },
+    {
+      "id": "incumbent-black",
+      "family": "smoke",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90110004,
+      "split": "excluded"
+    },
+    {
+      "id": "auxiliary-white",
+      "family": "smoke",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90110005,
+      "split": "excluded"
+    },
+    {
+      "id": "auxiliary-black",
+      "family": "smoke",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90110006,
+      "split": "excluded"
+    }
+  ],
+  "parents": [
+    {
+      "id": "auxiliary-01-black",
+      "family": "auxiliary-01",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202001,
+      "split": "test"
+    },
+    {
+      "id": "incumbent-01-black",
+      "family": "incumbent-01",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201001,
+      "split": "test"
+    },
+    {
+      "id": "v5-01-black",
+      "family": "v5-01",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200001,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-01-white",
+      "family": "auxiliary-01",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202001,
+      "split": "test"
+    },
+    {
+      "id": "incumbent-01-white",
+      "family": "incumbent-01",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201001,
+      "split": "test"
+    },
+    {
+      "id": "v5-01-white",
+      "family": "v5-01",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200001,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-02-black",
+      "family": "auxiliary-02",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202002,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-02-black",
+      "family": "incumbent-02",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201002,
+      "split": "train"
+    },
+    {
+      "id": "v5-02-black",
+      "family": "v5-02",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200002,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-02-white",
+      "family": "auxiliary-02",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202002,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-02-white",
+      "family": "incumbent-02",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201002,
+      "split": "train"
+    },
+    {
+      "id": "v5-02-white",
+      "family": "v5-02",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200002,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-03-black",
+      "family": "auxiliary-03",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202003,
+      "split": "validation"
+    },
+    {
+      "id": "incumbent-03-black",
+      "family": "incumbent-03",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201003,
+      "split": "train"
+    },
+    {
+      "id": "v5-03-black",
+      "family": "v5-03",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200003,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-03-white",
+      "family": "auxiliary-03",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202003,
+      "split": "validation"
+    },
+    {
+      "id": "incumbent-03-white",
+      "family": "incumbent-03",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201003,
+      "split": "train"
+    },
+    {
+      "id": "v5-03-white",
+      "family": "v5-03",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200003,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-04-black",
+      "family": "auxiliary-04",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202004,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-04-black",
+      "family": "incumbent-04",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201004,
+      "split": "train"
+    },
+    {
+      "id": "v5-04-black",
+      "family": "v5-04",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200004,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-04-white",
+      "family": "auxiliary-04",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202004,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-04-white",
+      "family": "incumbent-04",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201004,
+      "split": "train"
+    },
+    {
+      "id": "v5-04-white",
+      "family": "v5-04",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200004,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-05-black",
+      "family": "auxiliary-05",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202005,
+      "split": "validation"
+    },
+    {
+      "id": "incumbent-05-black",
+      "family": "incumbent-05",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201005,
+      "split": "test"
+    },
+    {
+      "id": "v5-05-black",
+      "family": "v5-05",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200005,
+      "split": "validation"
+    },
+    {
+      "id": "auxiliary-05-white",
+      "family": "auxiliary-05",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202005,
+      "split": "validation"
+    },
+    {
+      "id": "incumbent-05-white",
+      "family": "incumbent-05",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201005,
+      "split": "test"
+    },
+    {
+      "id": "v5-05-white",
+      "family": "v5-05",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200005,
+      "split": "validation"
+    },
+    {
+      "id": "auxiliary-06-black",
+      "family": "auxiliary-06",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202006,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-06-black",
+      "family": "incumbent-06",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201006,
+      "split": "train"
+    },
+    {
+      "id": "v5-06-black",
+      "family": "v5-06",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200006,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-06-white",
+      "family": "auxiliary-06",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202006,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-06-white",
+      "family": "incumbent-06",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201006,
+      "split": "train"
+    },
+    {
+      "id": "v5-06-white",
+      "family": "v5-06",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200006,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-07-black",
+      "family": "auxiliary-07",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202007,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-07-black",
+      "family": "incumbent-07",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201007,
+      "split": "train"
+    },
+    {
+      "id": "v5-07-black",
+      "family": "v5-07",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200007,
+      "split": "validation"
+    },
+    {
+      "id": "auxiliary-07-white",
+      "family": "auxiliary-07",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202007,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-07-white",
+      "family": "incumbent-07",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201007,
+      "split": "train"
+    },
+    {
+      "id": "v5-07-white",
+      "family": "v5-07",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200007,
+      "split": "validation"
+    },
+    {
+      "id": "auxiliary-08-black",
+      "family": "auxiliary-08",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202008,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-08-black",
+      "family": "incumbent-08",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201008,
+      "split": "test"
+    },
+    {
+      "id": "v5-08-black",
+      "family": "v5-08",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200008,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-08-white",
+      "family": "auxiliary-08",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202008,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-08-white",
+      "family": "incumbent-08",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201008,
+      "split": "test"
+    },
+    {
+      "id": "v5-08-white",
+      "family": "v5-08",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200008,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-09-black",
+      "family": "auxiliary-09",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202009,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-09-black",
+      "family": "incumbent-09",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201009,
+      "split": "test"
+    },
+    {
+      "id": "v5-09-black",
+      "family": "v5-09",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200009,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-09-white",
+      "family": "auxiliary-09",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202009,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-09-white",
+      "family": "incumbent-09",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201009,
+      "split": "test"
+    },
+    {
+      "id": "v5-09-white",
+      "family": "v5-09",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200009,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-10-black",
+      "family": "auxiliary-10",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202010,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-10-black",
+      "family": "incumbent-10",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201010,
+      "split": "train"
+    },
+    {
+      "id": "v5-10-black",
+      "family": "v5-10",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200010,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-10-white",
+      "family": "auxiliary-10",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202010,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-10-white",
+      "family": "incumbent-10",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201010,
+      "split": "train"
+    },
+    {
+      "id": "v5-10-white",
+      "family": "v5-10",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200010,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-11-black",
+      "family": "auxiliary-11",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202011,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-11-black",
+      "family": "incumbent-11",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201011,
+      "split": "train"
+    },
+    {
+      "id": "v5-11-black",
+      "family": "v5-11",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200011,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-11-white",
+      "family": "auxiliary-11",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202011,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-11-white",
+      "family": "incumbent-11",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201011,
+      "split": "train"
+    },
+    {
+      "id": "v5-11-white",
+      "family": "v5-11",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200011,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-12-black",
+      "family": "auxiliary-12",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202012,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-12-black",
+      "family": "incumbent-12",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201012,
+      "split": "validation"
+    },
+    {
+      "id": "v5-12-black",
+      "family": "v5-12",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200012,
+      "split": "test"
+    },
+    {
+      "id": "auxiliary-12-white",
+      "family": "auxiliary-12",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202012,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-12-white",
+      "family": "incumbent-12",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201012,
+      "split": "validation"
+    },
+    {
+      "id": "v5-12-white",
+      "family": "v5-12",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200012,
+      "split": "test"
+    },
+    {
+      "id": "auxiliary-13-black",
+      "family": "auxiliary-13",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202013,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-13-black",
+      "family": "incumbent-13",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201013,
+      "split": "train"
+    },
+    {
+      "id": "v5-13-black",
+      "family": "v5-13",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200013,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-13-white",
+      "family": "auxiliary-13",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202013,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-13-white",
+      "family": "incumbent-13",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201013,
+      "split": "train"
+    },
+    {
+      "id": "v5-13-white",
+      "family": "v5-13",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200013,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-14-black",
+      "family": "auxiliary-14",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202014,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-14-black",
+      "family": "incumbent-14",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201014,
+      "split": "validation"
+    },
+    {
+      "id": "v5-14-black",
+      "family": "v5-14",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200014,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-14-white",
+      "family": "auxiliary-14",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202014,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-14-white",
+      "family": "incumbent-14",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201014,
+      "split": "validation"
+    },
+    {
+      "id": "v5-14-white",
+      "family": "v5-14",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200014,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-15-black",
+      "family": "auxiliary-15",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202015,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-15-black",
+      "family": "incumbent-15",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201015,
+      "split": "train"
+    },
+    {
+      "id": "v5-15-black",
+      "family": "v5-15",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200015,
+      "split": "validation"
+    },
+    {
+      "id": "auxiliary-15-white",
+      "family": "auxiliary-15",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202015,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-15-white",
+      "family": "incumbent-15",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201015,
+      "split": "train"
+    },
+    {
+      "id": "v5-15-white",
+      "family": "v5-15",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200015,
+      "split": "validation"
+    },
+    {
+      "id": "auxiliary-16-black",
+      "family": "auxiliary-16",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202016,
+      "split": "validation"
+    },
+    {
+      "id": "incumbent-16-black",
+      "family": "incumbent-16",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201016,
+      "split": "train"
+    },
+    {
+      "id": "v5-16-black",
+      "family": "v5-16",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200016,
+      "split": "validation"
+    },
+    {
+      "id": "auxiliary-16-white",
+      "family": "auxiliary-16",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202016,
+      "split": "validation"
+    },
+    {
+      "id": "incumbent-16-white",
+      "family": "incumbent-16",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201016,
+      "split": "train"
+    },
+    {
+      "id": "v5-16-white",
+      "family": "v5-16",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200016,
+      "split": "validation"
+    },
+    {
+      "id": "auxiliary-17-black",
+      "family": "auxiliary-17",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202017,
+      "split": "validation"
+    },
+    {
+      "id": "incumbent-17-black",
+      "family": "incumbent-17",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201017,
+      "split": "train"
+    },
+    {
+      "id": "v5-17-black",
+      "family": "v5-17",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200017,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-17-white",
+      "family": "auxiliary-17",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202017,
+      "split": "validation"
+    },
+    {
+      "id": "incumbent-17-white",
+      "family": "incumbent-17",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201017,
+      "split": "train"
+    },
+    {
+      "id": "v5-17-white",
+      "family": "v5-17",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200017,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-18-black",
+      "family": "auxiliary-18",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202018,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-18-black",
+      "family": "incumbent-18",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201018,
+      "split": "validation"
+    },
+    {
+      "id": "v5-18-black",
+      "family": "v5-18",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200018,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-18-white",
+      "family": "auxiliary-18",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202018,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-18-white",
+      "family": "incumbent-18",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201018,
+      "split": "validation"
+    },
+    {
+      "id": "v5-18-white",
+      "family": "v5-18",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200018,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-19-black",
+      "family": "auxiliary-19",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202019,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-19-black",
+      "family": "incumbent-19",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201019,
+      "split": "test"
+    },
+    {
+      "id": "v5-19-black",
+      "family": "v5-19",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200019,
+      "split": "test"
+    },
+    {
+      "id": "auxiliary-19-white",
+      "family": "auxiliary-19",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202019,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-19-white",
+      "family": "incumbent-19",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201019,
+      "split": "test"
+    },
+    {
+      "id": "v5-19-white",
+      "family": "v5-19",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200019,
+      "split": "test"
+    },
+    {
+      "id": "auxiliary-20-black",
+      "family": "auxiliary-20",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202020,
+      "split": "test"
+    },
+    {
+      "id": "incumbent-20-black",
+      "family": "incumbent-20",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201020,
+      "split": "train"
+    },
+    {
+      "id": "v5-20-black",
+      "family": "v5-20",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200020,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-20-white",
+      "family": "auxiliary-20",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202020,
+      "split": "test"
+    },
+    {
+      "id": "incumbent-20-white",
+      "family": "incumbent-20",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201020,
+      "split": "train"
+    },
+    {
+      "id": "v5-20-white",
+      "family": "v5-20",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200020,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-21-black",
+      "family": "auxiliary-21",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202021,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-21-black",
+      "family": "incumbent-21",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201021,
+      "split": "train"
+    },
+    {
+      "id": "v5-21-black",
+      "family": "v5-21",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200021,
+      "split": "test"
+    },
+    {
+      "id": "auxiliary-21-white",
+      "family": "auxiliary-21",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202021,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-21-white",
+      "family": "incumbent-21",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201021,
+      "split": "train"
+    },
+    {
+      "id": "v5-21-white",
+      "family": "v5-21",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200021,
+      "split": "test"
+    },
+    {
+      "id": "auxiliary-22-black",
+      "family": "auxiliary-22",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202022,
+      "split": "test"
+    },
+    {
+      "id": "incumbent-22-black",
+      "family": "incumbent-22",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201022,
+      "split": "train"
+    },
+    {
+      "id": "v5-22-black",
+      "family": "v5-22",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200022,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-22-white",
+      "family": "auxiliary-22",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202022,
+      "split": "test"
+    },
+    {
+      "id": "incumbent-22-white",
+      "family": "incumbent-22",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201022,
+      "split": "train"
+    },
+    {
+      "id": "v5-22-white",
+      "family": "v5-22",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200022,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-23-black",
+      "family": "auxiliary-23",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202023,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-23-black",
+      "family": "incumbent-23",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201023,
+      "split": "train"
+    },
+    {
+      "id": "v5-23-black",
+      "family": "v5-23",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200023,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-23-white",
+      "family": "auxiliary-23",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202023,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-23-white",
+      "family": "incumbent-23",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201023,
+      "split": "train"
+    },
+    {
+      "id": "v5-23-white",
+      "family": "v5-23",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200023,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-24-black",
+      "family": "auxiliary-24",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202024,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-24-black",
+      "family": "incumbent-24",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201024,
+      "split": "train"
+    },
+    {
+      "id": "v5-24-black",
+      "family": "v5-24",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200024,
+      "split": "validation"
+    },
+    {
+      "id": "auxiliary-24-white",
+      "family": "auxiliary-24",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202024,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-24-white",
+      "family": "incumbent-24",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201024,
+      "split": "train"
+    },
+    {
+      "id": "v5-24-white",
+      "family": "v5-24",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200024,
+      "split": "validation"
+    },
+    {
+      "id": "auxiliary-25-black",
+      "family": "auxiliary-25",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202025,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-25-black",
+      "family": "incumbent-25",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201025,
+      "split": "train"
+    },
+    {
+      "id": "v5-25-black",
+      "family": "v5-25",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200025,
+      "split": "validation"
+    },
+    {
+      "id": "auxiliary-25-white",
+      "family": "auxiliary-25",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202025,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-25-white",
+      "family": "incumbent-25",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201025,
+      "split": "train"
+    },
+    {
+      "id": "v5-25-white",
+      "family": "v5-25",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200025,
+      "split": "validation"
+    },
+    {
+      "id": "auxiliary-26-black",
+      "family": "auxiliary-26",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202026,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-26-black",
+      "family": "incumbent-26",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201026,
+      "split": "test"
+    },
+    {
+      "id": "v5-26-black",
+      "family": "v5-26",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200026,
+      "split": "validation"
+    },
+    {
+      "id": "auxiliary-26-white",
+      "family": "auxiliary-26",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202026,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-26-white",
+      "family": "incumbent-26",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201026,
+      "split": "test"
+    },
+    {
+      "id": "v5-26-white",
+      "family": "v5-26",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200026,
+      "split": "validation"
+    },
+    {
+      "id": "auxiliary-27-black",
+      "family": "auxiliary-27",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202027,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-27-black",
+      "family": "incumbent-27",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201027,
+      "split": "validation"
+    },
+    {
+      "id": "v5-27-black",
+      "family": "v5-27",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200027,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-27-white",
+      "family": "auxiliary-27",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202027,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-27-white",
+      "family": "incumbent-27",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201027,
+      "split": "validation"
+    },
+    {
+      "id": "v5-27-white",
+      "family": "v5-27",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200027,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-28-black",
+      "family": "auxiliary-28",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202028,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-28-black",
+      "family": "incumbent-28",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201028,
+      "split": "train"
+    },
+    {
+      "id": "v5-28-black",
+      "family": "v5-28",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200028,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-28-white",
+      "family": "auxiliary-28",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202028,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-28-white",
+      "family": "incumbent-28",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201028,
+      "split": "train"
+    },
+    {
+      "id": "v5-28-white",
+      "family": "v5-28",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200028,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-29-black",
+      "family": "auxiliary-29",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202029,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-29-black",
+      "family": "incumbent-29",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201029,
+      "split": "validation"
+    },
+    {
+      "id": "v5-29-black",
+      "family": "v5-29",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200029,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-29-white",
+      "family": "auxiliary-29",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202029,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-29-white",
+      "family": "incumbent-29",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201029,
+      "split": "validation"
+    },
+    {
+      "id": "v5-29-white",
+      "family": "v5-29",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200029,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-30-black",
+      "family": "auxiliary-30",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202030,
+      "split": "validation"
+    },
+    {
+      "id": "incumbent-30-black",
+      "family": "incumbent-30",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201030,
+      "split": "validation"
+    },
+    {
+      "id": "v5-30-black",
+      "family": "v5-30",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200030,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-30-white",
+      "family": "auxiliary-30",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202030,
+      "split": "validation"
+    },
+    {
+      "id": "incumbent-30-white",
+      "family": "incumbent-30",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201030,
+      "split": "validation"
+    },
+    {
+      "id": "v5-30-white",
+      "family": "v5-30",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200030,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-31-black",
+      "family": "auxiliary-31",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202031,
+      "split": "test"
+    },
+    {
+      "id": "incumbent-31-black",
+      "family": "incumbent-31",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201031,
+      "split": "test"
+    },
+    {
+      "id": "v5-31-black",
+      "family": "v5-31",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200031,
+      "split": "test"
+    },
+    {
+      "id": "auxiliary-31-white",
+      "family": "auxiliary-31",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202031,
+      "split": "test"
+    },
+    {
+      "id": "incumbent-31-white",
+      "family": "incumbent-31",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201031,
+      "split": "test"
+    },
+    {
+      "id": "v5-31-white",
+      "family": "v5-31",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200031,
+      "split": "test"
+    },
+    {
+      "id": "auxiliary-32-black",
+      "family": "auxiliary-32",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202032,
+      "split": "validation"
+    },
+    {
+      "id": "incumbent-32-black",
+      "family": "incumbent-32",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201032,
+      "split": "train"
+    },
+    {
+      "id": "v5-32-black",
+      "family": "v5-32",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200032,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-32-white",
+      "family": "auxiliary-32",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202032,
+      "split": "validation"
+    },
+    {
+      "id": "incumbent-32-white",
+      "family": "incumbent-32",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201032,
+      "split": "train"
+    },
+    {
+      "id": "v5-32-white",
+      "family": "v5-32",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200032,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-33-black",
+      "family": "auxiliary-33",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202033,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-33-black",
+      "family": "incumbent-33",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201033,
+      "split": "test"
+    },
+    {
+      "id": "v5-33-black",
+      "family": "v5-33",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200033,
+      "split": "test"
+    },
+    {
+      "id": "auxiliary-33-white",
+      "family": "auxiliary-33",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202033,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-33-white",
+      "family": "incumbent-33",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201033,
+      "split": "test"
+    },
+    {
+      "id": "v5-33-white",
+      "family": "v5-33",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200033,
+      "split": "test"
+    },
+    {
+      "id": "auxiliary-34-black",
+      "family": "auxiliary-34",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202034,
+      "split": "test"
+    },
+    {
+      "id": "incumbent-34-black",
+      "family": "incumbent-34",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201034,
+      "split": "train"
+    },
+    {
+      "id": "v5-34-black",
+      "family": "v5-34",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200034,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-34-white",
+      "family": "auxiliary-34",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202034,
+      "split": "test"
+    },
+    {
+      "id": "incumbent-34-white",
+      "family": "incumbent-34",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201034,
+      "split": "train"
+    },
+    {
+      "id": "v5-34-white",
+      "family": "v5-34",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200034,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-35-black",
+      "family": "auxiliary-35",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202035,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-35-black",
+      "family": "incumbent-35",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201035,
+      "split": "train"
+    },
+    {
+      "id": "v5-35-black",
+      "family": "v5-35",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200035,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-35-white",
+      "family": "auxiliary-35",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202035,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-35-white",
+      "family": "incumbent-35",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201035,
+      "split": "train"
+    },
+    {
+      "id": "v5-35-white",
+      "family": "v5-35",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200035,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-36-black",
+      "family": "auxiliary-36",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202036,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-36-black",
+      "family": "incumbent-36",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201036,
+      "split": "test"
+    },
+    {
+      "id": "v5-36-black",
+      "family": "v5-36",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200036,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-36-white",
+      "family": "auxiliary-36",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202036,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-36-white",
+      "family": "incumbent-36",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201036,
+      "split": "test"
+    },
+    {
+      "id": "v5-36-white",
+      "family": "v5-36",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200036,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-37-black",
+      "family": "auxiliary-37",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202037,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-37-black",
+      "family": "incumbent-37",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201037,
+      "split": "train"
+    },
+    {
+      "id": "v5-37-black",
+      "family": "v5-37",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200037,
+      "split": "test"
+    },
+    {
+      "id": "auxiliary-37-white",
+      "family": "auxiliary-37",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202037,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-37-white",
+      "family": "incumbent-37",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201037,
+      "split": "train"
+    },
+    {
+      "id": "v5-37-white",
+      "family": "v5-37",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200037,
+      "split": "test"
+    },
+    {
+      "id": "auxiliary-38-black",
+      "family": "auxiliary-38",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202038,
+      "split": "validation"
+    },
+    {
+      "id": "incumbent-38-black",
+      "family": "incumbent-38",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201038,
+      "split": "train"
+    },
+    {
+      "id": "v5-38-black",
+      "family": "v5-38",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200038,
+      "split": "test"
+    },
+    {
+      "id": "auxiliary-38-white",
+      "family": "auxiliary-38",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202038,
+      "split": "validation"
+    },
+    {
+      "id": "incumbent-38-white",
+      "family": "incumbent-38",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201038,
+      "split": "train"
+    },
+    {
+      "id": "v5-38-white",
+      "family": "v5-38",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200038,
+      "split": "test"
+    },
+    {
+      "id": "auxiliary-39-black",
+      "family": "auxiliary-39",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202039,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-39-black",
+      "family": "incumbent-39",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201039,
+      "split": "train"
+    },
+    {
+      "id": "v5-39-black",
+      "family": "v5-39",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200039,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-39-white",
+      "family": "auxiliary-39",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202039,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-39-white",
+      "family": "incumbent-39",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201039,
+      "split": "train"
+    },
+    {
+      "id": "v5-39-white",
+      "family": "v5-39",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200039,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-40-black",
+      "family": "auxiliary-40",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202040,
+      "split": "test"
+    },
+    {
+      "id": "incumbent-40-black",
+      "family": "incumbent-40",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201040,
+      "split": "train"
+    },
+    {
+      "id": "v5-40-black",
+      "family": "v5-40",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200040,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-40-white",
+      "family": "auxiliary-40",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202040,
+      "split": "test"
+    },
+    {
+      "id": "incumbent-40-white",
+      "family": "incumbent-40",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201040,
+      "split": "train"
+    },
+    {
+      "id": "v5-40-white",
+      "family": "v5-40",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200040,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-41-black",
+      "family": "auxiliary-41",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202041,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-41-black",
+      "family": "incumbent-41",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201041,
+      "split": "test"
+    },
+    {
+      "id": "v5-41-black",
+      "family": "v5-41",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200041,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-41-white",
+      "family": "auxiliary-41",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202041,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-41-white",
+      "family": "incumbent-41",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201041,
+      "split": "test"
+    },
+    {
+      "id": "v5-41-white",
+      "family": "v5-41",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200041,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-42-black",
+      "family": "auxiliary-42",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202042,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-42-black",
+      "family": "incumbent-42",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201042,
+      "split": "validation"
+    },
+    {
+      "id": "v5-42-black",
+      "family": "v5-42",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200042,
+      "split": "validation"
+    },
+    {
+      "id": "auxiliary-42-white",
+      "family": "auxiliary-42",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202042,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-42-white",
+      "family": "incumbent-42",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201042,
+      "split": "validation"
+    },
+    {
+      "id": "v5-42-white",
+      "family": "v5-42",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200042,
+      "split": "validation"
+    },
+    {
+      "id": "auxiliary-43-black",
+      "family": "auxiliary-43",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202043,
+      "split": "validation"
+    },
+    {
+      "id": "incumbent-43-black",
+      "family": "incumbent-43",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201043,
+      "split": "train"
+    },
+    {
+      "id": "v5-43-black",
+      "family": "v5-43",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200043,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-43-white",
+      "family": "auxiliary-43",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202043,
+      "split": "validation"
+    },
+    {
+      "id": "incumbent-43-white",
+      "family": "incumbent-43",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201043,
+      "split": "train"
+    },
+    {
+      "id": "v5-43-white",
+      "family": "v5-43",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200043,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-44-black",
+      "family": "auxiliary-44",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202044,
+      "split": "test"
+    },
+    {
+      "id": "incumbent-44-black",
+      "family": "incumbent-44",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201044,
+      "split": "validation"
+    },
+    {
+      "id": "v5-44-black",
+      "family": "v5-44",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200044,
+      "split": "validation"
+    },
+    {
+      "id": "auxiliary-44-white",
+      "family": "auxiliary-44",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202044,
+      "split": "test"
+    },
+    {
+      "id": "incumbent-44-white",
+      "family": "incumbent-44",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201044,
+      "split": "validation"
+    },
+    {
+      "id": "v5-44-white",
+      "family": "v5-44",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200044,
+      "split": "validation"
+    },
+    {
+      "id": "auxiliary-45-black",
+      "family": "auxiliary-45",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202045,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-45-black",
+      "family": "incumbent-45",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201045,
+      "split": "train"
+    },
+    {
+      "id": "v5-45-black",
+      "family": "v5-45",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200045,
+      "split": "test"
+    },
+    {
+      "id": "auxiliary-45-white",
+      "family": "auxiliary-45",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202045,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-45-white",
+      "family": "incumbent-45",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201045,
+      "split": "train"
+    },
+    {
+      "id": "v5-45-white",
+      "family": "v5-45",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200045,
+      "split": "test"
+    },
+    {
+      "id": "auxiliary-46-black",
+      "family": "auxiliary-46",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202046,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-46-black",
+      "family": "incumbent-46",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201046,
+      "split": "validation"
+    },
+    {
+      "id": "v5-46-black",
+      "family": "v5-46",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200046,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-46-white",
+      "family": "auxiliary-46",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202046,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-46-white",
+      "family": "incumbent-46",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201046,
+      "split": "validation"
+    },
+    {
+      "id": "v5-46-white",
+      "family": "v5-46",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200046,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-47-black",
+      "family": "auxiliary-47",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202047,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-47-black",
+      "family": "incumbent-47",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201047,
+      "split": "train"
+    },
+    {
+      "id": "v5-47-black",
+      "family": "v5-47",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200047,
+      "split": "test"
+    },
+    {
+      "id": "auxiliary-47-white",
+      "family": "auxiliary-47",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202047,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-47-white",
+      "family": "incumbent-47",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201047,
+      "split": "train"
+    },
+    {
+      "id": "v5-47-white",
+      "family": "v5-47",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200047,
+      "split": "test"
+    },
+    {
+      "id": "auxiliary-48-black",
+      "family": "auxiliary-48",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202048,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-48-black",
+      "family": "incumbent-48",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201048,
+      "split": "train"
+    },
+    {
+      "id": "v5-48-black",
+      "family": "v5-48",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200048,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-48-white",
+      "family": "auxiliary-48",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202048,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-48-white",
+      "family": "incumbent-48",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201048,
+      "split": "train"
+    },
+    {
+      "id": "v5-48-white",
+      "family": "v5-48",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200048,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-49-black",
+      "family": "auxiliary-49",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202049,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-49-black",
+      "family": "incumbent-49",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201049,
+      "split": "train"
+    },
+    {
+      "id": "v5-49-black",
+      "family": "v5-49",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200049,
+      "split": "test"
+    },
+    {
+      "id": "auxiliary-49-white",
+      "family": "auxiliary-49",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202049,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-49-white",
+      "family": "incumbent-49",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201049,
+      "split": "train"
+    },
+    {
+      "id": "v5-49-white",
+      "family": "v5-49",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200049,
+      "split": "test"
+    },
+    {
+      "id": "auxiliary-50-black",
+      "family": "auxiliary-50",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202050,
+      "split": "validation"
+    },
+    {
+      "id": "incumbent-50-black",
+      "family": "incumbent-50",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201050,
+      "split": "train"
+    },
+    {
+      "id": "v5-50-black",
+      "family": "v5-50",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200050,
+      "split": "test"
+    },
+    {
+      "id": "auxiliary-50-white",
+      "family": "auxiliary-50",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202050,
+      "split": "validation"
+    },
+    {
+      "id": "incumbent-50-white",
+      "family": "incumbent-50",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201050,
+      "split": "train"
+    },
+    {
+      "id": "v5-50-white",
+      "family": "v5-50",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200050,
+      "split": "test"
+    },
+    {
+      "id": "auxiliary-51-black",
+      "family": "auxiliary-51",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202051,
+      "split": "test"
+    },
+    {
+      "id": "incumbent-51-black",
+      "family": "incumbent-51",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201051,
+      "split": "train"
+    },
+    {
+      "id": "v5-51-black",
+      "family": "v5-51",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200051,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-51-white",
+      "family": "auxiliary-51",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202051,
+      "split": "test"
+    },
+    {
+      "id": "incumbent-51-white",
+      "family": "incumbent-51",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201051,
+      "split": "train"
+    },
+    {
+      "id": "v5-51-white",
+      "family": "v5-51",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200051,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-52-black",
+      "family": "auxiliary-52",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202052,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-52-black",
+      "family": "incumbent-52",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201052,
+      "split": "validation"
+    },
+    {
+      "id": "v5-52-black",
+      "family": "v5-52",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200052,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-52-white",
+      "family": "auxiliary-52",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202052,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-52-white",
+      "family": "incumbent-52",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201052,
+      "split": "validation"
+    },
+    {
+      "id": "v5-52-white",
+      "family": "v5-52",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200052,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-53-black",
+      "family": "auxiliary-53",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202053,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-53-black",
+      "family": "incumbent-53",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201053,
+      "split": "train"
+    },
+    {
+      "id": "v5-53-black",
+      "family": "v5-53",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200053,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-53-white",
+      "family": "auxiliary-53",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202053,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-53-white",
+      "family": "incumbent-53",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201053,
+      "split": "train"
+    },
+    {
+      "id": "v5-53-white",
+      "family": "v5-53",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200053,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-54-black",
+      "family": "auxiliary-54",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202054,
+      "split": "validation"
+    },
+    {
+      "id": "incumbent-54-black",
+      "family": "incumbent-54",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201054,
+      "split": "test"
+    },
+    {
+      "id": "v5-54-black",
+      "family": "v5-54",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200054,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-54-white",
+      "family": "auxiliary-54",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202054,
+      "split": "validation"
+    },
+    {
+      "id": "incumbent-54-white",
+      "family": "incumbent-54",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201054,
+      "split": "test"
+    },
+    {
+      "id": "v5-54-white",
+      "family": "v5-54",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200054,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-55-black",
+      "family": "auxiliary-55",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202055,
+      "split": "validation"
+    },
+    {
+      "id": "incumbent-55-black",
+      "family": "incumbent-55",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201055,
+      "split": "test"
+    },
+    {
+      "id": "v5-55-black",
+      "family": "v5-55",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200055,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-55-white",
+      "family": "auxiliary-55",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202055,
+      "split": "validation"
+    },
+    {
+      "id": "incumbent-55-white",
+      "family": "incumbent-55",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201055,
+      "split": "test"
+    },
+    {
+      "id": "v5-55-white",
+      "family": "v5-55",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200055,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-56-black",
+      "family": "auxiliary-56",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202056,
+      "split": "test"
+    },
+    {
+      "id": "incumbent-56-black",
+      "family": "incumbent-56",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201056,
+      "split": "train"
+    },
+    {
+      "id": "v5-56-black",
+      "family": "v5-56",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200056,
+      "split": "validation"
+    },
+    {
+      "id": "auxiliary-56-white",
+      "family": "auxiliary-56",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202056,
+      "split": "test"
+    },
+    {
+      "id": "incumbent-56-white",
+      "family": "incumbent-56",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201056,
+      "split": "train"
+    },
+    {
+      "id": "v5-56-white",
+      "family": "v5-56",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200056,
+      "split": "validation"
+    },
+    {
+      "id": "auxiliary-57-black",
+      "family": "auxiliary-57",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202057,
+      "split": "test"
+    },
+    {
+      "id": "incumbent-57-black",
+      "family": "incumbent-57",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201057,
+      "split": "validation"
+    },
+    {
+      "id": "v5-57-black",
+      "family": "v5-57",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200057,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-57-white",
+      "family": "auxiliary-57",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202057,
+      "split": "test"
+    },
+    {
+      "id": "incumbent-57-white",
+      "family": "incumbent-57",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201057,
+      "split": "validation"
+    },
+    {
+      "id": "v5-57-white",
+      "family": "v5-57",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200057,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-58-black",
+      "family": "auxiliary-58",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202058,
+      "split": "test"
+    },
+    {
+      "id": "incumbent-58-black",
+      "family": "incumbent-58",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201058,
+      "split": "train"
+    },
+    {
+      "id": "v5-58-black",
+      "family": "v5-58",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200058,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-58-white",
+      "family": "auxiliary-58",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202058,
+      "split": "test"
+    },
+    {
+      "id": "incumbent-58-white",
+      "family": "incumbent-58",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201058,
+      "split": "train"
+    },
+    {
+      "id": "v5-58-white",
+      "family": "v5-58",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200058,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-59-black",
+      "family": "auxiliary-59",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202059,
+      "split": "validation"
+    },
+    {
+      "id": "incumbent-59-black",
+      "family": "incumbent-59",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201059,
+      "split": "train"
+    },
+    {
+      "id": "v5-59-black",
+      "family": "v5-59",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200059,
+      "split": "test"
+    },
+    {
+      "id": "auxiliary-59-white",
+      "family": "auxiliary-59",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202059,
+      "split": "validation"
+    },
+    {
+      "id": "incumbent-59-white",
+      "family": "incumbent-59",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201059,
+      "split": "train"
+    },
+    {
+      "id": "v5-59-white",
+      "family": "v5-59",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200059,
+      "split": "test"
+    },
+    {
+      "id": "auxiliary-60-black",
+      "family": "auxiliary-60",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202060,
+      "split": "test"
+    },
+    {
+      "id": "incumbent-60-black",
+      "family": "incumbent-60",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201060,
+      "split": "train"
+    },
+    {
+      "id": "v5-60-black",
+      "family": "v5-60",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200060,
+      "split": "validation"
+    },
+    {
+      "id": "auxiliary-60-white",
+      "family": "auxiliary-60",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202060,
+      "split": "test"
+    },
+    {
+      "id": "incumbent-60-white",
+      "family": "incumbent-60",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201060,
+      "split": "train"
+    },
+    {
+      "id": "v5-60-white",
+      "family": "v5-60",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200060,
+      "split": "validation"
+    },
+    {
+      "id": "auxiliary-61-black",
+      "family": "auxiliary-61",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202061,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-61-black",
+      "family": "incumbent-61",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201061,
+      "split": "train"
+    },
+    {
+      "id": "v5-61-black",
+      "family": "v5-61",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200061,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-61-white",
+      "family": "auxiliary-61",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202061,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-61-white",
+      "family": "incumbent-61",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201061,
+      "split": "train"
+    },
+    {
+      "id": "v5-61-white",
+      "family": "v5-61",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200061,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-62-black",
+      "family": "auxiliary-62",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202062,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-62-black",
+      "family": "incumbent-62",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201062,
+      "split": "train"
+    },
+    {
+      "id": "v5-62-black",
+      "family": "v5-62",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200062,
+      "split": "validation"
+    },
+    {
+      "id": "auxiliary-62-white",
+      "family": "auxiliary-62",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202062,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-62-white",
+      "family": "incumbent-62",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201062,
+      "split": "train"
+    },
+    {
+      "id": "v5-62-white",
+      "family": "v5-62",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200062,
+      "split": "validation"
+    },
+    {
+      "id": "auxiliary-63-black",
+      "family": "auxiliary-63",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202063,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-63-black",
+      "family": "incumbent-63",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201063,
+      "split": "train"
+    },
+    {
+      "id": "v5-63-black",
+      "family": "v5-63",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200063,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-63-white",
+      "family": "auxiliary-63",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202063,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-63-white",
+      "family": "incumbent-63",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201063,
+      "split": "train"
+    },
+    {
+      "id": "v5-63-white",
+      "family": "v5-63",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200063,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-64-black",
+      "family": "auxiliary-64",
+      "opponent": "auxiliary",
+      "white": false,
+      "seed": 90202064,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-64-black",
+      "family": "incumbent-64",
+      "opponent": "incumbent",
+      "white": false,
+      "seed": 90201064,
+      "split": "validation"
+    },
+    {
+      "id": "v5-64-black",
+      "family": "v5-64",
+      "opponent": "v5",
+      "white": false,
+      "seed": 90200064,
+      "split": "train"
+    },
+    {
+      "id": "auxiliary-64-white",
+      "family": "auxiliary-64",
+      "opponent": "auxiliary",
+      "white": true,
+      "seed": 90202064,
+      "split": "train"
+    },
+    {
+      "id": "incumbent-64-white",
+      "family": "incumbent-64",
+      "opponent": "incumbent",
+      "white": true,
+      "seed": 90201064,
+      "split": "validation"
+    },
+    {
+      "id": "v5-64-white",
+      "family": "v5-64",
+      "opponent": "v5",
+      "white": true,
+      "seed": 90200064,
+      "split": "train"
+    }
+  ],
+  "hashes": {
+    "benchmarks/belief_value/audit.py": "ca0541f2d3ccda78961d7c768578893683f017ff324d958c690393c9bbf73c13",
+    "benchmarks/belief_value/launch.py": "b42c63da8e707b38013e3d8f408095c1a033e94af209edca60e73f58cd87ffc9",
+    "benchmarks/belief_value/match.py": "5361810ea528532dcbfda4d1f0296b56ab57da78ce47bfeefcdb770544120319",
+    "benchmarks/belief_value/qualification.py": "154b76cedfeacc4caff423daef08637346a751aed607aff22b0d38bbbb23b49f",
+    "benchmarks/belief_value/study.py": "9b84bc2f08618641e26cdea27b6103e912981340125c5f6115c6031bff625332",
+    "benchmarks/belief_value/telemetry.py": "338769f2457ca50b000b1bad1b0760084ea16b163adc7a43b051b5d86efdf5b9",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/continuation_value/actor.py": "f089b4d0eb653e64dd89cf7f869d6a33bde91d7b78972732cfc754dd1e555fd9",
+    "benchmarks/continuation_value/actor_v3.py": "236eebc3f465c8505db9d60353f5310b7060fa0ec81656e13844026c2865c9a2",
+    "benchmarks/continuation_value/study.py": "c2486204919a9ab1267bd703da98424bebf13a98995841224a57995b2b05a75c",
+    "benchmarks/continuation_value/study_v2.py": "3824e77ed30edb23d7d7e3a2697da7e1a1a24aea82e3f7d8cd1ee4200728ec86",
+    "benchmarks/continuation_value/study_v3.py": "d265039dcf3edc0be1325fb77266920496fa392bef35dd802a44363c77b217df",
+    "benchmarks/continuation_value/worker.py": "f870c2758f6cf9fe1aad5c7cf975a008fe2f6e1c01c970e45b2c8ae070c33b0d",
+    "benchmarks/continuation_value/worker_v2.py": "1973cc32e004a6ddd357a73063ca3be9795ffe5809725f2d2518b43ab243a8c0",
+    "benchmarks/continuation_value/worker_v3.py": "42318400086e2e6f3407645c5df5d019a9a467ed5ae0f377d9af27ecbce36b80",
+    "benchmarks/misty_rules_baselines/turn_isolation.py": "5b6493429af9657dd1d338585839aba6d187110a0b3f7fba1bf87709af4514c0",
+    "benchmarks/misty_soft_selection/startup_contract.py": "086b79d8c3b1d5881995d9de5f5f159e6c2cde61e891f156116547b1939d1425",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "benchmarks/three_bot_comparison/match.py": "7adaf33d78546f1d56cd988e7d14108dc7fb6986f17ef2cb76dd6351c35330f8",
+    "docs/belief-value-corpus-protocol-2026-11-12-v1.md": "980858b193357448b9c459125618b9ae9551c6a7b7bbae566b33f69891a7d3e9",
+    "docs/continuation-value-protocol-2026-11-12-v1.md": "1f038336e22a10b0ffcffc19eedb4974763c66c437110a621b8e6664f440eecf",
+    "results/sketch5-2026-10-25/incumbent/linux-build.json": "2d2bdeb9f4d4c6a1ed14c596e0d785d30495d53b845e0acd032cfbf6ef89e50d",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/linux-build.json": "a849565e71925f5fff51fbc91c7a0b730d22941692aa6781a29de657477b2686",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-01-black/game/candidate-metrics.jsonl": "16ee2de0d003933ef6abab621a3ab3b85ee6d08033d46645ac55ba63c2bedaf3",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-01-black/game/replay.json": "5682f7e7b3fc77d47bdf755f88f3d6c277a11fabd66230527a61c87c191fe977",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-01-white/game/candidate-metrics.jsonl": "8c69e67b315a6a0c1e70c854225482bc463a43ce0e87a3883d9f260c7bf85767",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-01-white/game/replay.json": "c022e28d14410b3e8f28edca382e935b0583415454c4b96ac949599971ed03b0",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-02-black/game/candidate-metrics.jsonl": "7e0ba2857fe07b852ad57f946a46d2f3ef4dad4a86f805853b36d4cbe5949d2b",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-02-black/game/replay.json": "35c63101f35f62f6d7fb7b0d713204fd75dfdc88146495fb90917f85dd03128f",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-02-white/game/candidate-metrics.jsonl": "698aef24a134602a6310ecd6f9040f8d942125581c391025d28e7644a3c9efc6",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-02-white/game/replay.json": "fe63b33174db43c9a47757f99b54ad20a01d51b4c22f1561f30ede30d16f9349",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-03-black/game/candidate-metrics.jsonl": "b81815983d239aaf0117671843690e2af940c55eefd16a4aaea03473f93c17e9",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-03-black/game/replay.json": "bc645bd2d22e6dbae6135bfa7b0265295fdeca8e57b32c26af1b291bf215acb3",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-03-white/game/candidate-metrics.jsonl": "4f643de8ea4fbe60bf8c1d413bb0ddd0fcb654069a6cafc8b9dec6279fa17575",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-03-white/game/replay.json": "c39c96210fa94134d9f80eb2a6d7f8ce7a27242ec226a8fcf4ff9975d99415c4",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-04-black/game/candidate-metrics.jsonl": "4126dabaf4a4203ba814f8d38ea8436bfac5999f3589af4b952d8adcc10762b3",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-04-black/game/replay.json": "d89604af43096ec0569e6e33e1d731d40d1e6cbd764affa6a361e3a2dfb9cc40",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-04-white/game/candidate-metrics.jsonl": "5e15fc8a60a7149740f1dfa536de0e48b43936ba141f7388332a244d1c448fbc",
+    "results/sketch5-discovery-fullgame-2026-11-12-v1/screen-fogitos-v5-04-white/game/replay.json": "c6ad205cdf6b48764c1e2f01a9275e70fbd20636f4a10c210cf60536e6b87c84",
+    "scripts/remote_compute.py": "8e739743bff5b2c97ada34e91315e6f3559ddff4ccf8bf96e993f8ccbfd5e20b",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be"
+  },
+  "remoteHashes": {
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated/package-manifest.json": "bd87858cf8fe679730386c4d90d2f8c2115d6d1bf76d483fd6a0190351709c8d",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/libfogbelief.so": "b3895e7e1d397b1ddf165b9ba1cd3a612aeadd31071d5d68e2c3034e7d5e60f7",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/stockfish14": "165241d4bd9ba53b28a24b2469e329cd3eed5fdbda7abbb16856ab136f60db37",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/manifest.json": "bc368431dda65ef49e618ec57bb7e8189666c44469a00736d8275a01b5b667e0",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/Stockfish-COPYING.txt": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/native-manifest.json": "af88f39e8b44dbd20d464352a0d1f7b499b7f53efe87027cce02d0664d8f0d24",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/obscuro-manifest.json": "c982fa25418d460c5548830386f2b70a9ad2cb8defd0b40d926e2eed6f8e8c8a",
+    "results/sketch5-2026-10-25/incumbent/reference/assets/obscuro": "e074df967e2a45e01b5ae4ee5f2be96053aa36e1a6140a9191ecc900747f7e6f",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/assets/native-manifest.json": "af88f39e8b44dbd20d464352a0d1f7b499b7f53efe87027cce02d0664d8f0d24",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/assets/obscuro-manifest.json": "c982fa25418d460c5548830386f2b70a9ad2cb8defd0b40d926e2eed6f8e8c8a",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/assets/libfogbelief.so": "b3895e7e1d397b1ddf165b9ba1cd3a612aeadd31071d5d68e2c3034e7d5e60f7",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/assets/manifest.json": "bc368431dda65ef49e618ec57bb7e8189666c44469a00736d8275a01b5b667e0",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/assets/Stockfish-COPYING.txt": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/assets/obscuro": "d8145559334a01c942b0bfe1d49e7b3b40608e0ba1be16c3adc893206f60140f",
+    "results/sketch5-aux-recovery-2026-10-27/candidate/reference/assets/stockfish14": "165241d4bd9ba53b28a24b2469e329cd3eed5fdbda7abbb16856ab136f60db37"
+  }
+}

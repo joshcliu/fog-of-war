@@ -1,0 +1,32 @@
+{
+  "id": "support-capture-accounting-review-2026-11-07-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-07T08:04:56.643050+00:00",
+  "runner": "benchmarks/misty_support_capture/review.py",
+  "output": "results/support-capture-accounting-review-2026-11-07-v1",
+  "target": "results/sketch5-support-capture-2026-11-07-v1",
+  "targetProtocol": "benchmarks/plans/sketch5-support-capture-2026-11-07-v1.json",
+  "resources": {
+    "host": "local Mac accounting only",
+    "computeLock": true,
+    "engines": 0,
+    "newGames": 0,
+    "wallSeconds": 1800
+  },
+  "hypothesis": "Independent record inspection should reconcile every reached fixed-turn snapshot with the completed remote ledger, raw moves, private observations, seals, full-support sample membership, measured clock charges and attribution counts.",
+  "selection": "All four completed games and every reached registered capture turn, no outcome filtering or replacement. Run only after all original stages terminate successfully.",
+  "diagnosticGate": "All 171 original source pins and archived benchmark sources match; all raw decision and snapshot hashes, current support counts, sample membership and clock bounds reconcile; 16 corrupted-record controls are rejected.",
+  "selectionRule": "Accounting integrity only. No bot selected or strength claim.",
+  "stoppingRule": "On any failure preserve outputs; do not rerun games, rewrite captures, alter the original protocol, or silently rerun this review.",
+  "strengthEvidence": false,
+  "defaultChanged": false,
+  "limitations": [
+    "Rule-level labels come from the frozen remote referee audit; this independent standard-library review does not rerun native code or provide a second chess-rule oracle.",
+    "Do not infer posterior probabilities or general playing strength from these four capped instrumented games."
+  ],
+  "hashes": {
+    "benchmarks/misty_support_capture/review.py": "ce88530af2e006bd7752857f3e9236105a28551065c778112627990402f8b0ae",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/plans/sketch5-support-capture-2026-11-07-v1.json": "6f7c7ccb49bfd1f712b95fdaedc28f543fd6d09f7ac920a2397a8edb11a4c78d"
+  }
+}

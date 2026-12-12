@@ -1,5 +1,7 @@
 # Development and onboarding
 
+For the full local test suite, use `make setup PYTHON_VERSION=3.12`, then `uv pip install --python .venv/bin/python -r requirements-tests.txt` and `make test`. PyTorch is used by the historical learning tests.
+
 Run commands from the repository root. Local macOS/Linux execution is supported. Sketch5 is our shared research
 backend; no credentials or private SSH configuration are shipped here.
 For an overview of the data flow, read [architecture](architecture.md) first.
@@ -69,6 +71,22 @@ identity, so keep Mac/Linux scores separate. To reproduce a frozen source varian
 restore its sources first and create a separately named build/output; do not
 replace historical runtime hashes or reuse old scored seeds.
 
+For a newly registered long local study whose runner already owns the compute
+lock and watchdog, launch it with the study's qualified Python interpreter:
+
+```sh
+PATH_TO_QUALIFIED_PYTHON scripts/local_study_dispatch.py --plan benchmarks/plans/NEW_PLAN.json
+```
+
+This detaches the supervisor from the interactive chat tool. The plan must name
+its runner, unique ID, output and wall budget. Dispatch refuses an existing output
+or job ID. Inspect `results/local-jobs/ID/state.json` and `run.log`, then the
+study's own progress and audits. Confirm the recorded supervisor/runner PIDs are
+still live before treating a running status as current. A vanished supervisor
+requires review; do not relaunch the same study or overwrite its partial evidence.
+The dispatcher adds no compute permission and does not replace source checks,
+the compute lock, resource limits or scientific gates inside the study runner.
+
 ## Connect to the existing research server
 
 1. Obtain your own authorized SSH access to Sketch5. Do not share passwords,
@@ -87,15 +105,53 @@ python3 scripts/remote_compute.py logs --id EXISTING_JOB_ID
 make remote-fetch
 ```
 
+Versioned GPU-learning supervisors use a dedicated read-only status reader:
+
+```sh
+python3 scripts/remote_learning_status.py --id EXISTING_LEARNING_JOB_ID
+```
+
+It verifies the exact supervisor script and job arguments. The historical
+remote-compute status reader recognizes only its original worker and may label
+a live versioned learning supervisor stale. Use the dedicated reader before
+considering any restart; selective fetching still uses remote_compute.py.
+
 Detached jobs can survive a laptop shutdown or SSH expiry. Failed status is not
-evidence that a job stopped. Fetch is one-way and does not delete local evidence;
+evidence that a job stopped. For a study whose output directory matches its job ID,
+`python3 scripts/remote_compute.py fetch --fetch-study sketch5-YOUR-STUDY-ID`
+fetches just that existing study and job record, plus current status.
+Fetch is one-way and does not delete local evidence;
 never restore an old archive over fresh fetched files.
 
-The worker is specific to the registered Sketch5 resource profile: two physical
-cores plus their SMT siblings, nice 10, and an 8 GiB address-space cap. It is not a
-generic cloud launcher. A different account/host requires review of CPU affinity,
-limits and workspace ownership before running jobs. The optional one-GPU profile
-belongs to a separately authorized attacker pilot, not ordinary matches.
+For a live confirmation, copy only closed records into a new immutable directory:
+
+```sh
+python3 scripts/remote_compute.py snapshot-games --id EXISTING_JOB_ID --snapshot-stage confirmation --limit 8
+```
+
+This read-only client operation does not upload source or disturb the worker's
+locks. Confirmation snapshots select recent successful closed games without
+filtering on score and include raw telemetry and launcher commands. Use them for
+integrity checks, never feature tuning or a cohort score. Failed and pending
+attempts remain in the canonical ledger; fetch that full ledger after the worker
+terminates before drawing a strength conclusion.
+
+**Compute policy updated November 11:** independent Sketch5 games should run in
+parallel, using as much available CPU/GPU capacity as improves research throughput.
+The earlier sequential-only, four-lane and pilot-only GPU restrictions are
+superseded by the user's instruction in [AGENTS.md](../AGENTS.md). Exact arena
+hardware parity is not a prerequisite. Record resource allocation, host load,
+clocks, completed work and failures; adapt concurrency to actual throughput and
+memory availability. Historical load thresholds must not indefinitely block new
+throughput studies.
+
+Some existing workers still implement the historical two-core/SMT, nice-10,
+8 GiB profile or serial scheduling. The documentation change does not reconfigure
+them. A new parallel runner must allocate independent worker outputs and resources
+under the parent compute lock. Continuing a frozen serial study requires a dated
+resource amendment and new execution manifest, preserving completed games and
+running only unplayed seeds; this compute amendment is already authorized.
+A different account/host still requires review of workspace ownership and resources.
 
 ## Build and test on Sketch5 (optional)
 
@@ -109,6 +165,13 @@ make remote-upload
 make test COMPUTE=sketch5 JOB_ID=YOUR_UNIQUE_TEST_JOB
 make reference-setup COMPUTE=sketch5 JOB_ID=YOUR_UNIQUE_BUILD_JOB
 ```
+
+When a local study is writing results, transfer only the new remote protocol's
+pinned inputs with `python3 scripts/remote_compute.py upload --upload-plan
+benchmarks/plans/NEW_PLAN.json`. Repeat `--upload-plan` for multiple prepared
+studies. This excludes unrelated live telemetry and preserves server-owned
+outputs. The normal remote source lock and per-study provenance checks still
+apply. Archive hashes are computed from the exact captured bytes.
 
 These commands return after dispatch; inspect job status/logs for completion and
 exit code. A local dispatch success is not a passed test. `make test` runs official
@@ -153,8 +216,9 @@ Do not copy this command with a historical runner or fixed old seeds. Some
 Every build, test, training run and timed match must hold the compute lock on its
 host. Existing registered cohorts continue on Sketch5; local development does not
 change their environment or authorize mixing their results.
-Source uploads are forbidden while the source lock is held. No concurrent timed
-benchmarks, parameter fishing, failed-seed rerolls, or unapproved default changes.
+Source uploads are forbidden while the source lock is held. Concurrent timed games
+are authorized under the coordinated resource policy above. Parameter fishing,
+failed-seed rerolls and unapproved default changes remain prohibited.
 
 ## What belongs in Git
 

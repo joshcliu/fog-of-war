@@ -1,0 +1,30 @@
+{
+  "id": "v13-kl-cold-20261210",
+  "registeredAt": "2026-12-10",
+  "question": "With 128 freshly sampled boards and no reused subtrees, does the priced root choice improve scores against submitted Fogitos v13?",
+  "priorEvidence": "A retrospective of v12-recipe-parts-spar gave KL minus legacy of -4.7 points on carried roots and +4.3 on mixed fresh roots with subtree reuse. That opponent saw the true board. Both simple-effect intervals included zero.",
+  "clock": [180, 2],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/runs/v13-kl-cold-20261210/candidate",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc10",
+  "archiveSha256": {"v12-rc10": "47627580b2f5a486540bc4fe3a41daa87e7fb98103eec486f74fdb1783fb291f"},
+  "runnerSha256": "6704587706060ebdd12001e869d10a9094b05834b86908b2d55ab5e27443d1c1",
+  "refereeSha256": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+  "monitorSha256": "0666ae8a9663904ad92c135993c113c974051e244d4a4db0a70638be5c34aa05",
+  "speedReaderSha256": "2102098780a7813735191a0aa2021bb137cac740ac3d1a7e4b20dc25ea6fa221",
+  "opponentMetrics": true,
+  "arms": {
+    "LEGACY": {"env": {"FOW_POSTERIOR_ROOTS":"cold","FOW_WEIGHT_ROOTS":"128","FOW_WEIGHT_TOP":"0","FOW_ROOTS_EVEN":"0.5","FOW_GADGET_KL":"0"}},
+    "KL": {"env": {"FOW_POSTERIOR_ROOTS":"cold","FOW_WEIGHT_ROOTS":"128","FOW_WEIGHT_TOP":"0","FOW_ROOTS_EVEN":"0.5","FOW_GADGET_KL":"0.15"}}
+  },
+  "firstSeed": 3461000001,
+  "pairsPerArm": 200,
+  "smokeSeed": 3464000001,
+  "smokePairs": 2,
+  "seeds": "Candidate firstSeed+p, opponent firstSeed+1000000+p. Same role seeds across arms and colors. Natural starts. First and second 100 pairs are disjoint checks.",
+  "resources": "Queue behind the existing main Sketch5 lanes. Up to 48 two-physical-core/four-thread lanes restricted to 0-79,84-99,128-207,212-227. Same package bytes, clock and referee for both players. Opponent uses private observations and its default settings.",
+  "safety": "Eight normal-clock smoke games on separate seeds. Require complete ledgers, correct private cold-roster traces in both arms, no reused subtrees, correct root masses, expected KL regime, clean clocks, memory and no forfeits or worker errors. Audit again on the strength set.",
+  "primary": "Estimate KL minus LEGACY points against v13. Pair by role seed and color, average both colors, then bootstrap the 200 complete pairs together (20000 draws, seed 20261210). Report percentage-point difference with percentile 95% interval; a positive lower bound supports KL on this architecture.",
+  "advancement": "Independently of attribution, require KL to beat frozen v13 with a strictly positive lower bound over 50% and both 100-pair halves above 50%. Advance only when both attribution and direct gates and all safety checks pass. Report color splits. No automatic upload.",
+  "stopping": "Fixed sample, no changes based on partial scores. Preserve all attempts. Stop for review on infrastructure or player failure, changed dependencies, or two successive five-minute speed readings below 1100 opponent expansions per search second on at least 20 recent games. At each completed stage stop on incorrect metrics, a final clock under 10s or a process-tree peak over 4096 MiB. No rerolls."
+}

@@ -1,0 +1,61 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-09",
+ "id": "arena-route-v12-recipe-parts-spar-2026-12-09-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-hf",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponentEnv": {
+  "FOW_POSTERIOR_ROOTS": "warm",
+  "FOW_TRUTH_SHARE": "0",
+  "FOW_TRUTH_LIFT": "1000000"
+ },
+ "opponent": "The sparring opponent of the earlier studies: release/v12-def told the true board at every root draw (FOW_POSTERIOR_ROOTS=warm, FOW_TRUTH_SHARE=0, FOW_TRUTH_LIFT=1000000; the runner keeps its truth file). It stands in for the arena's top teams.",
+ "arms": {
+  "R11": {
+   "env": {}
+  },
+  "GG": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_WEIGHT_TOP": "0",
+    "FOW_ROOTS_EVEN": "0.5",
+    "FOW_GADGET_KL": "0.15"
+   }
+  },
+  "GK": {
+   "env": {
+    "FOW_GADGET_KL": "0.15"
+   }
+  },
+  "GE": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_WEIGHT_TOP": "0",
+    "FOW_ROOTS_EVEN": "0.5"
+   }
+  },
+  "GG75": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_WEIGHT_TOP": "0",
+    "FOW_ROOTS_EVEN": "0.75",
+    "FOW_GADGET_KL": "0.15"
+   }
+  }
+ },
+ "pairsPerArm": 150,
+ "firstSeed": 2968000001,
+ "question": "Against the board-told opponent, which half of Greek Gift's root recipe carries its gain over rc11's settings, the priced choice (GK) or the fresh roots with half drawn evenly (GE), and does a larger even share (GG75, three quarters) add to the full recipe (GG)?",
+ "rationale": "Written at 17:27 UTC on 2026-12-09, before any game of the screen and with its smoke (runs/v12-recipe-parts-smoke, seeds 2899999401 on) still playing. The full recipe is +5.2 [+0.5, +10.1] over 300 pairs on this opponent (runs/v12rc12-spar, runs/v12rc12-spar2) and zero against our fog-bound builds, so this opponent is the yardstick on which a further step can be looked for. In those games the recipe's king check replaced a move in 5.7% of games against 17.2%, it took nearly twice as many kings from standing attacks and captured into unseen recaptures a third less often: the search itself covers worlds the weighted draw leaves out, which points at the even half of the root draw; fresh roots with the priced choice at lambda 0.3 and no even half read +0.5 [-8.2, +8.8] on this opponent over 100 pairs on an earlier base (arm RK of runs/v12-spar-king); the priced choice has never been played here alone. Arms are settings on release/v12-hf (worker fast84, rc11's defaults, hide switches off), so GG is rc12's settings on a worker that differs from rc12's only by switches that are off.",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5. Runner: src/runner_spar.py, 62 lanes. Host script src/queue-parts.sh starts it and applies the speed rule.",
+ "stopping": "Fixed 1,500 games (150 pairs an arm, both colours), arms interleaved by pair. Stop for review on any failure or forfeit. Speed rule, applied by the host script every five minutes: the opponent's speed over games started in the last ten minutes (at least 20 of them) under 1,100 expansions per search second on two readings in a row stops the runner; the rows played stay and the stop is recorded as an early stop.",
+ "reading": "First moves by colour before any score. Then per arm: points with an interval, failures, clocks, by colour; each arm minus R11 and GG75 minus GG on shared pairs with paired intervals. GG minus R11 is also pooled with the 300 earlier pairs (packages as zipped there, settings on release/v12-hf here; said so beside the number). Beside the scores: how often the king check and the opening check replaced a move, kings taken from standing attacks, captures into unseen recaptures, material at ply 80, score from level at ply 60. Not read unless R11 scores 10 to 45%.",
+ "decision": "Nothing is packaged from this screen alone. (1) The recipe's standing: the pooled GG minus R11 over 450 pairs is reported; if its 95% interval no longer clears zero, the choice between rc11 and rc12 goes back to the owner as level, and that is said plainly. (2) The halves: one is named as carrying the gain only if it is at +4 or more over R11 and the other at +1 or less; otherwise the halves are reported as not separable at this size and no further split is played. (3) The even share: GG75 at +4 or more over GG goes on to 200 fresh pairs against GG on this opponent and 200 against release/v12-def fog-bound, and becomes a release candidate only if the fresh pairs give +2 or more with the pool clear of zero and the fog-bound estimate is -3 or better; below +4 the even share stays at one half and no other share is played.",
+ "limits": "One opponent of our own family, told the board. 150 pairs resolve about seven points between two arms; the parts are read for direction, not size."
+}

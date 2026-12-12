@@ -1,0 +1,33 @@
+{
+  "id": "joint-history-advantage-2026-11-16-v1",
+  "output": "results/local-joint-history-advantage-2026-11-16-v1",
+  "seed": 181611211,
+  "expertFamilies": "results/local-private-move-filter-2026-11-16-v1/families.json",
+  "branchTraining": "benchmarks/plans/local-population-advantage-2026-11-16-v1.json",
+  "branchValidation": "benchmarks/plans/sketch5-population-planner-returns-2026-11-16-v1.json",
+  "rationale": "Train what a hidden square contains and what an alternative action earns through the same representation of a player's private transcript. Existing detector-only memory made five immediate saves but lost every subsequent game. Previous reward player froze its private encoder and mainly learned concentration. This study learns the spatial encoder and relative action preferences, including the actual terminal value of native alternatives.",
+  "data": "Take the first 768 public training and 96 public validation families in the pinned manifest, one seat alternating by order. Sample at most one decision each sixth own move, plies 8 to 108. Drop the public game or native training origin if its first eight plies match a validation origin from the other corpus. Also exclude training origin seeds and eight-ply opening prefixes shared with any of the 39 historical branch validation cases. Count exclusions. Use all remaining eligible cases from the audited seven-study terminal training dataset; preserve equal weight for both defenders and each opening case. All 39 cases of the separate 752-branch study serve as retrospective validation for this new architecture. Never call those results a fresh match of this player. Leave fresh from-opening games and a third opponent for prospective tests.",
+  "inputs": "The same live interface in every arm accepts ordered private observations and own recorded moves. Orient the board for the actor, encode sightings at lags 0,1,2,4,8,16, the last observed contents/age, the origin and destination of our last move and square coordinates. Learn 24 spatial channels through three convolutions including a dilated layer. A policy reads source and destination features, piece, promotion and global context. It ranks the whole private legal menu. No opponent move, true board, native risk or sample, opponent identity, future sighting or seed enters the policy. Store all model parameters.",
+  "training": "Four paired fits with identical initialization and expert example order, learning rates and number of backbone updates. Each trains expert-action cross entropy. Belief adds hidden-square 7-class cross entropy from referee-only supervision. Return adds a pairwise cross entropy on the same action logits for actually tested alternatives, using target (1 + averaged paired terminal point difference)/2. Draw one native pair-example per expert example, sampling cases uniformly. All representations are trainable in every arm. AdamW lr .001, batch 64, 8 epochs, gradient norm capped at 3. No parameter or epoch selection. Test exact replay of private inputs from the referee on both colors.",
+  "arms": [
+    "expert",
+    "belief",
+    "return",
+    "joint"
+  ],
+  "epochs": 8,
+  "batch": 64,
+  "lr": 0.001,
+  "beliefLossWeight": 0.5,
+  "returnLossWeight": 1,
+  "lags": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "gate": "Record public expert NLL/top3, hidden-square NLL, both defenders' matched alternative point totals, decision changes, family-paired intervals and all failures. Require joint hidden-square NLL below expert-only, at least 4 choices changed from native, and joint points at least native's on both historical defender panels, strictly higher on one. Only on passing qualify the whole native search integration. Validation panels with disjoint training origins are retrospective. No old seed rerolls, forfeits discarded or promotion from offline gains.",
+  "resource": "Local research compute slot, four CPU extraction processes and up to four PyTorch training threads while Sketch5 hosts an independent 144-game benchmark. Reserve new paired normal-clock native screen seed base 181620901 only after an offline pass and native protocol qualification. Whole games against release, Resolve and held-out Auxiliary Recovery required for any new strength claim. No uploads or changes to the release."
+}

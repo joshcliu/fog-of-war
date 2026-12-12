@@ -1,0 +1,7 @@
+{
+  "corpus": "results/sketch5-private-teacher-2026-11-14-v2",
+  "population": "benchmarks/plans/local-submission-material-history-2026-11-13-v1.json",
+  "design": "Descriptive feasibility of a Kriegspiel-inspired specialist. Scan every searched, emergency and ordinary teacher decision in the original training partition plus the submitted bot side of all 72 historical population games. Other policy turns/calibration splits excluded. Analyze cohorts separately. From the starting position track only captures inferred from the acting side's own moves and immediately preceding private observation. Opposing promotions preserve the opposing piece count. Count positions with exactly one opposing man and our rook/queen still present; exclude terminal frames. Audit all counts against the referee only afterward. Track first qualifying turn and eventual outcome as context; never infer the counterfactual result.",
+  "gate": "Any per-turn count mismatch halts interpretation. Advance a practical bare-king module only if at least 4 distinct population games offer a qualifying decision and at least 2 end in a loss or draw. Otherwise archive as a niche specialist and do not advance to matches.",
+  "output": "results/private-bare-king-incidence-2026-11-14.json"
+}

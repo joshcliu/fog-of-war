@@ -1,0 +1,34 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-07",
+ "id": "arena-route-v12-no-repeat-vs-v9-2026-12-07-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-nr",
+ "question": "Against a weaker opponent, where a draw costs us points, does the no-repeat rule turn draws into wins? Submitted v9 stands for the lower-ranked arena teams against which 22 of our 31 arena draws were played.",
+ "rationale": "Draws, measured 2026-12-07 (analysis/draw_report.py): Fogitos drew 16.9% of its 160 saved arena games (v11's record: 25 of 200; v12's: 6 of 38), Farsight 4.6%, Magnus RLsen 7.5%, Knight Vision 6.5%, Ex Republics 2.9%. Locally 20 to 31% of games against our own builds. Nearly all by threefold repetition (24 of 27 in the arena) from level material (24 of 27 within two points; only 2 with a lead of three or more), at a median ply of 129 after about 19 plies without a capture or pawn move. By the arena record 22 of the 31 draws were against teams ranked 13th or lower, whom we otherwise beat 75 to 90% of the time, and none in 30 games against the top five. The search does not see the game's past: repetition is a draw only inside the tree and only at a depth it rarely reaches (runtime.hpp repeated(): depth 4 or more), so at the root a move that completes a repetition is valued like any other.",
+ "intervention": "release/v12-nr: worker fast72 (fast69, rc9's worker, plus fast_eval/no_repeat_install.py; brain sha256 fd6c9e4c...), rc9's settings with the opening lines off (release/settings_v12_def.json, as v12-def). The worker keeps the placement of our own men at the start of each of our turns. With FOW_NO_REPEAT=n, after every other stage has chosen the move: if it would set our men as they stood at the start of n or more of our earlier turns and the search's value of it is not below -0.15, the best move that does not is played instead, provided its value re-read with the exact chance of losing the king at once is within 0.05 of the chosen move's and that chance is no higher by more than 0.005. Arm OFF: nothing set (plays as v12-def). Arm NR2: FOW_NO_REPEAT=2 (never a third time: a threefold repetition cannot complete).",
+ "arms": {
+  "OFF": {
+   "env": {}
+  },
+  "NR2": {
+   "env": {
+    "FOW_NO_REPEAT": "2"
+   }
+  }
+ },
+ "opponent": "Submitted v9: release/v9-rc3 (as in the v12 release checks).",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v9-rc3",
+ "pairsPerArm": 100,
+ "firstSeed": 2902000001,
+ "stoppingRule": "Play all 400 games; arms interleaved by pair.",
+ "reading": "Per arm: points with a paired bootstrap interval, failures, clocks, the share of games drawn and by which rule. NR2 against OFF on shared seeds (study_pairs.py). From the worker's log: turns on which the rule replaced the move, a game and by stage, and the value given up (repeatCost). From the games: walk-ins and king moves per 100 moves by arm (arena_king_hazard.py, arena_check_offers.py), since a king told not to go back may wander.",
+ "selection": "NR2 minus OFF on shared seeds at +3 points or more with draws at most half of OFF's: the rule converts draws against weaker opposition and goes into the next candidate (if it was not rejected against v12-def). A paired interval wholly below zero: rejected. In between: recorded; it goes into a candidate only if the run against v12-def qualified it. If NR1 qualified against v12-def and NR2 did not, this run does not speak for NR1.",
+ "limits": "200 games an arm resolve about seven points either way; a rule that only turns draws into decisive games is worth, against an opponent we beat about three times in four, about a quarter of a point a draw; with some 20 draws in 200 games that is a few points, at the edge of what 200 games show. v9 is our own old build, not an arena team. Our own men standing as before is necessary for a repetition, not sufficient, so the rule also acts where no draw was near. The host is shared; both bots of a game share a lane."
+}

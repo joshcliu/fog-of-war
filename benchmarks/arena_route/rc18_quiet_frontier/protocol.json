@@ -1,0 +1,89 @@
+{
+  "id": "rc18-quiet-frontier-20261202-v1",
+  "base": "v11-rc12c",
+  "baseSHA256": "e52e9c333c926f580224cb5f3aeebc6c40a16fb3120261575af5eca85b5497ad",
+  "opponentHashes": {
+    "v10-rc19": "66d5a0bff1896b72e1ae133add16dc5d975c4fcb5f8194386beae478d0fdf9d9",
+    "v9-rc3": "2087562aedde03aea2b7232d6a5176d5c13faa213bc4f23e7c61a8873efa2a56",
+    "v8-rc2": "8fee449a4e142900e64a89a330d42280c55298253c64438e41ca2d2c7d7c5f61"
+  },
+  "lanes": 40,
+  "opponentSeedOffset": 1000000,
+  "arms": {
+    "candidate": {},
+    "stock": {},
+    "v10control": {}
+  },
+  "question": "Does spending some existing expansions on quiet piece landings with a possible unseen taker improve terminal points against submitted v10?",
+  "change": "Start from castling-fixed stock RC12c. Select quiet landings of friendly knights, bishops, rooks or queens on a sampled current root. Prioritize ordinary tactical nodes under a leading own move when an unseen enemy may take the landed piece. Use the stock solver for opponent and our response. Keep identical clock, model and legal action support. No move veto or extra reward.",
+  "diagnostics": "A synthetic native fixture checks both colors, unsupported and visible threats and the capture-response path. Check fixed-work flag-off replay parity on both seats, both seats from the extracted ZIP at arena settings, and 16 short-clock games. Require targeted publication on both candidate colors during safety; zero false activations for stock. Count activity, searched turns, and hidden quiet losses. Offline referee truth is used only after sealed decisions.",
+  "safetyRule": "Count and stop on infrastructure, receipt, clock or forfeit failure; drain active games, never reroll. Same 180+2 clock, standard position, color reversal and role-fixed streams within each stage. 45+1 separate safety. Idle leased lanes only, four logical CPUs per lane and 8 GiB limit per game.",
+  "gate": "On fresh seeds 200 games per arm against submitted v10. RC18 needs at least 110/200 and at least 3 percentage points matched gain over RC12c to proceed. Confirm unchanged on 400 fresh games per arm, scoring strictly above 60%, lower two-sided color-paired 95% bound above 50% and a positive matched gain. Report separately whether the lower bound clears 60%. Qualifiers go on to transfer versus v9 and v8, 200 per arm/opponent, with v10 as their concurrent reference. No default or upload. Record every failure and preserve incomplete runs.",
+  "safety": {
+    "v10-rc19": {
+      "pairs": 4,
+      "firstSeed": 4111000001,
+      "arms": [
+        "candidate",
+        "stock"
+      ]
+    }
+  },
+  "screen": {
+    "v10-rc19": {
+      "pairs": 100,
+      "firstSeed": 4114000001,
+      "arms": [
+        "candidate",
+        "stock"
+      ]
+    }
+  },
+  "confirmation": {
+    "v10-rc19": {
+      "pairs": 200,
+      "firstSeed": 4117000001,
+      "arms": [
+        "candidate",
+        "stock"
+      ]
+    }
+  },
+  "transfer": {
+    "v9-rc3": {
+      "pairs": 100,
+      "firstSeed": 4120000001,
+      "arms": [
+        "candidate",
+        "v10control"
+      ]
+    },
+    "v8-rc2": {
+      "pairs": 100,
+      "firstSeed": 4123000001,
+      "arms": [
+        "candidate",
+        "v10control"
+      ]
+    }
+  },
+  "dependencySHA256": {
+    "runs/rc13-clock-validation-20261130-v1/run.py": "79b14c532d189cac648b0be65ef24d35bf5bbe3c11992db286276888f63e2103",
+    "runs/rc13-clock-validation-20261130-v1/capacity/capacity.py": "41dc05d77931113dcf0977fc4b45f5134dd8001df7e213c2c8b9d5b5b23a36c1",
+    "runs/rc13-clock-validation-20261130-v1/grade.py": "06c0e785578dbc06b103343224738ce0ff4303ffea6f9b1d5a5b51bedff320b2",
+    "runs/rc13-clock-validation-20261130-v1/clock_audit.py": "2e58da11dbadd2674a2fb6c75fd5c6f80feba48a13c8a9af1404b1ba1de819d6",
+    "runs/rc13-castling-leaf-repair-20261130-v1/lane_tools/field.py": "80a41197a99ae47f9d392f669c3bcf8358ee298f9f240fac6b985bff207789e2",
+    "runs/rc13-castling-leaf-repair-20261130-v1/lane_tools/trap_study.py": "a1b4199a3d33ff805a92e1988ca2106fe28f5220c18fdf9b5e2e45556ffed9ab",
+    "runs/rc12c-overnight-belief-20261201-v1/overnight.py": "77e81665eb4ef6ee3fbb084161e51b6218f73081d22e80810a89708377b51379",
+    "runs/rc12c-overnight-belief-20261201-v1/diagnostics.py": "e5ded4ed15abf638359c04b046ba9999b9c22b45941df03c794f5141c107c9c0",
+    "runs/rc12c-overnight-belief-20261201-v1/archived_recaptures.py": "5d8b0678d07375868552e8142643f21ad87928d8bef1af023556722c1c31d90d",
+    "runs/rc12c-overnight-belief-20261201-v1/score.py": "872bac2c414543d2bfc3e0bfc3aaef66089588696da1bfdc47fbeb8296ebb862",
+    "src/zip_check.py": "d973b8ced23bf7ba453352de4a1713e5aa516a0ed877910bd25a020a2a5857fd",
+    "runs/rc13-castling-leaf-repair-20261130-v1/parity.py": "086b1e6a7b243825a38fd19b798fa6d56e8537086ffff8e3f8f9860d5ce4ec9b",
+    "runs/rc17-private-reply-20261201-v2/estimate.py": "ba4ce8883bda72aad65ac0c55cd4b4bcede3e0d156d72de473c9576dac9fbe61"
+  },
+  "candidate": "v11-rc18",
+  "flag": "FOW_QUIET_FRONTIER",
+  "rationale": "11/200 historical A3-v10 games were avoidable first-concession nonwins with a quiet landing onto a hidden attack; RC15 addressed higher-piece captures. RC17 softened the opponent throughout the tree and failed its screen. This candidate keeps the strategic defender and targets where we allocate existing work.",
+  "schedule": "At every eighth existing expansion-selection attempt, inspect up to two positive-support root actions on the naturally sampled current-information root. Up to 256 probes and 64 selections per own turn. For a quiet nonpawn, nonking move, identify opponent attackers currently unseen on that sampled root that can capture onto its destination. Choose a full ordinary node for the reply or following response. When multiple hidden captures are available, prefer the child with the lowest cached value for us. All legal alternatives remain in each expanded node."
+}

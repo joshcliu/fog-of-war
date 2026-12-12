@@ -1,0 +1,68 @@
+{
+  "id": "sketch5-misty-v1-export-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-03T02:01:16.181972+00:00",
+  "output": "results/sketch5-misty-v1-export-2026-11-03-v1",
+  "scope": "Artifact export only, after both completed other-opponent checks support provisional v1. No engine execution, rebuild, new strength games, upload or default change.",
+  "authorization": "Prepare the selected unchanged candidate for a provisional v1 after the user-requested 20-game other-opponent comparisons. Original 100-game confirmation remains stopped.",
+  "opponentJob": "sketch5-misty-v1-opponents-v1",
+  "opponentOutput": "results/sketch5-misty-v1-opponents-2026-11-03-v1",
+  "packageInventory": "results/submission-v1/package-plan.json",
+  "dependencySupplement": "results/submission-v1/dependency-supplement-2026-11-03.json",
+  "runtimeInventory": "results/submission-v1/export-runtime-inventory-2026-11-03.json",
+  "additionalNotices": {
+    "submission/misty_v1/README.md": "README.md",
+    "submission/misty_v1/NOTICES.md": "NOTICES.md"
+  },
+  "resources": {
+    "host": "sketch5.csail.mit.edu",
+    "cpuAffinity": [
+      126,
+      127,
+      254,
+      255
+    ],
+    "addressSpaceLimitGiB": 8,
+    "gpus": 0,
+    "concurrency": 1,
+    "locks": "remote source lock and compute_slot",
+    "maximumRuntimeSeconds": 600
+  },
+  "limits": {
+    "entries": 10000,
+    "expandedMiB": 512,
+    "zipMiB": 128
+  },
+  "prerequisites": [
+    "Opponent worker completed with exit0 and absent process. Both complete balanced20-game screens have at least12points and clean audits.",
+    "Inspect and independently audit the final all-attempt opponent ledger before dispatch.",
+    "Frozen controller/runtime manifests and original65-file inventory match; no rebuild or changes to strategy."
+  ],
+  "steps": [
+    "Copy only explicit engine/dependency/source/public metadata/notice lists; preserve native package wrapper and binary bytes.",
+    "Hash full copied dependencies for the new package; metadata/size-only inventory is not a historical full-payload hash.",
+    "Exclude installation receipts, editable-install paths, virtual environments, private games and credentials.",
+    "Check deterministic archive membership, CRC and arena archive limits. Preserve partial output and stop on any failure."
+  ],
+  "acceptance": "Export passes only after all identity, payload hash, archive content and size checks. This is not native ABI, isolated startup, performance, memory, gVisor or strength validation.",
+  "stopping": "Fail closed and preserve output on any mismatch or archive limit. Do not overwrite/retry the same output or automatically launch tests/uploads. Packaging repairs use a separately recorded version.",
+  "runtimeValidationPending": true,
+  "uploadAuthorized": false,
+  "defaultChangeAuthorized": false,
+  "expectedFilesSha256": {
+    "benchmarks/misty_submission/export.py": "7cb3a03f343fe694b74ecdf1a2706598a0c3bfe1cadedee3bbd40256bc14194e",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "submission/misty_v1/launch.py": "84900b68a54c00a386e66ff1e1da263eac66045ca41572048055e0c23729a062",
+    "submission/misty_v1/run.sh": "d79d13093f0d49d03e6114a29de4dfc397b8a4368ee2465d72670fd8377fcb8d",
+    "submission/misty_v1/README.md": "b0899a88397c13093041d43463572f2f14a90fb0c20e25bc3c54505202841a22",
+    "submission/misty_v1/NOTICES.md": "4309ed05fd688dd2547e03383dc7c0f1fb99bd96f17f1c797748a4b8fc1e8b8b",
+    "results/submission-v1/package-plan.json": "1d9c86ce60583aa5d85d470a641c2d20f725129603d4ba0a26e95fadcb0ee8c2",
+    "results/submission-v1/dependency-supplement-2026-11-03.json": "bb861c4fd2caae0cef7d073a0b45c4decd056d629a0685d8130e9901bbb4c910",
+    "results/submission-v1/export-runtime-inventory-2026-11-03.json": "596d18cbcbb19be4aba5333ab62137cde0764fa4963c7fe619b406fdec43cd0d",
+    "results/sketch5-misty-resolve-throughout-games-2026-11-02-v1/frozen-candidate.json": "169e26b1aed26620754786989b3a119ccc98968c800df6a6a1512ca068b479b9",
+    "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json": "d9fab6758897448d4436acc430f48dc1781f948111c488da1cc7b81cc40aa93f",
+    "benchmarks/plans/sketch5-misty-v1-opponents-2026-11-03-v1.json": "051847034090d768165d67a9071297fa0e002dfc927402ca781c4a019d60754e"
+  }
+}

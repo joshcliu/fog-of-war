@@ -1,0 +1,35 @@
+{
+  "id": "terminal-plan-rank-mass-2026-11-16-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-16T10:12:46.639831+00:00",
+  "output": "results/local-terminal-plan-rank-mass-2026-11-16-v1",
+  "old": "results/local-four-turn-private-policy-2026-11-16-v1/persistent.json",
+  "new": "results/local-terminal-plan-selfplay-2026-11-16-v1/170075311/player.json",
+  "encoder": "results/local-full-menu-search-fit-2026-11-16-v1/player.json",
+  "returns": "results/local-private-action-returns-2026-11-16-v1/returns.json",
+  "pairs": 48,
+  "seed": 171771000,
+  "defenders": [
+    "imitation",
+    "factored"
+  ],
+  "rationale": "A terminal-trained policy beat its initialization. Determine whether it learned which moves to prefer or changed how confidently it selected the same moves. Use the prespecified first seed. Factorially exchange the ordering and sorted probability masses of the option and private legal move distributions on each decision. The two off-diagonal policies share exact probability spectrum with their mass source, using their ranking source for assignment. Stable label/uci order breaks ties. Color-swap all arms under common independent new seeds, 48 pairs per defender, normal starting position and complete referee rules. This is explanatory and cannot promote a submission. Positive paired 95% lower ranking effect at both levels against both opponents warrants learning search proposal order. Archive negative or ambiguous evidence; no rerolls.",
+  "resources": "Up to four local CPU matches under one compute lease. 180+2 charged inference, same private support, 800-ply integrity stop. Audit every replay, confirm diagonal move parity on both colors at the first seed per defender.",
+  "hashes": {
+    "results/local-four-turn-private-policy-2026-11-16-v1/persistent.json": "707fdf2186182dd099e6a89998e0449800b5b58f16c18b3b9a129e6c4ae75d08",
+    "results/local-terminal-plan-selfplay-2026-11-16-v1/170075311/player.json": "e09d7cd47de80d37598c375ba84475256ee1001193f888ab94ca0cfda3adc16f",
+    "results/local-full-menu-search-fit-2026-11-16-v1/player.json": "9106a04d564381e3e876ea75429783dc1a79f6e710529260f991814b4cfb5bf1",
+    "results/local-private-action-returns-2026-11-16-v1/returns.json": "7400f8b0ad467322619f63018db6285acd7ce3381ccf1e3b4a66523e32557168",
+    "benchmarks/plan_returns/rank_mass.py": "249ea8eea5413bddb1c09af859cd97866952929ef780ef5f2c8ef8574419f8db",
+    "benchmarks/plan_returns/terminal_selfplay.py": "0efc6e28cb766cce505f9e61156694039970782b56ef33b9719ad7de0a941fca",
+    "benchmarks/plan_returns/terminal_player.py": "ceb6f3ffabe8d29262bf5c20343a9356f28b33e5468758dd895c4153193beeef",
+    "research/terminal_plan_player.py": "8dbc037c61e014ead23307408b4de7e9024a9a7d23704a28441f41e4665b5b36",
+    "research/private_action_returns.py": "b1b2c628fac37dfdb198a89871b81a6dce4eca8c336d7cea73c375605bc53e39",
+    "research/full_menu_player.py": "70713b2cc33565e81b0d408f34c6ce74a538715616e97147e048224b53c536f9",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a",
+    "research/four_turn_private_policy.py": "fd9f598d0c0e2185e4637f6a5d146aeb2363433777386d04ea71a0c64d855a26",
+    "research/private_attack_map.py": "20048d13487cd709e31d8b3a4f996398ac3a7835cdfed9980dfad33730273654",
+    "results/local-terminal-plan-selfplay-2026-11-16-v1/review.json": "f8d403a7342d797104ede1fd3186a5f4800cb7e429b3a8497974c6ef27c3794d"
+  }
+}

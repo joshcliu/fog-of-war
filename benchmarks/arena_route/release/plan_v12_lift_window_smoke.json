@@ -1,0 +1,47 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-10",
+ "id": "arena-route-v12-lift-window-smoke-2026-12-10-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-wl",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponent": "release/v12-def",
+ "arms": {
+  "L1": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0"
+   }
+  },
+  "LA": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_TRUTH_LIFT": "10"
+   }
+  },
+  "LE": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_TRUTH_LIFT": "10",
+    "FOW_TRUTH_LIFT_UNTIL": "25"
+   }
+  },
+  "LL": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_TRUTH_LIFT": "10",
+    "FOW_TRUTH_LIFT_AFTER": "25"
+   }
+  }
+ },
+ "pairsPerArm": 2,
+ "firstSeed": 2899999701,
+ "question": "Smoke: whole games without failure on worker fast86 for the four arms of the lift-window what-if, and the lift acting only inside each arm's window. Never scored.",
+ "stopping": "Sixteen games.",
+ "reading": "Failures, clocks; share of searches with truthLifted by ply band per arm; the true board's root share. No score is read.",
+ "decision": "None; a failure or a lift outside its window stops the what-if for review."
+}

@@ -1,0 +1,54 @@
+{
+  "id": "local-v7-alias-fixed-tails-2026-11-27-v1",
+  "output": "results/local-v7-alias-fixed-tails-2026-11-27-v1",
+  "parent": "results/local-v7-alias-attack-private-replay-2026-11-27-v1/parent/brain",
+  "model": "results/sketch5-v6-tactical-sampler-games-2026-11-21-v1/model",
+  "stockfish": "results/arena-openings-v1/reference/assets/stockfish14",
+  "rounds": 4,
+  "orderSeed": 3370100001,
+  "pins": {
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/match/v7-3200310001-ordinary-black/replay.json.gz": "e8056858ab53738fde7dd382712ffea800430761425462a6775c030bc163cf64",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/match/v7-3200310002-ordinary-black/replay.json.gz": "9715ebd25007f317a58e8b0ff23fb44c15cd877868b35ada2ca59e034a9d0316",
+    "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/match/v7-3200310004-ordinary-black/replay.json.gz": "cdccc3f0ba5f831ee9527926a9d1c653ad2fe6f058f3f41adfd839a5401eb072",
+    "results/local-v7-alias-attack-private-replay-2026-11-27-v1/parent/brain": "14b4db3dc4ff3a2b1d6ba3872724433476f9f7086de17b5b10d5e67424d8a8d8",
+    "results/local-v7-alias-attack-private-replay-2026-11-27-v1/result.json": "f13edbd8fcd708efd734c1fcde47113de2748f63d794b1e5e9146fa141e6ea23",
+    "benchmarks/v7_alias_attack/local_tails.py": "fb8dc341d0e7415e7e13a26a7278d30eec3801e42a614d100ddc290fb902d82f",
+    "benchmarks/greek_gift_model/expert_choice_study.py": "9d12e0c58ec735e5436c74d93060a2342c8687925b2c19322bfeac2e3faf485f",
+    "results/arena-openings-v1/reference/assets/stockfish14": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7"
+  },
+  "cases": [
+    {
+      "ply": 9,
+      "source": "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/match/v7-3200310001-ordinary-black/replay.json.gz",
+      "side": "black",
+      "native": "a6c7",
+      "alternative": "c8f5",
+      "pairSeed": 3357100001
+    },
+    {
+      "ply": 11,
+      "source": "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/match/v7-3200310002-ordinary-black/replay.json.gz",
+      "side": "black",
+      "native": "g7g6",
+      "alternative": "d8a5",
+      "pairSeed": 3357100003
+    },
+    {
+      "ply": 9,
+      "source": "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/match/v7-3200310004-ordinary-black/replay.json.gz",
+      "side": "black",
+      "native": "g8f6",
+      "alternative": "d6e6",
+      "pairSeed": 3357100007
+    },
+    {
+      "ply": 11,
+      "source": "results/sketch5-v7-hidden-reply-field-2026-11-23-v1/match/v7-3200310004-ordinary-black/replay.json.gz",
+      "side": "black",
+      "native": "g7g6",
+      "alternative": "d6e6",
+      "pairSeed": 3357100007
+    }
+  ],
+  "question": "Evaluate every switch from the completed eight-transcript private activation cohort on a Mac build of frozen v7, four fixed refinement rounds throughout. Both seats reconstruct the same original private prefix independently. Compare their ordinary search receipts before crediting the same clock bank at the fork. Both arms play ordinary v7 after that single choice. Record all failures. These overlapping selected Black starts are mechanism evidence and no fresh whole-game or Linux result. No pooling, parameter changes or repeat after a failure."
+}

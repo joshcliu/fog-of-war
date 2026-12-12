@@ -1,0 +1,372 @@
+{
+  "id": "sketch5-guard-monotonic-games-2026-11-12-v2",
+  "status": "registered",
+  "registeredAt": "2026-11-12T10:40:53.440537+00:00",
+  "runner": "benchmarks/guard_monotonic_games/study_v2.py",
+  "output": "results/sketch5-guard-monotonic-games-2026-11-12-v2",
+  "protocol": "docs/guard-monotonic-games-repair-2026-11-12-v2.md",
+  "resourceProfile": "learning-rss-v1",
+  "python": ".build/misty-system-allocator-v1/venv/bin/python",
+  "qualificationReview": "results/guard-monotonic-review-2026-11-12-v1.json",
+  "qualificationSeed": 95720000,
+  "qualificationIterations": 4,
+  "cases": [
+    {
+      "id": "i6i9ry93",
+      "replay": "data/public-top20-2026-11-12-v1/replays/i6i9ry93.json",
+      "sha256": "6160c621bef3a71c3385be40da762242a6ba894511b5c56a1c97d4f00caa3802",
+      "group": "dy4ovk7o",
+      "ply": 24,
+      "side": "white",
+      "seed": 95720001
+    },
+    {
+      "id": "ejtxgexd",
+      "replay": "data/public-top20-2026-11-12-v1/replays/ejtxgexd.json",
+      "sha256": "ab6e036c76027d4ad43485cde59e4c1e9c769c754102136176c15cbe6c1906e1",
+      "group": "ejtxgexd",
+      "ply": 25,
+      "side": "black",
+      "seed": 95720002
+    },
+    {
+      "id": "pk7h6wl9",
+      "replay": "data/public-top20-2026-11-12-v1/replays/pk7h6wl9.json",
+      "sha256": "8358b743bc6eaf79d55bf58b26bef62260c3b971a6dbd09d176d0a3a899df741",
+      "group": "4q33ay0b",
+      "ply": 40,
+      "side": "white",
+      "seed": 95720003
+    },
+    {
+      "id": "002y3ce5",
+      "replay": "data/public-top20-2026-11-12-v1/replays/002y3ce5.json",
+      "sha256": "066ca2dc0c3d710b4d8a9d81f4ed79d4675a32b53f58bc9c1fc155c828b193fc",
+      "group": "002y3ce5",
+      "ply": 41,
+      "side": "black",
+      "seed": 95720004
+    }
+  ],
+  "qualifiedNativeSha256": "8bfc58db3ad2bcb1df5324af345d3635abd8eec4fd7458fb17a21784bcd72c8f",
+  "opponent": {
+    "root": "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated",
+    "manifestSha256": "bd87858cf8fe679730386c4d90d2f8c2115d6d1bf76d483fd6a0190351709c8d"
+  },
+  "resources": {
+    "maximumWorkers": 24,
+    "logicalCpusPerLane": 4,
+    "reserveGiB": 32,
+    "rssGateGiB": 8,
+    "aggregateRssGiB": 64,
+    "placementSampleSeconds": 2,
+    "startupSlots": 2,
+    "startupQueueSeconds": 300
+  },
+  "timeControls": {
+    "safety": {
+      "baseSeconds": 30.0,
+      "incrementSeconds": 0.5
+    },
+    "screen": {
+      "baseSeconds": 180.0,
+      "incrementSeconds": 2.0
+    }
+  },
+  "safety": [
+    {
+      "id": "safety-95700001-white",
+      "seed": 95700001,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "safety-95700001-black",
+      "seed": 95700001,
+      "white": false,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "safety-95700002-white",
+      "seed": 95700002,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "safety-95700002-black",
+      "seed": 95700002,
+      "white": false,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "safety-95700003-white",
+      "seed": 95700003,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "safety-95700003-black",
+      "seed": 95700003,
+      "white": false,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "safety-95700004-white",
+      "seed": 95700004,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "safety-95700004-black",
+      "seed": 95700004,
+      "white": false,
+      "opponent": "fogitos-v5"
+    }
+  ],
+  "screen": [
+    {
+      "id": "screen-95710001-white",
+      "seed": 95710001,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95710001-black",
+      "seed": 95710001,
+      "white": false,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95710002-white",
+      "seed": 95710002,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95710002-black",
+      "seed": 95710002,
+      "white": false,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95710003-white",
+      "seed": 95710003,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95710003-black",
+      "seed": 95710003,
+      "white": false,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95710004-white",
+      "seed": 95710004,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95710004-black",
+      "seed": 95710004,
+      "white": false,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95710005-white",
+      "seed": 95710005,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95710005-black",
+      "seed": 95710005,
+      "white": false,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95710006-white",
+      "seed": 95710006,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95710006-black",
+      "seed": 95710006,
+      "white": false,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95710007-white",
+      "seed": 95710007,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95710007-black",
+      "seed": 95710007,
+      "white": false,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95710008-white",
+      "seed": 95710008,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95710008-black",
+      "seed": 95710008,
+      "white": false,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95710009-white",
+      "seed": 95710009,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95710009-black",
+      "seed": 95710009,
+      "white": false,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95710010-white",
+      "seed": 95710010,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95710010-black",
+      "seed": 95710010,
+      "white": false,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95710011-white",
+      "seed": 95710011,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95710011-black",
+      "seed": 95710011,
+      "white": false,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95710012-white",
+      "seed": 95710012,
+      "white": true,
+      "opponent": "fogitos-v5"
+    },
+    {
+      "id": "screen-95710012-black",
+      "seed": 95710012,
+      "white": false,
+      "opponent": "fogitos-v5"
+    }
+  ],
+  "maxPlies": 800,
+  "maxOvershootSeconds": 0.15,
+  "maxTransportGapSeconds": 2.0,
+  "maxGameSeconds": 3600,
+  "wallSeconds": 14400,
+  "minimumPoints": 15,
+  "hashes": {
+    "benchmarks/belief_value/data.py": "29c91cc6d1fe788b2798f50a28368eb8ad40fb53f3b9dcfcd370a2f3d67df2f1",
+    "benchmarks/belief_value/features.py": "59a1945bff21cc2ade67ee5861a207a59a76b107a3ca849bb79a90aeb3c33633",
+    "benchmarks/calibrate_parallel.py": "f07e137b219a6300d6d1626921531ee9b3a63f790deaf20a6c75b93658fd41ee",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/resources.py": "5170949181b74fc761a7790b0921b4359bdd6a5c826c7091d841c83bd5f7e334",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/guard_monotonic/patch.py": "e6af1c57ac694651c8033fe557bc24ada3a5d2ff77d0a19a396493609a2ab579",
+    "benchmarks/guard_monotonic/review.py": "646f9bae8035331bf0643ccbd4d0e7c414bd88c8903280a6b27319201d2a23dc",
+    "benchmarks/guard_monotonic_games/audit.py": "0511853245fb5212b13fcf3b83f82cb8847abf7f79ddfbbf66ba6d3b346c5776",
+    "benchmarks/guard_monotonic_games/controller.py": "ce2b46ee4ce5af46ccde975a5fdf82cda4ce24e5d9ac5d82e9647636e31733f1",
+    "benchmarks/guard_monotonic_games/match.py": "9101df6f94f3d512c35c3770945fa172e1912ed15f392584ec6e2ae9189aa6a3",
+    "benchmarks/guard_monotonic_games/qualify.py": "8a706e4092f5515538698a8b2a54747442beb3a6cb109ccf23cf2cad46f4d48a",
+    "benchmarks/guard_monotonic_games/qualify_v2.py": "56e3b455a34b36d07db4884eef15544f2093b6c4230bf185d1ad81e1a1392a8f",
+    "benchmarks/guard_monotonic_games/register.py": "e1eaf62960c0c537267f26696f932f0b74b9fd5a9a27a1f62d71fb70231d01ac",
+    "benchmarks/guard_monotonic_games/register_v2.py": "802803479acfb793094707139c664f2842a2f0a05f010876a541a82d575fe523",
+    "benchmarks/guard_monotonic_games/run.py": "14720a68ffff88f40b0f199d10307cedf2fc679713774e86e626b91e0ca1b798",
+    "benchmarks/guard_monotonic_games/study.py": "f35047f495f9568319c200f3c6f2e51446120adc0b26475b5dba4427d29e59e6",
+    "benchmarks/guard_monotonic_games/study_v2.py": "3bdd532704ddc0afb78f5ae334751dc2cc5a830e59c132d6b4e3746e1a5754fd",
+    "benchmarks/guard_monotonic_games/wire.py": "72e0387ab4b5d8ff2956faf6269ff2c0a5c5cbe21579f2cde5c5713cd72072e3",
+    "benchmarks/host_admission.py": "99ad7e527206e86f7747d424453b030547a227c784afb0d7fe679d80e8213e75",
+    "benchmarks/misty_bridge/adapter.py": "48658ebcca06de6ca01cd1a07667ef599e74b61b37d6262556a6a18ef7032b74",
+    "benchmarks/misty_bridge/install.py": "10580331435c9bacc5848f20a1ebdc0b0c698b7a055a7cad6ad182d72d044c78",
+    "benchmarks/misty_catastrophe_shortcircuit/patch.py": "60ad00438e724e591c7cf916f7eb956433af892d60d6f52166ccef561f0c6de8",
+    "benchmarks/misty_catastrophe_shortcircuit/policy.py": "36ee61493f9404115028dc1426306d427dc0ce2adf889cc7501810dddf76e52d",
+    "benchmarks/misty_coalesced_kluss/build.py": "015c2ab0bfdaabb20da98d10d523ae11a0304b867577e70eb77aa909b0a6ac4e",
+    "benchmarks/misty_coalesced_kluss/patch.py": "89e98fb9cc6bf8714568108faa4e2e095ba2791481afb9d70030e8e3367c2409",
+    "benchmarks/misty_deadline_contract/adapter.py": "9e7f3b708e4d79962587faae7320a3a447f47f60e596b3ac21e772d97ab371d9",
+    "benchmarks/misty_deadline_contract/build.py": "9785ef33b77fa767e49f3e4a6ace75c04adb78f2b7431dc48d037847fedce116",
+    "benchmarks/misty_descendant_search/macos_diagnostic.py": "69b2d61e50c09d3a556eb3a8852974c29694e9e6844259dfcd9f778e76a212e3",
+    "benchmarks/misty_fog_rules/repair.py": "e03e662c2889fb1cb1698bf434939c6a4e0190539cce8f5e6ce8f41b441cf9ff",
+    "benchmarks/misty_idle_budget/policy.py": "cdc9a172245ea334788165497fd0b9f3655bb62b62665fd88ddb978506535484",
+    "benchmarks/misty_issue_combination/closed_review.py": "6701526106d7e4e8544855f2330fc67278c71db52de7b59b878bd307eec08f4d",
+    "benchmarks/misty_issue_combination/cohort_selection.py": "038ea74837fcd4454b2a977282875ed6d432c66d251195f5a57075a5d2295dd8",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "a12f21af3cf37c078805480ecddc091e772288074c226f54f41b3b8a2375d747",
+    "benchmarks/misty_issue_combination/remainder.py": "5ea917f41bce35966feb1aee2b22ef450902f29edd363ffef3b4bd78be8775ae",
+    "benchmarks/misty_king_guard/build.py": "5ab5755610efc63d6ca972109ce87623d9f2875d1fe86e544b4f9eadae88a7a3",
+    "benchmarks/misty_king_risk/build.py": "8e8da80d9d2e5875cb6db128fac91f9fadae06fbde66c8036a4f8fa491ce2c9e",
+    "benchmarks/misty_lazy_material/patch.py": "fa2ea918facd7ef2cd88ec7412566e4956aaa11c2b9560e0e946e46d1e651cf4",
+    "benchmarks/misty_lazy_material/probe.py": "cdc9023e7dd6cc110ce260700dd89b03e5f194623e64cdcf809a58a28fe6d885",
+    "benchmarks/misty_reachability/local.py": "89323368335bcf1273c0fe13c4d4cb6ad5764d7531ff2c4b84d068245634d58d",
+    "benchmarks/misty_resolve_throughout/configuration.py": "26ce922329b5a082466e6f2612a8ecaa9a3d7b205f6950c91fd7f6dc11e6dc6b",
+    "benchmarks/misty_rules_baselines/turn_isolation.py": "5b6493429af9657dd1d338585839aba6d187110a0b3f7fba1bf87709af4514c0",
+    "benchmarks/misty_soft_selection/guard_contract.py": "d01cfd33de9b33be5d3a1ecf2e483ae36525eef93d1723dd9e4b2bb6649d7eda",
+    "benchmarks/misty_soft_selection/startup_contract.py": "086b79d8c3b1d5881995d9de5f5f159e6c2cde61e891f156116547b1939d1425",
+    "benchmarks/misty_system_allocator/build.py": "56d3a5f23aadcfea2821e46aead2a9a75477f8862d0bbc81cca2fd717e5c254e",
+    "benchmarks/misty_tactical_refresh/decision_review.py": "4df7a772250837691b321d946199ded779f8d8213e4437f666934df06474ae31",
+    "benchmarks/misty_tactical_refresh/game_review.py": "f26111e53678c5b2124cd17e69c315fbada92cb18e73e819aae43cf7b612ed78",
+    "benchmarks/misty_tactical_refresh/private_safety_review.py": "da510e45e395194dccfaa1ccd1b19a10fa594db4fcf2cbf2bc861c7e182930fd",
+    "benchmarks/misty_thp/launch.py": "0b23eca5763ffe0f8e3f1cf2e25b925b3aa982a0a8e64998f00096789bb3e3b3",
+    "benchmarks/misty_uci/build.py": "e6c44a3358bb6556865028f26b012bbe4ccf738884247b3547903759d378c248",
+    "benchmarks/misty_v1_opponents/decision_contract.py": "c9fc04f19e6a78c7b6f5bb5e2c82102e0e45629e4961d0bd389637467931920c",
+    "benchmarks/misty_v1_opponents/match.py": "bc7f23cbf5838e3e9bdfc054b4d232232827424fb380d606def66dc8135dfef6",
+    "benchmarks/misty_v1_opponents/preflight.py": "2bb0c78dfae6ed8ecdce08f8d71155167f49f340216d5ff7866c62097380286b",
+    "benchmarks/misty_v1_opponents/study.py": "e4b7c42fc0197d3ac28bb61c8cf810301ebb3a7002eee65449d51c50781d60be",
+    "benchmarks/misty_validation/contracts.py": "5d0412085076fd44de817fa47b4ac4ade96e10f22701d406b0a04e3d7bd21e4b",
+    "benchmarks/plans/sketch5-guard-monotonic-games-2026-11-12-v1.json": "5827a5f62ca2af9b8acf32e6d15dc09f74ab2e527adfdcffb137cff285281a0f",
+    "benchmarks/public_policy/private_stream.py": "7095cbb3627f91dbcc5ab57d6c30085cd85d4a4604115b8efd82baea659b1a8c",
+    "benchmarks/public_prior/features.py": "72ae5f665b3186fa4521271c8a4cc46d837816b7236301aa4b62a4bf9bb95a68",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "benchmarks/run_misty_resolve_confirmation_thp.py": "7b85262df3c31c220e477ebf107e34efaccbb15e8a07098d318d647fbe388e34",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/sketch5_tree_reuse.py": "ab6d08439600861b30e3013492122011a4e9ffd655deb32735eb284771aec357",
+    "benchmarks/three_bot_comparison/match.py": "7adaf33d78546f1d56cd988e7d14108dc7fb6986f17ef2cb76dd6351c35330f8",
+    "data/public-top20-2026-11-12-v1/replays/002y3ce5.json": "066ca2dc0c3d710b4d8a9d81f4ed79d4675a32b53f58bc9c1fc155c828b193fc",
+    "data/public-top20-2026-11-12-v1/replays/ejtxgexd.json": "ab6e036c76027d4ad43485cde59e4c1e9c769c754102136176c15cbe6c1906e1",
+    "data/public-top20-2026-11-12-v1/replays/fbsbwzcz.json": "607c626ed7854fdf0f2009513023e528ed3d060edf509ff59fe69ece33a5f06d",
+    "data/public-top20-2026-11-12-v1/replays/hel32lt1.json": "4f75ba23d9af5f64de2165e0ef935c50f087d2e32e23e3f507d544cedab898c4",
+    "data/public-top20-2026-11-12-v1/replays/i6i9ry93.json": "6160c621bef3a71c3385be40da762242a6ba894511b5c56a1c97d4f00caa3802",
+    "data/public-top20-2026-11-12-v1/replays/p5kllhm7.json": "229e26e5777ae65232898d0dd73569a21e38cd94a0b74756b4542b85e1a78bcc",
+    "data/public-top20-2026-11-12-v1/replays/pk7h6wl9.json": "8358b743bc6eaf79d55bf58b26bef62260c3b971a6dbd09d176d0a3a899df741",
+    "data/public-top20-2026-11-12-v1/replays/s283s95i.json": "2153eb092ba3cbd67945b1c39cb82882a8d2fd65f2df86ce2505904559b77a25",
+    "docs/guard-monotonic-diagnostic-2026-11-12.md": "5db6be5310bbefde1bdfd16a210397a686963f2649b935d21b82e9eb58932d10",
+    "docs/guard-monotonic-games-2026-11-12.md": "801eabc8541e521148d941eaaad681fb64d3463a6a80a687874c286b22132af8",
+    "docs/guard-monotonic-games-repair-2026-11-12-v2.md": "bae300978b070d716675e8fc4948cee585e0f617f8ea6a2821d32c59a906377b",
+    "results/guard-monotonic-review-2026-11-12-v1.json": "000981ff24a3b64c8a9fc196ebd205d8f6fc939ecb2743c4d9ddbab9708a7f07",
+    "scripts/learning/guard_games_worker.py": "06819f45ac8df5eabca969a9333badf94826be00520145c47e6a4d685323ea0d",
+    "scripts/learning/guard_games_worker_v2.py": "72ea9889965f70ab27eec213d49d835589e1cbbf2d2674718afca17a7c4a99ac",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/remote_guard_games.py": "ddf44751c7d9be759c6698ef4320405f638a562c0a8184b971c390565d4029eb",
+    "scripts/remote_guard_games_status.py": "b83206cc8ee3e59d937609bd9965525c38b76f97afc6265c7d1aedc27a8966e0",
+    "scripts/remote_guard_games_status_v2.py": "39a5b8f332d8cf71c294f609f42c6ad5a045e81a68ef6a2ab60f0be70af3412d",
+    "scripts/remote_guard_games_v2.py": "9b0e27a13392ba93bde35462af2cc4e4b90ef457ae45b361bb4cf37ff96e1505",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a"
+  },
+  "remoteHashes": {
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated/package-manifest.json": "bd87858cf8fe679730386c4d90d2f8c2115d6d1bf76d483fd6a0190351709c8d"
+  },
+  "automaticConfirmation": false,
+  "defaultChanged": false,
+  "arenaUpload": false,
+  "repairOf": "benchmarks/plans/sketch5-guard-monotonic-games-2026-11-12-v1.json",
+  "repair": "Fixed-work raw-search parity bypasses optional material guards in all arms; timed production guards remain unchanged."
+}

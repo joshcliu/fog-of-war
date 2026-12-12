@@ -1,0 +1,45 @@
+{
+ "registeredAt": "2026-12-06",
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc9",
+ "id": "arena-route-v12-rc9-lines-against-def-2026-12-06-v1",
+ "question": "Against an opponent of our own strength that has the opening defence and plays no lines, what are v12-rc9's lines worth in each colour?",
+ "rationale": "v12-rc9 is live in the arena (uploaded by the owner on 2026-12-06; verified by its moves). All of its scores are against our own older builds, which walk into both lines. Against test opponents that have the defence its Black line eb scored 38.9% of 90 games (runs v12rc9-against-gap, -gap2, -gap4): they retake on d5 with the queen, and the scripted 4...Qa5 cannot tell that retake from the pawn's. Those opponents play scripted orders as Black and were not built to measure this. The owner asked on 2026-12-06 for ways to improve rc9. This study asks what each line costs or gains against the case the lines were not chosen for: the same engine with the defence on and no lines (release/v12-def = v12-rc9's files with FOW_OPENING_LINES=0 as the default), which opens as v11 does (1.d4 or 1.c4 as White, 1...d5 as Black) and reads the risk to its king in its first twelve moves.",
+ "intervention": "release/v12-rc9 in four arms on the same seeds. RC: as packaged (White qh, Black eb). WQ: FOW_LINE_BLACK=none (White qh, Black the search's own play). BE: FOW_LINE_WHITE=none (White the search's own play, Black eb). NONE: both none (the search's own play in both colours; defence, guard and veto settings unchanged in every arm).",
+ "arms": {
+  "RC": {
+   "env": {}
+  },
+  "WQ": {
+   "env": {
+    "FOW_LINE_BLACK": "none"
+   }
+  },
+  "BE": {
+   "env": {
+    "FOW_LINE_WHITE": "none"
+   }
+  },
+  "NONE": {
+   "env": {
+    "FOW_LINE_WHITE": "none",
+    "FOW_LINE_BLACK": "none"
+   }
+  }
+ },
+ "opponent": "release/v12-def: v12-rc9's files with FOW_OPENING_LINES=0 by default (worker fast69, opening defence on, no scripted move in either colour).",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "pairsPerArm": 100,
+ "firstSeed": 2890000001,
+ "stoppingRule": "Play all 800 games; arms interleaved by pair. Stop for review on any worker failure or forfeit by the candidate.",
+ "reading": "White games: arms RC and WQ (line qh, 200 games) against arms BE and NONE (no line, 200 games), paired by seed (RC with BE, WQ with NONE), points with a paired bootstrap interval; the same for Black games with arms RC and BE (line eb) against WQ and NONE. Per arm: W-D-L, failures, clocks. analysis/lines_report.py (games won and lost at once, score of the other games, by colour and line, with the first moves), analysis/early_queen.py, analysis/line_veto_report.py, analysis/defence_triggers.py. In the Black games: what retook on d5 and the score after each retake; in the White games: Black's answer to 1.d4 and to 6.cxd5.",
+ "selection": "Not an upload gate. For each colour: if the line's games score more than 5 points below the no-line games and the paired interval excludes zero, the line is counted a liability against a defended opponent, and the next candidate either changes it or plays it only where arena games show it winning; if the difference is within 5 points either way, the line is counted free against such an opponent and stays; if it is more than 5 points above with the interval excluding zero, it is counted a gain there too.",
+ "limits": "200 games a colour and setting resolve about seven points. One opponent, our own engine: it says what the lines cost against a team of our strength that has shut the hole, not what share of arena teams that describes. The arena's own games, not this run, decide how often each line wins there."
+}

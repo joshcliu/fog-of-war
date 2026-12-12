@@ -1,0 +1,33 @@
+{
+  "id": "sketch5-symbolic-standby-qualification-2026-11-18-v1",
+  "output": "results/sketch5-symbolic-standby-qualification-2026-11-18-v1",
+  "build": ".build/sketch5-symbolic-standby-qualification-2026-11-18-v1",
+  "payload": "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated",
+  "archive": "results/sketch5-fogitos-v5-release-2026-11-07-v1/fogitos-v5.zip",
+  "nativePython": ".build/misty-system-allocator-v1/venv/bin/python",
+  "wireSeed": 877465819,
+  "hashes": {
+    "benchmarks/symbolic_history/linux_qualification.py": "38d80815a6a383b47db4c832252107116b340b4975e334072f0fb0be8bb6a1cb",
+    "benchmarks/symbolic_history/check_rules.py": "3b55b38262a70ce78e9853091b9c404c0dc004eeb244e86649039e8478b2dd20",
+    "benchmarks/symbolic_history/check_controller.py": "81067bae8ed282cf6af26377ac718f0a2c554133bc8140dda43f1db816db58d4",
+    "benchmarks/symbolic_history/build.py": "b8c8e420dd46f72c8ce69b6299bae7b8554461540c6a48b63d9f4e63032032c5",
+    "benchmarks/symbolic_history/policy.py": "99355d5d403d4d1c8f9f636cfee10024bc99b9502e835bdc2c4f158a56ab66b5",
+    "benchmarks/symbolic_history/domains.cpp": "303af43ad96175dfd3d81d4a4617c155b76b05a2df0a17adf2ded0b94159cd26",
+    "benchmarks/symbolic_history/audit.py": "ec34304ddd064bf2d8c1ebcf38af1e467f39e7cb2d54fe4feda30f92d9197fd6",
+    "native/belief.cpp": "d789935cbb2547f8891666b8b1a7577d0209d31287ae6c4ae13e1ffb66f5ede0",
+    "benchmarks/misty_thp/launch.py": "0b23eca5763ffe0f8e3f1cf2e25b925b3aa982a0a8e64998f00096789bb3e3b3",
+    "benchmarks/emergency_standby/build.py": "cdd19fd67f6eccbf4b3d2f2f1ff87b7a5def53043f9efd60848635bb120daa4f",
+    "benchmarks/opponent_slip/native.py": "da10290a23392c3f2d9d170ceb95f1375beb4cd814abfce12b9a79a51287116a",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "benchmarks/misty_resilience/emergency.py": "b0307fe77ed07bf8e3f412b07e1d91b6bbf9b58bff836c3387799114c29b26b1",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "vendor/mit-starter/uniform_random.py": "a9d2d69c1893652dae938c596be59fc16fdf1edba3ccf491d9cf2c92d75b514a"
+  },
+  "remoteHashes": {
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/fogitos-v5.zip": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d",
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated/package-manifest.json": "bd87858cf8fe679730386c4d90d2f8c2115d6d1bf76d483fd6a0190351709c8d",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-misty-opening-386713111-black/game/replay.json": "a6ba35363e5b1ac698e67592dd7b8fac4debaba85a2fce0ad2920038e8d433f0"
+  },
+  "scope": "Package qualification only. Five fixed-work controller runs and two official referee start/first-move smoke tests in fresh processes, single lane. All must pass, audit native assets and current legal moves, no retries on failure. The failed terminal enrollment remains closed; no strength games authorized by this qualification."
+}

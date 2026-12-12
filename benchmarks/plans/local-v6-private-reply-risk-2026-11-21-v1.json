@@ -1,0 +1,2793 @@
+{
+  "id": "local-v6-private-reply-risk-2026-11-21-v1",
+  "output": "results/local-v6-private-reply-risk-2026-11-21-v1",
+  "workers": 4,
+  "design": "Fit 150 fixed full-batch Adam steps to predict real, clocked, frozen-v6 move choices. All eligible games in each registered archive, only the archived v6 seat. Unseen six-ply opening sequences and independent seed families for each subsequent panel. Full private model versus a separately fitted mover/capture/promotion model and uniform. All features use the acting private view, its previous post-own-move view, its previous move and its legal menu. Only after action probabilities are frozen, use the full board to score exposure of the moving king. An informative turn has at least one but not all legal actions exposing the king. Need at least 15 actual exposures and .005 lower squared error versus simple in BOTH panels with the seed-grouped 95% lower bound above zero and lower move log loss. Failure closes this playing variant. Passing qualifies for a new playing study; final goal requires a fresh 50 games against immutable submitted v6 and >=37.5 points.",
+  "code": "09d187b2ae7f6d57905dbf0fbbe820ba7e9ad495822da5954467f479a47df800",
+  "inputs": [
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635100-black",
+      "seed": 2037635100,
+      "seat": "white",
+      "sha": "4d7b796324a417bfc7cb1664e06fc9f289f92be8899cdbf9a1a2ea18fd96f2fc",
+      "receipt": "32e58730b9c56f01bbfa4e3f0391c7619bbce9770db0481af38ac74c0b181a14"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635100-white",
+      "seed": 2037635100,
+      "seat": "black",
+      "sha": "343596a99362e614040bd29319bfbc2c252e4d1ead7af9ee572cacad3ea14598",
+      "receipt": "c86bd1f1ac07c174b40a66869d4f4bf0526b5f2bebfd4113cc58b2c80327681f"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635101-black",
+      "seed": 2037635101,
+      "seat": "white",
+      "sha": "b57692003232e96078d25137932cce18db7bc3e2fb02770c19e0591b5cf48b06",
+      "receipt": "16abb15aeced4b628ba1b0dc387e6c06ee77a4874842e0a161e31545e1ee24d8"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635101-white",
+      "seed": 2037635101,
+      "seat": "black",
+      "sha": "cb30938c770d707e70259a2b0abe3c3c2f22b2482d8d58548d803dddd70d20bc",
+      "receipt": "9249380e4f3ef8be64a3aea616bb4499799e205f91a046963e8811ef76d15294"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635102-black",
+      "seed": 2037635102,
+      "seat": "white",
+      "sha": "7a6433b4c60471d0177876f7bbf5fe092c86784abbb431902a058f40d205ef5f",
+      "receipt": "623650e049325216f870e41165d120c3ae84d5a2eaf4b5cd457cd486334a280a"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635102-white",
+      "seed": 2037635102,
+      "seat": "black",
+      "sha": "a0868f1f327b0fce2dd1fa42ea5e1c5e23e960bb3d526a7fbcff770598990931",
+      "receipt": "24d1fcc6455e5c3459de7808a34d18aaed22c80ce96ebd7ebf7691a1b4983a38"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635103-black",
+      "seed": 2037635103,
+      "seat": "white",
+      "sha": "47d45b307001ec0fe99399eedc7b861cc33629ed8a58d83c3ef1a374d2aa15ac",
+      "receipt": "eed62d114950172eadca82e98361c4f774a0e6fae7e6f53f43d8fb932d9d22b8"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635103-white",
+      "seed": 2037635103,
+      "seat": "black",
+      "sha": "1ceda0bcb6bbc8cbcdc2e33959b0336b814934098c132065c9f01f3e31096b7a",
+      "receipt": "afd8635aea24a113c9eefed3daffc91648b0afe3b9d1f256c2f17b743f29a3dc"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635104-black",
+      "seed": 2037635104,
+      "seat": "white",
+      "sha": "1fcc89be9fd8a9a5b5d4aa897bf9f22f287d74797cefb971bbd06e3ae9091bda",
+      "receipt": "3acc1fb92d979e66b42bdd6d7ef3e44be36c588f0d843f539af7028ff2696eb5"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635104-white",
+      "seed": 2037635104,
+      "seat": "black",
+      "sha": "a62bc40500e33b4889c6d7b38a9f8093302fdff00dcd345b279f990238c78eb7",
+      "receipt": "fe7523899bef25cf582c56806fcba24f51655a41b2261a4f0965829483425151"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635105-black",
+      "seed": 2037635105,
+      "seat": "white",
+      "sha": "c05fbb5aad21916cd3ee653b0ce8d60865ef26e450542053961d7601345cedde",
+      "receipt": "2a49036b0f60abea112201cae5d1d1f1b8a65530d4e8f2a874cbcbb322d67c4d"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635105-white",
+      "seed": 2037635105,
+      "seat": "black",
+      "sha": "f581680c745e695dd0f4e78f8b2885a4f429716bf512413c906dda20e75263ff",
+      "receipt": "7243bf5f58639e7cc232c0f0aef3913931d216d2ca3e84a1e87967db62128e57"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635106-black",
+      "seed": 2037635106,
+      "seat": "white",
+      "sha": "de4adee831ab77a351b5d5e2ae7ee057379aeb4f12174d3f3aa4f8ee5d26848d",
+      "receipt": "6bd1994d309daebb7123dcfa70a02d3bd7a32ac16969dce5e80f28a2e2b135ff"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635106-white",
+      "seed": 2037635106,
+      "seat": "black",
+      "sha": "2c0ef59232de1705b1f29e1ffe76a2abfba7695d79bc5cc136bdcfb94de22ebe",
+      "receipt": "fc45e65aa4ad3f6eee74040632ee974b36f9ee6c4d297d816e8ac9cb0dddfd45"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635107-black",
+      "seed": 2037635107,
+      "seat": "white",
+      "sha": "0682803bd8cd6a7927188936747f54a074c08cfabc0c92f647235aa8296997b1",
+      "receipt": "a7ea74d597662bbe54084d9cf9b40c436832c4bcc02bc8891410860314f41efc"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635107-white",
+      "seed": 2037635107,
+      "seat": "black",
+      "sha": "9cb6e9ae6207fafa28e1b1bd535ac58ba99db5b90e2c2356c02e50ab517cb41b",
+      "receipt": "656284665ab700e4603cf43cb58a6b6a25e99241adcf20d7324d512129bf5585"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635108-black",
+      "seed": 2037635108,
+      "seat": "white",
+      "sha": "493096bdcfa2c94f022d2b1d2d2c58dc8d4433c390c66915eeb848ab0299c386",
+      "receipt": "dcb67a862332556244f45f8912d667a237a6db725087743619bafb1a08e85894"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635108-white",
+      "seed": 2037635108,
+      "seat": "black",
+      "sha": "594fa9a2cc2b87c2efc41331d37825d7751150cac261f6f5318fa5dab5a213d3",
+      "receipt": "c87bc2f7ff48570ee1ed7d88802da046eb4645ac688be0998a7ac263abbee4f1"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635109-black",
+      "seed": 2037635109,
+      "seat": "white",
+      "sha": "2aa4a6ffb893c1d6e6091adbf5858353696938873ddd5bf8f3aec9af7b2925d0",
+      "receipt": "0f15c0918e8124e7f230857f0746dc7ec5567b49253ddc9f9605eff1385fe137"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635109-white",
+      "seed": 2037635109,
+      "seat": "black",
+      "sha": "d0ed2c50e85ae86902c4d7da6800cba80114fe5c3bf4d22ada4c5ee9d7890d3d",
+      "receipt": "087485ad785406f7f8a6a89ec64933d0c680d92a55f2e6dd14f39248b96733ad"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635110-black",
+      "seed": 2037635110,
+      "seat": "white",
+      "sha": "dfc1ea99898952f4b9626da0e1a93e203a948ff69966ea87fb85d57d96434e2a",
+      "receipt": "02f381d75c5921c1d850d5a8a4581366a9396f8daf8771a951d76c9cdbdead1c"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635110-white",
+      "seed": 2037635110,
+      "seat": "black",
+      "sha": "bbb560de48d79df52344cdb9ae017c88f8530b02a15f29ab18dfb16aa997ea9e",
+      "receipt": "ebeeec9ea2e4569523b07da35c077e99a5ef807dc6cc27d53c83bfed8575ed31"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635111-black",
+      "seed": 2037635111,
+      "seat": "white",
+      "sha": "057e8fd9e2f11fa88d69407e670d8a2aa062557ad5b909ab94ac9e7b49e722dc",
+      "receipt": "edb5c5cab5920ade3d83ab27067324104f2981197150c7214bd92d4c324383c6"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635111-white",
+      "seed": 2037635111,
+      "seat": "black",
+      "sha": "26b9cd2a03327a2ebec6a67d4904a72f147c3faf12079400c71a8f5458290897",
+      "receipt": "924ca2823d7f2244e603a6f4a7a1bde2797546b27371d12ce3dabae4494fe52d"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635112-black",
+      "seed": 2037635112,
+      "seat": "white",
+      "sha": "31c54d4ace0ee1bd1fda5e731714046265a0a8c2d39308bf0da16dab0b54d4da",
+      "receipt": "e13564968ad8000d88f517606d6f2b138f041658e6dc25a76624b800023805a2"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635112-white",
+      "seed": 2037635112,
+      "seat": "black",
+      "sha": "c9da30e73ec6a7af4733221b076b93db9ce061b0d0e7cf39179feae5195013bf",
+      "receipt": "8b6684be46ad1bd7f820828e70a89be2afbff18965191c671fd37ab0e7077921"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635113-black",
+      "seed": 2037635113,
+      "seat": "white",
+      "sha": "3eeb57179cd98cfedd134da51d3920a799ddfaa65d37f4c3673c981a3b358035",
+      "receipt": "d144b9304e89042df6f70f13a19a9e4ff1721a21449f573b5457f41dfa55b22c"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635113-white",
+      "seed": 2037635113,
+      "seat": "black",
+      "sha": "b438c2a38e4c4908d2cf8a632ca1e5f890e9e495c5eab98d660fb1a848fafd6d",
+      "receipt": "0f13be43ac63317461606db66076343f176cd11bbb309f872751412b0b73b9e1"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635114-black",
+      "seed": 2037635114,
+      "seat": "white",
+      "sha": "898b24704f4fc822ccb1262a3a0766a66b307cc6d004b134ce860e66bf149c91",
+      "receipt": "961dc246abf4ab77e3a23d9a36ce1e15c2cccfd7a591f0c82cc12854d6c414a3"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635114-white",
+      "seed": 2037635114,
+      "seat": "black",
+      "sha": "bbfde96dbe0cd04cf83d41b43b36b010889d7a0a1813e8ad911aea63aa55de83",
+      "receipt": "6184c7a4e1a2f231b8b59f286be9b9fef258e169427d0230cca0fc9057fc872a"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635115-black",
+      "seed": 2037635115,
+      "seat": "white",
+      "sha": "00a9102cc58ec35fb3ff22cc4d609704f9bf8d2b4fdd57620c8f91de9cbd01ea",
+      "receipt": "20a8694de079f4929caa2bddeb0778119b99e9270f1b9cda3c0f095780fce13a"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635115-white",
+      "seed": 2037635115,
+      "seat": "black",
+      "sha": "1d8ffc28d398a2a84bc0d34476cf2518a1e653d092240c82e0e4ee00acc1f0b4",
+      "receipt": "2fdafe1e4355387f6e655696e65a3b9ba57c0b6b8273faf3b8c233c1cd995d78"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635116-black",
+      "seed": 2037635116,
+      "seat": "white",
+      "sha": "970e8129abcd9657b59e40e79d52d4b670c6626a74f5142b70e47f6699707c96",
+      "receipt": "86ba2bb0265341d7ebbbd26c85dc5f55e87c337a4ce015f425dc5779f0ae0801"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635116-white",
+      "seed": 2037635116,
+      "seat": "black",
+      "sha": "2bd5a82df31369654cedb3be9b75766c7080cc286cc27094c22eb4fefb5f5711",
+      "receipt": "49403b1d29c2ab1ee915f02a388ba21463eafe936f24a44231a5306d58ed0045"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635117-black",
+      "seed": 2037635117,
+      "seat": "white",
+      "sha": "edf6e015a40ca296f76abadf8f2f828affb0a1e16d6870a40801bf7215cc05ea",
+      "receipt": "8fc003415ba73b8b69dd87e7a48414fcd05f6b129246737bc410c5afd2be75b9"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635117-white",
+      "seed": 2037635117,
+      "seat": "black",
+      "sha": "ac8b3564996e770e3c69d2a775f35d9bf4595e709bb791c8ac062d8c776685b0",
+      "receipt": "85d29640f970b816f681df2f5a02142b84276cd1f0fa91066729d3698187b4d9"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635118-black",
+      "seed": 2037635118,
+      "seat": "white",
+      "sha": "677cb041ce72e1651d9106ded2320ebb6c8382315f1200323a7a4450f141a8ab",
+      "receipt": "667a4dde06cdf1249ac4107cb67fa767d881f074fd8d80d6b64c3021b70c11c1"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635118-white",
+      "seed": 2037635118,
+      "seat": "black",
+      "sha": "536c4ae5e1d1573fe2ed0a616f85a0be11bf4c32490c4bba4b8a2d6c36aa9b82",
+      "receipt": "5e13217ea25c080af4402563dcc06e816fc8f631ada219d8f4c05ca484b98267"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635119-black",
+      "seed": 2037635119,
+      "seat": "white",
+      "sha": "92120ff3a3aed5c6261a7d29f34a84f9cb5718933373a4c0135d85a4706fa28e",
+      "receipt": "80d42afa3ff73b97516ccf67dc6e4e4d615e80b93fc4c815ba82a64ef5c98e09"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635119-white",
+      "seed": 2037635119,
+      "seat": "black",
+      "sha": "112516e4ea6746ef6b838927a2f211089c25080a5bcb4add7295bd2f4385cde9",
+      "receipt": "db252474b40420d3e01a714ac0fc197f9b4c7e5c82d4e1fd20503eaea7de7e78"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635120-black",
+      "seed": 2037635120,
+      "seat": "white",
+      "sha": "74dd97db5c1ac80de018409600aee73eba7673c7fa89320c8303b15f8665962f",
+      "receipt": "b92c965db90c36c824743a0a660ee00c5b0f43aaa8ed536f599355acecc68e33"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635120-white",
+      "seed": 2037635120,
+      "seat": "black",
+      "sha": "486c9825a12ff055bc8c7a13571b30ad39af472ab765d31a201bc9e447543383",
+      "receipt": "50111b6f4dd1fd48a63731078179583a8b09f6a171d3884342c8f9cc01ad46ef"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635121-black",
+      "seed": 2037635121,
+      "seat": "white",
+      "sha": "95c02a67ead9282c051c893580232b7c10e952af6fe6a2b6e842dc3344592f53",
+      "receipt": "8c61329da8a41e04f278aee4289f44b14a88ed6be69e9ce56a2f507c4b1d6228"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635121-white",
+      "seed": 2037635121,
+      "seat": "black",
+      "sha": "bcb566387190371956685f27123fbf4e484e2a99004a9825178caa7abb8cd804",
+      "receipt": "06f72f38a53abfb32c2aa34c34a0940e04e869b1028118fc7f36e92d51c38257"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635122-black",
+      "seed": 2037635122,
+      "seat": "white",
+      "sha": "c855778dde86206d86e75be952ec5f19cee2427a65409464f1d805129fd2b72e",
+      "receipt": "88da009ad7a45248349f79a5d24be26229ea4aa88d8e7949b7d115c8ee2f9e53"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635122-white",
+      "seed": 2037635122,
+      "seat": "black",
+      "sha": "d5f46e48a2762744415697c7b7e086f39819e9cd49a5f7d9628bd11b78f60cea",
+      "receipt": "896ed129a7e9460919bcbd5b2fced685d78fc4e48aac209dd9d91062f7a6a09c"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635123-black",
+      "seed": 2037635123,
+      "seat": "white",
+      "sha": "2329da00dabca580e28af718a99e0c4584d47ae60bd912810a3160d1a73bd1a1",
+      "receipt": "9546a47b7170b46358e55634a442e7e6d3079dad256cb61010a8a9efe9f3bebe"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635123-white",
+      "seed": 2037635123,
+      "seat": "black",
+      "sha": "bce3245cbebb06300cbff0c4316955b0d194e9ed984797d922d14b2196c32b3f",
+      "receipt": "4ac4f9e12b20544fd4efd40af682e6c96654065c68ff6d2fdee361e2b324b7ac"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635124-black",
+      "seed": 2037635124,
+      "seat": "white",
+      "sha": "983b0f859502cbd8221ec8a57d259d1897a2c6700b1e1bb15e16f72996e7b89f",
+      "receipt": "1fe4c92f417b146cdc6216b09dcae8672174187d80b29d78fe4c1a09e4adf718"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/belief-2037635124-white",
+      "seed": 2037635124,
+      "seat": "black",
+      "sha": "b6f861fff96c8524f883ef8bf9c0b56df6038616d5aee618b36ac2d11823f9a6",
+      "receipt": "319c2c47eeada471f73dfd02ac6a9cc5b41a7e6125b02afdb63d8d523ddf8676"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635100-black",
+      "seed": 2037635100,
+      "seat": "white",
+      "sha": "523073bd4066b7857a7f222d4742ed990e183f734c99fba7463932ffa7992199",
+      "receipt": "5e42432b1a997945ad9df4ac499044cabdbadd7aa3eed78229c9d3840fd7856c"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635100-white",
+      "seed": 2037635100,
+      "seat": "black",
+      "sha": "dc82f3e118f7472ca6bc20075df61df1069224de8fff6b645035ae57934dc612",
+      "receipt": "a6ee1d394cdd7dae4395df9f0d1c53aed753fba4adde731e3cee046aca49791e"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635101-black",
+      "seed": 2037635101,
+      "seat": "white",
+      "sha": "c6fb9b4a5c5828125cf7409a477800b93ca68158458ae6654859a724a4e33e49",
+      "receipt": "5a12a5cfffd19599d193c3500ad4af2e98505ad538f036b418fbb2c445313df4"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635101-white",
+      "seed": 2037635101,
+      "seat": "black",
+      "sha": "691f5b54ca06940c67e17d5cb3dca1b6a995a44e4da299f48a002e8c6ec8f58d",
+      "receipt": "a9d09ae32a5e78dd6b51f6b2e2d732cb238fade80ba4aef1625dcf976366504a"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635102-black",
+      "seed": 2037635102,
+      "seat": "white",
+      "sha": "80809ede0380c14685976c39afb2d0189d664170798296870ff77b985a269732",
+      "receipt": "fc6497fe566b150c9bb85672e413559c3c7e0e76663f6216018966e02f947299"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635102-white",
+      "seed": 2037635102,
+      "seat": "black",
+      "sha": "b95683a889e14b364c38705ed4382b2d243160703916a570dc406e7f618bc242",
+      "receipt": "6eb93130762e4bafc7f193d4b8ce677c5c6aec90e30926d4bb8185fce35492a9"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635103-black",
+      "seed": 2037635103,
+      "seat": "white",
+      "sha": "8cd985f3abd9eae2216332a9bccdb87b4007d512a37f53db0ffc4c91bf36508c",
+      "receipt": "2f1aa9b8a932a422b2b7f537875c7888869f9aca539373de69e9d5e00b634817"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635103-white",
+      "seed": 2037635103,
+      "seat": "black",
+      "sha": "33f5336b8ae05b41ffd79ed50c2306711f5deb3f38bdd61384ef9c6160af70c8",
+      "receipt": "cb7a8641a2629c6ccab79f227365e82186d66d2fb106de7c5c6613c461af161a"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635104-black",
+      "seed": 2037635104,
+      "seat": "white",
+      "sha": "d632dab27334dce34c095d2d4277ae368ec83543351b0165ccb20e082a526070",
+      "receipt": "a2d6cc7bc85e160d55b7ca763cbf62a04b79e2d56fac67a99000627e23cc8fb0"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635104-white",
+      "seed": 2037635104,
+      "seat": "black",
+      "sha": "31b47c9d655723f9a6de231a14b2eed8c9760e8c3ecce73a30d6da48feda9776",
+      "receipt": "5442009ea5f7ebeb5480f921878e506c45c444c3d6b8e1d25473eb1edae10189"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635105-black",
+      "seed": 2037635105,
+      "seat": "white",
+      "sha": "fbe244467c40dce040c9f2960bd1d5525b4fc1717f8968958d82ab4ef5c9e5e6",
+      "receipt": "7b8bcc4b0feb73101cb8c2ee9fcb570adc24a7680b6a65e60be815cf931bf670"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635105-white",
+      "seed": 2037635105,
+      "seat": "black",
+      "sha": "90a4d01d66e4e82328b78b17e5cb2d1d3eb9ff858137acd5d56bd55a559752c4",
+      "receipt": "8c11b1b800d7aba1c8f84dbedf187336f8c5763eebd0665394ab4805628c3c54"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635106-black",
+      "seed": 2037635106,
+      "seat": "white",
+      "sha": "4c32e34da55eb127d64214900f5171e00f613ddc0e5b916494b64fc09a17c580",
+      "receipt": "fa0a54f1a3b851891affc94acfaeb757fe0e1c5db7fcce5c1f858240ce9777df"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635106-white",
+      "seed": 2037635106,
+      "seat": "black",
+      "sha": "e36ff3597e85f26c5a511ea978668e3a4c5ae259708dad340d7d01737d1ad308",
+      "receipt": "ea991b4cce224c2cfe47ae5971ceaf7901e0329404bc344d3993e843cc83d2dc"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635107-black",
+      "seed": 2037635107,
+      "seat": "white",
+      "sha": "5bc8f587ff5b545df88e30c8249923f179712e68544ed327511fe91e3e12fec6",
+      "receipt": "58185f635002923ed51f13fde6ddf69f94466e10f5c552f4e38409cc222b55ef"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635107-white",
+      "seed": 2037635107,
+      "seat": "black",
+      "sha": "27af24fe2a49c7adb7bdd4408ca7e8df157f8f33c93f96e5c8bd56393620fee4",
+      "receipt": "359dc615fe676d3553e8632716d37f0d66cfd7bdb976f9fd88c591b990374d9b"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635108-black",
+      "seed": 2037635108,
+      "seat": "white",
+      "sha": "485ee2de5d093a00dc58805d5b384cb78072dff71dd7dca9dea07b375b846197",
+      "receipt": "af3693d6a007fe297433adeddb17037b25146dcea126475b8db769651d1ea1c0"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635108-white",
+      "seed": 2037635108,
+      "seat": "black",
+      "sha": "0628d6cc1db55b70def3004628ef0c8369200921758bca89593f9fc8f92d967f",
+      "receipt": "3543f859ad26ce3587087895db1ca2b5ce2f037f1fad15e46c9b3e86d31b31e9"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635109-black",
+      "seed": 2037635109,
+      "seat": "white",
+      "sha": "0da5574a04c119f0d0d315866dfeb867a9eaa5f001c3630860fefc9530aeb8a5",
+      "receipt": "500864db6eb0c08475364caaff49e7168e1f559f487b68d9b7361c7f40b13aeb"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635109-white",
+      "seed": 2037635109,
+      "seat": "black",
+      "sha": "a693761bc7c9e099ea247dff054f0d580aae35c2d8bbf42542e6a10cbb4d8f9d",
+      "receipt": "241bc589ae5385a2b4cba02e5354c17b0212aa94a4d4fac62ca993e840db0012"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635110-black",
+      "seed": 2037635110,
+      "seat": "white",
+      "sha": "5218a6c230102ee1d0168c3efd8e068ee5c9d475b753aef319108af18a908405",
+      "receipt": "984e6e28abcc1adf8b447284434e3f4973baa5197f5594957c8a4f8c355638a4"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635110-white",
+      "seed": 2037635110,
+      "seat": "black",
+      "sha": "094e7afcbebe8303e0766fa93342b5fb293769aa6fe4dbaa71e259d64ed4b28c",
+      "receipt": "3b5043fd1adb774df126d376dbd3ba24680b0a44281651e836165642e4ea5560"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635111-black",
+      "seed": 2037635111,
+      "seat": "white",
+      "sha": "514098da20815dd77b326f294a92bb2e9ec148f15eff8a16b7ba282da918ab10",
+      "receipt": "30643f190421e2d3639b66ae10f8ae6de149e9877327dace86168886912305c1"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635111-white",
+      "seed": 2037635111,
+      "seat": "black",
+      "sha": "8c8b00144312fe856fdce52564316c28cebb16e6f72a6bbce7b35e14b26ecac5",
+      "receipt": "c07d78a01e278b314c78d6858b7fe4c9e22734381b2024399a10e95948c59cfa"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635112-black",
+      "seed": 2037635112,
+      "seat": "white",
+      "sha": "cd491f4ee8918fcd5958546817f20f716003ce0803065ceee972b8d1f5806b97",
+      "receipt": "a80088b97063d514e8bc4e4688576fbd8ac5909fedf9ee4b868216672614c60f"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635112-white",
+      "seed": 2037635112,
+      "seat": "black",
+      "sha": "b1650a1ee5d26c1a9989746a821a3de8b5b89b20edb09bf31acb4682821ca1d3",
+      "receipt": "374b4d5f4407f576ad3225ef4c1d3cedef4608ed49c0fe45c432108a3ee623b5"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635113-black",
+      "seed": 2037635113,
+      "seat": "white",
+      "sha": "e021310fed5c0fc65e4886dfe3b4e4e841f64c00136c45ce32eb7e831b2c174e",
+      "receipt": "7dff273c01765bfd2635af1dc29eb32af9feb82225e4866ac4d391c4d6b5a468"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635113-white",
+      "seed": 2037635113,
+      "seat": "black",
+      "sha": "02a386b19d16202dbfbf16bfa847a2a8bb15a9b8dd7b5e768a0114d97078f1a2",
+      "receipt": "e2027c7c186b4b8b5f4c372598425d8164743669464c0a5cf1eb821e62d370bf"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635114-black",
+      "seed": 2037635114,
+      "seat": "white",
+      "sha": "45e4cb6f5d0bb7fe9052455ac4595f3f438fa1295ac16215719c025b957102c4",
+      "receipt": "d8d5f2b5258be120f12d5cb4e76d1c4efc1a60ab8f7f21ea1b166c685326ec7a"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635114-white",
+      "seed": 2037635114,
+      "seat": "black",
+      "sha": "fc06386ac335184543c34e14dca5bfd0b1b7e9a97ab24e857dcec90ac3d8e7f0",
+      "receipt": "8bf796a32e4ef8dba2d8a2dfa94f8530a1a12dfb90c8cff7804e46a3546fca47"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635115-black",
+      "seed": 2037635115,
+      "seat": "white",
+      "sha": "f794f1b5e2f21a3a9c9cead6bde42daec32043cabd1c9304096aa055387d0f92",
+      "receipt": "e6e800078bab98020f37b586bc37c529f40788efd2f2ea557c7986873ce77e41"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635115-white",
+      "seed": 2037635115,
+      "seat": "black",
+      "sha": "4c79cd5524f3b56a6f787bc83d70ea3069bf6cf2917a58686b23d5cd7a435222",
+      "receipt": "8c07c75f16c4c1bd054f77188b4eacc0370ea8c2dc8dc9e281a4fe8f3dee72a8"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635116-black",
+      "seed": 2037635116,
+      "seat": "white",
+      "sha": "e65babc2f1ad8784349f2622413940d570e2c81c5eb502049247d21cb7d71c08",
+      "receipt": "aefa10b793b4ef6b350e5bbd42f548eb198338d96f9f971d277cc6c7a6de6e1d"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635116-white",
+      "seed": 2037635116,
+      "seat": "black",
+      "sha": "ff94f9e5e17b183659ad71d2f3aea5bb86e594e78bb219dd257a0fbd36a37b4f",
+      "receipt": "51411f3db743c7ddc11f686880a9f7d389e211008f88a8de0f289007d0d3b6a2"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635117-black",
+      "seed": 2037635117,
+      "seat": "white",
+      "sha": "6ca1b72b68d2bf0fcb0516288467e26d43fff4bb11a6a802e43d677adc414ffd",
+      "receipt": "dfe2dca79d202879bb935c066107010865b9b561199433a586c71122096efeb7"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635117-white",
+      "seed": 2037635117,
+      "seat": "black",
+      "sha": "b7f0f4b28f304df49b8ee55fa9e3ccc6180a2f4e84182625fba770e9011f5fe3",
+      "receipt": "beebf946d32eeb2c971c0df8ad4bbca813637fb5d472b8600b4418c014dfbbc7"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635118-black",
+      "seed": 2037635118,
+      "seat": "white",
+      "sha": "4849adde3cd45dbc2701e9edff9ae793694f529d4faa7426e1aafe12d326d3b9",
+      "receipt": "87843d74349bc1870289758c5aa3babc08104d227c9d219d7ae572b73595248a"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635118-white",
+      "seed": 2037635118,
+      "seat": "black",
+      "sha": "f8f7b649f15ac95a8bde003a6924203512af31b2a8a49aa3bb2c100e40cbff5d",
+      "receipt": "ba9d336d515db5dca52ef46c3c2505ac901ad0de797ce122ff439b37aa6b2dd3"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635119-black",
+      "seed": 2037635119,
+      "seat": "white",
+      "sha": "67bf7d197a4844772cc41e38ac562b36e4185573da830c98f78de2e579a1e801",
+      "receipt": "111d1a4987fd32165a93676f582760d02154bae6c7fb43b605845128a7535641"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635119-white",
+      "seed": 2037635119,
+      "seat": "black",
+      "sha": "2731a4650eeb4dee48e7ec8bcf7be0c1b45797f587a06879f67cacd51668d164",
+      "receipt": "53d0659b5791fa5eebd67ae49e3bfe188118079dff20cd9613895391ee1131b9"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635120-black",
+      "seed": 2037635120,
+      "seat": "white",
+      "sha": "485412fa641881ea22891d2af8e51f3c4edbe1e3c5f34d66f229b0601df8436c",
+      "receipt": "6e1eacdc8154f39d27a25cb4cfa796b8cbc0be7b0d6a82eede237e152394c18f"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635120-white",
+      "seed": 2037635120,
+      "seat": "black",
+      "sha": "746aa0b6897022346bc338e2905e2a1f6e668f0ce0076638f076fb78d7c21bb4",
+      "receipt": "c20e0f2d6df3f6d44b2aeca692525e47d6240ee7353c131e1d1a4f0552354bb4"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635121-black",
+      "seed": 2037635121,
+      "seat": "white",
+      "sha": "466aec9cf9852eaec666fd88931a4247b58fec172f0334708a967dbea3226c08",
+      "receipt": "15192e6a8bf582e51d062de34459d0ca53bb5b87d9ad0e732f1dc6ffd7d132c6"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635121-white",
+      "seed": 2037635121,
+      "seat": "black",
+      "sha": "2e49e65b5951dade756e76a66746200895033621e17631aa449a43e86143c00f",
+      "receipt": "97affd3f3da54a6f3419716c7e551b17ea30f5be0a6df514218bb39cd94ed757"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635122-black",
+      "seed": 2037635122,
+      "seat": "white",
+      "sha": "7fb9a483a98bc9d75a83d173da134f2e7e5c7fab1eb8ebbeaff59a64016d584c",
+      "receipt": "a8e151eed61883f029ce57d774f91aa8d77df0027d2a99c60e18b38984799f0f"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635122-white",
+      "seed": 2037635122,
+      "seat": "black",
+      "sha": "3baa4c509b63cc2f60f6ef4379fe5a54550b709322470e987e0c0b1925649002",
+      "receipt": "8de39276397efaa15b8c358d01ee41beb6172f36e773febb0b30e452ffbe0041"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635123-black",
+      "seed": 2037635123,
+      "seat": "white",
+      "sha": "fea8c58e9d3ba20badf5f476a9bf09f7d2323a33ac54c4eface70ed42901c748",
+      "receipt": "71252f24a836aa94078962b0264de23da469383bf3a0c7a154620a317f5e400c"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635123-white",
+      "seed": 2037635123,
+      "seat": "black",
+      "sha": "410c19576cac8f421b85a22d8d9628ce575c9ca662ba04a955fd43fd5af1f677",
+      "receipt": "e2c21bb785b799a56c0b72656b5219c3e502ea89dcae971464eb117e07219d17"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635124-black",
+      "seed": 2037635124,
+      "seat": "white",
+      "sha": "110c321db9ed0ecbb1978a80859f5424a5a5d3cb13cb2ad6a3a434f003369cdc",
+      "receipt": "d5f45db1ca0127e56a61de172e56a99152c5497f5f1822a85587a5571d93a2d2"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/both-2037635124-white",
+      "seed": 2037635124,
+      "seat": "black",
+      "sha": "835bfed313b6ef26e7148b88c0ffa0fbfd36a300fa394375e8970f29dc7a0462",
+      "receipt": "8fd09838b637e55b81b97159f37aca6d0c839371657250a0b63d9c28c0fd425e"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635100-black",
+      "seed": 2037635100,
+      "seat": "white",
+      "sha": "cace53994298a0242f78cc5c87f56666e49575225a6fc3ba0a2539e9119e2786",
+      "receipt": "b335dc660d7a506a4998b2bfbbadc25ac3164c42b2b866f43e32fdd40f5eb02c"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635100-white",
+      "seed": 2037635100,
+      "seat": "black",
+      "sha": "299686b915f44008a7ce5ba721b795129d2a7e33071ff090cba3fb29006dc325",
+      "receipt": "a6e47dc70155add062717aaff4553da0c98dc3ff26241d31811940af5602898f"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635101-black",
+      "seed": 2037635101,
+      "seat": "white",
+      "sha": "8535bc4254092a16712670afd62257209e97f3a9f4e6cfd9f200c0d159966871",
+      "receipt": "f88c1c303abe2da4640409dfca960e945cc8ea678b4ad9c02687147b9f59cba6"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635101-white",
+      "seed": 2037635101,
+      "seat": "black",
+      "sha": "2fda5da8ac7554350244719bbba5f5d0a5df931b5cb0f61e2f2aabd9982be286",
+      "receipt": "20e7337236b4330523a169c62211d9fb2fa7b6b74b44067ad36313380c3fee75"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635102-black",
+      "seed": 2037635102,
+      "seat": "white",
+      "sha": "a5d2695545873c914b5bc2af6a70b5889c8d85c7f2d40d70d056ec7ff7b0b682",
+      "receipt": "715eee94845037208601d4039adadeb105806f55637af12b527072182e840281"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635102-white",
+      "seed": 2037635102,
+      "seat": "black",
+      "sha": "c1904627b2f50c96591bfa5c7249a596e9bed09b31e5e089e5a584c701ee9819",
+      "receipt": "c80a3d9af334dd83849867765bacb42afaa492256116ff130c04322a7addd096"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635103-black",
+      "seed": 2037635103,
+      "seat": "white",
+      "sha": "0dee66b53840b28c64a1855880892f984951ab6611757b8e7c4757b1644e500d",
+      "receipt": "332ac27478d8c52ef1566a53fda3a81733a74bc369fa4a5be683b42c1d559254"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635103-white",
+      "seed": 2037635103,
+      "seat": "black",
+      "sha": "9740c66a177db68c0991c28065c0e3e02099540e384ab5bfe7aa678c56becf81",
+      "receipt": "eb38feeef248e1b00df3db46b5d2810cb6c79f686b5c6296209ac4c93b5846a9"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635104-black",
+      "seed": 2037635104,
+      "seat": "white",
+      "sha": "ab4142c65bb361feabc0cfb7c3f23e32b31a1b9f008febe78cb3db6cba994052",
+      "receipt": "075a755d85c27268ddb68a86e4261a4eec2dd670546a2ef730f9401d3aee958f"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635104-white",
+      "seed": 2037635104,
+      "seat": "black",
+      "sha": "460f2b9adec7a817978aeb09bf0af825dadcf205371789c828bbc7abbc70274d",
+      "receipt": "5dcd9ee45a488eea9e82b64bd2c76ddbe461f24367578502f064f3952c939442"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635105-black",
+      "seed": 2037635105,
+      "seat": "white",
+      "sha": "de8a8e818064121bac698cd774eaf6ba2c3159508ac428ffea51eb8554a4e60f",
+      "receipt": "64c7020501ae2cd8bda8a94d0bef3219ee609307cca3bc7380b606a87dced25f"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635105-white",
+      "seed": 2037635105,
+      "seat": "black",
+      "sha": "295c3e365e9208d6f7761415e8372ba1f90adf0de2adc7e305d0fe7a2cebf846",
+      "receipt": "55f788de379ab156af7fa738f8ecf24c1b1eca759372f33072ec7153d096e42d"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635106-black",
+      "seed": 2037635106,
+      "seat": "white",
+      "sha": "108042f1e311e4b42d59502806323445f6531929ded978e5868720d87818eb6b",
+      "receipt": "9ab98a72f2e4d2e49917d47427ffabccf8b9cccdbc75171450f63ed14dba0142"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635106-white",
+      "seed": 2037635106,
+      "seat": "black",
+      "sha": "f562be29e8960b27fd4666e48b81f384cf61d0c461747d35a204a1eadd2cf033",
+      "receipt": "bdaeceb1216c4e27cd9dbe758dd18e67d5b42cf4c178a5d56e7f1b658a4b0c07"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635107-black",
+      "seed": 2037635107,
+      "seat": "white",
+      "sha": "c18895a4162679059e2121a270601ab84795fd4f77ae4735f43f074e0b97d577",
+      "receipt": "ef661429fad36745c61766848055ec76fc39402fb0a225b834408fb7be4721b4"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635107-white",
+      "seed": 2037635107,
+      "seat": "black",
+      "sha": "14974e92bcf67f494c9ddac8b112aaeb1f3a854d0772d89f3a2f4097d19dc0aa",
+      "receipt": "d9eba75b59b82ea2c1b0b9d4cbbb27e94162b8499bcc39702f9825ffe8b48f36"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635108-black",
+      "seed": 2037635108,
+      "seat": "white",
+      "sha": "d7c5143a76245b391675873344d9c6cef70684091ee6fd231aedce28ae6d1802",
+      "receipt": "5fb6ba866a51aa1de155c0a543a50568e38c632991f7e37d6eb3b139e7b5ca4b"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635108-white",
+      "seed": 2037635108,
+      "seat": "black",
+      "sha": "ab00f7e7c8933025f09a45f0c4aac3ae7c1369de16339836612fe08a4eb393e2",
+      "receipt": "6392220bd4f7d0a61fbdb459e73e4ca9122a73aa443a9c4299a2f83c0e2e6f3d"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635109-black",
+      "seed": 2037635109,
+      "seat": "white",
+      "sha": "bb1ca069a777c0809ebc6b3e19295df38e962ba3b05543a3de9ae3b7873e8dda",
+      "receipt": "6864e29491ef685baa186db355f878ebb33c48750ab13b95c04bdf10b8da6b7d"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635109-white",
+      "seed": 2037635109,
+      "seat": "black",
+      "sha": "0c33f1f32245381b0cb36b4b82778887cf67674940e7d44a770d0aa0073b41e1",
+      "receipt": "0e543d7da7dda0714c76b4e800af960ba293ebb750bc55577ce1916180e5806a"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635110-black",
+      "seed": 2037635110,
+      "seat": "white",
+      "sha": "9c07b32db84c0e0f4987c80cc131ffbdc7a226370cfb629be3bcc164e5369c45",
+      "receipt": "db06fb0f834db53ddf0764eb22bc38515a8c50d9c3244de1a40bf44be3ebcf35"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635110-white",
+      "seed": 2037635110,
+      "seat": "black",
+      "sha": "dfea58f179fc8be4e2fc8d77a75792d05f57ff31089376e82cbb536201c413c5",
+      "receipt": "98384da2903846ca107bd0bf1c0e069ecba6813b0df3b6f8e5dd9cf3833127bc"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635111-black",
+      "seed": 2037635111,
+      "seat": "white",
+      "sha": "42dacfc5e30955651ca0196e63bc9f86ed0a72ea6a8c943de086598c487b5382",
+      "receipt": "f383078703cc6df8930dc4fde228495c846a489c4c3e7367259a9fda7e12c076"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635111-white",
+      "seed": 2037635111,
+      "seat": "black",
+      "sha": "dc2379f58f43fc14ebe821861d6426ffcd29b54743f38ce7fb7cf2b680fb20cd",
+      "receipt": "c561cbb49f76aeff4e5abe670bb436f9858c220ac0375b226ee45c9d7fffbf9a"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635112-black",
+      "seed": 2037635112,
+      "seat": "white",
+      "sha": "66744f68d5e98bb16cde7625a5e0fbfddb2ad71593da71e168541c80d7086ba1",
+      "receipt": "3b2621cd77bf33711a9a5e81e5e7acc2a1076969eea42030f84435f0f6cdd68a"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635112-white",
+      "seed": 2037635112,
+      "seat": "black",
+      "sha": "09d4a57763ae4553f3d88bc548aff0704a5b546bfe1c00afbf2cffd1f5b8fc54",
+      "receipt": "cdfcccad31d114c0b502cfc393548deb6c6a749796dde3061fcbacea9c339f21"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635113-black",
+      "seed": 2037635113,
+      "seat": "white",
+      "sha": "95bd9310fb8161999c5d38eb5c3ba4c670fe54b486c2d8e24f0c74dfc3aa230c",
+      "receipt": "7668f40c7b68a91baf376f5ecb777d3e8513c99407fb53a485b191d6065fa468"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635113-white",
+      "seed": 2037635113,
+      "seat": "black",
+      "sha": "b17a31b264b5a09f935166f0f6bf4664132a843549c721ee67d38e863f2411f5",
+      "receipt": "9aef5dd93af82c5d085c975a397d4395fe1ff86c19ec2b90fb27e06e068daf74"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635114-black",
+      "seed": 2037635114,
+      "seat": "white",
+      "sha": "a973e473ef3efa2689837734b06490813c3ea49003fa2e60e3b29c4aad28477a",
+      "receipt": "b6c19f4545fa8355ddad6cc5684d710baf3f6e3cf7873add3879d92caaf00ce3"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635114-white",
+      "seed": 2037635114,
+      "seat": "black",
+      "sha": "3f90abed8e188cd249d7c1f9a6851727d18184b4f0e8f1602145e74883c79e16",
+      "receipt": "5ede9b999651ef72164abb200c789c8665c0b78bf8a0a46ab716acacb21b79b5"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635115-black",
+      "seed": 2037635115,
+      "seat": "white",
+      "sha": "8d9ca5f370df7f4308d3aa1aeb519b28d94d2ee181e1723545d8f670acfc800b",
+      "receipt": "d11355c6a7e4e3b0c7b6ad96912908c8506136bb020864f3478a5a7afa8b978c"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635115-white",
+      "seed": 2037635115,
+      "seat": "black",
+      "sha": "773f05cab3e7bbd824879683399d9c320dfd3262a172c6db1941f28b51401dbf",
+      "receipt": "9e1fab6187b8abd6e00b86778835f051b9fbfb37577c75f41be4e9d3bd81635f"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635116-black",
+      "seed": 2037635116,
+      "seat": "white",
+      "sha": "34aca5796e796ec2e11a1aea118b4cd49399adb91312de8c9cd4bcfb074ab62e",
+      "receipt": "c729ece5cb9f46d1d980d333b8764b092fb5304afedfb966ecb61001a8d770de"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635116-white",
+      "seed": 2037635116,
+      "seat": "black",
+      "sha": "f7f0b0e661d446bf3e7805041b0e6153a8be6df8a89de26015b19054c35fe351",
+      "receipt": "10dbca529166df15edc68d9001952c139091d197f3570e3d6da5965c291d73a2"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635117-black",
+      "seed": 2037635117,
+      "seat": "white",
+      "sha": "10c771b1da39aa6723912f1f48234a7704d1a6b59a13dcc318cfd95e9d603d98",
+      "receipt": "261c9e6d86d35d57e83021193d067081a584f444601c104684dd5389f2dfa63e"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635117-white",
+      "seed": 2037635117,
+      "seat": "black",
+      "sha": "91cab97ead5bdcfa0bfc6f6c222914e036110cd908b0de2f9c616581199652ec",
+      "receipt": "8479de36bdf10a80e6ce7c6339073e3345b656b6d7ba0120f34792f4788a6cdf"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635118-black",
+      "seed": 2037635118,
+      "seat": "white",
+      "sha": "eae977049c5f21e6bd2f59659708bb645051133d88af7a4beb9e0a53090b76f4",
+      "receipt": "ee319fc2e4763eeaa20d6df1aca39dc44ba0edd989e171592a8897978745a4d7"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635118-white",
+      "seed": 2037635118,
+      "seat": "black",
+      "sha": "58a8f6c8b67304307e2c41f34c69bd74bc3a8e5c2399910e8f5f659f3faae186",
+      "receipt": "b5d3b131419cb1afc4917e68a298128b437a6524fe0f81dab678963f20244bfc"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635119-black",
+      "seed": 2037635119,
+      "seat": "white",
+      "sha": "56171b3773bdd7d941511cef82e98f68f7b13d9082e4bf999bf09ded927f4818",
+      "receipt": "036df7a5743fe0f41a71945d18d92c7babad655576d98d9ad4d032a9f89bd4b0"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635119-white",
+      "seed": 2037635119,
+      "seat": "black",
+      "sha": "68d1b68382ea99fa936098707e4b6a04c8b017f4bb05adb8bd088fd4c0edb224",
+      "receipt": "32bfeed1520616e3a31719dc7c8366c2a1102f135f93434cad663f7f59b4d373"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635120-black",
+      "seed": 2037635120,
+      "seat": "white",
+      "sha": "4fea8210c1a5c53a259a646a928ab47b2aa9fa8c3b7a0ece10ad2dcb3b571a4f",
+      "receipt": "d852661ad90c682239485bde6f5eb9655f551a007e9e797a8f4f4648070973c8"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635120-white",
+      "seed": 2037635120,
+      "seat": "black",
+      "sha": "57591ea749c92e1dc5f52100cb36ba3d42eb3e35430477dd46db79f0be427936",
+      "receipt": "43226c7bcd7ed8be18751c3555b0b414de01e91e95c6f3ee0dbed664e6726b93"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635121-black",
+      "seed": 2037635121,
+      "seat": "white",
+      "sha": "d555dbc5bab2e18bc848cd73cb854c1940e4c9fd59f6da66b3984c15bdd97ef7",
+      "receipt": "0364770e775897082309b4902ad311c2a86f4d788901211a4c937d554945fbca"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635121-white",
+      "seed": 2037635121,
+      "seat": "black",
+      "sha": "8645bd354d7f6672ea5f21918b10066eb76ac8c55ab92965896c8696ec1bbe64",
+      "receipt": "92a53ab509b0072fa87869792f5be0fe43d529a9ffe707bc4561544040a141d9"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635122-black",
+      "seed": 2037635122,
+      "seat": "white",
+      "sha": "6b87f14a640fed0af314d37f0bd4cba1b2e6e712736566c61bfc4ab58beadee2",
+      "receipt": "b4e4a388843d8270d3c5ef8fd986c8108882fb241e9587720ecc0a9fc6291a06"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635122-white",
+      "seed": 2037635122,
+      "seat": "black",
+      "sha": "5db113d3c8f217991227d7fcf21b0bd82aea10a935947fc0ac37fd123c8aff99",
+      "receipt": "514f79a48b2ce16208b3fbf8b203b5b64c1a287f083a68607d390df44c4ee188"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635123-black",
+      "seed": 2037635123,
+      "seat": "white",
+      "sha": "9f9087c9db2ca23bd00914df9396eb0ac23f3e1c60a05549034e1c284eea32ed",
+      "receipt": "11ca03dcf8e0649747e249522799f3cf0542fa10103fc11e2ee3e5cc5662d4a3"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635123-white",
+      "seed": 2037635123,
+      "seat": "black",
+      "sha": "b1bf11918954cd8e6c5c99e4a6293e776c025b80df12b2d5a101f087ca11664e",
+      "receipt": "3f4002cc821c54161ada2379d9a164700c5dac1ed7a9fe83d55feb274380491b"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635124-black",
+      "seed": 2037635124,
+      "seat": "white",
+      "sha": "8ed51320979512c510e7796e16026b2f1458fe91bdf58571a70288c4f8214be4",
+      "receipt": "93a55a6b7f9bfa26abba189d4c33efc55c6371afd2b4f110333b4df6ac212a69"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/control-2037635124-white",
+      "seed": 2037635124,
+      "seat": "black",
+      "sha": "6911146dbac099defd0f4dcabe32874d29ed563e9189418ff66c5918036cb112",
+      "receipt": "de63cfe087451554a8bf810a55e8a411639ac92dd5f110141482d29271861799"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635100-black",
+      "seed": 2037635100,
+      "seat": "white",
+      "sha": "e1ec51220aed5410681ab361f9118738c64bbae9d413523ef39cc4f754054d9c",
+      "receipt": "af4ab13d5a2a6d7ee6b3c455f0b3fac5a903599efcbf7cedc6ec12531b5c46ab"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635100-white",
+      "seed": 2037635100,
+      "seat": "black",
+      "sha": "b7effeb94da6ce27cddf5b2d46439190690b658c1ce8b599226386451e840e7c",
+      "receipt": "6a681e78aa842f6670f0c154b15512fa1715e920183ce09f3978647bbe4bb30e"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635101-black",
+      "seed": 2037635101,
+      "seat": "white",
+      "sha": "0945c0b4bd8293427c77c251102c2462d30867e6a3f15c76eb671c7a8c973059",
+      "receipt": "516614541f73fa41d339fb942ac5dce72d8b763d5f22b7165881e1f48b97440d"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635101-white",
+      "seed": 2037635101,
+      "seat": "black",
+      "sha": "e9a29e3c7d4c7f5c5ffa19483c85ece752a95391747fedf65fdbb4660cd30cfc",
+      "receipt": "4b6ae18d6635951653625619a98f3749892edda6d28b55ef41b53e7c29451310"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635102-black",
+      "seed": 2037635102,
+      "seat": "white",
+      "sha": "4fe79c6b62b00a745e48b6ae3547f28224b8f5d33fb8781088e646b5043ec380",
+      "receipt": "1b7e5214176fd6f2827d1c5d61c985d27077b0b4415ce77835e7118f09cf3729"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635102-white",
+      "seed": 2037635102,
+      "seat": "black",
+      "sha": "38d480849f6b61dfd52bc43f8b209c0d27e2a50b343a445f19ab1d16a84bae93",
+      "receipt": "22189fb0f1467a477b447556fca6d2ff4331f49d0d3f853d05dba4b658ffe261"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635103-black",
+      "seed": 2037635103,
+      "seat": "white",
+      "sha": "e9e53e740b755a1d1c3506de2d5fe282f643e7d188ff63e78bf48719ffb264bb",
+      "receipt": "123b206e89a26ae147aec184faedb9a938215adc626f3c5e7ac115abe4e09a3a"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635103-white",
+      "seed": 2037635103,
+      "seat": "black",
+      "sha": "fd55378e6454602b945497f9b02eb84f51ff6570fcb21a26468d2aff57cd357b",
+      "receipt": "067f0ed5d5a3fee078286056591bf2e5ac659c20a886fd106f16bf8d5ee9d738"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635104-black",
+      "seed": 2037635104,
+      "seat": "white",
+      "sha": "7a6d28ca165a73bf43e662ff475c0aa6731a694c353d54c43065a71f822963cc",
+      "receipt": "a646bae48095f1ba23158310497b83d7b64e43bbbc9e22c02b6cc87bc0f680d0"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635104-white",
+      "seed": 2037635104,
+      "seat": "black",
+      "sha": "62a8b1e12a4ffa4ed09db4e6c1661846597374f5fc503f3ed20d9f1881168176",
+      "receipt": "dbc4a8497b7ddbeb6426f0f1d2d52a3bec9b9a840d1409cbda6b8acc76e765ec"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635105-black",
+      "seed": 2037635105,
+      "seat": "white",
+      "sha": "16e5d0816c38f2a01ef32f7908bfd26b88fbd5811b89c28ff9cb4886d3cec7fa",
+      "receipt": "31e055e2bb3d3058b37fa509b5d26de4167d132f1b4b7a6c3f6a2612d7156400"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635105-white",
+      "seed": 2037635105,
+      "seat": "black",
+      "sha": "f0a1ef069310c252b65723481cb9a07d2cf6c0ac987a2c0afe6d905a842bf324",
+      "receipt": "ecccd2234dfc77f0d2f9665f259ed320233aa7e4f94cdc8ebfc0867837ca14d5"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635106-black",
+      "seed": 2037635106,
+      "seat": "white",
+      "sha": "a40202235cd1bb91e2e092b2ac5943225bb8f4e3da0bda045cf6193b34f3f521",
+      "receipt": "4e004441732cb284a7688ba760a516092c3be78cc4a61d396711548fda3e8163"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635106-white",
+      "seed": 2037635106,
+      "seat": "black",
+      "sha": "28fa5c5fe43054302d37a5d23e8923319696d0f9a97c4964d6963af5f9584ccf",
+      "receipt": "0244c16779e0fafdb1b61175315b532f24939659fcc9e10cf361b1601e4236cf"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635107-black",
+      "seed": 2037635107,
+      "seat": "white",
+      "sha": "7bdd561903be5b2e9a34ce46090e1558556c96bf5a4975c823db09b035129708",
+      "receipt": "dd08315384f4132a2f9ce24928d1b8928a4e906d24110f9de83c2dff4e7494d3"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635107-white",
+      "seed": 2037635107,
+      "seat": "black",
+      "sha": "d571f42c2ac8cd63c5ed0530dba2963d66ff192b6b87bc00d4c82ec212022bb1",
+      "receipt": "79569b57467a54f327168c4739280f99db2c3f7f5ff5938ed6fe031241f339ca"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635108-black",
+      "seed": 2037635108,
+      "seat": "white",
+      "sha": "6f88c439687c840af6db079cb9c046ec0bbb64ea8947e66bec5a35e61e55b195",
+      "receipt": "06bd0333e409f3f663460df5ce6d4bf97cf3b7dbd830f1efdb238888334e3857"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635108-white",
+      "seed": 2037635108,
+      "seat": "black",
+      "sha": "2cb99c3aabdbbaafb387e8155c56afe91aa23c38f9fc64f76c258ce05dfd4c62",
+      "receipt": "c0509ffc8b069e784620136df8c37812187be0231266feca1251fb863c96f74d"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635109-black",
+      "seed": 2037635109,
+      "seat": "white",
+      "sha": "dd85fff01da6a3f0b03bac9cb525a460d573fd0051d3090f4046bc1f473874b2",
+      "receipt": "d01a177338cbed2a49524bfd088826f99cd276207ba0267c23b7f009a70e6ecf"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635109-white",
+      "seed": 2037635109,
+      "seat": "black",
+      "sha": "e1ddf74b815e931d4743ae316f0f08f6cf62d5d03810ce16aaeec694a20be28a",
+      "receipt": "4c6b93a7cc852f7b86e2705724baae807b4e3a144be19becccf7c06217b24552"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635110-black",
+      "seed": 2037635110,
+      "seat": "white",
+      "sha": "0b6f472de754192abdc11b4a19c42d12a4a702dd6b07ac041b89b11df01d35f2",
+      "receipt": "1bff99cc80e6b4a3b4777179fad07ea1ec1e9b4604b0d939b1abe1de50be30c8"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635110-white",
+      "seed": 2037635110,
+      "seat": "black",
+      "sha": "1e29585d1ebb04455664ada12e50e5342862ce3bdb2e312ed489833ad0ae1308",
+      "receipt": "15f9032d42a977139981e0d1d3482dbb7622d3da1badb2d883c4850e68d90484"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635111-black",
+      "seed": 2037635111,
+      "seat": "white",
+      "sha": "8986c9d5f0151ab9d20ed77a6f6ca7a13197177ebd27ebc4fbb3c4a4b701b662",
+      "receipt": "68a9f0af8a7b6d737163cbb9fdc793b47822d8848bba801ec5a4e5387b6fdd14"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635111-white",
+      "seed": 2037635111,
+      "seat": "black",
+      "sha": "e5f22f1d6f8a5874b7e63d295d9e81cbfc7b0d723c48344529bdc3b4a8e5d8dc",
+      "receipt": "fac4698e0bac2338ff8f0197ffa726658b05392282e34ee64331a5701721feed"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635112-black",
+      "seed": 2037635112,
+      "seat": "white",
+      "sha": "dcf6860135d8a8a092f3d8912cb05b2f270c9085b0e208159ec7f06e0a867b4a",
+      "receipt": "636c62875cfd3fac5ad22aa78feada532741920aaccd4bf4bf3be64e356d788b"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635112-white",
+      "seed": 2037635112,
+      "seat": "black",
+      "sha": "0e99794b1b5a801b6b1591beed064972be949a61a5f4d1e53df89441162694ee",
+      "receipt": "7114d2ca1a6ba349b5eea3d49fc1caed1d83e52be2c9cbd9f37b4343e3716b0b"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635113-black",
+      "seed": 2037635113,
+      "seat": "white",
+      "sha": "4d8de01f96016bbe34bf353300291c1d820a32ad7e25e2a3961e7f800e1b2863",
+      "receipt": "9065f54761882ef462cbbfd960fd4b443670ef5b275107a53ea7e57d9c943ad3"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635113-white",
+      "seed": 2037635113,
+      "seat": "black",
+      "sha": "25c371f0a938246413575f3a0403622e4b333044b6afa0eaef72c0364f511034",
+      "receipt": "bab0359bcae31917876b0cda1727a6f4fb25a0592138e0a07ebbc072a3dac1bd"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635114-black",
+      "seed": 2037635114,
+      "seat": "white",
+      "sha": "971e32402ef253b084389778b74e4acdb3b4f3d9306f6016ff17c2ccb581ca4c",
+      "receipt": "6ba825e6086ef85017dddb173fe752cfb6e7e37bbd52d9958ea1a8f9c509b2a6"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635114-white",
+      "seed": 2037635114,
+      "seat": "black",
+      "sha": "5a296ce7f1f3123f0e7be6677cd1cadb9ae29b320793310b3066231c335531ca",
+      "receipt": "db7bb1b18696d7cbdd67615cdb2f371b3347e01f0e2782b5b26d0ac47c480c33"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635115-black",
+      "seed": 2037635115,
+      "seat": "white",
+      "sha": "899949503c4a9dc1369c3b8638503d7cf05ac97f6247999b08e55df9871a9d7c",
+      "receipt": "7c52c52c26f3af63e5bb7c67263f87d49f425ea49422a9a8ff7d7a8fb7e2e257"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635115-white",
+      "seed": 2037635115,
+      "seat": "black",
+      "sha": "0bc774787b297f516770c63770c61f06aa0ae85859659b42de9ecb5c96f81405",
+      "receipt": "51fdb6f87011a8900a5c1cde11452194cb7c488070503c79c06035cafbbf0c07"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635116-black",
+      "seed": 2037635116,
+      "seat": "white",
+      "sha": "739d71f358a9b91a31f893b522462e599af4f0af340e709e4e14b2719595ae64",
+      "receipt": "00cac611c2f48819296a22930f4bb6474f96a65d29ef808a2b10163d46eccf26"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635116-white",
+      "seed": 2037635116,
+      "seat": "black",
+      "sha": "772360074bd623702d94bb9879d4c8d5007c5678af28109f24d9404777c1a2b5",
+      "receipt": "54d92d810155758458959754eb05a021787e2d9972ee044ccd9363386d366deb"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635117-black",
+      "seed": 2037635117,
+      "seat": "white",
+      "sha": "f3e60b4679fcf516dbfb12e4eb318dbd4c969367191644fa98128256a749a25b",
+      "receipt": "78ce2bf0aac46653b89f816c72bbbea590ff5db320bd9e2575337afc7d69818e"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635117-white",
+      "seed": 2037635117,
+      "seat": "black",
+      "sha": "f08391cb3d5b5313b036768ab7f66ad0554456dc19db674440636cb01178d7df",
+      "receipt": "7917ba46151b426269454624465fd628bd4587d4a744148a1d80a00030c39149"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635118-black",
+      "seed": 2037635118,
+      "seat": "white",
+      "sha": "8d7afd30115ea3e7644e3af893fbffd016399410c724b759c68757168078d683",
+      "receipt": "c681e861cb325e8d41f35297e6072bbec5df3389da00c665b6cf368c44985385"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635118-white",
+      "seed": 2037635118,
+      "seat": "black",
+      "sha": "1a339b963e2fe55cd6a3b19226436c647720721ac11f6ba74107dfb0f83a0378",
+      "receipt": "a189f1daf31f139ead7caa4c4344afa2053cf2b82560373706adf546e6c9851f"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635119-black",
+      "seed": 2037635119,
+      "seat": "white",
+      "sha": "1dda7629a272cd625b2711d6a099df22b855889b7f556bbdfb943f0b0ef59225",
+      "receipt": "10f83d83796a31a40aa810586100e1476d8ad451c1b1e3b21bd424f600ee50f5"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635119-white",
+      "seed": 2037635119,
+      "seat": "black",
+      "sha": "953ba0edf8cc392513da5454502fb8b0d6e27e5459899733afc57366a7898bfb",
+      "receipt": "b090ca488c18a4988d58f5cfc3d32f0cdf24d039648de5317cd594d05e29d68c"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635120-black",
+      "seed": 2037635120,
+      "seat": "white",
+      "sha": "b69662abab8d40934c8be526f56d55b717b98a7c48732744c7c7277c0ffbd493",
+      "receipt": "7ee959d77ed6a21f881b85c17f77d5d17baf9d0b8145dd6e23efa445a5df71d2"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635120-white",
+      "seed": 2037635120,
+      "seat": "black",
+      "sha": "33235528c7be4116746897fb09c051069e2373a2336b71c102cebc245be4ee7a",
+      "receipt": "0af98ed6e54d4c3c2904816c9be24ecd33a351b91c1ead4af5458372df3b8833"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635121-black",
+      "seed": 2037635121,
+      "seat": "white",
+      "sha": "ba74da97f7b45face3ca8654c91f45e69a4439f069838ce9cefbe456a510cb7f",
+      "receipt": "eb0da41e093a6b7bb06de33b6d534d45a987a735fe514d8f6c606c9b8ace204f"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635121-white",
+      "seed": 2037635121,
+      "seat": "black",
+      "sha": "90e2459927d2e2b37ff2d3f1b49096288922fe0d5983ababfebc99bdb4e68404",
+      "receipt": "8adb2065e1d367692ab2953722f5b631703bc059295fd4f79a758ce1d97558a0"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635122-black",
+      "seed": 2037635122,
+      "seat": "white",
+      "sha": "a5df3206b5fd902f7626b9e12f46bc8ec0ef54b55eb1efc4ba6049fb2e96cf89",
+      "receipt": "f5b8855c81e373954f9100655ca41bf5ac4e34c825d2a18ac2e2eb805ec60512"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635122-white",
+      "seed": 2037635122,
+      "seat": "black",
+      "sha": "c9ae4a802aebb5915e3497f95f2f06cd10e91115b60b7589df514d3ca7685ab6",
+      "receipt": "4b3a7522d44bcd97ac355bfc875538f705d117dd6f1840f0f736c1a9f3ee2b6c"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635123-black",
+      "seed": 2037635123,
+      "seat": "white",
+      "sha": "5808bfca2cded3a30cfb2594920fa823c07af982a2c11a180b79bccedb90358d",
+      "receipt": "23d262ef30901efcc3b2c4e3a0e5ab454bd844a6886c37fbd4843d0eff82f61d"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635123-white",
+      "seed": 2037635123,
+      "seat": "black",
+      "sha": "9e5192e32faba9b01ec14d843aebf5a97b10bd839e87bc23cdea7613363785ba",
+      "receipt": "1b9a363ffdc059729eb398a4c0da040a9b2e57ce0b34a44999e6164f229b9710"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635124-black",
+      "seed": 2037635124,
+      "seat": "white",
+      "sha": "751972f5cc098fc6d23682eb03c263b96b02f3a60b60eaf425f9d57be52ad925",
+      "receipt": "110859028129f82c3f0d9f05b8a064a96fb40b49df237a59a411e8c01b396da4"
+    },
+    {
+      "panel": "fit",
+      "folder": "results/sketch5-v6-phase-clock-50-2026-11-21-v1/match/opening-2037635124-white",
+      "seed": 2037635124,
+      "seat": "black",
+      "sha": "50fad8caf7b27e29b5bba9b5242cdf94571d33ed8ac8792dec555234b3f5d875",
+      "receipt": "1160df45c10821f799f2f3355aa5fc61e6b2003874f8cf92243349f1bb87897d"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/off-reserve-1867494000-black",
+      "seed": 1867494000,
+      "seat": "white",
+      "sha": "ceb10e5cd21bbb514c398a9f78b83074d42a96a24def5b603eb4178d91e6d477",
+      "receipt": "2c50283665c2f8771f4b926d6dd73a5b9648839cfd281cc9fc171dbfffa3d17a"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/off-reserve-1867494000-white",
+      "seed": 1867494000,
+      "seat": "black",
+      "sha": "c4989a6d58dc1c6a1f79f2072fe77114a470355b17a5baaf6e6ef2f43e67c174",
+      "receipt": "f3506a2841766fdfc0cc93806be486ea4d826e7abe722d4c818de43fca239e27"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/off-reserve-1867494001-black",
+      "seed": 1867494001,
+      "seat": "white",
+      "sha": "f4209c96df5fab6be6cb464434c91cf7583ba5240f581d27e6a1795d4324a0ab",
+      "receipt": "4222738be302a66322b4f3b479c38619b9da56f38729bce80d79188bc7cd3bd4"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/off-reserve-1867494001-white",
+      "seed": 1867494001,
+      "seat": "black",
+      "sha": "45652f6e9af8d1de07b302e120009a8b8df883abd3efc7f1bdc92a69e5a83ded",
+      "receipt": "d83f163b13feee48c7dec25db96a2da24ec3aebb99656027fee9962a9b495cbd"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/off-reserve-1867494002-black",
+      "seed": 1867494002,
+      "seat": "white",
+      "sha": "c32fa5f2d6960d0851f7c1a8c8d8b4057f0187d6984f35316ec983fd90936b0c",
+      "receipt": "e66fb83e2c80ca5f2ce0e66797668fde88c0016a672f322462c8d7f46a52797d"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/off-reserve-1867494002-white",
+      "seed": 1867494002,
+      "seat": "black",
+      "sha": "e71c601274db17ff8939011a6b8c03f8aba94149c7bf4a129849dd5b3fac7ae9",
+      "receipt": "37c35664a5aaea2071d005877f1b608c358969b53cbf9372a96b3e75581661db"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/off-reserve-1867494003-black",
+      "seed": 1867494003,
+      "seat": "white",
+      "sha": "0b93ac96f0026c895451257109218bf132698dc12b410f3066def5089723b655",
+      "receipt": "0493aa94c7400dff0c3d7cd5395416a67618efd1c334c3d23a0b1eb3cfc00e7e"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/off-reserve-1867494003-white",
+      "seed": 1867494003,
+      "seat": "black",
+      "sha": "7ddd7ab552d25abd878cbfef0e40b5b30f4b415cbe54a8f3e60760f11bc8b7bf",
+      "receipt": "c9fecd762de6d84aadef3673afd6b5fe4aac4e1cde047de02c7f56711ba0b294"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/off-reserve-1867494004-black",
+      "seed": 1867494004,
+      "seat": "white",
+      "sha": "65cd57cfc13540b9de768ec36cbe9640ece644586ae8c18119f46a151e10d4a5",
+      "receipt": "6d47901538d4516d95e2c7ad84613f6d1c7ddc158665c3c95c4b8f597b56b986"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/off-reserve-1867494004-white",
+      "seed": 1867494004,
+      "seat": "black",
+      "sha": "595a2d0828e2a44763a42d624766e10b5a3ea43b8606ef3074d275178fa356dc",
+      "receipt": "294fa832d278a66b3c8469cf9400fe5e006e9719402bb80ef61e7667a19189e0"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/off-reserve-1867494005-black",
+      "seed": 1867494005,
+      "seat": "white",
+      "sha": "53deeaf4af9fd9e09c23a2849744c8f5a380ac704ef80d4d65f23bb4003572a7",
+      "receipt": "518ed1d8afbf9e8be48d2df9437f7420cd424a3b0f3782b0d01511a9b211e153"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/off-reserve-1867494005-white",
+      "seed": 1867494005,
+      "seat": "black",
+      "sha": "b322a85ddb0a90bcc8e2e27ca91ab8a9fd95bfce73b8ad65812a3e03432122a4",
+      "receipt": "861a8cee9b2f5f02b5a77394d4b17439a355e4592579f6769ce5b876af2e7255"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/off-reserve-1867494006-black",
+      "seed": 1867494006,
+      "seat": "white",
+      "sha": "3e2a64b14b4d711fc1272f1338a3620c169a709d87b997e65a4f650887e1079c",
+      "receipt": "b048c4a8b7cf26b2c68e3508d83f461b5e961aac79750beaf62a67745b61e779"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/off-reserve-1867494006-white",
+      "seed": 1867494006,
+      "seat": "black",
+      "sha": "0e60305d7962356454d25e349585f03dc19d5457b5b23dbccd1823a2bb3a6681",
+      "receipt": "9dcc1d221c7388aa7a23435edf88e17f82f22fec46f85ecb4c7b078e865eb22c"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/off-reserve-1867494007-black",
+      "seed": 1867494007,
+      "seat": "white",
+      "sha": "5d616eb08f06bdcd9422ad515758b3c82177319e1a8c9b8da21d96a702994612",
+      "receipt": "7acfcd5fe7d54ad4581fdbfad0f3e360d8a16850eb4784778fa22b95b9a1d2fd"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/off-reserve-1867494007-white",
+      "seed": 1867494007,
+      "seat": "black",
+      "sha": "eb39e2893281a88af72b40a326f740e12348c9bff01d8e36f166630dd0e847f9",
+      "receipt": "ba145ddf02659fc9542ad04c1228c683e1a5aa03ca38bd603e0b7db1906706ee"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/off-reserve-1867494008-black",
+      "seed": 1867494008,
+      "seat": "white",
+      "sha": "90655755f166bf0b86b983ece1ef6130957c6781758fcc1cd1147e3c75a995cf",
+      "receipt": "9a050fdd775dcace170c1c5e46098fca2f9a37ea32ac7519d7bfe19063e5ed9b"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/off-reserve-1867494008-white",
+      "seed": 1867494008,
+      "seat": "black",
+      "sha": "a025abbc0b6966ba7c6a64582f4b162ef880c25e45e76a7ee35dddd303e5ddff",
+      "receipt": "355dd73c6dcb82f3059f3e8aafc2694297aa7275cef98ce3323c02497bd9d769"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/off-reserve-1867494009-black",
+      "seed": 1867494009,
+      "seat": "white",
+      "sha": "83e1bc5b6c1e4d1d7bb4f44e31227338772a5461658d390b7cecd860d09bbc63",
+      "receipt": "f56223e59154fe62e8f3049096e328285bfd2c8b2a6b171382b9148d0fc91c36"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/off-reserve-1867494009-white",
+      "seed": 1867494009,
+      "seat": "black",
+      "sha": "6b020e710b2c8a0577fa0a02c103ccd9b6ed645113ed726668172f5bd0515fb1",
+      "receipt": "47a370488856653739c554d78ae4019c862853c5522c2f50a3f46da8f58e9701"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/off-reserve-1867494010-black",
+      "seed": 1867494010,
+      "seat": "white",
+      "sha": "2152d2ecf2dd48a8ff558e6a2e7f6ab8bb7855cb4ce5b66e7c1c04ae13a231f9",
+      "receipt": "2131d0d507c8f4b296616c0c352101cacfe248f904a51e0aeec83e2977d0f6ec"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/off-reserve-1867494010-white",
+      "seed": 1867494010,
+      "seat": "black",
+      "sha": "7344f6df2712bcd74775a61e2ec2db0bf41305339d9c1e52abb84e2cbaa28f63",
+      "receipt": "952cf86ec3f048cff8833bff6ff803862654fa851d392c7ea7f80d7c7124a430"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/off-reserve-1867494011-black",
+      "seed": 1867494011,
+      "seat": "white",
+      "sha": "f7c02b1a09431acfd762a0c6081f086e0c557a5a865d14d4f77582609a3a0ea7",
+      "receipt": "5a1af413f1540e036d31bafe75c2c585e815126938a374a2991a5de70cca36e3"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/off-reserve-1867494011-white",
+      "seed": 1867494011,
+      "seat": "black",
+      "sha": "effccfd6d107fcb2062febf23d758316183aaf4197ae96642ea8bf898e3c827f",
+      "receipt": "b4d85b375eb4ab372aac5fc1c1031f3b5218d52001554f7e6e908e9581005c2a"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/relaxed-reserve-1867494000-black",
+      "seed": 1867494000,
+      "seat": "white",
+      "sha": "e3e35f1cb167cb6dc6295a5de837ae732aa794be309ca84b1349d5f86bd53a73",
+      "receipt": "4e9746cd2f03f637d2a633e7ee91324da135efc5eb778a63486a9dda91e0c078"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/relaxed-reserve-1867494000-white",
+      "seed": 1867494000,
+      "seat": "black",
+      "sha": "f9380d6f822b3d1aa1c3212eb6267d15aea18d6c296ef3e905837dab30dad714",
+      "receipt": "34c00a547d8a4049e355d154f6d0c43fd8a3eb5ac4ddecddc2980c858f24bbf4"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/relaxed-reserve-1867494001-black",
+      "seed": 1867494001,
+      "seat": "white",
+      "sha": "c3a248b2304af319413ba09fa81bfcf74ce69596fe29c5a47df8f5012443104b",
+      "receipt": "28d76ba1e9c7acf60f1753c790566ee858108a037654812b5ec32f9dad20658e"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/relaxed-reserve-1867494001-white",
+      "seed": 1867494001,
+      "seat": "black",
+      "sha": "f865d420777fc163d0d80b585ad27370447fc9e15b75bcfe19e25a95e690f820",
+      "receipt": "dec218dafa5f47b5c01cfe54a761217d475b01ccdf3bfc7e24386724a8c70bbd"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/relaxed-reserve-1867494002-black",
+      "seed": 1867494002,
+      "seat": "white",
+      "sha": "5752ff1b11d6f5da80326527befc94cc9e2d0d17135a058ecdf2c51aa58da2f5",
+      "receipt": "4029ff7d6999b7580ffb892e3ce12c738910c263714e997d7c4959c2611d4c39"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/relaxed-reserve-1867494002-white",
+      "seed": 1867494002,
+      "seat": "black",
+      "sha": "ee238f519cfdbd2dec59f86ab7bad76ebaf7e29da91958e37a70845c88667572",
+      "receipt": "45a2903bffaec40f9a1d4e46d99b7f7f929f17f657663223ce9e3d384f92e627"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/relaxed-reserve-1867494003-black",
+      "seed": 1867494003,
+      "seat": "white",
+      "sha": "26d18958ad0122d1d6176002b3120c8fec45a2b9883d7332568a34b982bbde5a",
+      "receipt": "e97bc7f06733538c7e0b4ba632d112f12e3e566ef3e8736742c6a85414dd8206"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/relaxed-reserve-1867494003-white",
+      "seed": 1867494003,
+      "seat": "black",
+      "sha": "f1fb606525141a94ff3f5f8d1a0695de8cf81a9fa9c3ec1f8a3aa573c7d36fc1",
+      "receipt": "8a843c146548184fc7bceda0a03bef4edd4ceb57857ea73fed66688c36ae59ee"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/relaxed-reserve-1867494004-black",
+      "seed": 1867494004,
+      "seat": "white",
+      "sha": "c056123a860d275ee73d02936327d207f27c7e73f7220ffccfeaa91d12ab7891",
+      "receipt": "90aa0f4b5f872a490c80e9b6d9e3e6543d7f05e9f229413be0dae8cc822c8ffe"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/relaxed-reserve-1867494004-white",
+      "seed": 1867494004,
+      "seat": "black",
+      "sha": "1a5b98842f912533887d35e97f6f3915f0d20b8066d769bbf0b4dd3f5980917e",
+      "receipt": "360bb9242f6d08cf768227861ee167a4decb0015cf48d28e04abff1027fd9fb4"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/relaxed-reserve-1867494005-black",
+      "seed": 1867494005,
+      "seat": "white",
+      "sha": "f1724039755586bf3f407e0e1ae7c8034214642389df0e0ac6236ca7879c5ef3",
+      "receipt": "30d1fc98335aca1ad82ef25b78e3cf1823598a3b06cbf789ff0c45edad1460ab"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/relaxed-reserve-1867494005-white",
+      "seed": 1867494005,
+      "seat": "black",
+      "sha": "fd5d543c30d8c327e218ab107534fa1136fff18214f12a3ec9c016cd8aec6c9e",
+      "receipt": "28db0362591230856d286c370799da0e542aeb5760f79fb5f1e69ef9d320b8b6"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/relaxed-reserve-1867494006-black",
+      "seed": 1867494006,
+      "seat": "white",
+      "sha": "1c29094f8500c0835beda2ea5f55b58b604fd5c577781966773f32a24f7c2d94",
+      "receipt": "9e4036eae7ff507876b271dd742ebe3afd70dad2a0c46c9a9d0ebeed8a50001e"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/relaxed-reserve-1867494006-white",
+      "seed": 1867494006,
+      "seat": "black",
+      "sha": "2a712314ccda982f13dd6befc33dbc16b044d32e691c11b305b26fdb295d2dcd",
+      "receipt": "c9b808cdbb6adb5685bea9ab2d9be3c58fe002f6687c909fb5d53a89f18ff121"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/relaxed-reserve-1867494007-black",
+      "seed": 1867494007,
+      "seat": "white",
+      "sha": "926518368e6aa1cdb80f7cf3e1d026211c1ce0fc44515d2f4cbe593ac7d51d0a",
+      "receipt": "78b6f0a667c234beeba98543e32645bdd6c0f0ad8005cda86434063f5696765a"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/relaxed-reserve-1867494007-white",
+      "seed": 1867494007,
+      "seat": "black",
+      "sha": "610b33db0d00f7865294c66f7089789f8d1f265e8257c90ede9dfe68e9ccd432",
+      "receipt": "455f6d9e4560fda45a974ec393f2555e3d9adad6551f038c0e0f03b6d7094472"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/relaxed-reserve-1867494008-black",
+      "seed": 1867494008,
+      "seat": "white",
+      "sha": "07f2149ffe2947ce496d85ed4a52e0df7c8e54a2f06b390988daeefa39e4208f",
+      "receipt": "14424f62e9d7599333ff3eca5641f9bea219ec9d40ccf0cf58b9e7696c96ecea"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/relaxed-reserve-1867494008-white",
+      "seed": 1867494008,
+      "seat": "black",
+      "sha": "038c14dd80a1d06765ece9f4e053d9158c8fa09e4e54e38ebfba36346fd0c99b",
+      "receipt": "195d679faf6c89eee126c5800acb0404229afd720a56849dd3332f6b1aac3e71"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/relaxed-reserve-1867494009-black",
+      "seed": 1867494009,
+      "seat": "white",
+      "sha": "a98baa3a5d4195fc33d8d233f7bb18e245cccb1f17f38c6c014950c86a2c2c3a",
+      "receipt": "ac4405fddc6d298d1a419daea7888c182f01d5d6f212034e93514abdede87108"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/relaxed-reserve-1867494009-white",
+      "seed": 1867494009,
+      "seat": "black",
+      "sha": "9fcf42844915397455298aed27499b9bb701f9ce3c0eb7c6034b0884aca4cc6f",
+      "receipt": "ad67bf841989535399299b42211ccbc40be8eead659b4250ecac53eb08019fc4"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/relaxed-reserve-1867494010-black",
+      "seed": 1867494010,
+      "seat": "white",
+      "sha": "827e871c1e95493843b4ffa20b65b79774476b8a88d594a6d76e5b450e8dd359",
+      "receipt": "0a25be1e9a7c02848fb3d01cdc6a20db8d15198f512d741f5945115ba7da251c"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/relaxed-reserve-1867494010-white",
+      "seed": 1867494010,
+      "seat": "black",
+      "sha": "aed9d4a56e8b14f59d0aaca33e9b91e72799aeb3737bb49457256803d73fbeea",
+      "receipt": "728222ac18264e78e4d34309d9ea4683f90f38b5e5cbf37a877a16527fc8a90b"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/relaxed-reserve-1867494011-black",
+      "seed": 1867494011,
+      "seat": "white",
+      "sha": "e9df9c10e9eaf6794ac5cdf0fc8d2bd544aa996f31e6ccb2906c6d1d6118a860",
+      "receipt": "e1b1014bed02c2da96092f5a46bef74c3aa914d3678a3a3a8ac1bebee2d773fc"
+    },
+    {
+      "panel": "development",
+      "folder": "results/sketch5-v6-survival-replication-2026-11-20-v1/match/relaxed-reserve-1867494011-white",
+      "seed": 1867494011,
+      "seat": "black",
+      "sha": "e993207d8f47b5e212eb1c9adba3a76615349bbc5c54a5ddec456422f742e7d3",
+      "receipt": "f2cd19ba48c124724965c58f593468da8e2d30d22673597e512963690542ab3a"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515101-black",
+      "seed": 2127515101,
+      "seat": "white",
+      "sha": "df44632db999a39815186cae501feddb6aaf62ea5cf10f98c0540871a5b1816e",
+      "receipt": "bc0bdce6a47e4e1dbd0b07fc5a6197f041647c73e39652eccede2a7a4fb4127f"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515101-white",
+      "seed": 2127515101,
+      "seat": "black",
+      "sha": "34393aa8e3916968b9833e3e7affe02863d1a7d6a29935d3193c926829c63ea4",
+      "receipt": "d7fb9178f8fc1af101ef1e08750853dd1e0adf6bb25caa3064ae7cd85ffb870a"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515102-black",
+      "seed": 2127515102,
+      "seat": "white",
+      "sha": "812180ebb6b2532e8ddc1925f5cd2f18c5bf1c5aca70fc64fbb1813bc56e4707",
+      "receipt": "2a3f211edb80c02e05f0d39884837f97963a899596a0db7df040f1d6fc1d7c8d"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515102-white",
+      "seed": 2127515102,
+      "seat": "black",
+      "sha": "d659b0d41f54a795ab20371dc0da081a0af4cc3c3b588c9efdb1d714ff94035d",
+      "receipt": "124a2e5a92edf3a2915918f1c13ac78949013852c4e182abc98568a56240a8b2"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515103-black",
+      "seed": 2127515103,
+      "seat": "white",
+      "sha": "1d4a8f245e76316ed95ead6c368586d3832428fc07902fc5a46858d1e2dee57e",
+      "receipt": "91a4ef0a79047b7c018a31f9f7c07ac4e5923da2bd3bbb52b89cde5d3d0a425d"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515103-white",
+      "seed": 2127515103,
+      "seat": "black",
+      "sha": "f94ed96981cdb0e14b9a77e509853fc321c111f87928a5d5f43d7926f2d2f41e",
+      "receipt": "69b9651e8c7b45978242010e8b44b0250b0b42c613f58a5a84de4ec1068ad176"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515104-black",
+      "seed": 2127515104,
+      "seat": "white",
+      "sha": "d54d3a20a9fc44e0634acc0fea4ddb1501b5dc94aca872f8f8e7dff2a480e456",
+      "receipt": "dc9f8f145712b6e430286220aafd8901aef55566a9dd2b7c2430b84de4a248aa"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515104-white",
+      "seed": 2127515104,
+      "seat": "black",
+      "sha": "43a0d48ab1526cd5853d3428b75512896a6362df56d25805db0b1c4895d0e0eb",
+      "receipt": "bf69a755fc0d6a8ca282f7c8c14cbcd97e3a47807bc56b80e65187c7c2cd1aef"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515105-black",
+      "seed": 2127515105,
+      "seat": "white",
+      "sha": "787d791b3d5e074aa2c878754d9b98f745139f847a3e3a60c1ca8a27034d7347",
+      "receipt": "97681ef6a716785f6984542415b269a9669265cfc94826847fb52bdc552b1188"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515105-white",
+      "seed": 2127515105,
+      "seat": "black",
+      "sha": "5ad029b05e6cdc98f151836a42a8bae3748a62a8cecd6f536c9a08734a03fdc9",
+      "receipt": "bc67fcffd4d5ccaa44955edae09b979178eabd2df3f1b5adcdc0bd9e71deb7e3"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515106-black",
+      "seed": 2127515106,
+      "seat": "white",
+      "sha": "669d9f95e72647b5c14dec4c1657fb3fb2307110c3461d0e9b19f7e28ca4d86c",
+      "receipt": "9eea402aef817b5bb6981dff1b842a49b3efadcae34bb2790c46b4fb44426e8e"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515106-white",
+      "seed": 2127515106,
+      "seat": "black",
+      "sha": "914e318eb4aa059b5a107cfb7876d750b6cb7906dc2dae344bce150ce404263c",
+      "receipt": "56bf088475e186ec7a5732aea846fdd742839d034d5a23d5dd0452d0cc37f652"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515107-black",
+      "seed": 2127515107,
+      "seat": "white",
+      "sha": "e4cda285bd50ea56b1d788d45382ee728616f587eb5277a16e8d238133a20954",
+      "receipt": "91735923f1f4c447862d1ad096136f78e463991a9750b616d8c62be5c7934a72"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515107-white",
+      "seed": 2127515107,
+      "seat": "black",
+      "sha": "1cdb56e827a73c39737612946b27c5553bbc81dc239917165b4c191570861abb",
+      "receipt": "80e8023cefe2472091e12489328d7f5c4ae25bb0e968c5660ffc619ffa0a69dc"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515108-black",
+      "seed": 2127515108,
+      "seat": "white",
+      "sha": "a53d53367834dc6ab7a940d4f66eea67607faf5b95ed12645abaccfddba4a968",
+      "receipt": "4553e0d85c090eb5aa78ba7652a70ec40bf6e2b46ee57bf9c5f0b50a969c1eae"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515108-white",
+      "seed": 2127515108,
+      "seat": "black",
+      "sha": "13542611542447550c0cf68f04fbdfe1f41bbcf5f4569ec7bbb5b9f925889335",
+      "receipt": "2a2b58d60d6f61146028979d9331065d50c008fd0e01b3d3bd63397a0f66925f"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515109-black",
+      "seed": 2127515109,
+      "seat": "white",
+      "sha": "56e299f4a76ef53bd03eadeeb801b98134a0ad55343297969a13bc91e9ad6b25",
+      "receipt": "fbafe75d3654a36380827dad723a6db0eed120f8876fa5db840dcd379e275a09"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515109-white",
+      "seed": 2127515109,
+      "seat": "black",
+      "sha": "9e64d660139a8996a3debec3c0e9056951ae019c173302a3d7eeb9f43c84b8e2",
+      "receipt": "d7a7d07a0697bc6f074d11aecda6b6cea7a0f0f5f8660b04d389ee000bb1af1c"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515110-black",
+      "seed": 2127515110,
+      "seat": "white",
+      "sha": "953f6917195dfdde73b37c36b1fd85a78e16d932063d741c912fbfa032d7a5db",
+      "receipt": "1578b4eaa82671afd78361be027290560f13d27a53cffd3e2d0abe4f1173d876"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515110-white",
+      "seed": 2127515110,
+      "seat": "black",
+      "sha": "d3f18cfd66754ea97e04162b44a45a37ab9a9b00425a1c96d733355a391f8417",
+      "receipt": "10f4e124dd7378f47679c0e1f9bc08b09fe15a2a08cfc6d9b3216430c47e534a"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515111-black",
+      "seed": 2127515111,
+      "seat": "white",
+      "sha": "bd3e6343593de6b3e5557f5b2772bb47277d6e654ad66fbe9d05446532674c4b",
+      "receipt": "a446dc9dd01015967481de20190ce34f01097106c885a147cfad90e7f64ff9ae"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515111-white",
+      "seed": 2127515111,
+      "seat": "black",
+      "sha": "cf4800826dca1fdba24259fec6570b13c0d971e2b75b82feb4e0f836ba3d1b17",
+      "receipt": "2f0001c3aca75828132c8ac13b866112a4c0e83cfa072c2c7ff254455129ed5c"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515112-black",
+      "seed": 2127515112,
+      "seat": "white",
+      "sha": "6775f0a5c25eb465397d5694fb6924210f5b666491354d5ffd0ee510a9af86d2",
+      "receipt": "a62f2f7f7f8e8b27c3ab02ff67248a2bc0438f63cff1c93124f278df8e24d6b6"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515112-white",
+      "seed": 2127515112,
+      "seat": "black",
+      "sha": "4bb6f9960f8123709e872e8ee947e6e35a34bf6201cc42da1a2ff67753f25083",
+      "receipt": "dc36ee66f570d288d032e01bf353f1cada62349625adb7cc100f611d9a5b6d85"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515113-black",
+      "seed": 2127515113,
+      "seat": "white",
+      "sha": "53daee75132b3f722f21d3157833a1efe8f00af7f8f20716862c4833b5c32c89",
+      "receipt": "2bda58095af6f8340496b998040a0960939b13c1163ddf7baf9628aae38aaf13"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515113-white",
+      "seed": 2127515113,
+      "seat": "black",
+      "sha": "d79d0feb8df9c0f7582f3ddb6d2a6e86b48174d2f0e308c2e2451e037a67aa71",
+      "receipt": "a961124b61b687183bdeb555a07d245c0b1e0dda691b5cebe286561315b88480"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515114-black",
+      "seed": 2127515114,
+      "seat": "white",
+      "sha": "00f7dd18e29766427a23562abd5da24674db3b0031c98a9ee7a23ba4eddcdcc9",
+      "receipt": "5bcdbadef30a86f52baf7ef2d50169a526f40e49531ee83f351fb2ccbd5c1213"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515114-white",
+      "seed": 2127515114,
+      "seat": "black",
+      "sha": "705f3db0904c7f173e0c9cec6d7113c6fcf13d6931e7e939aad9ba2db3f36526",
+      "receipt": "ec73342cfb263e07b15f89a382b71c4ce2a3cef6617c4899654d1286c3da5c62"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515115-black",
+      "seed": 2127515115,
+      "seat": "white",
+      "sha": "a999b3cfff6f363d1585636e1602a4e2e51ed3b91a8f10caf9922351daafdbf2",
+      "receipt": "5b786591b465bfb359aad069e657708a47521a25a31a7e1a94e84cae18eb6781"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515115-white",
+      "seed": 2127515115,
+      "seat": "black",
+      "sha": "a37b8af2f512abfe5f49ca2d2ec67a28ad85e5fcd55bfa6fa290f2c08c3dd2c5",
+      "receipt": "0f88b05faf1df7e0834d0005631a2629daffc3e4b2a81f52544cbd88e6a61ef2"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515116-black",
+      "seed": 2127515116,
+      "seat": "white",
+      "sha": "28b742a41dc605a6903462ae3bd1263bdf8affa7fe3f08f76c371fb776ac53de",
+      "receipt": "094d3af20651f487beaa7d6da71f035be5585a30f7444175910fae1117ae5dfd"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515116-white",
+      "seed": 2127515116,
+      "seat": "black",
+      "sha": "f3b34d23abca86f4bc35eab376bfca510fb55ff75e150598cec65414ca6f6410",
+      "receipt": "6ca93f1db4e5f0856e6378c4c7a835e1f34847a361613026d65c63013cfbdd8e"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515117-black",
+      "seed": 2127515117,
+      "seat": "white",
+      "sha": "58a87185f1da0b5df466471391195390ada217fcac6e725ec5f80a2fcd961d0c",
+      "receipt": "d48bce479aad2023315bd1afb73943e0ac14e22a8b22e38f319cf62393a6b04d"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515117-white",
+      "seed": 2127515117,
+      "seat": "black",
+      "sha": "d79cba98c1eaa62dfc5dc10767e94352510623145ed2272fc467f0882134f0e6",
+      "receipt": "8a10c5bbb744bc1a9a741e7675e9c5629af382450e92558b8c00428672f7a0e4"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515118-black",
+      "seed": 2127515118,
+      "seat": "white",
+      "sha": "87a4133342128856bb239d3dbd14191b5edb1496c92ba2490ac9454f69e0aaf3",
+      "receipt": "716ebf3f4c4176c810b9e6e867630de566d216ac16b228673dca6c61c626b8c2"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515118-white",
+      "seed": 2127515118,
+      "seat": "black",
+      "sha": "54055d46645f61ff4b31cde9c3f632fd9fa0f58dec073e1e34da6d2734ef02b2",
+      "receipt": "9edfbe0c7c046dfaa39adb3247b980d83b333106cee704724d3e6e52df9cb15e"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515119-black",
+      "seed": 2127515119,
+      "seat": "white",
+      "sha": "3487c1388e92cbfd14a93b15047cd1f2e172827d9c7d4af680dca23a6cad509a",
+      "receipt": "b25fcd8885d110b3beac1acc923409c5e21e7d3a0237d37be5caa88ce1ca71a8"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515119-white",
+      "seed": 2127515119,
+      "seat": "black",
+      "sha": "c8a16dc842634341452b727228cd61fbe9c3f15d6eff5b80f48bb0401daec92f",
+      "receipt": "88c35f17b7e27f65e438bbb0be83cbaf46d1f5d791fad9c82695b63d77706214"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515120-black",
+      "seed": 2127515120,
+      "seat": "white",
+      "sha": "b89a7c8e75a84f9ab9c0c7225c51fbee92f32af7eb48f9b9c56ea2f3e2eb894e",
+      "receipt": "6f2afa51fb210f5bd2a2461943c28202daa50ece546299047153f951590b160b"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515120-white",
+      "seed": 2127515120,
+      "seat": "black",
+      "sha": "7ab832650833ccbbd26c50f87797d73b4c623e321587e9e28eb4b7874b8bc4a9",
+      "receipt": "a9bab31eb66224db05b81f8b93413b2faf343bd78110a3575eaeeef6a5958d38"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515121-black",
+      "seed": 2127515121,
+      "seat": "white",
+      "sha": "fe8a1ff5903a1006035dbff301c67a042f17a021d6362766512c34790f086862",
+      "receipt": "7d485ff37ace6e4d8566db8ffe0c24c31f5a092569999bed8cea1ed7fa409b8c"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515121-white",
+      "seed": 2127515121,
+      "seat": "black",
+      "sha": "16a0702c34c67c682d186b4be7e921bc319a443e62e5c609751f4836cd59fa21",
+      "receipt": "5b9871b7cfba28e24fda56fe875703f23971fe722c245347845a1a2bb1cf01f8"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515122-black",
+      "seed": 2127515122,
+      "seat": "white",
+      "sha": "5613c402500c6c572fd65f6c03c8a0a8ac5121657211c8a9359dbe0c03a495e7",
+      "receipt": "bc5c27af11b19098bf34a23e719f27459f9761101645ee848044fee709beac00"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515122-white",
+      "seed": 2127515122,
+      "seat": "black",
+      "sha": "1b081a0cc4086503fa55ae407818d35932de0cab493b02095f8edfab783355fe",
+      "receipt": "59fcfcdb49da3231af3f5bfc943ffc54f1391dfb09489d9782bfbb695b5ba071"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515123-black",
+      "seed": 2127515123,
+      "seat": "white",
+      "sha": "90f42b06eabf5c25e3dc1352464828d0bee4cc9df8da31795ce632d5b0c54bec",
+      "receipt": "612b961613cb41decbae2c6b959921a61716952e2fdd0fa43736e69e900e124b"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515123-white",
+      "seed": 2127515123,
+      "seat": "black",
+      "sha": "3fb81e4e291c89b686efd85c77d15b15c68d8c100397cc077094f0664df44da6",
+      "receipt": "7624a8f977f7295a318277503612607f9a4f89cc1af8bfb84d8d093f54f7df5e"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515124-black",
+      "seed": 2127515124,
+      "seat": "white",
+      "sha": "c383a85159591334e23c995577404f03374470ca415453ffa2942ce74038bb6e",
+      "receipt": "aaa8ec7aaa26303f05111f5f6afa65f3b082f8c81e8cae9aec259a8e7aef17fd"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515124-white",
+      "seed": 2127515124,
+      "seat": "black",
+      "sha": "8b10b4612644e6c490f44505971dcd27c380ee1f0bf6ce069ecc207e205d33f8",
+      "receipt": "dc3675b49a8e723d1e03ed40ad6f88261c6596c3aa0b1d2535a7b3ecded7d4ba"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515125-black",
+      "seed": 2127515125,
+      "seat": "white",
+      "sha": "e560df233dc33d6eb84594750873769b0e2d87ee71aa0e4c6e8b3bfa90ce7a52",
+      "receipt": "514e853300acaf102c28948ae82e3f93364f3ce6219676c9c82fc1434ae15fcd"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/one-2127515125-white",
+      "seed": 2127515125,
+      "seat": "black",
+      "sha": "60cce1a867e0b3cc615ed5d1219f3a2397bfb4b520138fdf739431ef28a54949",
+      "receipt": "09c026de5e2449d6da3921973535a424a3131316a4759a13f5b71cf5869684d5"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515101-black",
+      "seed": 2127515101,
+      "seat": "white",
+      "sha": "00b787f72e72e8bddd0a10650f46b581ee6e0030760171b211804692364e4d94",
+      "receipt": "e2ee2a3766dfd6c2e49c9d5f68a7da50d96051ab3bb5db1f65f498b39379cad6"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515101-white",
+      "seed": 2127515101,
+      "seat": "black",
+      "sha": "e274dce522835db083344649257ee16186ec72ce2410d19c20935c4222d5e9a9",
+      "receipt": "431e94a8b923cb93361f8a5a5194af61aa273e46d1dc161ceeebfcc53c42f417"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515102-black",
+      "seed": 2127515102,
+      "seat": "white",
+      "sha": "28f9409e8edc9e2500901b00851fb4f5efd30c47604ca58d6f834644476c0a43",
+      "receipt": "950cd5beae2a07d1511d8cfa7173f18fd5848177cc1c84e9e57ea11d54a46b52"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515102-white",
+      "seed": 2127515102,
+      "seat": "black",
+      "sha": "562b21e426f46597ef44a92a898afe3926408af5781e78295ab7604bd089ae47",
+      "receipt": "f38b5622a23cbb807afa34f2e07b9b9d92cd57f7b0c4885d10e8704db11c422e"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515103-black",
+      "seed": 2127515103,
+      "seat": "white",
+      "sha": "8224b74c64c976b0c83c930499aebbc32fc02978d84f74d2809acd092ccb4c60",
+      "receipt": "eadbc153000edac8745e8b570cb687d32760f90a36feae03df48402871ab957b"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515103-white",
+      "seed": 2127515103,
+      "seat": "black",
+      "sha": "77bb060848c476dc27d8bdbf6b620a352ea42c27e7d3ca84a76e35bdf0719b8a",
+      "receipt": "daf156d8b01f2a8a6884663d34d4e5f4cc3c261858e577316e0573ea4b15b7a1"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515104-black",
+      "seed": 2127515104,
+      "seat": "white",
+      "sha": "64eebf1c062c14b5285a73f65d3273fdcfde709062d9c069343848272c30a9ed",
+      "receipt": "3d9f5cb2c8fa071a850f0a8ab386c82bd3a07764e4e9fe3574a89e16b7bd0148"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515104-white",
+      "seed": 2127515104,
+      "seat": "black",
+      "sha": "04ea0383d95739fdd208ed0ebd925022adf4999154a81ff37836e60bb2663db6",
+      "receipt": "1cdb63ff91d07c164c86795370b3a3761afe25d5be00e00d90d5a4d6e57c0cdf"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515105-black",
+      "seed": 2127515105,
+      "seat": "white",
+      "sha": "14ec63a28d42064c4be8f2c859632016d1449158196408300b96a811586436f8",
+      "receipt": "1b5122724df200bd6e446a93dbeeb6b4912785fd98aede89029a953e5f2deb3d"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515105-white",
+      "seed": 2127515105,
+      "seat": "black",
+      "sha": "a6d73435efe6570ead0a69714c1d3f16f426300d9000db01df31b11c9907aa95",
+      "receipt": "8bf0a7b6364d8d749925c6ca5bb7b5196fb44f595dcc3fd279508efa763c4e6a"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515106-black",
+      "seed": 2127515106,
+      "seat": "white",
+      "sha": "108f15e215cbb33045741485dd46a13f1662cc0b79116efbd9ee49232a903827",
+      "receipt": "31db368f3dc1b1594d13507da9414d84c2a939fc4590d2ed317ceec4625cb09e"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515106-white",
+      "seed": 2127515106,
+      "seat": "black",
+      "sha": "cadca7db4ac9a030d5c0326d10d6306debe73a2c4a82ee169df63a4b80d8de70",
+      "receipt": "834c5201308a67ff443f778d5039df43f3c4adc3b003e6718e369a1d2f007105"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515107-black",
+      "seed": 2127515107,
+      "seat": "white",
+      "sha": "b0e7b3551053f94784a1dcba5721429bd3b6a2d7bfecae761804f2438af14f3f",
+      "receipt": "e0be524b361f7b67d93657a023bb130d613095d6e904855aa7777af273cdefcd"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515107-white",
+      "seed": 2127515107,
+      "seat": "black",
+      "sha": "2e447e36c6efff304b66e1489dcd499547e53cd0cdd6edb1f4820e404d801b83",
+      "receipt": "482d37305fe2187120ae3e6b83e17bacf7f1408fa4ea829ca4292e68221e51b0"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515108-black",
+      "seed": 2127515108,
+      "seat": "white",
+      "sha": "bfbb0b3daa4d05714411820c589e9a6831f18671dade2b8888e8eb242cd57910",
+      "receipt": "7f6c60b3835e74591e7c8ad4e28124d68587d96bc2625f5cde3a4b33393c34bf"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515108-white",
+      "seed": 2127515108,
+      "seat": "black",
+      "sha": "23c02bcab1a74b92e633466a37733c73e35b89145c160bb6cf594b1a87bad03c",
+      "receipt": "676c8fc53bef66e71cb8ffdcaa6a872968a9506b84fc89ab2409847e8bb351bf"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515109-black",
+      "seed": 2127515109,
+      "seat": "white",
+      "sha": "d67b487b360f552dee77af602c3092585ba44a3c0209de038c758f10b4670c62",
+      "receipt": "a69162e79c78625a6a111f03338910b0026e40c61f82c49002cf61a0a30c6be1"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515109-white",
+      "seed": 2127515109,
+      "seat": "black",
+      "sha": "6f73f47e33d31c36037abb5a511f4ae7a73699c3cbee94f70393334f0020b1ce",
+      "receipt": "ca30a2c3ee7b16bcceceb0d8488c3f73ed6ba8018726dd27fa6ea885f5f1917b"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515110-black",
+      "seed": 2127515110,
+      "seat": "white",
+      "sha": "0a7de85b33279f6757b42a444c20b286260161447169d3a578ec699117c0a1df",
+      "receipt": "08ca598f90527b89688acc56d0724976fa4443f8a19325407f044ccbdb16e7b7"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515110-white",
+      "seed": 2127515110,
+      "seat": "black",
+      "sha": "25c20418f0e8fdca6d4387efc125f6afe1c51a207eee6a883033415d6b9441f4",
+      "receipt": "6fb9498d92a5181ba135ffe738343e4d135b70989ae69afa94ad94e0ed67485f"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515111-black",
+      "seed": 2127515111,
+      "seat": "white",
+      "sha": "f476b6d85d7ba6c99b1ec3f44e49a82efe9f0c151748b5bae2727c1f3afc369c",
+      "receipt": "da3e5160ff084603e8c9c7acc224ab463a0139e0d7552b4b0819739c6d4822bb"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515111-white",
+      "seed": 2127515111,
+      "seat": "black",
+      "sha": "e51026acf6c99c1c63ef7ad20f8bb351c31bdd7346eab0064e5680ede30ae352",
+      "receipt": "e65ac3c6dc8d8c5e53511c8f6621e2e94731886bf1b77a9f24cf9c0eea8a2136"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515112-black",
+      "seed": 2127515112,
+      "seat": "white",
+      "sha": "c03e54dcff23d2dff66ce328797597299d2fdedf6d67baa775da4d2bff8dc92a",
+      "receipt": "91be09e469b5d73a86517c4e2709cd95a7be261786622625c7635161def73602"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515112-white",
+      "seed": 2127515112,
+      "seat": "black",
+      "sha": "8bfcd2868b104c2e20360001bb2862acbacab01df7febc8d4f8f7939fb1e07cf",
+      "receipt": "d02c777dd1e8a5b744bface29ff2ad3ec85020dd2d918105ce09612d70ef936b"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515113-black",
+      "seed": 2127515113,
+      "seat": "white",
+      "sha": "11927807ccb8ddcd78892107e673e139d35859bb1b5c08a9c2d5615057dba043",
+      "receipt": "89532b5a2b2991006ace57477577a366de6e0198bd65f973a9fb1b6561bca217"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515113-white",
+      "seed": 2127515113,
+      "seat": "black",
+      "sha": "da4d570d3679feebe4f28c8274702d196af63a20538d40048400f3e58b4edb95",
+      "receipt": "4b522d8f5d8d8828e31f9e57b3953b6d0c5b919c6186699ff00e4f88842e2daf"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515114-black",
+      "seed": 2127515114,
+      "seat": "white",
+      "sha": "ee4755a52d8e5500f331c2f95391acf59de4620ad5994a6850a45e12766fc829",
+      "receipt": "6fb2d8ac57287cd0628e0feceed325f219b9f1b1aa5f77edeee178311afb17bb"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515114-white",
+      "seed": 2127515114,
+      "seat": "black",
+      "sha": "e85c55ac8a6fd880b2aca288c02abe40360a2844cdab23e0264a0338e5c5de01",
+      "receipt": "3d339fb70b907100f6b74b5bc241900d8d1b96d2ebcaffbea36338421977b2e8"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515115-black",
+      "seed": 2127515115,
+      "seat": "white",
+      "sha": "3afcebae215e4354e3170056da9af895c0dbd1e6f8ba4944a7be87c67ccb9022",
+      "receipt": "3271c23036007bc1e5209dc417d82e1a9483777a9fb05c3b617f39a02f744cfd"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515115-white",
+      "seed": 2127515115,
+      "seat": "black",
+      "sha": "e9b424c552ec490e0fbcb9783be17a6076bdc74ba6c5f88a0e71d1c69f48b5a8",
+      "receipt": "4fa7482899e132bf5be491bb0c7d701256ca75892f438c75734255ae5bdc53af"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515116-black",
+      "seed": 2127515116,
+      "seat": "white",
+      "sha": "980ca3f8d9c8a8103a00e9eab02569c24d6c87dc90c7f4a5a04fb1e604d7aaf6",
+      "receipt": "b613cceeab5d81ac7f09ae9c1d0c3528ac20d2a498b434a98794631d78795205"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515116-white",
+      "seed": 2127515116,
+      "seat": "black",
+      "sha": "dcadd8c87c0da3c02f4d2ca96fa179400aa4893ecf99a88d800c279bd8d8579a",
+      "receipt": "f8ee6de89e876b5f65000d9787ec771f48e973735dd2da58d7a518d631b8ba22"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515117-black",
+      "seed": 2127515117,
+      "seat": "white",
+      "sha": "ea5fc2a0849605231381b80d14e62f83ee27d349dc2831d895177bdc94dddf3a",
+      "receipt": "8c837ef111feac7fec15cf67cc128cd16416510746f7a2b01baa46c92c9c0da5"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515117-white",
+      "seed": 2127515117,
+      "seat": "black",
+      "sha": "09bc84fd13244e2f04745a1949d70ac95368c0b75976d976d337561494ff83a5",
+      "receipt": "3eccb2f46d1fda1bb20f19127228af7d805442fe1514635308a2dc229a4065b4"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515118-black",
+      "seed": 2127515118,
+      "seat": "white",
+      "sha": "9b114d02edcad807c8fd9ac1c37fc1183aaaa50f16cdbd04f6c6d8bf7fa589f6",
+      "receipt": "985afebc455346e7173e34e594fdc898ceb891f25cd12cb79fc0b773af13769c"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515118-white",
+      "seed": 2127515118,
+      "seat": "black",
+      "sha": "9e5da7784c75de033d2aeb1c57f215532d60cd0c3f32d58025e3a5a9a89f2b89",
+      "receipt": "cd2b771a122c1f9ae846482d0ddda726fce74940517a269b19d50bd5b72f57e0"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515119-black",
+      "seed": 2127515119,
+      "seat": "white",
+      "sha": "239dfcf9a395181afeed0eb99ae0ded9da29d83e68b7be039c5625df0d9eb962",
+      "receipt": "d866f88324e000268a35785b2a0d374c39e55012df227287cdcf8ac1ce6777e9"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515119-white",
+      "seed": 2127515119,
+      "seat": "black",
+      "sha": "d2f0ab4c954f6f722a472d1f400165fc2d9f348f9b45b2da0f9e183c049dab51",
+      "receipt": "afe6af185879ca4d424afa5dc54696d2b446da5dec00cacc40490e4de8f36ced"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515120-black",
+      "seed": 2127515120,
+      "seat": "white",
+      "sha": "9a89803ba37d6774f3fd1409ccce7f167ff551262ed9a000ca80842c8eea225c",
+      "receipt": "d6d5bd845717e47202c63935fdc6ef21bbc3639ccb12f5e30ba6c91ac8195041"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515120-white",
+      "seed": 2127515120,
+      "seat": "black",
+      "sha": "9fdb268a73763010619fad4fbfe4f066805e7accc01129357545c9a70c44e700",
+      "receipt": "531ab670a58d2138ba468a9eb6e0b394035d37b9d5f6d76cf292af56e4cd0b88"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515121-black",
+      "seed": 2127515121,
+      "seat": "white",
+      "sha": "24a5e6f4f2b1f755e703a5a21dede112c6f1ddac03f39fd4fcb4285c5bf2b088",
+      "receipt": "86b1555dbc69b86247b98d2c9bc4a745d3262090bfad721d9f7b041cc0966ad1"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515121-white",
+      "seed": 2127515121,
+      "seat": "black",
+      "sha": "2136cf7ced4fd4102f021466a7275b77e7725733779e6fc08ae5de59f39fb42c",
+      "receipt": "7182881ca95d1baaea19cc3aa42747e856a8331be136cc089c2f237cde1b5810"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515122-black",
+      "seed": 2127515122,
+      "seat": "white",
+      "sha": "fba73624af5acc8f480d2616ef9cd16ff06f9e25dcc031dc5480aa6d3d84cde2",
+      "receipt": "d057ec99713ccc72c37e6bbb7380f8844f66136f9e1346662bc482d96a1544a5"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515122-white",
+      "seed": 2127515122,
+      "seat": "black",
+      "sha": "8e601b47ee9761ed7561d6b7d3f7fd375f6ce9d4cccce08d94888e01643789af",
+      "receipt": "106ebf7befc8d0b06b4ad9a9d9b8466ff34a7de6d7cc42fe81d0497f8bb2cb15"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515123-black",
+      "seed": 2127515123,
+      "seat": "white",
+      "sha": "62216611db28626c7fcb413899e3f44e2d75deec9597d56249d198d51cdfef22",
+      "receipt": "306415729378c08fd30429da854409af79fafa3d7be3ea945ccee98c969c0401"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515123-white",
+      "seed": 2127515123,
+      "seat": "black",
+      "sha": "1dc83da11249a92297e5b2e268cdc39b9658cffd565da68b435289c2ddd283a1",
+      "receipt": "ca9714fca4bfa9f01769608389e7a3c4739f8104a7ae67b6e8cbab4d3f02c52f"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515124-black",
+      "seed": 2127515124,
+      "seat": "white",
+      "sha": "424db950ce7ce3485247a200874c72491b56f86d20b2f64179b2b754bf6d054a",
+      "receipt": "81bdabc1d8a20549497f0c7e1b5f8413051b4266e4060d4e2867299e36d947ae"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515124-white",
+      "seed": 2127515124,
+      "seat": "black",
+      "sha": "81339017a127a1a0cdb43a05b9dd41f90faf3e406100caae075e2d5820a46e3a",
+      "receipt": "d0bf1be9650054e44332a198eff733ce30a50a68af22403f53f047a844d808e7"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515125-black",
+      "seed": 2127515125,
+      "seat": "white",
+      "sha": "9a7c60a419979cc4adcfd770ad1a25eca8852ba4b6c087f1d340cd5032d28e02",
+      "receipt": "5d199b2fcad8508675449ccea780d49eaee9053b1e351ee6159725ba64412056"
+    },
+    {
+      "panel": "heldout",
+      "folder": "results/sketch5-v6-belief-parallel-playing-2026-11-21-v1/match/two-2127515125-white",
+      "seed": 2127515125,
+      "seat": "black",
+      "sha": "318a25be8f963c3b0fc11cf652b90b7ff141969baae5916e86af1c63ba28dad7",
+      "receipt": "5683a41892bda2e3709fa064998dabeddd2afa01d12adfb270ea68964438d8dd"
+    }
+  ]
+}

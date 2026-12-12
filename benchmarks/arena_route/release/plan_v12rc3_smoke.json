@@ -1,0 +1,29 @@
+{
+ "registeredAt": "2026-12-05",
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc3",
+ "id": "arena-route-v12-rc3-smoke-2026-12-05-v1",
+ "question": "Plumbing only: does release/v12-rc3 draw its lines from the new mix, hand over to the search after 1...c5 when no white pawn was seen on d4, and finish games without failure?",
+ "rationale": "The wrapper now reads both views of a turn and its default mix changed.",
+ "intervention": "release/v12-rc3 as packaged. One arm.",
+ "arms": {
+  "RC": {
+   "env": {}
+  }
+ },
+ "opponent": "Submitted v11: release candidate v11-rc12c.",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc12c",
+ "pairsPerArm": 6,
+ "firstSeed": 2791700001,
+ "stoppingRule": "Play all 12 games.",
+ "reading": "Failures, the line and scripted moves in the candidate's log, game lengths. Not scored.",
+ "selection": "None: a smoke.",
+ "limits": "Twelve games."
+}

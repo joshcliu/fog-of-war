@@ -1,0 +1,63 @@
+{
+  "id": "rc23-policy-forks-20261202-v1",
+  "base": "v11-rc12c",
+  "baseSHA256": "e52e9c333c926f580224cb5f3aeebc6c40a16fb3120261575af5eca85b5497ad",
+  "opponent": "v10-rc19",
+  "opponentSHA256": "66d5a0bff1896b72e1ae133add16dc5d975c4fcb5f8194386beae478d0fdf9d9",
+  "stockAudit": "rc21-stock-paired-coverage-20261202-v1",
+  "auditDecisionSHA256": "900c3a6399bbc5f6ad25c9435a27e5e74aab02b7dd28fdbf65ec72653c7f940a",
+  "auditLedgerSHA256": "eaff1462962664f2a94ac2b29fd593cc14f5405986e0cf681eb2146fb0e5f4e6",
+  "maxLanes": 40,
+  "menus": 2,
+  "updates": 8,
+  "hypothesis": "In the RC22 study the submitted stock move was outside the top two by utility on 429/746 comparisons. Focusing the same work on the actual stock move and a plausible competing policy action could change the move more usefully than ordinary expansion at the same budget.",
+  "origins": {
+    "familyCount": 32,
+    "firstSeed": 4241000001,
+    "colors": [
+      "white",
+      "black"
+    ],
+    "opponentOffset": 1000000,
+    "initialSeconds": 180,
+    "incrementSeconds": 2,
+    "maxPlies": 1000
+  },
+  "repeats": {
+    "perChangedDecision": 4,
+    "firstSeed": 4244000001,
+    "assignment": "Add 4000*(2*zero-based family + colorIndex) + 4*(one-based own decision - 1) + zero-based repeat. Target color White=0, Black=1. Opponent adds 1000000. All unique actions on a decision share the assigned streams."
+  },
+  "fixture": {
+    "firstSeed": 4248000001,
+    "description": "Separate reserved origin/suffix fixture streams. Both-color single-evaluator repeatability diagnosis only for fixed-work qualification. Duplicate both modes from unchanged stock snapshots at ordinary 180+2 settings for live qualification."
+  },
+  "proposal": {
+    "ties": "For equal leverage prefer higher w*q, then a directly observed shallow leaf over the parent proxy, then stable reply UCI, root FEN and history, group and slot.",
+    "contenders": "A is the actual provisional stock RC12c submission after purification, deterministic selection or sampling, and its ordinary king-safety rule. Among other legal moves B is highest by final purified probability, then by the raw probability from the completed solver strategy, then by lexical UCI for an exact tie. Preserve the stock draw without consuming extra randomness. A one-hot submission may still have a meaningful raw runner-up. If all other moves have zero on both probability vectors there is no policy competitor; preserve stock.",
+    "integrity": "Restrict to an actual-information-set sampled board with verified private history. The two candidate moves must produce the same simulated opposing private view, history and legal menu. Compare the same legal opponent reply only if one side has resolved it and the other has a nonterminal shallow leaf or unopened menu.",
+    "boardWeight": "Current group solver reach times within-group chance divided by the sum for all roots in the actual own information set. This includes all such roots when normalizing, including roots that cannot furnish an actionable witness. With zero total reach, do ordinary work.",
+    "replyProbability": "Raw current native opponent policy probability of the reply on the full legal menu. Read the shared opponent infoset strategy from the expanded counterpart when one menu is unopened. No renormalization over the eligible replies.",
+    "gap": "Absolute difference between stock native own utility of A and B, in [-1,1] value units for each action. Record both utilities and both final/raw policy probabilities.",
+    "headroom": "Let v be the shallow value from our side, using the same static parent proxy if the menu is unopened. Relative to the higher-utility action, a shallow branch can fall by up to 1+v. Relative to the lower-utility action, it can rise by up to 1-v. If the utilities are exactly equal, A is treated as higher. This preserves RC22's scaling even when the stock action is worse by current utility.",
+    "select": "Rank by w*q*headroom. Choose the greatest with deterministic tie breaking. Spend targeted work only if the maximum exceeds 1e-12 and maximum + 1e-12 >= gap. Otherwise use the exact same ordinary leaf-selector work as the control on this opportunity. Structural no-witness decisions retain stock; retain incomplete attempts, clocks and fallback usage."
+  },
+  "comparison": {
+    "arms": [
+      "targeted",
+      "independent",
+      "stock"
+    ],
+    "description": "Start from the same completed stock tree. Targeted and independent may each publish two whole legal move menus and finish eight two-player solver iterations. Ordinary expansion can hit the target by chance. Equalize clock debit at the observed larger work time among the two completed allocations for every forked action, including stock. Log CPU and wall time, evaluator calls, descendants, probabilities, utility gap, pre/post utility, partial/completed work and original/returned moves. After an incomplete comparison use the ordinary stock action."
+  },
+  "forks": "Continue each reference trajectory using the original stock action. At every completed decision with two or three distinct choices among stock, targeted and independent, clone the full parent and play each unique action in each of four matched repeats to its terminal result. Preserve the private histories and clocks for both seats. Deduplicate identical actions on a repeat. Fork scoring uses ordinary RC12c/v10 continuations, no referee truth in decisions. Treat repeated decisions in one game as dependent.",
+  "grading": {
+    "primary": "For each of 64 parent games, take the difference in terminal points of targeted vs independent at their FIRST disagreement averaged over the four matched repeats. All other parents contribute zero. Report the unconditional mean over all parents, with a 95% interval from resampling the 32 paired-color families 20000 times using random seed 222202.",
+    "secondary": "Analogously evaluate targeted vs original stock at their first disagreement. Report independent vs original stock descriptively, and report every distinct intervention's raw terminal gains, losses and ties. Separate parents, decisions and repeated continuations. Additional changes within a game do not enter its primary gain twice.",
+    "decision": "Treat targeting as promising only if all 64 games and required continuations finish cleanly with no forfeits, and the lower 2.5% bound on the targeted-vs-independent primary paired points contrast exceeds zero. Report the targeted-vs-stock estimate and interval as a distinct check. Freeze evidence even if negative. A pass justifies a fresh whole-game strength test; this protocol authorizes the matched study and package validation."
+  },
+  "package": "Frozen castling-fixed RC12c with the one optional RC23 rule. FOW_RC23_AUDIT=1 records the private audit; FOW_RC23_MODE=paired enables the isolated candidate. Same live reserve min(0.50 s, 20% of ordinary solver time), hard deadline protection, source manifest, six default-off parity decisions, native fixtures and both-color Linux package and fork qualification as RC22. Each leased lane has four pinned logical CPUs with the established 8 GiB process limit. The package is experimental.",
+  "priorStudy": "rc22-leverage-forks-20261202-v1",
+  "priorLedgerSHA256": "1097b261bb118afdec2e8104d6205483d8fb0bd3ccf96972c916c2900c2a3480",
+  "measurement": "Account separately for decisions with no policy rival, with a rival but no verified same-private-history reply disparity, qualified but below the allocation threshold, incomplete work, and completed targeted work. Distinguish votes for the raw-probability runner-up from positive purified alternatives. Record worker errors, clock debits, both colors, true action disagreements vs equal work and common departures vs original stock. Scores from this study cannot be directly subtracted from the previous RC22 study on different seeds."
+}

@@ -1,0 +1,51 @@
+{
+  "registeredAt": "2026-12-04",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-base2",
+  "id": "arena-route-v12-roots-clock-v11-2026-12-04-v1",
+  "question": "Against submitted v11 (rc12c): do fresh root boards each move, the stage-shift clock, and the two together gain, and do they add up?",
+  "rationale": "Greek Gift measured -87 Elo when their search inherits root boards instead of drawing 128 fresh ones each move. The other session tested this on v11 (runs/v11-posterior-roots-20261203-v1, 600 games against frozen v11): drawing the roots afresh by weight and reusing matching subtrees (\"warm\") scored 107/200 against the self-play control's 89/200, +9.0 points [+0.5, +17.0]; rebuilding the subtrees (\"cold\") +4.25. Its own rule did not select it, but it is the largest gain against v11 measured so far and needs a second sample. The stage-shift clock T2 scored 55.0% [49.5, 60.2] against the same build with the shipped clock and was neutral against v10, v9 and v8 (weighted -0.7 [-5.4, +3.9]); the new goal is measured against v11, where it counts. The goal is 70% against v11, so what matters is whether separate gains add.",
+  "intervention": "release/v12-base2: submitted v11's settings on worker fast57 (fast56 with the castling repair and the other session's fresh-roots patch, both new options off unless set). Arm B0: unchanged (parity control). Arm R: FOW_POSTERIOR_ROOTS=warm. Arm T: stage-shift clock. Arm RT: both.",
+  "arms": {
+    "B0": {
+      "env": {}
+    },
+    "R": {
+      "env": {
+        "FOW_POSTERIOR_ROOTS": "warm"
+      }
+    },
+    "T": {
+      "env": {
+        "FOW_SEARCH_EARLY_TURNS": "10",
+        "FOW_SEARCH_CAP_EARLY": "3.5",
+        "FOW_SEARCH_CAP": "6",
+        "FOW_CLOCK_SHARE": "12"
+      }
+    },
+    "RT": {
+      "env": {
+        "FOW_POSTERIOR_ROOTS": "warm",
+        "FOW_SEARCH_EARLY_TURNS": "10",
+        "FOW_SEARCH_CAP_EARLY": "3.5",
+        "FOW_SEARCH_CAP": "6",
+        "FOW_CLOCK_SHARE": "12"
+      }
+    }
+  },
+  "opponent": "Submitted v11: release candidate v11-rc12c (castling-repaired v11-rc12 settings).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc12c",
+  "pairsPerArm": 100,
+  "firstSeed": 2768000001,
+  "stoppingRule": "Play all 800 games; arms interleaved by pair.",
+  "reading": "Per arm: points and outright wins with a paired bootstrap interval, draws, failures and time forfeits, final clocks; candidate-minus-control differences on shared seeds; both sides measured with analysis/study_sides.py (walk-ins, unseen king attacks made and survived).",
+  "selection": "The best arm, if at 58% or more with no failure and above B0 by an interval excluding zero, becomes the base for the next ingredient and for a 400-game confirmation. B0 outside 43-57% stops the study for review.",
+  "limits": "200 games an arm resolve about seven points either way. The opponent is our own previous build, which is the comparison the owner asked for; a gain here says nothing yet about other opponents."
+}

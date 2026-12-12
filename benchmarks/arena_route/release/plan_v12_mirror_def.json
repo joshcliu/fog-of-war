@@ -1,0 +1,40 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-07",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-mr2",
+ "arms": {
+  "R11": {
+   "env": {}
+  },
+  "MR1": {
+   "env": {
+    "FOW_MIRROR": "1"
+   }
+  },
+  "MR2": {
+   "env": {
+    "FOW_MIRROR": "2",
+    "FOW_MIRROR_SHARE": "0.67"
+   }
+  }
+ },
+ "pairsPerArm": 100,
+ "rationale": "Mirror-partner solving is the one part of Greek Gift's bot (talk notes at the top of GREEK_GIFT_TALK.md) never built here; they price it at -36 Elo when switched off. Every board our search starts from has our own men where they really stand, so the tree's opponent knows all of them: it parries an attack from a man it cannot see and never takes a man only a hidden guard protects. In the arena Greek Gift gives 2.74 attacks on the king from an unseen square per 100 moves and takes such an attack 24.5% of the times it is on offer; we give 0.98 and take 10.3%. Two stand-ins lost here: a flat credit for unseen attacks (FOW_LEAF_SILENT, no gain against v9 and v8) and a tree opponent that ignores them (FOW_MODEL_ATTACK=1, -15.5 [-24.2, -6.2] against v11: more attacks made, fewer of them winning, more of our own kings lost at home). Both changed what the tree's opponent does without changing what it knows. Mirror boards change what it knows and leave the reply to its own regrets: a cheap parry is still played, and a man that looks free is still taken only if it is worth it on the mix. The prior from the two stand-ins is against a gain; this run is here because it is Greek Gift's own method and the last on their list.",
+ "intervention": "Candidate release/v12-mr2 (worker fast83 = fast81 plus fast_eval/mirror_install.py, as fast82 with the first failed mirror of a search reported in the metrics; v12-rc11's settings; brain sha256 f65a7786...b920, zip sha256 56958b9e...a82f). Changed before any registered game: the first smoke (release/v12-mr, six games, no failure) had 143 mirrors in about 570,000 fail in the engine and the worker did not say why. Arm R11: nothing set (plays as v12-rc11). Arm MR1: FOW_MIRROR=1. When an opponent's node at most three plies below the roots is expanded, one mirror board is made from its board: one of our knights, bishops, rooks or queens the opponent does not see is moved one of its own moves to an empty square the opponent does not see either (per man the square that most changes which of their men it attacks and which of our capturable men it guards, their king counting nine times; the man with the largest change), kept only if the opponent's view and list of moves are exactly the real board's. Each reply is valued on the mirror by the engine (one more engine call), and when the opponent's regrets at that node are updated the mirror carries half the weight (FOW_MIRROR_SHARE=0.5). Our own values never read a mirror. Arm MR2: FOW_MIRROR=2, FOW_MIRROR_SHARE=0.67: two mirrors (the two men with the largest change), the three boards weighing the same.",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena. Runner: src/runner.py. Started on the bench's 12 lanes; the runner is restarted on more lanes when another study ends (a restarted runner resumes the pairs not yet played; games in flight finish first).",
+ "id": "arena-route-v12-mirror-def-2026-12-07-v2",
+ "question": "Against an opponent that plays in the fog (release/v12-def), does a tree opponent that cannot tell our real board from one or two mirror boards make v12-rc11 score more, and what does the extra engine work cost?",
+ "opponent": "release/v12-def: v12-rc9's files with FOW_OPENING_LINES=0 by default, playing in the fog. The opponent of criterion 1 of TOP5_GOAL.md, and the kind of opponent the earlier stand-in lost against.",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "firstSeed": 2920000001,
+ "stoppingRule": "Play all 600 games; arms interleaved by pair. Stop for review on any worker failure or forfeit. Before the first registered game: a smoke of one pair an arm on unregistered seeds (2899999101 on, never scored) must run without failure, with mirrors made on the mirror arms (mirrorNodes above 0), under 1% of mirrors failing in the engine, and every final clock above 10 s.",
+ "reading": "Per arm: points with a paired bootstrap interval, failures, lowest and median final clock, draws. MR1 and MR2 minus R11 on shared seeds (study_pairs.py). From the candidate's metrics: mirror nodes and boards a search, expansions a search against R11's (the cost), the search's own value by stage (arm_turns.py). From the games: unseen attacks on the king given per 100 moves and taken when on offer (arena_check_offers.py), own kings lost to an unanswered attack and to a step onto an unseen man (study_sides.py).",
+ "selection": "An arm at +5 points or more over R11 with a paired interval clear of zero goes on: 100 pairs against the sparring opponent on fresh seeds (2922000001 on), where the opponent is told the board and mirrors are wrong by construction; it goes into the next release candidate only if it is not clearly below -3 there, and is then confirmed from its zip. At +2 to +5, or +5 with an interval that includes zero: a second sample of 100 pairs on fresh seeds, pooled, same rule. Below +2: mirror boards in this form are closed and recorded as tried; no other share or count is screened unless the behaviour reading shows the attacks rising and winning as often as R11's. No final clock under 10 s and no failure in any case.",
+ "limits": "The mirrors are a guess at what the opponent believes: one man, one of its own moves away, at a fixed share; Greek Gift weighs theirs by a model of the opponent's belief about us, which we do not have. The opponent is our own search and attacks a king from the fog less than half as often as the arena's top teams. 200 games an arm resolve about eight points either way. The host is shared; both bots of a game share a lane."
+}

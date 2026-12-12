@@ -1,0 +1,40 @@
+{
+  "id": "arena-route-true-board-what-if-2026-11-28-v1",
+  "registeredAt": "2026-11-28",
+  "question": "How much stronger would the search be if the true board were always, or 30% of the time, among its 32 sampled boards?",
+  "rationale": "In 10,393 top-30 arena games three quarters of all material is lost to capturing pieces the victim could not see, and the leader loses about 40% less that way than the rest. The search plays against the worst of its 32 sampled boards, so whether the real threat is in the sample may decide whether it is defended. This is a what-if test with information no real bot has: it measures the most a better model of hidden pieces could give, before building one.",
+  "intervention": "Same package in every arm (release/v8-rc10). The match runner keeps a file equal to the true position. know0 only reports whether the true board was in the belief and among the sampled boards; know30 and know100 add the true board as one more sampled board with probability 0.3 and 1 on each move when it is not there already.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc10",
+  "arms": {
+    "know0": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0"
+      }
+    },
+    "know30": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0.3"
+      }
+    },
+    "know100": {
+      "env": {
+        "FOW_TRUTH_SHARE": "1"
+      }
+    }
+  },
+  "opponent": "Release candidate v8-rc2 at its submitted settings.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+  "pairsPerArm": 150,
+  "firstSeed": 2714400001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play count as losses for the failing side.",
+  "stoppingRule": "Play all 900 games; arms interleaved by pair.",
+  "reading": "Report each arm's points with a paired bootstrap interval, how often the true board was in the belief and already in the sample (know0), pawns lost to unseen capturers per game, and material lead at plies 40 and 60. A large gain for know100 means a sharper picture of hidden pieces is worth building; a small one means the limit is elsewhere.",
+  "limits": "Not a playable setting. An upper bound: a real model would only raise the chance that boards like the true one are sampled."
+}

@@ -1,0 +1,48 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-11",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc18",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc18",
+ "id": "arena-route-day-screen-2026-12-11-v1",
+ "opponent": "release/v12-rc18, the live arena build (v15), as packaged",
+ "arms": {
+  "KL30": {
+   "env": {
+    "FOW_GADGET_KL": "0.3"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc18"
+  },
+  "EV25": {
+   "env": {
+    "FOW_ROOTS_EVEN": "0.25"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc18"
+  },
+  "R192": {
+   "env": {
+    "FOW_WEIGHT_ROOTS": "192"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc18"
+  },
+  "ET4": {
+   "env": {
+    "FOW_ENGINE_TOP": "4000"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc18"
+  }
+ },
+ "pairsPerArm": 100,
+ "firstSeed": 3028000001,
+ "question": "Does any of four settings of Greek Gift's recipe or of the belief add to the live build rc18?",
+ "rationale": "Registered 12:09 UTC on 2026-12-11 before any game. rc18 is live (v15). The cross-check put rc18 at 41.9% and rc19 at 41.5% of 270 games against two other opponents, so rc19 is not recommended by its rule. Arms, each one setting on rc18: KL30 (FOW_GADGET_KL 0.3; 0.08 read 46.5% against rc17, so the other side of 0.15 is untried), EV25 (a quarter instead of half of the fresh roots drawn evenly), R192 (192 fresh roots in place of 128), ET4 (the engine's move values added for the 4,000 heaviest boards in place of 2,000; Greek Gift runs its large model on 4,160).",
+ "resources": "Up to 62 lanes on Sketch5; speed rule (src/queue-day.sh).",
+ "stopping": "All 800 games. The host script stops for review if any of the first games failed or the roots are not cold or no leaf is learned, and under the speed rule.",
+ "reading": "First moves by arm and colour; the mechanism (cold roots, fogLeaves, roots a search, clocks, memory); then scores against rc18 by arm and colour with paired 95% intervals.",
+ "decision": "A screen only: the best arm, if it scores 53% or more, goes to 200 fresh pairs against rc18 (release/plan_day2_ARM.json, seeds 3030000001 on). Nothing is packaged from this run alone."
+}

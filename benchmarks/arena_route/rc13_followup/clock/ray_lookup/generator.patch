@@ -1,0 +1,30 @@
+--- a/benchmarks/arena_route/fast_eval/prepare.py
++++ b/benchmarks/arena_route/fast_eval/prepare.py
+@@ -164,6 +164,8 @@
+ """
+ import hashlib
+ import json
++import os
++import runpy
+ from pathlib import Path
+ import shutil
+ import subprocess
+@@ -2137,10 +2139,17 @@
+                 raise SystemExit('solver lock site not found')
+             text = text.replace(solver, solver.replace(turn, plain))
+         source.write_text(text)
+-    subprocess.run(['c++', '-O3', '-std=c++17', '-pthread', 'native/brain.cpp', '-o', 'bin/brain'],
++    options = []
++    if os.environ.get('FOW_BUILD_EXACT_RAYS') == '1':
++        plugin = HERE.parent / 'rc13_followup/clock/ray_lookup/install.py'
++        runpy.run_path(str(plugin))['install'](target / 'native')
++        options.append('-DFOW_RC13_LOOKUP_RAYS=1')
++    subprocess.run(['c++', '-O3', '-std=c++17', '-pthread', *options, 'native/brain.cpp', '-o', 'bin/brain'],
+                    cwd=target, check=True)
+     record = dict(package=target.name, engine=sha(target / 'bin/stockfish14'), stockBrain=sha(stock / 'bin/brain'), brain=sha(target / 'bin/brain'),
+                   sources={name: sha(target / name) for name in EDITS}, header=sha(target / 'native/decision_layer.hpp'))
++    if options:
++        record['rayLookup'] = sha(target / 'native/lookup.hpp')
+     (work / f'{target.name}.prepared.json').write_text(json.dumps(record, indent=2) + '\n')
+     print(json.dumps(record, indent=2))
+ 

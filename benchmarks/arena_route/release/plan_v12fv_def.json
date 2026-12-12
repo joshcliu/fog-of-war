@@ -1,0 +1,47 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-10",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-fv",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "id": "arena-route-v12fv-def-2026-12-10-v1",
+ "opponent": "release/v12-def (rc9 with the lines off, the fog-bound twin)",
+ "arms": {
+  "RC15": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-fv"
+  },
+  "FV": {
+   "env": {
+    "FOW_FOG_VALUE": "1"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-fv"
+  },
+  "FVH": {
+   "env": {
+    "FOW_FOG_VALUE": "0.5"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-fv"
+  },
+  "FVP": {
+   "env": {
+    "FOW_FOG_VALUE": "1",
+    "FOW_FOG_FORM": "2"
+   },
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-fv"
+  }
+ },
+ "pairsPerArm": 50,
+ "firstSeed": 3008000001,
+ "question": "Do leaf values learned from the results of fog games beat rc15's, which are the engine's alone?",
+ "rationale": "Written before any game (2026-12-10, after 22:24 UTC). Every leaf is priced as tanh(cp/600) by an engine that plays ordinary chess with the whole board in sight. Refitted on the results of 33,000 own December games and 7,000 against the board-told opponent (fog_value/fit3.py), 39 numbers tell the result of 737 saved arena games, which nothing was fitted on, with a log loss of 0.537 against the engine's 0.558; without the fog terms 0.542. The worker's terms were checked against the fit's on 2,296 positions (no difference). The shipped weights are refitted with the arena games in. Arms, all on rc15's settings with worker fast92: RC15 (the engine's values), FV (learned), FVH (half of each), FVP (learned without fog terms: rescaling, material, tempo).",
+ "resources": "48 lanes of two physical cores on Sketch5 (cores 0-79 and 84-99 and their siblings), beside the model-mix study on 12 others; speed rule (src/queue-fv.sh).",
+ "stopping": "All games of both legs. The host script stops a runner under the speed rule (opponent under 1,100 expansions per search second twice in a row over at least 20 games started in ten minutes), recorded as an early stop.",
+ "reading": "First moves by arm and colour; the mechanism (fogLeaves above zero in the three arms, search speed); then scores as paired differences from RC15, by leg and colour.",
+ "decision": "Read both legs together, as paired differences from RC15 over the 100 pairs an arm. An arm at +6 or more with neither leg below -3 goes to 100 fresh pairs against the twin; it is packaged as rc17 only if those read +4 or more and the pool of all 200 pairs is clear of zero. An arm at -6 or below is closed. Between: recorded, not packaged."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "local-rc1-supported-hidden-siblings-2026-11-19-v1",
+  "parent": "results/sketch5-v5-hard-deadline-reserve-2026-11-19-v1",
+  "panels": {
+    "escape": "results/sketch5-rc1-exact-escape-2026-11-19-v1",
+    "weights": "results/sketch5-rc1-reply-weighted-search-2026-11-19-v1"
+  },
+  "parents": 256,
+  "targets": 32,
+  "design": "Can we build genuine opponent uncertainty for fresh search worlds by replaying a different move RC1 could really have played from the same hypothetical parent, followed by the same legal enemy reply? Estimate coverage separately for prior policy probability at least 5% and any legal own alternative. Roots from an actual player's current belief have the same own material placement. Simply grouping by current enemy vision cannot recover a different hidden own move.",
+  "selection": "Use all 50 reserve-opponent seats in each panel for the eligibility and policy-support census. One position per distinct seed in each panel, maximum 25, SHA256 sibling-witness/v1/panel/game/turn; do not inspect outcomes, prior strategy or opponent observations to select. Own turn index 3..24, at least one originally fresh root, contiguous exact searched states through target, previous and current pool sizes at most 8192, current at least eight. The 32 uniformly selected current positions are a new draw from the exact private belief. The original fresh identities were not logged.",
+  "reconstruction": "Replay the exact private views and actual own decisions only. Require all reconstructed private counts through the target to agree with the archived seat. Sample 256 previous parents uniformly and separately draw 32 current targets without replacement. For each path reaching a selected target, consider all different own legal moves from its parent that would produce the very same opponent observation, allow the very same opponent move, and again yield that same opponent observation. Verify survival and available legal actions at each new endpoint and require halfmove<8 after each new move to rule out third repetition in the suffix. The native parent belief cannot distinguish earlier repetition histories. Look at every selected factual board including unreachable or uncertified boards in the denominator. Replayed opponent actions are hypothetical, never read from the referee history. Do not combine results across sampled endpoints as if they were independent games.",
+  "gate": "Preregister a playable follow-up only if each panel has at least five independent seed positions with a genuine sibling on >=10% of all target boards using prior own move mass >=0.05, and every tested witness passes independent referee and private-view validation. All-legal siblings only measure structural potential. No game scores and no fallback to equal weighting when the policy gate fails."
+}

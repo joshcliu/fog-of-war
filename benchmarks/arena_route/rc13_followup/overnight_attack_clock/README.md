@@ -1,0 +1,11 @@
+# Overnight RC13 attack-credit and clock experiment
+
+The question is whether the value of an unseen attack depends on the material we would give up to make it, and whether a longer search can evaluate that trade more accurately. Stock RC13 adds 30% of the distance from the leaf value to a win when it makes a hidden king attack. The candidate applies the same credit at equal material, raises it to 45% when down a rook, and lowers it to 15% when up a rook. The calculation uses only the hypothetical board inside search and applies to both expansion paths. It never uses the referee's real board.
+
+Four arms share the same worker and starting seed in both colors. The baseline uses the original attack credit and clock. The other arms change the credit, add up to half a second throughout the game, or combine both. At the same 180-second bank the larger allowance is 8.0 s versus 7.5 s at baseline. Each arm has 48 full-clock games against submitted v10-RC19, 24 against v9-RC3 and 24 against v8-RC2. Those 384 games follow Linux fixtures, six-decision default-off parity and 16 short-clock games that must demonstrate the mechanism in both directions.
+
+The study leases up to six free two-core/four-thread lanes within the existing research allocation. Mean game duration at registration was 7.29 minutes in 59 RC13–v9 completions and 7.63 minutes in 61 other full-clock completions. At six occupied lanes that implies 7.8–8.1 hours for full-clock play, plus qualification, queueing and the last games to finish. Play continues to the fixed sample even if that takes longer. The controller records both scores and outright wins, their seed-paired intervals, matched transfer and the interaction between the changes. A successful screen nominates one arm for fresh confirmation.
+
+[Protocol](protocol.json) · [Sketch5 launch and process receipt](../../../../results/arena-route/rc13-overnight-attack-clock-20261130-v1/launch.json)
+
+A secondary replay audit will check whether any extra wins come with more sustained material leads by the start of moves 21 and 22. It pairs the same seed and seat, accounts for games that finished earlier and reports outright win/loss reversals. [Analysis plan](phase-audit.md) · [Replay reader](phase_audit.py)

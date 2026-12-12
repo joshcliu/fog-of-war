@@ -1,0 +1,22 @@
+{
+  "purpose": "Generate complete legal histories from the standard opening when Fogitos runs out of current boards. Rank hidden trajectories by a backward calculation across the entire private transcript, with several later sightings represented simultaneously.",
+  "designOrigin": "The earlier rollback test exhausted entire sampled panels on three of five held-out onsets. None of its tenures or earlier games qualify as fresh qualification data.",
+  "sources": [
+    "sketch5-wide-refine-confirm-2026-11-17-v1",
+    "sketch5-king-posterior-games-2026-11-17-rc1",
+    "sketch5-king-support-games-2026-11-17-rc1-package2",
+    "sketch5-live-belief-checkpoint-2026-11-16-rc1-package2",
+    "sketch5-search-value-checkpoint-2026-11-16-rc1",
+    "sketch5-strategic-options-fast-2026-11-17-rc1-audit2",
+    "sketch5-tactical-frontier-2026-11-16-rc1",
+    "sketch5-threat-reply-2026-11-16-rc1",
+    "sketch5-visible-defense-checkpoint-2026-11-16-rc1",
+    "sketch5-wide-refine-608-2026-11-17-v1"
+  ],
+  "selection": "All normal-clock games versus the frozen v5 opponent seat in the listed archived cohorts. Exclude every seed and eight-ply opening in the prior sighting study's development and validation populations. Require an actual first recorded zero-board decision. Deduplicate validation by eight-ply opening and (seed, color). Use source order, then SHA256(arm/id) order. Report all exclusion counts and censored follow-ups. No replacement cases or tuning.",
+  "controls": "Both arms use the same compiled native rules, initial board, 512-board beam, legal moves, private observations, draw and repetition checks, deterministic hash ordering and maximum 32 returned complete witness paths. Baseline selects by hash. Guided mode looks 12 observed plies ahead within the already-known transcript, ranking against up to six recently revealed enemy-piece sightings at each search depth. Each landmark uses a single-piece backward movement calculation with private visibility constraints. Guidance is soft, and 25% of each bounded selection is protected by the ordinary hash order. It cannot change a board or invent a move.",
+  "clock": "Per triggered game, each arm may spend min(4.0 seconds, one third of our remaining 180+2 clock). Planning the backward constraints is charged. Preserve 20 ms inside that cap for process startup and return. Compare wall time and exact work on disjoint physical CPU lanes. Follow-up propagation uses the same unguided 512-wide replay for both, 500 ms at each of the next two actual hero turns, carrying full verified repetition history. Future observations become available only after sealing initial choices.",
+  "gate": "At least 12 distinct eligible previously withheld games with two future hero turns, strictly more initial rescues, at least three more rescues surviving both future turns than the same-budget control, zero bad legal histories and zero budget overruns (>20ms host timing tolerance). No game-strength experiments for a failed gate. On a pass, independently replicate and introduce the generator only on empty belief in a separately frozen live player. Success in an offline test is not a checkpoint strength win.",
+  "provenance": "Independent MIT referee replays every returned witness from the known starting position with full path repetition accounting. Referee truth is opened only for the subsequent audit. Development and old validation from the preceding study may be used for engineering only.",
+  "previous": "benchmarks/plans/sketch5-sighting-rollback-2026-11-17-v1.json"
+}

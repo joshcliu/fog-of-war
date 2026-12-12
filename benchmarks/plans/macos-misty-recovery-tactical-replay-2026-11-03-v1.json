@@ -1,0 +1,21 @@
+{
+  "id": "macos-misty-recovery-tactical-replay-v1",
+  "registeredAt": "2026-11-03T19:33:00.664881+00:00",
+  "input": "results/macos-misty-recovered-microsearch-2026-11-03-v1/results.json",
+  "output": "results/macos-misty-recovery-tactical-replay-2026-11-03-v1",
+  "hypothesis": "A small recovery support requires an explicit conservative tactical preference, rather than treating correlated retained worlds as IID evidence for a Wilson confidence gate.",
+  "exactRule": "Only certified current complete recovery subsets of at most64 states, all scanned for each action. Keep visible king capture. If chosen action loses immediately in some worlds, prefer highest-valued zero-loss action within existing0.2 value band. Do not install in controller.",
+  "scope": "All three already completed search probes, including one known failure; development fitting only, not validation. Deterministic replay, no random seed or reroll.",
+  "gate": "Known failure39 changes to d6d5; other two unchanged. Stale/uncertified/incomplete scans rejected; royal capture retained. Passing only permits future independent tests, no games.",
+  "resources": {
+    "computeLock": "benchmarks/compute_slot.py",
+    "nice": 10,
+    "concurrency": 1,
+    "gpus": 0,
+    "work": "three frozen tables and deterministic safety fixtures; no engine"
+  },
+  "hashes": {
+    "benchmarks/misty_checkpoint_replay/tactical.py": "186c40995e502c480c55394c98cecec438e9c0f1826c74f6673a4b73cfb2a1f1",
+    "results/macos-misty-recovered-microsearch-2026-11-03-v1/results.json": "2e80b73bf775384b2f839ec5b11c9d2c2af10a6436a396da27b176933fd2fa69"
+  }
+}

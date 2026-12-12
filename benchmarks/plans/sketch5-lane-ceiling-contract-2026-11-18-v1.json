@@ -1,0 +1,19 @@
+{
+  "id": "sketch5-lane-ceiling-contract-2026-11-18-v1",
+  "output": "results/sketch5-lane-ceiling-contract-2026-11-18-v1",
+  "resources": {
+    "maximumWorkers": 32,
+    "reserveGiB": 32,
+    "rssGateGiB": 4,
+    "placementSampleSeconds": 1
+  },
+  "hashes": {
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "8cf05519572bfa83ee92d0f5526991dabeddbead821e38961ff578911f86df6a",
+    "benchmarks/full_belief/verify_remote_lanes.py": "e299399e6cf60875ec22177d1c17630a744c8fcaad44373d6814f551c98e08a7",
+    "benchmarks/full_belief/check_lane_limit.py": "3d63311c2b8d82e9aec7085237ddf21e696c548110e81e89da9ab10d94aee811",
+    "benchmarks/continual_search/resources.py": "5170949181b74fc761a7790b0921b4359bdd6a5c826c7091d841c83bd5f7e334",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382"
+  },
+  "purpose": "Real allocator reservation dry run for 48 jobs capped at 32 workers; no games or child launches."
+}

@@ -1,0 +1,8 @@
+{
+  "question": "Can strategically identical continuations share a solver update while all original hidden boards still contribute to reach, values and visit counts?",
+  "cases": "All eight observed archived chess graphs from sketch5-readout-response-2026-11-12-v2, no outcome selection. These are 32-root snapshots and do not measure live 128-root throughput.",
+  "algorithm": "Canonicalize each frontier node by exact floating payoff, each internal node by owner, original information set, and map of action keys to exact child classes. Combine reaches additively on the acyclic graph; retain occurrence multiplicity for value moments. No utility quantization or nearest-neighbor match.",
+  "checks": "For uniform policies, deterministic greedy policies and seeded fully mixed policies (661117301 per case plus case index), compare the original tree and compressed graph on every root value, regret increment, visit count and both action-value moments. Absolute tolerance 1e-9. Include a positive synthetic fixture with shared continuation and unequal reaches.",
+  "gate": "Only consider a native implementation if parity passes and median reduction in internal action edges is at least 20 percent across these eight archived snapshots. Frontier-only leaf sharing does not count toward this threshold. No strength inference.",
+  "budget": "Single local CPU, existing compute lock, frozen graph snapshot hashes from the Compiled Reach RC2 plan. No games, sampling rerolls, training or hyperparameter selection."
+}

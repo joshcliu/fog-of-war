@@ -1,0 +1,84 @@
+{
+  "id": "sketch5-aux100-exact-audit-v2",
+  "createdAt": "2026-10-28",
+  "purpose": "Explain whether terminal losses with a small exact belief were missing boards or choosing risky actions. Post-hoc diagnostic, not validation or strength evidence.",
+  "output": "results/sketch5-aux100-exact-audit-v2-2026-10-28",
+  "priorLock": "results/sketch5-aux-recovery-100-2026-10-28/locked-artifacts.json",
+  "binary": "results/sketch5-aux-recovery-2026-10-27/candidate/reference/assets/obscuro",
+  "caseSelection": "Seven unused cases from the original eight-case deterministic selection; exclude first attempted case81001White. No new game outcomes or parameter variants.",
+  "cases": [
+    {
+      "seed": 81009,
+      "color": "white",
+      "replay": "results/sketch5-aux-recovery-100-2026-10-28/matches/evaluation-81009-white/game/81009-white.json",
+      "plyBefore": 106,
+      "expectedPositions": 80
+    },
+    {
+      "seed": 81015,
+      "color": "white",
+      "replay": "results/sketch5-aux-recovery-100-2026-10-28/matches/evaluation-81015-white/game/81015-white.json",
+      "plyBefore": 56,
+      "expectedPositions": 6
+    },
+    {
+      "seed": 81017,
+      "color": "black",
+      "replay": "results/sketch5-aux-recovery-100-2026-10-28/matches/evaluation-81017-black/game/81017-black.json",
+      "plyBefore": 77,
+      "expectedPositions": 19
+    },
+    {
+      "seed": 81018,
+      "color": "black",
+      "replay": "results/sketch5-aux-recovery-100-2026-10-28/matches/evaluation-81018-black/game/81018-black.json",
+      "plyBefore": 117,
+      "expectedPositions": 186
+    },
+    {
+      "seed": 81028,
+      "color": "white",
+      "replay": "results/sketch5-aux-recovery-100-2026-10-28/matches/evaluation-81028-white/game/81028-white.json",
+      "plyBefore": 16,
+      "expectedPositions": 11
+    },
+    {
+      "seed": 81033,
+      "color": "white",
+      "replay": "results/sketch5-aux-recovery-100-2026-10-28/matches/evaluation-81033-white/game/81033-white.json",
+      "plyBefore": 122,
+      "expectedPositions": 244
+    },
+    {
+      "seed": 81039,
+      "color": "black",
+      "replay": "results/sketch5-aux-recovery-100-2026-10-28/matches/evaluation-81039-black/game/81039-black.json",
+      "plyBefore": 145,
+      "expectedPositions": 30
+    }
+  ],
+  "wallSeconds": 600,
+  "perCaseSeconds": 90,
+  "resources": "Sketch5 only, sequential under source/compute locks, existing two physical cores and 8GiB. No rebuild, engine calls, training, or games.",
+  "randomness": "Built-in belief-audit seed1. No retention is permitted; all supports must be exact. Its existing 32 sampling-comparison seeds are diagnostic only and are not used to select a parameter.",
+  "integrity": "Require zero reconstruction reductions, matching original live support count, true board included, frozen hashes before/after. Stop on first error; no reroll.",
+  "truthBoundary": "Only private observation and recorded own-move lines update belief. The final audit line uses truth for inclusion labeling after reconstruction. Risk fractions enumerate every possible board, irrespective of which is true.",
+  "selection": "No advancement or automatic strength tests. Use evidence to propose a separately preregistered parameter comparison on fresh games.",
+  "expectedFilesSha256": {
+    "benchmarks/aux_recovery/exact_ending_audit_v2.py": "f3937ccf2560ef3123e80bd229c4b25f28be648b22d3d7d09be00976c63494a9",
+    "results/sketch5-aux-recovery-100-2026-10-28/locked-artifacts.json": "b9ddb8bd90353f44e3d77deef8c742096ed39b1c40dc45d623eba32ea0e36a2f",
+    "results/sketch5-aux-recovery-100-2026-10-28/matches/evaluation-81009-white/game/81009-white.json": "a70216c4a0c0367feeb7e3f2b2d94bc0e45f2c1d73a43003bc261f38a31363d9",
+    "results/sketch5-aux-recovery-100-2026-10-28/matches/evaluation-81015-white/game/81015-white.json": "8986240b44ca36d6df64b3c66e2c9b7e93c777627cd88879bf0575ab1dde85e6",
+    "results/sketch5-aux-recovery-100-2026-10-28/matches/evaluation-81017-black/game/81017-black.json": "4611f878d5c57596451079238be0a27391b5ff82da2772b2456dc34d37ba4b68",
+    "results/sketch5-aux-recovery-100-2026-10-28/matches/evaluation-81018-black/game/81018-black.json": "3e6f1cabc03cdae37161e52bd7ebb711691967b11a50c6ad1c7d578b1ef204bd",
+    "results/sketch5-aux-recovery-100-2026-10-28/matches/evaluation-81028-white/game/81028-white.json": "eb38bb781f7587dd5113781e004c31b31cb5b565ca023a2ae86c2a371c32911e",
+    "results/sketch5-aux-recovery-100-2026-10-28/matches/evaluation-81033-white/game/81033-white.json": "d91f858607083f4330e5baf3b443c5e7e80c220f0744eec1f69661b3778368b7",
+    "results/sketch5-aux-recovery-100-2026-10-28/matches/evaluation-81039-black/game/81039-black.json": "179ecd1b924140a295931d2da930b3c76510ca61dadeeedbac08e955e04f904d"
+  },
+  "priorFailure": {
+    "job": "sketch5-aux100-exact-audit-v1",
+    "result": "First case81001White stopped with Native belief: empty, before any risk result. No other case executed.",
+    "cause": "The new diagnostic generator omitted post-own-move private observations, violating the belief protocol. The historical audit_beliefs.py supplies every private observation.",
+    "repair": "New runner supplies every saved private observation, checks each against referee output, and records own moves only on our turns. V1 and failed-case evidence are preserved. No rerun of failed case."
+  }
+}

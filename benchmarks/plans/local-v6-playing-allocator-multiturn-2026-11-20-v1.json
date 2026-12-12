@@ -1,0 +1,43 @@
+{
+  "id": "local-v6-playing-allocator-multiturn-2026-11-20-v1",
+  "artifacts": "results/local-v6-playing-allocator-contract-2026-11-20-v1",
+  "engine": "reference/assets/stockfish14",
+  "maxPlies": 40,
+  "clock": [
+    180,
+    2
+  ],
+  "games": [
+    {
+      "id": "white-directed",
+      "roles": [
+        "challenger",
+        "shadow"
+      ],
+      "seed": 1811500200
+    },
+    {
+      "id": "black-directed",
+      "roles": [
+        "shadow",
+        "challenger"
+      ],
+      "seed": 1811500201
+    }
+  ],
+  "output": "results/local-v6-playing-allocator-multiturn-2026-11-20-v1",
+  "pins": {
+    "results/local-v6-playing-allocator-contract-2026-11-20-v1/brain": "0ce06e6abeaaf3d489d644d4992aa89a8281f1075d7ca80f7df1c62eeacfec60",
+    "results/local-v6-playing-allocator-contract-2026-11-20-v1/challenger.txt": "303d0ae4b200245e7dee06dd7c4287ebe809ae810e2df2ee28b0a61d4d03c5d8",
+    "results/local-v6-playing-allocator-contract-2026-11-20-v1/shadow.txt": "a1cd07741ba3f9b672afabda7dc4d85a4c35162c687182f16b0384826f939287",
+    "results/local-v6-playing-allocator-contract-2026-11-20-v1/summary.json": "d5d4d43783a5fc5e696b7824e5c8164263814d88942390a2aa482002c02c5474",
+    "reference/assets/stockfish14": "cdfb4ff96473084469a4b0f297924120208d213d676e9deabc4e2cc8e3fd88c7",
+    "benchmarks/v6_search_allocation/playing_smoke.py": "5be1062bd7f742e109c7c97d139f28ef7d5544860c62c0b4e8cf4931e7ee613f",
+    "benchmarks/v6_live_forks/family.py": "fc6a2d95be5974985a0212e44b68cc2d87379651b6f8e094edbc91e16d5703cf",
+    "benchmarks/overflow_fork/family.py": "2190327f9c7d1cddc5b21522c0c2fe0addd2cc5c35dd1a511f772419f3075aa0",
+    "benchmarks/v6_live_forks/controller.py": "94419385acce326c232f0f91b189348133836e4baefd50056930384c57026564",
+    "benchmarks/v5_deadline_reserve/player.py": "75e573f90c495459b8f3d0c8bcaabb9b37b05aa8f2e89aaa6a8d1caa9b64fed0",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be"
+  },
+  "gate": "Both fresh games under normal 180+2 clocks, first 40 plies or earlier referee terminal. No forfeits, every saved move and private frame legal, consideration of at least three shadow decisions and actual activation on at least three challenger decisions per game. Search chooses every ordinary move. No strength claims or training labels."
+}

@@ -1,0 +1,55 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena. Runner: src/runner_spar.py (runner.py plus settings and the truth file for the opponent; sha256 1fbc1b24...0aa7).",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-07",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-nr",
+ "opponent": "A sparring opponent that no real bot can be: release/v12-def (rc9 with the opening lines off) told the true board at every root draw (FOW_POSTERIOR_ROOTS=warm, FOW_TRUTH_SHARE=0, FOW_TRUTH_LIFT=1000000; the runner keeps its truth file). It stands in for the arena's top teams.",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponentEnv": {
+  "FOW_POSTERIOR_ROOTS": "warm",
+  "FOW_TRUTH_SHARE": "0",
+  "FOW_TRUTH_LIFT": "1000000"
+ },
+ "id": "arena-route-v12-spar-king-2026-12-07-v1",
+ "question": "Against an opponent that attacks our king from the fog as the arena's top teams do, do the stricter king-check settings already in the worker, or the priced choice on fresh roots, keep more games than rc9's own settings?",
+ "rationale": "Where the gap to the top five is (arena records by opponent rank, 2026-12-06): the teams ranked 5 to 7 score against the lower half as we do (duck v26 71% against ranks 13-25 and 92% below; Foggy Fischer v19 79% and 84%; our v11 75% and 86%) and far better against the top twelve (duck 42% against the top five and 65% against ranks 6-12; Foggy Fischer 59% and 82%; v11 18% and 46%). Foggy Fischer's v18 stood where we stand (1976) and v19 gained 108 points almost wholly by losing less (losses 31% to 14%, wins unchanged). In v11's 50 losses against the top eleven 43 kings fell to a man we did not see. Every king-caution setting was tested only against our own builds (K2 on 2026-11-29: 41.1% of 90 against rc13; FOW_KING_SELF: no gain), which give a blind check 0.85 times per 100 moves; the top four give 2.0 to 3.0. So those tests charged the full cost of caution and credited a third of its benefit. On the walk-in replay set K2 did lower unsafe replies (28% against 50% of 18). A search told the board gives blind checks 2.64 times per 100 moves and scores 76% against v11 (part what-if, arm LK): it plays as the top four do. On the 117 top-twelve replay cases rc9's unsafe reply carried, by its own measurement over the whole belief, a chance of 5% or more of losing the king at once in 43 of 65, with a move at under 5% available in 42 of 65: outside the opening the king check replaces a move only when the search's own boards understated the chance. The priced choice on fresh roots (FOW_POSTERIOR_ROOTS=warm, FOW_GADGET_KL=0.3; packaged earlier as v12-rc1) reads the roots with more weight on the boards where we do worst; over 1,000 games it was level with v11 (50.3%), again against an opponent that rarely punishes. Two arena teams gained about 105 points in the version they released after the class talks that described it (Foggy Fischer v18 to v19, duck v25 to v26), almost all of it against the top twelve.",
+ "intervention": "Candidate release/v12-nr (worker fast72 = rc9's worker plus the no-repeat rule, which stays off here; rc9's settings, lines off). Arm OFF: nothing set (plays as v12-def). Arm KA1: FOW_KING_AVERSION=1 (a move's chance of losing the king at once, measured over the whole belief, costs one more unit of value per unit of chance, and the searched move is replaced whenever it carries 2% or more and a safer move re-reads better by 0.02). Arm KA3: FOW_KING_AVERSION=3. Arm KS: FOW_KING_OPENING=999 (the opening's strict check on every turn: the chance read as the larger of the weight share and three times the plain share of boards, an extra cost of ten per unit, a move replaced from 0.1%, and the trap exposure charged at 0.05). Arm RK: FOW_POSTERIOR_ROOTS=warm and FOW_GADGET_KL=0.3 (v12-rc1's two settings on rc9's).",
+ "arms": {
+  "OFF": {
+   "env": {}
+  },
+  "KA1": {
+   "env": {
+    "FOW_KING_AVERSION": "1"
+   }
+  },
+  "KA3": {
+   "env": {
+    "FOW_KING_AVERSION": "3"
+   }
+  },
+  "KS": {
+   "env": {
+    "FOW_KING_OPENING": "999"
+   }
+  },
+  "RK": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_GADGET_KL": "0.3"
+   }
+  }
+ },
+ "pairsPerArm": 100,
+ "firstSeed": 2904000001,
+ "stoppingRule": "Play all 1,000 games; arms interleaved by pair.",
+ "reading": "Per arm: points with a paired bootstrap interval, failures, clocks, draws. Each arm against OFF on shared seeds (study_pairs.py). From the games (arena_king_hazard.py, arena_check_offers.py, study_sides.py): blind checks faced and survived, walk-ins and king moves per 100 moves, how the lost games ended. From the opponent's log: that the lift acted (its truth prior at the roots).",
+ "selection": "Not read unless OFF scores between 10% and 45% (the sparring opponent must be clearly stronger and beatable). An arm at +8 points or more over OFF on shared seeds with a paired interval clear of zero is a defence candidate: it goes on to a registered cost run against submitted v9 and v8 (the arm and OFF on shared seeds; it must not be below OFF by more than 3 points pooled) and to the top-twelve replay set. At +4 to +8: a second sample of 100 pairs on fresh seeds, pooled. Below +4: closed, the setting is not tried again. If two arms qualify the higher goes on; the milder setting (KA1 before KA3 before KS) if within two points of it.",
+ "limits": "The opponent is told the board, which is more than any arena team knows, and it is our own search: a setting that beats it may not beat the top teams, and nothing here says what it costs against weaker teams (two thirds of our arena games), which the cost run must show. 200 games an arm resolve about eight points either way. The host is shared; both bots of a game share a lane."
+}

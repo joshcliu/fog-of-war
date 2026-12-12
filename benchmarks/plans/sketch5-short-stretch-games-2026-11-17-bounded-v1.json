@@ -1,0 +1,687 @@
+{
+  "id": "sketch5-short-stretch-games-2026-11-17-bounded-v1",
+  "status": "registered",
+  "registeredAt": "2026-11-17T03:48:57.839323+00:00",
+  "resourceProfile": "learning-rss-v1",
+  "gpus": [],
+  "wallSeconds": 14400,
+  "runner": "benchmarks/short_stretches/games_bounded.py",
+  "python": ".venv-attacker-v1/bin/python",
+  "enginePython": ".build/misty-system-allocator-v1/venv/bin/python",
+  "output": "results/sketch5-short-stretch-games-2026-11-17-bounded-v1",
+  "model": "results/sketch5-short-stretch-proposal-2026-11-17-v1/model.json",
+  "fitGate": "results/sketch5-short-stretch-proposal-2026-11-17-v1/gate.json",
+  "manifest": "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json",
+  "qualificationStream": "results/sketch5-private-teacher-2026-11-14-v2/game-0000/white-private.json",
+  "games": [
+    {
+      "id": "screen-bridge-rerank-591713904-black",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "rerank",
+      "seed": 591713904,
+      "color": "black"
+    },
+    {
+      "id": "screen-bridge-rerank-591713903-white",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "rerank",
+      "seed": 591713903,
+      "color": "white"
+    },
+    {
+      "id": "screen-bridge-plain-591713905-white",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "plain",
+      "seed": 591713905,
+      "color": "white"
+    },
+    {
+      "id": "screen-bridge-rerank-591713904-white",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "rerank",
+      "seed": 591713904,
+      "color": "white"
+    },
+    {
+      "id": "screen-bridge-rerank-591713907-black",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "rerank",
+      "seed": 591713907,
+      "color": "black"
+    },
+    {
+      "id": "screen-rerank-plain-591713908-white",
+      "stage": "screen",
+      "a": "rerank",
+      "b": "plain",
+      "seed": 591713908,
+      "color": "white"
+    },
+    {
+      "id": "screen-rerank-plain-591713901-black",
+      "stage": "screen",
+      "a": "rerank",
+      "b": "plain",
+      "seed": 591713901,
+      "color": "black"
+    },
+    {
+      "id": "screen-bridge-plain-591713902-white",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "plain",
+      "seed": 591713902,
+      "color": "white"
+    },
+    {
+      "id": "screen-bridge-plain-591713906-white",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "plain",
+      "seed": 591713906,
+      "color": "white"
+    },
+    {
+      "id": "safety-bridge-rerank-591713801-black",
+      "stage": "safety",
+      "a": "bridge",
+      "b": "rerank",
+      "seed": 591713801,
+      "color": "black"
+    },
+    {
+      "id": "screen-bridge-rerank-591713909-white",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "rerank",
+      "seed": 591713909,
+      "color": "white"
+    },
+    {
+      "id": "screen-bridge-plain-591713911-black",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "plain",
+      "seed": 591713911,
+      "color": "black"
+    },
+    {
+      "id": "screen-rerank-plain-591713907-white",
+      "stage": "screen",
+      "a": "rerank",
+      "b": "plain",
+      "seed": 591713907,
+      "color": "white"
+    },
+    {
+      "id": "screen-bridge-plain-591713912-white",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "plain",
+      "seed": 591713912,
+      "color": "white"
+    },
+    {
+      "id": "screen-rerank-plain-591713912-black",
+      "stage": "screen",
+      "a": "rerank",
+      "b": "plain",
+      "seed": 591713912,
+      "color": "black"
+    },
+    {
+      "id": "screen-bridge-rerank-591713911-white",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "rerank",
+      "seed": 591713911,
+      "color": "white"
+    },
+    {
+      "id": "screen-bridge-rerank-591713909-black",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "rerank",
+      "seed": 591713909,
+      "color": "black"
+    },
+    {
+      "id": "screen-rerank-plain-591713908-black",
+      "stage": "screen",
+      "a": "rerank",
+      "b": "plain",
+      "seed": 591713908,
+      "color": "black"
+    },
+    {
+      "id": "screen-bridge-plain-591713905-black",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "plain",
+      "seed": 591713905,
+      "color": "black"
+    },
+    {
+      "id": "screen-bridge-plain-591713907-white",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "plain",
+      "seed": 591713907,
+      "color": "white"
+    },
+    {
+      "id": "safety-bridge-plain-591713801-black",
+      "stage": "safety",
+      "a": "bridge",
+      "b": "plain",
+      "seed": 591713801,
+      "color": "black"
+    },
+    {
+      "id": "screen-rerank-plain-591713910-white",
+      "stage": "screen",
+      "a": "rerank",
+      "b": "plain",
+      "seed": 591713910,
+      "color": "white"
+    },
+    {
+      "id": "screen-bridge-rerank-591713901-white",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "rerank",
+      "seed": 591713901,
+      "color": "white"
+    },
+    {
+      "id": "screen-bridge-rerank-591713902-black",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "rerank",
+      "seed": 591713902,
+      "color": "black"
+    },
+    {
+      "id": "screen-bridge-rerank-591713905-white",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "rerank",
+      "seed": 591713905,
+      "color": "white"
+    },
+    {
+      "id": "screen-bridge-rerank-591713902-white",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "rerank",
+      "seed": 591713902,
+      "color": "white"
+    },
+    {
+      "id": "screen-bridge-rerank-591713905-black",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "rerank",
+      "seed": 591713905,
+      "color": "black"
+    },
+    {
+      "id": "screen-rerank-plain-591713910-black",
+      "stage": "screen",
+      "a": "rerank",
+      "b": "plain",
+      "seed": 591713910,
+      "color": "black"
+    },
+    {
+      "id": "screen-rerank-plain-591713911-white",
+      "stage": "screen",
+      "a": "rerank",
+      "b": "plain",
+      "seed": 591713911,
+      "color": "white"
+    },
+    {
+      "id": "screen-rerank-plain-591713912-white",
+      "stage": "screen",
+      "a": "rerank",
+      "b": "plain",
+      "seed": 591713912,
+      "color": "white"
+    },
+    {
+      "id": "screen-bridge-rerank-591713907-white",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "rerank",
+      "seed": 591713907,
+      "color": "white"
+    },
+    {
+      "id": "screen-bridge-plain-591713904-white",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "plain",
+      "seed": 591713904,
+      "color": "white"
+    },
+    {
+      "id": "screen-bridge-plain-591713903-black",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "plain",
+      "seed": 591713903,
+      "color": "black"
+    },
+    {
+      "id": "screen-rerank-plain-591713905-black",
+      "stage": "screen",
+      "a": "rerank",
+      "b": "plain",
+      "seed": 591713905,
+      "color": "black"
+    },
+    {
+      "id": "screen-bridge-rerank-591713901-black",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "rerank",
+      "seed": 591713901,
+      "color": "black"
+    },
+    {
+      "id": "screen-rerank-plain-591713911-black",
+      "stage": "screen",
+      "a": "rerank",
+      "b": "plain",
+      "seed": 591713911,
+      "color": "black"
+    },
+    {
+      "id": "screen-bridge-plain-591713904-black",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "plain",
+      "seed": 591713904,
+      "color": "black"
+    },
+    {
+      "id": "screen-bridge-rerank-591713908-white",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "rerank",
+      "seed": 591713908,
+      "color": "white"
+    },
+    {
+      "id": "safety-rerank-plain-591713801-black",
+      "stage": "safety",
+      "a": "rerank",
+      "b": "plain",
+      "seed": 591713801,
+      "color": "black"
+    },
+    {
+      "id": "screen-bridge-rerank-591713910-white",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "rerank",
+      "seed": 591713910,
+      "color": "white"
+    },
+    {
+      "id": "screen-rerank-plain-591713907-black",
+      "stage": "screen",
+      "a": "rerank",
+      "b": "plain",
+      "seed": 591713907,
+      "color": "black"
+    },
+    {
+      "id": "screen-bridge-plain-591713909-black",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "plain",
+      "seed": 591713909,
+      "color": "black"
+    },
+    {
+      "id": "screen-bridge-rerank-591713910-black",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "rerank",
+      "seed": 591713910,
+      "color": "black"
+    },
+    {
+      "id": "screen-bridge-rerank-591713906-black",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "rerank",
+      "seed": 591713906,
+      "color": "black"
+    },
+    {
+      "id": "screen-rerank-plain-591713903-black",
+      "stage": "screen",
+      "a": "rerank",
+      "b": "plain",
+      "seed": 591713903,
+      "color": "black"
+    },
+    {
+      "id": "screen-bridge-plain-591713910-white",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "plain",
+      "seed": 591713910,
+      "color": "white"
+    },
+    {
+      "id": "screen-bridge-rerank-591713912-black",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "rerank",
+      "seed": 591713912,
+      "color": "black"
+    },
+    {
+      "id": "safety-rerank-plain-591713801-white",
+      "stage": "safety",
+      "a": "rerank",
+      "b": "plain",
+      "seed": 591713801,
+      "color": "white"
+    },
+    {
+      "id": "screen-rerank-plain-591713909-black",
+      "stage": "screen",
+      "a": "rerank",
+      "b": "plain",
+      "seed": 591713909,
+      "color": "black"
+    },
+    {
+      "id": "screen-bridge-rerank-591713911-black",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "rerank",
+      "seed": 591713911,
+      "color": "black"
+    },
+    {
+      "id": "screen-bridge-plain-591713912-black",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "plain",
+      "seed": 591713912,
+      "color": "black"
+    },
+    {
+      "id": "screen-bridge-rerank-591713906-white",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "rerank",
+      "seed": 591713906,
+      "color": "white"
+    },
+    {
+      "id": "screen-rerank-plain-591713905-white",
+      "stage": "screen",
+      "a": "rerank",
+      "b": "plain",
+      "seed": 591713905,
+      "color": "white"
+    },
+    {
+      "id": "screen-bridge-plain-591713903-white",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "plain",
+      "seed": 591713903,
+      "color": "white"
+    },
+    {
+      "id": "screen-rerank-plain-591713906-white",
+      "stage": "screen",
+      "a": "rerank",
+      "b": "plain",
+      "seed": 591713906,
+      "color": "white"
+    },
+    {
+      "id": "screen-bridge-plain-591713902-black",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "plain",
+      "seed": 591713902,
+      "color": "black"
+    },
+    {
+      "id": "screen-bridge-plain-591713901-white",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "plain",
+      "seed": 591713901,
+      "color": "white"
+    },
+    {
+      "id": "screen-rerank-plain-591713902-black",
+      "stage": "screen",
+      "a": "rerank",
+      "b": "plain",
+      "seed": 591713902,
+      "color": "black"
+    },
+    {
+      "id": "screen-rerank-plain-591713903-white",
+      "stage": "screen",
+      "a": "rerank",
+      "b": "plain",
+      "seed": 591713903,
+      "color": "white"
+    },
+    {
+      "id": "safety-bridge-plain-591713801-white",
+      "stage": "safety",
+      "a": "bridge",
+      "b": "plain",
+      "seed": 591713801,
+      "color": "white"
+    },
+    {
+      "id": "screen-bridge-plain-591713909-white",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "plain",
+      "seed": 591713909,
+      "color": "white"
+    },
+    {
+      "id": "screen-bridge-rerank-591713908-black",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "rerank",
+      "seed": 591713908,
+      "color": "black"
+    },
+    {
+      "id": "screen-bridge-plain-591713908-black",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "plain",
+      "seed": 591713908,
+      "color": "black"
+    },
+    {
+      "id": "screen-bridge-plain-591713901-black",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "plain",
+      "seed": 591713901,
+      "color": "black"
+    },
+    {
+      "id": "screen-bridge-plain-591713906-black",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "plain",
+      "seed": 591713906,
+      "color": "black"
+    },
+    {
+      "id": "screen-rerank-plain-591713904-black",
+      "stage": "screen",
+      "a": "rerank",
+      "b": "plain",
+      "seed": 591713904,
+      "color": "black"
+    },
+    {
+      "id": "screen-rerank-plain-591713904-white",
+      "stage": "screen",
+      "a": "rerank",
+      "b": "plain",
+      "seed": 591713904,
+      "color": "white"
+    },
+    {
+      "id": "screen-bridge-rerank-591713912-white",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "rerank",
+      "seed": 591713912,
+      "color": "white"
+    },
+    {
+      "id": "screen-bridge-plain-591713910-black",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "plain",
+      "seed": 591713910,
+      "color": "black"
+    },
+    {
+      "id": "screen-rerank-plain-591713902-white",
+      "stage": "screen",
+      "a": "rerank",
+      "b": "plain",
+      "seed": 591713902,
+      "color": "white"
+    },
+    {
+      "id": "screen-rerank-plain-591713906-black",
+      "stage": "screen",
+      "a": "rerank",
+      "b": "plain",
+      "seed": 591713906,
+      "color": "black"
+    },
+    {
+      "id": "screen-bridge-plain-591713908-white",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "plain",
+      "seed": 591713908,
+      "color": "white"
+    },
+    {
+      "id": "screen-bridge-plain-591713907-black",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "plain",
+      "seed": 591713907,
+      "color": "black"
+    },
+    {
+      "id": "screen-rerank-plain-591713909-white",
+      "stage": "screen",
+      "a": "rerank",
+      "b": "plain",
+      "seed": 591713909,
+      "color": "white"
+    },
+    {
+      "id": "screen-bridge-plain-591713911-white",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "plain",
+      "seed": 591713911,
+      "color": "white"
+    },
+    {
+      "id": "screen-bridge-rerank-591713903-black",
+      "stage": "screen",
+      "a": "bridge",
+      "b": "rerank",
+      "seed": 591713903,
+      "color": "black"
+    },
+    {
+      "id": "screen-rerank-plain-591713901-white",
+      "stage": "screen",
+      "a": "rerank",
+      "b": "plain",
+      "seed": 591713901,
+      "color": "white"
+    },
+    {
+      "id": "safety-bridge-rerank-591713801-white",
+      "stage": "safety",
+      "a": "bridge",
+      "b": "rerank",
+      "seed": 591713801,
+      "color": "white"
+    }
+  ],
+  "resources": {
+    "maximumWorkers": 20,
+    "reserveGiB": 40,
+    "rssGateGiB": 8,
+    "placementSampleSeconds": 2
+  },
+  "rules": "Pinned in benchmarks/short_stretches/design.md; 32 roots, 2/4/6-ply reconstructed witnesses, 96 native candidate roots, <=16 extra when native candidates exist, up to 40 complete private witnesses; normal 180+2. Log all failures; a failed safety cohort prevents normal clocks.",
+  "dataGate": "Complete private certificates and a demonstrable rewind around forced depletion. Native empty/selected new roots are separate. Both controls share protocol and genuine-native-depletion emergency handling. No source/default deployment.",
+  "selection": "Complete 3 balanced 24-game cells, zero failures and 15/24 against both plain and rerank and at least 4 actual bridge games with new chosen search roots. Confirmation only.",
+  "hashes": {
+    "benchmarks/short_stretches/worker.py": "4a6fa62818c7f1bff5c913a9471d08780539e8fb0128163848f760dc6f3f44ae",
+    "benchmarks/short_stretches/register_fit.py": "5757e14e935804fac12133e198bc1c228f8450ffc10b1b4d59eb4217c5a5d25a",
+    "benchmarks/short_stretches/fit.py": "a90b5625499148b24a463f77ad747af81c7ca6b1d3f021d8fb09f2b9ecec5b91",
+    "benchmarks/short_stretches/portable_net.py": "70a74ec21c4c2b8b1a29a444370e1d2fa59822cb94e693213be010b2697a4282",
+    "benchmarks/short_stretches/register_games.py": "356332d0a22e4300f6303f074ad31683a371db252b3987d8ccc1cfd15055aeda",
+    "benchmarks/short_stretches/dispatch.py": "cae34c12a004bd87f2ecaa874dbd62d2aa62b3339f9fe46eac66d88b8695ac7c",
+    "benchmarks/short_stretches/bridge.py": "947c8cf7e69de60492872de07ee7b9d2948c8fa43c42bef34af73a7a85f4a834",
+    "benchmarks/short_stretches/games.py": "1411e65e4b450608832f720f2eedd8e21e573cb32eb999a5be299bbdc2538b2c",
+    "benchmarks/short_stretches/proposal.py": "a655dc2f82bc3e293223d78cf2d0e79fc311e2d89f83daf0b7a897cb53d0efc4",
+    "benchmarks/short_stretches/wire.py": "dc3df28da7b08d39a32c1868941bba9b7044625cf06748d0fdccea1fa252b3c9",
+    "benchmarks/short_stretches/design.md": "d686ac06f7d80208c63884af79ac11d55c075fa15435b95f5538cb13bbafe372",
+    "benchmarks/misty_bridge/adapter.py": "48658ebcca06de6ca01cd1a07667ef599e74b61b37d6262556a6a18ef7032b74",
+    "benchmarks/misty_fog_rules/repair.py": "e03e662c2889fb1cb1698bf434939c6a4e0190539cce8f5e6ce8f41b441cf9ff",
+    "benchmarks/continual_search/resources.py": "5170949181b74fc761a7790b0921b4359bdd6a5c826c7091d841c83bd5f7e334",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "a12f21af3cf37c078805480ecddc091e772288074c226f54f41b3b8a2375d747",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/belief_value/data.py": "29c91cc6d1fe788b2798f50a28368eb8ad40fb53f3b9dcfcd370a2f3d67df2f1",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "benchmarks/short_stretches/games_bounded.py": "803576b9755b364ad31de5311f10794b1dc598e7bbdd097c8d31eb35601b5657",
+    "benchmarks/short_stretches/wire_bounded.py": "1d081b9e17bf9d5525bb08dfe45b066d9cfc81369c0d9da07151ec8367b7be7e",
+    "benchmarks/short_stretches/worker_bounded.py": "6322bfc6e5cc0581254cedfef5404814fe8e69b67aaec69037fc85d2451b9b19",
+    "benchmarks/short_stretches/dispatch_bounded.py": "86f005ccf48b169e43a5144955fa390d4a2d0819175c0a37485e3868c318fca9",
+    "benchmarks/misty_deadline_contract/adapter.py": "9e7f3b708e4d79962587faae7320a3a447f47f60e596b3ac21e772d97ab371d9",
+    "benchmarks/plans/sketch5-short-stretch-games-2026-11-17-v1.json": "df2aedee15966adab0ab4561cac1fab5f214f04a4bc64382adce6e41972be572"
+  },
+  "remoteHashes": {
+    "results/sketch5-short-stretch-proposal-2026-11-17-v1/model.json": "96de16adf8bf047dee7cdbdc00d53fdcf70d7538ec2778867ccf589e006ae00e",
+    "results/sketch5-short-stretch-proposal-2026-11-17-v1/gate.json": "a78ec00c263247b97812ab26c9f091da36f91f5370a3252844b1e097cd14e3e6",
+    "results/sketch5-private-teacher-2026-11-14-v2/game-0000/white-private.json": "d29587e59a174647c5157b4bd5100a1a418260c9b4ba987b014e440281175afc",
+    "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json": "d9fab6758897448d4436acc430f48dc1781f948111c488da1cc7b81cc40aa93f"
+  },
+  "parentStudy": "sketch5-short-stretch-games-2026-11-17-v1",
+  "amendment": "Separate comparison on the historical opening-only bounded Misty controller. Its plain arm is bounded Misty v1.6, not upstream time management. V1 safety ended in five forfeits at 60+1 and stopped without normal games. Same sealed model, gating thresholds, safety clock, normal clock, root cap; absolute deadlines and native belief capacity 262144 across all three arms. Never pool V1 outcomes. Safety clock is not relaxed."
+}

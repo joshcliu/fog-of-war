@@ -1,0 +1,24 @@
+{
+  "id": "local-ordered-development-review-2026-11-13-v1",
+  "registeredAt": "2026-11-13T17:00:26.862393+00:00",
+  "runner": "benchmarks/inventory_learning/ordered_archive_review.py",
+  "output": "results/local-ordered-development-review-2026-11-13-v1",
+  "studyProtocol": "benchmarks/plans/sketch5-ordered-development-2026-11-13-v2.json",
+  "closedStatus": "results/ordered-development-final-status-20261113-v2.json",
+  "wallSeconds": 600,
+  "resources": {
+    "host": "local",
+    "threads": 1,
+    "computeSlot": true
+  },
+  "preconditions": "Exact remote supervisor absent; clean terminal and exit0; one fetch of closed authoritative outputs. Never run against live or partial files.",
+  "gate": "All closed identities, fixed split/selection, resource allocation, equal training counts and independent bootstrap arithmetic must agree. Do not reinterpret the registered development gate.",
+  "stoppingRule": "Preserve failures and source hashes; no rerun or model selection.",
+  "hashes": {
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/inventory_learning/archive_review.py": "e0c829fe54e170482fc879acc5bd536301caf9cff59910fc43ed2ba0b20f7ad4",
+    "benchmarks/inventory_learning/ordered_archive_review.py": "ab6010177674283958b4ac190e4ac009bd8db1e5b0a94267031d9d0ba0630e68",
+    "benchmarks/plans/sketch5-ordered-development-2026-11-13-v2.json": "33b67c83f28414f0fddc910a43393ffd56ac5e41049909d839066d2ff0f392cf",
+    "results/local-ordered-archive-contract-2026-11-13-v1/review.json": "8bc136770b47ce464a3e1a7f6cb2ac24fec059390facfb85dd71abad30aba71f"
+  }
+}

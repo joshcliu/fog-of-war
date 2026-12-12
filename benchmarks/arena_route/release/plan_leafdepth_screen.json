@@ -1,0 +1,31 @@
+{
+  "registeredAt": "2026-11-29",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors. Natural starts. Fresh seeds, used in no earlier study.",
+  "id": "arena-route-leaf-depth-screen-2026-11-29-v1",
+  "question": "Against submitted v10 (v10-rc19): does valuing each expanded position with a depth-2 engine search, instead of one quiescence pass, add points at the arena clock?",
+  "rationale": "The v11 screen found no setting that beats v10's own at its base, so the 60% milestone needs a new lever. On 288 recorded arena decisions the value the search gives up on the true board did not fall with search time (1 s 0.098, 4 s 0.111, 20 s 0.108, depth-8 yardstick), although games do reward longer searches (4 s against 1 s per move: 57.5% against 52.7% of 75 games each), and v10 finishes with a median 70 s unused. Every leaf value is one quiescence pass on a perfect-information board, which sees captures and checks but no quiet reply. A depth-2 search per expanded position costs about half the expansions (3,900 against 7,700 in a four-second search, no errors in 12 replayed decisions); the question is whether the better values are worth it. The decision benchmark is running beside this but its yardstick did not register the gain from search time, so games decide.",
+  "intervention": "Packaged v10-rc19 with FOW_EVAL_COMMAND='go depth 2' (the engine is asked for a depth-2 search at MultiPV 256 for each expanded position; the worker reads the last value reported for each move). Nothing else differs from the opponent.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v10-rc19",
+  "arms": {
+    "d2": {
+      "env": {
+        "FOW_EVAL_COMMAND": "go depth 2"
+      }
+    }
+  },
+  "opponent": "Release candidate v10-rc19 as uploaded by the owner (arena v10).",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v10-rc19",
+  "pairsPerArm": 100,
+  "firstSeed": 2720800001,
+  "stoppingRule": "Play all 200 games.",
+  "reading": "Points with a paired bootstrap interval; failures by side (an engine timeout would show as a candidate failure); lowest and final clocks; peak memory; expansions per search.",
+  "selection": "At 57% or more, package it (with belief repair) as the next v11 candidate and confirm from the zip; a depth-3 arm follows only if depth 2 gains. Below 50%, drop it.",
+  "limits": "The opponent is our own bot. 200 games resolve about seven points either way."
+}

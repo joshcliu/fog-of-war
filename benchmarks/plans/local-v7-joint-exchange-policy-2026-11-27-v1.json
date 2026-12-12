@@ -1,0 +1,18 @@
+{
+  "id": "local-v7-joint-exchange-policy-2026-11-27-v1",
+  "pins": {
+    "benchmarks/v7_target_structure/private_exchange_policy.py": "458ad4fe7222dd3555dac0d7adb9cc71aae11ff88da378100e60b8cd470b61d0",
+    "benchmarks/v7_target_structure/forcing_material.py": "f98af6eaccf1a34d29ae96f2f06687de1308c60cc3000107be5e1dea62b3c093",
+    "benchmarks/v7_target_structure/concealed_material.py": "b480ef7904f2b3a17885eafabec735af3a44f0e9d2eb1505f716f591a05ee524",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "benchmarks/v7_target_structure/forcing_private_parity.py": "49b814f5110329de5d3150bc89e1ead714aaf78b1a24ddc58998578bf03c514e",
+    "benchmarks/plans/local-v7-forcing-private-parity-2026-11-27-v1.json": "882ac56d59da4bf4dc82d408bea93cd1bf5e7091cdf156e6f648498de86ce4f1",
+    "results/local-v7-forcing-material-2026-11-27-v1-full-private-case-parity.json": "5753606d51842e7e07fc599cf8b31eef7c9968cb163997f571ea6d54fa9fde7d",
+    "results/local-v7-forcing-material-2026-11-27-v1-full-private-case-decisions.json": "a9ed6424972b912f83ecd0c888edccd642e0ec2498723895814dc50663146f70",
+    "benchmarks/plans/local-v7-forcing-private-case-2026-11-27-v1.json": "86b138fa79105c8ab29b510021edae91351d107e80591cc7f5594cc2acbe48dd"
+  },
+  "fixture": "Previously identified 34.Nf6 and played 34.a6 on the same independently verified 43 White belief states.",
+  "rules": "Evaluate both setups against all legal opponent replies. Use the same follow-up move whenever both sights after our setup and after their reply are identical. For every legal follow-up, take the net material change through that move less the largest immediate enemy capture or promotion anywhere. Score referee terminals through our follow-up as win/draw/loss (1000/0/-1000). For each observation pair maximize the sorted vector of branch scores from worst to best. Choose lexicographically first on exact ties. Score each starting board by the worst legal defender reply to the resulting common policy. Report all boards, group by the independently sealed single-board certificate, and compare with the played move on each identical board. No rollout frequencies or terminal game-point claims.",
+  "decision": "Diagnostic on one historical non-v7 fixture. Only pointwise dominance across all 43 boards would support preferring the fork independent of root weights under this measure. Preserve the previous four-family/four-point v7 census gate before target forks or match claims.",
+  "resources": "One single-process, small private-fixture reader. No timed game, engine search, parameter sweep or opponent training."
+}

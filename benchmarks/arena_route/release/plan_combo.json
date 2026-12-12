@@ -1,0 +1,91 @@
+{
+  "id": "arena-route-combined-candidates-2026-11-28-v1",
+  "registeredAt": "2026-11-28",
+  "question": "Against v8-rc2 at the arena clock: do the three changes that each looked mildly positive (board weights by move plausibility, a clock schedule, a narrower set of carried boards) add up to a clearly stronger bot, and which combination is best?",
+  "rationale": "Separate studies today, none conclusive alone: move-plausibility weights 62% against 57% for the base (178 and 58 games pooled over arena-route-move-plausibility v1 and v2); clock schedule +4.0 points [-5, +15] and narrow carried boards +6.1 [-5, +16] as main effects after 346 games of arena-route-grid-2026-11-28-v1 (batched expansion -3.8, wide boards -0.4, both left out here); search time at a neutral clock 43%, 53%, 58% for a quarter, one and four seconds. The grid's clock arms could nearly lose on time because belief updates were not counted (one game ended with 2.7 s); this build counts them, updates the belief on three threads (verified identical, 2.2 times faster) and keeps fewer boards as the clock runs down. The v2 plausibility study was stopped at 91 games to run this.",
+  "intervention": "Same package in every arm (release/v8-rc20). base is the release default. All other arms update the belief on three threads. Weights: L50 = prior 50% plausibility, 25% reach, 25% even, full memory; L80 = 80% plausibility, 10% reach, 10% even, memory 0.5. Clock (B): search limit (bank after the belief update - 30) / 20 seconds, at most 8, never below 1, set-up counted, solver off the tree up to 0.25 s, and at most 14,000 boards kept per second left on the clock. Narrow (N): keep at most the 256 most plausible carried boards consistent with what we have seen and the 256 likeliest others. Arms: K50 = L50+B+N, K80 = L80+B+N, LB = L50+B, LN = L50+N.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc20",
+  "arms": {
+    "base": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0"
+      }
+    },
+    "K50": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_PRIOR_LIKE": "0.5",
+        "FOW_PRIOR_REACH": "0.25",
+        "FOW_LIKE_MEMORY": "1",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_BELIEF_RATE": "14000",
+        "FOW_ROOTS_ON_CAP": "256",
+        "FOW_ROOTS_OFF_CAP": "256"
+      }
+    },
+    "K80": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_PRIOR_LIKE": "0.8",
+        "FOW_PRIOR_REACH": "0.1",
+        "FOW_LIKE_MEMORY": "0.5",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_BELIEF_RATE": "14000",
+        "FOW_ROOTS_ON_CAP": "256",
+        "FOW_ROOTS_OFF_CAP": "256"
+      }
+    },
+    "LB": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_PRIOR_LIKE": "0.5",
+        "FOW_PRIOR_REACH": "0.25",
+        "FOW_LIKE_MEMORY": "1",
+        "FOW_SEARCH_CAP": "8",
+        "FOW_CLOCK_RESERVE": "30",
+        "FOW_CLOCK_SHARE": "20",
+        "FOW_EXPAND_PAUSE_CAP": "0.25",
+        "FOW_BUDGET_FROM_START": "1",
+        "FOW_BELIEF_RATE": "14000"
+      }
+    },
+    "LN": {
+      "env": {
+        "FOW_TRUTH_SHARE": "0",
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_PRIOR_LIKE": "0.5",
+        "FOW_PRIOR_REACH": "0.25",
+        "FOW_LIKE_MEMORY": "1",
+        "FOW_ROOTS_ON_CAP": "256",
+        "FOW_ROOTS_OFF_CAP": "256"
+      }
+    }
+  },
+  "opponent": "Release candidate v8-rc2 at its submitted settings.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+  "pairsPerArm": 120,
+  "firstSeed": 2715400001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side.",
+  "stoppingRule": "Play all 1,200 games; arms interleaved by pair.",
+  "reading": "Each arm against base with a paired bootstrap interval; the four combined arms pooled against base. Also seconds per move, lowest clock, forfeits, belief-update seconds per game, material lead at plies 40 and 60, pawns lost to unseen capturers, peak memory.",
+  "selection": "The best combined arm becomes release candidate v9 if it beats base by an interval above zero or the pooled combined arms do; it is then confirmed on fresh seeds against v8-rc2 and frozen v7 and checked against an older opponent.",
+  "limits": "One opponent, itself Fogitos. 240 games an arm."
+}

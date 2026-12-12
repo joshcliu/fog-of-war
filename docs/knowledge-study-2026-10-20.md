@@ -672,3 +672,9 @@ gates, retains failed outcomes, and caps runtime at12hours. Prior game times
 project3.66hours. Criteria remain60points and paired95percent lower>50percent,
 with replication/other opponents required before any default proposal. The
 256-root suggestion remains untested and separate. Automations stay paused.
+
+Later status correction (October 28): this 100-game extension was prepared but
+never dispatched. It remained on hold when work shifted to anytime search;
+there is no 100-game result. The subsequent anytime and adaptive-time variants
+each completed separate 24-game screens. See the
+[reconciled inventory](4096-experiment-inventory-2026-10-28.md).

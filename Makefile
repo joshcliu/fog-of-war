@@ -1,6 +1,7 @@
 .DEFAULT_GOAL := help
 .NOTPARALLEL:
 PYTHON ?= .venv/bin/python
+PYTHON_VERSION ?= 3.14
 UV ?= uv
 MAKE_BIN ?= make
 COMPUTE ?= local
@@ -27,7 +28,7 @@ help:
 # share it. Only the local lock wrapper or the remote worker sets this internal flag.
 ifeq ($(FOW_COMPUTE_HELD),1)
 setup:
-	$(UV) venv --python 3.14
+	$(UV) venv --python $(PYTHON_VERSION)
 	$(UV) pip install --python $(PYTHON) -r requirements.txt
 
 test:

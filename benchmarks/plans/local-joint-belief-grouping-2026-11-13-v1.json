@@ -1,0 +1,17 @@
+{
+  "id": "local-joint-belief-grouping-2026-11-13-v1",
+  "registeredAt": "2026-11-13T02:15:18.184252+00:00",
+  "output": "results/local-joint-belief-grouping-2026-11-13-v1",
+  "hypothesis": "New evaluation cannot overlap old game families, regardless of colors, move duplication, temporal links or outcomes.",
+  "resources": {
+    "computeLock": "results/.compute-slot.lock",
+    "device": "local CPU",
+    "syntheticOnly": true
+  },
+  "stoppingRule": "All13 grouping/isolation contracts must pass before freezing new evaluation. No fitting.",
+  "hashes": {
+    "benchmarks/joint_belief/freeze.py": "6f8d97944ed2d4cfbab01eac31710683aa33c1e989390e3d070669ca739aa579",
+    "benchmarks/joint_belief/grouping_checks.py": "acdd1d93347f1333565fa05ee035e1a7fc6471124367b9ade3465c1906fc4702",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d"
+  }
+}

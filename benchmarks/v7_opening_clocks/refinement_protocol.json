@@ -1,0 +1,16 @@
+{
+  "id": "sketch5-v7-responsive-refinement-2026-11-22-v1",
+  "question": "Can the current private search policy identify which early-middle decisions deserve extra computation at 180+2, and does the resulting bot earn more points across opponents?",
+  "evidence": "Greek Gift v30 and v33 sustain long turns through moves 11–20 and approach the increment late. V7's own games have occasional expensive completed belief updates. The earlier four-second opening taper on v6 scored 25.5/50 versus 25/50 for control. Greek Gift clocks do not identify its mechanism.",
+  "intervention": "Start with frozen arena v7. Own moves 6–10, 11–15 and 16–20 each receive at most one two-second extension of the ordinary refinement loop. Both controlled arms require at least 60 seconds after measured belief and tree construction, a half-second pilot and 2.5 seconds of hard-deadline headroom. Retain the same tree, search workers and regrets. Read the root's current private strategy at 20% and 55% of the ordinary loop. Responsive spends at the first eligible observation where the highest-weight action changes or the top-two mass gap is at most .25. Otherwise spend on the last turn of the window if eligible. Scheduled spends on the third eligible calendar offset or later (turn 8, 13 or 18, deferring within the window when ineligible). No spending after turn 20. Keep ordinary settling time. A missed probe or a skipped window costs no extra time. The clock for the rest of the game is real.",
+  "arms": ["responsive","scheduled","off"],
+  "opponents": ["v4","v7"],
+  "clock": [180,2],
+  "safetyClock": [90,2],
+  "pairsPerOpponent": 25,
+  "firstSeed": 2462045000,
+  "safetySeed": 2462035000,
+  "probeSeed": 2462025000,
+  "evaluation": "Natural openings, two candidate colors for each seed against each opponent and each arm, 300 full games. All arms use the same rebuilt v7 with only the timing mode differing. Freeze both opposing engines. Alternate assignment of high RNG stream to color among seed pairs. Score within opponent and color, then stratified bootstrap shared opening seed pairs within opponent. Each game charges its actual search, updating and fallback time. Record grants, extra nominal seconds/game, probes, mismatched availability, source, actual low banks and forfeits. No pooling with earlier trials.",
+  "gate": "Run deterministic off/frozen parity checks on both colors and a native clock-controller contract. Twelve safety games cover both colors, arms and opponents. Require zero safety forfeits, no illegal or out-of-window grants, at least one grant per active arm, and at least one responsive grant at a different offset than the scheduled anchor. Stop on execution error. For an advancement require all 300 games, no forfeits on either side, responsive gain over off of at least .06 per game with positive paired 95% lower bound, positive mean gains versus off within both opposing styles, positive pooled gain versus scheduled and absolute responsive/scheduled difference in average nominal extra time at most .5 seconds per game. Record uncertainty for both contrasts. Pass requires fresh independent field confirmation before release."
+}

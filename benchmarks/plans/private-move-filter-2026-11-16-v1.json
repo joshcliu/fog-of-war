@@ -1,0 +1,23 @@
+{
+  "id": "private-move-filter-2026-11-16-v1",
+  "output": "results/local-private-move-filter-2026-11-16-v1",
+  "date": "2026-11-16",
+  "hypothesis": "Maintain a probability distribution over the last hidden opponent move. Condition on changes in private sightings and learn typical transitions from expert games. Carry forward soft piece occupancy without complete board enumeration, then use the probabilities to rank every legal action. Can history improve hidden-piece and action-risk prediction and fresh game score with policy concentration fixed?",
+  "data": "Use only the archived audited top-20 two-seat public trajectory export (manifest SHA 4b3f1b2d956f923cb01bf8efb41e1f5706a8097132af2f1f4e4f27fc6eaf1329). Keep its opening splits. Select one game per eight-ply family in deterministic SHA order of seed, group, game ID. Use up to 768 train families and 96 validation families. All eligible validation decisions at ply 12 and later, both seats, through ply 127. Reserve test split. Seal the model before validation. Use only private inputs and own actions at play time. Training targets and evaluation labels can use the audited physical board.",
+  "seed": 178160311,
+  "gameSeed": 178168201,
+  "bootstrapSeed": 178160991,
+  "trainingFamilies": 768,
+  "validationFamilies": 96,
+  "phaseEdges": [
+    16,
+    40,
+    80
+  ],
+  "floorMixture": 0.002,
+  "survivalMultiplier": 2,
+  "resources": "Local CPU compute slot. Single BLAS thread and up to four worker processes. No source uploads. Standard 180+2 clocks for whole games.",
+  "comparison": "Same trained opponent square priors (by phase) and same matrix of learned move frequencies. Compare the recurrent filter with a fresh current-view posterior from these priors at every turn. Evaluate hidden seven-class log loss and Brier score of immediate king loss averaged across legal moves; report per-game paired intervals, including the bare position prior for occupancy. Historical selected moves only used for counting teacher transitions. Controls and candidate play over all legal non-certifiably-losing moves with the exact probability spectrum of the first frozen terminal-reward checkpoint at each private decision. Candidate reorders using log(policy probability) + 2 log(P(survival)), stateless control does the same. Frozen checkpoint keeps its own ranking. Keep four-turn option selection unchanged. If a visible king is capturable in a position, the referee already ended the game.",
+  "mechanics": "Both colors. Validate nonnegative normalized probabilities, actual legal menus, visibility, castling and promotion, en passant capture victim and permission; capture square occupancy after own non-pawn loss must equal one. No hidden moves or referee state accepted by inference. Record transitions with no positive prior support. Count all failures.",
+  "gate": "Advance to full games only if no integrity failures, mean hidden-square NLL improves over independent current-view prior by >=0.02 nats and per-family mean immediate-risk Brier decreases. Then play 32 fresh reversed-color pairs against imitation and the held-out survival/value player for each of native-free terminal policy, stateless reranker and recurrent reranker (384 games). Preselect recurrent; advance to separate native screening only if >=5 percentage point gains over both controls on each opponent, paired pooled 95% lower bound >0 vs starting policy, and zero failures. No tuning, retries, test-set use or deployment from local games."
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Fogitos v4",
+  "candidate": "Misty Idle Budget + combined correctness repair + fog EP serialization repair",
+  "archive": "dist/fogitos-v4.zip",
+  "sha256": "c6ea3f31d712626d825963eb51cd5192c038769ce0aaaca3ccd384f7f07ef340",
+  "parent": "dist/fogitos-v3.zip",
+  "validationGate": "results/sketch5-fogitos-ep-repair-2026-11-05-v1/gate.json",
+  "nativeRebuilt": false,
+  "sourcePolicyParityCases": 2,
+  "bootstrapCases": 12,
+  "deploymentWins": 2,
+  "deploymentFailures": 0,
+  "arenaValidated": false,
+  "uploaded": false,
+  "collectionAudit": "results/macos-fogitos-ep-repair-collection-2026-11-05.json",
+  "limitations": "Repair validation, not an independent strength evaluation; historical artifacts remain immutable."
+}

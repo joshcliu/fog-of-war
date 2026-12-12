@@ -1,0 +1,33 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-09",
+ "id": "arena-route-v12-rc13-field-v10-2026-12-09-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc13",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v10-rc19",
+ "opponent": "release/v10-rc19: the build submitted as v10.",
+ "arms": {
+  "RC11": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc11"
+  },
+  "RC13": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc13"
+  }
+ },
+ "pairsPerArm": 100,
+ "firstSeed": 2960000001,
+ "question": "Does v12-rc13 as packaged (rc11 with FOW_LEAF_HIDE=0.06 on worker fast83) hold against this earlier build what it showed against release/v12-def, beside the rc11 zip on the same seeds?",
+ "rationale": "Written at 08:48 UTC on 2026-12-09, while the hide term's confirmation (runs/v12-h6-confirm-def) was at about 140 of 800 rows and unread, so that the rule is fixed before its result; the matches are played only if that confirmation's rule lets rc13 be packaged. The lesson is rc12's: equal on both local yardsticks, then -8.5 [-17.0, +0.0] against v11 and -2.6 [-7.1, +1.8] over five earlier builds. The reference is the rc11 zip the owner already has (release/v12-rc11, worker fast72), so the difference is the one between two files that can be uploaded.",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5. Runner: src/runner.py, 62 lanes, the three opponents one after another: v11, live v12, v10.",
+ "stoppingRule": "Play all 400 games. Stop for review on any worker failure or forfeit. Speed rule as in the day's other runs: the opponent's speed over games started in the last ten minutes under 1,100 expansions per search second on two readings in a row stops the queue until the load falls. Speed readings of the older builds are not comparable with v12's and are reported, not judged.",
+ "reading": "Per arm: points with an interval, failures, lowest and median final clock; by colour. RC13 minus RC11 on the shared pairs with its paired interval, per opponent and pooled over the three (pool_pairs.py).",
+ "selection": "rc13 is offered to the owner as the zip to upload in place of rc11 if, over the three opponents (300 pairs), RC13 minus RC11 is not below zero with a clear interval, no single opponent shows RC13 at 8 points or more below RC11 with a clear interval, and RC13 has no failure, forfeit or final clock under 10 s. It is called stronger against the earlier builds only if the pool is above zero with a clear interval. If either reason against holds, rc13 is not offered and rc11 stays the recommendation. No pair is replayed and no arm is added.",
+ "limits": "All three opponents are our own family; the arena's field is not. 100 pairs resolve about eight points."
+}

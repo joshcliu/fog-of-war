@@ -1,0 +1,14 @@
+{
+  "id": "local-v7-pivotal-private-trees-2026-11-27-v1",
+  "parent": "local-v7-fixed-opponent-plans-2026-11-27-v1",
+  "pins": {
+    "benchmarks/v7_fixed_opponent/v7_pivotal.py": "778f9df91e67245f25b6764d7e1a821f44f2ba61cb1cd8b954eea8d93aa95644",
+    "benchmarks/v7_fixed_opponent/study.py": "9718a5a340e6af38d4b76fa2a03f66c0f53a2495599d15b841748daa90688f05",
+    "benchmarks/v7_fixed_opponent/pivotal.py": "273ba66a1aaaf44341fce9a0398001febc3159da7978a240c30548910cef7de5",
+    "results/local-v7-pivotal-reply-cost-2026-11-27-v1/result.json": "58a8b44fd892edf0c4fb7bc8ea3a8644f6c999b3f2118399ecf16b4ec0daea5a",
+    "benchmarks/plans/local-v7-fixed-opponent-plans-2026-11-27-v1.json": "19860481a3baba7eb741a491d6a54e76573553272d1736cd42cb378156ce7d11",
+    "research/sampled_solver/finite.py": "5fe1eb209091aa4b9af4d7ceef8d1b0988b686261b953298573a730d767de4a0"
+  },
+  "protocol": "All 32 pre-enrolled private decisions of the frozen parent diagnostic, two prespecified UCI candidates each. Wait outside the compute lock for its final immutable result. Verify every decision and tree against the sealed parent list. Keep the saved strategy for every continuation after the first defending move. At each expanded initial opposing information set treat the fixed v7-commit projection as a full known distribution only after a query; preserve unsupported leaves. Values and comparison are from the acting side. Independently compute both full forced-action values by traversing every root. Verify each bounded decision and interval at zero, one, two, four and uncapped query budgets. An unresolved comparison would publish the prespecified original move. No timeout-based alteration of the parent. No replay outcomes or strength games in this follow-up.",
+  "gate": "At least 16 scheduled decisions with at least one expanded opposing information set, no disagreement or interval violation at any tested budget, and at least 25% fewer total queries than the exhaustive distinct-infoset comparator. Report cases with missing support, zero queries, alternatives, and certificates after four queries. These proxy distributions measure structure only. A pass earns testing with independent samples of the real target under same-cost conditions. A terminal failure of the parent stops this follow-up."
+}

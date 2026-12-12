@@ -1,0 +1,20 @@
+{
+  "id": "local-rc1-elite-attack-2026-11-19-v1",
+  "purpose": "Test whether archived leading teams create a concealed threat to the enemy king more frequently than Deadline + Reserve RC1 given the same private history and an opportunity to do so.",
+  "ranking": "results/arena-rank-rc1-paired-hidden-replies-2026-11-19.json",
+  "manifest": "data/public-top20-2026-11-13-v3/manifest.json",
+  "excludedPublicRoster": "results/local-fog-conversion-hazard-2026-11-18-v1/roster.json",
+  "workerStudy": "results/local-rc1-elite-defense-2026-11-19-v1",
+  "package": "dist/fogitos-deadline-reserve-rc1.zip",
+  "packageSha256": "a105fa03ba34c20e0fd9fa4b7e10ed48fdc1fcd636730af2133b5fa4f1267dd8",
+  "plies": [8, 31],
+  "maxExaminedGamesPerTeam": 100,
+  "sampledTurnsPerGame": 3,
+  "casesPerTeam": 5,
+  "lanes": 2,
+  "caseTimeoutSeconds": 110,
+  "workerMemoryMiB": 1536,
+  "selection": "Use teams ranked 1 through 5 in the frozen snapshot. Only public games in the verified both-top-20 cache. Exclude all games and eight-ply openings in the previous public hazard roster. Hash order games per team and three actor turns per game. Cycle among teams. One game and one opening across the entire sample. Before viewing the historical choice or result, require at least one continuing move that threatens the opposing king with every attacker hidden from it, plus at least one continuing move without a hidden threat. Censor resource failure without replacement.",
+  "endpoint": "Primary frequency of hidden pressure realized on the actual board. Report paired elite-only and RC1-only choices, per team, and unsafe RC1/elite alternatives. This enriched opportunity set is diagnostic. Native choices use only private transcripts and original own clocks. Diagnose how constrained the threatened defender's actual reply menu was without assuming policy uniformity.",
+  "followupGate": "Consider an attack-planning intervention only if at least 16 cases across three teams are scored, historicalOnly minus rc1Only is at least 4, and at least 3 distinct teams show a positive difference. Otherwise no games or strength claim from this mechanism."
+}

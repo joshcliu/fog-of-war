@@ -1,0 +1,31 @@
+{
+  "id": "private-afterstate-geometry-2026-11-16-v1",
+  "output": "results/local-private-afterstate-geometry-2026-11-16-v1",
+  "source": "data/public-top20-2026-11-13-v3/manifest.json",
+  "splitSource": "results/local-public-dynamics-corpus-2026-11-16-v1/manifest.json",
+  "families": {
+    "train": 512,
+    "validation": 96,
+    "test": 96
+  },
+  "samplingSeed": 192278513,
+  "fitSeeds": [
+    192450007,
+    192450101
+  ],
+  "matchSeed": 192702203,
+  "epochs": 6,
+  "batch": 64,
+  "learnRate": 0.002,
+  "width": 48,
+  "opponents": [
+    "reward",
+    "factored"
+  ],
+  "gamesPerMatchup": 48,
+  "hypothesis": "Predict how pieces interact on the partially observed board that each candidate move would create. Train a private full-menu policy from expert games and jointly teach it the probability of immediate king loss for every legal alternative. A shared representation of lines, blockers and last sightings can transfer tactics between different absolute positions. The experimental player needs no full-board sampler or running search engine.",
+  "cohort": "Use only cached authorized source games and existing opening-family splits. Within each split hash family and game with samplingSeed, choose one game per family then take the stated number by hash order. Use the two seats' genuine views and own actions. Exclude non-board endings from choice training (record them); require 85% of selected games usable per split. Sample one ply per four after ply 7 with the game-specific hash offset. The referee alone supplies labels for what would happen after every legal move. Do not condition sampling on who won or where danger occurred.",
+  "architecture": "A fixed partial-board transition removes the moving piece, accounts for known capture, promotion, castling and en passant and places our piece on its destination. Retain fog for all additional hypothetical sightings. From the destination and the prospective own king's square, trace eight sliding directions and eight knight offsets. Embed the first known blocker and its distance, fog before it and nearest remembered enemy along that line. Share symbol embeddings across lines. The policy and immediate-loss heads see these directed relations plus moving piece, squares, capture, promotion and phase. Train from scratch using AdamW and six fixed epochs, no model selection using held-out games. Two paired initializations. Compare projected joint, unprojected joint and projected imitation-only; identical architecture, legal menus and sampling. Joint loss is expert categorical cross entropy plus mean binary log loss on all legal counterfactuals (balanced per decision, no class weights). For action selection apply the same observed-certain-loss mask to all arms where safe options exist, and combine joint logits with log estimated survival. Both controls retain their identical move and phase inputs. Use the frozen full-menu prior as a separate historical reference; it may have seen familiar openings.",
+  "gates": "Verify hidden-board input exclusion, reflected colors, correct rule effects for special moves, projected known squares versus referee masks, all observed menus and terminal replays, portable inference against training logits. Validation and test remain separate. For both seeds on both splits the joint projected player must reduce expert log loss by at least 0.02 nats relative to the unprojected joint player, reduce mean per-decision king-risk Brier error versus that player, and reach expert top-three accuracy within 2 percentage points of projected imitation-only. Failed gates stop candidate matches. Record losses with invisible attackers and representative differences including opportunities that cost points. Diagnostic native replay results do not advance a failed candidate.",
+  "play": "If qualified, freeze first seed and run 48 fresh 180+2 games per arm per defender with balanced colors and common seeds, four arms including the historical prior. Each seat gets its private history and identical 80/14/6 rank sampling across candidate arms and prior. Verify all moves, clocks, results and at least two full externally launched official-wire games. Require zero forfeits, candidate score >=50% against both, positive gain over each control against both defenders and pooled paired 95% lower bound above zero versus the historical prior before separate registered native games. Local 4 workers for replay/matches, 4 CPU threads for learning under compute slot. Hash inputs, weights and run receipts. No tuning or rerolls."
+}

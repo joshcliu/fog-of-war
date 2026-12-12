@@ -1,0 +1,88 @@
+{
+  "id": "rc13-t2-matched-controls-20261130-v2",
+  "dispatchRevision": "Qualify real treatment command lines with both relative and absolute --out arguments. Replaces a waiting controller before any safety or strength games. The 800 required control slots still use the peer role-fixed seed pairs.",
+  "predecessor": "rc13-clock-validation-20261130-v1",
+  "peer": "candidate-t2",
+  "candidate": "v11-rc13c",
+  "packageSHA256": "2752116c4b4a05bdd596a901d40079320cb4a211aa52091cdb989429a6b3e9de",
+  "manifestSHA256": "86b34d8b15f17d9a014d27735e87fac891392062bd5f7ea25e3e201143e341a1",
+  "question": "For the same seed, candidate seat and frozen opponent, what does shifting time to the middlegame buy on each base, and what does RC13’s hidden-attack bonus buy under each clock?",
+  "arms": {
+    "R12stock": {
+      "FOW_LEAF_SILENT": "0"
+    },
+    "R13stock": {}
+  },
+  "treatments": {
+    "R12T2": {
+      "FOW_SEARCH_EARLY_TURNS": "10",
+      "FOW_SEARCH_CAP_EARLY": "3.5",
+      "FOW_SEARCH_CAP": "6",
+      "FOW_CLOCK_SHARE": "12",
+      "FOW_LEAF_SILENT": "0"
+    },
+    "T2": {
+      "FOW_SEARCH_EARLY_TURNS": "10",
+      "FOW_SEARCH_CAP_EARLY": "3.5",
+      "FOW_SEARCH_CAP": "6",
+      "FOW_CLOCK_SHARE": "12"
+    }
+  },
+  "panels": {
+    "v10-rc19": {
+      "pairs": 100,
+      "firstSeed": 2760000001,
+      "arms": [
+        "R12stock",
+        "R13stock"
+      ],
+      "peerPlanSHA256": "5ff471bd51cfb2b14e92135d5b9f36e799266070c249159cada08549fb26e74f",
+      "opponentSHA256": "66d5a0bff1896b72e1ae133add16dc5d975c4fcb5f8194386beae478d0fdf9d9",
+      "weight": 0.5
+    },
+    "v9-rc3": {
+      "pairs": 50,
+      "firstSeed": 2762000001,
+      "arms": [
+        "R12stock",
+        "R13stock"
+      ],
+      "peerPlanSHA256": "f19e490f83f3e7de8cce348acd4377d7154b6dbda1ac772b620f24ec0ecf59b2",
+      "opponentSHA256": "2087562aedde03aea2b7232d6a5176d5c13faa213bc4f23e7c61a8873efa2a56",
+      "weight": 0.25
+    },
+    "v8-rc2": {
+      "pairs": 50,
+      "firstSeed": 2764000001,
+      "arms": [
+        "R12stock",
+        "R13stock"
+      ],
+      "peerPlanSHA256": "95a31759379ccbca4ba0289075f138fbaac81841bf1728c246f5571d417543e3",
+      "opponentSHA256": "8fee449a4e142900e64a89a330d42280c55298253c64438e41ca2d2c7d7c5f61",
+      "weight": 0.25
+    }
+  },
+  "safety": {
+    "v10-rc19": {
+      "pairs": 2,
+      "firstSeed": 3795288001,
+      "arms": [
+        "R12stock",
+        "R13stock"
+      ]
+    }
+  },
+  "opponentSeedOffset": 1000000,
+  "lanes": 24,
+  "dependencyHashes": {
+    "run.py": "79b14c532d189cac648b0be65ef24d35bf5bbe3c11992db286276888f63e2103",
+    "grade.py": "06c0e785578dbc06b103343224738ce0ff4303ffea6f9b1d5a5b51bedff320b2",
+    "clock_audit.py": "2e58da11dbadd2674a2fb6c75fd5c6f80feba48a13c8a9af1404b1ba1de819d6",
+    "capacity/capacity.py": "41dc05d77931113dcf0977fc4b45f5134dd8001df7e213c2c8b9d5b5b23a36c1"
+  },
+  "design": "800 new standard-clock games supplement the other controller’s 800 T2 games. Every arm starts on the standard board at 180+2. Candidate seed firstSeed+pair, opponent firstSeed+1000000+pair in BOTH colors, matching the external runner by player role. Only controls run here. Each base uses the same castling-fixed RC13 package and native worker. RC12 settings turn off the hidden-attack leaf credit. No combining with validation scores on other seeds.",
+  "qualification": "Reconcile the exact three peer plans, package manifests, SHA256, runner, referee, arm and seed roles before taking any lanes. Wait for the earlier 2,000-game validation to complete cleanly, then let the three peer schedulers choose lanes first. Eight predeclared 45+1 safety games on separate seeds; verify both game ledgers, terminal clocks at 180+2, both seats’ private configuration and seeds. The peer runner labels opponents v7 in referee views; verify real opponent via launch plan and private checkpoint header. Retain repeated attempts and failures as audit events. Reject duplicate slots and halt the joint decision on infrastructure/provenance failures; no rerolls by this controller.",
+  "resources": "Up to 24 NUMA-local, nonoverlapping two-core/four-thread control lanes, maximum 48 lanes with the peers. Per-CPU leases, occupancy and memory checks and explicit exclusion of all three peer manifests. Preserve frozen binaries, host runners, existing queues, treatment results, and all failures. Record opponent iterations/loop s by panel and arm for a descriptive throughput comparison. Match timing is external wall clock.",
+  "decision": "Primary effects are the 50/25/25 v10/v9/v8 weighted T2-minus-stock score averaged equally over bases and RC13-minus-RC12 averaged over clocks. For either main effect use a two-sided multiplicity-adjusted 97.5% seed-paired bootstrap interval, 20000 draws, independent resampling by opponent with both colors and all arms together. A practically supported improvement needs a point estimate of at least 2 percentage points with adjusted lower bound above zero; apply symmetrically for a negative effect, otherwise unresolved. Also report per-opponent/specific-build clock effects, per-clock base effects and interaction with exploratory 95% intervals. Report points, WDL, both seats, forfeits, minimum final clock and ordinary-search opponent throughput. No release when any forfeit or minimum final candidate clock below 10s; preexisting peer selection rules remain separate. Any release claim needs fresh replication. Interpret differences cautiously if compute regimes differ."
+}

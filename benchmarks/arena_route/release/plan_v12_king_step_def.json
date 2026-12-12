@@ -1,0 +1,48 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-def",
+ "opponent": "release/v12-def: rc9 with its opening lines off, playing in the fog; an opponent of our own strength, closest of our yardsticks to the teams ranked 8 to 40 against which the live bot drops 66% of its points.",
+ "registeredAt": "2026-12-10",
+ "id": "arena-route-v12-king-step-def-2026-12-10-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-ks",
+ "arms": {
+  "R11": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0"
+   }
+  },
+  "KS1": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_KING_STEP": "1"
+   }
+  },
+  "KS2": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_KING_STEP": "2"
+   }
+  },
+  "KS4": {
+   "env": {
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_KING_STEP": "4"
+   }
+  }
+ },
+ "pairsPerArm": 50,
+ "firstSeed": 2982000001,
+ "question": "Second half of the fog-shelter design (owner's direction of about 02:50 UTC 2026-12-10). Does a floor under the king check, taken from the lines left open at our king after a move and the arena's rate of blind king losses per open line, cut the king steps onto unseen attackers and gain against a fog-bound opponent of our strength?",
+ "rationale": "Written at 03:42 UTC on 2026-12-10 before any game, while the shelter screen (plan arena-route-v12-shelter-def-2026-12-10-v1) is playing and unread. Of the games Fogitos ends by leaving its king capturable to unseen men, 68 to 77% are king moves onto the attacked square (arena v12 and v11: 0.41 and 0.44 of 0.60 and 0.58 per 100 moves; rc11 against release/v12-def: 0.36 of 0.46; Greek Gift v36 0.06 of 0.06, Foggy Fischer v19 0.19 of 0.26). Over 756 saved arena games a king move is followed at once by such an end in 0.27% of cases when the square reached has no open line, 2.1% with one, 4.7% with two, 5.8% with three; other moves 0.03, 0.6, 1.3, 3.0%. On Sketch5 (1,500 games of the late-game screen) the king-move figures are 0.23, 1.08, 3.05, 5.63%. The king check prices a move from the belief's boards alone, whose chances are 2.4 times too low against the top ten; earlier prices on the king (aversion, count, self) scaled that same belief chance and made the king leave squares the belief disliked. This floor reads only our own men: it is zero for a king that stays behind them. Worker fast88 (fast87 plus fast_eval/king_step_install.py, sha256 cc5ee7e6...f198; brain 02601d0c...09c8), package release/v12-ks (rc11's settings; zip 539fe619...c0df). FOW_KING_STEP=x: chance x*0.022*units for a king move and x*0.006*units for another move (units as in the shelter term, mean over twelve belief boards, capped at 0.5), combined with the belief chance as 1-(1-a)(1-b); the searched move is replaced when a move with a lower floor re-reads better by the usual gap of 0.02. Doses 1 (the arena's rate at face value), 2 and 4 (the rate is the average over all opponents and all positions; a risk-averse reading). The shelter term is off in every arm, so the two halves are read apart. Every arm sets FOW_TRUTH_SHARE=0 (observer only).",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5. Runner: src/runner.py, 62 lanes, started by src/queue-kingstep.sh after the shelter screen ends and an eight-game smoke of this package is clean; the speed rule applies.",
+ "stopping": "All pairs are played (400 games). The host script stops the runner if the opponent's speed over games started in the last ten minutes (at least 20) is under 1,100 expansions per search second twice in a row; that is recorded as an early stop.",
+ "reading": "In this order. (1) First moves by colour per arm (the floor acts at the root from move one; any first-move share differing by more than 10 points from R11's is reported before a score). (2) Mechanism: share of moves replaced by the step rule (kingStepRule) by ply band; king moves per 100 moves and the share of them onto an unseen attacker; games ended by leaving the king to unseen men, per arm (analysis/arena_blind_exposure.py on the games). (3) Scores as paired differences from R11 with intervals, failures, clocks, by colour. (4) Draws and game length.",
+ "decision": "As for the shelter screen: +8 or more on the 50 pairs goes to confirmation; -8 or below is closed; between, a dose whose king steps onto unseen attackers fall by a third or more against R11 is carried, together with the best shelter dose, into one combined arm of the confirmation. The confirmation (100 fresh pairs against release/v12-def, 50 against the board-told opponent) is registered when both screens are read. Nothing is packaged from a screen alone and nothing is uploaded by me.",
+ "limits": "One opponent of our own family. 50 pairs resolve about twelve points between two arms; three arms against one reference. The rates behind the floor are confounded by lost positions."
+}

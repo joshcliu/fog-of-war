@@ -1,0 +1,40 @@
+{
+ "registeredAt": "2026-12-05",
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-base5",
+ "id": "arena-route-v12-truth-lift-ceiling-what-if-2026-12-05-v1",
+ "question": "What-if, on fresh root boards against submitted v11 (rc12c): where does the score end when the belief gives the true board a hundred times its present weight, and when the search is in effect told the board? Is 70% against v11 within reach of any belief at all?",
+ "rationale": "The first what-if (plan arena-route-v12-truth-lift-what-if-2026-12-05-v1, 600 games) put the true board's weight times 3 and times 10 at 56.0% and 61.8% against 46.5% unlifted: the only effect of the v12 effort clear of zero, and short of the 70% goal. Everything built since moves the true board's log weight by 0.11 nats at most (the transformer inside the belief replay), and the search-side items are flat. What is not measured is the top of the curve: whether 70% is reached at a lift an opponent model could ever supply (times 100 is 4.6 nats), or only when the board is known, or not even then. That decides whether the goal can be met by model work in principle. An old sample on the v8-era search (true board always among 32 roots, weight times 10 and 100: 75% and 85% against v8, 14 games each) is too small and on another search to answer it.",
+ "intervention": "release/v12-base5 (worker fast60, submitted v11's settings), as in the first what-if. Every arm: FOW_POSTERIOR_ROOTS=warm and FOW_TRUTH_SHARE=0. Arm L100: FOW_TRUTH_LIFT=100. Arm LK: FOW_TRUTH_LIFT=1000000, which gives the true board nearly all of the root prior whenever the belief holds it: the search knows the board at its roots, the opponent stays in the fog. No control arm: the reading is each arm's own score against 70%, with the first what-if's L1, L3 and L10 (same package, other seeds) as the lower part of the curve. The lifted arms use information no real bot has; nothing from them can ship.",
+ "arms": {
+  "L100": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_TRUTH_LIFT": "100"
+   }
+  },
+  "LK": {
+   "env": {
+    "FOW_POSTERIOR_ROOTS": "warm",
+    "FOW_TRUTH_SHARE": "0",
+    "FOW_TRUTH_LIFT": "1000000"
+   }
+  }
+ },
+ "opponent": "Submitted v11: release candidate v11-rc12c (castling-repaired v11-rc12 settings).",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v11-rc12c",
+ "pairsPerArm": 100,
+ "firstSeed": 2790000001,
+ "stoppingRule": "Play all 400 games; arms interleaved by pair.",
+ "reading": "Per arm: points with a paired bootstrap interval, failures, clocks; from the worker's log the share of searches with the true board among the roots and its share of the root prior. The curve of score against the log of the lift from the two what-ifs together (L1, L3, L10 on seeds 2772000001+, L100 and LK here; not paired across the two).",
+ "selection": "Nothing is selected: a what-if that bounds the goal. LK below 70%: no belief, however sharp, takes this search to 70% against v11, and the goal cannot be met by model work at all. LK at 70% or more with L100 below 65%: 70% needs the true board at well over a hundred times its present weight (more than 4.6 nats), against 0.11 nats for the best model measured; the goal is closed as out of reach of model work. L100 at 65% or more: report the lift at which the curve crosses 70% and what a model would need per opponent move to supply it.",
+ "limits": "200 games an arm resolve about seven points either way; no paired control. A single factor on the true board is cleaner than any model: a real model also moves the other boards and acts on the whole belief, not only on the root draw. The lift acts only while the belief still holds the true board. The opponent is our own previous build. The host is shared; both bots of a game share a lane."
+}

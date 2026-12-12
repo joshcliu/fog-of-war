@@ -1,0 +1,9 @@
+{
+  "id": "rollout-root-calibration-2026-11-16-v1",
+  "output": "results/local-rollout-root-calibration-2026-11-16-v1",
+  "parent": "benchmarks/plans/belief-policy-rollouts-2026-11-16-v1.json",
+  "purpose": "Separate two uncertainties before investing in the next playing architecture: are bad return estimates caused by sampling the wrong physical board or by simulating weak/mismatched continuation policies?",
+  "intervention": "Retrospective oracle diagnostic only: repeat the sealed 60-origin rollout experiment with identical candidate moves, count, defender policies, private actor history, cold modeled opposing memory, horizon and coupled RNG. Substitute the actual starting board for every sampled root; discard pre-root repetitions in both arms. Report simulated terminal-return Brier against actual matched game outcomes and points of the policy that chooses by those returns, paired by origin. No access to true board in playing code or matches.",
+  "prediction": "Separately score the actual first defending reply in each completed nonterminal branch using a cold private defender initialized at the actual root versus its actual private history. Replay only the visible effects of the candidate move before predicting. Report full legal-menu log loss, uniform log loss and top-one agreement for frozen prior, and top-one agreement for direct and factored policies. Terminal outcomes and reply names only score previously computed predictions. Report family means per defender, including little/no change. No selecting runs, playing promotion or extra seeds.",
+  "budget": "Same fixed models and original seeds as the sealed simulation. Local up to four CPU workers under single lease. Archive per-origin/candidate predictions; physical diagnostic files are isolated from playable source."
+}

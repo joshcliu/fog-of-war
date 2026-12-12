@@ -1,0 +1,33 @@
+{
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "registeredAt": "2026-12-08",
+ "id": "arena-route-v12-rc12-field-v8-2026-12-08-v1",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc12",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+ "opponent": "release/v8-rc2: the build submitted as v8.",
+ "arms": {
+  "RC11": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc11"
+  },
+  "RC12": {
+   "env": {},
+   "package": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc12"
+  }
+ },
+ "pairsPerArm": 50,
+ "firstSeed": 2948000001,
+ "question": "The owner asked (about 23:28 UTC on 2026-12-08) what v12-rc12 scores against v12, v11, v10 and the older builds. It has only met v12 with the opening lines off. What does each of the two hand-over zips score against this earlier build, on the same seeds?",
+ "rationale": "Written at 23:29 UTC on 2026-12-08 before any game. The two zips the owner chooses between are played as packaged: RC11 = release/v12-rc11 (dist/fogitos-v12-rc11.zip, worker fast72) and RC12 = release/v12-rc12 (dist/fogitos-v12-rc12.zip, worker fast83 with Greek Gift's root recipe as defaults). Unlike today's other studies the reference is the rc11 zip itself, not release/v12-mr2, so the difference is the one between the two files that can be uploaded.",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5. Runner: src/runner.py, 62 lanes, the five opponents one after another (src/queue-rc12-field.sh): live v12, v11, v10, v9, v8.",
+ "stoppingRule": "Play all 200 games. Stop for review on any worker failure or forfeit. Speed rule as in the day's other runs: the opponent's speed over games started in the last ten minutes under 1,100 expansions per search second on two readings in a row stops the queue until the load falls. Speed readings of the older builds are not comparable with v12's and are reported, not judged.",
+ "reading": "Per arm: points with an interval, failures, lowest and median final clock. RC12 minus RC11 on the shared pairs with its paired interval, per opponent and pooled over the five opponents (pool_pairs.py).",
+ "selection": "Information for the owner's choice between the two zips; nothing is packaged from it. Reported as a reason against rc12: RC12 below RC11 by 8 points or more with an interval clear of zero against any one opponent, or below with a clear interval in the pool, or any failure, forfeit or final clock under 10 s of RC12. Reported as a reason for rc12: the pool above zero with a clear interval. Otherwise: equal against the earlier builds too.",
+ "limits": "All five opponents are our own family; the arena's field is not. 100 pairs resolve about eight points, 50 pairs about eleven. rc9's 76% against v11 came largely from opening lines that both zips here have switched off, so neither is expected to repeat it."
+}

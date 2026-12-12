@@ -1,0 +1,77 @@
+{
+  "id": "rc20-survivor-mass-20261202-v1",
+  "base": "v11-rc12c",
+  "baseSHA256": "e52e9c333c926f580224cb5f3aeebc6c40a16fb3120261575af5eca85b5497ad",
+  "opponentHashes": {
+    "v10-rc19": "66d5a0bff1896b72e1ae133add16dc5d975c4fcb5f8194386beae478d0fdf9d9"
+  },
+  "lanes": 16,
+  "opponentSeedOffset": 1000000,
+  "arms": {
+    "candidate": {},
+    "stock": {}
+  },
+  "question": "Does conserving each sampled board\u2019s weight across its surviving carried histories improve terminal points against submitted v10 versus the concurrent stock RC12c control?",
+  "change": "Deploy the exact feature-off by default native binary from the independently locked held-out decision study. Only the challenger launcher selects FOW_CONSERVE_SURVIVOR_MASS=1. When any on-path cap cuts a weighted-hybrid roster, divide a previously selected board\u2019s weight by its number of surviving positive actual-history carried copies. Fresh replacements and other mixture terms remain on their exact production paths.",
+  "diagnostics": "Require the independent 24-case incidence decision and the integrity-complete 16-history behavior qualification. Upload the locked pure source and native binary into the new Linux package. Check the production partial/full-eviction toy, feature-off parity on six stock decisions, and the extracted ZIP as either color before safety. Count existing weighted on-path cap opportunities per color during 45+1 safety. These counts are exposure, not guaranteed partial duplicate loss; direct mass activation is measured in the independent fork study.",
+  "safetyRule": "Count and stop on infrastructure, receipt, clock or forfeit failure; drain active games, never reroll. Same 180+2 clock, standard position, color reversal and role-fixed streams within each stage. 45+1 separate safety. Idle leased lanes only, four logical CPUs per lane and 8 GiB limit per game.",
+  "gate": "On 200 games per arm require at least 110/200 candidate points and matched gain >=0.03 over ordinary RC12c. After an eligible screen only, run 400 fresh games per arm without changes. Require strictly more than 60%, a two-sided paired lower 95% bound above 50%, and positive matched gain versus stock. Report whether the lower bound clears 60%.",
+  "safety": {
+    "v10-rc19": {
+      "pairs": 4,
+      "firstSeed": 4191000001,
+      "arms": [
+        "candidate",
+        "stock"
+      ]
+    }
+  },
+  "screen": {
+    "v10-rc19": {
+      "pairs": 100,
+      "firstSeed": 4194000001,
+      "arms": [
+        "candidate",
+        "stock"
+      ]
+    }
+  },
+  "confirmation": {
+    "v10-rc19": {
+      "pairs": 200,
+      "firstSeed": 4197000001,
+      "arms": [
+        "candidate",
+        "stock"
+      ]
+    }
+  },
+  "transfer": {},
+  "dependencySHA256": {
+    "runs/rc13-clock-validation-20261130-v1/run.py": "79b14c532d189cac648b0be65ef24d35bf5bbe3c11992db286276888f63e2103",
+    "runs/rc13-clock-validation-20261130-v1/capacity/capacity.py": "41dc05d77931113dcf0977fc4b45f5134dd8001df7e213c2c8b9d5b5b23a36c1",
+    "runs/rc13-clock-validation-20261130-v1/grade.py": "06c0e785578dbc06b103343224738ce0ff4303ffea6f9b1d5a5b51bedff320b2",
+    "runs/rc13-clock-validation-20261130-v1/clock_audit.py": "2e58da11dbadd2674a2fb6c75fd5c6f80feba48a13c8a9af1404b1ba1de819d6",
+    "runs/rc13-castling-leaf-repair-20261130-v1/lane_tools/field.py": "80a41197a99ae47f9d392f669c3bcf8358ee298f9f240fac6b985bff207789e2",
+    "runs/rc13-castling-leaf-repair-20261130-v1/lane_tools/trap_study.py": "a1b4199a3d33ff805a92e1988ca2106fe28f5220c18fdf9b5e2e45556ffed9ab",
+    "runs/rc12c-overnight-belief-20261201-v1/overnight.py": "77e81665eb4ef6ee3fbb084161e51b6218f73081d22e80810a89708377b51379",
+    "runs/rc12c-overnight-belief-20261201-v1/diagnostics.py": "e5ded4ed15abf638359c04b046ba9999b9c22b45941df03c794f5141c107c9c0",
+    "runs/rc12c-overnight-belief-20261201-v1/archived_recaptures.py": "5d8b0678d07375868552e8142643f21ad87928d8bef1af023556722c1c31d90d",
+    "runs/rc12c-overnight-belief-20261201-v1/score.py": "872bac2c414543d2bfc3e0bfc3aaef66089588696da1bfdc47fbeb8296ebb862",
+    "src/zip_check.py": "d973b8ced23bf7ba453352de4a1713e5aa516a0ed877910bd25a020a2a5857fd",
+    "runs/rc13-castling-leaf-repair-20261130-v1/parity.py": "086b1e6a7b243825a38fd19b798fa6d56e8537086ffff8e3f8f9860d5ce4ec9b",
+    "runs/rc17-private-reply-20261201-v2/estimate.py": "ba4ce8883bda72aad65ac0c55cd4b4bcede3e0d156d72de473c9576dac9fbe61",
+    "runs/rc20-mass-conservation-private-20261201-v1/report.py": "59e1de3f9bfdd2af90b46955aec8276fda39a85b05c83d662160e33bec37bf91",
+    "runs/rc20-mass-conservation-private-20261201-v1/install.py": "d0acca42acedee9bf8202e5ae43a1e1e3fb2591a2a87f016185bf34b97a18ca8",
+    "runs/rc20-mass-conservation-private-20261201-v1/conserve.hpp": "3f509878d4fa12948883d2dc13bdd6324603d73ab1336cfbc39ba41a348b0e2a",
+    "runs/rc20-mass-conservation-private-20261201-v1/fixture.cpp": "1d5c795b8a491a763f1c8cbc5dd15f7a4d929f07d1b92875ab9c0793d4b3a36f",
+    "runs/rc20-mass-conservation-private-20261201-v1/protocol.json": "fc87ad4b0fdfaf3484e0a7b986e236bc066186e54ac7cebc35fdd4e471536778",
+    "runs/rc18-quiet-frontier-20261202-v1/build.py": "be4fba7d3c88d864f6f82d37948e9a3a73d2b98d4ed16cc69a1491ebdf3f3acd"
+  },
+  "candidate": "v11-rc20",
+  "flag": "FOW_CONSERVE_SURVIVOR_MASS",
+  "rationale": "A board whose last carried copy is removed already receives its full weight as a newly sampled root; a partially retained board can survive with a small fraction. The independent first-stage calculation moved a median 3.01% of complete group probability on seven representative cap-active turns.",
+  "schedule": "Sixteen leased four-logical-CPU lanes at most. No displacement or release of RC18 or other owned lanes. Interleave matched candidate and stock games with fixed per-role seeds in both colors. No extension, reroll, strength transfer, upload, or promotion.",
+  "prerequisite": "rc20-mass-conservation-private-20261201-v1",
+  "pureWorkerSHA256": "06890e5430a24d71cc4ae3565db9c2f26c8115a0dcae6ccf6a2f3011e8f40eb9"
+}

@@ -9,6 +9,20 @@ using namespace obscuro;
 namespace {
 // Explicit, offline diagnostics. Never enabled by the arena protocol or launcher.
 int probe(const std::string& kind,const std::string& engine,const Options* options=nullptr) {
+    if(kind=="overflow-replay"){
+        // Private observation and own-action stream. No opponent moves or true boards.
+        std::string line;
+        if(!std::getline(std::cin,line)||(line!="white"&&line!="black"))throw std::runtime_error("Expected replay side");
+        Pool pool(line=="white",options->capacity);
+        pool.overflow_seed=options->seed;pool.overflow_sample=options->overflow_sample;
+        while(std::getline(std::cin,line)){
+            if(line.rfind("move ",0)==0){move_pool(pool,line.substr(5));continue;}
+            observe_pool(pool,line);
+            Metrics m;m.set("positions",pool.states.size());m.set("overflowUpdates",pool.overflow_updates);
+            std::cout<<m.json()<<std::endl;
+        }
+        return 0;
+    }
     if(kind=="opponent-policy"){
         std::string line;
         while(std::getline(std::cin,line)){
@@ -193,9 +207,11 @@ int main(int argc,char** argv) {
                 auto mode=arg();if(mode!="reference"&&mode!="research")throw std::runtime_error("Mode must be reference or research");
                 options.adaptive=mode=="research";
             }
+            else if(flag=="--paper-v2")options.paper_v2=true;
             else if(flag=="--seconds")options.seconds=std::stod(arg());
             else if(flag=="--worlds")options.worlds=size_t(integer(arg()));
             else if(flag=="--capacity")options.capacity=size_t(integer(arg()));
+            else if(flag=="--overflow-sample")options.overflow_sample=size_t(integer(arg()));
             else if(flag=="--seed")options.seed=uint64_t(integer(arg()));
             else if(flag=="--rounds"){options.rounds=int(integer(arg()));if(options.rounds<1)throw std::runtime_error("rounds must be positive");}
             else if(flag=="--retained-worlds")options.retained=size_t(integer(arg()));
@@ -222,7 +238,8 @@ int main(int argc,char** argv) {
             else if(flag=="--backend"){if(arg()!="native")throw std::runtime_error("C++ executable only supports native backend");}
             else if(flag=="--help"){
                 std::cout<<"Native Obscuro reconstruction\n"
-                    <<"--mode reference|research --seconds 1 --worlds 256 --capacity 1000000\n"
+                    <<"--mode reference|research [--paper-v2] --seconds 1 --worlds 256 --capacity 1000000\n"
+                    <<"Reference overflow: --overflow-sample N (disabled by default)\n"
                     <<"--seed 1 --serial --rounds N --engine PATH --metrics PATH --diagnostics\n"
                     <<"Research: --retained-worlds 4096 --recovery-checkpoints 0|1|2\n"
                     <<"Experimental: --king-roots --king-retention --risk-guard FRACTION --queen-probe-opening\n"
@@ -238,6 +255,9 @@ int main(int argc,char** argv) {
            !std::isfinite(options.continuation_risk_cap)||options.continuation_risk_cap>1||options.continuation_risk_cap< -1||
            !std::isfinite(options.fog_blend)||options.fog_blend<0||options.fog_blend>.25)
             throw std::runtime_error("Invalid budget or count");
+        if(options.paper_v2&&options.adaptive)throw std::runtime_error("--paper-v2 requires reference mode");
+        if(options.overflow_sample && (options.adaptive||options.overflow_sample>options.capacity))
+            throw std::runtime_error("--overflow-sample requires reference mode and a count at most capacity");
         if(options.queen_probe_opening&&options.opening_d4)
             throw std::runtime_error("Conflicting White opening experiments");
         if(!diagnostic.empty())return probe(diagnostic,options.engine,&options);

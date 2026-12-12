@@ -1,0 +1,282 @@
+{
+  "id": "local-v7-concealed-two-move-sequences-2026-11-27-v1",
+  "output": "results/local-v7-concealed-two-move-sequences-2026-11-27-v1",
+  "pins": {
+    "benchmarks/v7_target_structure/concealed_sequences.py": "d2340291ec45a4f9123c4fcecc142cbebd776953fd8cbc8002fc5bc54c597520",
+    "results/local-v7-observation-equivalent-attacks-2026-11-27-v1/recorded-defenses.json": "5f19d983c57aa8435343e4d9620c08b9aa39bf8abbf915e20d7e774ba5ab9829",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/protocol.json": "13bffc145f4c7465bbef2a7a462738611a2be836f65d321d2de5b4c61c87243a",
+    "vendor/mit-starter/referee.py": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400001-ordinary-black/replay.json.gz": "c7e22cdfee5c24c0fee01d1bf3b87414e3973e550f9517686ad25d16203c24c8",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400001-ordinary-black/spec.json": "56d5e8fb3e1aa962fd4149567c602e0a6ee2747a510a732a82f04dfa377a7c2a",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400001-ordinary-white/replay.json.gz": "15289ae1ff4fc5b1d26a08c016703bed03ba9ec95845bea7af257392d07905b5",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400001-ordinary-white/spec.json": "0b296e015b20599a34c3c3c805e000d6e188857479ab18183999cb91e7322fbe",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400002-ordinary-black/replay.json.gz": "5ded517130cfd70fcece2949c1b9943d1eaca32a10c414efb107d8a4ee6cd5e1",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400002-ordinary-black/spec.json": "1ede021656a221856a74b5e9319f868d0391d2864ac40acfaba0bbb86b3e58c3",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400002-ordinary-white/replay.json.gz": "3215d0bed1021ce508f30c2793270907a0767bc82f3abcb0cbc61837fb112927",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400002-ordinary-white/spec.json": "0a27bd3890c86e31e1319a19ac0226c96012dc2f1598abbb94fd56ea7fc673b8",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400003-ordinary-black/replay.json.gz": "69c8ce918493a5e819fb064108fda29ff59a80ee7c43d28f45c92c019111f525",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400003-ordinary-black/spec.json": "5817cfacf4be5304b58e38a755aba3b6c6b2f344dda8721a140b1fe9372264e6",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400003-ordinary-white/replay.json.gz": "d99820ebfb1be8a4e6c74da173c64cf28c4de6c18dfc01748c417ab42c6a0f0e",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400003-ordinary-white/spec.json": "9cc72e8ee662c0f28df4f94c54a697fa4411113aa253bb340cae8998d9224ffb",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400004-ordinary-black/replay.json.gz": "42515a1f3e40c08b933bfc968a380d81b4c55f9d78fd73ffd449da9edd2b8bec",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400004-ordinary-black/spec.json": "78f56ef9344d8a96d9c4daa6a0be471bcc53913511e9039e60fc7df7c7eaa2cc",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400004-ordinary-white/replay.json.gz": "59e98ea3d14ad310650fb06768208b0fb185d09ad40b7f6054f7b11eb5a5e567",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400004-ordinary-white/spec.json": "3c23daee6a9b01a700cce6153479911c8e7dd54d1460f601b9d165b819ed1d1b",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400005-ordinary-black/replay.json.gz": "fe82da8d0df6fd75e3fbe89789957b8790b69d590f5786078141433ce4d27986",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400005-ordinary-black/spec.json": "ddd6e48f8478c9a798a618e90e522ea34463d59f27f996a44462ad80d9ab6f87",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400005-ordinary-white/replay.json.gz": "bf3f3d152c3d96a304da768976f9169a569455bfdaa0a4c794e4616d291b2bcd",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400005-ordinary-white/spec.json": "0f0c1d026df7b2c16eeca3699cfd3c4ee0d72a826bda18d0653cb38af80f29ff",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400006-ordinary-black/replay.json.gz": "d34d46ed4140aba3b03271628db37b1fef2da9146e88a8137b9e12a2b7618bb4",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400006-ordinary-black/spec.json": "20c8a8d61ffdd42af4bc9934dd6188974f03fa1f547601902ce2b0fa880e3e66",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400006-ordinary-white/replay.json.gz": "ec3d6f44d59319c2f720619b7204db56fd9236476b2c070492c4fabb69a358c3",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400006-ordinary-white/spec.json": "01fdd2fb9c82264039d477c9128ecf9b1cf92a974d1e90548378e17059759182",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400007-ordinary-black/replay.json.gz": "dbb4c058aeed3253370b4c700a3b44bd364a62819b999e77d6848a5da233e7e0",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400007-ordinary-black/spec.json": "89f5948584b268f2ecfd03a0023bd3f645b05e5d78dc4d1d56f56cd6d57538d2",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400007-ordinary-white/replay.json.gz": "c856c6b82a0cd92eea042b69e5a2c7a5af900e8cfc45ef028932529cafa688ca",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400007-ordinary-white/spec.json": "2b41fec0416ef3876851756f49116a8bb205a5ea2a895e821f560f612fd184e8",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400008-ordinary-black/replay.json.gz": "114edb14e090c55a7938c1948ae42d7ec0ff400c38deb0a239a0856675e0e0ba",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400008-ordinary-black/spec.json": "4ffb1a47ce3fe87e52cce66860bdbf1185c435aac3ba4f477009e82d1dfe48c4",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400008-ordinary-white/replay.json.gz": "4913173b86de2a14e024c5e64db39f1c04e2930d1cec7e15bc8307e9e47c795e",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400008-ordinary-white/spec.json": "b755725219ff978d0671eabbcf3dc01ff2ec9fca027b4a82be33a5a09e2754f0",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400009-ordinary-black/replay.json.gz": "0907544e11262f44805a873ae881ed8b0615c5d0307c3ff7e146ff39d300d155",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400009-ordinary-black/spec.json": "cb79d97c37ea96a91e50466601523fb74e8eae2ab29fe678cd5575d5497ada83",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400009-ordinary-white/replay.json.gz": "b9873b06a7cbf07a2593b71e788db37ef7e4ae14c9ca95bbb77327ec8affe60b",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400009-ordinary-white/spec.json": "765694cbe939c23def7d686a4fd06748c25750572357f844a8969dd35af2980b",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400010-ordinary-black/replay.json.gz": "3042f88aec7953cd969917271c79f569a6818f49dfb03b1bb32c3c1a4973f5f3",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400010-ordinary-black/spec.json": "88410ec694ab84bbaff9e930f0d6ef0b3b92be6a0348abac5db95803d83b45b5",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400010-ordinary-white/replay.json.gz": "c6548f2ad9ce534f5db5749515ed9b6b9f700d7e470ea7afdcf8e911cac57496",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400010-ordinary-white/spec.json": "359043886b5a52774d01dfe5f17ea884c1e6eea4aeeafde40b06c3c0b32fdb3e",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400011-ordinary-black/replay.json.gz": "12e2ad0aab1018242dbdd9637f5257d88dfaa88fdb554d3fb56f157fe8c30dba",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400011-ordinary-black/spec.json": "cc146488a17d3a79f83ee521c7d9c72d486a05c13ecdd1c209912accb080d0f1",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400011-ordinary-white/replay.json.gz": "6f7976c2db5b66163e6b144f4a9e3523a7c16816e1291e71eb97da13dfeb8f62",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400011-ordinary-white/spec.json": "0f0df0baf4c081ebf7f037b2960422a489f5826b4d25f6f56f4fc060063a3874",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400012-ordinary-black/replay.json.gz": "ee67e9083d01bad73792b18677b94c1e628024669d734ac1090e70b9ca67674d",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400012-ordinary-black/spec.json": "e0974fd5d918777b85754f3f15d98099aa952e0f87e11acf7e74b9e412d83162",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400012-ordinary-white/replay.json.gz": "6034773417732fa2519ac6534b85d172de99c4495b8951136d0b7f74d00aceea",
+    "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400012-ordinary-white/spec.json": "72d6d8ab5585e9547875a4f8332f41fb93cfe1cf5f8d8f6430b20b71e5d0fa03"
+  },
+  "cases": [
+    {
+      "id": "v7-3200400001-ordinary-black",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400001-ordinary-black/replay.json.gz",
+      "seat": "black",
+      "prefix": 4,
+      "previousPoints": 0,
+      "singleStepPlies": []
+    },
+    {
+      "id": "v7-3200400001-ordinary-white",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400001-ordinary-white/replay.json.gz",
+      "seat": "white",
+      "prefix": 4,
+      "previousPoints": 0.5,
+      "singleStepPlies": []
+    },
+    {
+      "id": "v7-3200400002-ordinary-black",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400002-ordinary-black/replay.json.gz",
+      "seat": "black",
+      "prefix": 4,
+      "previousPoints": 0,
+      "singleStepPlies": []
+    },
+    {
+      "id": "v7-3200400002-ordinary-white",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400002-ordinary-white/replay.json.gz",
+      "seat": "white",
+      "prefix": 4,
+      "previousPoints": 0,
+      "singleStepPlies": []
+    },
+    {
+      "id": "v7-3200400003-ordinary-black",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400003-ordinary-black/replay.json.gz",
+      "seat": "black",
+      "prefix": 4,
+      "previousPoints": 1,
+      "singleStepPlies": [
+        74
+      ]
+    },
+    {
+      "id": "v7-3200400003-ordinary-white",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400003-ordinary-white/replay.json.gz",
+      "seat": "white",
+      "prefix": 4,
+      "previousPoints": 0,
+      "singleStepPlies": []
+    },
+    {
+      "id": "v7-3200400004-ordinary-black",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400004-ordinary-black/replay.json.gz",
+      "seat": "black",
+      "prefix": 4,
+      "previousPoints": 0.5,
+      "singleStepPlies": [
+        108,
+        110,
+        112,
+        114,
+        118,
+        120,
+        122,
+        124
+      ]
+    },
+    {
+      "id": "v7-3200400004-ordinary-white",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400004-ordinary-white/replay.json.gz",
+      "seat": "white",
+      "prefix": 4,
+      "previousPoints": 0,
+      "singleStepPlies": []
+    },
+    {
+      "id": "v7-3200400005-ordinary-black",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400005-ordinary-black/replay.json.gz",
+      "seat": "black",
+      "prefix": 4,
+      "previousPoints": 0,
+      "singleStepPlies": []
+    },
+    {
+      "id": "v7-3200400005-ordinary-white",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400005-ordinary-white/replay.json.gz",
+      "seat": "white",
+      "prefix": 4,
+      "previousPoints": 1,
+      "singleStepPlies": [
+        63,
+        67,
+        69
+      ]
+    },
+    {
+      "id": "v7-3200400006-ordinary-black",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400006-ordinary-black/replay.json.gz",
+      "seat": "black",
+      "prefix": 4,
+      "previousPoints": 0,
+      "singleStepPlies": [
+        48
+      ]
+    },
+    {
+      "id": "v7-3200400006-ordinary-white",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400006-ordinary-white/replay.json.gz",
+      "seat": "white",
+      "prefix": 4,
+      "previousPoints": 1,
+      "singleStepPlies": []
+    },
+    {
+      "id": "v7-3200400007-ordinary-black",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400007-ordinary-black/replay.json.gz",
+      "seat": "black",
+      "prefix": 4,
+      "previousPoints": 0.5,
+      "singleStepPlies": []
+    },
+    {
+      "id": "v7-3200400007-ordinary-white",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400007-ordinary-white/replay.json.gz",
+      "seat": "white",
+      "prefix": 4,
+      "previousPoints": 1,
+      "singleStepPlies": []
+    },
+    {
+      "id": "v7-3200400008-ordinary-black",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400008-ordinary-black/replay.json.gz",
+      "seat": "black",
+      "prefix": 4,
+      "previousPoints": 0.5,
+      "singleStepPlies": []
+    },
+    {
+      "id": "v7-3200400008-ordinary-white",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400008-ordinary-white/replay.json.gz",
+      "seat": "white",
+      "prefix": 4,
+      "previousPoints": 0.5,
+      "singleStepPlies": [
+        65,
+        67
+      ]
+    },
+    {
+      "id": "v7-3200400009-ordinary-black",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400009-ordinary-black/replay.json.gz",
+      "seat": "black",
+      "prefix": 4,
+      "previousPoints": 0,
+      "singleStepPlies": []
+    },
+    {
+      "id": "v7-3200400009-ordinary-white",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400009-ordinary-white/replay.json.gz",
+      "seat": "white",
+      "prefix": 4,
+      "previousPoints": 1,
+      "singleStepPlies": [
+        107
+      ]
+    },
+    {
+      "id": "v7-3200400010-ordinary-black",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400010-ordinary-black/replay.json.gz",
+      "seat": "black",
+      "prefix": 4,
+      "previousPoints": 1,
+      "singleStepPlies": []
+    },
+    {
+      "id": "v7-3200400010-ordinary-white",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400010-ordinary-white/replay.json.gz",
+      "seat": "white",
+      "prefix": 4,
+      "previousPoints": 1,
+      "singleStepPlies": []
+    },
+    {
+      "id": "v7-3200400011-ordinary-black",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400011-ordinary-black/replay.json.gz",
+      "seat": "black",
+      "prefix": 4,
+      "previousPoints": 0,
+      "singleStepPlies": [
+        62
+      ]
+    },
+    {
+      "id": "v7-3200400011-ordinary-white",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400011-ordinary-white/replay.json.gz",
+      "seat": "white",
+      "prefix": 4,
+      "previousPoints": 0,
+      "singleStepPlies": []
+    },
+    {
+      "id": "v7-3200400012-ordinary-black",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400012-ordinary-black/replay.json.gz",
+      "seat": "black",
+      "prefix": 4,
+      "previousPoints": 1,
+      "singleStepPlies": [
+        86,
+        88,
+        128
+      ]
+    },
+    {
+      "id": "v7-3200400012-ordinary-white",
+      "source": "results/sketch5-v7-obscuro-response-field-2026-11-23-v1/match/v7-3200400012-ordinary-white/replay.json.gz",
+      "seat": "white",
+      "prefix": 4,
+      "previousPoints": 0.5,
+      "singleStepPlies": []
+    }
+  ],
+  "design": "Retrospective census on the full previous single-move audit corpus, in the designated challenger seat after its assigned opening. At each prefix with two recorded future defender moves and four available plies, change the first challenger move, then enumerate all legal second moves. The defender must have precisely its recorded private observation after each of the first three half-moves, including the view after its own intervening move, and the same legal action set at each actual decision. Require a live game at all three intermediate states, checking threefold history, 50-move rule and king status. Keep both recorded defender replies fixed. Identify immediate king-capturable wins after the second reply. Exclude windows with a previous one-step win at either attacker decision or an actual king win already reached by four plies. Count all legal sequences in eligible windows, origin and game counts, original outcomes and additional maximum points beyond the original one-step audit on these recorded paths. Report examples where the first setup is necessary. Both our actions can use hindsight in this upper bound. Timed rivals can vary their response even on identical sights.",
+  "gate": "Require four additional attainable game points across previously unsaved losing or drawing paths, beyond the single-step oracle, to pursue an exclusively concealed two-turn attack policy. Otherwise pursue plans allowing deliberate visible changes in the defender\u2019s reply. No playing-strength claim or additional game batch. Separate local compute lock, no engine processes or new matches."
+}

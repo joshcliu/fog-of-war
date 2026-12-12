@@ -1,0 +1,34 @@
+{
+ "registeredAt": "2026-12-05",
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc3",
+ "id": "arena-route-v12-rc3-check-v10-2026-12-05-v1",
+ "question": "Is v12-rc3 at least as good as submitted v11 against v10?",
+ "rationale": "The line screen against v11 (runs/v12-lines-screen-v11, 320 games): as Black line e (1...c5, 2...e6, 3...exd5, 4...Qa5) won 50 of 80 games within 16 plies and scored 73.8%; as White line a3 (2.c3, 3.Qa4) won 17 of 40 at once and scored 73.8%, line q (2.Qd2, 3.Qe3, 4.c4, 5.cxd5) 22 of 40 and 70.0%; lines b, a4 and d scored 62.5%, 56.2% and 44.3% and are left out by the screen's rule. release/v12-rc3 is submitted v11's worker, engine and model files with the wrapper playing a3 or q (half each) as White and e as Black; after the screen, line e stops after 1...c5 when no white pawn was seen on d4 (in the 23 screen games White opened otherwise, the two scripted moves were followed by 28%). A gain against our own previous build has before now failed to carry to other opponents; each older version is played by the candidate and by v11's settings on the same seeds.",
+ "intervention": "release/v12-rc3. Arm RC: as packaged (FOW_OPENING_LINES=1 on top of v11's settings). Arm V11: the same package with FOW_OPENING_LINES=0, which is submitted v11's behaviour on the same worker.",
+ "arms": {
+  "RC": {
+   "env": {}
+  },
+  "V11": {
+   "env": {
+    "FOW_OPENING_LINES": "0"
+   }
+  }
+ },
+ "opponent": "Submitted v10 (v10-rc19).",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v10-rc19",
+ "pairsPerArm": 100,
+ "firstSeed": 2800000001,
+ "stoppingRule": "Play all 400 games; arms interleaved by pair.",
+ "reading": "Per arm: points with a paired bootstrap interval, W-D-L, failures, clocks; RC minus V11 on shared seeds. analysis/lines_report.py: games won at once (king capture within 16 plies), the score of the other games, by colour and line.",
+ "selection": "The goal's bar: RC not below V11. Read as: the paired difference RC minus V11 is zero or above, or negative by less than its own resolution with an interval that includes zero and a point estimate no worse than -3 points; a difference below -3 points fails the check.",
+ "limits": "200 games an arm resolve about seven points either way; a small loss against one old version cannot be told from none. The lines were chosen against v11 itself, so this score says how well they work against our own family, not in the arena: there Farsight wins about a fifth of its games with such lines. With FOW_OPENING_LINES=0 the package plays as submitted v11."
+}

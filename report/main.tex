@@ -1,0 +1,255 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,geometry,booktabs,tabularx,xcolor,graphicx,tikz,fancyhdr,hyperref}
+\usetikzlibrary{arrows.meta}
+\geometry{left=1.03in,right=1.03in,top=.85in,bottom=.82in,headheight=15pt,headsep=15pt}
+\definecolor{pine}{HTML}{155B55}
+\definecolor{ink}{HTML}{172B30}
+\definecolor{muted}{HTML}{41565B}
+\definecolor{mist}{HTML}{DEE9E6}
+\hypersetup{colorlinks=true,linkcolor=pine,urlcolor=pine,citecolor=pine,pdftitle={Space, Information, and Time in Fog of War Chess},pdfauthor={Team Fogitos}}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textcolor{muted}{MIT 6.7980\quad Topics in Multiagent Learning}}\fancyhead[R]{\small\textcolor{muted}{Team Fogitos}}\fancyfoot[L]{\footnotesize\textcolor{muted}{December 2026}}\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em plus .08em minus .05em}
+\setlength{\emergencystretch}{1.5em}\raggedbottom
+\newcommand{\version}[2]{\par\medskip\noindent{\large\bfseries\color{pine}v#1\quad #2}\par\nobreak}
+\newcommand{\figcap}[2]{\par\smallskip{\small\textbf{#1.} #2\par}}
+\newcommand{\chapterhead}[1]{\section{#1}\vspace{-.25em}}
+\begin{document}
+{\small\sffamily\color{pine} Joshua Liu / Andrew Wen}\par
+\vspace{.45em}
+{\fontsize{28}{32}\selectfont\bfseries Space, Information, and Time\\in Fog of War Chess\par}
+\bigskip
+{\small\textbf{Abstract.} In Fog of War chess, advancing a piece can reveal an enemy position while keeping the piece's own destination hidden. We built Fogitos to study how to use space and information under a tournament clock. Across fifteen versions, we found that a move could leave the opponent with thousands of plausible boards and still do little to improve our chances. Concealment paid off in a prepared queen attack where the defender had to choose a reply before it could see the threat. In matched games, reusing lines of play that remained possible after a new observation helped more than increasing the number of boards we searched at the start of a turn. Extra thinking time also helped when it let us explore replies we would otherwise miss. These results suggest that the value of information depends on who can act on it and when.\par}
+
+\chapterhead{What can a move buy under fog?}
+Fog of War chess starts from the familiar chess position, so both players know where every piece begins. After each move, each player sees its own pieces and the squares they can move to. Several different opponent moves can leave exactly the same view. This uncertainty matters most around the king. A player can legally leave its king under attack, and the \href{https://www.mit.edu/~6.7980/fow/?tab=rules}{course referee} awards the game as soon as the side to move can capture the opposing king.
+
+We cared about taking space because moving one piece can change what another piece sees. A pawn push can open a diagonal for a bishop still on its starting square, revealing a target several ranks away. The defender gets a different view of that same move. If it sees our bishop in time, it can move the target or defend it. We wanted to find moves that told us where to attack while giving the opponent as little warning as possible.
+
+Time mattered because we had to make sense of each sighting while our clock was running. Each player started with three minutes and earned two seconds per move. We could spend time now exploring several replies and reuse that work if one occurred. Or we could wait for the next sighting, when there might be fewer positions to examine. Which choice paid depended on how much of the current search would still matter next turn.
+
+We tested the idea of hidden development from one position as Black. Our usual bot preferred moving a pawn to e6 (\textbf{\ldots e6}). A version that rewarded staying out of sight developed a knight to f6 (\textbf{\ldots Nf6}). We replayed both choices and counted how many complete boards each player could still reconcile with everything it had seen.
+
+\begin{center}
+\begin{tabular}{lrr}\toprule
+Black's choice & Boards possible for White & Boards possible for Black\\\midrule
+\ldots e6 \ (replayed alternative) & 12 & 22\\
+\ldots Nf6 \ (actually played) & 4,199 & 12\\\bottomrule
+\end{tabular}
+\end{center}
+\figcap{Table 1}{Boards consistent with each player's private history after Black's move. Only the knight move was played in the original game.}
+
+The knight narrowed our possibilities to 12 and left White with 4,199. White still won. A defender with one good reply across thousands of boards can have an easier choice than a defender facing two boards that require opposite replies. We wanted to know which of those situations our bot was creating.
+
+\clearpage
+\chapterhead{What Fogitos computes on a turn}
+The referee knows the full board. Fogitos receives a private view of the board and a clock prompt, and it works out which moves it can play. A hidden rook can take our king even when our last observation showed no danger. Our early versions used B.\ Liou's \href{https://github.com/brianhliou/misty}{Misty}, an open implementation inspired by Zhang and Sandholm's \href{https://arxiv.org/abs/2506.01242}{Obscuro}. For v5 we reconstructed the search from their paper. In both engines, several complete positions can explain everything the bot has seen, and it must choose one move to play across all of them.
+
+We call the collection of possible boards our \emph{belief}. After an unseen opponent move, we can try legal opponent moves from each board we retained, then discard any successor that disagrees with our new view. If too many survive, we keep a sample. Sampling can discard the real position. A few turns later, every retained board might contradict a new sighting. An \emph{empty belief} means our reconstruction has run out of explanations for a real game that is still in progress.
+
+\begin{center}
+\begin{tikzpicture}[font=\small, line width=.7pt, >=Stealth,
+box/.style={draw=pine!65,fill=mist!60,rounded corners=2pt,align=center,text width=3.45cm,minimum height=1.1cm,inner sep=4pt}]
+\node[box] (pool) at (0,0) {\textbf{Update the belief}\\Keep boards that fit};
+\node[box] (roots) at (4.6,0) {\textbf{Choose roots}\\Select boards to search};
+\node[box] (tree) at (9.2,0) {\textbf{Search and play}\\Choose a move across roots};
+\draw[->] (pool)--(roots); \draw[->] (roots)--(tree);
+\node[align=center,text=ink] (obs) at (0,1.95) {Previous belief and\\new private observation};
+\draw[->] (obs)--(pool);
+\node[align=center,text=ink] (old) at (9.2,1.95) {Surviving branches\\of the previous search};
+\draw[->,dashed,pine] (old)--(tree);
+\end{tikzpicture}
+\end{center}
+\figcap{Figure 1}{Two kinds of memory enter at different stages. Both v5 and v14 updated the belief from prior observations. V5 also reused search along compatible branches (dashed arrow). V14 rebuilt the tree from its new roots.}
+
+A \emph{root} is a complete hypothetical position from which we explore future moves. At the edge of the search tree, \href{https://stockfishchess.org/}{Stockfish} evaluates a concrete position. The solver combines those values under one constraint. Whenever two histories give the player to move the same private observations and remembered actions, the solver must assign that player the same distribution over moves. Those histories form an \emph{information set}. For example, a defender can use different replies to a rook on e1 and a rook on f1 only if its observations distinguish those cases. As the solver revisits an information set, it estimates how much better each action would have done against the current opponent strategy. It accumulates these differences, called regrets, and uses them to revise its next distribution over moves.
+
+\textbf{How we compared versions.} Each v-number identifies an arena submission. A release candidate (RC) is a particular experimental build. A player earns one point for a win, half a point for a draw, and zero for a loss or forfeit. Most controlled matches ran on the Sketch5 Linux server against a frozen opponent whose package and settings stayed fixed. In matched studies each variant played the same seeds in both colors. Paired 95\% intervals, where available, resample whole seed blocks. Different seeds can still produce the same opening. A replay fork starts both alternatives from the same recorded decision and lets the games diverge. In replay analyses we used the referee board afterward to see what happened. The bot making the decision had only its private history.
+
+\clearpage
+\chapterhead{Keeping a consistent view of the game}
+\version{1}{A first test of reasoning from possible boards}
+Our first arena upload, on October 19, was the course's random starter. It completed both validation games, lost both, and stayed inactive. Our first research player scored each move across up to 256 possible boards and penalized moves that allowed an immediate king capture. It won 37 of 40 local games against our heuristic that used only the visible board. Even in that favorable matchup, its belief was empty on 20.4\% of its turns. That frequency pushed us to examine what the updater was doing when the bot had to move.
+
+\version{2}{Spend idle time catching up to the current observation}
+An updater can have zero boards ready for two reasons. It may still be working through possible replies, or it may have finished and rejected every one. V2 addressed the unfinished case. Our Misty-based \emph{Idle Budget} build continued the update during our turn while reserving one second for search. It retained up to 262,144 boards, searched from 32 roots, and kept a completed move ready for the deadline. It scored 19/24 against our earlier Linux Adaptive bot and 15/24 against an earlier Misty build that ran its solver throughout the game. The arena validated v2. We held it back from active play while checking the solver itself.
+
+\version{3}{Keep what the solver learned on a previous visit}
+When the solver revisited an information set, it could reinitialize the statistics it had accumulated there. We changed it to initialize each set once, corrected the weight given to the probability that the opponent's strategy reached it, and recorded our own castling in our private history. The combined repair had won 12 of 18 games against Idle Budget at packaging. V3 became our first active entrant and scored 79.5 points in 150 audited arena games (46.5/75 as White, 33/75 as Black). Against Czechmate, our bishop took a rook on a1. We were up a rook and a pawn when our process exited.
+
+
+\version{4}{Match the referee's en-passant rule}
+The Czechmate error log said that two positions in the same information set listed different legal moves. We reproduced that exception for both colors while converting hypothetical boards to a format used by search. Under orthodox rules, a pinned pawn may be unable to capture en passant because moving it exposes the king. The conversion could then omit the en-passant right. The fog referee permits that capture, so our conversion could erase a legal move. We preserved the right and added diagnostics. The log identifies the exception, but it contains too little information to identify the sampled boards that caused it.
+
+We also shortened a tactical safety check. That change scored 16.5/24 against the repaired build it came from. Against five frozen opponents, the full package scored from 12/24 against Resolve to 16/24 against Linux Adaptive. With the rules aligned, we could ask how much of the previous turn's calculation was still useful when the next observation arrived.
+
+\clearpage
+\chapterhead{Carrying search across turns}
+\version{5}{Keep the continuations we already paid for}
+Suppose we spend time analyzing two possible replies and the opponent's next move rules out one. The surviving branch already contains replies, evaluations and strategy updates that cost us time. Our Obscuro reconstruction could keep that branch, its accumulated regrets and the previous search value. It enumerated compatible boards up to four million, then sampled 262,144 at overflow. To measure the effect of reusing search and the effect of starting on more boards, we crossed carry on/off with root targets of 32 and 256. All four configurations kept updating their beliefs and played the same 25 seeds in both colors against frozen v4. Submitted v5 used carry and the 256 target.
+
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Target roots & Fresh search & Carried search & Carry gain\\\midrule
+32 & 24.0/50 & 38.5/50 & +29 percentage points\\
+256 & 23.5/50 & 40.5/50 & +34 percentage points\\\bottomrule
+\end{tabular}
+\end{center}
+\figcap{Table 2}{Game points against v4, including all seven candidate forfeits. Carry gained an average of 31.5 percentage points (paired 95\% interval +19 to +44). Raising the root target gained 1.5 percentage points ($-8.5$ to $+11.5$).}
+
+The root target governed replenishment. Retained roots could take the total higher. On turns with at least 256 compatible boards, even the 32-target carry configuration searched a median of 269 actual roots. Carry therefore changed both the depth of earlier analysis available to the solver and the number of continuations it could use.
+
+One pair shows where the two searches parted company. After \textbf{1.d4 c6 2.e4 d5}, both 256-target players had nine roots matching White's private history. The carried tree also retained four histories indistinguishable to the opponent. Reusing the earlier analysis, Fogitos chose \textbf{3.e5} and won. With fresh search, it chose \textbf{3.exd5} and lost. Later play also differed. We can trace the change of move to this decision, but the 200-game comparison is what tells us how often carrying search paid off.
+
+\version{6}{Keep a reserve and answer before the deadline}
+All seven forfeits in Table~2 followed a belief overflow. We tried to salvage games in which the sampled boards later contradicted a sighting or a long update threatened to run out the clock. At compression, v6 saved the next 262,144 boards as a reserve. If the active set emptied, it could replay the intervening private history from the reserve. A separate supervisor could send a legal standby move before the deadline while preserving unfinished work.
+
+We replayed eleven positions from earlier forfeits and continued each game with both versions. V5 forfeited all eleven again. V6 finished all eleven and scored 3.5 points. Only one of the four contradiction cases rebuilt the belief successfully, and that game was a loss. In 50 fresh games v6 scored 27 points against v5 with zero v6 forfeits. We also played both versions against three earlier bots (Misty v4, Adaptive, and Auxiliary Recovery), with 24 games per opponent. V6 initially led v5 by 54/72 to 43/72. A fresh repeat finished 51/72 to 51.5/72. We had a more reliable tournament player. The size of its playing advantage across opponents remained uncertain.
+
+\clearpage
+\chapterhead{Which hidden boards deserve search?}
+\version{7}{Give rare king threats a place in the root sample}
+Even a complete belief could leave our king exposed. In one v6 game as Black against Adaptive, a white rook took our knight on d5. Our e6-pawn could take the rook, but moving it would open the e-file toward our king on e8. White's second rook had been sitting unseen on e1 since ply 13. Fogitos still had 178.5 seconds and all 237 boards consistent with its observations. After 744 solver iterations, it assigned the recapture probability one.
+
+\begin{center}
+\begin{tikzpicture}[x=.45cm,y=.45cm,font=\sffamily\scriptsize]
+\foreach \i in {0,...,7}{\foreach \j in {0,...,7}{\pgfmathtruncatemacro{\parity}{mod(\i+\j,2)}\ifnum\parity=0\fill[mist] (\i,\j) rectangle +(1,1);\else\fill[black!3] (\i,\j) rectangle +(1,1);\fi}}
+\foreach \i/\f in {0/a,1/b,2/c,3/d,4/e,5/f,6/g,7/h}{\node[below] at (\i+.5,0) {\f};}
+\foreach \j in {1,...,8}{\node[left] at (0,\j-.5) {\j};}
+\draw[pine,dashed,thick] (4.5,1)--(4.5,7.2);
+\draw[-{Stealth[length=3mm]},thick,black!80] (4.35,5.36)--(3.55,4.62);
+\foreach \xx/\yy/\s in {4.5/7.5/K,4.5/5.5/P}{\node[circle,fill=ink,text=white,minimum size=.40cm,inner sep=0pt] at (\xx,\yy) {\s};}
+\foreach \xx/\yy in {4.5/.5,3.5/4.5}{\node[circle,draw=pine,fill=white,text=ink,minimum size=.40cm,inner sep=0pt] at (\xx,\yy) {R};}
+\node[anchor=west,text width=6.8cm,align=left,font=\small] at (9.0,5.5) {\textbf{Visible to Black}\\White's rook on d5 could be taken by the e6-pawn.};
+\node[anchor=west,text width=6.8cm,align=left,font=\small] at (9.0,2.2) {\textbf{Revealed by the replay}\\A second rook had stayed on e1 since ply 13. Moving the pawn opened the entire e-file.};
+\end{tikzpicture}
+\end{center}
+\figcap{Figure 2}{Black's choice before \ldots exd5. The arrow is the pawn's recapture. The dashed line is the file it would open. The diagram uses the referee's replay and shows only the four pieces involved.}
+
+Reconstructing Black's private history showed that three of the 237 boards contained the fatal reply. Every other legal move, including \textbf{\ldots e5}, survived one more turn on all 237. The three boards established that the trap was possible. To decide whether to take the rook, Black needed a harder estimate. How much more likely was White to offer the rook on d5 when another rook was waiting on e1? White could see our pawn on e6, but its own view hid our king. The replay leaves White's intent open.
+
+V7 tested whether a small sample could cover more of those concrete replies. A learned model first gave plausible boards more weight in a sample of 32 roots. Then we could replace up to four redundant boards while preserving every enemy king square and immediate king-capturing reply already represented. Across 16 draws at each of 99 held-out positions with a real threat after an invisible move, coverage of the exact reply rose from 94.09\% to 97.40\%. Coverage of our own losing moves barely changed (98.30\% to 98.32\%). An existing root often already warned against the same move for another reason. Against v6 on matched starts, tactical sampling scored 14/24 and ordinary sampling 13.5/24. In a fresh match the tactical build scored 113/200 against v6 (103 wins, 20 draws, 77 losses). We adopted it as v7, seven points below our registered target.
+
+We also tested the other side of the opening question in Table~1. Could we force a defender to spend time distinguishing our possible moves? From each of 19 positions we tried two moves. Only the hidden alternative left the defender's visible board unchanged. In all 19 cases it also left the defender with more compatible boards, by a median factor of 13.07. Rewarding hidden mobility in full games scored 61.5/96 across four opponents, compared with ordinary v7's 72.5/96 on the same starts. A more selective rule acted only when it predicted pressure on the defender's belief. It scored 70/96 to the control's 65/96 in a fresh comparison (paired gain +5.2 percentage points, 95\% interval $-3.6$ to $+13.5$). We could make a move harder to identify. The game scores gave us less reason to believe we had made it harder to answer.
+
+\clearpage
+\chapterhead{Making the clock productive}
+\version{8}{Give expansion workers access to the tree}
+A search can update its strategy many times and still miss a reply if nobody adds that reply to the tree. We found a concrete instance in v7. Across 1,511 one-second searches, the median was only 66 expanded positions. The thread updating the strategy repeatedly acquired the shared tree lock while the workers responsible for adding continuations waited. V8 gave those workers priority and asked Stockfish to value every legal move from a board in one request. Expansion rose to roughly 3,000 positions per search. On the same paired starts against v7, two packaged candidates earned 271.5/400 and 270/400. We submitted the second because it also cut measured peak memory from 2,364 to 1,794 MiB.
+
+\version{9}{Spend more time when search can use it}
+With expansion working, we revisited the clock. V9 tested moves against the new observation before constructing their full successor boards, ran belief updates in parallel, limited the number of carried roots, and charged setup time to the turn. It also weighted histories partly by how plausible earlier opponent moves looked to the engine. With those choices fixed, we varied only the search window against v8. One second earned 174.5/300, three seconds earned 199/300, and a clock-dependent window of up to eight seconds earned 211/300. The released v9 scored 273/400 against v8 in a separate match.
+
+\begin{center}
+\begin{tikzpicture}[x=.175cm,y=.68cm,font=\small]
+\draw[black!25] (0,-.22)--(0,3.42);
+\foreach \x in {-15,0,15,30,45}{\draw[black!15] (\x,-.35)--(\x,3.32);\node[below] at (\x,-.36) {\x};}
+\foreach \yy/\lo/\av/\hi/\lab in {3/19/31.5/44/{v5 carry on vs.\ off},2/-8.5/1.5/11.5/{v5 target 256 vs.\ 32},1/4.8/12.2/19.5/{v9 adaptive vs.\ 1 second},0/-2.8/4/11/{v9 adaptive vs.\ 3 seconds}}{
+\node[anchor=east] at (-16,\yy) {\lab};
+\draw[pine,line width=1.1pt] (\lo,\yy)--(\hi,\yy);
+\draw[pine] (\lo,\yy-.09)--(\lo,\yy+.09) (\hi,\yy-.09)--(\hi,\yy+.09);
+\fill[pine] (\av,\yy) circle[radius=2.2pt];}
+\end{tikzpicture}
+\end{center}
+\figcap{Figure 3}{Change in game score in percentage points. Dots give paired estimates and bars give 95\% intervals. The v5 settings played v4, and the v9 settings played v8. Zero means both settings earned the same score against their common opponent.}
+
+Earlier, on a slower search, spending extra time in the opening had bought us very little. On v6, four seconds of opening refinement tapering to one by turn 21 earned 25.5/50, compared with 25/50 under the ordinary clock. Capping belief updates in the same study saved time but sometimes forced a standby move before inference caught up. The two capped variants made 237 such moves in 100 games. On v9, adaptive time beat one second by 12.2 percentage points (Figure~3). Its advantage over three seconds was smaller and uncertain. Extra time helped once the solver could explore replies with it. These studies leave the best ceiling open.
+
+\version{10}{Weight the histories that led to each board}
+V9 used the engine as a judge of plausible play. V10 asked whether actual opponent choices could improve that judgment. We fitted a move table on 716,859 arena positions and used it to weight the histories leading to each board. Each turn we kept the carried search and supplemented it with up to 128 boards, taking the 96 heaviest and sampling the rest by weight. The solver's prior mixed engine plausibility (30\%), the previous strategy's probability of reaching a board (15\%), learned weight (35\%), and uniform weight (20\%). The uniform share kept weight on boards even when the model assigned little probability to the move that reached them. These hybrid settings scored 128.5/200 against v9 in the selection study. Several settings changed together, so the match measures their combined effect.
+
+\clearpage
+\chapterhead{Belief repair and prepared opening attacks}
+\version{11}{Restore play after a contradiction}
+Better weights still left a hard failure. Once every retained board contradicted a sighting, v10 could spend the rest of the game playing standby moves. V11 tried an approximate repair. It made the visible squares agree with the new observation and moved displaced enemy pieces into the fog. That restored boards the solver could use, at the cost of admitting some with no legal path through the full observed history. To improve the weights before exhaustion, it also evaluated the opponent's possible moves on the 2,000 heaviest boards. We submitted RC12c with a castling-evaluation fix and the hidden-attack bonus switched off.
+
+In a separate test, adding half a second to every move on a related build scored 49.5\% head-to-head against its ordinary clock. Against v10, stock RC12c earned 404.5/768 (52.7\%, paired 95\% interval 49.9--55.5\%). A candidate changing only White earned 403.5/768 on the same schedule. We had repaired a failure, but neither build reached our 60\% target against v10.
+
+\version{12}{Design a threat around what the defender has seen}
+We returned to the knight experiment with a sharper question. Could we hide an attack until the defender had to answer it? We built short conditional opening lines against v11. As Black, our most productive line began \textbf{1.d4 c5 2.d5 e6 3.e4 exd5}. After \textbf{4.exd5}, our queen could go to a5. White's d-pawn had vacated d2, opening the diagonal from a5 to the king on e1. White could not see the queen on a5. In one recorded game v11 played its bishop to e2, leaving that diagonal open and losing on the spot. Frozen v11 entered this branch in 113 games. We won all 113 by king capture within 16 plies (eight full moves). Across both colors, RC9 scored 304.5/400 against v11 (281 wins, 47 draws, 72 losses, zero forfeits), including 211 wins within those first 16 plies.
+
+Black also had a blind spot (Figure~4). When White recaptured with \textbf{4.Qxd5}, Black saw exactly what it saw after \textbf{4.exd5}, so our script still sent the queen to a5. This time White had a queen on d5 that could interpose on d2. One opponent did exactly that. Black took the blocking queen and White recaptured with its bishop. Both kings survived. Against that opponent, the queen-recapture branch scored 34.6\% in 13 games.
+
+\begin{center}
+\begin{tikzpicture}[x=.44cm,y=.44cm,font=\sffamily\scriptsize]
+\foreach \offset/\panel/\heading in {0/1/{Pawn recaptures},10/2/{Black's view in both cases},20/3/{Queen recaptures}}{
+  \begin{scope}[shift={(\offset,0)}]
+  \node[font=\small\bfseries] at (4,8.7) {\heading};
+  \ifnum\panel=2
+    \fill[muted!57] (0,0) rectangle (8,8);
+    \foreach \x/\y in {2/3,7/3,0/4,1/4,2/4,5/4,6/4,7/4,0/5,1/5,2/5,3/5,5/5,6/5,7/5,0/6,1/6,2/6,3/6,4/6,5/6,6/6,7/6,0/7,1/7,2/7,3/7,4/7,5/7,6/7,7/7}
+      {\fill[white] (\x,\y) rectangle +(1,1);}
+  \else
+    \foreach \x in {0,...,7}{\foreach \y in {0,...,7}{
+      \ifodd\numexpr\x+\y\relax\else\fill[mist] (\x,\y) rectangle +(1,1);\fi}}
+  \fi
+  \draw[black!25,line width=.2pt,xstep=.44cm,ystep=.44cm] (0,0) grid (8,8);
+  \foreach \x/\f in {0/a,1/b,2/c,3/d,4/e,5/f,6/g,7/h} {\node[below] at (\x+.5,0) {\f};}
+  \foreach \y in {1,...,8}{\node[left] at (0,\y-.5) {\y};}
+  \foreach \x/\y/\p in {2/4/P,0/6/P,1/6/P,3/6/P,5/6/P,6/6/P,7/6/P,0/7/R,1/7/N,2/7/B,3/7/Q,4/7/K,5/7/B,6/7/N,7/7/R}
+    {\node[circle,fill=ink,text=white,minimum size=.33cm,inner sep=0pt] at (\x+.5,\y+.5) {\p};}
+  \ifnum\panel=2\else
+    \foreach \x/\y/\p in {0/0/R,1/0/N,2/0/B,4/0/K,5/0/B,6/0/N,7/0/R,0/1/P,1/1/P,2/1/P,5/1/P,6/1/P,7/1/P}
+      {\node[circle,draw=ink,fill=white,minimum size=.33cm,inner sep=0pt] at (\x+.5,\y+.5) {\p};}
+    \ifnum\panel=1
+      \node at (3.5,.5) [circle,draw=ink,fill=white,minimum size=.33cm,inner sep=0pt] {Q};
+      \node at (3.5,4.5) [circle,draw=ink,fill=white,minimum size=.33cm,inner sep=0pt] {P};
+    \else
+      \node at (3.5,4.5) [circle,draw=ink,fill=white,minimum size=.33cm,inner sep=0pt] {Q};
+      \node at (4.5,3.5) [circle,draw=ink,fill=white,minimum size=.33cm,inner sep=0pt] {P};
+    \fi
+  \fi
+  \draw[pine,line width=1pt] (3,4) rectangle (4,5);
+  \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+\figcap{Figure 4}{The two ways White recaptured on d5 (outlined). The outer panels show the referee boards. In the middle panel, gray squares were hidden from Black. Black received the same private observations through move four in both games.}
+
+\clearpage
+\chapterhead{When to leave a prepared line}
+We also faced the mirror-image problem as White. An earlier candidate had lost all 30 White games against a script that played \textbf{\ldots d5, \ldots c6, \ldots Qa5}. RC9 developed its bishop to d2 before the queen arrived, then captured the queen on a5. It won all 30 White starts. Our test opponent followed its script even after the bishop covered a5. With colors reversed against its unscripted White side, we scored 41.7\% in 30 games.
+
+\version{13}{Return control to search when the script costs too much}
+The arena supplied the practical limit on opening preparation. In v12's first 45 White games there, its line never produced a king capture within 16 plies. V13 (RC10) returned White's opening to search, kept Black's line, and discouraged repetition when search saw an alternative of comparable value. We compared three builds against the same RC9-derived opponent with its scripts disabled. V12 earned 90/200, v13 earned 105.5/200, and a build with both scripts removed earned 101/200. Threefold draws fell from 54 for v12 to 40 for v13. V13's paired gain over v12 was 7.7 percentage points (95\% interval $-1.0$ to $+16.5$). The study's arena-based selection rule favored removing both scripts. We chose to retain the Black line because of how much it earned when an opponent entered it.
+
+\chapterhead{Starting again from the current belief}
+\version{14}{Rebuild search from 128 fresh, weighted boards}
+Why revisit carry after v5? Greek Gift's course presentation suggested that better board weights might make a fresh search worthwhile. RC17 kept the observation history but rebuilt the tree from up to 128 new roots each turn, half drawn uniformly and half by belief weight (Figure~1). We also fitted a leaf evaluator to outcomes from about 40,000 of our games and 737 arena games. The fit let the same engine advantage imply different winning chances early and late.
+
+The solver could also ask how a strategy would fare if its belief weights were too optimistic. Let $J$ index the opponent's possible information sets at the root. For a proposed strategy, let $v_J$ be its continuation value and $p_J$ the prior probability of that set. An adversary in the solver chooses new probabilities $q_J$ to minimize
+\[
+ {\textstyle\sum_J} q_J v_J + \lambda {\textstyle\sum_J} q_J\log(q_J/p_J).
+\]
+The first term is our expected value under the new weights. The second penalizes departure from our prior using Kullback--Leibler (KL) divergence with $\lambda=0.15$. For example, if one set contains a hidden defender that refutes our capture, increasing its weight makes the capture look worse. The penalty limits how far the solver can push that weight cheaply.
+
+V14 earned 114/200 against v13 (57.0\%, reported 95\% interval 51.0--62.7\%). White scored 74.5/100, all from \textbf{1.d4 c5}, and Black 39.5/100. A separate study held fresh roots fixed and varied KL. On 167 complete color pairs, KL gained 6.6 percentage points (descriptive interval $-1.0$ to $+14.1$). We stopped after seeing interim scores, with 671/800 games complete. The combined system won this matchup. The contributions of KL and fresh sampling remain uncertain.
+
+\clearpage
+\chapterhead{What the arena revealed about our search}
+\version{15}{Teach the evaluator about sight and undefended pieces}
+V15 (RC18) changed v14's learned leaf value to account for what each player could see and which pieces could be taken without adequate compensation. It scored 346/600 against v14 on fresh seeds (330 wins, 32 draws, 238 losses, 57.7\%, reported 95\% interval 53.9--61.5\%). White scored 62.7\% and Black 52.7\%. Against a different RC9-derived opponent with opening lines disabled, v14 earned 48.7\% and v15 earned 48.3\% in 150 games each.
+
+V14's first 22 arena games and v15's first 40 came against different fields. We restored v14 on December 11. The match against v14 had established a head-to-head gain, but the other opponent and the early arena games gave us little evidence that it carried over.
+
+A later replay audit let us investigate a recurring loss. Had v15 missed a hidden defender, or had it considered the recapture and taken the piece anyway? We reconstructed the bot's decisions in all 14 games in our December 11 snapshot where both teams ranked in the top 20. We gave the bot its recorded views, moves, and clocks, then checked its search against the opponent's actual reply. Of 118 captures, 45 were answered immediately by a piece whose original square Fogitos could not see. The reconstructed search had expanded the actual reply in all 45 cases. Five exchanges cost us at least two points of material. Across three reconstructions of each, the bot repeated the arena capture nine times. The original arena seeds and private search trees remain unknown.
+
+Two of those cases explain why this distinction matters. Against Foggy Fischer, a bishop on f1 could recapture on c4. In three reconstructions, only one or two of our 128 starting boards contained that reply, with less than 0.3\% of the search weight in total. In a different game against the same team, a rook on a8 could recapture on a5. This time the reply appeared in 16 to 22 of the 128 boards and carried 18--24\% of the weight. Fogitos explored the recapture and still played the arena move in all three runs of each case. Raising the weight of a rare defender might change the first decision. In the second, we would also want to examine what the solver expected to gain on boards where the capture worked.
+
+\chapterhead{What the fifteen versions taught us}
+The knight on f6 made our move difficult to identify. The queen on a5 made it costly to overlook one particular square. That difference points to a better test of concealment. From the same position and clocks, play out two moves of similar estimated value. After one, the same defense works across plausible boards. After the other, the defender has to guess between different replies. Give each player only its own observations and compare the final scores across opponents.
+
+The same reasoning applies to our own clock. Carry let v5 reuse a reply it had already explored. Giving workers access to the tree let v8 explore replies that v7 missed. For the final bot, we would hold its 128 selected boards, their weights, evaluator and clocks fixed, then vary whether matching branches recover their old search. That would measure what an earlier second of calculation is worth once we know which boards survived.
+
+\clearpage
+\section*{Contributions}
+\texttt{[todo]}
+
+\section*{AI Assistance}
+OpenAI Codex proposed hypotheses and helped design experiments around private information and clock use. It wrote and revised bot components, match runners, replay reconstruction and analysis scripts. It helped schedule self-play and matches, organize arena replays, match seeds and colors, audit duplicates and forfeits, and recompute scores. It assisted with game analysis, interpretation, and example selection. Codex wrote the first draft from our outline and research records, revised the prose and technical explanations, prepared the figures and tables, and compiled the report.
+
+Codex checked the opening diagrams against the course referee. We follow the course's requested \href{https://iclr.cc/Conferences/2027/AIPolicyForAuthors}{ICLR AI-disclosure categories}.
+% Author review: confirm individual checks and any additional AI use, including translation or formal reasoning.
+\end{document}

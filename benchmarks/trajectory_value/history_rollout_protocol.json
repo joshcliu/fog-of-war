@@ -1,0 +1,12 @@
+{
+  "name": "Private-history search distillation as the forward model for exchange planning",
+  "parent": "benchmarks/trajectory_value/private_exchange_protocol.json",
+  "behaviorGate": "results/local-private-simulator-behavior-2026-11-16-v1/review.json",
+  "model": "results/local-on-policy-search-distillation-2026-11-16-v1/mixed.pt",
+  "sha256": "b6412ba9a61490a2986b4ddd7751194e737e57e85581c6d978c96856ecc68b39",
+  "output": "results/local-history-exchange-forecast-2026-11-16-v1",
+  "rationale": "A previously trained history policy better forecast the played move and immediate king exposures in 96 development games. Test using it to predict both players along simulated futures. No data from the new Linux continuations were fetched or scored.",
+  "method": "Use the same two candidate moves, the same 8-ply horizon and payoff as the wider forecast. Draw up to eight samples without replacement from the logged root multiset using a private-history seed. Use four shared independent quantile paths across roots and moves. Each policy sees its own observation and legal choices only. Initialize our neural history from the real private prefix; initialize the hypothetical opponent with its own pieces, own castling rights and root observation, then evolve both memories. Score one arm using the frozen neural search-distillation policy at both seats. Score a matched control using the existing observation-only policy with the identical worlds, quantile bank, rules and move ordering. No archived opponent memory is available to the runtime. Compare to the frozen playing move and to this independent work-matched control; no reroll, fitting or horizon tuning.",
+  "audit": "Validate exact legality and private menus at every simulated turn. Independently reproduce the matched contextual arm using the existing C++ implementation with the same root draws and quantiles. Seal both action forecasts before collecting new terminal outcomes. Report latency per arm, action changes, world diversity and termination calibration on the source games separately.",
+  "gate": "Require positive terminal-point gains against frozen native per defender, a positive 95 percent opening bootstrap lower bound over native, a positive pooled gain over the matched contextual arm, and no invalid choices or privacy discrepancy. Speed here is a prototype measurement; advancement to a playing candidate also requires a measured Linux time-budget integration. These outcomes concern the first action only."
+}

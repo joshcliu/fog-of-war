@@ -1,0 +1,18 @@
+{
+  "id": "sketch5-v10-tactical-extension-2026-11-29-v1",
+  "question": "Does spending part of v10's ordinary expansion budget finishing a tactical exchange improve terminal game points against submitted v10?",
+  "archiveSha256": "66d5a0bff1896b72e1ae133add16dc5d975c4fcb5f8194386beae478d0fdf9d9",
+  "candidatePackage": "/mnt/md0/jcliu/fow-v10-tactical-20261129-v1/candidate",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v10-rc19",
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "arms": {"extension": {"env": {"FOW_TACTICAL_CONTINUE":"1"}}},
+  "pairsPerArm": 12,
+  "firstSeed": 3167129001,
+  "clock": [180,2],
+  "budget": "Same launch defaults including adaptive cap of 8 s, worker count, Stockfish, belief and search memory budgets; 2 physical cores with both SMT siblings per lane, limited to idle cores on node 1. A scheduled continuation consumes the next ordinary expansion slot. No extra time after the search window.",
+  "treatment": "On one quarter of ordinary walk attempts, if a new leaf was expanded choose at most one live child that leaves a contested capture, exposes a moved non-pawn piece, or gives a new attack on the defender king. Prefer the shared strategy with a uniform floor among eligible children. Fully expand its legal replies with both private histories on the next worker pass. No special final move rule.",
+  "diagnostic": "Crimson Fog mtvnae8m White decision 71, original history, all six archived frozen replays and their preset seeds. Replay with action-level telemetry, pin hashes and distinguish reproduction from original protected stderr. Referee truth only for retrospective scoring. Verify default-off and nonzero work with short-clock safety before ordinary games.",
+  "safety": "Two color-swapped games at 12+0.25 using seeds 3167119001 and 3168119001, no forfeits or worker errors and at least one extension. Gate on package and source provenance. If mechanical failure, archive separately and stop for review.",
+  "reading": "A fresh seed pair from natural starts swaps seats with both bot seeds fixed. Report W/D/L and points including clock losses. Bootstrap 12 two-color pairs together. This is a screen; 15/24, no forfeits on either side, clean clocks and provenance qualify for larger replication. Keep default unchanged.",
+  "stoppingRule": "Complete these 24 games once after safety, irrespective of score. Halt and review infrastructure errors; never reroll a played game."
+}

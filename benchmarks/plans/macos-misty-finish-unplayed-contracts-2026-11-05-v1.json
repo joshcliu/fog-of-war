@@ -1,0 +1,35 @@
+{
+  "id": "macos-misty-finish-unplayed-contracts-2026-11-05-v1",
+  "registeredAt": "2026-11-05T04:24:31.998377+00:00",
+  "manifest": "results/macos-misty-descendant-diagnostic-2026-11-03-v1/runtime-manifest.json",
+  "output": "results/macos-misty-finish-unplayed-contracts-2026-11-05-v1",
+  "proposal": "benchmarks/plans/sketch5-misty-seed-once-finish-unplayed-2026-11-05-v1.json",
+  "runner": "benchmarks/misty_seed_once/finish_unplayed_checks.py",
+  "wallSeconds": 90,
+  "hashes": {
+    "benchmarks/plans/sketch5-misty-seed-once-2026-11-04-v3.json": "560c30f7446fe2bd92508bb28fed2ea28a6b350930820e4af1e664192c66d10e",
+    "results/macos-misty-seed-host-stop-review-2026-11-05-v3/review/audit.json": "286ee70739b7b882be3e40230702031222acdf190be49a2e7a81d3ec4d35241a",
+    "benchmarks/misty_seed_once/finish_unplayed.py": "865d6152306aedc50bbd8c528c25379f3d0bd7f019d01e3137b5024bec1c181f",
+    "benchmarks/misty_seed_once/validation.py": "7029018c9a4cf5c25332a36c20d6bcceaa16004958bc879cf5def45fe7d21c82",
+    "benchmarks/host_admission.py": "99ad7e527206e86f7747d424453b030547a227c784afb0d7fe679d80e8213e75",
+    "benchmarks/sketch5_parallel.py": "0ba71844b3f6ecbbf87232f08e48942fa9cd9587c4b99118ed59e0e1ec70f674",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/run_depth_eval.py": "b88d859732bec549594eed493c32940662cb41ed956a2c45fd3a68957c35dfcf",
+    "results/sketch5-misty-seed-once-2026-11-04-v3/progress.json": "d8251f475708a151c1e903fedc0c3c20fe0bdd6b6ad35a6ce5faeeb70bd31b31",
+    "results/sketch5-misty-seed-once-2026-11-04-v3/combined-matches.json": "45c4f0832100a6f778f5d5c4c75dc929ca9a91ca1d70224eace92d0a31b2fc42",
+    "results/sketch5-misty-seed-once-2026-11-04-v3/combined-manifest.json": "1319caeae6e46b538bb90719d2eb81f1ecf2221da9a7849ab04cea634a2d346f",
+    "results/sketch5-misty-seed-once-2026-11-04-v3/seed-manifest.json": "5929b7bea31bcf9039f23cef30cd548dffd9e3616fb954a5c6e48262ce159634",
+    "benchmarks/misty_seed_once/finish_unplayed_checks.py": "99be406d132f11cc9b21733bb4896a87b8af806842d926f9a4994526498a6024",
+    "benchmarks/misty_validation/contracts.py": "5d0412085076fd44de817fa47b4ac4ade96e10f22701d406b0a04e3d7bd21e4b",
+    "benchmarks/misty_timing_validation/dispatch.py": "a72dd9ba0743a67a1301fd85786fbf57f7994c4b21a59318a39f6e8fcff35453",
+    "benchmarks/misty_reachability/local.py": "89323368335bcf1273c0fe13c4d4cb6ad5764d7531ff2c4b84d068245634d58d",
+    "benchmarks/plans/sketch5-misty-seed-once-finish-unplayed-2026-11-05-v1.json": "fd415063e83d00b2c9d12f5f721d4f0557bc2fe1a55c1afecc06cd2bd1c3aeee"
+  },
+  "scope": "Pure closed-ledger accounting and corrupted-scope rejection, no bots/games/approval or remote actions",
+  "resources": {
+    "computeSlot": true,
+    "sequential": true,
+    "maxRssGiB": 6,
+    "gpu": false
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "arena-route-rc19-belief-timing",
+  "registeredAt": "2026-11-28",
+  "question": "Does the faster belief update give the same boards as the submitted one (self-check), and how much time does it save?",
+  "rationale": "In arena-route-true-board-what-if-2026-11-28-v1 (stopped at about 93 games an arm) always adding the true board scored 61% against 51% without it, yet the bot still lost as much material: 68% of the pawns lost without help were lost on moves where the true board was already among the search boards, and with the true board always present it still lost 3.4 pawns a game to capturers it could not see. The search weighs boards by a prior that is half uniform over groups of boards and half the previous solution's reach, so the real position counts about as much as any other compatible one. This what-if measures the value of a sharper prior before building an opponent model to supply one.",
+  "intervention": "Same package in every arm (release/v8-rc16). tell only reports. boost1, boost10 and boost100 add the true board to the search boards on every move and multiply the prior weight of its group by 1, 10 and 100. Every arm reports the true board's prior weight and the number of groups.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc19",
+  "arms": {
+    "check1": {
+      "env": {
+        "FOW_BELIEF_THREADS": "1",
+        "FOW_BELIEF_VERIFY": "1"
+      }
+    },
+    "check3": {
+      "env": {
+        "FOW_BELIEF_THREADS": "3",
+        "FOW_BELIEF_VERIFY": "1"
+      }
+    },
+    "check4": {
+      "env": {
+        "FOW_BELIEF_THREADS": "4",
+        "FOW_BELIEF_VERIFY": "1"
+      }
+    }
+  },
+  "opponent": "Release candidate v8-rc2 at its submitted settings.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+  "pairsPerArm": 5,
+  "firstSeed": 2715295001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play count as losses for the failing side.",
+  "stoppingRule": "Play all 400 games; arms interleaved by pair.",
+  "reading": "Each arm's points; pawns lost to unseen capturers per game; king-losing moves; and, from tell, how the true board's prior weight compares with one over the number of groups (the lift the current weighting already gives).",
+  "limits": "Not a playable setting; an upper bound on what a sharper prior could give. 100 games an arm shows only large effects."
+}

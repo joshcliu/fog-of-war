@@ -1,0 +1,21 @@
+{
+  "id": "local-native-planner-agreement-2026-11-16-v1",
+  "output": "results/local-native-planner-agreement-2026-11-16-v1",
+  "motivation": "The played promotion example earned a higher pre-commit search value than the selected move. Test whether the native search value can independently identify worthwhile alternatives proposed by a planner that spreads replies over multiple boards.",
+  "arms": [
+    "frozen committed native",
+    "always take four-board proposal",
+    "take a different four-board move if both moves have complete support in the current native risk table, the proposed move has no more immediate king losses, and its finite native search value strictly exceeds the committed move's value. Missing values, ties or missing matched endpoint keep native."
+  ],
+  "historical": [
+    "results/local-observation-planner-2026-11-15-v1/cases.json",
+    "benchmarks/plans/sketch5-observation-planner-returns-2026-11-15-v1.json"
+  ],
+  "fresh": [
+    "results/local-private-set-ranker-2026-11-16-v1-proposals/cases.json",
+    "benchmarks/plans/sketch5-population-planner-returns-2026-11-16-v1.json"
+  ],
+  "integrity": "Freeze both choice files in one local CPU step before reading historical scores or fetching fresh branches. Record both input traces and hashes. Existing 752 jobs and their registered primary endpoints are unaffected. Reuse audited returns without launching additional jobs. Secondary prospective readout. No tunable threshold or training. Fresh evidence uses independent paired bootstrap intervals over source seed families, seed 151163844 and 20000 draws.",
+  "gate": "Require at least four distinct fresh switches, no increase in recorded immediate-risk count at a switch, positive fresh paired 95% lower bounds against native and four boards for each defender. Historic results are descriptive and cannot promote. A pass enables a timed implementation test; a fail closes this rule.",
+  "resources": "single local CPU under compute_slot, zero additional matches."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "sketch5-v7-sighting-response-2026-11-22-v1",
+  "release": "c809cc4d1d8b590748d4b4a15fa48589d204548cc072c1c54e20ae8d818a9258",
+  "question": "Does accounting for how an opponent acts on a newly visible material opportunity improve ordinary v7 play, without a bonus for information or cheaper updates?",
+  "arms": ["off", "weighted"],
+  "opponents": ["v7", "v4", "auxiliary"],
+  "pairsPerOpponent": 12,
+  "firstSeed": 2728020001,
+  "safetySeed": 2728010001,
+  "probeSeed": 2728000001,
+  "bootstrapSeed": 2728000043,
+  "clock": [180, 2],
+  "safetyClock": [90, 2],
+  "mechanism": "Only at simulated opposing infosets with a preceding private view, mix 25% uniform over the best newly visible captures with a material spread of at least three and 75% free solver strategy. Use only consecutive private views and the responder's legal menu. Suppress the mixture when a king capture is legal. On expansion attempt eight, examine up to six actions within 0.10 utility of the leader and up to 64 evenly spaced roots matching our private history. Cap discovery at six milliseconds during timed play and re-use up to every fourth expansion attempt for the reply and an answer. Existing solver, belief, clocks, payoff and committing rule apply. Private offers can be traps and a newly visible piece can also be a previously seen piece on a different square. This tests the joint forecast and search allocation.",
+  "diagnostic": "Contract including own-color symmetry, hidden pieces, equal capture alternatives, old sightings and immediate king capture. Two-color fixed-work off parity. Replay all four previously sealed changed positions with normal historical observations, recording searched lines and legal moves. Queen case developed the hypothesis and contributes no strength points.",
+  "safety": "Twelve fresh games across colors, arms and opponents. Stop after an integrity failure, any forfeit or zero active turns of either focal color. No seed retries.",
+  "playing": "144 fresh games, matched on seed, opponent and color, 24 per arm per opponent. Count all failures. Both arms use the same executable and differ only in the feature flag. Record search work, actual belief time, clock, choice source, capture bindings and expanded responses. The earlier cost override is disabled in both. A faster update is a secondary outcome.",
+  "advance": "Equal-opponent mean score gain at least five percentage points, two-color seed-paired stratified 95% interval lower endpoint above zero, nonnegative gains for each opponent, positive gain and above even against submitted v7, and zero forfeits. Require independent replication before promotion."
+}

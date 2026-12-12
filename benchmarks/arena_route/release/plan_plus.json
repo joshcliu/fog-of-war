@@ -1,0 +1,52 @@
+{
+  "id": "arena-route-rc2-plus-2026-11-28-v1",
+  "registeredAt": "2026-11-28",
+  "question": "On top of release candidate v8-rc2, which of these adds points against submitted v7: longer early searches, the see-more/show-less terms, or the own-king risk term?",
+  "rationale": "Owner's priorities: use the clock early, as Greek Gift does, and seek asymmetric information. On the starved v7 search, early time scored about 57% against a 45% control (275 games, stopped), and the own-king term 50.7% against 46.2% (289 games). With material level at ply 24, the side that saw at least three more squares over plies 10-24 scored 64-66% (1,139 games, an association). None of these has been measured on the fixed search, where extra time now buys a much larger tree.",
+  "intervention": "Same package in every arm (release/v8-rc2); arms differ only by environment variables that its launcher leaves to the caller.",
+  "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v8-rc2",
+  "arms": {
+    "rc2": {
+      "env": {}
+    },
+    "early4": {
+      "env": {
+        "FOW_SEARCH_CAP_EARLY": "4",
+        "FOW_SEARCH_EARLY_TURNS": "20"
+      }
+    },
+    "info": {
+      "env": {
+        "FOW_LAYER": "1",
+        "FOW_LAYER_KING": "0",
+        "FOW_LAYER_ATTACK": "0",
+        "FOW_LAYER_SEE": "0.02",
+        "FOW_LAYER_SEE_TURNS": "40",
+        "FOW_LAYER_HIDE": "0.03",
+        "FOW_LAYER_HIDE_TURNS": "40"
+      }
+    },
+    "king": {
+      "env": {
+        "FOW_LAYER": "1",
+        "FOW_LAYER_KING": "1",
+        "FOW_LAYER_ATTACK": "0"
+      }
+    }
+  },
+  "opponent": "The unmodified frozen v7 archive.",
+  "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/v7-stock",
+  "pairsPerArm": 100,
+  "firstSeed": 2712500001,
+  "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds.",
+  "clock": [
+    180,
+    2
+  ],
+  "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+  "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5.",
+  "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+  "stoppingRule": "Play all 800 games; arms interleaved by pair.",
+  "reading": "Compare each arm with rc2 on the same seed pairs. For early4 report peak memory, how often the memory guard stopped growth and the clock at the end. For info report squares seen by each side, our pieces visible to the opponent and the opponent's tracked board count, to confirm the terms change what they are meant to.",
+  "limits": "Against a 75% reference there is less room to show a gain, so small effects will not be resolved in 200 games per arm."
+}

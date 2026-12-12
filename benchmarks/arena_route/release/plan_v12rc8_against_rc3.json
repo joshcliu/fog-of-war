@@ -1,0 +1,40 @@
+{
+ "registeredAt": "2026-12-06",
+ "clock": [
+  180,
+  2
+ ],
+ "python": "/mnt/md0/jcliu/fog-of-war/.venv-attacker-v1/bin/python",
+ "resources": "Lanes of two physical cores (four threads) shared by both bots on Sketch5, as in the arena.",
+ "scoring": "Win 1, draw 0.5, loss 0 from the candidate's side. Failures during play, including time forfeits, count as losses for the failing side. Start failures are replayed up to three attempts.",
+ "seeds": "Pair p uses candidate seed firstSeed+p and opponent seed firstSeed+1000000+p in both colors and in every arm. Natural starts. Fresh seeds, used in no earlier study.",
+ "candidatePackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc8",
+ "id": "arena-route-v12-rc8-against-rc3-2026-12-06-v1",
+ "question": "Against an opponent that plays the lines in every game (v12-rc3): does v12-rc8 keep its king, as packaged and with its own lines switched off, where v11 does not?",
+ "rationale": "The same three arms as runs/v12rc6-against-rc3, for the package that would be uploaded: v12-rc8 differs from v12-rc6 only in the wrapper's lines (qd as White, ea as Black), so arms DEF and V11 repeat that study on new seeds and arm RC tests the new lines against an opponent that answers 1.d4 with ...c5, ...e6, ...Qa5.",
+ "intervention": "release/v12-rc8. Arm RC: as packaged. Arm DEF: FOW_OPENING_LINES=0. Arm V11: FOW_OPENING_LINES=0 and FOW_KING_OPENING=0.",
+ "arms": {
+  "RC": {
+   "env": {}
+  },
+  "DEF": {
+   "env": {
+    "FOW_OPENING_LINES": "0"
+   }
+  },
+  "V11": {
+   "env": {
+    "FOW_OPENING_LINES": "0",
+    "FOW_KING_OPENING": "0"
+   }
+  }
+ },
+ "opponent": "v12-rc3 as packaged (submitted v11 with opening lines, no defence, no veto).",
+ "opponentPackage": "/mnt/md0/jcliu/fow-arena-route/release/v12-rc3",
+ "pairsPerArm": 50,
+ "firstSeed": 2854000001,
+ "stoppingRule": "Play all 300 games; arms interleaved by pair. Stop for review on any worker failure or forfeit by the candidate.",
+ "reading": "Per arm: points with a paired bootstrap interval, W-D-L, failures; analysis/lines_report.py: games won at once and lost at once (king capture within 16 plies) by colour and line; analysis/line_veto_report.py (arm RC); analysis/defence_triggers.py; DEF minus V11 and RC minus V11 on shared seeds.",
+ "selection": "No bar from the goal. The repair holds in play if arm RC and arm DEF each lose at once in under 10% of their games; it fails for an arm at 25% or more; between the two the lost positions are replayed before anything is concluded. Arm V11 is the reference and is expected to lose at once in about half of its games.",
+ "limits": "100 games an arm. Both sides are our own family and the lines were chosen against v11. In arm RC both sides play lines and the score mixes what the defence saves with what the lines win; the games lost at once are the measure."
+}

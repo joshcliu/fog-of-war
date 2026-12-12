@@ -1,0 +1,41 @@
+{
+  "id": "private-goal-policy-2026-11-16-v1",
+  "output": "results/local-private-goal-policy-2026-11-16-v1",
+  "families": "results/local-private-move-filter-2026-11-16-v1/families.json",
+  "encoder": "results/local-full-menu-search-fit-2026-11-16-v1/player.json",
+  "defenderPlan": "benchmarks/plans/terminal-plan-selfplay-2026-11-16-v1.json",
+  "rewardDefender": "results/local-terminal-plan-selfplay-2026-11-16-v1/170075311/player.json",
+  "design": "Train an action policy conditional on an observable four-own-turn achievement. Relabel complete expert segments with the first qualifying event: after an own move newly sight the opposing king, capture a non-pawn, advance an own pawn to the sixth rank or farther, or move the own king. Priority follows this order when events coincide. The fifth label is ordinary play if no event occurs before four decisions or game end. Payloads at play time contain only current/past own views and own played moves. Labels and terminal returns from the complete games are supervision only. Include early endings. Keep a segment's goal for its entire four turns, with remaining phase as input. Both seats from the same game remain in the same split.",
+  "data": "Fixed 768 training and 96 held-out opening families from the verified both-top-20 archive; use both seats, entire games ending by king capture/attacked king or referee draw. Report and exclude administrative endings. The trainable goal heads see only training families. The common frozen embedding is historical and can have seen public games; validation measures head generalization, and fresh self-play is the intervention. Do not tune on this reused archive.",
+  "goals": [
+    "revealKing",
+    "takePiece",
+    "advancePawn",
+    "moveKing",
+    "ordinary"
+  ],
+  "seeds": [
+    185024111,
+    185024317
+  ],
+  "epochs": 6,
+  "batch": 256,
+  "lr": 0.001,
+  "temperature": 0.2,
+  "clocks": [
+    180,
+    2
+  ],
+  "gameSeed": 185310501,
+  "pairs": 24,
+  "training": "Train two fixed seeds. Minimize conditional expert-move cross entropy for every turn. At segment starts learn categorical goal frequencies and the game result conditional on the realized goal with cross entropy and binary cross entropy. Labels are observational; achieving a goal can correlate with positions won for other reasons. Same frozen native-trained state/move encoder across arms. Measure held-out log likelihood, conditional versus marginal prediction, all goal counts and terminal Brier; these observations do not select checkpoints.",
+  "arms": [
+    "prior",
+    "marginal",
+    "persistent",
+    "return"
+  ],
+  "deployment": "Prior ranks by the frozen base legal-action preference. Marginal mixes the goal-conditioned private policies by predicted frequency at every turn. Persistent samples a goal at segment start by its predicted frequency. Return samples by frequency times exp(predicted game score / temperature). Both hold for four own decisions. All four arms rank only privately legal moves, remove provably exposed choices when any alternatives remain and sample the same fixed 80/14/6% rank distribution (renormalize for fewer than three); use independent goal and action RNG streams and common random numbers across paired arms. This controls action concentration. Replication uses both training seeds, no seed selection.",
+  "evaluation": "After both trained artifacts round-trip with finite complete legal policies, run 48 games per arm/seed/defender at 180+2 from the normal start. Defenders are the frozen reward-trained four-turn actor and frozen factored survival/value actor. 768 full games including all controls. Report source seeds, reversed colors, all failures, matched point differences and per-goal realization frequencies. Independently reproduce selected trajectories on the external referee wire. Only qualify a separate native-opponent screen if Return outscores Marginal on both opponents for both fits, is at least tied with Persistent and scores at least 50% against both for fixed seed one, and the combined matched-color-pair 95% lower bound on Return minus Marginal exceeds zero. Stop on model, rules, wire or clock failure. These rivals do not establish arena strength. No automatic promotion or upload.",
+  "resources": "Local compute slot for four parallel extraction or match processes, four Torch threads for fitting, no GPU. Independent of the concurrent native follow-through Sketch5 study and its rollout training gate."
+}

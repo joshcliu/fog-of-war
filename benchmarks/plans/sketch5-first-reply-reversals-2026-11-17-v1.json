@@ -1,0 +1,1369 @@
+{
+  "python": ".venv-attacker-v1/bin/python",
+  "payload": "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated",
+  "nativePython": ".build/misty-system-allocator-v1/venv/bin/python",
+  "resources": {
+    "maximumWorkers": 32
+  },
+  "rosterPlan": "benchmarks/plans/sketch5-catastrophe-goal-roster-2026-11-06-v1.json",
+  "branchWallSeconds": 950,
+  "wallSeconds": 14400,
+  "opponents": [
+    "release",
+    "misty-resolve"
+  ],
+  "maxSuffixPlies": 800,
+  "runner": "benchmarks/plan_returns/native_ensemble_returns.py",
+  "id": "sketch5-first-reply-reversals-2026-11-17-v1",
+  "output": "results/sketch5-first-reply-reversals-2026-11-17-v1",
+  "cases": {
+    "0": {
+      "index": 0,
+      "id": "origin-000",
+      "side": "white",
+      "ply": 38,
+      "originSeed": 729117210,
+      "native": "a1b1",
+      "actions": [
+        "a1b1",
+        "c1g5"
+      ],
+      "rootSeconds": 1.5525100000000123,
+      "opening": "e2e4 d7d5 e4d5 d8d5 b1c3 d5d7 d1e2 b8c6",
+      "sourceFolder": "results/sketch5-king-support-games-2026-11-17-rc1-package2/support/support-population-frozen-729117210-black/game",
+      "proposal": {
+        "traceRole": "opponent",
+        "logDigest": "f3f0832cd4c0701185c2348d6e6b175d6b0df9db90c5312e9a83798c8058f085",
+        "roots": 32
+      }
+    },
+    "1": {
+      "index": 1,
+      "id": "origin-001",
+      "side": "black",
+      "ply": 37,
+      "originSeed": 386711109,
+      "native": "e7d6",
+      "actions": [
+        "e7d6",
+        "e7b4"
+      ],
+      "rootSeconds": 2.3201139999999896,
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 d5e4 c1e3 c8f5",
+      "sourceFolder": "results/sketch5-tactical-frontier-2026-11-16-rc1/frontier/frontier-population-frozen-386711109-white/game",
+      "proposal": {
+        "traceRole": "opponent",
+        "logDigest": "257e151ad206ae57945073acfed8f8b98ac27789083ea1d4fc309432df732404",
+        "roots": 32
+      }
+    },
+    "2": {
+      "index": 2,
+      "id": "origin-002",
+      "side": "white",
+      "ply": 56,
+      "originSeed": 729117204,
+      "native": "b1a1",
+      "actions": [
+        "b1a1",
+        "e4d2"
+      ],
+      "rootSeconds": 4.466871999999995,
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 c1e3 d5d8",
+      "sourceFolder": "results/sketch5-king-support-games-2026-11-17-rc1-package2/rerank/rerank-population-frozen-729117204-black/game",
+      "proposal": {
+        "traceRole": "opponent",
+        "logDigest": "5f9f9976406fa3a8cf1dd5c96f12a39af517ca3f09d501f6fb09716cd70753a2",
+        "roots": 32
+      }
+    },
+    "3": {
+      "index": 3,
+      "id": "origin-003",
+      "side": "black",
+      "ply": 57,
+      "originSeed": 729117310,
+      "native": "f6e6",
+      "actions": [
+        "f6e6",
+        "f6g6"
+      ],
+      "rootSeconds": 0.8933550000000139,
+      "opening": "e2e4 d7d5 e4d5 d8d5 g1f3 d5f5 f1e2 b8c6",
+      "sourceFolder": "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117310-black/game",
+      "proposal": {
+        "traceRole": "candidate",
+        "logDigest": "24a6ab5fb63ff8f242b78be76628161337340cda5845ef2e8ee88639bc31a960",
+        "roots": 32
+      }
+    },
+    "4": {
+      "index": 4,
+      "id": "origin-004",
+      "side": "white",
+      "ply": 16,
+      "originSeed": 729117212,
+      "native": "c4d5",
+      "actions": [
+        "c4d5",
+        "e2h5"
+      ],
+      "rootSeconds": 4.759586000000013,
+      "opening": "e2e4 c7c6 g1f3 d7d5 e4d5 c6d5 f1e2 b8c6",
+      "sourceFolder": "results/sketch5-king-support-games-2026-11-17-rc1-package2/support/support-population-frozen-729117212-black/game",
+      "proposal": {
+        "traceRole": "opponent",
+        "logDigest": "04dfba4d5bcc8ce5fbebed4a679538ffa5a3750e9e935e9f0428d608d87f768d",
+        "roots": 27
+      }
+    },
+    "5": {
+      "index": 5,
+      "id": "origin-005",
+      "side": "black",
+      "ply": 17,
+      "originSeed": 659117104,
+      "native": "f8e7",
+      "actions": [
+        "f8e7",
+        "c8e6"
+      ],
+      "rootSeconds": 0.4420950000000232,
+      "opening": "e2e4 e7e6 g1f3 g8f6 b1c3 c7c5 d2d4 c5d4",
+      "sourceFolder": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117104-white/game",
+      "proposal": {
+        "traceRole": "opponent",
+        "logDigest": "b6fa0f7940f006da585a299885cf09946846b2ccfd6675650a1e9cec3d264cb3",
+        "roots": 19
+      }
+    },
+    "6": {
+      "index": 6,
+      "id": "origin-006",
+      "side": "white",
+      "ply": 36,
+      "originSeed": 386711111,
+      "native": "a3a4",
+      "actions": [
+        "a3a4",
+        "f1d3"
+      ],
+      "rootSeconds": 2.4853590000000167,
+      "opening": "e2e4 d7d5 e4d5 d8d5 b1c3 d5d7 d1e2 e7e5",
+      "sourceFolder": "results/sketch5-tactical-frontier-2026-11-16-rc1/frontier/frontier-population-frozen-386711111-black/game",
+      "proposal": {
+        "traceRole": "opponent",
+        "logDigest": "3f94b05ecc45727deb0b9d892179a013b4e4296bfe9101a3bbe2e32388f4aa12",
+        "roots": 32
+      }
+    },
+    "7": {
+      "index": 7,
+      "id": "origin-007",
+      "side": "black",
+      "ply": 37,
+      "originSeed": 386712109,
+      "native": "h7h5",
+      "actions": [
+        "h7h5",
+        "a8a1"
+      ],
+      "rootSeconds": 4.495383000000004,
+      "opening": "d2d4 d7d5 c2c4 e7e6 g1f3 b8c6 b1c3 a7a5",
+      "sourceFolder": "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712109-black/game",
+      "proposal": {
+        "traceRole": "candidate",
+        "logDigest": "f78d58139442e4380ed3ce02a2f2d75092cf550997ad9597a720e6c7ab2e31e3",
+        "roots": 32
+      }
+    },
+    "8": {
+      "index": 8,
+      "id": "origin-008",
+      "side": "white",
+      "ply": 16,
+      "originSeed": 659117108,
+      "native": "a2a4",
+      "actions": [
+        "a2a4",
+        "g2g3"
+      ],
+      "rootSeconds": 1.2969560000000229,
+      "opening": "e2e4 d7d5 e4d5 d8d5 d2d4 b8c6 c2c3 d5d7",
+      "sourceFolder": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117108-black/game",
+      "proposal": {
+        "traceRole": "opponent",
+        "logDigest": "7d497d3d2e76640cb3d61b23b5def2c1aaabfe003c99e91a1fb1cf2118976cfc",
+        "roots": 32
+      }
+    },
+    "9": {
+      "index": 9,
+      "id": "origin-009",
+      "side": "black",
+      "ply": 57,
+      "originSeed": 729117207,
+      "native": "f7e6",
+      "actions": [
+        "f7e6",
+        "c5c1"
+      ],
+      "rootSeconds": 4.327168999999998,
+      "opening": "e2e4 d7d5 e4d5 d8d5 g1f3 g7g6 f1e2 d5d8",
+      "sourceFolder": "results/sketch5-king-support-games-2026-11-17-rc1-package2/support/support-population-frozen-729117207-white/game",
+      "proposal": {
+        "traceRole": "opponent",
+        "logDigest": "79a2fa0bbc79a9320fbdad0a88ae641a8f0f4a12bb89f8813f4f84f94650670b",
+        "roots": 6
+      }
+    },
+    "10": {
+      "index": 10,
+      "id": "origin-010",
+      "side": "white",
+      "ply": 76,
+      "originSeed": 729117206,
+      "native": "a8a4",
+      "actions": [
+        "a8a4",
+        "a8c8"
+      ],
+      "rootSeconds": 0.6463099999999997,
+      "opening": "e2e4 e7e6 d2d4 g8f6 b1c3 e6e5 g1f3 e5d4",
+      "sourceFolder": "results/sketch5-king-support-games-2026-11-17-rc1-package2/support/support-population-frozen-729117206-black/game",
+      "proposal": {
+        "traceRole": "opponent",
+        "logDigest": "71a35bfdd5479c5bedf7a42a3e94b909e27eae4f8f6186ebe099d80839bb6c21",
+        "roots": 16
+      }
+    },
+    "11": {
+      "index": 11,
+      "id": "origin-011",
+      "side": "black",
+      "ply": 17,
+      "originSeed": 659117141,
+      "native": "f8e7",
+      "actions": [
+        "f8e7",
+        "c6d4"
+      ],
+      "rootSeconds": 0.627143999999987,
+      "opening": "e2e4 d7d5 e4d5 d8d5 b1c3 d5f5 d1e2 f5g6",
+      "sourceFolder": "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117141-white/game",
+      "proposal": {
+        "traceRole": "opponent",
+        "logDigest": "c410caf2474445c2126f175285ab482abcd0a1cb75f655554f6362c95982ca27",
+        "roots": 32
+      }
+    },
+    "12": {
+      "index": 12,
+      "id": "origin-012",
+      "side": "white",
+      "ply": 76,
+      "originSeed": 729117411,
+      "native": "g1f1",
+      "actions": [
+        "g1f1",
+        "b8c6"
+      ],
+      "rootSeconds": 1.0119490000000155,
+      "opening": "e2e4 c7c6 d2d4 d7d5 e4e5 b8d7 c2c3 g7g6",
+      "sourceFolder": "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117411-white/game",
+      "proposal": {
+        "traceRole": "candidate",
+        "logDigest": "b6489e5178fa1e5151a7c4f0d149402ebb41412502d2570f6d69d99ff0a9b5b6",
+        "roots": 32
+      }
+    },
+    "13": {
+      "index": 13,
+      "id": "origin-013",
+      "side": "black",
+      "ply": 17,
+      "originSeed": 386711110,
+      "native": "h7h5",
+      "actions": [
+        "h7h5",
+        "c6d4"
+      ],
+      "rootSeconds": 2.496268999999984,
+      "opening": "e2e4 d7d5 e4d5 g7g6 b1c3 f8g7 d2d4 g8f6",
+      "sourceFolder": "results/sketch5-tactical-frontier-2026-11-16-rc1/frontier/frontier-population-frozen-386711110-white/game",
+      "proposal": {
+        "traceRole": "opponent",
+        "logDigest": "9835fccb5c557d7bf7df8118b973213bc22a5b4993622ffd6e3d868d6b2e83e3",
+        "roots": 32
+      }
+    }
+  },
+  "hashes": {
+    "benchmarks/branch_iteration/planner_returns.py": "296002578dd2110c398dbfce4a7ed2fc49d22af777c721a400a0bb88aaf05d9a",
+    "benchmarks/branch_iteration/register_planner_returns.py": "d0172a97a5bfbb730820a8d7e5f5a11a9f2f23bd945a2121d856f45e4452a50b",
+    "benchmarks/branch_iteration/register_population_returns.py": "71176ae7436dc4e3be4407cec5b658564070bb3dd2db04eec255678b73d1c1b7",
+    "benchmarks/compute_slot.py": "cf0b408f25c8c0c2e8979f95f1925ff5917d3b964e78458aa6161238ea63043d",
+    "benchmarks/continual_search/startup_admission.py": "808b9e7a51842246622b5dedb555ddb7202c0b1e527e7a3eae87a93b40a077a5",
+    "benchmarks/continuation_value/actor_v3.py": "236eebc3f465c8505db9d60353f5310b7060fa0ec81656e13844026c2865c9a2",
+    "benchmarks/continuation_value/study_v3.py": "d265039dcf3edc0be1325fb77266920496fa392bef35dd802a44363c77b217df",
+    "benchmarks/continuation_value/worker_v3.py": "42318400086e2e6f3407645c5df5d019a9a467ed5ae0f377d9af27ecbce36b80",
+    "benchmarks/correction_returns/branch.py": "12c8789822f6e35688e02f638ef06803d90e9a9521406cf72a28840800ca09be",
+    "benchmarks/correction_returns/resolve_actor.py": "6fa793a4e89d47430af2af775303a869276be75ca563c6fa48d1e2847a4a999e",
+    "benchmarks/correction_returns/study.py": "19c4095e75b0d4b74dae993282885ec01764328a9090175ea6479847950ed80e",
+    "benchmarks/guard_monotonic_games/run.py": "14720a68ffff88f40b0f199d10307cedf2fc679713774e86e626b91e0ca1b798",
+    "benchmarks/misty_issue_combination/parallel_remainder.py": "a12f21af3cf37c078805480ecddc091e772288074c226f54f41b3b8a2375d747",
+    "benchmarks/misty_validation/contracts.py": "5d0412085076fd44de817fa47b4ac4ade96e10f22701d406b0a04e3d7bd21e4b",
+    "benchmarks/plans/local-population-advantage-2026-11-16-v1.json": "b3cc4e7ade22f110df7ff076f20827dad348942960323c9db57099c6f16acced",
+    "benchmarks/plans/sketch5-catastrophe-goal-roster-2026-11-06-v1.json": "45708487a9c411138735b27fa308799d2254e5eaf271baeae5abfed0e4dd0040",
+    "benchmarks/search_corrections/study.py": "c53e50ce4daf492518dd38660958540b6ed823e4f85800440ca988c81e87ef90",
+    "benchmarks/submission_composition/study.py": "c8e3200fa8fcc53a864040856cc9bad81297796104b655a6227fdaa39f9bd382",
+    "scripts/learning/planner_returns_worker.py": "a32c74d2fc8da5a4eea03a02e397567640a0c654d6e488d2a12f4bc73a65d654",
+    "scripts/learning/process_tree.py": "0c3efc99476987c51b538d946479aef9ea6cd4b9c0e2c49e530de84a94637e29",
+    "scripts/remote_planner_returns.py": "d428298aebd18ea12535ec37d20a30ae7a9e4fc596a78b07fbf3972b9037e6d5",
+    "scripts/remote_worker.py": "359cb12ecc259ad548f95d4483864dfab4052353b3d5bad1f8aea767c8030a0c",
+    "benchmarks/plan_returns/native_ensemble_returns.py": "16001ee39c67503e173a7fa5fdd41bf2c0da0c4e7d0f73618914e3e16cbbf80a",
+    "benchmarks/plans/native-ensemble-forced-origins-2026-11-16-v1.json": "ed36d611d0868fff86294c65d6600d46e640dfa2805bf1218d62416eddd89e5a",
+    "benchmarks/plan_returns/native_ensemble_origins.py": "4d26caf107df8d92ea0c26062155bcd8ebf9c473782a5cca46f10310fcfb1e39",
+    "benchmarks/plan_returns/register_native_ensemble.py": "125878916be14abe9517106fb095f929be3b0e5c88b9b416f7165f3ad51e132b",
+    "benchmarks/plan_returns/native_ensemble_replication.py": "7ef366e94ead9460b688ca43ae9f7931b6845381eda86bc8c24df4ec19d4ea26",
+    "benchmarks/branch_iteration/audit_planner_returns.py": "16d6c96e542f32efa086a71541ba93b779a43c87f2ef4629faa52318a15435ac",
+    "benchmarks/opponent_portfolio/review.py": "036f7052772f0a410911be66f62c9d814c25210b25c0c457d9f8e080d33b4eee",
+    "benchmarks/plans/native-ensemble-replication-2026-11-16-v1.json": "9af30703a0d9775787b059bc69d450558455e7d1f50d08bb1581f874418a8b23",
+    "benchmarks/full_menu_challenger/release-design.json": "dc3da36c28b5f9df39f58a386f5bd89b4d54c746f76bdc42f6ff2d2830b7b6bc",
+    "benchmarks/full_menu_challenger/release_register.py": "4295ee666451c02b00d8b2854a25cdab0e13c3993782c98d1221c8e6b94b7235",
+    "benchmarks/full_menu_challenger/register.py": "acad6e862991a0963f697114c138ad267a867bfe31f7ee6fa74f3cb5b3da15cc",
+    "benchmarks/full_menu_challenger/mechanics.py": "b752d851ccbdf321025ff27621503251a7650b5956fc0081f826a2ee739a14f0",
+    "benchmarks/full_menu_challenger/policy.py": "a913ab07f5daa2b3c87796c13f300a2dfd65c4a192a0be07b95f69c6f6fab48f",
+    "benchmarks/exchange_branches/proposal.py": "20fccd13a7d37f1bac2ccaaf8cddac2c87b006b606d89d56599dc7332e8e4ed5",
+    "benchmarks/king_support/proposal.py": "08e667cfb7194608b81fa08b1e33426c7f067233e6503ee64f084c5494ec036f",
+    "benchmarks/trajectory_value/register_middlegames.py": "4533aa753fcde8d85941e72f38daa7ee0354197ee8682cf70c86190a10386a15",
+    "benchmarks/conditional_king/policy.py": "c91df45642feb44fa5aaf9aceac9bfad35dbd54bfd974c39c5866abca9c6aaf5",
+    "benchmarks/private_danger/histogram.py": "5065075e32e06b693b55d0bec5c4ab40929177b1c827f551054765da18018d84",
+    "benchmarks/plans/sketch5-native-ensemble-returns-2026-11-16-v1.json": "fabee0df01b554808a9d9b0ddb0f5a2a25c1964b5b386d37d83a3d78f9889ede",
+    "benchmarks/strategic_options/first-reply-reversals.json": "76007c550656381fefe43ea62257485bba6d3f3b0d6c3758f276fcd8ea7299f7",
+    "benchmarks/strategic_options/register_first_reply.py": "bceb283264619a6393ae2690d24bd7acaed096a29f0a9bacefff82059c4f649c",
+    "results/local-first-reply-reversals-2026-11-17-v1/selection.json": "d26e5361565d03cda1fa2d54ce4c8e886d3db6c9e535727a4648f8310c32d37d",
+    "results/local-first-reply-reversals-2026-11-17-v1/mechanics.json": "4205a11f7c74cc925398910adcbf857d98d3e914122f8030e7d5d2020ab3a7eb",
+    "results/local-first-reply-reversals-2026-11-17-v1/pins.json": "c82ee4452de138693342f30f68ebcef80ac4d701f683c369ec46555bc17c431a",
+    "benchmarks/strategic_options/first_reply.py": "539bf9ca4b9799a50c4a49af0e12894af4cbe6b5fb4385df279ab8a16606bcca",
+    "benchmarks/strategic_options/first_reply.hpp": "8964b60de090d59c01db1dd9467a80fe1ddb35e73c0fcf79e3492d2b0aac25e0",
+    "benchmarks/strategic_options/first_reply_study.py": "0d67f46d0fab33dc8e939722c090c3ca5f199820700c912e6119789b8102f24e",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-004/black-private.json": "db8edfe4524c92661b28af82d31a82c2adede64e3e43c88359b74bbffd20f9cb",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-004/white-private.json": "080aced8fada1595c85efdadd8bf3c9b0ffb28e2e5699b738dfb508d6e7f534f",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-004/prefix.json": "fbb8ced0adcdffb5fe614b762c0ac13cbc329d13ccdc5efd1f119982cd71840f",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-003/black-private.json": "980ac0e666c1eb46fff54c163b22e1ea1bace182c7c475f2e69d752555b1d814",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-003/white-private.json": "8d71b05dfcb59ddc1b1ffdaa7f7086d1c1bace6c88842b713d68a82f4ecdeae0",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-003/prefix.json": "1fac5080ccbaf29d65474c608e2b04c8751c17ea3e164bc5dae1883c68e7741b",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-002/black-private.json": "683020266b738788c78699fbaf754feab666f7e40f2307ac2093482751cdcd03",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-002/white-private.json": "df7d9ad664073ebb9cc38349794e96fbd49306a0cf4f3d2eeefb026c5c46fcf4",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-002/prefix.json": "425706b47f2e321633eb7a5612dd8387862355df16790c5eb7d8965ca5418662",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-005/black-private.json": "c48528d6b3c8dcd4536b281d936afd15fb574e708ea0a21e8362fe40bf336f84",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-005/white-private.json": "919e1eb18bdb2635a810a45cbb453bf98326e51f499acc540aae486b3f745298",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-005/prefix.json": "2faee17cb5534303916c52a613f0feb91e9be9ddff284cb1538d861a0e1ed015",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-011/black-private.json": "096056e4724990837fe57e7dfd0aba6846cbbca1a4ab16ce7a70632538c249b7",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-011/white-private.json": "7c67d2070e3adfad778158b9a36e527bc1bd302c8a8c3841fa0caf8b978f944a",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-011/prefix.json": "eae49d2b749b4660e3717ade3c4540b8e9b34de3d41f5bdd752c7d9d024e137a",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-010/black-private.json": "87c0ba732acfe304baa94cbf592ebd8caafe6b293b49961289993e20fae5ebd6",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-010/white-private.json": "295ca8abb199eafe0a7f68746a9e817342ae98167c1c09a32954d6590322bcb4",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-010/prefix.json": "50e241e829ea739e590a33f13b56e0b7b26958480898c5c80462da86d8689537",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-000/black-private.json": "ff93531a72dfcb3d55a949c020feda7bd207bdd9e08065ad90055d81523a737c",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-000/white-private.json": "efcf05482f4e8969beab41ad91a71e52adadf504fbab0d44c4dd001fe69d5151",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-000/prefix.json": "fe34bd6467a884347f612761c5d2b0b5cb365626c7cc06d6f6bac0c68d0a207e",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-007/black-private.json": "3227e4137d1caf4257616d6a41664cdbbb0722a921c93c0830603677eed32851",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-007/white-private.json": "6420fa2bbaf3a7b4d8e99651f429b08270599a7c0ad1cdb80049095ced97aa80",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-007/prefix.json": "0a631ac2c944497c30e4018b61f343b4cd25678ff75c1fc575e39b971a794b79",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-009/black-private.json": "4db66bfbf187a7c2fc723800b9f1868b369248864397e259e895e4897cd7f89e",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-009/white-private.json": "9b9e266bc1a22e9ac51213fdb589ada4ae7e83e7aa538a19c5e5853ba2ba6418",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-009/prefix.json": "b4ebf31e00226f99b14121a27f439038d70422cd5c6115dcd9d8ab2852d937b1",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-008/black-private.json": "8728f9f539ea3b42bd8d2d1a50efac8ea56d867b65c2887f7701b1e640455552",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-008/white-private.json": "4abe70c57ccdcc0c9a8da8ce873c75f738e5989b93175a44e27afc4de367235e",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-008/prefix.json": "d905ae081407c6a2e40ecff89cc88b718a6c0770bb9973c542872a9895775950",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-006/black-private.json": "3edd5d950b2f69300b1c761786e956667257a78efb64f5d3544ae41f27361079",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-006/white-private.json": "9fc1d8b1abbe31527c2de48dd79641942d409c578dcf3dedfd2a7ca747eeba7d",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-006/prefix.json": "22aa9a18202ab217a69651409b272466748a86a4f7d16270665275563aac56ab",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-001/black-private.json": "570d104a58926e78e698776db9de52d63cec6ecd7cf4c9e3ae20b11788cca5f9",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-001/white-private.json": "5e9a940590e41cfbda896d3c097b9d9f5e2cdf40bc2792bde408e4b716cfc77e",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-001/prefix.json": "a0e550314331c68b00c8f99c16518ba0dd94c97f33438b956c32f71462be46fa",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-012/black-private.json": "c15fe95c6797d7ba4f7d8f94b3fdd53dfb9f03e90e68d10c5d3d4b8b8987e852",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-012/white-private.json": "528b2dc859bbcca6f87d62d4c012f4cebf3b2520c58ffe966819ad5806ef8e05",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-012/prefix.json": "7747158b13e635268e2f805c7373bf37931b613c4b8dfe06a208982ff295088b",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-013/black-private.json": "acb282b5e8ba1e91ee54c11cf71fb63bd38e19a8d43c4aeac0e581e422597aa5",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-013/white-private.json": "9ab80205c137f6bdbe24002d834bd31e05460e12f9c3a0c3549397ae787d3ce3",
+    "results/local-first-reply-reversals-2026-11-17-v1/origins/origin-013/prefix.json": "6fe7fe25086f20031c49411effe8c0f3b3670cbfd70d5c86921a2ecbd7753c31"
+  },
+  "remoteHashes": {
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/relocated/package-manifest.json": "bd87858cf8fe679730386c4d90d2f8c2115d6d1bf76d483fd6a0190351709c8d",
+    "results/sketch5-misty-system-allocator-2026-11-02-v1/installation-manifest.json": "d9fab6758897448d4436acc430f48dc1781f948111c488da1cc7b81cc40aa93f",
+    "results/sketch5-fogitos-v5-release-2026-11-07-v1/fogitos-v5.zip": "55b47361933f97323906b4242aed4f0ecff2d9b566791ee57a8a77670d2dc62d",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/support/support-population-frozen-729117210-black/game/opponent.jsonl": "67327db09014307bf38c569a57560dec3800d61995eaf7e38fc35bce57a6b277",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/support/support-population-frozen-729117210-black/game/opponent.launch.json": "edc9287c2f6797e6c9304503aba91c384d7476a9420af2c25efce90e7a374d7e",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/frontier/frontier-population-frozen-386711109-white/game/opponent.jsonl": "a483c3afccb4c95b8bfee0f18b86a7cb22bd22796b8e27f72c1e14680a2af6cc",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/frontier/frontier-population-frozen-386711109-white/game/opponent.launch.json": "2be80a94f09240c200cb4e4e5b60a82ae0fceca5ae2db4221e4abcfeb9aefa6b",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/rerank/rerank-population-frozen-729117204-black/game/opponent.jsonl": "e36c07c3ba3de77e2008b512e81a1b12bd84afd6004aa80d061bd17899dc24ed",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/rerank/rerank-population-frozen-729117204-black/game/opponent.launch.json": "6e91f008e4cbe3351edea7fb164f986e747c6e710628ae77993fdb08a51f3442",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117310-black/game/candidate.jsonl": "0edf249d68e9229111176bf4785cd1722a3f668254b877257b90e9ed5a965f89",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117310-black/game/candidate.launch.json": "a3664751391538ae1bb38a3eae79eac362ae6fed1a24699acb4d2a2f45399950",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/support/support-population-frozen-729117212-black/game/opponent.jsonl": "6cd9b109e4dd1569a7f448731ad8ee18b5f6055c33a878b4eb6352a81b68958a",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/support/support-population-frozen-729117212-black/game/opponent.launch.json": "03d738937358a72d42ebbcc1938715fee8ac878dd2d061fb543e97e2087c2878",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117104-white/game/opponent.jsonl": "859408072edb09ec310cbff1177b22497ecd68ddc7d0df64d57837b950eb3007",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117104-white/game/opponent.launch.json": "2389c95916c488bdda85640af5f78f8b7f2aae5562011a81c256cc39cb0164de",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/frontier/frontier-population-frozen-386711111-black/game/opponent.jsonl": "e49bdb96da2f9ea761ecc2c8238fe82f17a423375869414ef4617ee0e9875db8",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/frontier/frontier-population-frozen-386711111-black/game/opponent.launch.json": "933817fafa2e2afae810db5569f077cf6b41a0cfc45d5b12ce91a0346736c6ea",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712109-black/game/candidate.jsonl": "a407f799974b78440b6a5cbdbba72ca63774f2ca04d7b6d3d324aa09e5c2e0db",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712109-black/game/candidate.launch.json": "0d42c71e55ff49677b17ecd6232046d05ed3a11bb02266e8985948256ff12684",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117108-black/game/opponent.jsonl": "dbdace0e8310ee181038ebcf81f32f8f4c40a19d7023ecab37730dcb0ed581e7",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117108-black/game/opponent.launch.json": "50ab15dd2d4015f9be1583bd0bb828443d825e0140aedb5959fa9c2b0c7287f4",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/support/support-population-frozen-729117207-white/game/opponent.jsonl": "0c413d0384901b7d0557a1161c0cba6dac850fa7a0a1e793de87f80bd2edfd1d",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/support/support-population-frozen-729117207-white/game/opponent.launch.json": "27acbb84311027623967ab5ec202ad627e0ff23adea511da19b46275a4d96e4a",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/support/support-population-frozen-729117206-black/game/opponent.jsonl": "50dde6e1ee04c971932c0b297635f68aa2410ada6321651778a36df44addadcc",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/support/support-population-frozen-729117206-black/game/opponent.launch.json": "beb313b7cc9fb03684465356cfa14ead4a9a401ef0dc2a698af8b17d4ce9b147",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117141-white/game/opponent.jsonl": "9e2b324bad3a49911045dfd68ca8ce5613cb7d43a7a98e10763870208867b52a",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117141-white/game/opponent.launch.json": "ef4426facbd1c5a24c6c8654569269498ea75de1bed3a78a276a532b3c0dd0b9",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117411-white/game/candidate.jsonl": "ddb609f8ba5680b72790a94098547facef3e894d9a55769d553b4ff861f00736",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117411-white/game/candidate.launch.json": "0a5a6eddabd067b4faf1da468e47d9cf455e012fc5842a60c89066aa057f49c3",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/frontier/frontier-population-frozen-386711110-white/game/opponent.jsonl": "2132e272da2fb6bff1976792b3b5d1692181ed5e3b2ae80a17afd70357e54761",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/frontier/frontier-population-frozen-386711110-white/game/opponent.launch.json": "c01e6734fd5ee581b4911237d0e03f95ce0aeadf91b02316588fc1d88c63e169",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/support/support-population-frozen-729117210-black/game/spec.json": "5c1f9fec2b3bd309fb9fdd6786ac691ae90c4bf036f1e40cb79a1e57329dd8cd",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/support/support-population-frozen-729117210-black/game/candidate.jsonl": "b87ef9275650f863addc6d1fc9015175672df80a4b19b97e4a9f97c1e21871b9",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/support/support-population-frozen-729117210-black/game/replay.json": "7242ce5aadbd810d9ea2b4f967c60060b51187616ee034f5776df317ae16557a",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/frontier/frontier-population-frozen-386711109-white/game/spec.json": "382c84c2f1391cb9b8733c1b8748415ff99fc82cbadbb039dc27478932be6a79",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/frontier/frontier-population-frozen-386711109-white/game/candidate.jsonl": "a28b732bd3f12d9ddb33b6f603e04c7e79b909a3805fb811012031b7fd066410",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/frontier/frontier-population-frozen-386711109-white/game/replay.json": "3ee45aa0e3305959313748baa4edfea9e1423cc56a6c8e8872d7767acb4826cb",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/rerank/rerank-population-frozen-729117204-black/game/spec.json": "8c9c50b9077a5532b338c66e5961fa1b3ee3cf35ec199d908c6848666c2f8aea",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/rerank/rerank-population-frozen-729117204-black/game/candidate.jsonl": "52418c7677d35cc7298c2bdfc5fb231835f78ec26a4d86383e4bbe4022450654",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/rerank/rerank-population-frozen-729117204-black/game/replay.json": "c5afc0bb8536aba2074c35c7d6e64aa962dcdc904bea57f6c4ca25d529046df8",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117310-black/game/spec.json": "089ffddab765a0abed20b6691c7bcca8d7a13693c7bcfc89ec1a778efaac541d",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-auxiliary-729117310-black/game/replay.json": "69dc5ea9cb9277e2e64c0532bebc37c6a5d61636ec4aec5f0bf041d8ab3eab42",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/support/support-population-frozen-729117212-black/game/spec.json": "916c6b64ad757f86ace5bcc5b0501936ba93979e2cd1366df8a276be878f9d4e",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/support/support-population-frozen-729117212-black/game/candidate.jsonl": "007fb4623a50333c3fa6713cd50c9788d7b5a1becdd29468b08d76e2b46b50e9",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/support/support-population-frozen-729117212-black/game/replay.json": "73b94c9c40cdafa5a006d9e1a4571e5782d2f60acc1cd57e3b4e26a1ce76391d",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117104-white/game/spec.json": "cef27b14fbc58327bf70c7c24a910f8a09b76b50f57d239f09524cb09d2ff03d",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117104-white/game/candidate.jsonl": "ecf1867c1f77a62d4d19b9f72352b15382a3892c3319ff60c68597129ec08c49",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117104-white/game/replay.json": "040a06e4da8aff4119e2015219a10a0363dd63cf0a061c43056bcde7fc40e723",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/frontier/frontier-population-frozen-386711111-black/game/spec.json": "a4d6a8311b78e4074dcae9b9dfc23a791fb16ec6f093511bdec5ff9cddf0d663",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/frontier/frontier-population-frozen-386711111-black/game/candidate.jsonl": "748cd4896ece6aee89112a5dde99070bbf2ca736052b8afae6c31fee2dbe03c6",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/frontier/frontier-population-frozen-386711111-black/game/replay.json": "e0bb11fd3e33d562a2b04401e221d7ccf634fc90319335ab76d262f1bba6d012",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712109-black/game/spec.json": "1d33e3dff2f473731812327988cff064b2b9859428573335bfb3cdd4476dc3f6",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/release/release-population-auxiliary-386712109-black/game/replay.json": "b47c83a7374fc17cb7101924aa0b419342e71e6b9c5d86aed74c1b5958c5ae78",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117108-black/game/spec.json": "ee54676dbec9a8932f4f6c9bed8f35cdcf6bfaca03ba78475d476d94f6b9038e",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117108-black/game/candidate.jsonl": "86b6ba3a8fc9a4d3e823ccacc63552bae1a23832ada8154c0ee689b5cb55992b",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117108-black/game/replay.json": "ffa51b5a951cdc79632298fa153d96f3f48f4ce38776fde76e9638419c68d848",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/support/support-population-frozen-729117207-white/game/spec.json": "7e23270bb913041dbef3a02567b4794104efd3f0b6797eae1da951034965d35c",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/support/support-population-frozen-729117207-white/game/candidate.jsonl": "806fedbef2a537dd95e41f4049468b544319bfd639a8f2e9bf6a4dacd3c38a0d",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/support/support-population-frozen-729117207-white/game/replay.json": "ef36c72eb04cfa7979050f7c654bf15bf8d0162c32395d00cc1bd0ac95f25ddf",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/support/support-population-frozen-729117206-black/game/spec.json": "297267baf2bcc808a0a53b52babb37bdaa23a58bbf293477d710cf2a4ecb06ec",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/support/support-population-frozen-729117206-black/game/candidate.jsonl": "6d76f45da817178dcdc25f772325fe133257a3570f814f66e4b578dd9850c2cb",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/support/support-population-frozen-729117206-black/game/replay.json": "8571f56de8184074651c2571981e828d0daedf5cd1823b658747aa97752935ed",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117141-white/game/spec.json": "af52a6869f55c4c46f777af3ef361da1a8d96bd57ea04e0e76941759229ddc9a",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117141-white/game/candidate.jsonl": "75a046870e24f506082220a2b0f653b55da3be072368aaff685cc883dd619a72",
+    "results/sketch5-wide-refine-confirm-2026-11-17-v1/wide/population-659117141-white/game/replay.json": "3f51f88aa6dd7faf29bcdf0fb1960bfc6e5a4817f00a0315912e8c1e5ebf9da3",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117411-white/game/spec.json": "fb95e3275c1eeaaebf96217eea15937969e03a2aa3b89d02e0796f4f23b0dbbc",
+    "results/sketch5-king-support-games-2026-11-17-rc1-package2/release/release-population-misty-opening-729117411-white/game/replay.json": "89e295b39a6a9d1969d2ce1155bec972d8121b32fd3c125e1d3d8a82b61e7fff",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/frontier/frontier-population-frozen-386711110-white/game/spec.json": "0deb991bb9ed2d2c698e62edd482ab1155696213551126eac4f8b9a85f01915a",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/frontier/frontier-population-frozen-386711110-white/game/candidate.jsonl": "ae0f8d1a569b4d11cea8364fe3d8d925e9cba32fcbf21bc4dc7834758cdc0c4c",
+    "results/sketch5-tactical-frontier-2026-11-16-rc1/frontier/frontier-population-frozen-386711110-white/game/replay.json": "57aad43aa37e5187da7fd9affded8309abc5dd4f50bc09cb609cab6d4701e559"
+  },
+  "jobs": [
+    {
+      "index": 0,
+      "parent": 0,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855177000
+    },
+    {
+      "index": 1,
+      "parent": 0,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855177000
+    },
+    {
+      "index": 2,
+      "parent": 0,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855177016
+    },
+    {
+      "index": 3,
+      "parent": 0,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855177016
+    },
+    {
+      "index": 4,
+      "parent": 13,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855178664
+    },
+    {
+      "index": 5,
+      "parent": 5,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855177640
+    },
+    {
+      "index": 6,
+      "parent": 2,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855177274
+    },
+    {
+      "index": 7,
+      "parent": 3,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855177386
+    },
+    {
+      "index": 8,
+      "parent": 6,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855177768
+    },
+    {
+      "index": 9,
+      "parent": 10,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855178296
+    },
+    {
+      "index": 10,
+      "parent": 10,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855178282
+    },
+    {
+      "index": 11,
+      "parent": 3,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855177384
+    },
+    {
+      "index": 12,
+      "parent": 4,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855177528
+    },
+    {
+      "index": 13,
+      "parent": 6,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855177784
+    },
+    {
+      "index": 14,
+      "parent": 5,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855177656
+    },
+    {
+      "index": 15,
+      "parent": 7,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855177896
+    },
+    {
+      "index": 16,
+      "parent": 10,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855178298
+    },
+    {
+      "index": 17,
+      "parent": 2,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855177274
+    },
+    {
+      "index": 18,
+      "parent": 2,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855177256
+    },
+    {
+      "index": 19,
+      "parent": 4,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855177530
+    },
+    {
+      "index": 20,
+      "parent": 9,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855178168
+    },
+    {
+      "index": 21,
+      "parent": 9,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855178170
+    },
+    {
+      "index": 22,
+      "parent": 11,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855178410
+    },
+    {
+      "index": 23,
+      "parent": 11,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855178410
+    },
+    {
+      "index": 24,
+      "parent": 6,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855177786
+    },
+    {
+      "index": 25,
+      "parent": 11,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855178408
+    },
+    {
+      "index": 26,
+      "parent": 4,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855177514
+    },
+    {
+      "index": 27,
+      "parent": 6,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855177786
+    },
+    {
+      "index": 28,
+      "parent": 8,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855178024
+    },
+    {
+      "index": 29,
+      "parent": 10,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855178280
+    },
+    {
+      "index": 30,
+      "parent": 3,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855177400
+    },
+    {
+      "index": 31,
+      "parent": 7,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855177896
+    },
+    {
+      "index": 32,
+      "parent": 9,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855178168
+    },
+    {
+      "index": 33,
+      "parent": 13,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855178666
+    },
+    {
+      "index": 34,
+      "parent": 13,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855178680
+    },
+    {
+      "index": 35,
+      "parent": 1,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855177128
+    },
+    {
+      "index": 36,
+      "parent": 1,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855177146
+    },
+    {
+      "index": 37,
+      "parent": 4,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855177514
+    },
+    {
+      "index": 38,
+      "parent": 9,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855178154
+    },
+    {
+      "index": 39,
+      "parent": 3,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855177400
+    },
+    {
+      "index": 40,
+      "parent": 8,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855178042
+    },
+    {
+      "index": 41,
+      "parent": 6,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855177770
+    },
+    {
+      "index": 42,
+      "parent": 11,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855178426
+    },
+    {
+      "index": 43,
+      "parent": 6,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855177768
+    },
+    {
+      "index": 44,
+      "parent": 2,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855177256
+    },
+    {
+      "index": 45,
+      "parent": 3,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855177402
+    },
+    {
+      "index": 46,
+      "parent": 9,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855178154
+    },
+    {
+      "index": 47,
+      "parent": 1,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855177130
+    },
+    {
+      "index": 48,
+      "parent": 1,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855177130
+    },
+    {
+      "index": 49,
+      "parent": 8,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855178040
+    },
+    {
+      "index": 50,
+      "parent": 8,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855178026
+    },
+    {
+      "index": 51,
+      "parent": 8,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855178026
+    },
+    {
+      "index": 52,
+      "parent": 0,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855177018
+    },
+    {
+      "index": 53,
+      "parent": 6,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855177770
+    },
+    {
+      "index": 54,
+      "parent": 12,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855178552
+    },
+    {
+      "index": 55,
+      "parent": 7,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855177914
+    },
+    {
+      "index": 56,
+      "parent": 3,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855177384
+    },
+    {
+      "index": 57,
+      "parent": 11,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855178408
+    },
+    {
+      "index": 58,
+      "parent": 7,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855177898
+    },
+    {
+      "index": 59,
+      "parent": 5,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855177642
+    },
+    {
+      "index": 60,
+      "parent": 1,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855177128
+    },
+    {
+      "index": 61,
+      "parent": 11,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855178426
+    },
+    {
+      "index": 62,
+      "parent": 7,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855177912
+    },
+    {
+      "index": 63,
+      "parent": 7,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855177912
+    },
+    {
+      "index": 64,
+      "parent": 12,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855178554
+    },
+    {
+      "index": 65,
+      "parent": 10,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855178282
+    },
+    {
+      "index": 66,
+      "parent": 7,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855177898
+    },
+    {
+      "index": 67,
+      "parent": 8,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855178024
+    },
+    {
+      "index": 68,
+      "parent": 9,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855178170
+    },
+    {
+      "index": 69,
+      "parent": 13,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855178682
+    },
+    {
+      "index": 70,
+      "parent": 6,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855177784
+    },
+    {
+      "index": 71,
+      "parent": 5,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855177640
+    },
+    {
+      "index": 72,
+      "parent": 2,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855177258
+    },
+    {
+      "index": 73,
+      "parent": 11,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855178424
+    },
+    {
+      "index": 74,
+      "parent": 13,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855178682
+    },
+    {
+      "index": 75,
+      "parent": 1,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855177144
+    },
+    {
+      "index": 76,
+      "parent": 1,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855177144
+    },
+    {
+      "index": 77,
+      "parent": 5,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855177642
+    },
+    {
+      "index": 78,
+      "parent": 10,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855178296
+    },
+    {
+      "index": 79,
+      "parent": 10,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855178280
+    },
+    {
+      "index": 80,
+      "parent": 12,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855178538
+    },
+    {
+      "index": 81,
+      "parent": 5,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855177658
+    },
+    {
+      "index": 82,
+      "parent": 0,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855177002
+    },
+    {
+      "index": 83,
+      "parent": 13,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855178680
+    },
+    {
+      "index": 84,
+      "parent": 0,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855177018
+    },
+    {
+      "index": 85,
+      "parent": 4,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855177530
+    },
+    {
+      "index": 86,
+      "parent": 8,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855178042
+    },
+    {
+      "index": 87,
+      "parent": 9,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855178152
+    },
+    {
+      "index": 88,
+      "parent": 5,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855177656
+    },
+    {
+      "index": 89,
+      "parent": 12,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855178536
+    },
+    {
+      "index": 90,
+      "parent": 12,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855178536
+    },
+    {
+      "index": 91,
+      "parent": 0,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855177002
+    },
+    {
+      "index": 92,
+      "parent": 5,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855177658
+    },
+    {
+      "index": 93,
+      "parent": 4,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855177512
+    },
+    {
+      "index": 94,
+      "parent": 12,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855178554
+    },
+    {
+      "index": 95,
+      "parent": 11,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855178424
+    },
+    {
+      "index": 96,
+      "parent": 12,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855178538
+    },
+    {
+      "index": 97,
+      "parent": 4,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855177528
+    },
+    {
+      "index": 98,
+      "parent": 7,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855177914
+    },
+    {
+      "index": 99,
+      "parent": 3,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855177402
+    },
+    {
+      "index": 100,
+      "parent": 3,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855177386
+    },
+    {
+      "index": 101,
+      "parent": 1,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855177146
+    },
+    {
+      "index": 102,
+      "parent": 4,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855177512
+    },
+    {
+      "index": 103,
+      "parent": 2,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855177272
+    },
+    {
+      "index": 104,
+      "parent": 10,
+      "opponent": "misty-resolve",
+      "repeat": 1,
+      "action": 0,
+      "seed": 855178298
+    },
+    {
+      "index": 105,
+      "parent": 13,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855178664
+    },
+    {
+      "index": 106,
+      "parent": 2,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855177272
+    },
+    {
+      "index": 107,
+      "parent": 12,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 1,
+      "seed": 855178552
+    },
+    {
+      "index": 108,
+      "parent": 2,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855177258
+    },
+    {
+      "index": 109,
+      "parent": 13,
+      "opponent": "release",
+      "repeat": 1,
+      "action": 1,
+      "seed": 855178666
+    },
+    {
+      "index": 110,
+      "parent": 9,
+      "opponent": "release",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855178152
+    },
+    {
+      "index": 111,
+      "parent": 8,
+      "opponent": "misty-resolve",
+      "repeat": 0,
+      "action": 0,
+      "seed": 855178040
+    }
+  ],
+  "discovery": "results/local-first-reply-reversals-2026-11-17-v1/origins",
+  "seedBase": 855177000,
+  "repeats": 2,
+  "registeredAt": "2026-11-17T15:17:34.863981+00:00",
+  "design": "benchmarks/strategic_options/first-reply-reversals.json"
+}
