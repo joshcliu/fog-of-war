@@ -93,3 +93,7 @@ Course staff guidance: https://canvas.mit.edu/courses/40035/announcements/460899
 - [results/arena-route/v15-defender-replay-20261211/report.md](../results/arena-route/v15-defender-replay-20261211/report.md)
 - [results/arena-route/v15-defender-replay-20261211/summary.json](../results/arena-route/v15-defender-replay-20261211/summary.json)
 - [benchmarks/arena_route/v15_defender_replay/protocol.md](../benchmarks/arena_route/v15_defender_replay/protocol.md)
+
+## Final standings and descriptive arena ratings
+
+The December 12 entry in the [arena research record](../benchmarks/arena_route/GREEK_GIFT_TALK.md) records the closing rank and active package. [Arena rating calculation](../benchmarks/arena_route/analysis/arena_record.py) fits each version to the opponents it played and bootstraps the observed games.
