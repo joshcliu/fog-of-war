@@ -45,7 +45,7 @@ White still won the knight game. One defense that works across 4,199 boards may 
 
 \clearpage
 \chapterhead{What Fogitos computes on a turn}
-The referee knows the full board. Fogitos receives a private view of the board and a clock prompt, and it works out which moves it can play. A hidden rook can take our king even when our last observation showed no danger. Our early versions used B.\ Liou's \href{https://github.com/brianhliou/misty}{Misty}, an open implementation inspired by Zhang and Sandholm's \href{https://arxiv.org/abs/2506.01242}{Obscuro}. For v5 we reconstructed the search from their paper [3]. In both engines, several complete positions can explain everything the bot has seen, and it must choose one move to play across all of them.
+The referee knows the full board. Fogitos receives a private view of the board and a clock prompt, and it works out which moves it can play. A hidden rook can take our king even when our last observation showed no danger. Our early versions used B.\ Liou's \href{https://github.com/brianhliou/misty}{Misty}, an open implementation inspired by Zhang and Sandholm's \href{https://arxiv.org/abs/2506.01242}{Obscuro}. For v5 we reconstructed the search from their paper. In both engines, several complete positions can explain everything the bot has seen, and it must choose one move to play across all of them.
 
 We call the collection of possible boards our \emph{belief}. After an unseen opponent move, we can try legal opponent moves from each board we retained, then discard any successor that disagrees with our new view. If too many survive, we keep a sample. Sampling can discard the real position. A few turns later, every retained board might contradict a new sighting. An \emph{empty belief} means our reconstruction has run out of explanations for a real game that is still in progress.
 
@@ -64,9 +64,9 @@ box/.style={draw=pine!65,fill=mist!60,rounded corners=2pt,align=center,text widt
 \end{center}
 \figcap{Figure 1}{Two kinds of memory enter at different stages. Both v5 and v14 updated the belief from prior observations. V5 also reused search along compatible branches (dashed arrow). V14 rebuilt the tree from its new roots.}
 
-A \emph{root} is a complete hypothetical board. At the edge of each searched line, Stockfish evaluates a particular board [4]. The course model of an imperfect-information extensive-form game [1] explains how to use those evaluations when a player can see only a few pieces. Histories that give a player the same observations and remembered moves form an \emph{information set} and must share a distribution over actions. A defender can respond differently to a rook on e1 and one on f1 only if its history distinguishes them.
+A \emph{root} is a complete hypothetical board. At the edge of each searched line, \href{https://stockfishchess.org/}{Stockfish} evaluates a particular board. The course model of an imperfect-information extensive-form game explains how to use those evaluations when a player can see only a few pieces. Histories that give a player the same observations and remembered moves form an \emph{information set} and must share a distribution over actions. A defender can respond differently to a rook on e1 and one on f1 only if its history distinguishes them.
 
-The course treatment of counterfactual regret minimization (CFR) [2] guided our solver audit. For each action at an information set, CFR estimates how much the player would gain by taking that action instead of following its current strategy, weighting histories by the opponent's and chance's probabilities of reaching them. Regret matching assigns more probability to actions with larger positive cumulative regret. This led us to check two details in v3. Did revisiting a set preserve its regrets, and did each update use the correct reach weights? In v14 we used regularization to let an adversary vary the weights on opponent information sets.
+The course treatment of \href{https://proceedings.neurips.cc/paper/2007/hash/08d98638c6fcd194a4b1e6992063e944-Abstract.html}{counterfactual regret minimization} (CFR) guided our solver audit. For each action at an information set, CFR estimates how much the player would gain by taking that action instead of following its current strategy, weighting histories by the opponent's and chance's probabilities of reaching them. Regret matching assigns more probability to actions with larger positive cumulative regret. This led us to check two details in v3. Did revisiting a set preserve its regrets, and did each update use the correct reach weights? In v14 we used regularization to let an adversary vary the weights on opponent information sets.
 
 \textbf{Reading the results.} A v-number denotes a submission, and RC denotes an experimental release candidate. Scores count one point for a win, half for a draw, and zero for a loss or forfeit. Most matches ran on Sketch5 against a frozen opponent. A paired 95\% interval resamples entire opening-seed blocks, retaining their colors and competing settings together. A \emph{reported} interval is the original match report's 95\% interval for a single score. We call estimates descriptive when incomplete schedules or different opponent fields limit comparisons. A replay fork gives two choices the same starting position and clocks. Each player sees only its own history. We use the referee board afterward to check what it could have missed.
 
@@ -230,7 +230,7 @@ The arena supplied the practical limit on opening preparation. In v12's first 45
 
 \chapterhead{Starting again from the current belief}
 \version{14}{Rebuild search from 128 fresh, weighted boards}
-Why revisit carry after v5? Greek Gift's course presentation [5] suggested that better board weights might make a fresh search worthwhile. RC17 kept the observation history but rebuilt the tree from up to 128 new roots each turn, half drawn uniformly and half by belief weight (Figure~1). We also fitted a leaf evaluator to outcomes from about 40,000 of our games and 737 arena games. The fit let the same engine advantage imply different winning chances early and late.
+Why revisit carry after v5? Greek Gift's course presentation suggested that better board weights might make a fresh search worthwhile. RC17 kept the observation history but rebuilt the tree from up to 128 new roots each turn, half drawn uniformly and half by belief weight (Figure~1). We also fitted a leaf evaluator to outcomes from about 40,000 of our games and 737 arena games. The fit let the same engine advantage imply different winning chances early and late.
 
 The solver could also ask how a strategy would fare if its belief weights were too optimistic. Let $J$ index the opponent's possible information sets at the root. For a proposed strategy, let $v_J$ be its continuation value and $p_J$ the prior probability of that set. An adversary in the solver chooses new probabilities $q_J$ to minimize
 \[
@@ -275,7 +275,7 @@ Joshua Liu worked on the replayer and reviewed many games in the arena player, i
 Andrew Wen built the local evaluation system and match runner. This let us test alternatives suggested by a replay in repeated full games under a common clock. Both authors discussed the results and chose subsequent research directions.
 
 \section*{AI Assistance}
-We used OpenAI Codex throughout research and writing. We follow the ICLR disclosure guidance [6].
+We used OpenAI Codex throughout research and writing. We follow the \href{https://iclr.cc/Conferences/2027/AIPolicyForAuthors}{ICLR disclosure guidance}.
 
 \textbf{Hypotheses and conceptual modeling.} Joshua proposed studying space, asymmetric visibility and time use. Codex helped turn those questions into competing explanations for observed play. For example, a capture into a hidden defender might result from losing the board during inference, omitting it from the search roots, or undervaluing the reply after expanding it. Joshua checked games in the browser player and used specific moves to question these explanations.
 
@@ -283,17 +283,8 @@ We used OpenAI Codex throughout research and writing. We follow the ICLR disclos
 
 \textbf{Implementation and data cleaning.} Codex wrote and revised bot components, harness code, scheduling tools, replay reconstruction and analysis scripts. It helped match games by seed and color, identify duplicate records, distinguish versions and forfeits, and recompute points from wins and draws. Codex checked the opening diagrams against the referee and verified that both recaptures on d5 produced the same private observation for Black.
 
-\textbf{Analysis, interpretation and mathematical reasoning.} Codex calculated summaries and uncertainty intervals, suggested replay examples and helped explain regret updates and KL reweighting. The search analysis draws on published algorithms [2,3]. This empirical report presents no new theorem or proof. Joshua's arena review supplied a human check on move sequences and visible events. Our reconstruction of the hidden-defender games used new seeds, so even when a replay reproduced the move, we could only infer what the original arena search had considered.
+\textbf{Analysis, interpretation and mathematical reasoning.} Codex calculated summaries and uncertainty intervals, suggested replay examples and helped explain regret updates and KL reweighting. The search analysis draws on CFR and Obscuro. This empirical report presents no new theorem or proof. Joshua's arena review supplied a human check on move sequences and visible events. Our reconstruction of the hidden-defender games used new seeds, so even when a replay reproduced the move, we could only infer what the original arena search had considered.
 
 \textbf{Writing, figures and translation.} Codex wrote the first draft from our outline and experiment records, produced the tables and diagrams, and revised the prose and technical explanations. Joshua directed revisions to the opening example, organization, numerical comparisons and account of the team's contributions. The writing was in English. Our records show no Codex translation work.
 
-\medskip\noindent{\large\bfseries References}\par\smallskip
-\setlength{\parskip}{.12em}
-{\small\raggedright
-[1] MIT 6.7980. \emph{Topics in Multiagent Learning}, Fall 2026. Lectures 7--8 on modeling and learning in extensive-form games, and \href{https://www.mit.edu/~6.7980/fow/?tab=rules}{Fog of War Challenge rules}. \url{https://www.mit.edu/~6.7980/}.\par
-[2] M.\ Zinkevich, M.\ Johanson, M.\ Bowling and C.\ Piccione. Regret Minimization in Games with Incomplete Information. \emph{Advances in Neural Information Processing Systems 20}, 2007.\par
-[3] B.\ H.\ Zhang and T.\ Sandholm. General Search Techniques without Common Knowledge for Imperfect-Information Games, and Application to Superhuman Fog of War Chess. \emph{ICLR}, 2026. \href{https://arxiv.org/abs/2506.01242}{arXiv:2506.01242}.\par
-[4] B.\ Liou, \emph{Misty} (software), \url{https://github.com/brianhliou/misty}. Stockfish developers, \emph{Stockfish} (software), \url{https://stockfishchess.org/}.\par
-[5] Team Greek Gift. \emph{Reflection and Sharing on Building a Dark Chess Bot}. MIT 6.7980 course presentation, December 3, 2026.\par
-[6] ICLR. \emph{AI Policy for Authors}, 2027 conference. \url{https://iclr.cc/Conferences/2027/AIPolicyForAuthors}.\par}
 \end{document}
